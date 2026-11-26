@@ -2018,7 +2018,7 @@ case("Autopilot: an until step waits for its flag, once, and times out without i
     check(E.find("BRIDGE auto done"), "the run finished")
 end)
 
-case("Autopilot: a reload step walks the pause menu by the runner's keys and goes on when the world is back", function(E, M, check)
+case("Autopilot: a reload step asks the runner for the pause menu walk, pulses while the world runs, and goes on when the world is back", function(E, M, check)
     M.auto.steps = {}
     M.Run({
         {"reload"},
@@ -2026,22 +2026,25 @@ case("Autopilot: a reload step walks the pause menu by the runner's keys and goe
     })
     M.harnessReloaded = nil
     E.advance(500)
-    check(E.find("BRIDGE auto reload asked from a loaded world"), "the runner is told, for its nudges")
-    local keys = {}
-    for _, line in ipairs(E.lines) do
-        local k, w = line:match("BRIDGE auto key (%a+) after (%d+)$")
-        if k then keys[#keys + 1] = k .. " " .. w end
-    end
-    check(table.concat(keys, ", ") == "escape 0, down 1500, down 1200, enter 1200, enter 1500, enter 1500, enter 2500",
-        "the walk is Escape, two Downs to Load Game, Enter, Enter, Enter, Enter for Yes, spaced on the key server's clock: " .. table.concat(keys, ", "))
+    check(E.find("BRIDGE auto reload asked from a loaded world"), "the runner is told: it sends the Escape and, once the pulses stop, the walk")
+    check(not E.find("BRIDGE auto key "), "no key lines of its own: keys sent blind into a world whose menu did not open went to the world")
     check(M.auto.awaitLoad == true and M.auto.keyLoad == true, "a world is awaited")
     E.advance(10000)
     check(M.harnessReloaded == nil, "and nothing moves until it comes")
     check(not E.find("Game.QuickLoad try"), "QuickLoad is not tried meanwhile")
+    -- The pulses: every two seconds while the walk is awaited (a paused game stops them
+    -- with the script's clock; the harness's clock runs on, as an unpaused world's would).
+    check(E.find("BRIDGE auto reload pulse 1") and E.find("BRIDGE auto reload pulse 5"), "a pulse every two seconds says the world is still running")
+    check(not E.find("BRIDGE auto reload pulse 6"), "and no more than the time allows (" .. tostring(M.auto.reloadPulse) .. ")")
     M.OnWorld("OnLoad", player)
     E.advance(2500)
     check(M.harnessReloaded == true, "the world's OnLoad takes the run on")
     check(M.auto.keyLoad == false, "and the key load is over")
+    local before = #E.lines
+    E.advance(6000)
+    local more = false
+    for i = before + 1, #E.lines do if E.lines[i]:find("BRIDGE auto reload pulse", 1, true) then more = true end end
+    check(not more, "the pulses stop with the new world")
 end)
 
 case("Autopilot: a keep step saves by resting and asks the runner to keep that save under the quest and beat", function(E, M, check)

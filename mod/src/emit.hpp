@@ -1084,6 +1084,10 @@ constexpr int kPlacePinMaxMs = 180000;
 // has the longest wait: the confirm came up after it once in five walks (the game sat on
 // "Are you sure" until the idle kill), and the runner presses Enter again at thirty seconds
 // without a load as the belt to this brace (wl1_autopilot.ps1).
+// The walk is the runner's own since 26 Nov 2026 (wl1_autopilot.ps1 $reloadWalk, kept
+// the same as this): it sends the Escape on the step's "reload asked" line and the rest
+// once the step's pulses have stopped, which says the pause menu is up. The list stays
+// here as the record of the walk; the step logs no key lines.
 constexpr const char* kReloadKeys = "escape 0, down 1500, down 1200, enter 1200, enter 1500, enter 1500, enter 2500";
 // The autopilot's `keep` step (verification-plan.md A4): the save by resting is given this
 // long to reach the disk before the line that asks the runner to copy it out, since the

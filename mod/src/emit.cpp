@@ -10274,9 +10274,10 @@ std::string state_lua(const std::string& g) {
     //   keep QUEST BEAT      save by resting, then ask the runner to keep that save as
     //                        saves_backup/QUEST/BEAT.whs with the hour, Henry's spot and
     //                        the quest's flags on its index line (verification-plan.md A4)
-    //   reload               the newest save loaded from inside a world: the pause menu
-    //                        walked by the runner's keys (kReloadKeys), then the next step
-    //                        when the world's hooks fire again; a `waitloaded` follows
+    //   reload               the newest save loaded from inside a world: the runner walks
+    //                        the pause menu (kReloadKeys) on the step's line, gated by the
+    //                        step's pulses, then the next step when the world's hooks fire
+    //                        again; a `waitloaded` follows
     //   quit                 System.Quit()
     s += "function " + g + ".AutoStep(step)\n";
     s += "\tlocal name = step[1]\n";
@@ -10378,20 +10379,36 @@ std::string state_lua(const std::string& g) {
     s += "\t\t\t" + g + ".AutoNext()\n";
     s += "\t\tend) end)\n";
     s += "\telseif name == \"reload\" then\n";
-    // Said first, since the runner takes "reload asked" as the moment to start its
-    // nudges again once the new world's OnLoad shows. The keys are queued at once; the
-    // key server's waits space them, which is what a paused game needs (its own timers,
-    // and so this script's, stop while the menu is up). QuickLoad is not tried
-    // meanwhile (keyLoad), and the world's hooks firing again take the step on.
+    // The runner walks the pause menu to Load Game on this line (wl1_autopilot.ps1:
+    // Escape, then, once the pulses below have stopped, the keys of kReloadKeys), and
+    // starts its nudges again once the new world's OnLoad shows. The walk was queued
+    // from here as key lines at first; it is the runner's now, gated by the pulses,
+    // since keys sent blind into a world whose pause menu did not open went to the
+    // world (wl2, 25 Nov 2026: Enter talks to whoever is in front, and Henry was dead
+    // in combat later that night). QuickLoad is not tried meanwhile (keyLoad), and the
+    // world's hooks firing again take the step on.
     s += "\t\tlocal a = " + g + ".auto\n";
     s += "\t\t" + g + ".Log(\"BRIDGE auto reload asked from a loaded world\")\n";
-    s += "\t\tfor key, wait in string.gmatch(\"" + std::string(kReloadKeys) + "\", \"(%a+) (%d+)\") do\n";
-    s += "\t\t\t" + g + ".Log(\"BRIDGE auto key \" .. key .. \" after \" .. wait)\n";
-    s += "\t\tend\n";
     s += "\t\ta.awaitLoad = true\n";
     s += "\t\ta.keyLoad = true\n";
     s += "\t\ta.loadTries = 0\n";
     s += "\t\ta.lastTry = " + g + ".Now()\n";
+    // A pulse every two seconds while the load is awaited, which is how the runner
+    // knows the game's state: the game paused under a menu stops this script's timers
+    // and the pulses with them (the Escape reached the menu; the walk can go on, or a
+    // confirm may still be waiting on Enter), while pulses that go on say the world is
+    // still running and the Escape did not open it (seen on wl2, 25 Nov 2026, once with
+    // a screen left up from the road before). Ends with the new world (keyLoad cleared)
+    // or after five minutes, which outlasts the runner's retries (three walks, a walk
+    // that landed on Save Game undone and begun again).
+    s += "\t\ta.reloadPulse = 0\n";
+    s += "\t\tlocal function pulse()\n";
+    s += "\t\t\tif not a.awaitLoad or not a.keyLoad or a.reloadPulse >= 150 then return end\n";
+    s += "\t\t\ta.reloadPulse = a.reloadPulse + 1\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE auto reload pulse \" .. a.reloadPulse)\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(2000, pulse) end)\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Script.SetTimer(2000, pulse) end)\n";
     s += "\telseif name == \"quit\" then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE auto quitting\")\n";
     s += "\t\t" + g + ".AutoCall(\"System.Quit\", function() return System.Quit() end)\n";
@@ -10640,6 +10657,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".menuUp = false\n";
     s += g + ".menuDrawn = 0\n";
     s += g + ".menuToken = 0\n";
+    s += "-- menuMissed is a menu drawn over the engine's list because the boundary never came\n";
+    s += "-- (MenuMissed): the engine's graph is not at the menu, so a key picks nothing there.\n";
+    s += "-- Read by the slate pass, which takes such a menu as none. Cleared on Choose and when\n";
+    s += "-- the boundary comes after all (MenuEntered from Beat).\n";
+    s += g + ".menuMissed = false\n";
     s += "-- Where the way out was drawn at the last draw: straight after the last row with\n";
     s += "-- words, so a short list is short rather than padded with dots.\n";
     s += g + ".menuLeaveRow = " + std::to_string(kMenuRows) + "\n";
@@ -16650,6 +16672,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".menuClosed = false\n";
     s += "\t\t" + g + ".menuSayLabel = nil\n";
     s += "\t\t" + g + ".menuToken = " + g + ".menuToken + 1\n";
+    s += "\t\t" + g + ".menuMissed = false\n";
     s += "\t\t" + g + ".SayReset()\n";
     s += "\t\t" + g + ".Log(\"BRIDGE choose over the standing menu\")\n";
     // And the grace the entered menu has (MenuEntered): rows that never come whole are
@@ -16674,6 +16697,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".menuClosed = false\n";
     s += "\t" + g + ".menuSayLabel = nil\n";
     s += "\t" + g + ".menuToken = " + g + ".menuToken + 1\n";
+    s += "\t" + g + ".menuMissed = false\n";
     // A new round starts with nothing in the say row.
     s += "\t" + g + ".SayReset()\n";
     // The keyboard's exclusive map would take the arrows and Enter before the dialogue
@@ -16723,6 +16747,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif " + g + ".face ~= " + g + ".chooseCode or " + g + ".questCode ~= 0 then return end\n";
     s += "\t" + g + ".Log(\"BRIDGE menu boundary missed, drawn over the engine's list\")\n";
     s += "\t" + g + ".MenuEntered()\n";
+    s += "\t" + g + ".menuMissed = true\n";
     s += "end\n";
     s += "\n";
     // The rows as they arrive from the app, 1-based, with the intent each was written to
@@ -16767,6 +16792,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\n";
     s += "function " + g + ".MenuEntered()\n";
     s += "\t" + g + ".menuWait = false\n";
+    s += "\t" + g + ".menuMissed = false\n";
     s += "\tlocal token = " + g + ".menuToken\n";
     s += "\tlocal delay = " + g + ".MenuMillis(" + g + ".OptionsComplete() and " + g + ".menuCoverMillis or " + g + ".menuDelayMillis)\n";
     s += "\tpcall(function() Script.SetTimer(delay, function()\n";
