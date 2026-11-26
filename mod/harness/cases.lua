@@ -2018,6 +2018,58 @@ case("Autopilot: an until step waits for its flag, once, and times out without i
     check(E.find("BRIDGE auto done"), "the run finished")
 end)
 
+case("Autopilot: a reload step walks the pause menu by the runner's keys and goes on when the world is back", function(E, M, check)
+    M.auto.steps = {}
+    M.Run({
+        {"reload"},
+        {"lua", "Moonshine.harnessReloaded = true"},
+    })
+    M.harnessReloaded = nil
+    E.advance(500)
+    check(E.find("BRIDGE auto reload asked from a loaded world"), "the runner is told, for its nudges")
+    local keys = {}
+    for _, line in ipairs(E.lines) do
+        local k, w = line:match("BRIDGE auto key (%a+) after (%d+)$")
+        if k then keys[#keys + 1] = k .. " " .. w end
+    end
+    check(table.concat(keys, ", ") == "escape 0, down 1500, down 1200, enter 1200, enter 1500, enter 1500, enter 2500",
+        "the walk is Escape, two Downs to Load Game, Enter, Enter, Enter, Enter for Yes, spaced on the key server's clock: " .. table.concat(keys, ", "))
+    check(M.auto.awaitLoad == true and M.auto.keyLoad == true, "a world is awaited")
+    E.advance(10000)
+    check(M.harnessReloaded == nil, "and nothing moves until it comes")
+    check(not E.find("Game.QuickLoad try"), "QuickLoad is not tried meanwhile")
+    M.OnWorld("OnLoad", player)
+    E.advance(2500)
+    check(M.harnessReloaded == true, "the world's OnLoad takes the run on")
+    check(M.auto.keyLoad == false, "and the key load is over")
+end)
+
+case("Autopilot: a keep step saves by resting and asks the runner to keep that save under the quest and beat", function(E, M, check)
+    M.auto.steps = {}
+    local saved = 0
+    Game.SaveGameViaResting = function() saved = saved + 1; return true end
+    M.state.quests["40b49f90c3fc"] = { accepted = true }
+    M.Run({
+        {"keep", "40b49f90c3fc", "accepted"},
+        {"rebaseline", 30, "40b49f90c3fc/accepted"},
+    })
+    E.advance(200)
+    check(saved == 1, "the save by resting is made first")
+    check(not E.find("BRIDGE auto keep 40b49f90c3fc"), "and the line waits for it to land")
+    E.advance(7000)
+    local line = E.find("BRIDGE auto keep 40b49f90c3fc/accepted : hour ")
+    check(line, "then the runner is asked, with the facts")
+    check(E.find("accepted=true handed=false done=false flags="), "the quest's flags among them")
+    E.advance(500)
+    check(E.find("BRIDGE auto rebaseline 1 from 40b49f90c3fc/accepted"), "a rebaseline can name the kept save to write back")
+    -- The runner's F9 answers it, so nothing is left awaited for the next case.
+    M.Typed("mtype_toggle", "press")
+    check(M.auto.awaitAck == false, "and the runner's F9 answers it")
+    M.auto.untilFlag = nil
+    M.auto.rebaselines = 0
+    E.advance(1500)
+end)
+
 case("Autopilot: a rebaseline step asks the runner and takes F9 as the answer", function(E, M, check)
     M.auto.steps = {}
     M.Run({

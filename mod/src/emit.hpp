@@ -1071,6 +1071,24 @@ constexpr int kMarkNearCount = 5;
 // holds its man (kDuelPinTickMs, kDuelPinMetres) for kPlacePinMaxMs or until /place <soul>
 // off, so a staging can be looked at through /frame before any field is written.
 constexpr int kPlacePinMaxMs = 180000;
+// The autopilot's `reload` step (verification-plan.md A3): the newest save loaded from
+// inside a world by the pause menu, through the runner's key server, since Game.QuickLoad
+// says false from a world (and Game.QuickSave false under wh_sys_NoSavePotion, so there is
+// no quicksave for it to take). Measured on wl2, 25 Nov 2026: Escape opens the menu
+// (Resume, Save Game, Load Game, Settings, Help, DLCs & Extras, Credits, Quit, Save &
+// Quit), two Downs reach Load Game, Enter opens Select Playline, Enter on the first opens
+// the Load Game list newest first, Enter on the first asks "Are you sure you want to load
+// this save?", Enter is Yes; the save was loading 21 s after the keys were queued and the
+// world was back 17 s later. The gaps are the key server's own waits before each press,
+// so the walk runs while the game is paused and its own timers are stopped. The last Enter
+// has the longest wait: the confirm came up after it once in five walks (the game sat on
+// "Are you sure" until the idle kill), and the runner presses Enter again at thirty seconds
+// without a load as the belt to this brace (wl1_autopilot.ps1).
+constexpr const char* kReloadKeys = "escape 0, down 1500, down 1200, enter 1200, enter 1500, enter 1500, enter 2500";
+// The autopilot's `keep` step (verification-plan.md A4): the save by resting is given this
+// long to reach the disk before the line that asks the runner to copy it out, since the
+// runner takes the newest save written in the half minute before that line.
+constexpr int kKeepSaveMs = 6000;
 // /stage <quest>: a quest not yet accepted is accepted first, and the carry waits this long
 // for the graph to take the accept token and start the quest, since its forced dialogue
 // runs only with the quest on in the game's book.

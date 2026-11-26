@@ -8986,6 +8986,7 @@ std::string state_lua(const std::string& g) {
     s += "\t" + g + ".AutoHeartbeat(via)\n";
     s += "\tif " + g + ".auto ~= nil and " + g + ".auto.awaitLoad then\n";
     s += "\t\t" + g + ".auto.awaitLoad = false\n";
+    s += "\t\t" + g + ".auto.keyLoad = false\n";
     s += "\t\t" + g + ".Log(\"BRIDGE auto \" .. tostring(via) .. \" fired, a world is arriving\")\n";
     s += "\t\t" + g + ".AutoAfter(2000)\n";
     s += "\tend\n";
@@ -10127,7 +10128,7 @@ std::string state_lua(const std::string& g) {
     s += "\tend\n";
     // Spaced on the async clock, not os.time (see AutoAfter); before a world these heartbeats
     // are the arriving world's own hooks, so the spacing hardly matters.
-    s += "\tif a.awaitLoad and a.lastTry ~= nil and " + g + ".Now() - a.lastTry >= 3 then\n";
+    s += "\tif a.awaitLoad and not a.keyLoad and a.lastTry ~= nil and " + g + ".Now() - a.lastTry >= 3 then\n";
     s += "\t\t" + g + ".AutoTryLoad(source or \"heartbeat\")\n";
     s += "\tend\n";
     s += "end\n";
@@ -10266,9 +10267,16 @@ std::string state_lua(const std::string& g) {
     //   lua CODE             anything else
     //   until NAME T         wait up to T seconds (600) for Moonshine.AutoFlag(NAME), which
     //                        a lua step's own timers raise when their work is done
-    //   rebaseline T         ask the runner to write the baseline back over the saves
+    //   rebaseline T [FROM]  ask the runner to write the baseline back over the saves
     //                        ("BRIDGE auto rebaseline N"; it answers with F9) and wait up
-    //                        to T seconds (120) for the answer; a `load` follows
+    //                        to T seconds (120) for the answer; a `reload` follows. FROM
+    //                        names a kept save (QUEST/BEAT, below) to write back instead
+    //   keep QUEST BEAT      save by resting, then ask the runner to keep that save as
+    //                        saves_backup/QUEST/BEAT.whs with the hour, Henry's spot and
+    //                        the quest's flags on its index line (verification-plan.md A4)
+    //   reload               the newest save loaded from inside a world: the pause menu
+    //                        walked by the runner's keys (kReloadKeys), then the next step
+    //                        when the world's hooks fire again; a `waitloaded` follows
     //   quit                 System.Quit()
     s += "function " + g + ".AutoStep(step)\n";
     s += "\tlocal name = step[1]\n";
@@ -10355,7 +10363,35 @@ std::string state_lua(const std::string& g) {
     s += "\t\ta.untilFlag = \"rebaselined\"\n";
     s += "\t\ta.untilWaited = 0\n";
     s += "\t\ta.untilTimeout = tonumber(step[2]) or 120\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE auto rebaseline \" .. a.rebaselines)\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE auto rebaseline \" .. a.rebaselines .. (step[3] ~= nil and (\" from \" .. tostring(step[3])) or \"\"))\n";
+    s += "\telseif name == \"keep\" then\n";
+    // The save first, the line after it has had time to land, since the runner takes the
+    // newest save written in the half minute before the line.
+    s += "\t\tlocal quest, beat = tostring(step[2]), tostring(step[3])\n";
+    s += "\t\t" + g + ".AutoCall(\"Game.SaveGameViaResting for \" .. quest .. \"/\" .. beat, function() return Game.SaveGameViaResting() end)\n";
+    s += "\t\tpcall(function() Script.SetTimer(" + std::to_string(kKeepSaveMs) + ", function()\n";
+    s += "\t\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\t\tlocal p = me and me:GetWorldPos() or { x = 0, y = 0, z = 0 }\n";
+    s += "\t\t\tlocal f = (" + g + ".state and " + g + ".state.quests and " + g + ".state.quests[quest]) or {}\n";
+    s += "\t\t\t" + g + ".Log(string.format(\"BRIDGE auto keep %s/%s : hour %.2f henry %.1f,%.1f,%.1f accepted=%s handed=%s done=%s flags=%s\",\n";
+    s += "\t\t\t\tquest, beat, " + g + ".HourOfDay() or -1, p.x, p.y, p.z, tostring(f.accepted == true), tostring(f.handed == true), tostring(f.done == true), " + g + ".QuestFlagLetters(f, quest)))\n";
+    s += "\t\t\t" + g + ".AutoNext()\n";
+    s += "\t\tend) end)\n";
+    s += "\telseif name == \"reload\" then\n";
+    // Said first, since the runner takes "reload asked" as the moment to start its
+    // nudges again once the new world's OnLoad shows. The keys are queued at once; the
+    // key server's waits space them, which is what a paused game needs (its own timers,
+    // and so this script's, stop while the menu is up). QuickLoad is not tried
+    // meanwhile (keyLoad), and the world's hooks firing again take the step on.
+    s += "\t\tlocal a = " + g + ".auto\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE auto reload asked from a loaded world\")\n";
+    s += "\t\tfor key, wait in string.gmatch(\"" + std::string(kReloadKeys) + "\", \"(%a+) (%d+)\") do\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE auto key \" .. key .. \" after \" .. wait)\n";
+    s += "\t\tend\n";
+    s += "\t\ta.awaitLoad = true\n";
+    s += "\t\ta.keyLoad = true\n";
+    s += "\t\ta.loadTries = 0\n";
+    s += "\t\ta.lastTry = " + g + ".Now()\n";
     s += "\telseif name == \"quit\" then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE auto quitting\")\n";
     s += "\t\t" + g + ".AutoCall(\"System.Quit\", function() return System.Quit() end)\n";
