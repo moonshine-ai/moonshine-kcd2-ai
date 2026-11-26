@@ -1272,9 +1272,14 @@ function Engine.reset()
     Moonshine.marks = {}
     Moonshine.lastMark = nil
     Moonshine.placePins = {}
+    Moonshine.stageHold = {}
     -- A session's memo of who has been dressed: each case is its own session (a case that
     -- lets the watch run long with a holder loaded would otherwise dress him for the next).
     Moonshine.dressed = {}
+    -- A carry's grace to the street watch and the yard's cut, which a case that ran a
+    -- carry (/stage, fast_travel) leaves standing against the next case's clock.
+    Moonshine.followGraceAt = nil
+    if Moonshine.black then Moonshine.Black(false, "harness reset") end
     Engine.arrive()
 end
 

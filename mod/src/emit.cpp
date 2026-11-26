@@ -12645,6 +12645,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t{ \"/mark\", \"mark\", \"/mark [label] -- Henry's spot, facing, camera, ground and the souls near him, in the log, to be copied into a quest's fields\" },\n";
     s += "\t{ \"/frame\", \"frame\", \"/frame [soul ...] -- which of these souls (or the nearest) the camera has in frame, and where\" },\n";
     s += "\t{ \"/place\", \"place\", \"/place <soul|henry> [mark] [facing] -- set a soul (or Henry) down on a /mark's spot, or Henry's, turned to Henry (or the mark's way), and hold him there; /place <soul> off lets go\" },\n";
+    s += "\t{ \"/stage\", \"stage\", \"/stage <quest> [reset|fight] -- run the quest's staged scene from here, as its carry would (a duel's yard: the fade, Henry on the landing, the man on his spot, his men at Henry's back, held short of the fight unless fight is said); reset alone clears it to be set again\" },\n";
     s += "}\n";
     s += "function " + g + ".ConsoleSaid(cmd, ...)\n";
     s += "\tlocal text = \"/\" .. cmd\n";
@@ -12653,6 +12654,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif cmd == \"mark\" then return " + g + ".Mark(words[1] or \"here\") end\n";
     s += "\tif cmd == \"frame\" then return " + g + ".Frame(\"console\", #words > 0 and words or " + g + ".NearNames()) end\n";
     s += "\tif cmd == \"place\" then return " + g + ".Place(words) end\n";
+    s += "\tif cmd == \"stage\" then return " + g + ".Stage(words) end\n";
     s += "\tif not " + g + ".AutoLoaded() then\n";
     s += "\t\t" + g + ".Log(\"[Moonshine] \" .. text .. \" is answered once a save is loaded\")\n";
     s += "\t\treturn\n";
@@ -12725,7 +12727,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\treturn deg, words[i]\n";
     s += "end\n";
     s += "\n";
-    // The frame check (emit.hpp kFrameAgainMs): for each soul named, where its head falls
+    // The frame check (emit.hpp kFrameWatch*): for each soul named, where its head falls
     // in the camera's picture. Three answers a soul: in frame at x%,y% of the screen (from
     // System.ProjectToScreen's 800x600 canvas, said in hundredths), out of
     // frame (System.IsPointVisible, the frustum), or hidden (System.RayTraceCheck from the
@@ -12733,7 +12735,10 @@ std::string emit_conversation_lua(const std::string& modid,
     // entity for. One log line, "BRIDGE frame <label>: cam at X,Y,Z looking <compass> ...",
     // read by the judge and by anyone reading the log; the HUD gets a short form when the
     // console asked. Returns the line.
-    s += g + ".frameAgainMs = " + std::to_string(kFrameAgainMs) + "\n";
+    s += g + ".frameWatchTickMs = " + std::to_string(kFrameWatchTickMs) + "\n";
+    s += g + ".frameWatchMaxMs = " + std::to_string(kFrameWatchMaxMs) + "\n";
+    s += g + ".frameCutMetres = " + health_text(kFrameCutMetres) + "\n";
+    s += g + ".frameCutDegrees = " + health_text(kFrameCutDegrees) + "\n";
     s += "function " + g + ".Frame(label, names)\n";
     s += "\tlocal cam, dir = nil, nil\n";
     s += "\tpcall(function() cam = System.GetViewCameraPos(); dir = System.GetViewCameraDir() end)\n";
@@ -12793,6 +12798,43 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".Hud(\"camera looking \" .. facing .. \" -- \" .. table.concat(short, \"; \"), 6)\n";
     s += "\tend\n";
     s += "\treturn line\n";
+    s += "end\n";
+    s += "\n";
+    // The camera watched through a staged dialogue (emit.hpp kFrameWatch*): read every tick
+    // while the dialogue is up, and the frame line logged again at each cut, labelled
+    // "<label> cut N"; the count said when the dialogue is over. One watch at a time per
+    // label (frameWatches), so a second call with the same label starts over.
+    s += g + ".frameWatches = {}\n";
+    s += "function " + g + ".FrameWatch(label, names, maxMs)\n";
+    s += "\tlocal cam, dir = nil, nil\n";
+    s += "\tpcall(function() cam = System.GetViewCameraPos(); dir = System.GetViewCameraDir() end)\n";
+    s += "\tif cam == nil or dir == nil then return end\n";
+    s += "\tlocal seq = ((" + g + ".frameWatches[label] or {}).seq or 0) + 1\n";
+    s += "\tlocal w = { seq = seq, since = " + g + ".Now(), cuts = 0, cam = cam, dir = dir, maxMs = maxMs or " + g + ".frameWatchMaxMs }\n";
+    s += "\t" + g + ".frameWatches[label] = w\n";
+    s += "\tlocal function tick()\n";
+    s += "\t\tif (" + g + ".frameWatches[label] or {}).seq ~= seq then return end\n";
+    s += "\t\tif not " + g + ".InDialog() or (" + g + ".Now() - w.since) * 1000 >= w.maxMs then\n";
+    s += "\t\t\t" + g + ".frameWatches[label] = nil\n";
+    s += "\t\t\t" + g + ".Log(string.format(\"BRIDGE frame %s: watched %.0fs, %d cuts\", tostring(label), " + g + ".Now() - w.since, w.cuts))\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal c, d = nil, nil\n";
+    s += "\t\tpcall(function() c = System.GetViewCameraPos(); d = System.GetViewCameraDir() end)\n";
+    s += "\t\tif c ~= nil and d ~= nil then\n";
+    s += "\t\t\tlocal moved = math.sqrt((c.x - w.cam.x) ^ 2 + (c.y - w.cam.y) ^ 2 + (c.z - w.cam.z) ^ 2)\n";
+    s += "\t\t\tlocal dot = d.x * w.dir.x + d.y * w.dir.y + d.z * w.dir.z\n";
+    s += "\t\t\tif dot > 1 then dot = 1 elseif dot < -1 then dot = -1 end\n";
+    s += "\t\t\tlocal turned = math.deg(math.acos(dot))\n";
+    s += "\t\t\tif moved > " + g + ".frameCutMetres or turned > " + g + ".frameCutDegrees then\n";
+    s += "\t\t\t\tw.cuts = w.cuts + 1\n";
+    s += "\t\t\t\tw.cam, w.dir = c, d\n";
+    s += "\t\t\t\tpcall(" + g + ".Frame, tostring(label) .. \" cut \" .. w.cuts, names)\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Script.SetTimer(" + g + ".frameWatchTickMs, tick) end)\n";
+    s += "\tend\n";
+    s += "\tpcall(function() Script.SetTimer(" + g + ".frameWatchTickMs, tick) end)\n";
     s += "end\n";
     s += "\n";
     // The souls within kMarkRadiusMetres of Henry, nearest first: entity name, the mod's name
@@ -13014,6 +13056,123 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\treturn said(string.format(\"%s%s on %s at %.1f,%.1f,%.1f facing %s (%s), held for %ds%s\", name,\n";
     s += "\t\tsoulWho ~= nil and (\" (\" .. soulWho .. \")\") or \"\", label, mark.x, mark.y, mark.z, way,\n";
     s += "\t\tfacing and \"the mark's way\" or \"Henry\", " + g + ".placePinMaxMs / 1000, ok and \"\" or \", SetWorldPos raised\"))\n";
+    s += "end\n";
+    s += "\n";
+    // /stage <quest> [reset] (verification-plan.md A5): the quest's staged scene run from
+    // here, with nothing of the road before it -- no giver, no directive, no save: the carry
+    // itself (FastTravelGo), which for a duel is the fade, Henry on the landing, the man on
+    // his spot with his say to come and his men at Henry's back, and for a follow the holder
+    // set down at the gate. A duel already sprung is cleared first (StageReset: the made men
+    // taken away, the store's sprung/loosed/cowed and the pins let go, the screen lit), so a
+    // scene is set and set again from one spot while its positions are worked out through
+    // /mark, /place and /frame; "reset" alone only clears. The quest is named by id, or by a
+    // word of its title, any case; more than one match is listed. Log lines begin
+    // "BRIDGE stage <id>", and the scene's own lines follow as they would from the road.
+    s += g + ".stageAcceptMs = " + std::to_string(kStageAcceptMs) + "\n";
+    s += g + ".stageHold = {}\n";
+    s += "function " + g + ".QuestOf(word)\n";
+    s += "\tif word == nil then return nil, \"which quest? an id, or a word of its title\" end\n";
+    s += "\tif " + g + ".quests[word] ~= nil then return word end\n";
+    s += "\tlocal want, found = string.lower(string.gsub(word, \"_\", \" \")), {}\n";
+    s += "\tfor id, q in pairs(" + g + ".quests) do\n";
+    s += "\t\tif string.find(string.lower(q.name or \"\"), want, 1, true) then found[#found + 1] = id end\n";
+    s += "\tend\n";
+    s += "\ttable.sort(found)\n";
+    s += "\tif #found == 1 then return found[1] end\n";
+    s += "\tif #found == 0 then return nil, \"no quest called \" .. word .. \" (an id, or a word of the title)\" end\n";
+    s += "\tlocal names = {}\n";
+    s += "\tfor _, id in ipairs(found) do names[#names + 1] = (" + g + ".quests[id].name or id) .. \" (\" .. id .. \")\" end\n";
+    s += "\treturn nil, #found .. \" quests have \" .. word .. \" in the title: \" .. table.concat(names, \", \")\n";
+    s += "end\n";
+    s += "function " + g + ".StageReset(id, q)\n";
+    s += "\tlocal f = " + g + ".state.quests[id]\n";
+    s += "\tlocal taken = 0\n";
+    s += "\tif f ~= nil then\n";
+    s += "\t\tfor _, name in ipairs(f.spawned or {}) do\n";
+    s += "\t\t\tpcall(function()\n";
+    s += "\t\t\t\tlocal e = System.GetEntityByName(name)\n";
+    s += "\t\t\t\tif e ~= nil then System.RemoveEntity(e.id); taken = taken + 1 end\n";
+    s += "\t\t\tend)\n";
+    s += "\t\tend\n";
+    s += "\t\tf.ambushed = nil; f.loosed = nil; f.cowed = nil; f.spawned = nil\n";
+    s += "\tend\n";
+    s += "\t" + g + ".duelPin[id] = nil\n";
+    s += "\t" + g + ".duelIds[id] = nil\n";
+    s += "\t" + g + ".duelMade[id] = nil\n";
+    s += "\t" + g + ".duelMadeAt[id] = nil\n";
+    s += "\t" + g + ".duelLandedAt[id] = nil\n";
+    s += "\t" + g + ".duelStood[id] = nil\n";
+    s += "\t" + g + ".stageHold[id] = nil\n";
+    s += "\tif " + g + ".black then " + g + ".Black(false, \"the stage reset\") end\n";
+    s += "\t" + g + ".Log(string.format(\"BRIDGE stage %s reset: %d made men taken away, the scene cleared to be set again\", id, taken))\n";
+    s += "\treturn taken\n";
+    s += "end\n";
+    s += "function " + g + ".Stage(words)\n";
+    s += "\tlocal function said(line)\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE stage \" .. line)\n";
+    s += "\t\t" + g + ".Hud(\"stage: \" .. line, 6)\n";
+    s += "\t\treturn \"BRIDGE stage \" .. line\n";
+    s += "\tend\n";
+    s += "\tlocal id, why = " + g + ".QuestOf(words[1])\n";
+    s += "\tif id == nil then return said(tostring(why)) end\n";
+    s += "\tlocal q = " + g + ".quests[id]\n";
+    s += "\tif words[2] == \"reset\" then\n";
+    s += "\t\tlocal taken = " + g + ".StageReset(id, q)\n";
+    s += "\t\treturn said(string.format(\"%s (%s) reset, %d made men taken away\", id, q.name or \"\", taken))\n";
+    s += "\tend\n";
+    s += "\tlocal fight = words[2] == \"fight\" or words[3] == \"fight\"\n";
+    s += "\tif q.fastTravel == nil then return said(id .. \" (\" .. (q.name or \"\") .. \") has no staged scene: nothing carries Henry anywhere in it\") end\n";
+    s += "\tif " + g + ".Player() == nil then return said(\"no Henry to carry; is a save loaded?\") end\n";
+    s += "\tlocal f = " + g + ".state.quests[id] or {}\n";
+    s += "\tlocal cleared = \"\"\n";
+    s += "\tif q.kind == \"duel\" and f.ambushed then\n";
+    s += "\t\tlocal taken = " + g + ".StageReset(id, q)\n";
+    s += "\t\tcleared = string.format(\", the sprung scene cleared first (%d men taken away)\", taken)\n";
+    s += "\tend\n";
+    s += "\tlocal ft = q.fastTravel\n";
+    // The graph's half of the scene (a duel's forced say, a follow's street) runs only
+    // with the quest on in the game's own book, so one not yet accepted is accepted here
+    // first, as the giver's row would (QuestCommand accept: the store, the token the graph
+    // starts on), and the carry follows once the graph has had a tick to take the token
+    // (wl1, 25 Nov 2026: staged unaccepted, the man was set down and his say asked for,
+    // and the cut ran to its limit with no dialogue).
+    // A scene in a chain (q.after, q.openOn) has its graph gated on the link's token
+    // (linkOpened) and a duel its quest set Active by the door's (doorAccepted), both of
+    // which the road before would have given: given here with the accept, and the store
+    // told, so the graph's half runs as it would from the road.
+    s += "\tlocal accepted = \"\"\n";
+    s += "\tif not f.accepted then\n";
+    s += "\t\tlocal given = {}\n";
+    s += "\t\tif q.linkOpen ~= nil and not f.linkOpened then\n";
+    s += "\t\t\tpcall(" + g + ".StateQuest, id, \"linkopen\")\n";
+    s += "\t\t\t" + g + ".Token(q, q.linkOpen)\n";
+    s += "\t\t\tgiven[#given + 1] = \"the link opened\"\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".QuestCommand(id, \"accept\")\n";
+    s += "\t\tif q.doorAccept ~= nil then\n";
+    s += "\t\t\tpcall(" + g + ".StateQuest, id, \"door\")\n";
+    s += "\t\t\t" + g + ".Token(q, q.doorAccept)\n";
+    s += "\t\t\tgiven[#given + 1] = \"the door's token\"\n";
+    s += "\t\tend\n";
+    s += "\t\taccepted = \"; accepted first, since the graph's scene needs the quest on\" .. (#given > 0 and (\", with \" .. table.concat(given, \" and \")) or \"\")\n";
+    s += "\tend\n";
+    // Held short of the fight unless "fight" is said (DuelLoose): the scene is for looking
+    // at, and Henry is not to die of it.
+    s += "\t" + g + ".stageHold[id] = (q.kind == \"duel\" and not fight) or nil\n";
+    s += "\tlocal line = said(string.format(\"%s (%s): the %s's carry run from here to %.1f,%.1f,%.1f%s%s%s\", id, q.name or \"\", q.kind, ft.x, ft.y, ft.z, cleared, accepted,\n";
+    s += "\t\t" + g + ".stageHold[id] and \"; held short of the fight (say fight to let it go)\" or \"\"))\n";
+    s += "\tlocal function carry()\n";
+    // With the scene's hours waited for (fast_travel_wait's road): outside them the clock
+    // is wound on to their start, since a scene written for the dark is staged in it.
+    s += "\t\tlocal ok, err = pcall(" + g + ".FastTravelGo, id, q, true)\n";
+    s += "\t\tif not ok then said(id .. \": the carry raised \" .. tostring(err)) end\n";
+    s += "\tend\n";
+    s += "\tif accepted ~= \"\" then\n";
+    s += "\t\tpcall(function() Script.SetTimer(" + g + ".stageAcceptMs, carry) end)\n";
+    s += "\telse\n";
+    s += "\t\tcarry()\n";
+    s += "\tend\n";
+    s += "\treturn line\n";
     s += "end\n";
     s += "\n";
     // Henry put beside a soul, or at one of the soul's routine spots when the soul is not
@@ -13582,12 +13741,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".Log(string.format(\"BRIDGE quest %s duel: %s pinned to his spot %d times over %.0fs, the furthest %.1fm off; let go (%s)\",\n";
     s += "\t\t\tid, tostring(q.target), pin.n, now - pin.since, pin.far, how))\n";
     // The picture, once his say has the screen: the man and his men through the camera,
-    // now and again when it has cut to Henry (emit.hpp kFrameAgainMs).
+    // now and at each cut while the say runs (FrameWatch; emit.hpp kFrameWatch*).
     s += "\t\tif how == \"his say has him\" then\n";
     s += "\t\t\tlocal cast = { q.target }\n";
     s += "\t\t\tfor _, name in ipairs(f.spawned or {}) do cast[#cast + 1] = name end\n";
     s += "\t\t\tpcall(" + g + ".Frame, \"duel say \" .. id, cast)\n";
-    s += "\t\t\tpcall(function() Script.SetTimer(" + g + ".frameAgainMs, function() pcall(" + g + ".Frame, \"duel say \" .. id .. \" again\", cast) end) end)\n";
+    s += "\t\t\tpcall(" + g + ".FrameWatch, \"duel say \" .. id, cast)\n";
     s += "\t\tend\n";
     s += "\tend\n";
     s += "\tif why ~= nil then\n";
@@ -13763,6 +13922,15 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal f = " + g + ".state.quests[id] or {}\n";
     s += "\tif f.loosed then return end\n";
     s += "\tif f.done or f.cowed then return end\n";
+    // A scene staged from the console is held short of the fight unless asked for (Stage;
+    // wl1 25 Nov 2026: the staged duel's men and the man killed Henry while the frame was
+    // being read): the men are taken away here, the sprung token is not given, so the
+    // graph's brawl does not start, and the scene is cleared to be set again.
+    s += "\tif " + g + ".stageHold[id] then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE stage \" .. id .. \": the say is over and the scene is held short of the fight (\" .. tostring(why) .. \"); the men taken away. /stage \" .. id .. \" fight to let it go\")\n";
+    s += "\t\t" + g + ".StageReset(id, q)\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
     s += "\t" + g + ".DuelMake(id, q, me)\n";
     s += "\tf = " + g + ".state.quests[id] or f\n";
     s += "\tlocal names = f.spawned or {}\n";

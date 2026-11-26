@@ -1049,11 +1049,17 @@ constexpr int kDuelPinMaxMs = 45000;
 // every participant's head is projected through the camera and the log says who is in
 // the picture, who is out of its frame and who is behind something, with the camera's
 // bearing as a compass word. Read once when the dialogue has been seen open (the duel's
-// pin letting go) and again kFrameAgainMs later, since the camera cuts between the
-// speakers and the second shot is Henry's, which is where the men must be seen at his
-// back. The eye height is kFollowEyeMetres. The duel's rounds of 21-25 Nov were all about
-// what this line says, and none of them could read it.
-constexpr int kFrameAgainMs = 4000;
+// pin letting go), and then the camera is watched every kFrameWatchTickMs for as long as
+// the dialogue is up (kFrameWatchMaxMs at most) and read again at each cut -- a move of
+// more than kFrameCutMetres or a turn of more than kFrameCutDegrees -- since the shots
+// alternate between the speakers and the one over Henry's shoulder is where his men must
+// be seen at his back (the staged say of 25 Nov ran 14 s on one shot; a reading at a fixed
+// delay saw the same picture twice). The eye height is kFollowEyeMetres. The duel's
+// rounds of 21-25 Nov were all about what this line says, and none of them could read it.
+constexpr int kFrameWatchTickMs = 500;
+constexpr int kFrameWatchMaxMs = 60000;
+constexpr double kFrameCutMetres = 0.3;
+constexpr double kFrameCutDegrees = 10.0;
 // /mark <label> at the game's console (verification-plan.md A5): Henry's spot and facing,
 // the camera, indoors or not, the ground, the hour and the souls within kMarkRadiusMetres
 // (the nearest kMarkNearCount), in one log line to be copied into a quest's fields, so a
@@ -1065,6 +1071,10 @@ constexpr int kMarkNearCount = 5;
 // holds its man (kDuelPinTickMs, kDuelPinMetres) for kPlacePinMaxMs or until /place <soul>
 // off, so a staging can be looked at through /frame before any field is written.
 constexpr int kPlacePinMaxMs = 180000;
+// /stage <quest>: a quest not yet accepted is accepted first, and the carry waits this long
+// for the graph to take the accept token and start the quest, since its forced dialogue
+// runs only with the quest on in the game's book.
+constexpr int kStageAcceptMs = 1500;
 // Henry's look, for a holder whose first excuse is cut to it (npcdb.hpp has_look; bugs.txt
 // 22 Nov 2026). Armour is the quest graph's to read -- I_Soul::CheckEquipment over the five
 // slots the game's own players_appearance_scan.xml asks after (body_chainmail, body_plate,

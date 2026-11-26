@@ -3408,8 +3408,8 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"] ~= nil and E.commands["/disable"] ~= nil, "and the two switches")
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
-    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil, "and the three the mod answers itself")
-    check(M.ConsoleRegister() == 8 and E.find("BRIDGE console registered 8 of 8 commands"), "registering again says so")
+    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil, "and the four the mod answers itself")
+    check(M.ConsoleRegister() == 9 and E.find("BRIDGE console registered 9 of 9 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3605,6 +3605,101 @@ case("Console: /place sets a soul down on a mark, holds him there, and lets go",
     man.pos = nil; woman.pos = nil
 end)
 
+-- /stage (verification-plan.md A5): a quest's staged scene run from the console, with no
+-- giver or directive before it -- the duel's carry as it would go from the road -- and run
+-- again from a sprung scene, which is cleared first; a quest by a word of its title.
+case("Console: /stage runs the duel's carry from here, and again after clearing the sprung scene", function(E, M, check)
+    E.appUp = false
+    local id, q = byName(M, "Under the Light of the Moon")
+    check(q ~= nil and q.kind == "duel" and q.fastTravel ~= nil, "Under the Light of the Moon is the duel with a yard")
+    if q == nil then return end
+    local ft, spot = q.fastTravel, q.fastTravel.holder
+    local man = E.soul(q.giver, { pos = { x = ft.x + 150, y = ft.y, z = ft.z } })
+    player:SetWorldPos({ x = 100, y = 100, z = 0 })
+    E.interior = false
+    -- Inside the scene's hours (21 to 24), so the carry winds no clock and lands at once;
+    -- outside them /stage waits for them as fast_travel_wait does.
+    E.hour = 22
+    local mark = E.mark()
+    E.console("/stage nosuchquest")
+    check(E.find("BRIDGE stage no quest called nosuchquest", mark), "an unknown quest is said")
+    E.console("/stage the")
+    check(E.find("quests have the in the title:", mark), "a word many titles have lists them")
+    mark = E.mark()
+    check(M.state.quests[id] == nil or not M.state.quests[id].accepted, "not yet accepted")
+    E.console("/stage light_of_the_moon")
+    check(E.find("BRIDGE stage " .. id .. " (Under the Light of the Moon): the duel's carry run from here to", mark), "the quest by a word of its title, the carry run: " .. tostring(E.lines[#E.lines]))
+    check(E.find("accepted first, since the graph's scene needs the quest on, with the link opened and the door's token", mark), "accepted first, with the chain's tokens, said: " .. tostring(E.lines[#E.lines]))
+    check(M.Count(player, q.linkOpen) == 1 and M.Count(player, q.doorAccept) == 1, "the link's and the door's tokens for the graph")
+    check(M.state.quests[id].linkOpened == true and M.state.quests[id].door == true, "and the store told of both")
+    check(M.state.quests[id].accepted == true and E.find("BRIDGE quest " .. id .. " accept -- Under the Light of the Moon", mark), "the accept through the quest command, as the giver's row would")
+    check(not E.find("BRIDGE screen black", mark), "the carry waits for the graph to take the token")
+    E.advance(M.stageAcceptMs + 100)
+    check(E.find("BRIDGE screen black (the carry to the yard)", mark), "then the fade")
+    E.advance(1100)
+    local pp = player:GetWorldPos()
+    check(math.abs(pp.x - ft.x) < 0.01 and math.abs(pp.y - ft.y) < 0.01, "Henry on the landing")
+    check(E.hour == 22, "the clock untouched inside the scene's hours")
+    local tp = man:GetWorldPos()
+    check(math.abs(tp.x - spot.x) < 0.01 and math.abs(tp.y - spot.y) < 0.01, "the man on his spot")
+    local f = M.state.quests[id]
+    check(f ~= nil and f.ambushed == true and #(f.spawned or {}) == 2, "sprung, two men made")
+    check(System.GetEntityByName(f.spawned[1]) ~= nil, "the men in the world")
+    local firstMen = { f.spawned[1], f.spawned[2] }
+    check(M.stageHold[id] == true and string.find(E.lines[#E.lines] or "", "", 1, true) ~= nil and E.find("held short of the fight (say fight to let it go)", mark), "held short of the fight by default, said")
+    -- The say over (the taunt's end): the men are taken away rather than loosed, and the
+    -- scene cleared.
+    mark = E.mark()
+    M.DuelTaunted(id)
+    f = M.state.quests[id]
+    check(not f.loosed and f.ambushed == nil and f.spawned == nil, "not loosed: the scene cleared instead")
+    check(E.find("BRIDGE stage " .. id .. ": the say is over and the scene is held short of the fight", mark) and E.find("BRIDGE stage " .. id .. " reset: 2 made men taken away", mark), "and said")
+    check(System.GetEntityByName(firstMen[1]) == nil and M.Count(player, q.sprungToken) == 0, "the men gone, no sprung token for the graph's brawl")
+    -- Staged again with the fight let go: the loosing runs as the road's would.
+    man:SetWorldPos({ x = ft.x + 150, y = ft.y, z = ft.z })
+    mark = E.mark()
+    E.console("/stage " .. id .. " fight")
+    check(M.stageHold[id] == nil and not E.find("held short", mark), "fight asked: not held")
+    E.advance(1100)
+    f = M.state.quests[id]
+    check(f.ambushed == true and #(f.spawned or {}) == 2, "sprung again")
+    firstMen = { f.spawned[1], f.spawned[2] }
+    mark = E.mark()
+    M.DuelTaunted(id)
+    f = M.state.quests[id]
+    check(f.loosed == true and E.find("duel: loosed on the taunt with 2 made", mark), "loosed on the taunt, as from the road")
+    -- Again: the sprung scene cleared first, the men taken away, then set once more.
+    man:SetWorldPos({ x = ft.x + 150, y = ft.y, z = ft.z })
+    mark = E.mark()
+    E.console("/stage " .. id)
+    check(E.find("the sprung scene cleared first (2 men taken away)", mark) and not E.find("accepted first", mark), "cleared first, said; accepted already")
+    check(E.find("BRIDGE stage " .. id .. " reset: 2 made men taken away", mark), "the reset's own line")
+    check(System.GetEntityByName(firstMen[1]) == nil and System.GetEntityByName(firstMen[2]) == nil, "the first men gone from the world")
+    check(not E.find("duel already sprung", mark), "not refused as sprung")
+    E.advance(1100)
+    f = M.state.quests[id]
+    tp = man:GetWorldPos()
+    check(f.ambushed == true and #(f.spawned or {}) == 2 and math.abs(tp.x - spot.x) < 0.01, "sprung again, the man on his spot, two men made anew")
+    -- Reset alone.
+    mark = E.mark()
+    E.console("/stage moon reset")
+    check(E.find("BRIDGE stage " .. id .. " (Under the Light of the Moon) reset, 2 made men taken away", mark), "reset alone clears it")
+    f = M.state.quests[id]
+    check(f.ambushed == nil and f.spawned == nil and M.duelPin[id] == nil, "the store's scene flags and the pin gone")
+    check(M.black == false, "the screen lit")
+    -- A quest with nothing staged.
+    local plainId = nil
+    for pid, pq in pairs(M.quests) do if pq.fastTravel == nil then plainId = pid break end end
+    if plainId ~= nil then
+        mark = E.mark()
+        E.console("/stage " .. plainId)
+        check(E.find("has no staged scene", mark), "a quest with no carry says so")
+    end
+    check(not E.find("BRIDGE console line", 0), "nothing went to the app")
+    E.appUp = true
+    man.pos = nil
+end)
+
 -- Hot reload (verification-plan.md A1): the emitted file loaded a second time into a game
 -- that has it, from a loose copy, replaces the functions and the constants and keeps the
 -- state -- the store, the hook count, whoever the duel has made -- and does not install
@@ -3629,7 +3724,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 8 of 8 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 9 of 9 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 
@@ -6087,7 +6182,7 @@ case("Duel: the carry is to the fight -- no clock wound, the man set down facing
         for _, name in ipairs(f.spawned or {}) do
             check(string.find(frameLine, name .. " ", 1, true), "and " .. name)
         end
-        check(not E.find("BRIDGE frame duel say " .. id .. " again:", holdMark), "the second reading waits for the cut")
+        check(not E.find("BRIDGE frame duel say " .. id .. " cut", holdMark), "no second reading until the camera cuts")
         -- The men held through the say as well.
         menHeld("during the say")
         -- His say up is the cut's end: the screen lit.
@@ -6099,10 +6194,21 @@ case("Duel: the carry is to the fight -- no clock wound, the man set down facing
         check(math.abs(tp.x - spot.x) < 0.01 and math.abs(tp.y - spot.y) < 0.01, "held on his spot through the say as well")
         check(E.find("duel: say playing", holdMark) and E.find("read 120.0m from his spot and put back", holdMark), "and where he reads said each tick of it")
         check(not E.find("say never came", holdMark), "the say not counted down while it plays")
-        -- The second reading, kFrameAgainMs after the first.
-        E.advance(M.frameAgainMs)
-        check(E.find("BRIDGE frame duel say " .. id .. " again:", holdMark), "the frame read again once the camera has cut")
+        -- The camera watched through the say: nothing while it holds, a reading at each
+        -- cut (a move or a turn), and the count when the say is over.
+        E.advance(M.frameWatchTickMs * 3)
+        check(not E.find("BRIDGE frame duel say " .. id .. " cut", holdMark), "the camera holding, no second reading")
+        E.camera = { pos = { x = spot.x + 2, y = spot.y + 2, z = spot.z + 1.6 }, dir = { x = -0.707, y = -0.707, z = 0 } }
+        E.advance(M.frameWatchTickMs + 50)
+        check(E.find("BRIDGE frame duel say " .. id .. " cut 1:", holdMark), "the frame read again at the cut")
+        E.advance(M.frameWatchTickMs * 2)
+        check(not E.find("BRIDGE frame duel say " .. id .. " cut 2:", holdMark), "and not again while the new shot holds")
+        E.camera = nil
+        E.advance(400)
         E.dialog.open = false
+        E.advance(M.frameWatchTickMs + 50)
+        check(E.find("BRIDGE frame duel say " .. id .. ": watched ", holdMark) and (E.find("s, 1 cuts", holdMark) or E.find("s, 2 cuts", holdMark)),
+              "the watch ends with the say, the cuts counted (the camera's return may be seen before the close)")
         man:SetWorldPos({ x = spot.x, y = spot.y, z = spot.z })
         local looseMark = E.mark()
         M.DuelTaunted(id)
