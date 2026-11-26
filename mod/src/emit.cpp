@@ -2636,6 +2636,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(4) + "<State Name=\"watching\" TypeT=\"bool\">\r\n";
             s += t(5) + "<Edge From=\"" + on_active + "\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"ambushed.OnAcquire\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<ObjectProperties Name=\"playerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
             s += t(5) + "<Asset Name=\"I_Soul\" Alias=\"player\" />\r\n";
@@ -2670,6 +2672,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
                 s += t(5) + "<Edge From=\"ambushed.OnAcquire\" To=\"SetTrue\" />\r\n";
                 s += t(5) + "<Edge From=\"sprung.OnAcquire\" To=\"SetFalse\" />\r\n";
                 s += t(5) + "<Edge From=\"targetDeath.OnDeath\" To=\"SetFalse\" />\r\n";
+                for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+                s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
                 s += t(4) + "</State>\r\n";
                 s += t(4) + "<Function Name=\"sprungClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                             "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -2687,6 +2691,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
                 s += t(5) + "<Edge From=\"" + sprung_port + "\" To=\"SetTrue\" />\r\n";
                 s += t(5) + "<Edge From=\"cowed.OnAcquire\" To=\"SetFalse\" />\r\n";
                 s += t(5) + "<Edge From=\"targetDeath.OnDeath\" To=\"SetFalse\" />\r\n";
+                for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+                s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
                 s += t(4) + "</State>\r\n";
                 s += t(4) + "<Function Name=\"cowedClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                             "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -2978,6 +2984,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(4) + "<State Name=\"watching\" TypeT=\"bool\">\r\n";
             s += t(5) + "<Edge From=\"" + on_active + "\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"ambushed.OnAcquire\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<ObjectProperties Name=\"playerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
             s += t(5) + "<Asset Name=\"I_Soul\" Alias=\"player\" />\r\n";
@@ -3101,6 +3109,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(5) + "<Edge From=\"" + on_active + "\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"caught.OnAcquire\" To=\"SetFalse\" />\r\n";
             s += t(5) + "<Edge From=\"holder.handover\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<Function Name=\"caughtClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                         "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -3138,6 +3148,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(5) + "<Edge From=\"followRest.OnFinished\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"caught.OnAcquire\" To=\"SetFalse\" />\r\n";
             s += t(5) + "<Edge From=\"holder.handover\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<Function Name=\"followClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                         "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -3192,6 +3204,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(5) + "<Edge From=\"holder.handover\" To=\"SetFalse\" />\r\n";
             if (quest.has_bedside()) s += t(5) + "<Edge From=\"holder.denounced\" To=\"SetFalse\" />\r\n";
             if (!quest.log_target_dead.empty()) s += t(5) + "<Edge From=\"targetDeath.OnDeath\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<Function Name=\"markShownClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                         "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -3273,6 +3287,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(4) + "<State Name=\"writing\" TypeT=\"bool\">\r\n";
             s += t(5) + "<Edge From=\"" + on_active + "\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"written.OnAcquire\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<Function Name=\"writtenClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                         "DeclaringType=\"wh::entitymodule\">\r\n";
@@ -3481,6 +3497,8 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
             s += t(4) + "<State Name=\"naming\" TypeT=\"bool\">\r\n";
             s += t(5) + "<Edge From=\"" + on_active + "\" To=\"SetTrue\" />\r\n";
             s += t(5) + "<Edge From=\"named.OnAcquire\" To=\"SetFalse\" />\r\n";
+            for (const std::string& port : on_done) s += t(5) + "<Edge From=\"" + port + "\" To=\"SetFalse\" />\r\n";
+            s += t(5) + "<Edge From=\"questState.OnFailed\" To=\"SetFalse\" />\r\n";
             s += t(4) + "</State>\r\n";
             s += t(4) + "<Function Name=\"tokenClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
                         "DeclaringType=\"wh::entitymodule\">\r\n";
