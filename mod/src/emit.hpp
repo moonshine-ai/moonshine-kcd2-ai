@@ -1060,6 +1060,11 @@ constexpr int kFrameAgainMs = 4000;
 // place is set by standing on it rather than by typing coordinates read off a probe.
 constexpr double kMarkRadiusMetres = 20.0;
 constexpr int kMarkNearCount = 5;
+// /place <soul> [mark] [facing] (verification-plan.md A5): the soul set down on a /mark's
+// spot (or Henry's), turned to Henry or the mark's way, and held there the way the duel
+// holds its man (kDuelPinTickMs, kDuelPinMetres) for kPlacePinMaxMs or until /place <soul>
+// off, so a staging can be looked at through /frame before any field is written.
+constexpr int kPlacePinMaxMs = 180000;
 // Henry's look, for a holder whose first excuse is cut to it (npcdb.hpp has_look; bugs.txt
 // 22 Nov 2026). Armour is the quest graph's to read -- I_Soul::CheckEquipment over the five
 // slots the game's own players_appearance_scan.xml asks after (body_chainmail, body_plate,

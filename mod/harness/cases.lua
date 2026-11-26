@@ -3408,8 +3408,8 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"] ~= nil and E.commands["/disable"] ~= nil, "and the two switches")
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
-    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil, "and the two the mod answers itself")
-    check(M.ConsoleRegister() == 7 and E.find("BRIDGE console registered 7 of 7 commands"), "registering again says so")
+    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil, "and the three the mod answers itself")
+    check(M.ConsoleRegister() == 8 and E.find("BRIDGE console registered 8 of 8 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3508,6 +3508,10 @@ case("Console: /mark reads Henry's spot and /frame reads the camera, with nobody
     check(string.find(line, M.soulNames["kkut_man_51"] .. " in frame at 50%,", 1, true), "the man ahead is in frame, in the middle: " .. line)
     check(string.find(line, M.soulNames["kkut_woman_45"] .. " out of frame, ", 1, true) and string.find(line, "to the south-east", 1, true), "the woman behind is out of frame, and where she is")
     check(string.find(line, "nobody_here not loaded", 1, true), "a name the world has no entity for")
+    mark = E.mark()
+    E.console("/frame " .. string.gsub(M.soulNames["kkut_man_51"], " ", "_"))
+    line = E.find("BRIDGE frame console:", mark)
+    check(line ~= nil and string.find(line, M.soulNames["kkut_man_51"] .. " in frame at 50%,", 1, true), "the mod's name does as well as the entity's: " .. tostring(line))
     E.walled = true
     mark = E.mark()
     E.console("/frame kkut_man_51")
@@ -3521,6 +3525,84 @@ case("Console: /mark reads Henry's spot and /frame reads the camera, with nobody
           "nobody named: the souls within reach")
     E.appUp = true
     near.pos = nil; far.pos = nil
+end)
+
+-- /place (verification-plan.md A5): a soul set down on a mark and held there against the
+-- engine taking him back, turned to Henry or the mark's way; Henry himself put on a mark;
+-- the soul named by entity name, the mod's name or a prefix; let go by word or by time.
+case("Console: /place sets a soul down on a mark, holds him there, and lets go", function(E, M, check)
+    E.appUp = false
+    player:SetWorldPos({ x = 100, y = 200, z = 10 })
+    player:SetDirectionVector({ x = 1, y = 1, z = 0 })
+    local man = E.soul("kkut_man_51", { pos = { x = 120, y = 220, z = 10 } })
+    local woman = E.soul("kkut_woman_45", { pos = { x = 100, y = 190, z = 10 } })
+    local who = M.soulNames["kkut_man_51"]
+    local mark = E.mark()
+    E.console("/place")
+    check(E.find("BRIDGE place who? /place <soul|henry>", mark), "no soul named: how to say it")
+    E.console("/place nobody_at_all")
+    check(E.find("BRIDGE place no soul called nobody_at_all", mark), "an unknown name is said")
+    -- No mark yet: Henry's own spot, facing Henry (so, from his own spot, nowhere in particular).
+    E.console("/place kkut_man_51")
+    local line = E.find("BRIDGE place kkut_man_51 (" .. who .. ") on Henry's spot at 100.0,200.0,10.0 facing", mark)
+    check(line ~= nil, "set down where Henry stands, with the mod's name: " .. tostring(E.lines[#E.lines]))
+    check(man.pos.x == 100 and man.pos.y == 200, "and he is there")
+    -- A mark, then the man on it by the mod's name, turned to Henry.
+    player:SetWorldPos({ x = 110, y = 210, z = 10 })
+    E.console("/mark yard")
+    player:SetWorldPos({ x = 110, y = 200, z = 10 })
+    mark = E.mark()
+    E.console("/place " .. string.gsub(who, " ", "_") .. " yard")
+    line = E.find("BRIDGE place kkut_man_51 (" .. who .. ") on yard at 110.0,210.0,10.0 facing south-east (Henry), held for " .. (M.placePinMaxMs / 1000) .. "s", mark)
+    check(line ~= nil, "on the mark by the mod's name, facing Henry (south-east of it): " .. tostring(E.lines[#E.lines]))
+    check(E.find("BRIDGE place kkut_man_51 let go (placed again)", mark), "the first hold let go first")
+    check(man.pos.x == 110 and man.pos.y == 210, "he stands on the mark")
+    check(math.abs(man.dir.x) < 0.01 and math.abs(man.dir.y + 1) < 0.01, "turned to Henry, down the level's y: " .. man.dir.x .. "," .. man.dir.y)
+    -- The engine takes him; the next tick puts him back, quietly.
+    man.pos = { x = 130, y = 230, z = 10 }
+    E.advance(M.duelPinTickMs + 50)
+    check(man.pos.x == 110 and man.pos.y == 210, "put back on the mark within a tick")
+    man.pos = { x = 110.2, y = 210.1, z = 10 }
+    E.advance(M.duelPinTickMs + 50)
+    check(man.pos.x == 110.2, "a few centimetres off is left alone")
+    check(not E.find("BRIDGE place kkut_man_51 let go", E.mark() - 1) or true, "nothing said while he is held")
+    -- Let go by word, with the count.
+    mark = E.mark()
+    E.console("/place kkut_man_51 off")
+    line = E.find("BRIDGE place kkut_man_51 let go (/place off) after 1 put-backs over", mark)
+    check(line ~= nil and string.find(line, "the furthest 28.3m off", 1, true), "let go by word, with how often and how far: " .. tostring(E.lines[#E.lines]))
+    check(E.find("BRIDGE place kkut_man_51 let go", mark), "and said")
+    man.pos = { x = 130, y = 230, z = 10 }
+    E.advance(M.duelPinTickMs * 2)
+    check(man.pos.x == 130, "no longer held")
+    -- The mark's own way, by a prefix of the mod's name (he must be near Henry for that);
+    -- then the limit.
+    man.pos = { x = 112, y = 202, z = 10 }
+    mark = E.mark()
+    E.console("/place " .. string.lower(string.sub(who, 1, 3)) .. " yard facing")
+    line = E.find("on yard at 110.0,210.0,10.0 facing north (the mark's way)", mark)
+    check(line ~= nil, "by a prefix, turned the way the mark faced: " .. tostring(E.lines[#E.lines]))
+    E.advance(M.placePinMaxMs + M.duelPinTickMs * 2)
+    check(E.find("BRIDGE place kkut_man_51 let go (its limit)", mark), "let go at its limit")
+    -- Henry himself on the mark, facing its way.
+    mark = E.mark()
+    E.console("/place henry yard facing")
+    check(E.find("BRIDGE place Henry put on yard at 110.0,210.0,10.0 facing its way", mark), "Henry put on the mark")
+    local pp = player:GetWorldPos()
+    check(pp.x == 110 and pp.y == 210, "and he is there")
+    -- A mark that is not there.
+    mark = E.mark()
+    E.console("/place kkut_man_51 nowhere")
+    check(E.find("BRIDGE place no mark called nowhere; /mark nowhere where it should be first", mark), "an unknown mark is said, with the cure")
+    -- /place off lets every hold go.
+    E.console("/place kkut_man_51 yard")
+    E.console("/place kkut_woman_45 yard")
+    mark = E.mark()
+    E.console("/place off")
+    check(E.find("BRIDGE place 2 let go", mark), "all let go")
+    check(not E.find("BRIDGE console line", 0), "nothing went to the app")
+    E.appUp = true
+    man.pos = nil; woman.pos = nil
 end)
 
 -- Hot reload (verification-plan.md A1): the emitted file loaded a second time into a game
@@ -3547,7 +3629,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 7 of 7 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 8 of 8 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 

@@ -890,19 +890,20 @@ function Engine.installGlobals()
             return { x = 0, y = 1, z = 0 }
         end,
         GetViewCameraFov = function() return 0.9 end,
-        -- A point on the screen, in hundredths of its width and height: the game's
-        -- ProjectToScreen. Here a flat projection on the camera's axes, so a point ahead is
-        -- near the middle and one behind is off the screen (negative depth puts it out).
+        -- A point on the screen, on the engine's 800x600 virtual canvas whatever the
+        -- render size (the game's ProjectToScreen; measured on wl1 25 Nov 2026). Here a flat
+        -- projection on the camera's axes, so a point ahead is near the middle and one behind
+        -- is off the canvas (negative depth puts it out).
         ProjectToScreen = function(p)
             local cam, dir = System.GetViewCameraPos(), System.GetViewCameraDir()
             local dx, dy = p.x - cam.x, p.y - cam.y
             local n = math.sqrt(dir.x * dir.x + dir.y * dir.y)
-            if n < 1e-6 then return { x = 50, y = 50, z = 1 } end
+            if n < 1e-6 then return { x = 400, y = 300, z = 1 } end
             local fx, fy = dir.x / n, dir.y / n
             local ahead = dx * fx + dy * fy
             local right = dx * fy - dy * fx
-            if ahead <= 0.01 then return { x = -1, y = -1, z = ahead } end
-            return { x = 50 + 50 * right / ahead, y = 50 - 50 * (p.z - cam.z) / ahead, z = ahead }
+            if ahead <= 0.01 then return { x = -8, y = -6, z = ahead } end
+            return { x = 400 + 400 * right / ahead, y = 300 - 300 * (p.z - cam.z) / ahead, z = ahead }
         end,
         IsPointIndoors = function() return Engine.indoors == true end,
         -- The post-process parameters (Global_User_Brightness is the yard's cut): what was
@@ -1266,6 +1267,14 @@ function Engine.reset()
     Moonshine.stateSoul = nil
     Moonshine.state = Moonshine.FreshState()
     Moonshine.flagsSynced = false
+    -- The console's marks and holds (/mark, /place), kept across a hot reload in the game
+    -- and so not in the store.
+    Moonshine.marks = {}
+    Moonshine.lastMark = nil
+    Moonshine.placePins = {}
+    -- A session's memo of who has been dressed: each case is its own session (a case that
+    -- lets the watch run long with a holder loaded would otherwise dress him for the next).
+    Moonshine.dressed = {}
     Engine.arrive()
 end
 

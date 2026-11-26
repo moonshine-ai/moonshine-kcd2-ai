@@ -12644,6 +12644,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // the place Henry stands, and who the camera has in its picture.
     s += "\t{ \"/mark\", \"mark\", \"/mark [label] -- Henry's spot, facing, camera, ground and the souls near him, in the log, to be copied into a quest's fields\" },\n";
     s += "\t{ \"/frame\", \"frame\", \"/frame [soul ...] -- which of these souls (or the nearest) the camera has in frame, and where\" },\n";
+    s += "\t{ \"/place\", \"place\", \"/place <soul|henry> [mark] [facing] -- set a soul (or Henry) down on a /mark's spot, or Henry's, turned to Henry (or the mark's way), and hold him there; /place <soul> off lets go\" },\n";
     s += "}\n";
     s += "function " + g + ".ConsoleSaid(cmd, ...)\n";
     s += "\tlocal text = \"/\" .. cmd\n";
@@ -12651,6 +12652,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tfor i = 1, #words do text = text .. \" \" .. tostring(words[i]) end\n";
     s += "\tif cmd == \"mark\" then return " + g + ".Mark(words[1] or \"here\") end\n";
     s += "\tif cmd == \"frame\" then return " + g + ".Frame(\"console\", #words > 0 and words or " + g + ".NearNames()) end\n";
+    s += "\tif cmd == \"place\" then return " + g + ".Place(words) end\n";
     s += "\tif not " + g + ".AutoLoaded() then\n";
     s += "\t\t" + g + ".Log(\"[Moonshine] \" .. text .. \" is answered once a save is loaded\")\n";
     s += "\t\treturn\n";
@@ -12725,7 +12727,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\n";
     // The frame check (emit.hpp kFrameAgainMs): for each soul named, where its head falls
     // in the camera's picture. Three answers a soul: in frame at x%,y% of the screen (from
-    // System.ProjectToScreen, in pixels of the render size, said in hundredths), out of
+    // System.ProjectToScreen's 800x600 canvas, said in hundredths), out of
     // frame (System.IsPointVisible, the frustum), or hidden (System.RayTraceCheck from the
     // camera to the head meets something); and not loaded for a name the world has no
     // entity for. One log line, "BRIDGE frame <label>: cam at X,Y,Z looking <compass> ...",
@@ -12743,7 +12745,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal me = " + g + ".Player()\n";
     s += "\tlocal _, facing = " + g + ".Compass(dir.x, dir.y)\n";
     s += "\tlocal parts, short = {}, {}\n";
-    s += "\tfor _, name in ipairs(names or {}) do\n";
+    s += "\tfor _, word in ipairs(names or {}) do\n";
+    // The mod's name for a soul, or a prefix, does as well as the entity's (SoulOf).
+    s += "\t\tlocal name = " + g + ".SoulOf(word) or word\n";
     s += "\t\tlocal e = nil\n";
     s += "\t\tpcall(function() e = System.GetEntityByName(name) end)\n";
     s += "\t\tlocal who = " + g + ".soulNames[name] or name\n";
@@ -12756,17 +12760,16 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tlocal dist = math.sqrt((head.x - cam.x) ^ 2 + (head.y - cam.y) ^ 2 + (head.z - cam.z) ^ 2)\n";
     s += "\t\t\tlocal framed = true\n";
     s += "\t\t\tpcall(function() if System.IsPointVisible(head) == false then framed = false end end)\n";
-    // ProjectToScreen answers in pixels of the render size on this build (measured 25 Nov
-    // 2026 on wl1: a man five metres off at 569,230 on a 2560x1600 screen, one off the
-    // picture's left at -184), so the width and height come off r_Width and r_Height and
-    // the point is said in hundredths of each.
+    // ProjectToScreen answers on the engine's 800x600 virtual canvas, whatever the render
+    // size (CryEngine's ScriptBind_System scales the renderer's hundredths by 8 and 6;
+    // measured 25 Nov 2026 on wl1 at 2560x1600: a man in the middle of the picture at
+    // 460,256, one off the left at -184, one off the right at 3051), so the point is said
+    // in hundredths of each.
     s += "\t\t\tlocal sx, sy = nil, nil\n";
     s += "\t\t\tpcall(function()\n";
     s += "\t\t\t\tlocal a, b = System.ProjectToScreen(head)\n";
     s += "\t\t\t\tif type(a) == \"table\" then a, b = a.x, a.y end\n";
-    s += "\t\t\t\tlocal w = tonumber(System.GetCVar(\"r_Width\")) or 100\n";
-    s += "\t\t\t\tlocal h = tonumber(System.GetCVar(\"r_Height\")) or 100\n";
-    s += "\t\t\t\tif a ~= nil and b ~= nil then sx, sy = a * 100 / w, b * 100 / h end\n";
+    s += "\t\t\t\tif a ~= nil and b ~= nil then sx, sy = a / 8, b / 6 end\n";
     s += "\t\t\tend)\n";
     s += "\t\t\tif sx ~= nil and (sx < 0 or sx > 100 or sy < 0 or sy > 100) then framed = false end\n";
     s += "\t\t\tlocal clear = true\n";
@@ -12829,6 +12832,8 @@ std::string emit_conversation_lua(const std::string& modid,
     // (emit.hpp kMarkRadiusMetres). Two lines: the whole reading, and "spot X,Y,Z" alone
     // for copying. The HUD shows the short form, since the console is closed by the time
     // anyone looks. Returns the long line.
+    s += g + ".marks = {}\n";
+    s += g + ".lastMark = nil\n";
     s += "function " + g + ".Mark(label)\n";
     s += "\tlocal me = " + g + ".Player()\n";
     s += "\tif me == nil or me.GetWorldPos == nil then\n";
@@ -12863,9 +12868,152 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\thour ~= nil and string.format(\"%.1f\", hour) or \"?\",\n";
     s += "\t\t#near > 0 and table.concat(near, \", \") or \"nobody within \" .. " + g + ".markRadiusMetres .. \"m\")\n";
     s += "\t" + g + ".Log(line)\n";
+    s += "\t" + g + ".marks[tostring(label)] = { x = p.x, y = p.y, z = p.z, dx = d.x, dy = d.y }\n";
+    s += "\t" + g + ".lastMark = tostring(label)\n";
     s += "\t" + g + ".Log(string.format(\"BRIDGE mark %s spot %.2f,%.2f,%.2f\", tostring(label), p.x, p.y, p.z))\n";
     s += "\t" + g + ".Hud(string.format(\"mark %s: %.1f,%.1f,%.1f facing %s\", tostring(label), p.x, p.y, p.z, facing), 6)\n";
     s += "\treturn line\n";
+    s += "end\n";
+    s += "\n";
+    // /place <soul|henry> [mark] [facing] [off] (emit.hpp kPlacePinMaxMs): the soul set down
+    // on a mark's spot -- the one named, else the last /mark, else where Henry stands -- and
+    // turned to Henry, or the way the mark faced when "facing" is said; then held there the
+    // way the duel's man is (DuelPin: read each tick, put back when more than kDuelPinMetres
+    // off), since the engine takes a soul mid-routine back within seconds, until /place
+    // <soul> off, a new /place of the same soul, or kPlacePinMaxMs. "henry" or "me" puts
+    // Henry himself on the mark, for stepping back to a camera spot. The soul is named by
+    // entity name, or by the mod's name for him with _ for a space, either case, or by a
+    // prefix of either among the souls near Henry. Log lines: "BRIDGE place <soul> ..." as it
+    // is set down and as it is let go, with the count of put-backs; the HUD the short form.
+    // SoulOf is the name's reading, shared with /frame: the entity name, else the mod's
+    // name for a soul (any case, _ for a space), else a prefix of either among the souls near
+    // Henry; nil and a reason otherwise.
+    s += g + ".placePinMaxMs = " + std::to_string(kPlacePinMaxMs) + "\n";
+    s += g + ".placePins = {}\n";
+    s += "function " + g + ".SoulOf(word)\n";
+    s += "\tif word == nil then return nil end\n";
+    s += "\tlocal e = nil\n";
+    s += "\tpcall(function() e = System.GetEntityByName(word) end)\n";
+    s += "\tif e ~= nil and e.GetWorldPos ~= nil then return word end\n";
+    s += "\tlocal want = string.lower(string.gsub(word, \"_\", \" \"))\n";
+    s += "\tlocal found, prefix = nil, nil\n";
+    s += "\tfor name, who in pairs(" + g + ".soulNames) do\n";
+    s += "\t\tif string.lower(who) == want then found = name break end\n";
+    s += "\tend\n";
+    s += "\tif found == nil then\n";
+    s += "\t\tfor _, n in ipairs(" + g + ".NearSouls()) do\n";
+    s += "\t\t\tlocal a, b = string.lower(n.name), string.lower(n.who or \"\")\n";
+    s += "\t\t\tif string.sub(a, 1, #want) == want or string.sub(b, 1, #want) == want then\n";
+    s += "\t\t\t\tif prefix ~= nil then return nil, \"more than one soul near Henry begins \" .. word end\n";
+    s += "\t\t\t\tprefix = n.name\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tfound = prefix\n";
+    s += "\tend\n";
+    s += "\tif found == nil then return nil, \"no soul called \" .. word .. \" (an entity name, or the mod's name with _ for a space, or a prefix of one near Henry)\" end\n";
+    s += "\tpcall(function() e = System.GetEntityByName(found) end)\n";
+    s += "\tif e == nil or e.GetWorldPos == nil then return nil, found .. \" is not loaded\" end\n";
+    s += "\treturn found\n";
+    s += "end\n";
+    s += "function " + g + ".PlaceLetGo(name, how)\n";
+    s += "\tlocal pin = " + g + ".placePins[name]\n";
+    s += "\tif pin == nil then return false end\n";
+    s += "\t" + g + ".placePins[name] = nil\n";
+    s += "\t" + g + ".Log(string.format(\"BRIDGE place %s let go (%s) after %d put-backs over %.0fs, the furthest %.1fm off\",\n";
+    s += "\t\tname, tostring(how), pin.n, " + g + ".Now() - pin.since, pin.far))\n";
+    s += "\treturn true\n";
+    s += "end\n";
+    s += "function " + g + ".PlacePut(name, pin)\n";
+    s += "\tlocal e = nil\n";
+    s += "\tpcall(function() e = System.GetEntityByName(name) end)\n";
+    s += "\tif e == nil or e.GetWorldPos == nil then return nil end\n";
+    s += "\tlocal spot = pin.spot\n";
+    s += "\tlocal dx, dy = pin.dx, pin.dy\n";
+    s += "\tif dx == nil then\n";
+    s += "\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\tlocal to = (me ~= nil and me.GetWorldPos ~= nil) and me:GetWorldPos() or spot\n";
+    s += "\t\tdx, dy = to.x - spot.x, to.y - spot.y\n";
+    s += "\tend\n";
+    s += "\tlocal n = math.max(math.sqrt(dx * dx + dy * dy), 0.01)\n";
+    s += "\tlocal ok = pcall(function() e:SetWorldPos({ x = spot.x, y = spot.y, z = spot.z }) end)\n";
+    s += "\tpcall(function() e:SetDirectionVector({ x = dx / n, y = dy / n, z = 0 }) end)\n";
+    s += "\treturn ok, dx / n, dy / n\n";
+    s += "end\n";
+    s += "function " + g + ".PlaceTick(name, seq)\n";
+    s += "\tlocal pin = " + g + ".placePins[name]\n";
+    s += "\tif pin == nil or pin.seq ~= seq then return end\n";
+    s += "\tif (" + g + ".Now() - pin.since) * 1000 >= " + g + ".placePinMaxMs then " + g + ".PlaceLetGo(name, \"its limit\") return end\n";
+    s += "\tlocal e = nil\n";
+    s += "\tpcall(function() e = System.GetEntityByName(name) end)\n";
+    s += "\tif e == nil or e.GetWorldPos == nil then " + g + ".PlaceLetGo(name, \"he is not loaded\") return end\n";
+    s += "\tlocal p = e:GetWorldPos()\n";
+    s += "\tlocal off = math.sqrt((p.x - pin.spot.x) ^ 2 + (p.y - pin.spot.y) ^ 2)\n";
+    s += "\tif off > " + g + ".duelPinMetres then\n";
+    s += "\t\t" + g + ".PlacePut(name, pin)\n";
+    s += "\t\tpin.n = pin.n + 1\n";
+    s += "\t\tif off > pin.far then pin.far = off end\n";
+    s += "\tend\n";
+    s += "\tpcall(function() Script.SetTimer(" + g + ".duelPinTickMs, function() " + g + ".PlaceTick(name, seq) end) end)\n";
+    s += "end\n";
+    s += "function " + g + ".Place(words)\n";
+    s += "\tlocal function said(line)\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE place \" .. line)\n";
+    s += "\t\t" + g + ".Hud(\"place: \" .. line, 6)\n";
+    s += "\t\treturn \"BRIDGE place \" .. line\n";
+    s += "\tend\n";
+    s += "\tlocal who = words[1]\n";
+    s += "\tif who == nil then return said(\"who? /place <soul|henry> [mark] [facing], or /place <soul> off\") end\n";
+    s += "\tif who == \"off\" then\n";
+    s += "\t\tlocal n = 0\n";
+    s += "\t\tfor name in pairs(" + g + ".placePins) do if " + g + ".PlaceLetGo(name, \"/place off\") then n = n + 1 end end\n";
+    s += "\t\treturn said(n .. \" let go\")\n";
+    s += "\tend\n";
+    s += "\tlocal me = " + g + ".Player()\n";
+    s += "\tif me == nil or me.GetWorldPos == nil then return said(\"no Henry to read; is a save loaded?\") end\n";
+    s += "\tlocal henry = string.lower(who) == \"henry\" or string.lower(who) == \"me\"\n";
+    s += "\tlocal name, why = who, nil\n";
+    s += "\tif not henry then name, why = " + g + ".SoulOf(who) end\n";
+    s += "\tif name == nil then return said(tostring(why)) end\n";
+    s += "\tif words[2] == \"off\" then\n";
+    s += "\t\treturn said(" + g + ".PlaceLetGo(name, \"/place off\") and (name .. \" let go\") or (name .. \" was not held\"))\n";
+    s += "\tend\n";
+    // The spot: the mark named, else the last mark, else Henry's feet; "facing" anywhere
+    // after the soul means the mark's own way.
+    s += "\tlocal facing, label = false, nil\n";
+    s += "\tfor i = 2, #words do\n";
+    s += "\t\tif words[i] == \"facing\" then facing = true elseif label == nil then label = words[i] end\n";
+    s += "\tend\n";
+    s += "\tlocal mark = nil\n";
+    s += "\tif label ~= nil then\n";
+    s += "\t\tmark = " + g + ".marks[label]\n";
+    s += "\t\tif mark == nil then return said(\"no mark called \" .. label .. \"; /mark \" .. label .. \" where it should be first\") end\n";
+    s += "\telseif " + g + ".lastMark ~= nil and " + g + ".marks[" + g + ".lastMark] ~= nil then\n";
+    s += "\t\tlabel, mark = " + g + ".lastMark, " + g + ".marks[" + g + ".lastMark]\n";
+    s += "\telse\n";
+    s += "\t\tlocal p = me:GetWorldPos()\n";
+    s += "\t\tlocal d = { x = 0, y = 1, z = 0 }\n";
+    s += "\t\tpcall(function() d = me:GetDirectionVector() end)\n";
+    s += "\t\tlabel, mark = \"Henry's spot\", { x = p.x, y = p.y, z = p.z, dx = d.x, dy = d.y }\n";
+    s += "\tend\n";
+    s += "\tif henry then\n";
+    s += "\t\tlocal ok = pcall(function() me:SetWorldPos({ x = mark.x, y = mark.y, z = mark.z }) end)\n";
+    s += "\t\tif facing then pcall(function() me:SetDirectionVector({ x = mark.dx, y = mark.dy, z = 0 }) end) end\n";
+    s += "\t\treturn said(string.format(\"Henry put on %s at %.1f,%.1f,%.1f%s%s\", label, mark.x, mark.y, mark.z,\n";
+    s += "\t\t\tfacing and \" facing its way\" or \"\", ok and \"\" or \", SetWorldPos raised\"))\n";
+    s += "\tend\n";
+    s += "\tlocal old = " + g + ".placePins[name]\n";
+    s += "\tif old ~= nil then " + g + ".PlaceLetGo(name, \"placed again\") end\n";
+    s += "\tlocal seq = ((old or {}).seq or 0) + 1\n";
+    s += "\tlocal pin = { seq = seq, since = " + g + ".Now(), n = 0, far = 0, label = label,\n";
+    s += "\t\tspot = { x = mark.x, y = mark.y, z = mark.z }, dx = facing and mark.dx or nil, dy = facing and mark.dy or nil }\n";
+    s += "\t" + g + ".placePins[name] = pin\n";
+    s += "\tlocal ok, fx, fy = " + g + ".PlacePut(name, pin)\n";
+    s += "\tlocal _, way = " + g + ".Compass(fx or 0, fy or 0)\n";
+    s += "\tpcall(function() Script.SetTimer(" + g + ".duelPinTickMs, function() " + g + ".PlaceTick(name, seq) end) end)\n";
+    s += "\tlocal soulWho = " + g + ".soulNames[name]\n";
+    s += "\treturn said(string.format(\"%s%s on %s at %.1f,%.1f,%.1f facing %s (%s), held for %ds%s\", name,\n";
+    s += "\t\tsoulWho ~= nil and (\" (\" .. soulWho .. \")\") or \"\", label, mark.x, mark.y, mark.z, way,\n";
+    s += "\t\tfacing and \"the mark's way\" or \"Henry\", " + g + ".placePinMaxMs / 1000, ok and \"\" or \", SetWorldPos raised\"))\n";
     s += "end\n";
     s += "\n";
     // Henry put beside a soul, or at one of the soul's routine spots when the soul is not
