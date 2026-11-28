@@ -1097,6 +1097,18 @@ constexpr int kKeepSaveMs = 6000;
 // for the graph to take the accept token and start the quest, since its forced dialogue
 // runs only with the quest on in the game's book.
 constexpr int kStageAcceptMs = 1500;
+// Ray-picker debug tool (LB + A to toggle, A to log): projects a ray from the center of the
+// screen through Physics.RayWorldIntersection up to kRayMaxMetres, places a small purple
+// tetrahedron (kRayMarkerModel / kRayMarkerMaterial scaled to kRayMarkerScale) at the first
+// geometry hit, draws hit + player coordinates via System.DrawText every kRayTickMs, and on
+// A logs both positions with an incrementing session index.
+constexpr double kRayMaxMetres = 200.0;
+constexpr int kRayTickMs = 10;
+constexpr double kRayMarkerScale = 0.12;
+constexpr double kRayTextSize = 2.2;
+constexpr double kRayConfirmSeconds = 2.5;
+constexpr const char* kRayMarkerModel = "Objects/special/moonshine_tetrahedron.cgf";
+constexpr const char* kRayMarkerMaterial = "Objects/special/moonshine_tetrahedron";
 // Henry's look, for a holder whose first excuse is cut to it (npcdb.hpp has_look; bugs.txt
 // 22 Nov 2026). Armour is the quest graph's to read -- I_Soul::CheckEquipment over the five
 // slots the game's own players_appearance_scan.xml asks after (body_chainmail, body_plate,

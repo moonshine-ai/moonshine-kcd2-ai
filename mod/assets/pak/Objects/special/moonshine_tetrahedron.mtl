@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Small purple regular tetrahedron marker for the ray-picker debug tool. -->
+<Material MtlFlags="524544" vertModifType="0">
+  <SubMaterials>
+    <Material Name="purple" MtlFlags="524418" Shader="Illum" GenMask="80000000000" StringGenMask="%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.65,0.10,0.95" Emittance="0.55,0.08,0.85,1.2" Specular="0.05,0.05,0.05" Opacity="1" Shininess="10" vertModifType="0" LayerAct="1">
+      <Textures>
+        <Texture Map="Diffuse" File="Textures/defaults/white_diff.tif" />
+      </Textures>
+      <PublicParams EmittanceMapGamma="1" SSSIndex="0" IndirectColor="0.25,0.25,0.25" />
+    </Material>
+  </SubMaterials>
+  <PublicParams EmittanceMapGamma="1" SSSIndex="0" IndirectColor="0.25,0.25,0.25" />
+</Material>

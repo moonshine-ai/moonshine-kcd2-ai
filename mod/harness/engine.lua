@@ -383,6 +383,8 @@ function Engine.soul(name, opts)
     function e:SetDirectionVector(d) self.dir = { x = d.x, y = d.y, z = d.z or 0 } end
     -- Turned about z (the mod's FollowFace): zero is north (+y), positive to the west.
     function e:SetAngles(a) self.dir = { x = -math.sin(a.z), y = math.cos(a.z), z = 0 } end
+    function e:Hide(h) self.hidden = (h == 1 or h == true) end
+    function e:SetMaterial(mat) self.material = mat end
     -- Sounds played on the entity, by ATL trigger name in the order they were asked for
     -- (Sound.GetAudioTriggerID hands the name back as the id, below).
     e.sounds = {}
@@ -876,6 +878,14 @@ function Engine.installGlobals()
         -- the name, each quoted. Engine.console(name, words...) plays a typed line.
         AddCCommand = function(name, body, help) Engine.commands[name] = { body = body, help = help } end,
         GetViewport = function() return 0, 0, 3840, 1600 end,
+        DrawText = function(x, y, text, size, r, g, b, a)
+            Engine.drawn = Engine.drawn or {}
+            Engine.drawn[#Engine.drawn + 1] = { x = x, y = y, text = text, size = size, r = r, g = g, b = b, a = a }
+        end,
+        DrawLine = function(p1, p2, r, g, b, a)
+            Engine.drawnLines = Engine.drawnLines or {}
+            Engine.drawnLines[#Engine.drawnLines + 1] = { p1 = p1, p2 = p2, r = r, g = g, b = b, a = a }
+        end,
         GetTerrainElevation = function() return 0 end,
         -- The camera, for the frame check and /mark: at Henry's eyes looking where he
         -- faces unless a case has set Engine.camera = { pos = , dir = }.
@@ -943,7 +953,15 @@ function Engine.installGlobals()
     ent_all = 63
     Physics = {
         RayWorldIntersection = function(from, dir, maxHits, types, skip1, skip2, hits)
-            Engine.rays[#Engine.rays + 1] = { from = from, dir = dir, types = types, skip1 = skip1 }
+            Engine.rays[#Engine.rays + 1] = { from = from, dir = dir, types = types, skip1 = skip1, skip2 = skip2 }
+            if Engine.rayHit ~= nil then
+                if Engine.rayHit == false then return 0 end
+                if hits ~= nil then
+                    hits[1] = { pos = { x = Engine.rayHit.x, y = Engine.rayHit.y, z = Engine.rayHit.z },
+                                entity = Engine.rayHit.entity }
+                end
+                return 1
+            end
             -- A level ray meets a wall a case has stood (Engine.walls: { x1, y1, x2, y2 }
             -- segments on the flat), as the static world would.
             if math.abs(dir.z) < 0.5 and (dir.x ~= 0 or dir.y ~= 0) then
@@ -1192,7 +1210,11 @@ function Engine.reset()
     Engine.maps = {}
     Engine.files = {}
     Engine.infoTexts = {}
+    Engine.drawn = {}
+    Engine.drawnLines = {}
     Engine.rays = {}
+    Engine.rayHit = nil
+    Engine.camera = nil
     Engine.postFx = {}
     Engine.floorAt = nil
     Engine.walls = nil
@@ -1273,6 +1295,17 @@ function Engine.reset()
     Moonshine.lastMark = nil
     Moonshine.placePins = {}
     Moonshine.stageHold = {}
+    Moonshine.rayOn = false
+    Moonshine.rayIndex = 0
+    Moonshine.rayLbDown = false
+    Moonshine.rayMarker = nil
+    Moonshine.rayMarkerHidden = false
+    Moonshine.rayListener = nil
+    Moonshine.rayHit = nil
+    Moonshine.rayGen = (Moonshine.rayGen or 0) + 1
+    Moonshine.rayLastMsg = ""
+    Moonshine.rayLastAt = 0
+    Moonshine.rayDrawLineOk = true
     -- A session's memo of who has been dressed: each case is its own session (a case that
     -- lets the watch run long with a holder loaded would otherwise dress him for the next).
     Moonshine.dressed = {}

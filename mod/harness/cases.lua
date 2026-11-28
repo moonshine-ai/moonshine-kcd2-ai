@@ -3463,8 +3463,8 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"] ~= nil and E.commands["/disable"] ~= nil, "and the two switches")
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
-    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil, "and the four the mod answers itself")
-    check(M.ConsoleRegister() == 9 and E.find("BRIDGE console registered 9 of 9 commands"), "registering again says so")
+    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil, "and the five the mod answers itself")
+    check(M.ConsoleRegister() == 10 and E.find("BRIDGE console registered 10 of 10 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3779,7 +3779,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 9 of 9 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 10 of 10 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 
@@ -7898,6 +7898,123 @@ case("Nearby: Begin emits a 35m sphere of live named souls before BRIDGE begin, 
     check(addLine:find("kkut_man_52@", 1, true) == nil, "dead NPC excluded")
     check(addLine:find("kkut_man_53@", 1, true) == nil, "far NPC beyond 35m excluded")
     local _ = paul; _ = deadPeer; _ = farPeer
+end)
+
+case("Ray debug tool: LB + A toggles purple tetrahedron and HUD coords, A logs hit + player + session index", function(E, M, check)
+    local wasTypingLoaded = M.typingLoaded
+    M.typingLoaded = true
+    E.arrive()
+    check(E.maps[M.rayMap] == true, "ray debug actionmap armed on world load")
+    player:SetWorldPos({ x = 3184.10, y = 287.25, z = 27.60 })
+    E.camera = { pos = { x = 3184.10, y = 287.25, z = 29.20 }, dir = { x = 0.6, y = 0.8, z = -0.2 } }
+    local hitEnt = E.soul("tavern_table_01", { pos = { x = 3187.42, y = 289.71, z = 27.68 } })
+    E.rayHit = { x = 3187.42, y = 289.71, z = 27.68, entity = hitEnt }
+
+    -- Bare A while off does nothing.
+    local mark = E.mark()
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    check(not M.rayOn and M.rayIndex == 0, "bare A ignored while mode is off")
+    check(E.find("BRIDGE ray #", mark) == nil, "no ray log while mode is off")
+
+    -- LB + A toggles mode on without logging a point.
+    E.drawn = {}
+    E.drawnLines = {}
+    Player:OnAction("mray_lb", "press", 1)
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    Player:OnAction("mray_lb", "release", 0)
+    check(M.rayOn == true, "LB + A turns ray debug mode on")
+    check(M.rayIndex == 0, "toggle press does not increment session index")
+    check(E.find("BRIDGE ray debug on", mark) ~= nil, "toggle on logged")
+
+    -- Purple tetrahedron marker spawned at intersection, non-physicalized, with purple material
+    -- plus 6 purple wireframe edges drawn via System.DrawLine.
+    local marker = System.GetEntityByName(M.rayMarkerName)
+    check(marker ~= nil, "tetrahedron marker spawned")
+    local mp = marker:GetWorldPos()
+    check(math.abs(mp.x - 3187.42) < 0.01 and math.abs(mp.y - 289.71) < 0.01 and math.abs(mp.z - 27.68) < 0.01,
+          "marker placed at intersection")
+    check(marker.spec.class == "BasicEntity" and marker.spec.properties.object_Model == M.rayMarkerModel,
+          "marker uses tetrahedron model")
+    check(marker.spec.properties.Physics.bPhysicalize == false, "marker is non-physicalized")
+    check(marker.material == M.rayMarkerMaterial, "purple material applied")
+    check(not marker.hidden, "marker visible on hit")
+    check(#E.drawnLines == 6, "6 purple tetrahedron wireframe edges drawn on hit, got " .. tostring(#E.drawnLines))
+
+    -- Both hit and player coordinates drawn on screen via System.DrawText.
+    local sawHit, sawPlayer = false, false
+    for _, d in ipairs(E.drawn) do
+        if d.text:find("Hit:", 1, true) and d.text:find("3187.42, 289.71, 27.68", 1, true) then sawHit = true end
+        if d.text:find("Player:", 1, true) and d.text:find("3184.10, 287.25, 27.60", 1, true) then sawPlayer = true end
+    end
+    check(sawHit, "intersection coordinates drawn on screen")
+    check(sawPlayer, "player coordinates drawn on screen")
+
+    -- Pressing A during a native dialogue does not log a point.
+    E.dialog.open = true
+    mark = E.mark()
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    check(M.rayIndex == 0 and E.find("BRIDGE ray #", mark) == nil, "bare A ignored during native dialogue")
+    E.dialog.open = false
+
+    -- Pressing A while on logs #1, then #2 after moving the hit.
+    mark = E.mark()
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    local l1 = E.find("BRIDGE ray #1 ", mark)
+    check(l1 ~= nil and l1:find("hit=3187.42,289.71,27.68", 1, true) ~= nil
+          and l1:find("player=3184.10,287.25,27.60", 1, true) ~= nil
+          and l1:find("entity=tavern_table_01", 1, true) ~= nil,
+          "first A press logs #1 with hit, player, and entity, got " .. tostring(l1))
+
+    E.rayHit = { x = 3190.00, y = 291.50, z = 28.00 }
+    E.advance(20)
+    mp = marker:GetWorldPos()
+    check(math.abs(mp.x - 3190.00) < 0.01 and math.abs(mp.z - 28.00) < 0.01, "marker follows moving hit")
+
+    mark = E.mark()
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    local l2 = E.find("BRIDGE ray #2 ", mark)
+    check(l2 ~= nil and l2:find("hit=3190.00,291.50,28.00", 1, true) ~= nil,
+          "second A press logs #2, got " .. tostring(l2))
+
+    -- Aiming at sky (no hit) hides marker, draws no wireframe, and shows Hit: none.
+    E.rayHit = false
+    E.drawn = {}
+    E.drawnLines = {}
+    E.advance(20)
+    check(marker.hidden == true, "marker hidden when ray misses")
+    check(#E.drawnLines == 0, "no wireframe edges drawn when ray misses")
+    local sawNone = false
+    for _, d in ipairs(E.drawn) do
+        if d.text:find("Hit:    none", 1, true) then sawNone = true end
+    end
+    check(sawNone, "Hit: none drawn when ray misses")
+
+    -- LB + A toggles mode off and removes the marker entity.
+    mark = E.mark()
+    Player:OnAction("mray_lb", "press", 1)
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    Player:OnAction("mray_lb", "release", 0)
+    check(M.rayOn == false, "LB + A turns ray debug mode off")
+    check(System.GetEntityByName(M.rayMarkerName) == nil, "marker entity removed when toggled off")
+    check(M.rayIndex == 2, "toggle off does not increment session index")
+
+    -- Re-enabling preserves the session index (#3 next).
+    E.rayHit = { x = 3195.00, y = 295.00, z = 28.50 }
+    E.console("/ray on")
+    check(M.rayOn == true, "/ray on enables mode")
+    mark = E.mark()
+    Player:OnAction("mray_a", "press", 1)
+    Player:OnAction("mray_a", "release", 0)
+    check(E.find("BRIDGE ray #3 hit=3195.00,295.00,28.50", mark) ~= nil, "session index continues at #3")
+    E.console("/ray off")
+    check(M.rayOn == false and System.GetEntityByName(M.rayMarkerName) == nil, "/ray off cleans up")
+    M.typingLoaded = wasTypingLoaded
 end)
 
 return { cases = cases, order = order }
