@@ -13853,6 +13853,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_frag = \"\"\n";
     s += "\tdata.mn_tags = \"\"\n";
     s += "\tdata.mn_token = 0\n";
+    s += "\tdata.mn_solo = false\n";
     s += "\tlocal po = " + g + ".playerOrder\n";
     s += "\tif po == nil or po.consumed then return false end\n";
     s += "\tpo.consumed = true\n";
@@ -13862,6 +13863,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_frag = po.fragment or \"\"\n";
     s += "\tdata.mn_tags = po.tags or \"\"\n";
     s += "\tdata.mn_token = po.token or 0\n";
+    s += "\tdata.mn_solo = (po.solo == true)\n";
     s += "\tlocal anchorOk, anchorDbg = false, \"-\"\n";
     s += "\tif po.anchor ~= nil then\n";
     s += "\t\tanchorOk = pcall(function() data.mn_anchor = po.anchor end)\n";
@@ -14002,8 +14004,18 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal nextTok = (" + g + ".npcOrderSeq or 0) + 1\n";
     s += "\tlocal lockName = \"moonshine_dance_\" .. tostring(nextTok)\n";
     s += "\tlocal playerFrag = opts.playerFragment or \"Party_DancingPlayerWithFemale_Player\"\n";
-    s += "\tlocal npcFrag = opts.npcFragment or (isMale and \"Party_DancingPlayerWithFemale_Player\" or \"Party_DancingPlayerWithFemale_Female\")\n";
-    s += "\tlocal npcTags = opts.npcTags or (isMale and ((variant == \"variant_02\") and \"variant_04\" or \"variant_03\") or variant)\n";
+    s += "\tlocal useMaleUnstance = isMale and (opts.npcFragment == nil)\n";
+    s += "\tlocal npcUnstance = opts.npcUnstance or (useMaleUnstance and ((variant == \"variant_02\") and \"party_duo_standing_dancing_02\" or \"party_duo_standing_dancing_01\") or nil)\n";
+    s += "\tlocal npcFrag = (not useMaleUnstance) and (opts.npcFragment or \"Party_DancingPlayerWithFemale_Female\") or nil\n";
+    s += "\tlocal npcTags = (not useMaleUnstance) and (opts.npcTags or variant) or \"\"\n";
+    s += "\tlocal npcHold = opts.hold\n";
+    s += "\tif npcHold == nil then\n";
+    s += "\t\tif npcUnstance ~= nil then\n";
+    s += "\t\t\tnpcHold = (variant == \"variant_02\") and \"36s\" or \"38s\"\n";
+    s += "\t\telse\n";
+    s += "\t\t\tnpcHold = false\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
     s += "\t" + g + ".playerOrder = {\n";
     s += "\t\ttoken = nextTok,\n";
     s += "\t\tanchor = anchorWuid,\n";
@@ -14011,6 +14023,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tlockName = lockName,\n";
     s += "\t\tfragment = playerFrag,\n";
     s += "\t\ttags = variant,\n";
+    s += "\t\tsolo = (npcUnstance ~= nil),\n";
     s += "\t\tconsumed = false,\n";
     s += "\t\tdone = false,\n";
     s += "\t\tnpcDone = false,\n";
@@ -14031,9 +14044,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tanchor = anchorWuid,\n";
     s += "\t\tanchorEnt = anchorEnt,\n";
     s += "\t\tlockName = lockName,\n";
+    s += "\t\tunstance = npcUnstance,\n";
     s += "\t\tanim = npcFrag,\n";
     s += "\t\tanimTags = npcTags,\n";
-    s += "\t\thold = false,\n";
+    s += "\t\thold = npcHold,\n";
     s += "\t\tonArrived = opts.onArrived,\n";
     s += "\t\tonFailed = opts.onFailed,\n";
     s += "\t\tonDone = opts.onDone,\n";

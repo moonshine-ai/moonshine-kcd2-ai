@@ -8165,15 +8165,18 @@ case("NpcDanceWithPlayer coordinates partner + player JoinedAnimationAction and 
     check(M.OrderPull(farNpc, farData) == true, "far NPC OrderPull succeeded")
     check(farData.mn_doMove == true and farData.mn_doJoinPlayer == true, "far partner queues walk approach before couple dance")
 
-    -- Male partner (class="NPC") automatically selects Party_DancingPlayerWithFemale_Player + variant_03/variant_04
+    -- Male partner (class="NPC") automatically selects vanilla party_duo_standing_dancing_01/02 unstance
     local maleNpc = E.soul("mn_partner_male", { pos = { x = 3172, y = 476, z = 39 } })
     maleNpc.class = "NPC"
     local mtok, merr = M.NpcDanceWithPlayer(maleNpc, { variant = 1 })
     check(merr == nil and mtok ~= nil, "male NpcDanceWithPlayer succeeded, err=" .. tostring(merr))
     local mData = { this = { id = maleNpc.this.id } }
     check(M.OrderPull(maleNpc, mData) == true, "male NPC OrderPull succeeded")
-    check(mData.mn_animFrag == "Party_DancingPlayerWithFemale_Player", "male NPC uses Party_DancingPlayerWithFemale_Player")
-    check(mData.mn_animTags == "variant_03", "male NPC uses variant_03 partner retarget")
+    check(mData.mn_doJoinPlayer == true, "male NPC sets mn_doJoinPlayer")
+    check(mData.mn_doUnstance == true and mData.mn_unstance == "party_duo_standing_dancing_01", "male NPC uses party_duo_standing_dancing_01 unstance")
+    check(mData.mn_doHold == true and mData.mn_hold == "38s", "male NPC holds loop for 38s")
+    local mpData = {}
+    check(M.PlayerOrderPull(E.player, mpData) == true and mpData.mn_solo == true, "male dance skips 10s JoinedAnimationAction barrier via mn_solo")
 
     -- Console /order <npc> dancewith 2 works
     E.console("/order mn_partner_test dancewith 2")

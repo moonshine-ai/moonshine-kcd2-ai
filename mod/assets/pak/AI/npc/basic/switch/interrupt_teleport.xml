@@ -82,22 +82,46 @@
 														<Sequence>
 															<ExecuteLua code="if Moonshine and Moonshine.OrderFacePlayer then Moonshine.OrderFacePlayer(entity, data) end" />
 															<AddInterrupt Target="$__player" Host="$__land" Behavior="&apos;interrupt_player_waitAction&apos;" Priority="255" IgnorePriorityOnPreviousInterrupt="true" urgency="Instant" Aliveness="Alive" Privileged="false" FastForward="false" />
-															<Selector>
-																<Sequence>
-																	<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
-																	<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_done&apos;) end" />
-																</Sequence>
-																<Sequence>
-																	<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_fallback&apos;) end" />
+															<IfElseCondition failOnCondition="false" condition="$mn_doUnstance" saveVersion="2">
+																<Then canSkip="1">
 																	<Selector>
 																		<Sequence>
-																			<AnimationAction fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
-																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_fallback_done&apos;) end" />
+																			<UnstanceElement unstance="$mn_unstance" locationObject="$this.id" slaveObject="" enabled="true">
+																				<Sequence>
+																					<WaitAction />
+																					<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_unstance_entered&apos;) end" />
+																					<IfCondition failOnCondition="false" condition="$mn_doHold">
+																						<Wait duration="$mn_hold" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
+																					</IfCondition>
+																				</Sequence>
+																			</UnstanceElement>
+																			<StanceElement smartObject="" stance="standing" allowAny="false" enabled="true">
+																				<WaitAction />
+																			</StanceElement>
+																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_done&apos;) end" />
 																		</Sequence>
 																		<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_failed&apos;) end" />
 																	</Selector>
-																</Sequence>
-															</Selector>
+																</Then>
+																<Else canSkip="1">
+																	<Selector>
+																		<Sequence>
+																			<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_done&apos;) end" />
+																		</Sequence>
+																		<Sequence>
+																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_fallback&apos;) end" />
+																			<Selector>
+																				<Sequence>
+																					<AnimationAction fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+																					<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_fallback_done&apos;) end" />
+																				</Sequence>
+																				<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_failed&apos;) end" />
+																			</Selector>
+																		</Sequence>
+																	</Selector>
+																</Else>
+															</IfElseCondition>
 														</Sequence>
 													</EntityContext>
 												</IfCondition>
