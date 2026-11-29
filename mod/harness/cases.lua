@@ -3464,7 +3464,7 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
     check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil, "and the five the mod answers itself")
-    check(M.ConsoleRegister() == 10 and E.find("BRIDGE console registered 10 of 10 commands"), "registering again says so")
+    check(M.ConsoleRegister() == 11 and E.find("BRIDGE console registered 11 of 11 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3779,7 +3779,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 10 of 10 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 11 of 11 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 
@@ -8015,6 +8015,169 @@ case("Ray debug tool: LB + A toggles purple tetrahedron and HUD coords, A logs h
     E.console("/ray off")
     check(M.rayOn == false and System.GetEntityByName(M.rayMarkerName) == nil, "/ray off cleans up")
     M.typingLoaded = wasTypingLoaded
+end)
+
+case("Direct NPC orders: run to position, play unstance, callbacks, preemption, routes, and /order", function(E, M, check)
+    E.arrive()
+    local npc = E.soul("mn_dancer_test", { pos = { x = 3163, y = 486, z = 40 } })
+    E.terrainZ = function(x, y) return 38.5 end
+
+    -- 1. NpcRunTo with dance unstance on arrival + ground Z snapping
+    local events = {}
+    local tok1, err1 = M.NpcRunTo(npc, { x = 3174, y = 474 }, {
+        speed = "jog", -- alias -> Run
+        stopDist = 0.6,
+        unstance = "party_standing_dancing_01_male",
+        hold = 15,
+        onArrived = function(e, rec) events[#events + 1] = "arrived:" .. rec.token end,
+        onDone = function(e, st, rec) events[#events + 1] = "done:" .. st .. ":" .. rec.token end,
+    })
+    check(err1 == nil and tok1 == 1, "NpcRunTo succeeded, err=" .. tostring(err1))
+    check(#E.aiMessages == 1, "sent one switch:teleportRequest")
+    local msg = E.aiMessages[1]
+    check(msg.type == "switch:teleportRequest", "message type is switch:teleportRequest")
+    check(msg.wuid == npc.this.id and msg.data.positionWuid == npc.this.id, "sentinel positionWuid == wuid")
+    check(msg.data.shouldUseWuidPosition == false, "shouldUseWuidPosition is false")
+    check(msg.data.positionVec3.z == 38.5, "missing z snapped to terrain elevation")
+
+    -- Simulate BT interrupt_teleport.xml executing OrderPull + OrderEvent
+    local btData = { this = { id = npc.this.id } }
+    check(M.OrderPull(npc, btData) == true, "OrderPull populated BT variables")
+    check(btData.mn_doMove == true and btData.mn_speed == "Run", "speed alias 'jog' -> 'Run'")
+    check(math.abs(btData.mn_stopDist - 0.6) < 0.001, "stopDist propagated")
+    check(btData.mn_doUnstance == true and btData.mn_unstance == "party_standing_dancing_01_male", "unstance propagated")
+    check(btData.mn_doHold == true and btData.mn_hold == "15s", "numeric hold -> '15s'")
+    check(btData.mn_token == tok1, "token propagated")
+
+    M.OrderEvent(npc, btData, "arrived")
+    M.OrderEvent(npc, btData, "unstance_started")
+    M.OrderEvent(npc, btData, "done")
+    check(events[1] == "arrived:1" and events[2] == "done:ok:1", "callbacks fired in order")
+    local st = M.NpcOrderState(npc)
+    check(st ~= nil and st.status == "ok", "state reflects completed order")
+
+    -- 2. Stale token from a preempted order is ignored
+    local staleFired = false
+    local tok2 = M.NpcWalkTo(npc, { x = 3180, y = 470, z = 39 }, {
+        onDone = function() staleFired = true end,
+    })
+    local staleData = { this = { id = npc.this.id } }
+    M.OrderPull(npc, staleData)
+    local tok3 = M.NpcStop(npc)
+    check(tok3 == tok2 + 1, "NpcStop issues a newer preempting token")
+    local stopData = { this = { id = npc.this.id } }
+    M.OrderPull(npc, stopData)
+    check(stopData.mn_doMove == false and stopData.mn_doUnstance == false and stopData.mn_doHold == false,
+          "NpcStop clears move/unstance/hold")
+    M.OrderEvent(npc, staleData, "done")
+    check(not staleFired, "preempted order callback ignored")
+
+    -- 3. NpcRoute chains waypoints sequentially and stops on completion
+    local routeLog = {}
+    local rtok, rerr = M.NpcRoute(npc, {
+        { pos = { x = 3165, y = 480, z = 39 }, speed = "Walk" },
+        { pos = { x = 3170, y = 475, z = 39 }, speed = "Sprint", unstance = "Quest_Dance01", hold = 5 },
+    }, {
+        onWaypoint = function(e, i) routeLog[#routeLog + 1] = "wp" .. i end,
+        onDone = function(e, status, lastIdx) routeLog[#routeLog + 1] = "route:" .. status .. ":" .. lastIdx end,
+    })
+    check(rerr == nil and rtok ~= nil, "NpcRoute started")
+    local d1 = { this = { id = npc.this.id } }
+    M.OrderPull(npc, d1)
+    check(d1.mn_speed == "Walk" and d1.mn_doUnstance == false, "waypoint 1 pulled")
+    M.OrderEvent(npc, d1, "arrived")
+    M.OrderEvent(npc, d1, "done")
+    local d2 = { this = { id = npc.this.id } }
+    M.OrderPull(npc, d2)
+    check(d2.mn_speed == "Sprint" and d2.mn_unstance == "Quest_Dance01" and d2.mn_hold == "5s", "waypoint 2 pulled")
+    M.OrderEvent(npc, d2, "arrived")
+    M.OrderEvent(npc, d2, "done")
+    check(table.concat(routeLog, ",") == "wp1,wp2,route:ok:2", "route callbacks: " .. table.concat(routeLog, ","))
+
+    -- 4. Console /order command works for run, dance, and stop
+    local before = #E.aiMessages
+    E.console("/order mn_dancer_test run 3172 476 39")
+    E.console("/order mn_dancer_test dance Quest_Dance02")
+    E.console("/order mn_dancer_test stop")
+    check(#E.aiMessages == before + 3, "/order dispatched 3 messages")
+    local dc = { this = { id = npc.this.id } }
+    M.OrderPull(npc, dc)
+    check(dc.mn_doMove == false and dc.mn_doUnstance == false, "/order stop cleared active order")
+
+    -- 5. World reload resets npcOrders
+    E.arrive()
+    check(M.NpcOrderState(npc) == nil, "world reload clears npcOrders")
+end)
+
+case("NpcDanceWithPlayer coordinates partner + player JoinedAnimationAction and cleans up anchor", function(E, M, check)
+    E.arrive()
+    local npc = E.soul("mn_partner_test", { pos = { x = 3172, y = 476, z = 39 } })
+    E.terrainZ = function(x, y) return 38.8 end
+
+    local log = {}
+    local tok, err = M.NpcDanceWithPlayer(npc, {
+        variant = 2,
+        onDone = function(e, st) log[#log + 1] = "npc:" .. st end,
+        onPlayerDone = function(e, st) log[#log + 1] = "player:" .. st end,
+    })
+    check(err == nil and tok ~= nil, "NpcDanceWithPlayer succeeded, err=" .. tostring(err))
+    check(M.playerOrder ~= nil and M.playerOrder.tags == "variant_02", "playerOrder queued with variant_02")
+
+    local npcData = { this = { id = npc.this.id } }
+    check(M.OrderPull(npc, npcData) == true, "NPC OrderPull succeeded")
+    check(npcData.mn_doJoinPlayer == true, "NPC mn_doJoinPlayer=true")
+    check(npcData.mn_animFrag == "Party_DancingPlayerWithFemale_Female", "NPC dance fragment set")
+    check(npcData.mn_animTags == "variant_02", "NPC variant_02 set")
+    check(npcData.mn_lockName == M.playerOrder.lockName, "shared lockName matches")
+
+    local pData = {}
+    check(M.PlayerOrderPull(E.player, pData) == true, "PlayerOrderPull succeeded")
+    check(pData.mn_active == true, "player mn_active=true")
+    check(pData.mn_frag == "Party_DancingPlayerWithFemale_Player", "player dance fragment set")
+    check(pData.mn_tags == "variant_02", "player variant_02 set")
+    check(pData.mn_lockName == npcData.mn_lockName, "player lockName matches NPC")
+
+    -- Second vanilla interrupt_player_waitAction sees mn_active=false
+    local vanillaData = {}
+    check(M.PlayerOrderPull(E.player, vanillaData) == false, "consumed playerOrder does not hijack vanilla waitAction")
+    check(vanillaData.mn_active == false, "vanilla mn_active=false")
+
+    -- OrderFacePlayer faces player and NPC toward each other and aligns to exact Warhorse couple offset
+    check(M.OrderFacePlayer(npc, npcData) == true, "OrderFacePlayer succeeds")
+    local pp, npAfter = M.Player():GetWorldPos(), npc:GetWorldPos()
+    local dAfter = math.sqrt((npAfter.x - pp.x)^2 + (npAfter.y - pp.y)^2)
+    check(math.abs(dAfter - math.sqrt(1.191359^2 + 0.056888^2)) < 0.01, "OrderFacePlayer aligned distance=" .. tostring(dAfter))
+
+    -- Non-terminal player fallback event does not mark playerOrder done prematurely
+    M.PlayerOrderEvent(E.player, pData, "fallback")
+    check(M.playerOrder.done == false, "non-terminal player fallback keeps playerOrder active")
+
+    M.OrderEvent(npc, npcData, "join_done")
+    M.OrderEvent(npc, npcData, "done")
+    M.PlayerOrderEvent(E.player, pData, "done")
+    check(table.concat(log, ",") == "npc:ok,player:ok", "both callbacks fired: " .. table.concat(log, ","))
+
+    -- Auto-approach triggers when NPC starts far (> 1.7m) from player
+    local farNpc = E.soul("mn_partner_far", { pos = { x = 3180, y = 476, z = 39 } })
+    local ftok, ferr = M.NpcDanceWithPlayer(farNpc, { variant = 1 })
+    check(ferr == nil and ftok ~= nil, "far NpcDanceWithPlayer succeeded, err=" .. tostring(ferr))
+    local farData = { this = { id = farNpc.this.id } }
+    check(M.OrderPull(farNpc, farData) == true, "far NPC OrderPull succeeded")
+    check(farData.mn_doMove == true and farData.mn_doJoinPlayer == true, "far partner queues walk approach before couple dance")
+
+    -- Male partner (class="NPC") automatically selects Party_DancingPlayerWithFemale_Player + variant_03/variant_04
+    local maleNpc = E.soul("mn_partner_male", { pos = { x = 3172, y = 476, z = 39 } })
+    maleNpc.class = "NPC"
+    local mtok, merr = M.NpcDanceWithPlayer(maleNpc, { variant = 1 })
+    check(merr == nil and mtok ~= nil, "male NpcDanceWithPlayer succeeded, err=" .. tostring(merr))
+    local mData = { this = { id = maleNpc.this.id } }
+    check(M.OrderPull(maleNpc, mData) == true, "male NPC OrderPull succeeded")
+    check(mData.mn_animFrag == "Party_DancingPlayerWithFemale_Player", "male NPC uses Party_DancingPlayerWithFemale_Player")
+    check(mData.mn_animTags == "variant_03", "male NPC uses variant_03 partner retarget")
+
+    -- Console /order <npc> dancewith 2 works
+    E.console("/order mn_partner_test dancewith 2")
+    check(M.playerOrder ~= nil and M.playerOrder.tags == "variant_02", "/order dancewith 2 queued variant_02")
 end)
 
 return { cases = cases, order = order }

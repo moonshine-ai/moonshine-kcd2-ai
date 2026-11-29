@@ -746,7 +746,8 @@ Three details are easy to get wrong and hard to debug:
 ```
 app/            the companion app: src/ (the engine), gui/ (the window; ui/ is its page), tests/,
                 vendor/ (llama.cpp submodule, qwen3-tts, opus, mbedtls, webview, WebView2.h, headers)
-mod/            kcd2modgen: src/, vendor/miniz, harness/ (the Lua engine stub and its cases), assets/
+mod/            kcd2modgen: src/, vendor/miniz, harness/ (the Lua engine stub and its cases), assets/,
+                NPC_ORDERS.md (direct Lua NPC movement & animation API and interrupt architecture)
 installer/      Stage.ps1, publish.py, moonshine.iss, the console launcher (Moonshine.ps1), the verifiers, LICENSES/
 cloud/          bug-reports/: the Cloudflare Worker that receives what "Send bug report" sends
 scripts/        release.sh, fetch_*, build_*, release_version.sh, the scheduler and mouth-pak builders, fake_game.py,

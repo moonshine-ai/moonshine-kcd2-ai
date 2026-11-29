@@ -364,6 +364,7 @@ function Engine.soul(name, opts)
     Engine.entitySeq = Engine.entitySeq + 1
     e = { name = name, id = Engine.entitySeq, alive = true, down = false, anim = opts.anim or "",
           pos = opts.pos or { x = 0, y = 0, z = 0 } }
+    e.this = { id = "wuid:" .. tostring(name) .. ":" .. tostring(e.id) }
     e.soul = soulComponent(e)
     e.actor = actorComponent(e)
     e.inventory = Inventory.new(e)
@@ -886,7 +887,11 @@ function Engine.installGlobals()
             Engine.drawnLines = Engine.drawnLines or {}
             Engine.drawnLines[#Engine.drawnLines + 1] = { p1 = p1, p2 = p2, r = r, g = g, b = b, a = a }
         end,
-        GetTerrainElevation = function() return 0 end,
+        GetTerrainElevation = function(x, y)
+            if type(x) == "table" then x, y = x.x, x.y end
+            if type(Engine.terrainZ) == "function" then return Engine.terrainZ(x, y) end
+            return Engine.terrainZ or 0
+        end,
         -- The camera, for the frame check and /mark: at Henry's eyes looking where he
         -- faces unless a case has set Engine.camera = { pos = , dir = }.
         GetViewCameraPos = function()
@@ -1113,6 +1118,22 @@ function Engine.installGlobals()
             e.spec = spec
             return e.id
         end,
+        GetMyWUID = function(ent)
+            return ent and ent.this and ent.this.id or nil
+        end,
+        GetWuidDebugString = function(wuid)
+            return tostring(wuid)
+        end,
+        MakeTableFromType = function(typeName)
+            if typeName == "switch:teleportRequest" then
+                return { positionVec3 = { x = 0, y = 0, z = 0 }, positionWuid = nil, shouldUseWuidPosition = false }
+            end
+            return {}
+        end,
+        SendMessageToEntityData = function(wuid, msgType, data)
+            Engine.aiMessages[#Engine.aiMessages + 1] = { wuid = wuid, type = msgType, data = data }
+            return true
+        end,
     }
     Sound = { GetAudioTriggerID = function(name) return name end }
     Particle = { SpawnEffect = function() end }
@@ -1217,6 +1238,7 @@ function Engine.reset()
     Engine.camera = nil
     Engine.postFx = {}
     Engine.floorAt = nil
+    Engine.terrainZ = nil
     Engine.walls = nil
     Engine.walled = false
     Engine.framed = true
@@ -1225,6 +1247,7 @@ function Engine.reset()
     Engine.mounted = false
     Engine.interior = nil
     Engine.labels = nil
+    Engine.aiMessages = {}
     player = Engine.makePlayer()
     Moonshine.active = false
     Moonshine.npc = nil
