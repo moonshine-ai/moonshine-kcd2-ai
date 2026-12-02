@@ -1,0 +1,5 @@
+{
+  "Endpoint": "https://wus2.codesigning.azure.net/",
+  "CodeSigningAccountName": "skyshine-signing",
+  "CertificateProfileName": "skyshine-public-trust"
+}

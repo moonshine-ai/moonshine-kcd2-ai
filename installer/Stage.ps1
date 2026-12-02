@@ -47,8 +47,9 @@
 #
 # The installer, its uninstaller, Moonshine.exe and moonshine_app.exe are Authenticode-signed through Azure
 # Artifact Signing when installer\signing.json is present (the account, certificate profile
-# and endpoint; nothing secret) and the client tools are installed (winget install -e --id
-# Microsoft.Azure.ArtifactSigningClientTools); the credential is this machine's `az login`.
+# and endpoint; nothing secret), Azure.CodeSigning.Dlib.dll is installed (Microsoft.Trusted.Signing.Client
+# or Microsoft.Azure.ArtifactSigningClientTools), and signtool.exe is present (bundled or Windows SDK).
+# Credentials come from DefaultAzureCredential (AZURE_TENANT_ID/AZURE_CLIENT_ID/AZURE_CLIENT_SECRET or `az login`).
 # Without signing.json the build is unsigned, with a note; -NoSign forces that.
 #
 # -Quick stops after the manifest (see the parameter); -DownloadBase is MOONSHINE_DOWNLOAD_BASE
@@ -149,11 +150,25 @@ if ($NoSign) {
 } elseif (-not (Test-Path -LiteralPath $signMeta)) {
     Write-Output '  not signing: no installer\signing.json (the Artifact Signing account and certificate profile)'
 } else {
-    $toolsDir = @("$env:ProgramFiles\Artifact Signing Client Tools", "$env:ProgramFiles\Trusted Signing Client Tools") | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    if (-not $toolsDir) { Fail 'installer\signing.json is here but the signing tools are not: winget install -e --id Microsoft.Azure.ArtifactSigningClientTools (or build with -NoSign)' }
-    $signtool = @(Get-ChildItem -LiteralPath $toolsDir -Recurse -Filter 'signtool.exe' | Where-Object { $_.FullName -notmatch '\\(x86|arm64)\\' } | Select-Object -First 1)
-    $dlib = @(Get-ChildItem -LiteralPath $toolsDir -Recurse -Filter '*.Dlib.dll' | Where-Object { $_.FullName -match '\\x64\\' } | Select-Object -First 1)
-    if ($signtool.Count -eq 0 -or $dlib.Count -eq 0) { Fail "the signing tools under $toolsDir have no signtool.exe or x64 dlib" }
+    $toolsDirs = @(
+        "$env:ProgramFiles\Artifact Signing Client Tools",
+        "$env:ProgramFiles\Trusted Signing Client Tools",
+        "$env:LOCALAPPDATA\Microsoft\MicrosoftArtifactSigningClientTools"
+    ) | Where-Object { Test-Path -LiteralPath $_ }
+    if (-not $toolsDirs) { Fail 'installer\signing.json is here but the signing tools are not: install Microsoft.Trusted.Signing.Client or Microsoft.Azure.ArtifactSigningClientTools (or build with -NoSign)' }
+    $dlib = @($toolsDirs | ForEach-Object {
+        Get-ChildItem -LiteralPath $_ -Recurse -Filter '*.Dlib.dll' -ErrorAction SilentlyContinue
+    } | Where-Object { $_.FullName -notmatch '\\(x86|arm64)\\' } | Select-Object -First 1)
+    $signtool = @($toolsDirs | ForEach-Object {
+        Get-ChildItem -LiteralPath $_ -Recurse -Filter 'signtool.exe' -ErrorAction SilentlyContinue
+    } | Where-Object { $_.FullName -notmatch '\\(x86|arm64)\\' } | Select-Object -First 1)
+    if ($signtool.Count -eq 0 -and (Test-Path -LiteralPath "${env:ProgramFiles(x86)}\Windows Kits\10\bin")) {
+        $signtool = @(Get-ChildItem -LiteralPath "${env:ProgramFiles(x86)}\Windows Kits\10\bin" -Recurse -Filter 'signtool.exe' -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1)
+    }
+    if ($signtool.Count -eq 0 -or $dlib.Count -eq 0) { Fail "missing signtool.exe (Windows 10/11 SDK Signing Tools) or x64 Azure.CodeSigning.Dlib.dll" }
     $signCmd = Join-Path $stage 'sign.cmd'
     Set-Content -LiteralPath $signCmd -Encoding ASCII -Value @(
         '@echo off',
@@ -165,7 +180,7 @@ function Sign-File([string]$path) {
     if (-not $signCmd) { return }
     if ((Get-AuthenticodeSignature -LiteralPath $path).Status -eq 'Valid') { return }
     & $signCmd $path 2>&1 | Where-Object { "$_" -match 'rror|Success' } | ForEach-Object { Write-Output "    $_" }
-    if ($LASTEXITCODE -ne 0) { Fail "signing $path failed ($LASTEXITCODE); is `az login` current on this machine?" }
+    if ($LASTEXITCODE -ne 0) { Fail "signing $path failed ($LASTEXITCODE); check Azure signing credentials (AZURE_TENANT_ID/CLIENT_ID/CLIENT_SECRET or az login) on this machine" }
     $sig = Get-AuthenticodeSignature -LiteralPath $path
     if ($sig.Status -ne 'Valid') { Fail "$path was signed but the signature is $($sig.Status)" }
     Write-Output ("  signed " + (Split-Path -Leaf $path) + " as " + $sig.SignerCertificate.Subject)
