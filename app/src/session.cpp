@@ -288,6 +288,9 @@ void Session::handle(const Event& event) {
             // Spoken in main.cpp, which has the speaker. Nothing about the conversation
             // changes because a line was heard.
             break;
+        case Marker::Sfx:
+            // Played asynchronously in main.cpp (world ambient/footstep SFX).
+            break;
         case Marker::Skipped:
             // Hushed in main.cpp, which has the speaker; a reply being written when the
             // player skipped was cut in answer (Listener::skipped), ahead of this.
@@ -2224,7 +2227,7 @@ bool Session::answer_scripted(std::string_view said, bool remember) {
         // again or given up.
         const bool owed = std::find(found->commands.begin(), found->commands.end(), row.command) !=
                           found->commands.end();
-        if (owed && (row.command == kQuestComplete || row.command == kQuestLie || row.command == kQuestQuiet ||
+        if (owed && (row.command == kQuestComplete || row.command == kQuestSecret || row.command == kQuestLie || row.command == kQuestQuiet ||
                      row.command == kQuestConfess || row.command == kQuestKeep || row.command == kQuestAbandon)) {
             ending = settle(row.command);
             if (ending->leads_on) {
@@ -2304,7 +2307,8 @@ Session::Settled Session::settle(std::string_view command) {
     // quiet `quiet`, confess `dead`; a plain complete keeps the how the holder's leg set,
     // which the dump already carries).
     const std::string how = command == kQuestLie ? "lied" : command == kQuestKeep ? "kept"
-                            : command == kQuestQuiet ? "quiet" : command == kQuestConfess ? "dead"
+                            : command == kQuestQuiet ? "quiet" : command == kQuestSecret ? "secret"
+                            : command == kQuestConfess ? "dead"
                             : command == kQuestAbandon ? "abandoned"
                             : command == kQuestThreaten ? "threatened"
                             : std::string();

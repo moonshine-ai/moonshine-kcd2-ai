@@ -23,6 +23,10 @@ TEST_CASE("a line that is nobody's in particular is spoken by the stand-in") {
     CHECK(stand_in_voice("not-defined") == "toby");
     CHECK(stand_in_voice("") == "toby");
     CHECK(clone_for("henry", "maeve") == "spencer");
+    CHECK(clone_for("henry", "maeve", "bryony") == "bryony");
+    CHECK(clone_for("henry", "maeve", "") == "spencer");
+    CHECK(clone_for("female", "", "bryony") == "maeve");
+    CHECK(clone_for("npc", "maeve", "bryony") == "maeve");
     CHECK(clone_for("female", "") == "maeve");
     CHECK(clone_for("npc", "maeve") == "maeve");
     CHECK(clone_for("npc", "") == "toby");
@@ -98,4 +102,24 @@ TEST_CASE("the imported catalogue is the id and who it is") {
     CHECK(voices[2].about.empty());
 
     std::filesystem::remove_all(dir);
+}
+
+TEST_CASE("synthesize_sfx_pcm generates crescendoing cellar footsteps") {
+    CHECK(synthesize_sfx_pcm("unknown_sfx", 2.0, 24000).empty());
+    const std::vector<std::int16_t> pcm = synthesize_sfx_pcm("cellar_footsteps", 6.0, 24000);
+    REQUIRE(pcm.size() == 6 * 24000);
+    // Early steps should be clearly audible, and final steps significantly louder (approaching).
+    auto peak_in = [&](std::size_t a, std::size_t b) {
+        int mx = 0;
+        for (std::size_t i = a; i < b && i < pcm.size(); ++i) {
+            const int v = pcm[i] < 0 ? -int(pcm[i]) : int(pcm[i]);
+            if (v > mx) mx = v;
+        }
+        return mx;
+    };
+    const int early_peak = peak_in(0, 2 * 24000);
+    const int late_peak = peak_in(4 * 24000, 6 * 24000);
+    CHECK(early_peak > 1500);
+    CHECK(late_peak > early_peak * 2);
+    CHECK(late_peak <= 32000);
 }

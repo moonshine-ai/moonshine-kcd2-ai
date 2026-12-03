@@ -192,8 +192,9 @@ std::string voice_for(std::string_view gender, std::string_view age, std::string
     return std::string(pool->voices[soul_hash(soul) % pool->count]);
 }
 
-std::string clone_for(std::string_view who, std::string_view actor) {
-    if (who == "henry") return std::string(kHenryVoice);
+std::string clone_for(std::string_view who, std::string_view actor,
+                      std::string_view henry_voice) {
+    if (who == "henry") return std::string(henry_voice.empty() ? kHenryVoice : henry_voice);
     if (who == "female" || who == "male") return stand_in_voice(who);
     if (!actor.empty()) return std::string(actor);
     return stand_in_voice("");
@@ -2028,6 +2029,19 @@ std::size_t Speaker::cached_lines() const {
     return impl_->phrases ? impl_->phrases->size() : 0;
 }
 
+void play_sfx_async(std::string name, double duration_sec) {
+    constexpr int kRate = 24000;
+    std::vector<std::int16_t> pcm = synthesize_sfx_pcm(name, duration_sec, kRate);
+    if (pcm.empty()) return;
+    std::thread([pcm = std::move(pcm)]() {
+        std::atomic<bool> cancel{false};
+        Feed feed(0, pcm.size(), kRate, cancel);
+        feed.push(pcm.data(), pcm.size());
+        feed.finish();
+        play_feed(feed, kRate, cancel);
+    }).detach();
+}
+
 #else
 
 struct Speaker::Impl {};
@@ -2062,6 +2076,100 @@ const std::string& Speaker::voice() const {
     return empty;
 }
 
+void play_sfx_async(std::string, double) {}
+
 #endif
+
+std::vector<std::int16_t> synthesize_sfx_pcm(std::string_view name, double duration_sec,
+                                             int sample_rate) {
+    if (name != "cellar_footsteps" || sample_rate <= 0) return {};
+    const double dur = std::clamp(duration_sec > 0.0 ? duration_sec : 12.0, 1.0, 30.0);
+    const std::size_t total = static_cast<std::size_t>(dur * static_cast<double>(sample_rate));
+    std::vector<float> buf(total, 0.0f);
+
+    // Deterministic xorshift32 PRNG for natural stone/gravel grit without std::mt19937 overhead.
+    std::uint32_t rng = 0x1403A5C7u;
+    auto next_noise = [&]() -> float {
+        rng ^= rng << 13;
+        rng ^= rng >> 17;
+        rng ^= rng << 5;
+        return (static_cast<float>(rng & 0xFFFFu) / 32767.5f) - 1.0f;
+    };
+
+    // Place heavy deliberate boots every ~0.68 s with slight human stride variation.
+    double t = 0.25;
+    int step_idx = 0;
+    while (t < dur - 0.35) {
+        const double progress = std::clamp(t / dur, 0.0, 1.0);
+        // Audible from the very first distant step, swelling strongly as Andrew reaches the door.
+        const float dist_gain = static_cast<float>(0.26 + 0.70 * std::pow(progress, 1.35));
+        const bool left = (step_idx % 2) == 0;
+        const float base_freq = left ? 82.0f : 92.0f;
+        const std::size_t start = static_cast<std::size_t>(t * sample_rate);
+
+        // 1) Heavy heel impact (~90 ms): pitch-dropping low thump + muffled stone/gravel crunch.
+        const std::size_t heel_len = static_cast<std::size_t>(0.095 * sample_rate);
+        float lp_grit = 0.0f;
+        const float grit_alpha = static_cast<float>(0.10 + 0.16 * progress);
+        for (std::size_t i = 0; i < heel_len && start + i < total; ++i) {
+            const float dt = static_cast<float>(i) / static_cast<float>(sample_rate);
+            const float env_thump = std::exp(-dt * 34.0f) * std::min(1.0f, dt / 0.004f);
+            const float freq = base_freq * (1.0f + 0.75f * std::exp(-dt * 45.0f));
+            const float thump = std::sin(6.2831853f * freq * dt) * env_thump * 0.85f;
+
+            const float raw_n = next_noise();
+            lp_grit += grit_alpha * (raw_n - lp_grit);
+            const float env_grit = std::exp(-dt * 48.0f) * std::min(1.0f, dt / 0.003f);
+            const float grit = lp_grit * env_grit * 0.55f;
+
+            buf[start + i] += (thump + grit) * dist_gain;
+        }
+
+        // 2) Secondary sole/toe weight roll (~75 ms later, softer muffled thud + brief scuff).
+        const std::size_t toe_start = start + static_cast<std::size_t>(0.082 * sample_rate);
+        const std::size_t toe_len = static_cast<std::size_t>(0.070 * sample_rate);
+        float lp_scuff = 0.0f;
+        for (std::size_t i = 0; i < toe_len && toe_start + i < total; ++i) {
+            const float dt = static_cast<float>(i) / static_cast<float>(sample_rate);
+            const float env = std::exp(-dt * 46.0f) * std::min(1.0f, dt / 0.005f);
+            const float thump = std::sin(6.2831853f * (base_freq * 1.35f) * dt) * env * 0.36f;
+            lp_scuff += (grit_alpha * 1.15f) * (next_noise() - lp_scuff);
+            const float scuff = lp_scuff * env * 0.28f;
+            buf[toe_start + i] += (thump + scuff) * dist_gain;
+        }
+
+        // Natural human pace (~0.66 - 0.72 s), slowing very slightly right before reaching the door.
+        const double jitter = (static_cast<double>(rng & 0xFFu) / 255.0 - 0.5) * 0.045;
+        t += 0.67 + jitter + (progress > 0.85 ? 0.06 : 0.0);
+        ++step_idx;
+    }
+
+    // Subterranean stone-passage echo (multi-tap damped reflections) + distance low-pass muffling.
+    struct Tap { double ms; float gain; };
+    const Tap taps[] = {{39.0, 0.30f}, {83.0, 0.20f}, {131.0, 0.12f}, {193.0, 0.07f}};
+    std::vector<float> wet = buf;
+    for (const Tap& tap : taps) {
+        const std::size_t delay = static_cast<std::size_t>(tap.ms * 0.001 * sample_rate);
+        for (std::size_t i = delay; i < total; ++i) {
+            wet[i] += buf[i - delay] * tap.gain;
+        }
+    }
+
+    // 1-pole low-pass filter simulating thick cellar door & stone wall (opens gently as he nears).
+    std::vector<std::int16_t> pcm(total, 0);
+    float y = 0.0f;
+    for (std::size_t i = 0; i < total; ++i) {
+        const double progress = static_cast<double>(i) / static_cast<double>(total);
+        const float cutoff_hz = static_cast<float>(520.0 + 1150.0 * progress);
+        const float alpha = std::clamp(
+            static_cast<float>(6.2831853 * cutoff_hz / (6.2831853 * cutoff_hz + sample_rate)),
+            0.02f, 0.75f);
+        y += alpha * (wet[i] - y);
+        // Smooth soft-clip & scale to loud, crisp audible level without harsh distortion.
+        const float shaped = std::tanh(y * 1.15f) * 24000.0f;
+        pcm[i] = static_cast<std::int16_t>(std::clamp(shaped, -32000.0f, 32000.0f));
+    }
+    return pcm;
+}
 
 }  // namespace moonshine

@@ -38,6 +38,7 @@ TEST_CASE("settings: a file nobody has written is the defaults") {
     const Settings s = parse_settings("");
     CHECK(s.root.empty());
     CHECK(s.mic);
+    CHECK(s.henry_voice.empty());
     CHECK(s.launch_game);
     // Opening Moonshine starts it, unless that has been turned off.
     CHECK(s.autostart);
@@ -63,6 +64,7 @@ TEST_CASE("settings: the file the installer writes, and what a person adds to it
 TEST_CASE("settings: the model, the switches, and the last line for a key winning") {
     const Settings s = parse_settings(
         "mic = off\n"
+        "henry_voice = bryony\n"
         "launch_game = no\n"
         "autostart = off\n"
         "model = API\n"
@@ -73,6 +75,7 @@ TEST_CASE("settings: the model, the switches, and the last line for a key winnin
         "experimental_quests = on\n"
         "api_model = the-later-one\n");
     CHECK_FALSE(s.mic);
+    CHECK(s.henry_voice == "bryony");
     CHECK_FALSE(s.launch_game);
     CHECK_FALSE(s.autostart);
     CHECK(s.api);

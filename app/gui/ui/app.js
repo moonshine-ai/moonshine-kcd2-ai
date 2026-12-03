@@ -250,6 +250,7 @@
       launch_game: $('set-launch').checked,
       autostart: $('set-autostart').checked,
       mic: $('set-mic').checked,
+      henry_voice: $('set-henry-voice').value,
       api: $('set-api').checked,
       api_url: $('set-api-url').value.trim(),
       api_model: $('set-api-model').value.trim(),
@@ -261,6 +262,54 @@
   }
 
   let removeKey = false;
+  let voicePreviewBusy = false;
+
+  function fillVoices(s, preserveValue) {
+    const select = $('set-henry-voice');
+    const voices = s.voices || [];
+    const defaultId = s.default_henry_voice || 'spencer';
+    const wanted = preserveValue ? select.value : (s.settings.henry_voice || '');
+    const key = JSON.stringify(voices) + '|' + defaultId + '|' + wanted;
+    if (select.dataset.key === key) {
+      select.value = wanted;
+      return;
+    }
+    select.dataset.key = key;
+    select.textContent = '';
+
+    const defaultMeta = voices.find((v) => v.id === defaultId);
+    const defaultLabel = 'Default (' + (defaultMeta ? defaultMeta.name : 'Spencer') + ')';
+    select.append(new Option(defaultLabel, ''));
+
+    const groups = [
+      { label: 'British \u2014 Female', match: (v) => v.locale === 'en-gb' && v.gender === 'female' },
+      { label: 'British \u2014 Male', match: (v) => v.locale === 'en-gb' && v.gender === 'male' },
+      { label: 'American \u2014 Female', match: (v) => v.locale === 'en-us' && v.gender === 'female' },
+      { label: 'American \u2014 Male', match: (v) => v.locale === 'en-us' && v.gender === 'male' },
+      { label: 'Characters', match: (v) => v.locale === 'characters' },
+      { label: 'Custom', match: () => true },
+    ];
+    const placed = new Set([defaultId]);
+    let hasWanted = wanted === '';
+    for (const group of groups) {
+      const members = voices.filter((v) => !placed.has(v.id) && group.match(v));
+      if (!members.length) continue;
+      const optgroup = document.createElement('optgroup');
+      optgroup.label = group.label;
+      for (const v of members) {
+        placed.add(v.id);
+        const label = v.age ? v.name + ' (' + v.age + ')' : v.name;
+        optgroup.append(new Option(label, v.id));
+        if (v.id === wanted) hasWanted = true;
+      }
+      select.append(optgroup);
+    }
+    if (!hasWanted) {
+      const known = voices.find((v) => v.id === wanted);
+      select.append(new Option(known ? known.name : wanted, wanted));
+    }
+    select.value = wanted;
+  }
 
   function dirty() {
     if (!state) return false;
@@ -275,6 +324,7 @@
     $('set-launch').checked = set.launch_game;
     $('set-autostart').checked = set.autostart;
     $('set-mic').checked = set.mic;
+    fillVoices(s, false);
     $('set-local').checked = !set.api;
     $('set-api').checked = set.api;
     $('set-api-url').value = set.api_url;
@@ -295,6 +345,22 @@
     const found = state.check.game_root;
     $('root-found').textContent = $('set-root').value.trim() ? ''
       : found ? 'Found at ' + found : 'Not found yet. Choose the folder the game is installed in.';
+    const voices = state.voices || [];
+    const picked = $('set-henry-voice').value;
+    const lookup = picked || state.default_henry_voice || 'spencer';
+    const meta = voices.find((v) => v.id === lookup);
+    if (!voices.length) {
+      $('voice-about').textContent = 'Voices are not installed yet.';
+    } else if (meta && meta.description) {
+      $('voice-about').textContent = meta.description;
+    } else if (meta) {
+      $('voice-about').textContent = 'Custom voice from models/phonon/voices.';
+    } else if (picked) {
+      $('voice-about').textContent = 'This voice file was not found under models/phonon/voices; Moonshine will fall back to another voice.';
+    } else {
+      $('voice-about').textContent = 'The voice used for Henry\u2019s own lines in conversation.';
+    }
+    $('voice-preview').disabled = voicePreviewBusy || !voices.length;
     const kept = state.has_key && !removeKey;
     $('set-api-key').placeholder = removeKey ? 'Removed when you save' : kept ? 'A key is saved. Type to replace it.' : '';
     $('key-remove').hidden = !kept;
@@ -322,6 +388,31 @@
     fillSettings(state);
     setResult($('save-result'), '', '');
     setResult($('api-result'), '', '');
+    setResult($('voice-result'), '', '');
+  });
+
+  $('set-henry-voice').addEventListener('change', () => {
+    setResult($('voice-result'), '', '');
+  });
+
+  $('voice-preview').addEventListener('click', async () => {
+    if (voicePreviewBusy) return;
+    voicePreviewBusy = true;
+    $('voice-preview').disabled = true;
+    setResult($('voice-result'), 'Playing sample\u2026', '');
+    let answer;
+    try {
+      answer = await call('previewVoice', { voice: $('set-henry-voice').value });
+    } catch (error) {
+      answer = { ok: false, error: 'The voice could not be played.' };
+    }
+    voicePreviewBusy = false;
+    refreshSettings();
+    if (answer.ok) {
+      setResult($('voice-result'), '', '');
+    } else {
+      setResult($('voice-result'), answer.error || 'The voice could not be played.', 'error');
+    }
   });
 
   $('choose-folder').addEventListener('click', async () => {
@@ -532,6 +623,7 @@
     // A form nobody has touched follows the settings (the folder picker on the home
     // screen changes them, and so does a save); one being edited is left alone.
     if (first || (!touched && dirty())) fillSettings(s);
+    else fillVoices(s, true);
     refreshSettings();
   }
 

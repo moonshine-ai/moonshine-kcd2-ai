@@ -95,7 +95,9 @@ std::string voice_for(std::string_view gender, std::string_view age, std::string
 
 // Which clone speaks a line the mod has put on screen. `who` is henry, male, female,
 // or npc -- npc is whoever the conversation is open with, and `actor` is their stand-in.
-std::string clone_for(std::string_view who, std::string_view actor);
+// `henry_voice`, when non-empty, replaces kHenryVoice for Henry's own lines.
+std::string clone_for(std::string_view who, std::string_view actor,
+                      std::string_view henry_voice = {});
 
 class Speaker {
 public:
@@ -181,6 +183,15 @@ private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
+
+// Synthesize a procedural 16-bit mono PCM sound effect (e.g. "cellar_footsteps": muffled
+// heavy boots approaching up a stone tunnel behind a closed cellar door).
+std::vector<std::int16_t> synthesize_sfx_pcm(std::string_view name, double duration_sec,
+                                             int sample_rate = 24000);
+
+// Play a named sound effect asynchronously on the system audio device without blocking
+// the TTS speaker queue (so Henry's self-talk plays naturally over approaching footsteps).
+void play_sfx_async(std::string name, double duration_sec);
 
 }  // namespace moonshine
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<database xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="barbora" xsi:noNamespaceSchemaLocation="../database.xsd">
+	<clothing_presets version="2">
+		<clothing_preset clothing_preset_id="a8c3e1f4-9b72-5d4a-8e61-2f4c7b9a1e03" clothing_preset_name="moonshine_names_alice_red" gender="Female">
+			<Items>
+				<Guid>976bda3f-81bd-49db-ac7a-9c2faf3bbc8a</Guid>
+				<Guid>67941ef7-bb74-4f4e-b84a-0421c88b204a</Guid>
+				<Guid>8a007e87-9d44-4fcc-8ce3-6dc5171a0eb4</Guid>
+			</Items>
+		</clothing_preset>
+	</clothing_presets>
+</database>

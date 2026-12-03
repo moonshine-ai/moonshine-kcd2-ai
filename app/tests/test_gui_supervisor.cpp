@@ -263,6 +263,7 @@ TEST_CASE("command: the weights are found by shape, and the settings become flag
     Settings settings;
     settings.root = "D:\\Games\\Kingdom Come";
     settings.mic = false;
+    settings.henry_voice = "bryony";
     settings.args = "--threads 6";
 
     const Command command = engine_command(paths, settings, "");
@@ -278,6 +279,7 @@ TEST_CASE("command: the weights are found by shape, and the settings become flag
     CHECK(fs::path(arg_after(command, "--stt-model")) == fs::path("models") / "stt" / "tiny-streaming-en");
     CHECK(arg_after(command, "--root") == "D:\\Games\\Kingdom Come");
     CHECK(has_arg(command, "--no-mic"));
+    CHECK(arg_after(command, "--henry-voice") == "bryony");
     // What was written by hand comes last, and so has the last word.
     REQUIRE(command.args.size() >= 2);
     CHECK(command.args[command.args.size() - 2] == "--threads");

@@ -18,6 +18,7 @@
 //   saveSettings {settings.., key}   write moonshine.cfg (and the key, to the system's
 //                                    store); restarts a running engine
 //   testApi {api_url, ..}            ask the API in the form one small question (slow)
+//   previewVoice {voice}             speak a short sample line in that voice (slow)
 //   checkUpdate, applyUpdate, repair, cancelTask, dismissTask
 //   collectLogs                      the zip of logs, on the desktop
 //   sendReport {name, email,         the same zip, sent to us with what the player wrote
@@ -100,6 +101,13 @@ struct UpdateState {
     std::string error;
 };
 
+// The default voice for Henry's own lines (mirrors app/src/voice.h's kHenryVoice).
+inline constexpr const char* kDefaultHenryVoice = "spencer";
+
+// The Phonon voices installed under `home / models / phonon / voices`, joined with
+// metadata from `voices.json` when present. Sorted by display name.
+nlohmann::json available_voices(const std::filesystem::path& home);
+
 // The home screen's words, from everything else. A function of its arguments, so that
 // every sentence a player can be shown is in one place and under test.
 HomeView home_view(const CheckState& check, const EngineState& engine, const TaskState& task,
@@ -177,6 +185,7 @@ private:
     void begin_play();
     nlohmann::json save_settings(const nlohmann::json& args);
     nlohmann::json test_api(const nlohmann::json& args);
+    nlohmann::json preview_voice(const nlohmann::json& args);
     nlohmann::json read_log(const nlohmann::json& args);
     nlohmann::json open(const nlohmann::json& args);
     bool begin_task(const std::string& kind, const std::string& title);
@@ -201,6 +210,7 @@ private:
     std::uint64_t revision_ = 0;
     Settings settings_;
     bool has_key_ = false;
+    nlohmann::json voices_ = nlohmann::json::array();
     CheckState check_;
     std::uint64_t check_generation_ = 0;
     TaskState task_;

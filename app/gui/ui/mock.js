@@ -37,9 +37,22 @@
       engine: { state: 'idle', message: '', restarts: 0, phase: '', talking_to: '', model: '', remote_model: false,
                 voice: false, ear: false, game_log: false, error: '' },
       check: { state: 'done', ready: true, game_root: items[0].text, error: '', items: JSON.parse(JSON.stringify(items)) },
-      settings: { root: '', args: '', mic: true, launch_game: true, autostart: true, api: false, api_url: '',
+      settings: { root: '', args: '', mic: true, henry_voice: '', launch_game: true, autostart: true, api: false, api_url: '',
                   api_model: '', api_extra: '', api_guessing: false, experimental_quests: false },
       has_key: false,
+      default_henry_voice: 'spencer',
+      voices: [
+        { id: 'alfie', name: 'Alfie', locale: 'en-gb', gender: 'male', age: 'Young Adult', description: 'Punchy and forward, with crisp consonant attack.' },
+        { id: 'bryony', name: 'Bryony', locale: 'en-gb', gender: 'female', age: 'Middle-age', description: 'Full, rich mid-range tones, softly relaxed and spoken close to the mic.' },
+        { id: 'elodie-rose', name: 'Elodie-Rose', locale: 'en-gb', gender: 'female', age: 'Young', description: 'A young British voice with sharp, enthusiastic energy and crisp articulation.' },
+        { id: 'freya', name: 'Freya', locale: 'en-gb', gender: 'female', age: 'Young', description: 'A young British voice, glossy and confident with bubbly sparkle.' },
+        { id: 'imogen', name: 'Imogen', locale: 'en-gb', gender: 'female', age: 'Adult', description: 'A bubbly, friendly British English adult voice.' },
+        { id: 'lottie', name: 'Lottie', locale: 'en-gb', gender: 'female', age: 'Young Adult', description: 'Sparky and to the point, high forward energy with clean edges on the consonants.' },
+        { id: 'maeve', name: 'Maeve', locale: 'en-gb', gender: 'female', age: 'Adult', description: 'A sparky, attentive British English adult voice that gets to the point with a smile.' },
+        { id: 'pippa', name: 'Pippa', locale: 'en-gb', gender: 'female', age: 'Adult', description: 'A confident, upbeat British English adult voice with infectious energy.' },
+        { id: 'spencer', name: 'Spencer', locale: 'en-gb', gender: 'male', age: 'Middle-age', description: 'Light and airy, sitting a touch higher, with crisp consonants and a slow, patient delivery.' },
+        { id: 'toby', name: 'Toby', locale: 'en-gb', gender: 'male', age: 'Adult', description: 'A sparky, attentive British English adult voice.' },
+      ],
       task: { kind: '', running: false, title: '', detail: '', done: 0, total: 0, error: '', result: '', path: '' },
       update: { state: 'current', latest: '0.9.102.28', error: '' },
       report: { name: '', email: '', name_limit: 200, email_limit: 254, description_limit: 4000 },
@@ -61,8 +74,8 @@
     loading: () => running('loading-model', { tone: 'busy', title: 'Starting', detail: 'Loading the language model' }, { voice: false, ear: false }),
     warming: () => running('warming', { tone: 'busy', title: 'Starting', detail: 'Getting the voices ready' }),
     waiting: () => running('ready', { title: 'Waiting for the game', detail: 'Moonshine is ready and joins in when the game is up.' }, { game_log: false }),
-    listening: () => running('ready', { title: 'Listening', detail: 'Walk up to someone in the game and talk to them.' }),
-    talking: () => running('talking', { title: 'Talking with Innkeeper Betty' }, { talking_to: 'Innkeeper Betty' }),
+    listening: () => running('ready', { title: 'Listening', detail: 'Walk up to someone in the game and talk to them. Hold V (or RT / R2 on a controller) when the dialogue menu is up to speak.' }),
+    talking: () => running('talking', { title: 'Talking with Innkeeper Betty', detail: 'Hold V on the keyboard (or RT / R2 on a controller) when the dialogue menu is up to speak.' }, { talking_to: 'Innkeeper Betty' }),
     // The game was quit and Moonshine left running: Play starts the game again.
     gone: () => running('ready', { title: 'Waiting for the game',
                                    detail: 'Kingdom Come: Deliverance 2 is not running. Press Play to start it; Moonshine is ready and joins in.',
@@ -211,6 +224,8 @@
       case 'testApi':
         return later(args.api_url.indexOf('bad') >= 0 ? { ok: false, error: 'The API did not accept the key. Check it in Settings.' }
                                                       : { ok: true, model: args.api_model, reply: 'ready', seconds: 0.62, reasons: false }, 1200);
+      case 'previewVoice':
+        return later(ok, 800);
       case 'chooseFolder': return later({ ok: true, path: 'D:\\SteamLibrary\\steamapps\\common\\KingdomComeDeliverance2' }, 300);
       case 'repair': go('repairing', true); timers.push(setTimeout(() => go('repaired', true), 4000)); return later(ok);
       case 'cancelTask': go('ready', true); return later(ok);

@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <ctime>
 #include <fstream>
+#include <map>
 #include <sstream>
 #include <system_error>
 
@@ -57,6 +58,7 @@ std::string leaf(const std::string& path) {
 
 json settings_json(const Settings& s) {
     return {{"root", s.root},           {"args", s.args},           {"mic", s.mic},
+            {"henry_voice", s.henry_voice},
             {"launch_game", s.launch_game}, {"autostart", s.autostart}, {"api", s.api},
             {"api_url", s.api_url},     {"api_model", s.api_model}, {"api_extra", s.api_extra},
             {"api_guessing", s.api_guessing}, {"experimental_quests", s.experimental_quests}};
@@ -76,6 +78,7 @@ Settings settings_from(const json& in, Settings s) {
     text("root", s.root);
     text("args", s.args);
     flag("mic", s.mic);
+    text("henry_voice", s.henry_voice);
     flag("launch_game", s.launch_game);
     flag("autostart", s.autostart);
     flag("api", s.api);
@@ -85,6 +88,40 @@ Settings settings_from(const json& in, Settings s) {
     flag("api_guessing", s.api_guessing);
     flag("experimental_quests", s.experimental_quests);
     return s;
+}
+
+bool valid_voice_id(std::string_view id) {
+    if (id.empty()) return true;
+    if (id.find("..") != std::string_view::npos) return false;
+    for (unsigned char c : id) {
+        if (c < 0x20 || c == '/' || c == '\\') return false;
+    }
+    return true;
+}
+
+std::string format_voice_name(std::string_view id) {
+    std::string out;
+    bool cap = true;
+    for (unsigned char c : id) {
+        if (c == '_') {
+            out += ' ';
+            cap = true;
+        } else if (c == '-') {
+            out += '-';
+            cap = true;
+        } else {
+            out += static_cast<char>(cap ? std::toupper(c) : c);
+            cap = false;
+        }
+    }
+    return out;
+}
+
+std::string lowered_ascii(std::string_view text) {
+    std::string out(text);
+    std::transform(out.begin(), out.end(), out.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    return out;
 }
 
 // What is wrong with the API half of some settings, in a sentence; empty when nothing is.
@@ -211,6 +248,90 @@ bool missing_item(const CheckState& check, const std::string& name) {
 
 }  // namespace
 
+json available_voices(const fs::path& home) {
+    const fs::path phonon = home / "models" / "phonon";
+    const fs::path voices_dir = phonon / "voices";
+    std::vector<std::string> ids;
+    std::error_code ec;
+    for (fs::directory_iterator it(voices_dir, ec), end; !ec && it != end; it.increment(ec)) {
+        std::error_code kind;
+        if (!it->is_regular_file(kind) || it->path().extension() != ".safetensors") continue;
+        const std::string id = utf8_of(it->path().stem());
+        if (!id.empty()) ids.push_back(id);
+    }
+    if (ids.empty()) return json::array();
+
+    struct Meta {
+        std::string name;
+        std::string locale;
+        std::string gender;
+        std::string age;
+        std::string description;
+    };
+    std::map<std::string, Meta> meta;
+    const json catalog = json::parse(file_text(phonon / "voices.json"), nullptr, false);
+    if (catalog.is_object()) {
+        const auto list = catalog.find("voices");
+        if (list != catalog.end() && list->is_array()) {
+            const auto str = [](const json& obj, const char* key) {
+                const auto it = obj.find(key);
+                return it != obj.end() && it->is_string() ? it->get<std::string>() : std::string();
+            };
+            for (const json& row : *list) {
+                if (!row.is_object()) continue;
+                const std::string id = str(row, "id");
+                if (id.empty()) continue;
+                meta[id] = {str(row, "name"), str(row, "locale"), str(row, "gender"),
+                            str(row, "age"), str(row, "description")};
+            }
+        }
+    }
+
+    struct VoiceRow {
+        std::string id;
+        std::string name;
+        std::string sort_name;
+        std::string locale;
+        std::string gender;
+        std::string age;
+        std::string description;
+    };
+    std::vector<VoiceRow> rows;
+    rows.reserve(ids.size());
+    for (const std::string& id : ids) {
+        VoiceRow row;
+        row.id = id;
+        const auto it = meta.find(id);
+        if (it != meta.end()) {
+            row.name = it->second.name.empty() ? format_voice_name(id) : it->second.name;
+            row.locale = it->second.locale.empty() ? "custom" : it->second.locale;
+            row.gender = it->second.gender;
+            row.age = it->second.age;
+            row.description = it->second.description;
+        } else {
+            row.name = format_voice_name(id);
+            row.locale = "custom";
+        }
+        row.sort_name = lowered_ascii(row.name);
+        rows.push_back(std::move(row));
+    }
+    std::sort(rows.begin(), rows.end(), [](const VoiceRow& a, const VoiceRow& b) {
+        if (a.sort_name != b.sort_name) return a.sort_name < b.sort_name;
+        return a.id < b.id;
+    });
+
+    json out = json::array();
+    for (const VoiceRow& row : rows) {
+        out.push_back({{"id", row.id},
+                       {"name", row.name},
+                       {"locale", row.locale},
+                       {"gender", row.gender},
+                       {"age", row.age},
+                       {"description", row.description}});
+    }
+    return out;
+}
+
 HomeView home_view(const CheckState& check, const EngineState& engine, const TaskState& task,
                    const Settings& settings) {
     HomeView view;
@@ -305,6 +426,9 @@ HomeView home_view(const CheckState& check, const EngineState& engine, const Tas
         view.tone = "live";
         if (engine.phase == "talking") {
             view.title = engine.talking_to.empty() ? "In conversation" : "Talking with " + engine.talking_to;
+            if (settings.mic) {
+                view.detail = "Hold V on the keyboard (or RT / R2 on a controller) when the dialogue menu is up to speak.";
+            }
         } else if (engine.game == "starting") {
             view.tone = "busy";
             view.title = "Starting the game";
@@ -330,7 +454,9 @@ HomeView home_view(const CheckState& check, const EngineState& engine, const Tas
             view.detail = "Moonshine is ready and joins in when the game is up.";
         } else {
             view.title = "Listening";
-            view.detail = "Walk up to someone in the game and talk to them.";
+            view.detail = settings.mic
+                ? "Walk up to someone in the game and talk to them. Hold V (or RT / R2 on a controller) when the dialogue menu is up to speak."
+                : "Walk up to someone in the game and talk to them.";
         }
         // The last thing asked of the model failed: said, with where to go about it.
         if (!engine.error.empty()) {
@@ -394,6 +520,7 @@ Controller::Controller(Parts parts)
       }()) {
     settings_ = config_.load();
     has_key_ = !parts_.secrets->get().empty();
+    voices_ = available_voices(parts_.paths.home);
 }
 
 Controller::~Controller() { shutdown(); }
@@ -522,12 +649,14 @@ void Controller::run_check(bool then_play) {
                 }
             }
         }
+        const json voices = available_voices(parts_.paths.home);
         bool play = false;
         {
             std::lock_guard<std::mutex> held(lock_);
             // A check started since has the newer settings; this one's answer is stale.
             if (generation != check_generation_) return;
             check_ = found;
+            voices_ = voices;
             play = then_play && found.state == "done" && found.ready;
         }
         if (play) begin_play();
@@ -553,6 +682,7 @@ json Controller::save_settings(const json& args) {
         before = settings_;
     }
     const Settings next = settings_from(args, before);
+    if (!valid_voice_id(next.henry_voice)) return {{"ok", false}, {"error", "The voice name is not valid."}};
     if (const std::string trouble = api_trouble(next); !trouble.empty()) return {{"ok", false}, {"error", trouble}};
 
     // The key: absent from the call means leave what is kept; a string replaces it, and an
@@ -628,6 +758,32 @@ json Controller::test_api(const json& args) {
                                        : "The API did not answer in time."}};
     }
     return answer;
+}
+
+json Controller::preview_voice(const json& args) {
+    const std::string asked = args.contains("voice") && args["voice"].is_string()
+                                  ? trimmed(args["voice"].get<std::string>())
+                                  : std::string();
+    if (!valid_voice_id(asked)) return {{"ok", false}, {"error", "The voice name is not valid."}};
+    const std::string voice = asked.empty() ? std::string(kDefaultHenryVoice) : asked;
+    std::error_code ec;
+    if (!fs::exists(parts_.paths.engine, ec)) {
+        return {{"ok", false}, {"error", "The Moonshine app is missing, so the voice cannot be played."}};
+    }
+    Command command;
+    command.exe = parts_.paths.engine;
+    command.cwd = parts_.paths.home;
+    command.args = {"--no-phrase-cache", "--speak",
+                    "God be with you. Have you heard any news from the road?",
+                    "--actor", voice};
+    const Ran ran = parts_.run(command, std::chrono::seconds(30), [this] { return closing_.load(); });
+    if (!ran.started) return {{"ok", false}, {"error", "The Moonshine app could not be started: " + ran.trouble}};
+    if (!ran.finished) return {{"ok", false}, {"error", "The voice took too long to play."}};
+    if (ran.code != 0) {
+        const std::string why = last_line(ran.output);
+        return {{"ok", false}, {"error", why.empty() ? "The voice could not be played." : "The voice could not be played. " + why}};
+    }
+    return {{"ok", true}};
 }
 
 // --- logs ----------------------------------------------------------------------------------
@@ -1157,7 +1313,7 @@ json Controller::uninstall(const json& args) {
 
 // --- the surface ---------------------------------------------------------------------------
 
-bool Controller::slow(const std::string& method) { return method == "testApi"; }
+bool Controller::slow(const std::string& method) { return method == "testApi" || method == "previewVoice"; }
 
 json Controller::call(const std::string& method, const json& args) {
     const json ok = {{"ok", true}};
@@ -1186,6 +1342,7 @@ json Controller::call(const std::string& method, const json& args) {
     if (method == "readLog") return read_log(args);
     if (method == "saveSettings") return save_settings(args);
     if (method == "testApi") return test_api(args);
+    if (method == "previewVoice") return preview_voice(args);
     if (method == "open") return open(args);
     if (method == "checkUpdate") {
         check_update();
@@ -1243,6 +1400,8 @@ json Controller::state() {
                     {"error", check_.error}, {"items", check_.items}};
     out["settings"] = settings_json(settings_);
     out["has_key"] = has_key_;
+    out["voices"] = voices_;
+    out["default_henry_voice"] = kDefaultHenryVoice;
     out["task"] = {{"kind", task_.kind},   {"running", task_.running}, {"title", task_.title},
                    {"detail", task_.detail}, {"done", task_.done},     {"total", task_.total},
                    {"error", task_.error}, {"result", task_.result},   {"path", task_.path}};

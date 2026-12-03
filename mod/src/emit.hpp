@@ -306,6 +306,30 @@ constexpr const char* kSearchObjective = "search";
 constexpr const char* kSearchMarkClass = "86f47744-0555-564b-a32d-56ce873bb67c";
 constexpr const char* kSearchMarkName = "moonshine_sucked_egg";
 
+// An ask's inspection clue (Quest::has_inspect; A Bump in the Night): the red wool scrap
+// laid on the spawned ladder prop, marked via ItemOnGroundAsset, plus the graph token
+// (69, letter i) made by Lua when Henry inspects/picks it up.
+std::string inspect_class(const Quest& quest);
+std::string inspect_name(const Quest& quest);
+constexpr const char* kInspectObjective = "inspect";
+constexpr const char* kInspectScrapClass = "9d4e7f12-3a85-5b6c-9e21-4a7c8b2d5f01";
+constexpr const char* kInspectScrapName = "moonshine_red_scrap";
+constexpr const char* kChairMarkClass = "9d4e7f12-3a85-5b6c-9e21-4a7c8b2d5f02";
+constexpr const char* kChairMarkName = "moonshine_chair_mark";
+constexpr const char* kCellarKeyClass = "9d4e7f12-3a85-5b6c-9e21-4a7c8b2d5f03";
+constexpr const char* kCellarKeyName = "moonshine_cellar_key";
+constexpr const char* kSilverBarClass = "9d4e7f12-3a85-5b6c-9e21-4a7c8b2d5f04";
+constexpr const char* kSilverBarName = "moonshine_silver_bar";
+
+// An ask's night stakeout & follow tokens (Quest::has_stakeout; Digging in the Dark):
+// denied (73, 's') opens the "Follow <target>" objective after daytime denial; caught
+// (74, 't') completes it when the target reaches stakeout_dest.
+std::string stakeout_denied_class(const Quest& quest);
+std::string stakeout_denied_name(const Quest& quest);
+std::string stakeout_caught_class(const Quest& quest);
+std::string stakeout_caught_name(const Quest& quest);
+constexpr const char* kStakeoutObjective = "stakeout";
+
 // Freeform NPC locate command (@locate <soul> <len>:<spots>): sharded per-level micro
 // quests (q_locate_<level>_<shard>.xml, up to kLocateShardSize souls each) where each
 // soul has its own SoulAsset marker and named objective ("Find <full_name>"). A 2D
@@ -387,8 +411,8 @@ std::string emit_hail_dialogue(const std::string& modid, const Quest& quest);
 // is due is the Lua's to say, whatever the errand's state in the save.
 struct SelfLine {
     int slot;            // fixed per kind of line, so a class means the same in every build
-    const char* field;   // the Lua table's field that holds the words (q.enters, q.wake...)
-    const char* name;    // its name in file names and string keys (self_<name>)
+    std::string field;   // the Lua table's field / aside key (enters, wake, inspected1...)
+    std::string name;    // its name in file names and string keys (self_<name>)
     std::string text;
 };
 std::vector<SelfLine> self_lines(const Quest& quest);

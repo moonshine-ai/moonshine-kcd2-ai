@@ -1,6 +1,7 @@
 #pragma once
 
 #include <limits>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -564,6 +565,84 @@ struct Quest {
     int hail_hour_to = -1;
     bool has_hail_hours() const { return hail_hour_from >= 0 && hail_hour_to >= 0 && hail_hour_from != hail_hour_to; }
     std::string dress_target;
+    // An ask with an exterior inspection leg before the holder will confess (A Bump in the
+    // Night): the Lua spawns a prop (inspect_model, e.g. a ladder on its side) and lays an
+    // inspectable clue item (inspect_item, e.g. a red wool scrap) at inspect_pos ("x,y,z")
+    // when Henry comes near. Before he finds it the holder denies everything; once he picks
+    // it up, WatchInspect sets `inspected`, fires the graph token (moving the marker to the
+    // holder with log_inspected), plays Henry's aside (inspect_aside), and unlocks the
+    // zero-check `confront` / `confront_yes` confession row.
+    std::string inspect_pos;
+    std::string inspect_pos_2;
+    std::string inspect_model;
+    std::string inspect_item;
+    std::string inspect_aside;
+    std::string inspect_aside_1;
+    std::string inspect_aside_2;
+    std::string inspect_objective;
+    std::string log_inspected;
+    std::string holder_confront, holder_confront_yes;
+    std::string holder_confront_press, holder_confront_press_reply;
+    std::string holder_confront_done, holder_confront_done_reply;
+    // Optional threaten-to-tell branch on confront_menu (Alice begs -> bribe / stand ground / pity)
+    std::string holder_confront_tell, holder_confront_beg;
+    std::string holder_confront_bribe, holder_confront_bribe_reply;
+    std::string holder_confront_stand, holder_confront_stand_reply;
+    std::string holder_confront_pity, holder_confront_pity_reply;
+    int confront_bribe_groschen = 15;
+    // Declarative Henry self-talk lines (`aside:<key>` in npc_quest_lines): auto-registered in
+    // self_lines() so every aside gets a native RequestMonologue bark token, subtitle, and TTS.
+    std::map<std::string, std::string> asides;
+    std::string log_completed_secret;
+    std::string auto_next;  // quest id to automatically accept when this scene completes (truth or secret)
+    bool has_inspect() const {
+        return is_ask() && !inspect_pos.empty() && !inspect_item.empty() && !holder_confront.empty() &&
+               !holder_confront_yes.empty();
+    }
+    // An ask with a cellar/night stakeout (Digging in the Dark): Henry goes to Kunz's cellar
+    // between 20:00 and 24:00; if Scene 1 kept Alice's secret, a pint of ale sits on the
+    // table (stakeout_ale_pos). Highlighting stakeout_chair ("chairEntity2") shows "Wait for
+    // the Noises" instead of "Sit". Selecting it fades black, seats Henry, spawns/moves the
+    // target at stakeout_spawn in the tunnels, plays footsteps as he approaches, unlocks
+    // stakeout_door ("door_village_left5") for him, and opens the confrontation menu (bribe
+    // or report). Subtle chalk marks sit near stakeout_chalk_pos with an optional Look-at.
+    std::string stakeout_pos;
+    std::string stakeout_dest;
+    std::string stakeout_cover;
+    std::string stakeout_chair;
+    std::string stakeout_door;
+    std::string stakeout_spawn;
+    std::string stakeout_ale_pos;
+    std::string stakeout_chalk_pos;
+    std::string stakeout_chalk_aside;
+    std::string stakeout_drunk_aside;
+    double stakeout_hour = -1.0;
+    std::string stakeout_aside;
+    std::string stakeout_objective;
+    std::string log_denied;
+    std::string stakeout_warn;
+    std::string stakeout_spotted;
+    std::string stakeout_caught_aside;
+    std::string stakeout_log_caught;
+    std::string holder_confront_open;
+    std::string holder_confront_alt;
+    std::string holder_confront_silver;
+    std::string holder_confront_silver_r2;
+    std::string holder_confront_silver_r3;
+    std::string holder_confront_silver_reply;
+    std::string holder_confront_excuse1;
+    std::string holder_confront_key_call;
+    std::string holder_confront_excuse2;
+    std::string holder_confront_sleep_call;
+    std::string holder_confront_excuse3;
+    std::string holder_watch, holder_watch_unbroken, holder_watch_r2, holder_watch_r3, holder_watch_reply, holder_watch_reply_unbroken;
+    std::string holder_bribe, holder_bribe_reply;
+    int bribe_groschen = 0;
+    std::string holder_report, holder_report_unbroken, holder_report_reply;
+    bool has_stakeout() const {
+        return is_ask() && (!stakeout_pos.empty() || !stakeout_chair.empty()) && !stakeout_dest.empty() &&
+               !holder_confront.empty() && !holder_confront_yes.empty();
+    }
     // A retrieve whose holder will not be moved (npc_quest_lines "unyielding": "1"; In the
     // Stocks, notes.md 13 Oct 2026, Paul Schmidt): the persuade and threaten rows are plain
     // refusals with no check behind them -- the sacristan takes offence whatever Henry's
@@ -1217,6 +1296,7 @@ inline constexpr const char* kResolutions[] = {
     "persuaded", "threatened", "paid", "stolen", "brokered", "lied", "nested",
     "kept",     // deliver: Henry said he had not carried it and would not
     "quiet",    // travel: Henry went, and would not say what he saw
+    "secret",   // ask: Henry told the giver the target's personal secret as well as the truth
     "fought",   // beat: the man was knocked down rather than talked, frightened or paid round
     "dead",     // beat, mind: the target died before it was done; unpaid. A duel's: the man
                 // challenged killed in it, which ends the duel there (the note on his body)

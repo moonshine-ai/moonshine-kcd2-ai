@@ -2680,3 +2680,63 @@ TEST_CASE("a written line splits into beats on blank lines only") {
     CHECK(beats_of("").size() == 1);
     CHECK(beats_of("\r\n\r\nFirst.\r\n\r\nSecond.") == std::vector<std::string>{"First.", "Second."});
 }
+
+TEST_CASE("ask turn-in distinguishes arrested culprit from letting them walk away") {
+    Quest q;
+    q.id = "8128f3728506";
+    q.kind = "ask";
+    q.role = QuestRole::Giver;
+    q.target_name = "Andrew the Hophead";
+    q.tell = "I uncovered a criminal conspiracy and turned him over to the watch.";
+    q.thanks = "Thank God you hauled him straight to the watch!";
+    q.tell_angry = "I uncovered a criminal conspiracy and sent him packing.";
+    q.thanks_angry = "You just let the bastard walk away?!";
+    q.tell_escaped = "I tried to take the miner to the bailiff, but he got away.";
+    q.thanks_escaped = "And the bastard got away?! At least you tried.";
+    q.tell_unbroken = "A miner was sneaking through your cellar door. He fought me.";
+    q.thanks_unbroken = "A miner in my cellar?! Good work stopping him.";
+    q.tell_escaped_unbroken = "A miner was sneaking in with a key, and fled down the tunnels.";
+    q.thanks_escaped_unbroken = "He got away?! At least you warned me.";
+    q.lie = "Just old mine workings shifting beneath your cellar.";
+    q.lie_reply = "I'll bar the passage door in the morning.";
+
+    QuestFacts let_go;
+    let_go.accepted = true;
+    let_go.handed = true;
+    let_go.arrested = false;
+    let_go.silver_known = true;
+    const QuestPlan p_angry = plan_quest(q, let_go, {});
+    REQUIRE(p_angry.rows.size() >= 2);
+    CHECK(p_angry.rows[0].intent == "tell");
+    CHECK(p_angry.rows[0].text == q.tell_angry);
+    CHECK(p_angry.rows[0].reply == q.thanks_angry);
+    CHECK(p_angry.rows[0].command == kQuestQuiet);
+    CHECK(p_angry.rows[1].intent == "lie");
+    CHECK(p_angry.rows[1].text == q.lie);
+    CHECK(p_angry.rows[1].command == kQuestLie);
+
+    QuestFacts escaped = let_go;
+    escaped.escaped = true;
+    const QuestPlan p_esc = plan_quest(q, escaped, {});
+    REQUIRE(p_esc.rows.size() >= 2);
+    CHECK(p_esc.rows[0].text == q.tell_escaped);
+    CHECK(p_esc.rows[0].reply == q.thanks_escaped);
+    CHECK(p_esc.rows[0].command == kQuestComplete);
+
+    QuestFacts escaped_unbroken = escaped;
+    escaped_unbroken.silver_known = false;
+    const QuestPlan p_esc_u = plan_quest(q, escaped_unbroken, {});
+    REQUIRE(p_esc_u.rows.size() >= 2);
+    CHECK(p_esc_u.rows[0].text == q.tell_escaped_unbroken);
+    CHECK(p_esc_u.rows[0].reply == q.thanks_escaped_unbroken);
+    CHECK(p_esc_u.rows[0].command == kQuestComplete);
+
+    QuestFacts arrested = let_go;
+    arrested.arrested = true;
+    const QuestPlan p_happy = plan_quest(q, arrested, {});
+    REQUIRE(p_happy.rows.size() >= 2);
+    CHECK(p_happy.rows[0].intent == "tell");
+    CHECK(p_happy.rows[0].text == q.tell);
+    CHECK(p_happy.rows[0].reply == q.thanks);
+    CHECK(p_happy.rows[0].command == kQuestComplete);
+}

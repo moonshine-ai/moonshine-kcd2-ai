@@ -77,7 +77,16 @@
       <label class="check"><input type="checkbox" id="set-autostart"><span>Press Play for me when Moonshine opens</span></label>
 
       <h2>Speech</h2>
-      <label class="check"><input type="checkbox" id="set-mic"><span>Listen to the microphone while the talk button is held</span></label>
+      <label class="check"><input type="checkbox" id="set-mic"><span>Listen to the microphone while the talk button is held <small>Hold V on the keyboard, or RT / R2 on a controller, while a dialogue menu is open.</small></span></label>
+      <label class="field">
+        <span>Henry's voice</span>
+        <div class="row">
+          <select id="set-henry-voice"></select>
+          <button type="button" class="quiet" id="voice-preview">Preview</button>
+        </div>
+        <small id="voice-about"></small>
+        <span class="result" id="voice-result"></span>
+      </label>
 
       <h2>Dialogue model</h2>
       <label class="choice">

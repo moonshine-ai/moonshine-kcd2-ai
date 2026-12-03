@@ -153,6 +153,9 @@ QuestFacts Standing::facts_of(std::string_view quest_id, int fallback) const {
         facts.warned = at->second.find('R') != std::string::npos;
         facts.door = at->second.find('D') != std::string::npos;
         facts.denounced = at->second.find('d') != std::string::npos;
+        facts.arrested = at->second.find('Z') != std::string::npos;
+        facts.escaped = at->second.find('E') != std::string::npos;
+        facts.silver_known = at->second.find('K') != std::string::npos;
         facts.checks = static_cast<int>(std::count(at->second.begin(), at->second.end(), 'c'));
         // W and the digits after it: a dictated letter's outcomes (the mod's QuestFlagLetters
         // puts them last, so the digits run to the end).
@@ -257,7 +260,7 @@ Scripted plan_scripted(std::string_view self_account, const std::vector<Knowledg
             : quest.is_mind()
             ? "I'll look in on " + quest.target_name + " for you, and keep looking in."
             : quest.is_ask()
-            ? "I'll go to " + quest.target_name + " and get the truth of it for you."
+            ? (!quest.accept.empty() ? quest.accept : "I'll go to " + quest.target_name + " and get the truth of it for you.")
             : quest.is_duel()
             ? "Name your yard, then. I'll be there."
             : "I'll get your " + quest.item_name + " back from " + quest.target_name + ".";

@@ -1532,3 +1532,73 @@ TEST_CASE("bridge: the folders and files a button opens") {
     CHECK(controller.call("open", {{"what", "nothing"}})["ok"] == false);
     CHECK(controller.call("no such call", json::object())["ok"] == false);
 }
+
+TEST_CASE("bridge: Henry's voice is discovered from models/phonon, saved, passed to the engine, and previewed") {
+    Machine machine("henry-voice");
+    const fs::path phonon = machine.paths.home / "models" / "phonon";
+    put(phonon / "voices" / "spencer.safetensors", "w");
+    put(phonon / "voices" / "bryony.safetensors", "w");
+    put(phonon / "voices" / "heidi_custom.safetensors", "w");
+    put(phonon / "voices" / "readme.txt", "not a voice");
+    put(phonon / "voices.json",
+        R"({"voices":[)"
+        R"({"id":"spencer","name":"Spencer","locale":"en-gb","gender":"male","age":"Middle-age","description":"Default voice."},)"
+        R"({"id":"bryony","name":"Bryony","locale":"en-gb","gender":"female","age":"Middle-age","description":"Full, rich mid-range tones."},)"
+        R"({"id":"missing_voice","name":"Missing","locale":"en-gb","gender":"female","age":"Adult","description":"Not on disk."})"
+        R"(]})");
+
+    const json voices = available_voices(machine.paths.home);
+    REQUIRE(voices.size() == 3);
+    // Sorted by display name; only .safetensors files on disk are listed; unknown files get formatted names.
+    CHECK(voices[0]["id"] == "bryony");
+    CHECK(voices[0]["name"] == "Bryony");
+    CHECK(voices[0]["locale"] == "en-gb");
+    CHECK(voices[0]["gender"] == "female");
+    CHECK(voices[0]["age"] == "Middle-age");
+    CHECK(voices[0]["description"] == "Full, rich mid-range tones.");
+    CHECK(voices[1]["id"] == "heidi_custom");
+    CHECK(voices[1]["name"] == "Heidi Custom");
+    CHECK(voices[1]["locale"] == "custom");
+    CHECK(voices[2]["id"] == "spencer");
+
+    Controller controller(machine.parts());
+    controller.start(Controller::Start::wait);
+    REQUIRE(checked(controller));
+
+    json state = controller.state();
+    CHECK(state["default_henry_voice"] == "spencer");
+    CHECK(state["settings"]["henry_voice"] == "");
+    CHECK(state["voices"].size() == 3);
+
+    // Invalid voice names are refused and nothing is written.
+    CHECK(controller.call("saveSettings", {{"henry_voice", "../evil"}})["ok"] == false);
+    CHECK(controller.call("previewVoice", {{"voice", "../evil"}})["ok"] == false);
+
+    // Preview speaks through moonshine_app --speak --actor, defaulting to spencer when empty.
+    CHECK(Controller::slow("previewVoice"));
+    CHECK(controller.call("previewVoice", {{"voice", ""}})["ok"] == true);
+    CHECK(has_arg(machine.last_run(), "--speak"));
+    CHECK(has_arg(machine.last_run(), "--no-phrase-cache"));
+    CHECK(arg_after(machine.last_run(), "--actor") == "spencer");
+
+    CHECK(controller.call("previewVoice", {{"voice", "bryony"}})["ok"] == true);
+    CHECK(arg_after(machine.last_run(), "--actor") == "bryony");
+
+    // Start playing, then change Henry's voice: saved to moonshine.cfg and engine restarted with --henry-voice.
+    controller.call("play", json::object());
+    REQUIRE(eventually([&] { return controller.state()["engine"]["phase"] == "ready"; }));
+    CHECK_FALSE(has_arg(machine.last_engine(), "--henry-voice"));
+
+    const json saved = controller.call("saveSettings", {{"henry_voice", "bryony"}});
+    CHECK(saved["ok"] == true);
+    CHECK(saved["restarted"] == true);
+    CHECK(get(machine.paths.config).find("henry_voice = bryony") != std::string::npos);
+    REQUIRE(eventually([&] { return machine.engine_count() == 2 && controller.state()["engine"]["phase"] == "ready"; }));
+    CHECK(arg_after(machine.last_engine(), "--henry-voice") == "bryony");
+
+    // Back to default removes henry_voice from moonshine.cfg and drops --henry-voice.
+    CHECK(controller.call("saveSettings", {{"henry_voice", ""}})["restarted"] == true);
+    CHECK(get(machine.paths.config).find("henry_voice") == std::string::npos);
+    REQUIRE(eventually([&] { return machine.engine_count() == 3 && controller.state()["engine"]["phase"] == "ready"; }));
+    CHECK_FALSE(has_arg(machine.last_engine(), "--henry-voice"));
+}

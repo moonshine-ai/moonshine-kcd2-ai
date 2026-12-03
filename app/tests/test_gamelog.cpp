@@ -531,3 +531,15 @@ TEST_CASE("the app can start before the game does") {
     REQUIRE(events.size() == 1);
     CHECK(events[0].soul == "kkut_additive_man_47");
 }
+
+TEST_CASE("classify parses BRIDGE sfx lines") {
+    const Event ev = classify("<22:15:01> [moonshine_names] BRIDGE sfx cellar_footsteps 12.5");
+    CHECK(ev.marker == Marker::Sfx);
+    CHECK(ev.intent == "cellar_footsteps");
+    CHECK(ev.said == "12.5");
+
+    const Event bare = classify("BRIDGE sfx cellar_footsteps");
+    CHECK(bare.marker == Marker::Sfx);
+    CHECK(bare.intent == "cellar_footsteps");
+    CHECK(bare.said.empty());
+}

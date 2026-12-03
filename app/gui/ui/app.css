@@ -54,7 +54,7 @@ body {
 
 [hidden] { display: none !important; }
 
-button, input, textarea { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 
 /* --- the bar across the top --------------------------------------------------------- */
 
@@ -358,7 +358,7 @@ h2 {
 
 small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
 
-input[type="text"], input[type="password"], textarea {
+input[type="text"], input[type="password"], select, textarea {
   width: 100%;
   padding: 7px 10px;
   border: 1px solid var(--line);
@@ -368,7 +368,10 @@ input[type="text"], input[type="password"], textarea {
   -webkit-user-select: text;
 }
 
-input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
+select { user-select: none; -webkit-user-select: none; cursor: pointer; }
+select option, select optgroup { background: var(--field); color: var(--text); }
+
+input[type="text"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--accent-fill);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-fill) 25%, transparent);
@@ -389,7 +392,7 @@ input[type="checkbox"], input[type="radio"] {
 .row { display: flex; gap: 8px; align-items: center; }
 .row.wrap { flex-wrap: wrap; }
 .row.end { justify-content: flex-end; margin-top: 20px; }
-.row input { flex: 1; min-width: 0; }
+.row input, .row select { flex: 1; min-width: 0; }
 
 .check, .choice { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 9px; cursor: pointer; }
 .check small { display: inline; margin-left: 6px; }

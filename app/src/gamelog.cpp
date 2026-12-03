@@ -23,6 +23,7 @@ constexpr std::string_view kSkippedLine = "BRIDGE skipped line";
 constexpr std::string_view kTalkOver = "BRIDGE talk over";
 constexpr std::string_view kSaid = "BRIDGE said ";
 constexpr std::string_view kVoice = "BRIDGE voice ";
+constexpr std::string_view kSfx = "BRIDGE sfx ";
 constexpr std::string_view kLoaded = "BRIDGE state loaded";
 constexpr std::string_view kReset = "BRIDGE state reset";
 // The engine shutting down: "CSystem::Quit invoked from thread ... reason: ..., exit code: 0".
@@ -246,6 +247,21 @@ Event classify(std::string_view line) {
         if (n > 0 && i > 0) {
             Event event{Marker::Hook, n, {}};
             event.said = std::string(trim(rest.substr(i)));
+            return event;
+        }
+    }
+    // "BRIDGE sfx cellar_footsteps 12.5": a world sound effect for the companion app to play.
+    if (const std::size_t at = line.find(kSfx); at != std::string_view::npos) {
+        const std::string_view rest = trim(line.substr(at + kSfx.size()));
+        if (!rest.empty()) {
+            Event event{Marker::Sfx, 0, {}};
+            const std::size_t gap = rest.find(' ');
+            if (gap == std::string_view::npos) {
+                event.intent = std::string(rest);
+            } else {
+                event.intent = std::string(rest.substr(0, gap));
+                event.said = std::string(trim(rest.substr(gap + 1)));
+            }
             return event;
         }
     }

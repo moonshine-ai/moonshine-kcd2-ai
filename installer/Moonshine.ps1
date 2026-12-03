@@ -92,6 +92,7 @@ if ($gguf.Count -gt 0) { $common += @('--gguf', (Format-Arg ('models\llm\' + $gg
 $stt = @(Get-ChildItem -LiteralPath (Join-Path $here 'models\stt') -Directory -ErrorAction SilentlyContinue | Sort-Object Name)
 if ($stt.Count -gt 0) { $common += @('--stt-model', (Format-Arg ('models\stt\' + $stt[0].Name))) }
 if ($cfg['root']) { $common += @('--root', (Format-Arg $cfg['root'])) }
+if ($cfg['henry_voice']) { $common += @('--henry-voice', (Format-Arg $cfg['henry_voice'])) }
 if ($cfg['args']) { $common += $cfg['args'] }
 # The voice is Phonon, on the CPU, and the one engine in this build; the game has the GPU
 # to itself. It runs inside the Moonshine framework (src/phonon.cpp), which sizes its own

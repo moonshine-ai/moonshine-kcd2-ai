@@ -1064,6 +1064,13 @@ QuestPlan plan_ask(const Quest& quest, const QuestFacts& facts) {
                          "settled between you and you do not ask again.";
             return plan;
         }
+        if (facts.done && facts.how == "secret") {
+            plan.block = "This person got the truth out of " + who + " for you and also told you their private "
+                         "secret. At the time you swore you would throw " + who + " out onto the street, but "
+                         "since then you relented and let them stay; if this person checks back in, admit you "
+                         "softened and kept them on, and do not ask for anything more.";
+            return plan;
+        }
         if (facts.done) {
             plan.block = onward
                 ? "This person went to " + who + " for you, came back and told you what they got "
@@ -1132,11 +1139,35 @@ QuestPlan plan_ask(const Quest& quest, const QuestFacts& facts) {
                               "that is in your written answer.";
             }
             if (facts.handed) {
-                rows.add("tell", quest.tell, quest.thanks, onward ? kQuestOnward : kQuestComplete,
+                const bool escaped_truth = !quest.thanks_escaped.empty() && facts.escaped && !facts.arrested;
+                const bool angry_truth = !quest.thanks_angry.empty() && !facts.arrested && !facts.escaped;
+                const bool unbroken = !facts.silver_known &&
+                                      (!quest.tell_unbroken.empty() || !quest.tell_escaped_unbroken.empty() ||
+                                       !quest.tell_angry_unbroken.empty());
+                const std::string& tell_text =
+                    escaped_truth
+                        ? (unbroken && !quest.tell_escaped_unbroken.empty() ? quest.tell_escaped_unbroken
+                                                                            : (!quest.tell_escaped.empty() ? quest.tell_escaped : quest.tell))
+                    : angry_truth
+                        ? (unbroken && !quest.tell_angry_unbroken.empty() ? quest.tell_angry_unbroken
+                                                                          : (!quest.tell_angry.empty() ? quest.tell_angry : quest.tell))
+                        : (unbroken && !quest.tell_unbroken.empty() ? quest.tell_unbroken : quest.tell);
+                const std::string& tell_reply =
+                    escaped_truth
+                        ? (unbroken && !quest.thanks_escaped_unbroken.empty() ? quest.thanks_escaped_unbroken : quest.thanks_escaped)
+                    : angry_truth
+                        ? (unbroken && !quest.thanks_angry_unbroken.empty() ? quest.thanks_angry_unbroken : quest.thanks_angry)
+                        : (unbroken && !quest.thanks_unbroken.empty() ? quest.thanks_unbroken : quest.thanks);
+                const std::string_view tell_cmd = angry_truth ? kQuestQuiet
+                                                              : (onward ? kQuestOnward : kQuestComplete);
+                rows.add("tell", tell_text, tell_reply, tell_cmd,
                          "I got it out of " + who + ". Here is the truth of it.",
                          onward ? "So that is how it was. Here, " + pay + ", as I said. One thing more: "
                                   "carry it to " + to + ", for I will not go myself."
                                 : "So that is how it was. Well. I would rather know. Here, " + pay + ", as I said.");
+                if (!quest.tell_secret.empty() && !quest.tell_secret_reply.empty()) {
+                    rows.add("tell_secret", quest.tell_secret, quest.tell_secret_reply, kQuestSecret, "", "");
+                }
             }
             rows.add("lie", quest.lie, quest.lie_reply, kQuestLie,
                      "I spoke to " + who + ". It is as they told you; there is no more to it.",
@@ -1164,8 +1195,10 @@ QuestPlan plan_ask(const Quest& quest, const QuestFacts& facts) {
         if (!quest.offer.empty()) {
             plan.block += " When it comes up, this is how you put it: " + in_quotes(quest.offer);
         }
-        plan.question = "Did this person just agree, offer or promise to go to " + who +
-                        " and get the truth of it for you?";
+        plan.question = !quest.accept.empty()
+                            ? "Did this person just agree, offer or promise to take on this task for you?"
+                            : "Did this person just agree, offer or promise to go to " + who +
+                              " and get the truth of it for you?";
         plan.on_yes = std::string(kQuestAccept);
         plan.direction = "[They have agreed to go. You tell them again where " + who +
                          " is to be found, what you were told, and that it is " + pay +
@@ -1178,6 +1211,12 @@ QuestPlan plan_ask(const Quest& quest, const QuestFacts& facts) {
     const std::string& owner = quest.giver_name;
     if (facts.dead) {
         plan.block.clear();
+        return plan;
+    }
+    if ((facts.handed || facts.done) && facts.how == "secret") {
+        plan.block = "This person found out your secret and told " + owner + " about it even after you begged "
+                     "them not to. " + owner + " nearly threw you out onto the street before relenting. You are "
+                     "bitter and angry with this person for betraying your trust, and want them to leave you alone.";
         return plan;
     }
     if (facts.handed || facts.done) {

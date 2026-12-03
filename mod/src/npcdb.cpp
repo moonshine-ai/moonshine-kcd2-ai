@@ -1121,7 +1121,7 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "hand_reply") return &q.receiver_hand_reply;
         if (field == "hand_read") return &q.receiver_hand_read;
         if (field == "hand_opened") return &q.receiver_hand_opened;
-        if (field == "report") return &q.giver_report;
+        if (field == "report") return q.is_ask() ? &q.holder_report : &q.giver_report;
         if (field == "keep") return &q.giver_keep;
         if (field == "kept_reply") return &q.giver_kept_reply;
         if (field == "log_completed_kept") return &q.log_completed_kept;
@@ -1176,6 +1176,71 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "clue_text") return &q.clue_text;
         if (field == "hail") return &q.hail;
         if (field == "dress_target") return &q.dress_target;
+        if (field == "inspect_pos") return &q.inspect_pos;
+        if (field == "inspect_pos_2") return &q.inspect_pos_2;
+        if (field == "inspect_model") return &q.inspect_model;
+        if (field == "inspect_item") return &q.inspect_item;
+        if (field == "inspect_aside") return &q.inspect_aside;
+        if (field == "inspect_aside_1") return &q.inspect_aside_1;
+        if (field == "inspect_aside_2") return &q.inspect_aside_2;
+        if (field == "inspect_objective") return &q.inspect_objective;
+        if (field == "log_inspected") return &q.log_inspected;
+        if (field == "confront") return &q.holder_confront;
+        if (field == "confront_yes") return &q.holder_confront_yes;
+        if (field == "confront_press") return &q.holder_confront_press;
+        if (field == "confront_press_reply") return &q.holder_confront_press_reply;
+        if (field == "confront_done") return &q.holder_confront_done;
+        if (field == "confront_done_reply") return &q.holder_confront_done_reply;
+        if (field == "confront_tell") return &q.holder_confront_tell;
+        if (field == "confront_beg") return &q.holder_confront_beg;
+        if (field == "confront_bribe") return &q.holder_confront_bribe;
+        if (field == "confront_bribe_reply") return &q.holder_confront_bribe_reply;
+        if (field == "confront_stand") return &q.holder_confront_stand;
+        if (field == "confront_stand_reply") return &q.holder_confront_stand_reply;
+        if (field == "confront_pity") return &q.holder_confront_pity;
+        if (field == "confront_pity_reply") return &q.holder_confront_pity_reply;
+        if (field.rfind("aside:", 0) == 0 && field.size() > 6) return &q.asides[field.substr(6)];
+        if (field == "log_completed_secret") return &q.log_completed_secret;
+        if (field == "auto_next") return &q.auto_next;
+        if (field == "stakeout_pos") return &q.stakeout_pos;
+        if (field == "stakeout_dest") return &q.stakeout_dest;
+        if (field == "stakeout_cover") return &q.stakeout_cover;
+        if (field == "stakeout_chair") return &q.stakeout_chair;
+        if (field == "stakeout_door") return &q.stakeout_door;
+        if (field == "stakeout_spawn") return &q.stakeout_spawn;
+        if (field == "stakeout_ale_pos") return &q.stakeout_ale_pos;
+        if (field == "stakeout_chalk_pos") return &q.stakeout_chalk_pos;
+        if (field == "stakeout_chalk_aside") return &q.stakeout_chalk_aside;
+        if (field == "stakeout_drunk_aside") return &q.stakeout_drunk_aside;
+        if (field == "stakeout_aside") return &q.stakeout_aside;
+        if (field == "stakeout_objective") return &q.stakeout_objective;
+        if (field == "log_denied") return &q.log_denied;
+        if (field == "stakeout_warn") return &q.stakeout_warn;
+        if (field == "stakeout_spotted") return &q.stakeout_spotted;
+        if (field == "stakeout_caught_aside") return &q.stakeout_caught_aside;
+        if (field == "stakeout_log_caught") return &q.stakeout_log_caught;
+        if (field == "confront_open") return &q.holder_confront_open;
+        if (field == "confront_alt") return &q.holder_confront_alt;
+        if (field == "confront_silver") return &q.holder_confront_silver;
+        if (field == "confront_silver_r2") return &q.holder_confront_silver_r2;
+        if (field == "confront_silver_r3") return &q.holder_confront_silver_r3;
+        if (field == "confront_silver_reply") return &q.holder_confront_silver_reply;
+        if (field == "confront_excuse1") return &q.holder_confront_excuse1;
+        if (field == "confront_key_call") return &q.holder_confront_key_call;
+        if (field == "confront_excuse2") return &q.holder_confront_excuse2;
+        if (field == "confront_sleep_call") return &q.holder_confront_sleep_call;
+        if (field == "confront_excuse3") return &q.holder_confront_excuse3;
+        if (field == "watch") return &q.holder_watch;
+        if (field == "watch_unbroken") return &q.holder_watch_unbroken;
+        if (field == "watch_r2") return &q.holder_watch_r2;
+        if (field == "watch_r3") return &q.holder_watch_r3;
+        if (field == "watch_reply") return &q.holder_watch_reply;
+        if (field == "watch_reply_unbroken") return &q.holder_watch_reply_unbroken;
+        if (field == "bribe") return &q.holder_bribe;
+        if (field == "bribe_reply") return &q.holder_bribe_reply;
+        if (field == "report") return &q.holder_report;
+        if (field == "report_unbroken") return &q.holder_report_unbroken;
+        if (field == "report_reply") return &q.holder_report_reply;
         if (field == "log_rebuffed") return &q.log_rebuffed;
         if (field == "log_abandoned") return &q.log_abandoned;
         if (field == "chest_pos") return &q.chest_pos;
@@ -1470,6 +1535,13 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
             } else if (field == "blackmail_groschen") {
                 // The bedside's price for Henry's silence, over the thing itself.
                 q.blackmail_groschen = std::max(0, std::atoi(words.c_str()));
+            } else if (field == "bribe_groschen") {
+                q.bribe_groschen = std::max(0, std::atoi(words.c_str()));
+            } else if (field == "stakeout_hour") {
+                double h = -1.0;
+                if (std::sscanf(words.c_str(), "%lf", &h) == 1 && h >= 0.0 && h < 24.0) {
+                    q.stakeout_hour = h;
+                }
             } else if (field == "welcome") {
                 // The giver's house open to Henry from accept on, which every quest has
                 // unless this says a plain no (read_household resolves who lives there).
@@ -1863,6 +1935,7 @@ std::vector<std::string> Quest::resolutions() const {
         // is the way the frightened drinker gives up.)
         if (!log_completed_lied.empty()) out.emplace_back("lied");
         if (!log_completed_quiet.empty()) out.emplace_back("quiet");
+        if (!log_completed_secret.empty()) out.emplace_back("secret");
         if (!log_completed_dead.empty()) out.emplace_back("dead");
         // The one asked fallen before the morning's meeting (has_fall).
         if (has_fall()) out.emplace_back("fallen");
@@ -1917,6 +1990,7 @@ const char* const kQuestsOnByDefault[] = {
     "Holy Jest",
     "Words Must Not Fail",
     "A Beggar's Heart",
+    "A Bump in the Night",
 };
 
 std::string lowered(std::string s) {

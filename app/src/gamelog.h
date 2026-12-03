@@ -91,6 +91,10 @@ enum class Marker {
     // A line is on the screen and should be spoken. `intent` is who: henry, male,
     // female, or npc (whoever the conversation is open with). `said` is the words.
     Voice,
+    // A synthesized world sound effect played directly through the companion app's audio
+    // device (immune to game FMOD wall/door occlusion): `BRIDGE sfx <name> [duration_sec]`.
+    // `intent` is the effect name (e.g. "cellar_footsteps"); `said` is the optional duration.
+    Sfx,
     // The menu's "(Say something else)" slot went live. `said` is how: "voice" when the
     // player pressed the talk button on a menu with the row (and holds it while
     // speaking), "typed" when they picked the row and have the mod's keyboard. For voice

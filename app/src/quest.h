@@ -220,6 +220,22 @@ struct Quest {
     // to fetch it (`greet_settle_unasked`, a retrieve). The third such visit, back carrying it
     // as agreed, opens on `thanks`. From npc_quest_lines; empty until written.
     std::string greet_owed, greet_settle_unasked;
+    // Optional secret-telling branch on an inspect-ask (A Bump in the Night): Henry can tell
+    // the giver about the target's personal secret (e.g. Alice sneaking out to dance), which
+    // ends the errand as `secret` (paid, unlocks the next scene) and triggers aftermath lines
+    // via `since_secret` / `since_target_secret`.
+    std::string tell_secret, tell_secret_reply;
+    // Optional stakeout/confrontation branch (Digging in the Dark): if the quest defines
+    // `thanks_angry` and Henry tells the truth without having turned the culprit in to the
+    // watch (`!facts.arrested`), the giver is angry Henry let them walk away (`tell_angry` ->
+    // `thanks_angry`, completing unpaid via `kQuestQuiet`).
+    std::string tell_angry, thanks_angry;
+    std::string tell_escaped, thanks_escaped;
+    // Unbroken variants when Henry never learned about the silver smuggling (neither found
+    // the silver sack nor broke the intruder under interrogation; `!facts.silver_known`).
+    std::string tell_unbroken, thanks_unbroken;
+    std::string tell_escaped_unbroken, thanks_escaped_unbroken;
+    std::string tell_angry_unbroken, thanks_angry_unbroken;
     // The giver's opening line on the first meeting, with the errand there to be offered
     // (`greet_offer`): what he says before Henry has asked him anything, so that the one
     // who hails Henry over has a reason ready when Henry gets there (Benesh, notes.md 13 Oct
@@ -596,6 +612,12 @@ struct QuestFacts {
     // 2026): Henry walked out with nothing, and the thing is lost to the giver, who has
     // only his report to hear (the `denounced` how, settled by the mod at the row).
     bool denounced = false;
+    // Culprit stopped/killed during a stakeout confrontation (flag Z) or bolted and escaped
+    // permanently into the dark tunnels (flag E).
+    bool arrested = false;
+    bool escaped = false;
+    // Henry learned of the silver smuggling (found the hidden silver sack or broke Andrew; flag K).
+    bool silver_known = false;
     // A letter written at dictation (Quest::has_dictation): the outcome digit of each part,
     // as the flag letters carry them after a W ("023"); empty until it is written. The
     // writer's rows for the letter itself (report, keep, the lie) wait on it.
@@ -691,6 +713,7 @@ inline constexpr std::string_view kQuestKeep = "keep";
 // A travel's unpaid ending: Henry went, and will not say what he saw. The truth is the plain
 // `complete`, said with `tell`; the lie is `lie` again, paid the same.
 inline constexpr std::string_view kQuestQuiet = "quiet";
+inline constexpr std::string_view kQuestSecret = "secret";
 // A beat's, a mind's and an ask's unpaid ending: the man is dead, and Henry says so. The
 // plain `complete` is `report` (a beat's man agreed, a pray said, a mind's visits made), a
 // beat's `fought` or an ask's `tell`; the lie is `lie` again, paid the same.

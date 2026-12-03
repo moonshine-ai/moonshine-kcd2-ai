@@ -298,6 +298,8 @@ struct Args {
     // quiet until somebody asked it to speak.
     bool voice_chosen = false;
     std::string voice = std::string(kDefaultVoice);
+    // Phonon voice for Henry's own lines (--henry-voice). Empty uses kHenryVoice (spencer).
+    std::string henry_voice;
     std::filesystem::path voices_path = "data/kcd2/voices";
     std::filesystem::path tts_root;
     // The microphone, for the menu's talk button (listen.h). On unless --no-mic, with the
@@ -525,6 +527,8 @@ void usage() {
         "                  data/kcd2/voices (--voices); stock ids such as bm_george\n"
         "                  and bf_emma work too\n"
         "  --voices        list the imported Kokoro voices and stop\n"
+        "  --henry-voice NAME  Phonon voice for Henry's own lines (default spencer;\n"
+        "                  models/phonon/voices)\n"
         "  --no-voice      do not speak; replies stay on the screen\n"
         "  --tts-root DIR  Moonshine Voice assets, the directory that holds kokoro/\n"
         "                  and en_gb/ (default: the moonshine_voice cache, then a\n"
@@ -727,6 +731,7 @@ Args parse(int argc, char** argv, bool* stop) {
             args.voice_chosen = true;
         }
         else if (arg == "--voices") args.list_voices = true;
+        else if (arg == "--henry-voice") args.henry_voice = value();
         else if (arg == "--no-voice") args.voice_off = true;
         else if (arg == "--tts-root") args.tts_root = value();
         else if (arg == "--no-mic") args.mic = false;
@@ -1050,6 +1055,9 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
     // the voice's thread, which is why it goes to the writer directly and not through
     // the session, whose lock the model holds while it generates.
     if (speaker) {
+        if (!args.henry_voice.empty()) {
+            std::cout << "voice: Henry's voice is " << args.henry_voice << "\n" << std::flush;
+        }
         if (speaker->facial_clips() > 0) {
             LipSink sink;
             sink.write = [&writer](const std::string& file, const std::string& body) {
@@ -1655,7 +1663,7 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                     lips.who = "henry";
                     lips.face = std::string(kHenryFace);
                     lips.key = lip_key("henry", event.said);
-                    speaker->say(event.said, clone_for("henry", session.actor()), std::move(lips));
+                    speaker->say(event.said, clone_for("henry", session.actor(), args.henry_voice), std::move(lips));
                     henry_voiced = Session::flat_words(event.said);
                 }
                 // The mod prints this as the line goes on screen. Henry's recording for
@@ -1693,7 +1701,15 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                         lips.face = session.face();
                     }
                     lips.key = lip_key(event.intent, event.said);
-                    speaker->say(event.said, clone_for(event.intent, session.actor()), std::move(lips));
+                    speaker->say(event.said, clone_for(event.intent, session.actor(), args.henry_voice), std::move(lips));
+                } else if (event.marker == Marker::Sfx) {
+                    double dur = 12.0;
+                    if (!event.said.empty()) {
+                        char* end = nullptr;
+                        const double parsed = std::strtod(event.said.c_str(), &end);
+                        if (end != event.said.c_str() && parsed > 0.0) dur = parsed;
+                    }
+                    play_sfx_async(event.intent, dur);
                 }
                 session.handle(event);
             }

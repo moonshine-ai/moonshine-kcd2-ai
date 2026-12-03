@@ -28,6 +28,9 @@ struct Settings {
     std::string args;
     // The talk button listens. Off, "(Say something else)" is typed into only.
     bool mic = true;
+    // Which Phonon voice speaks Henry's own lines (models/phonon/voices/<id>.safetensors).
+    // Empty uses the engine's default (spencer).
+    std::string henry_voice;
     // Play asks Steam for the game. Off for a build of the game that is not Steam's, or a
     // player who starts it some other way; the app follows the game's log when it appears.
     bool launch_game = true;

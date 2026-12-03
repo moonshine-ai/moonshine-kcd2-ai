@@ -3224,6 +3224,47 @@ case("Talk: the hint shows the pad's trigger for a pad, and R2 for the other pad
     M.sayHintPushed = false
 end)
 
+case("Talk: switching input device while the menu is up updates the Speak hint on the next pump tick", function(E, M, check)
+    M.sayHintTold = false
+    M.sayHintPushed = false
+    M.sayHintControl = nil
+    E.cvars.wh_ui_InputDevice = "2"
+    check(sayMenu(E, M, "@opt 1 help 5:Help? @opt 2 ask 4:Ask? @rows 2"), "menu presented on controller")
+    check(sayHint(E) ~= nil and sayHint(E).control == 512 + 33, "starts with Xbox RT")
+    -- Let the first-draw follow-up timer settle.
+    E.advance(500)
+    local function countCalls()
+        local n = 0
+        for i = 1, #E.hud.calls do if E.hud.calls[i] == "SetActionHints" then n = n + 1 end end
+        return n
+    end
+    local steady = countCalls()
+    -- Steady state: Pump does not spam SetActionHints when the device has not changed.
+    M.Pump()
+    check(countCalls() == steady, "no redraw when input device is unchanged")
+    -- Switch to keyboard while the menu stays open: Pump notices and redraws with V, plus one follow-up.
+    E.cvars.wh_ui_InputDevice = "1"
+    M.Pump()
+    check(sayHint(E) ~= nil and sayHint(E).control == 46, "switched live to keyboard V")
+    local afterSwitch = countCalls()
+    check(afterSwitch > steady, "redrew on device switch")
+    E.advance(500)
+    check(countCalls() > afterSwitch and sayHint(E).control == 46, "follow-up redraw beats a deferred engine flush")
+    -- Switch to PlayStation controller: updates to R2.
+    E.cvars.wh_ui_InputDevice = "16"
+    M.Pump()
+    check(sayHint(E) ~= nil and sayHint(E).control == 1024 + 8, "switched live to PlayStation R2")
+    -- While hidden (e.g. listening), Pump does not put the hint back up on a device switch.
+    M.SayHint(false)
+    local hiddenCalls = countCalls()
+    E.cvars.wh_ui_InputDevice = "1"
+    M.Pump()
+    check(sayHint(E) == nil and countCalls() == hiddenCalls, "no redraw while hint is off")
+    M.Leave("test")
+    E.cvars.wh_ui_InputDevice = nil
+    M.typingLoaded = false
+end)
+
 case("Talk: a closed list has no say row, so no hint; nor the list drawn as a spoken line", function(E, M, check)
     live(E, M)
     M.Choose()
@@ -7222,13 +7263,13 @@ end
 
 case("Switches: a new game has the named stories on and every other quest off, a story as a whole", function(E, M, check)
     shippedDefaults(M)
-    local on = { "Forget Me Not", "Plump as a Friar", "In the Stocks", "Holy Jest", "Words Must Not Fail", "A Beggar's Heart" }
+    local on = { "Forget Me Not", "Plump as a Friar", "In the Stocks", "Holy Jest", "Words Must Not Fail", "A Beggar's Heart", "A Bump in the Night" }
     for _, name in ipairs(on) do
         local id = byName(M, name)
         check(id ~= nil and M.QuestOn(id), name .. " is on")
     end
     -- Their other scenes, linked either way round, come with them.
-    for _, name in ipairs({ "Back on the Altar", "A Witness Before the Bailiff", "Letter of the Law", "Blind Pride", "Proof Against Her" }) do
+    for _, name in ipairs({ "Back on the Altar", "A Witness Before the Bailiff", "Letter of the Law", "Blind Pride", "Proof Against Her", "Digging in the Dark" }) do
         local id = byName(M, name)
         check(id ~= nil and M.QuestOn(id), name .. " goes with its story")
     end

@@ -132,6 +132,7 @@ std::vector<Entry> entries_of(const Settings& s) {
         {"root", one_line(s.root), one_line(s.root).empty()},
         {"args", one_line(s.args), one_line(s.args).empty()},
         {"mic", word(s.mic), s.mic == d.mic},
+        {"henry_voice", one_line(s.henry_voice), one_line(s.henry_voice).empty()},
         {"launch_game", word(s.launch_game), s.launch_game == d.launch_game},
         {"autostart", word(s.autostart), s.autostart == d.autostart},
         {"model", s.api ? "api" : "local", s.api == d.api},
@@ -150,11 +151,11 @@ std::vector<Entry> entries_of(const Settings& s) {
 }  // namespace
 
 bool Settings::operator==(const Settings& o) const {
-    return root == o.root && args == o.args && mic == o.mic && launch_game == o.launch_game &&
-           autostart == o.autostart && api == o.api && api_url == o.api_url && api_model == o.api_model &&
-           api_extra == o.api_extra && api_guessing == o.api_guessing &&
-           experimental_quests == o.experimental_quests && report_name == o.report_name &&
-           report_email == o.report_email;
+    return root == o.root && args == o.args && mic == o.mic && henry_voice == o.henry_voice &&
+           launch_game == o.launch_game && autostart == o.autostart && api == o.api &&
+           api_url == o.api_url && api_model == o.api_model && api_extra == o.api_extra &&
+           api_guessing == o.api_guessing && experimental_quests == o.experimental_quests &&
+           report_name == o.report_name && report_email == o.report_email;
 }
 
 Settings parse_settings(std::string_view text) {
@@ -178,6 +179,7 @@ Settings parse_settings(std::string_view text) {
     s.root = text_of("root");
     s.args = text_of("args");
     s.mic = flag("mic", s.mic);
+    s.henry_voice = text_of("henry_voice");
     s.launch_game = flag("launch_game", s.launch_game);
     s.autostart = flag("autostart", s.autostart);
     s.api = lowered(text_of("model")) == "api";

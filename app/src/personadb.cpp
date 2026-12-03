@@ -1061,7 +1061,9 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
                 "'named_reply', 'give_up_reply', "
                 "'seen_with_name', 'item_of', 'greet_unwritten', 'wed_soul', 'wed_name', "
                 "'greet_gone_target', 'greet_wed_target', 'greet_wed', 'wed_more_target', 'wed_more_target_reply', "
-                "'wed_more', 'wed_more_reply') "
+                "'wed_more', 'wed_more_reply', 'tell_secret', 'tell_secret_reply', 'tell_angry', 'thanks_angry', "
+                "'tell_escaped', 'thanks_escaped', 'tell_unbroken', 'thanks_unbroken', "
+                "'tell_escaped_unbroken', 'thanks_escaped_unbroken', 'tell_angry_unbroken', 'thanks_angry_unbroken') "
                 "OR (quest_id = ? AND (field LIKE 'since%' OR field LIKE 'dictate%' OR field LIKE 'fast\\_travel%' ESCAPE '\\' "
                 "OR field LIKE 'write\\_%' ESCAPE '\\' "
                 "OR field LIKE 'reconsider\\_%' ESCAPE '\\' OR field LIKE 'soften\\_%' ESCAPE '\\' "
@@ -1113,6 +1115,18 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
                 {"thanks_exposed", &Quest::thanks_exposed},
                 {"fast_travel", &Quest::fast_travel_row},
                 {"fast_travel_reply", &Quest::fast_travel_reply},
+                {"tell_secret", &Quest::tell_secret},
+                {"tell_secret_reply", &Quest::tell_secret_reply},
+                {"tell_angry", &Quest::tell_angry},
+                {"thanks_angry", &Quest::thanks_angry},
+                {"tell_escaped", &Quest::tell_escaped},
+                {"thanks_escaped", &Quest::thanks_escaped},
+                {"tell_unbroken", &Quest::tell_unbroken},
+                {"thanks_unbroken", &Quest::thanks_unbroken},
+                {"tell_escaped_unbroken", &Quest::tell_escaped_unbroken},
+                {"thanks_escaped_unbroken", &Quest::thanks_escaped_unbroken},
+                {"tell_angry_unbroken", &Quest::tell_angry_unbroken},
+                {"thanks_angry_unbroken", &Quest::thanks_angry_unbroken},
                 {"fast_travel_later", &Quest::fast_travel_later_row},
                 {"fast_travel_later_reply", &Quest::fast_travel_later_reply},
                 {"fast_travel_wait", &Quest::fast_travel_wait_row},

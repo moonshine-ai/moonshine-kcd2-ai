@@ -3,7 +3,7 @@
 ## Repository Layout & Boundaries
 
 - **`moonshine-kcd2-ai` (this repo)** builds and integrates:
-  - `mod/`: `kcd2modgen` deterministic `.pak` generator (`mod/src/emit.cpp` emits Lua), hand-authored pak overrides (`mod/assets/pak/`), and the LuaJIT test harness (`mod/harness/`). See `mod/NPC_ORDERS.md` for direct Lua NPC movement, animations, and couple dancing (`Moonshine.NpcOrder`, `Moonshine.NpcDanceWithPlayer`).
+  - `mod/`: `kcd2modgen` deterministic `.pak` generator (`mod/src/emit.cpp` emits Lua), hand-authored pak overrides (`mod/assets/pak/`), and the LuaJIT test harness (`mod/harness/`). See `mod/NPC_ORDERS.md` for direct Lua NPC movement, animations, and couple dancing (`Moonshine.NpcOrder`, `Moonshine.NpcDanceWithPlayer`), and `.agents/skills/kcd2-quest-mechanics/SKILL.md` for the standardized cookbook of reusable quest primitives (clues, Look-At/Examine, self-talk, decals, hidden markers, waiting cuts, NPC summoning/doubles, clothing/props, and audio) — **always consult and update it when implementing or fixing quest mechanics**.
   - `app/`: C++20 companion engine (`moonshine_app`) and native WebView2/WKWebView GUI (`app/gui/`).
   - `installer/`: Windows Inno Setup staging (`Stage.ps1`), publishing (`publish.py`), and verifiers.
   - `cloud/bug-reports/`: Cloudflare Worker + R2 bug report receiver (`reports.moonshine.ai`).
