@@ -1,0 +1,30 @@
+<UIElements name="MoonshineFade">
+
+  <!-- Fullscreen black fade curtain for smooth wait / time-skip transitions
+       (tools/gen_fade_gfx.py). Immune to CryEngine post-process/HDR/perk resets.
+       Layer 19 sits above the 3D world and below HUD info banners & captions. -->
+  <UIElement name="MoonshineFade" mouseevents="0" keyevents="0" cursor="0" controller_input="0" force_no_unload="1">
+
+    <GFx file="MoonshineFade.gfx" layer="19">
+      <Constraints>
+        <Align mode="fullscreen" />
+      </Constraints>
+    </GFx>
+
+    <functions>
+    </functions>
+
+    <events>
+    </events>
+
+    <variables>
+      <Variable name="alpha" varname="curtain._alpha" />
+    </variables>
+
+    <MovieClips>
+      <MovieClip name="curtain" instancename="curtain" />
+    </MovieClips>
+
+  </UIElement>
+
+</UIElements>

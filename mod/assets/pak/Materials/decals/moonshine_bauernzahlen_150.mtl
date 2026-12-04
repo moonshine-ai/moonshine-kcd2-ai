@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Material CloakAmount="0" CustomSortPriority="100" Diffuse="1,1,1" GenMask="20000010000800" LayerAct="1" MatTemplate="" MtlFlags="524288" Opacity="1" Shader="Illum" Shininess="10" Specular="0,0,0" StringGenMask="%DECAL%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" vertModifType="0">
+  <Textures>
+    <Texture File="textures/decals/moonshine_bauernzahlen_150_diff.tif" Map="Diffuse" />
+    <Texture File="textures/decals/burglar_signs_underground_ddna.tif" Map="Bumpmap" />
+  </Textures>
+  <PublicParams DecalAlphaMult="1.8" DecalAngleBasedFading="1" DecalDiffuseOpacity="0.95" DecalFalloff="1" DecalNormalOpacity="0.15" DecalSpecularOpacity="1" EmittanceMapGamma="1" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" />
+</Material>

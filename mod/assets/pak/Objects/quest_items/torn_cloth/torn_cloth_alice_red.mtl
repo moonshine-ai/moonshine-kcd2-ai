@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<Material MtlFlags="524544" vertModifType="0">
+  <SubMaterials>
+    <Material AlphaTest="0.47999999" CloakAmount="0" Diffuse="1,0.04,0.03" GenMask="20000000002000" LayerAct="1" MatTemplate="" MtlFlags="524418" Name="cloth" Opacity="1" Shader="Illum" Shininess="21" Specular="0.031896032,0.031896032,0.031896032" StringGenMask="%DETAIL_MAPPING%SUBSURFACE_SCATTERING" SurfaceType="" vertModifType="0">
+      <Textures>
+        <Texture File="Objects/quest_items/torn_cloth/cloth_diff.tif" Map="Diffuse" />
+        <Texture File="engineassets/textures/detailatlas/11_shelterfabric_detail_dt.tif" Map="Detail">
+          <TexMod TexMod_bTexGenProjected="0" TexMod_RotateType="2" TexMod_TexGenType="0" TileU="10" TileV="2" />
+        </Texture>
+      </Textures>
+      <PublicParams DetailBumpScale="2.2" DetailDiffuseScale="0.25" DetailFadeoutDistance="10" DetailGlossScale="1" EmittanceMapGamma="1" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+    </Material>
+  </SubMaterials>
+  <PublicParams EmittanceMapGamma="1" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>
