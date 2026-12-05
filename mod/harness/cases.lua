@@ -3504,8 +3504,8 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"] ~= nil and E.commands["/disable"] ~= nil, "and the two switches")
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
-    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil, "and the five the mod answers itself")
-    check(M.ConsoleRegister() == 11 and E.find("BRIDGE console registered 11 of 11 commands"), "registering again says so")
+    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil and E.commands["/fetch"] ~= nil, "and the commands the mod answers itself")
+    check(M.ConsoleRegister() == 12 and E.find("BRIDGE console registered 12 of 12 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3820,7 +3820,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 11 of 11 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 12 of 12 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 
@@ -8222,6 +8222,216 @@ case("NpcDanceWithPlayer coordinates partner + player JoinedAnimationAction and 
     -- Console /order <npc> dancewith 2 works
     E.console("/order mn_partner_test dancewith 2")
     check(M.playerOrder ~= nil and M.playerOrder.tags == "variant_02", "/order dancewith 2 queued variant_02")
+end)
+
+case("Stick fetch: Mutt prompt, entry gates, crouched G pass-through, bow-style draw, and pump-fake", function(E, M, check)
+    E.arrive()
+    E.interior = false
+    local mutt = E.dog("tvez_vorech", { pos = { x = 0, y = 2.2, z = 0 } })
+    local stray = E.dog("village_dog_1", { pos = { x = 2, y = 2.2, z = 0 }, playerDog = false, bondable = false })
+
+    -- Non-player dogs do not get Play fetch; Mutt gets @ui_mn_play_fetch on E/A
+    local strayActs = E.look(stray)
+    check(#strayActs == 1 and strayActs[1].action == "dog_praise", "stray dog keeps only base action")
+    local muttActs = E.look(mutt)
+    check(#muttActs == 2 and muttActs[2].fields.hint == "@ui_mn_play_fetch", "Mutt offers @ui_mn_play_fetch")
+
+    -- Rejections: hidden Mutt, indoors, combat danger
+    mutt:Hide(true)
+    local ok, err = M.StickModeEnter("test")
+    check(not ok and err == "hidden" and E.infoTexts[#E.infoTexts] == "@ui_mn_stick_no_mutt", "hidden Mutt rejected with @ui_mn_stick_no_mutt")
+    mutt:Hide(false)
+
+    E.interior = true
+    ok, err = M.StickModeEnter("test")
+    check(not ok and err == "indoors" and E.infoTexts[#E.infoTexts] == "@ui_mn_stick_indoors", "indoors rejected with @ui_mn_stick_indoors")
+    E.interior = false
+
+    E.combatDanger = true
+    ok, err = M.StickModeEnter("test")
+    check(not ok and err == "combat" and E.infoTexts[#E.infoTexts] == "@ui_mn_stick_combat", "combat rejected with @ui_mn_stick_combat")
+    E.combatDanger = false
+
+    -- Crouched G is passed through untouched so stealth decoy throw works
+    E.crouching = true
+    check(M.StickAction("mstick_toggle", "press") == false and M.stickMode == false, "crouched G passes through")
+    E.crouching = false
+
+    -- Drawn weapon is holstered on Stick Mode entry, HUD & stickAimMap turn on
+    player.human:DrawWeapon()
+    check(M.StickAction("mstick_toggle", "press") == true and M.stickMode == true, "standing G enters Stick Mode")
+    check(player.human:IsWeaponDrawn() == false, "drawn weapon auto-holstered on entry")
+    check(E.maps[M.stickAimMap] == true and E.hud.shown[M.stickHudElement] == true, "aim map and MoonshineStickHud shown")
+    check(M.stickVmEnt ~= nil and System.GetEntityByName(M.stickVmName) ~= nil, "1st-person stick viewmodel spawned")
+
+    -- Hold LMB to draw -> charge rises -> RMB cancels with Mutt pump-fake bark
+    M.StickAction("mstick_throw", "press")
+    E.advance(850)
+    local charge = M.StickDrawCharge(M.Now())
+    check(charge > 0.70 and E.hud.vars[M.stickHudElement].barVisible == true, "draw charge builds and shows HUD tension bar")
+    local animBefore = #mutt.anims
+    M.StickAction("mstick_cancel", "press")
+    check(M.stickDrawing == false and #mutt.anims > animBefore, "RMB cancel triggers Mutt pump-fake bark")
+    check(E.find("BRIDGE stick draw cancelled (pump-fake)"), "pump-fake logged")
+
+    -- Pressing G again puts stick away cleanly
+    M.StickAction("mstick_toggle", "press")
+    check(M.stickMode == false and E.maps[M.stickAimMap] == false and E.hud.shown[M.stickHudElement] == false, "Stick Mode exited cleanly")
+    check(System.GetEntityByName(M.stickVmName) == nil, "viewmodel cleaned up on exit")
+end)
+
+case("Stick fetch: full throw, Jaw/JawEnd carry, proud hold, XP cooldown, and ground drop pickup", function(E, M, check)
+    E.arrive()
+    E.interior = false
+    local mutt = E.dog("tvez_vorech", { pos = { x = 0.5, y = 1.8, z = 0 } })
+
+    -- Enter via Mutt's Play fetch prompt, draw full, and release
+    local acts = E.look(mutt)
+    acts[2].fields.func(mutt, player)
+    check(M.stickMode == true and M.stickHasInHand == true, "entered Stick Mode via Mutt prompt")
+
+    M.StickAction("mstick_throw", "press")
+    E.advance(1200)
+    M.StickAction("mstick_throw", "release")
+    E.advance(120) -- past 75ms release whip
+    local f = M.stickFetch
+    check(f ~= nil and f.phase == "outbound" and f.flyEnt ~= nil, "rigid-body stick spawned on release")
+    check(f.flyEnt.impulses and f.flyEnt.impulses[1].mag > 7.8, "full-draw impulse applied")
+
+    -- Simulate stick landing 14m ahead and settling
+    f.flyEnt:SetWorldPos({ x = 0, y = 14.0, z = 0.02 })
+    E.advance(750)
+    check(f.settled == true, "landing stick marked settled")
+
+    -- Verify Mutt received integer Move=14 objective on dog:objectiveChangeRequestSkald
+    local sawMove = false
+    for _, msg in ipairs(E.aiMessages) do
+        if msg.type == "dog:objectiveChangeRequestSkald" and msg.data.objective == 14 and msg.data.priority == 10 then
+            sawMove = true
+        end
+    end
+    check(sawMove, "Mutt received dog:objectiveChangeRequestSkald Move=14 prio=10")
+
+    -- Move Mutt to the stick -> pickup + Jaw/JawEnd mouth prop
+    mutt:SetWorldPos({ x = 0, y = 13.3, z = 0 })
+    E.advance(450)
+    check(f.phase == "returning" and f.mouthEnt ~= nil, "Mutt picked up stick and transitioned to returning")
+    local mp = f.mouthEnt:GetWorldPos()
+    check(math.abs(mp.y - (13.3 + 0.30 * 0.35 + 0.42 * 0.65)) < 0.05, "mouth stick tracks Jaw/JawEnd bone interpolation")
+
+    -- Move Mutt back in front of Henry -> proud_hold + Houndmaster XP + obedience buff + Take stick prompt
+    mutt:SetWorldPos({ x = 0, y = 1.7, z = 0 })
+    E.advance(100)
+    check(f.phase == "proud_hold", "Mutt entered proud_hold in front of Henry")
+    check(player.soul.skillXP["houndmaster"] == 8, "granted +8 houndmaster XP on first fetch")
+    check(mutt.soul:HasBuff(M.stickObedienceBuff), "granted Mutt obedience buff")
+    local holdActs = E.look(mutt)
+    check(holdActs[2] and holdActs[2].fields.hint == "@ui_mn_take_stick", "Mutt offers @ui_mn_take_stick during proud_hold")
+
+    -- Wait out the 1.6s proud hold while still in Stick Mode -> auto-rearms in Henry's hand
+    E.advance(1700)
+    check(M.stickFetch == nil and M.stickMode == true and M.stickHasInHand == true, "stick auto-readied back into Henry's hand")
+
+    -- Second throw immediately (< 45s cooldown) -> exit Stick Mode mid-flight -> Mutt drops pickable stick at feet
+    E.console("/fetch throw 0.5")
+    local f2 = M.stickFetch
+    check(f2 ~= nil, "/fetch throw launched second stick")
+    M.StickModeExit("walk_off")
+    f2.flyEnt:SetWorldPos({ x = 0, y = 8.0, z = 0.02 })
+    E.advance(500)
+    mutt:SetWorldPos({ x = 0, y = 7.5, z = 0 })
+    E.advance(450)
+    mutt:SetWorldPos({ x = 0, y = 1.6, z = 0 })
+    E.advance(1800)
+    check(M.stickFetch == nil and M.stickMode == false, "second delivery completed outside Stick Mode")
+    check(player.soul.skillXP["houndmaster"] == 8, "45s cooldown prevented XP farming on immediate repeat")
+    local trig = System.GetEntityByName(M.stickDropTrigName)
+    check(trig ~= nil and System.GetEntityByName(M.stickDropName) ~= nil, "dropped stick + @ui_mn_pick_stick trigger spawned")
+    trig:ReportUse(player, nil, trig.Properties.Click)
+    check(M.stickMode == true and M.stickHasInHand == true, "clicking dropped stick re-enters Stick Mode with stick in hand")
+end)
+
+case("Stick fetch edge cases: wall stall watchdog, high roof ledge, deep water shoreline vs shallow ShakeOut", function(E, M, check)
+    E.arrive()
+    E.interior = false
+    local mutt = E.dog("tvez_vorech", { pos = { x = 0, y = 2.0, z = 0 } })
+    M.StickModeEnter("test")
+
+    -- 1. Stick over a closed courtyard wall: Mutt stalls -> retries once -> Bark=2 -> FollowHeel=5 -> re-readies stick
+    M.StickThrow(0.6)
+    local f = M.stickFetch
+    f.flyEnt:SetWorldPos({ x = 0, y = 12.0, z = 0.02 })
+    mutt:SetWorldPos({ x = 0, y = 6.0, z = 0 }) -- stopped at wall 6m short of stick
+    E.advance(5200) -- settle + stall + retry + stall -> unreachable_bark
+    check(M.stickFetch ~= nil and M.stickFetch.phase == "unreachable_bark" and M.stickFetch.barkReason == "blocked",
+          "wall stall triggered unreachable_bark (blocked)")
+    E.advance(2100)
+    check(M.stickFetch == nil and M.stickHasInHand == true, "after barking at wall, Mutt heels back and Henry gets a fresh stick")
+
+    -- 2. Stick on a high shed roof (sp.z - mp.z > 1.35m while horizontally beneath it)
+    M.StickThrow(0.5)
+    f = M.stickFetch
+    f.flyEnt:SetWorldPos({ x = 0, y = 7.0, z = 2.4 })
+    mutt:SetWorldPos({ x = 0, y = 6.5, z = 0 })
+    E.advance(2400)
+    check(M.stickFetch ~= nil and M.stickFetch.phase == "unreachable_bark" and M.stickFetch.barkReason == "high_ledge",
+          "roof stick triggered unreachable_bark (high_ledge)")
+    E.advance(2100)
+
+    -- 3. Deep water (> 0.32m): ray-marches shoreline, stops dry, barks at water
+    E.waterDepth = function(pt) return pt.y > 9.0 and 0.95 or -1e6 end
+    M.StickThrow(0.7)
+    f = M.stickFetch
+    f.flyEnt:SetWorldPos({ x = 0, y = 14.0, z = 0 })
+    E.advance(1000)
+    check(f.phase == "water_edge" and f.shorePos ~= nil and f.shorePos.y <= 9.1, "deep water routed Mutt to dry shoreline")
+    mutt:SetWorldPos({ x = f.shorePos.x, y = f.shorePos.y, z = 0 })
+    E.advance(200)
+    check(f.phase == "unreachable_bark" and f.barkReason == "water", "Mutt barks from shoreline without entering deep water")
+    E.advance(2100)
+
+    -- 4. Shallow stream (0.18m <= 0.32m): Mutt fetches normally and plays ShakeOut (20) after delivery!
+    E.waterDepth = function(pt) return pt.y > 7.0 and 0.18 or -1e6 end
+    M.StickThrow(0.5)
+    f = M.stickFetch
+    f.flyEnt:SetWorldPos({ x = 0, y = 10.0, z = 0 })
+    E.advance(500)
+    mutt:SetWorldPos({ x = 0, y = 9.5, z = 0 })
+    E.advance(450)
+    check(f.wasWet == true and f.phase == "returning", "shallow water fetch marked wet")
+    mutt:SetWorldPos({ x = 0, y = 1.6, z = 0 })
+    local markMsg = #E.aiMessages
+    E.advance(1800)
+    local sawShake = false
+    for i = markMsg + 1, #E.aiMessages do
+        local m = E.aiMessages[i]
+        if m.type == "dog:objectiveChangeRequestSkald" and m.data.objective == 20 then sawShake = true end
+    end
+    check(sawShake, "wet fetch triggered Mutt ShakeOut (20) after delivery")
+end)
+
+case("Stick fetch: combat interrupt aborts cleanly and OnLoad purges deserialized mn_stick_* entities", function(E, M, check)
+    E.arrive()
+    E.interior = false
+    local mutt = E.dog("tvez_vorech", { pos = { x = 0, y = 2.0, z = 0 } })
+    M.StickModeEnter("test")
+    M.StickThrow(0.6)
+    check(M.stickMode == true and M.stickFetch ~= nil, "active stick mode + fetch")
+
+    -- Combat danger mid-fetch aborts both Stick Mode and fetch and restores Free mode (2)
+    E.combatDanger = true
+    E.advance(50)
+    check(M.stickMode == false and M.stickFetch == nil and E.dogMode == 2, "combat danger aborted fetch and restored DogMode Free")
+    E.combatDanger = false
+
+    -- Deserialized .whs entities (arbitrary sequence numbers, untrackable in fresh Lua session) are purged on OnLoad
+    local staleFly = System.SpawnEntity({ class = "BasicEntity", name = "mn_stick_fly_77", position = { x = 1, y = 2, z = 0 } })
+    local staleTrig = System.SpawnEntity({ class = "InteractionTrigger", name = "mn_stick_trig_77", position = { x = 1, y = 2, z = 0 } })
+    check(System.GetEntityByName("mn_stick_fly_77") == staleFly and System.GetEntityByName("mn_stick_trig_77") == staleTrig, "stale props exist before load")
+    local saved = E.save()
+    E.load(saved)
+    check(System.GetEntityByName("mn_stick_fly_77") == nil and System.GetEntityByName("mn_stick_trig_77") == nil,
+          "OnLoad purged all mn_stick_* BasicEntity and InteractionTrigger instances")
 end)
 
 return { cases = cases, order = order }

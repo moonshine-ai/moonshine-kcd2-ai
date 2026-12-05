@@ -307,3 +307,29 @@ Run all steps before declaring an iteration ready:
    scripts/start-moonshine-on-wl1.sh --skip-models
    ```
    After playtesting, inspect `kcd.log` on `wl1` via `scripts/ps_stdin.sh wl1` for `BRIDGE` lines (`summon`, `Henry to himself`, `Look at`, `inspect`, `projected`, `sfx`) to verify every mechanic fired cleanly.
+
+---
+
+## 11. Companion Dog Mutt (`companion_playerDog`), Jaw Carry & Rigid-Body Props
+
+Proven live via `WHGame.dll` disassembly and `stick_probe1`–`stick_probe4` (`Moonshine.Stick*` in [emit.cpp](file:///Users/petewarden/projects/moonshine-kcd2-ai/mod/src/emit.cpp)):
+
+1. **Unambiguous Mutt Lookup (`Moonshine.FindMutt`)**:
+   - Out of 63 `Dog` entities in `kutnohorsko`, **only Mutt (`tvez_vorech`)** has `XGenAIModule.FindLinks(wuid, "isPlayerDog")` non-empty and `d.dog:IsBondable(player) == true`.
+   - Check `not mutt:IsHidden()` and `not mutt.actor:IsDead()` (`mutt:IsHidden()` is `true` when Mutt is dismissed or unrescued).
+2. **Driving Mutt's AI (`dog:objectiveChangeRequestSkald` Integer Enums)**:
+   - Mutt runs subbrain `companion_playerDog` (`subbrain_type="8"`, `AI/animal/companion_playerDog.xml`), NOT `npc_basic_switch` — **`Moonshine.NpcOrder` (`switch:teleportRequest`) returns `false` on Mutt.**
+   - Send `XGenAIModule.MakeTableFromType("dog:objectiveChangeRequestSkald")` via `XGenAIModule.SendMessageToEntityData(wuid, "dog:objectiveChangeRequestSkald", msg)`.
+   - **CRITICAL:** `msg.objective` and `msg.priority` **must be C++ integers** (strings silently leave `0 = Wait`):
+     - `E_DogObjective`: `Wait = 0, Mark = 1, Bark = 2, Dig = 3, Follow = 4, FollowHeel = 5, FollowRider = 6, Search = 7, MeleeCombat = 8, Fetch = 9, Hunt = 10, Runaway = 11, Alarm = 12, Fail = 13, Move = 14, FunMove = 15, FunOnSo = 16, FunOnPoint = 17, Chase = 18, Eat = 19, ShakeOut = 20, Distract = 21, Pet = 22, SearchItem = 23, Teleport = 24`.
+     - `E_DogCompanionPriority` (new request preempts active iff `new >= current`): `Impossible = 0, Lowest = 1, Doable = 2, BestFun = 3, Duty = 4, Follow = 5, Attack = 6, ExecutingOrder = 7, Hit = 8, GettingOrder = 9, RunAway = 10`.
+     - `E_DogCompanionMode` (`XGenAIModule.SetPlayerDogMode(int)`): `Wait = 0, Follow = 1, Free = 2, Aggressive = 3, Search = 4, Hunt = 5, Guard = 6, Ambush = 7`. Always restore `SetPlayerDogMode(2)` (`Free`) when finished or aborted.
+3. **Mutt Jaw Bone Carry & Verified Dog Animations**:
+   - Mutt exposes live `Jaw` and `JawEnd` bones (`mutt:GetBonePos("Jaw")`, `mutt:GetBonePos("JawEnd")`). Updating a non-physicalized `BasicEntity` at `0.35 * Jaw + 0.65 * JawEnd + (0, 0, 0.012)` with crosswise direction `(sfy, -sfx, 0)` (where `(sfx, sfy) = normalize(JawEnd - Jaw)`) every `16 ms` holds a stick cleanly across Mutt's teeth while sprinting, sitting, and turning his head.
+   - Verified `Dog` clips: `slow_pick_up_thing_from_stand`, `put_thing_on_ground_from_stand`, `relaxed_wiggle_tail_add` (layer 1 loop), `relaxed_standing_bark1..4`, plus `ShakeOut = 20`.
+   - Adding a prompt on Mutt: patch `_G["Dog"].GetActions` in `Install()` (and guard `AddDogAction` idempotently) using `:action(Moonshine.action):uiOrder(0):interaction(inr_talk)` (`"use"` `E`/`A` is unoccupied on Mutt in free roam).
+4. **Rigid-Body Thrown Props & Water Depth Detection**:
+   - Many quest stick meshes (e.g. `stick_for_young_henry.cgf`) have **no CryPhysics collision proxy** and freeze in mid-air after `AddImpulse`. `Objects/manmade/task_specific_props/household/firewood/branches/branch_a.cgf` (`44.3 cm` along local `Y`) has a full rigid-body hull (`Mass = 0.45`, `AwakePhysics(1)` + `AddImpulse`), deals 0 HP damage, and triggers zero crime/guard reactions.
+   - Use a camera-space 1st-person viewmodel (`IsWeaponDrawn() == false`) + `exclusivity="0"` `ActionMapManager` map rather than equipping a `<MeleeWeapon>`, so town guards stay peaceful and WASD/mouse movement remains unblocked.
+   - `AI.IsPointInWaterRegion(pt)` returns `-1e6` on dry land and exact water depth in metres in rivers/ponds (`<= 0.32 m` wadeable + `ShakeOut = 20`; `> 0.32 m` ray-march back to `<= 0.12 m` shoreline).
+   - Purge all `mn_stick_*` `BasicEntity` and `InteractionTrigger` instances by prefix in `OnLoad` (`CleanupAllStickEntities`) to prevent `.whs` white-cube placeholders.

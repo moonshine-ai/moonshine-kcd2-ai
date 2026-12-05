@@ -1,0 +1,46 @@
+<UIElements name="MoonshineStickHud">
+
+  <!-- KCD2-styled bow-tension reticle and bottom-right control prompt for
+       Stick-Throwing Mode (tools/gen_stick_gfx.py). Layer 22 sits above the 3D
+       world and fade curtain, and below dialogue captions. -->
+  <UIElement name="MoonshineStickHud" mouseevents="0" keyevents="0" cursor="0" controller_input="0" force_no_unload="1">
+
+    <GFx file="MoonshineStickHud.gfx" layer="22">
+      <Constraints>
+        <Align mode="fullscreen" />
+      </Constraints>
+    </GFx>
+
+    <functions>
+    </functions>
+
+    <events>
+    </events>
+
+    <variables>
+      <Variable name="reticleAlpha" varname="center._alpha" />
+      <Variable name="leftX" varname="center.leftTick._x" />
+      <Variable name="rightX" varname="center.rightTick._x" />
+      <Variable name="leftAlpha" varname="center.leftTick._alpha" />
+      <Variable name="rightAlpha" varname="center.rightTick._alpha" />
+      <Variable name="barVisible" varname="center.bar._visible" />
+      <Variable name="barScale" varname="center.bar.fill._xscale" />
+      <Variable name="barAlpha" varname="center.bar._alpha" />
+      <Variable name="hintHtml" varname="corner.hint.htmlText" />
+      <Variable name="hintVisible" varname="corner._visible" />
+    </variables>
+
+    <MovieClips>
+      <MovieClip name="center" instancename="center" />
+      <MovieClip name="pip" instancename="center.pip" />
+      <MovieClip name="leftTick" instancename="center.leftTick" />
+      <MovieClip name="rightTick" instancename="center.rightTick" />
+      <MovieClip name="bar" instancename="center.bar" />
+      <MovieClip name="fill" instancename="center.bar.fill" />
+      <MovieClip name="corner" instancename="corner" />
+      <MovieClip name="hint" instancename="corner.hint" />
+    </MovieClips>
+
+  </UIElement>
+
+</UIElements>

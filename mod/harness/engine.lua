@@ -286,7 +286,10 @@ local function soulComponent(e)
     function soul:GetStatLevel(name) return self.statLevels[name] or 1 end
     -- Skills by the game's names (scholarship, speech...), 1 unless a case says.
     soul.skills = {}
+    soul.skillXP = {}
     function soul:GetSkillLevel(name) return self.skills[name] or 1 end
+    function soul:AddSkillXP(name, xp) self.skillXP[name] = (self.skillXP[name] or 0) + (xp or 0); return true end
+    function soul:IsInCombatDanger() return Engine.combatDanger == true end
     function soul:GetSocialClass() return { Id = 1, Name = "townsman" } end
     -- The game's DealDamage(stamina, health, attackerId, suppressHitreaction): any health
     -- dealt kills, as a case wants (the duel's blow); what was dealt is kept on the entity.
@@ -362,7 +365,7 @@ function Engine.soul(name, opts)
     local e = Engine.entities[name]
     if e ~= nil then return e end
     Engine.entitySeq = Engine.entitySeq + 1
-    e = { name = name, id = Engine.entitySeq, alive = true, down = false, anim = opts.anim or "",
+    e = { name = name, id = Engine.entitySeq, class = opts.class, alive = true, down = false, anim = opts.anim or "",
           pos = opts.pos or { x = 0, y = 0, z = 0 } }
     e.this = { id = "wuid:" .. tostring(name) .. ":" .. tostring(e.id) }
     e.soul = soulComponent(e)
@@ -385,7 +388,18 @@ function Engine.soul(name, opts)
     -- Turned about z (the mod's FollowFace): zero is north (+y), positive to the west.
     function e:SetAngles(a) self.dir = { x = -math.sin(a.z), y = math.cos(a.z), z = 0 } end
     function e:Hide(h) self.hidden = (h == 1 or h == true) end
+    function e:IsHidden() return self.hidden == true end
     function e:SetMaterial(mat) self.material = mat end
+    function e:GetBonePos(bone)
+        local b = self.bones and self.bones[bone]
+        if b == nil then return nil end
+        return { x = self.pos.x + b.x, y = self.pos.y + b.y, z = self.pos.z + b.z }
+    end
+    function e:AwakePhysics(a) self.awake = a end
+    function e:AddImpulse(part, pos, dir, mag, mode)
+        self.impulses = self.impulses or {}
+        self.impulses[#self.impulses + 1] = { part = part, pos = pos, dir = dir, mag = mag, mode = mode }
+    end
     -- Sounds played on the entity, by ATL trigger name in the order they were asked for
     -- (Sound.GetAudioTriggerID hands the name back as the id, below).
     e.sounds = {}
@@ -444,6 +458,21 @@ function Engine.entitiesInSphere(pos, r)
     return out
 end
 
+function Engine.dog(name, opts)
+    opts = opts or {}
+    local d = Engine.soul(name or "tvez_vorech", { class = "Dog", pos = opts.pos or { x = 0, y = 2.0, z = 0 } })
+    d.dog = { IsBondable = function(_, who) return opts.bondable ~= false and who == player end }
+    d.bones = opts.bones or {
+        Jaw = { x = 0, y = 0.30, z = 0.42 },
+        JawEnd = { x = 0, y = 0.42, z = 0.41 },
+    }
+    if opts.playerDog ~= false then
+        Engine.links = Engine.links or {}
+        Engine.links[d.this.id] = { isPlayerDog = { "link_player_dog" } }
+    end
+    return d
+end
+
 -- ---------------------------------------------------------------------------
 -- The player. One entity with a human component the dialogue state lives on.
 function Engine.makePlayer()
@@ -451,7 +480,10 @@ function Engine.makePlayer()
     p.soul.nameKey = "char_26_uiName" -- Henry's, as the skald_character table has it
     p.human = {}
     function p.human:IsInDialog() return Engine.dialog.open end
-    function p.human:IsWeaponDrawn() return false end
+    function p.human:DrawWeapon() p.drawn = true end
+    function p.human:HolsterWeapon() p.drawn = false end
+    function p.human:IsWeaponDrawn() return p.drawn == true end
+    function p.human:IsCrouching() return Engine.crouching == true end
     function p.human:InterruptDialogs() Engine.closeDialog("interrupted") end
     function p.human:Dismount() Engine.mounted = false end
     function p.human:IsMounted() return Engine.mounted == true end
@@ -851,6 +883,13 @@ function Engine.installGlobals()
         LoadTextFile = function(path) return Engine.loadTextFile(path) end,
         GetCurrAsyncTime = function() return Engine.seconds() end,
         GetEntityByName = function(name) return Engine.entities[name] end,
+        GetEntitiesByClass = function(cls)
+            local out = {}
+            for _, e in pairs(Engine.entities) do
+                if e.class == cls then out[#out + 1] = e end
+            end
+            return out
+        end,
         GetEntitiesInSphere = function(pos, r) return Engine.entitiesInSphere(pos, r) end,
         GetCVar = function(name) return Engine.cvars[name] end,
         SetCVar = function(name, value) Engine.cvars[name] = value end,
@@ -931,8 +970,11 @@ function Engine.installGlobals()
         -- The spec is kept on the entity (e.spec) so a case can read what a chest was
         -- spawned with: its class, position, lock and key.
         SpawnEntity = function(spec)
-            local e = Engine.soul(spec.name or ("spawn" .. Engine.entitySeq), { pos = spec.position })
+            local e = Engine.soul(spec.name or ("spawn" .. Engine.entitySeq), { class = spec.class, pos = spec.position })
             e.spec = spec
+            e.Properties = spec.properties or {}
+            e.interactionTrigger = { SetPressed = function() end, SetHeld = function() end }
+            function e:SetAvailable(v) self.available = v end
             return e
         end,
         -- An entity by its id (the game's System.GetEntity), as XGenAIModule.SpawnEntity
@@ -1103,6 +1145,7 @@ function Engine.installGlobals()
     XGenAIModule = {
         IsPointInAreaWithLabel = function(p, label)
             if Engine.labels ~= nil then return Engine.labels[label] == true end
+            if type(Engine.interior) == "function" then return label == "interior" and Engine.interior(p) == true end
             if Engine.interior == nil then error("no area labels") end
             return label == "interior" and Engine.interior == true
         end,
@@ -1133,6 +1176,18 @@ function Engine.installGlobals()
         SendMessageToEntityData = function(wuid, msgType, data)
             Engine.aiMessages[#Engine.aiMessages + 1] = { wuid = wuid, type = msgType, data = data }
             return true
+        end,
+        FindLinks = function(wuid, linkName)
+            return (Engine.links and Engine.links[wuid] and Engine.links[wuid][linkName]) or {}
+        end,
+        SetPlayerDogMode = function(mode)
+            Engine.dogMode = mode
+        end,
+    }
+    AI = {
+        IsPointInWaterRegion = function(pt)
+            if type(Engine.waterDepth) == "function" then return Engine.waterDepth(pt) end
+            return Engine.waterDepth or -1e6
         end,
     }
     Sound = { GetAudioTriggerID = function(name) return name end }
@@ -1168,6 +1223,13 @@ function Engine.installGlobals()
     NPC = { GetActions = baseActions }
     NPC_Female = { GetActions = baseActions }
     NPC_NAI = { GetActions = baseActions }
+    Dog = {
+        GetActions = function(dog, user, firstFast)
+            local out = { { action = "dog_praise", base = true } }
+            if dog.actor and dog.actor:CanTalk(user.id) then out[#out + 1] = { action = "use", base = true } end
+            return out
+        end,
+    }
 
     Player = {
         OnAction = function(self, action, activation, value) end,
@@ -1245,10 +1307,21 @@ function Engine.reset()
     Engine.framedAsked = {}
     Engine.consoled = {}
     Engine.mounted = false
+    Engine.combatDanger = false
+    Engine.crouching = false
+    Engine.waterDepth = nil
+    Engine.dogMode = nil
+    Engine.links = {}
     Engine.interior = nil
     Engine.labels = nil
     Engine.aiMessages = {}
     player = Engine.makePlayer()
+    if Moonshine and Moonshine.StickResetWorld then
+        Moonshine.StickResetWorld("harness reset")
+        Moonshine.stickListener = nil
+        Moonshine.stickLastXpAt = 0
+        Moonshine.stickLastSayAt = 0
+    end
     Moonshine.active = false
     Moonshine.npc = nil
     Moonshine.user = nil
