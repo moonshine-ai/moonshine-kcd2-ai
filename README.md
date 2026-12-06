@@ -16,13 +16,30 @@ reports you can share](https://github.com/moonshine-ai/moonshine-kcd2-ai/issues)
 
 ## Player Guide
 
-Load a saved game and walk up to anybody who would have been unnamed, like a Hired Hand or Housemaid, and you'll see a name above their head. Once you're close enough, a new Chat option will appear.
+Load a saved game and walk up to anybody who would have been unnamed, like a Hired Hand or Housemaid, and you'll see a name above their head. Once you're close enough, a new **Chat** option will appear.
 
-Start a conversation, you'll see a custom greeting and a new set of dialog options. You can pick any of these, or if there's something different you're interested in, hold down RT (or V on the keyboard) and speak into the microphone.
+Start a conversation, and you'll see a custom greeting and a new set of dialog options. You can pick any of these, or if there's something different you're interested in, hold down **RT** (or **V** on the keyboard) and speak into the microphone.
 
 Your partner will answer in their own voice, based on what they know, and how they feel about you. These conversations are remembered over time, and people are likely to be more patient and open with questions as they get to know you better. As installed, none of this leaves your machine: it's all running completely locally. (The app can be pointed at a model service of your choosing instead, see *Using a different model* below; that is off unless you turn it on.)
 
-Some of these newly-named people need your help. You'll see them marked on a map, and they may even call you over as you pass. There are over fifty new stories to play through, and I'm hoping the community will add more over time.
+### Finding people & asking guards
+
+- **Ask any guard**: Talk to a town or village guard and choose **Can you help me find someone?** When the guard asks who you're looking for, speak or type a name, nickname, or trade (for example, *"Benesh Bell"*, *"Katherine"*, or *"the blacksmith"*). If that person is in the settlement, the guard tells you where to find them and places a **Find \<Name\>** marker on your map and compass until you reach them.
+- **Ask townsfolk in conversation**: During any freeform conversation, you can also ask where to find someone that character knows — family, friends, neighbours, or people nearby. If they know them and trust you, they'll give you directions and mark them on your map and compass.
+
+### Playing fetch with Mutt
+
+When Mutt is with you outdoors, you can play fetch with him:
+
+- Walk up to Mutt and choose **Play fetch**, or press **G** outdoors to pick up a stick (if Mutt is a little way off, Henry whistles him over).
+- Hold **Left Mouse Button** (or **RT** on a controller) to aim and charge your throw with the reticle, then release to throw. Press **Right Mouse Button** (or **LT**) to cancel a throw — Henry even teases Mutt if you pump-fake. Press **G** or **B** to put the stick away.
+- Mutt sprints after the stick, carries it back in his jaws, and holds it proudly so you can take it from him (**E** / **A**) or pick it up after he drops it at your feet. He'll wade into shallow water and shake dry afterwards, stop at the shoreline if it's too deep, and reward you with Houndmaster XP and an obedience boost.
+
+### Quests & stories
+
+Some of these newly-named people need your help. You'll see them marked on the map, and they may wave and call you over as you pass. Quests go beyond conversation to include tailing people through the streets after dark, duels with surrender choices, found letters and clues, weddings, and seeking counsel from third parties.
+
+Finished stories are enabled by default; if you want to try unfinished works in progress as well, turn on **Enable experimental quests** under **Settings > Advanced** in the Moonshine window (takes effect on the next save load). There are over fifty new stories in development, and I'm hoping the community will add more over time.
 
 If you'd like to know more about the lives of these characters, you can browse the [Liber Vultuum](https://liber.moonshine.ai/).
 
@@ -71,9 +88,8 @@ Download [download.moonshine.ai/kcd2/0.9.102.33/Moonshine-0.9.102.33-setup.exe](
 ### Step 2: Run the installer
 
 1. Double-click `Moonshine-<version>-setup.exe`.
-2. Windows shows a blue **"Windows protected your PC"** box, because the installer is
-   not signed with a certificate Windows recognises. Click **More info**, then
-   **Run anyway**.
+2. If Windows shows a blue **"Windows protected your PC"** box on a newly published build,
+   click **More info**, then **Run anyway**.
 3. A small box asks whether to install for all users or only for you. Choose
    **Install for me only**. (Installing for all users needs administrator rights and is
    not needed.)
@@ -170,7 +186,9 @@ up and ready to join in.
 
 The **Settings** tab has the few things there are to choose: where the game is, whether
 Play also starts the game, whether Moonshine presses Play by itself when it opens (it
-does, unless you turn that off), and whether the microphone is listened to.
+does, unless you turn that off), whether the microphone is listened to, which voice Henry
+uses (with a **Preview** button), the dialogue model (local or Custom API), and under
+**Advanced**, an **Enable experimental quests** toggle for trying unfinished stories.
 
 ### If something goes wrong
 
