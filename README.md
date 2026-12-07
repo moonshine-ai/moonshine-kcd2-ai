@@ -22,10 +22,18 @@ Start a conversation, and you'll see a custom greeting and a new set of dialog o
 
 Your partner will answer in their own voice, based on what they know, and how they feel about you. These conversations are remembered over time, and people are likely to be more patient and open with questions as they get to know you better. As installed, none of this leaves your machine: it's all running completely locally. (The app can be pointed at a model service of your choosing instead, see *Using a different model* below; that is off unless you turn it on.)
 
+[![Watch: Voice chat with NPCs in KCD2](https://img.youtube.com/vi/Cq9RysqtD8Q/hqdefault.jpg)](https://youtu.be/Cq9RysqtD8Q)
+
+[youtu.be/Cq9RysqtD8Q](https://youtu.be/Cq9RysqtD8Q)
+
 ### Finding people & asking guards
 
 - **Ask any guard**: Talk to a town or village guard and choose **Can you help me find someone?** When the guard asks who you're looking for, speak or type a name, nickname, or trade (for example, *"Benesh Bell"*, *"Katherine"*, or *"the blacksmith"*). If that person is in the settlement, the guard tells you where to find them and places a **Find \<Name\>** marker on your map and compass until you reach them.
 - **Ask townsfolk in conversation**: During any freeform conversation, you can also ask where to find someone that character knows — family, friends, neighbours, or people nearby. If they know them and trust you, they'll give you directions and mark them on your map and compass.
+
+[![Watch: Asking a guard to find someone in KCD2](https://img.youtube.com/vi/Im5ALruZjMA/hqdefault.jpg)](https://youtu.be/Im5ALruZjMA)
+
+[youtu.be/Im5ALruZjMA](https://youtu.be/Im5ALruZjMA)
 
 ### Playing fetch with Mutt
 
@@ -34,6 +42,10 @@ When Mutt is with you outdoors, you can play fetch with him:
 - Walk up to Mutt and choose **Play fetch**, or press **G** outdoors to pick up a stick (if Mutt is a little way off, Henry whistles him over).
 - Hold **Left Mouse Button** (or **RT** on a controller) to aim and charge your throw with the reticle, then release to throw. Press **Right Mouse Button** (or **LT**) to cancel a throw — Henry even teases Mutt if you pump-fake. Press **G** or **B** to put the stick away.
 - Mutt sprints after the stick, carries it back in his jaws, and holds it proudly so you can take it from him (**E** / **A**) or pick it up after he drops it at your feet. He'll wade into shallow water and shake dry afterwards, stop at the shoreline if it's too deep, and reward you with Houndmaster XP and an obedience boost.
+
+[![Watch: Playing fetch with Mutt in KCD2](https://img.youtube.com/vi/QvAZvuKu9GA/hqdefault.jpg)](https://www.youtube.com/watch?v=QvAZvuKu9GA)
+
+[youtube.com/watch?v=QvAZvuKu9GA](https://www.youtube.com/watch?v=QvAZvuKu9GA)
 
 ### Quests & stories
 
