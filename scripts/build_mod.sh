@@ -25,10 +25,13 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out=""
 game="${MOONSHINE_GAME:-}"
+audio_dir="${MOONSHINE_AUDIO_DIR:-}"
 while (( $# )); do
     case "$1" in
         --game) game="$2"; shift 2 ;;
         --game=*) game="${1#--game=}"; shift ;;
+        --audio-dir) audio_dir="$2"; shift 2 ;;
+        --audio-dir=*) audio_dir="${1#--audio-dir=}"; shift ;;
         -*) echo "unknown option $1" >&2; exit 2 ;;
         *) out="$1"; shift ;;
     esac
@@ -142,5 +145,9 @@ if [[ "${MOONSHINE_MOUTH_SHAPES:-0}" == "1" ]]; then
         --game "$game" --out "$out/$mouth"
 else
     echo "  not built: the game's own clips are the mouth (MOONSHINE_MOUTH_SHAPES=1 for the shapes)"
+fi
+if [[ -n "$audio_dir" ]]; then
+    echo "=== baking native voice pak ==="
+    python3 scripts/bake_voice_pak.py --mod-dir "$out" --db "$db" --audio-dir "$audio_dir" | sed 's/^/  /'
 fi
 echo "mod: $out (version $version)"

@@ -1032,6 +1032,49 @@ struct Quest {
     std::string duel_kill;
     std::string duel_kill_reply;
 
+    // Quest-giver dialogue lines (from npc_quest_text + npc_quest_lines) used to emit
+    // native Skald FaderDialog trees for quest givers (unified Tier 1 + Tier 2).
+    std::string giver_offer;          // npc_quest_text.offer
+    std::string giver_thanks;         // npc_quest_text.thanks
+    std::string giver_opener;         // Henry's offer prompt (default: "Is there anything I can help you with?")
+    std::string giver_greet_offer;
+    std::string giver_greet_owed;
+    std::string giver_greet_handed;
+    std::string giver_more;
+    std::string giver_more_reply;
+    std::string giver_more_2;
+    std::string giver_more_2_reply;
+    std::string giver_refuse_lie;
+    std::string giver_refuse_lie_reply;
+    std::string giver_accept;
+    std::string giver_agreed;
+    std::string giver_offer_2;
+    std::string giver_accept_warn;
+    std::string giver_accept_warn_reply;
+    std::string giver_offer_no;
+    std::string giver_offer_no_reply;
+    std::string giver_decline_row;
+    std::string giver_decline_reply;
+    std::string giver_thanks_rough;
+    std::string giver_apologise;
+    std::string giver_apologise_yes;
+    std::string giver_apologise_no;
+    std::string giver_pry;
+    std::string giver_pry_yes;
+    std::string giver_pry_no;
+    std::string giver_pry_press;
+    std::string giver_pry_press_no;
+    std::string giver_opinion_ask;
+    std::string giver_opinion_rows[3];
+    std::string giver_opinion_replies[3];
+    std::string giver_paper_ask;
+    std::string giver_paper_reply;
+    std::string giver_told_reply;
+    std::string giver_denounced_reply;
+    std::string giver_fallen;
+    std::string giver_fallen_reply;
+    std::string giver_give_up_reply;
+
     bool is_duel() const { return kind == "duel"; }
     bool is_deliver() const { return kind == "deliver"; }
     bool is_find() const { return kind == "find"; }

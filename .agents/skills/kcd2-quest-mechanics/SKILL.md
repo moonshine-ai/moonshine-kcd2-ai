@@ -333,3 +333,18 @@ Proven live via `WHGame.dll` disassembly and `stick_probe1`–`stick_probe4` (`M
    - Use a camera-space 1st-person viewmodel (`IsWeaponDrawn() == false`) + `exclusivity="0"` `ActionMapManager` map rather than equipping a `<MeleeWeapon>`, so town guards stay peaceful and WASD/mouse movement remains unblocked.
    - `AI.IsPointInWaterRegion(pt)` returns `-1e6` on dry land and exact water depth in metres in rivers/ponds (`<= 0.32 m` wadeable + `ShakeOut = 20`; `> 0.32 m` ray-march back to `<= 0.12 m` shoreline).
    - Purge all `mn_stick_*` `BasicEntity` and `InteractionTrigger` instances by prefix in `OnLoad` (`CleanupAllStickEntities`) to prevent `.whs` white-cube placeholders.
+
+---
+
+## 12. Runtime Climbable Ladders & Navmesh-Free Areas
+
+### A. Spawning a Climbable `Ladder` at Runtime
+Proven live on `wl1` (2026-12-07): `System.SpawnEntity({ class = "Ladder", ... })` creates a fully climbable ladder without editing level paks:
+- Clone `Properties` from an existing level `Ladder` (or set `fileModel`, `height`, `soclass_SmartObjectHelpers`, and `guidSmartObjectType = "450aabee-95e7-4ff6-eca8-3d783b1664ae"`).
+- Verified rustic ladder variants in `kutnohorsko`: `ladder_rustic_225.cgf` (`2.25`, `Ladder_225`), `ladder_rustic_250.cgf` (`2.5`, `Ladder_250`), `ladder_rustic_300.cgf` (`3`, `Ladder_300`), `ladder_rustic_350.cgf` (`3.5`, `Ladder_350`), `ladder_rustic_400.cgf` (`4`, `Ladder_400`).
+- **Orientation:** Local `+Y` (`fwd`) faces **away** from the wall toward the climber; `pitch = 0.17` rad (~10°) leans the top in the `-fwd` direction onto the wall (`yaw = math.atan2(-nx, ny)` for outward wall normal `(nx, ny)`). Place the base `~h * sin(0.17) - 0.12` m out from the wall face, then call `SetAngles({ x = 0.17, y = 0, z = yaw })`, `OnReset()`, `OnPropertyChange()`, and `SetAngles(...)` again.
+
+### B. Saved Coordinates — Closed-Off Kuttenberg Church Enclosure
+- **Interior yard reference spot:** `(2696.89, 735.72, 70.97)` (terrain & static collision intact; **no MNM navmesh** inside the enclosure — `NpcWalkTo` returns `move_failed` across the yard, while working normally just outside the SE wall at `(2744.0, 710.0)`).
+- **Ladder 1 (NW / inside wall, climbing out SE):** `4.0 m` (`ladder_rustic_400.cgf` / `Ladder_400`) at `(2741.45, 715.88, 68.97)`, `ang = (0.17, 0.00, 0.72)` (`fwd = (-0.65, 0.74, 0.17)` facing NW).
+- **Ladder 2 (SE / outside wall, climbing in NW):** `4.0 m` (`ladder_rustic_400.cgf` / `Ladder_400`) at `(2741.92, 712.14, 69.23)`, `ang = (0.17, 0.00, -2.43)` (`fwd = (0.65, -0.74, 0.17)` facing SE).

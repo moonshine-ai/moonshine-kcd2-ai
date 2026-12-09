@@ -18,6 +18,9 @@
 			<Variable name="mn_token" type="_int" values="0" isPersistent="0" form="single" />
 			<Variable name="mn_doJoinPlayer" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_anchor" type="_wuid" values="" isPersistent="0" form="single" />
+			<Variable name="mn_locObj" type="_wuid" values="" isPersistent="0" form="single" />
+			<Variable name="mn_doHandItem" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_handItem" type="_wuid" values="" isPersistent="0" form="single" />
 			<Variable name="mn_lockName" type="_string" values="" isPersistent="0" form="single" />
 		</Variables>
 		<Parameters>
@@ -86,7 +89,7 @@
 																<Then canSkip="1">
 																	<Selector>
 																		<Sequence>
-																			<UnstanceElement unstance="$mn_unstance" locationObject="$this.id" slaveObject="" enabled="true">
+																			<UnstanceElement unstance="$mn_unstance" locationObject="$mn_locObj" slaveObject="" enabled="true">
 																				<Sequence>
 																					<WaitAction />
 																					<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;join_unstance_entered&apos;) end" />
@@ -127,27 +130,56 @@
 												</IfCondition>
 												<IfCondition failOnCondition="false" condition="~$mn_moveFailed &amp; ~$mn_doJoinPlayer &amp; $mn_doUnstance">
 													<EntityContextElement context="speech_readyForSwitchDialog" enabled="true">
-														<Selector>
-															<UnstanceElement unstance="$mn_unstance" locationObject="$this.id" slaveObject="" enabled="true">
-																<Sequence>
-																	<WaitAction />
-																	<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_started&apos;) end" />
-																	<IfCondition failOnCondition="false" condition="$mn_doAnim">
-																		<Selector>
+														<IfElseCondition failOnCondition="false" condition="$mn_doHandItem" saveVersion="2">
+															<Then canSkip="1">
+																<Selector>
+																	<HandContentElement hand="Right" item="$mn_handItem" allowAny="false" allowHomeSlotAutoReturn="false" useDecision="false" enabled="true" saveVersion="2">
+																		<UnstanceElement unstance="$mn_unstance" locationObject="$mn_locObj" slaveObject="" enabled="true">
 																			<Sequence>
-																				<AnimationAction fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
-																				<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_done&apos;) end" />
+																				<WaitAction />
+																				<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_started&apos;) end" />
+																				<IfCondition failOnCondition="false" condition="$mn_doAnim">
+																					<Selector>
+																						<Sequence>
+																							<AnimationAction fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+																							<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_done&apos;) end" />
+																						</Sequence>
+																						<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_failed&apos;) end" />
+																					</Selector>
+																				</IfCondition>
+																				<IfCondition failOnCondition="false" condition="$mn_doHold">
+																					<Wait duration="$mn_hold" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
+																				</IfCondition>
 																			</Sequence>
-																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_failed&apos;) end" />
-																		</Selector>
-																	</IfCondition>
-																	<IfCondition failOnCondition="false" condition="$mn_doHold">
-																		<Wait duration="$mn_hold" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
-																	</IfCondition>
-																</Sequence>
-															</UnstanceElement>
-															<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_failed&apos;) end" />
-														</Selector>
+																		</UnstanceElement>
+																	</HandContentElement>
+																	<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_failed&apos;) end" />
+																</Selector>
+															</Then>
+															<Else canSkip="1">
+																<Selector>
+																	<UnstanceElement unstance="$mn_unstance" locationObject="$mn_locObj" slaveObject="" enabled="true">
+																		<Sequence>
+																			<WaitAction />
+																			<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_started&apos;) end" />
+																			<IfCondition failOnCondition="false" condition="$mn_doAnim">
+																				<Selector>
+																					<Sequence>
+																						<AnimationAction fragment="$mn_animFrag" tags="$mn_animTags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+																						<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_done&apos;) end" />
+																					</Sequence>
+																					<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;anim_failed&apos;) end" />
+																				</Selector>
+																			</IfCondition>
+																			<IfCondition failOnCondition="false" condition="$mn_doHold">
+																				<Wait duration="$mn_hold" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
+																			</IfCondition>
+																		</Sequence>
+																	</UnstanceElement>
+																	<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;unstance_failed&apos;) end" />
+																</Selector>
+															</Else>
+														</IfElseCondition>
 													</EntityContextElement>
 												</IfCondition>
 												<IfCondition failOnCondition="false" condition="~$mn_moveFailed &amp; ~$mn_doJoinPlayer &amp; ~$mn_doUnstance">

@@ -619,7 +619,7 @@ std::vector<Quest> read_quests(const std::string& db_path, const std::vector<Per
         ", COALESCE(h.gender, '') " +
         (links ? ", COALESCE(s.after_quest_id, ''), COALESCE(s.after_how, '') " : ", '', '' ") +
         (rewards ? ", COALESCE(s.reward_kind, ''), COALESCE(s.reward_text, '') " : ", '', '' ") +
-        ", COALESCE(g.gender, ''), COALESCE(g.region, '') " +
+        ", COALESCE(g.gender, ''), COALESCE(g.region, ''), COALESCE(t.offer, ''), COALESCE(t.thanks, '') " +
         "FROM npc_quest q "
         "JOIN npc_quest_text t USING (quest_id) "
         "JOIN npc g ON g.soul_name = q.giver_soul "
@@ -676,6 +676,8 @@ std::vector<Quest> read_quests(const std::string& db_path, const std::vector<Per
         q.reward_text = text(28);
         q.giver_gender = text(29);
         q.level = level_for_region(text(30));
+        q.giver_offer = text(31);
+        q.giver_thanks = text(32);
         if (q.id.empty() || q.giver_guid.empty()) continue;
         // A giver on no level has no Level node to be emitted under, so no graph could
         // ever run the errand; the five Trosky givers and the Kuttenberg ones all have one.
@@ -1418,6 +1420,49 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "routine_cowed_target") return &q.routine_cowed_target;
         if (field == "wed_soul") return &q.wed_soul;
         if (field == "wed_name") return &q.wed_name;
+        // Giver-side dialogue lines for native Skald quest-giver dialogues (Tier 1 + Tier 2).
+        if (field == "opener") return &q.giver_opener;
+        if (field == "greet_offer") return &q.giver_greet_offer;
+        if (field == "greet_owed") return &q.giver_greet_owed;
+        if (field == "greet_handed") return &q.giver_greet_handed;
+        if (field == "more") return &q.giver_more;
+        if (field == "more_reply") return &q.giver_more_reply;
+        if (field == "more_2") return &q.giver_more_2;
+        if (field == "more_2_reply") return &q.giver_more_2_reply;
+        if (field == "refuse_lie") return &q.giver_refuse_lie;
+        if (field == "refuse_lie_reply") return &q.giver_refuse_lie_reply;
+        if (field == "accept") return &q.giver_accept;
+        if (field == "agreed") return &q.giver_agreed;
+        if (field == "offer_2") return &q.giver_offer_2;
+        if (field == "accept_warn") return &q.giver_accept_warn;
+        if (field == "accept_warn_reply") return &q.giver_accept_warn_reply;
+        if (field == "offer_no") return &q.giver_offer_no;
+        if (field == "offer_no_reply") return &q.giver_offer_no_reply;
+        if (field == "decline_row") return &q.giver_decline_row;
+        if (field == "decline_reply") return &q.giver_decline_reply;
+        if (field == "thanks_rough") return &q.giver_thanks_rough;
+        if (field == "apologise") return &q.giver_apologise;
+        if (field == "apologise_yes") return &q.giver_apologise_yes;
+        if (field == "apologise_no") return &q.giver_apologise_no;
+        if (field == "pry") return &q.giver_pry;
+        if (field == "pry_yes") return &q.giver_pry_yes;
+        if (field == "pry_no") return &q.giver_pry_no;
+        if (field == "pry_press") return &q.giver_pry_press;
+        if (field == "pry_press_no") return &q.giver_pry_press_no;
+        if (field == "opinion_ask") return &q.giver_opinion_ask;
+        if (field == "opinion_1") return &q.giver_opinion_rows[0];
+        if (field == "opinion_2") return &q.giver_opinion_rows[1];
+        if (field == "opinion_3") return &q.giver_opinion_rows[2];
+        if (field == "opinion_1_reply") return &q.giver_opinion_replies[0];
+        if (field == "opinion_2_reply") return &q.giver_opinion_replies[1];
+        if (field == "opinion_3_reply") return &q.giver_opinion_replies[2];
+        if (field == "paper_ask") return &q.giver_paper_ask;
+        if (field == "paper_reply") return &q.giver_paper_reply;
+        if (field == "told_reply") return &q.giver_told_reply;
+        if (field == "denounced_reply") return &q.giver_denounced_reply;
+        if (field == "fallen") return &q.giver_fallen;
+        if (field == "fallen_reply") return &q.giver_fallen_reply;
+        if (field == "give_up_reply") return &q.giver_give_up_reply;
         if (field == "routine_wed_target") return &q.routine_wed_target;
         if (field == "routine_wed_soul") return &q.routine_wed_soul;
         if (field == "dress_wed") return &q.dress_wed;

@@ -476,8 +476,17 @@ int main(int argc, char** argv) {
                 data_pak.add(level_dir_of(*run.legs.front()) + kcd2::quest_node(run.legs.front()->id) + ".xml",
                              kcd2::emit_quest(o.modid, run));
             }
+            if (!quests.empty()) {
+                loc_extras.emplace_back(kcd2::giver_freeform_prompt_key(o.modid),
+                                        kcd2::giver_freeform_prompt_text());
+            }
             for (const auto& q : quests) {
                 const std::string level_dir = level_dir_of(q);
+                data_pak.add(level_dir + kcd2::giver_node(q.id) + ".xml",
+                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats));
+                for (auto& row : kcd2::giver_localization(o.modid, q)) {
+                    loc_extras.push_back(std::move(row));
+                }
                 for (auto& row : kcd2::quest_localization(o.modid, q)) {
                     loc_extras.push_back(std::move(row));
                 }

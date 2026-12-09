@@ -8434,4 +8434,104 @@ case("Stick fetch: combat interrupt aborts cleanly and OnLoad purges deserialize
           "OnLoad purged all mn_stick_* BasicEntity and InteractionTrigger instances")
 end)
 
+case("Two-tier: Tier 1 (app down) hides non-quest Chat and suppresses BRIDGE voice, while keeping native giver Skald flags", function(E, M, check)
+    E.arrive()
+    E.appUp = false
+    check(M.RefreshAppAlive(true) == false, "RefreshAppAlive reports false when heartbeat missing")
+    check(E.globals[M.appAliveVar] == 0, "app_alive global set to 0 in Tier 1")
+
+    -- Pick a default-on quest and a non-quest named soul
+    local qid, q
+    for id, qq in pairs(M.quests) do
+        if M.QuestOfferable(id) then qid, q = id, qq; break end
+    end
+    check(qid ~= nil, "found an offerable quest")
+    local prevNamed = M.namedSouls[q.giver]
+    M.namedSouls[q.giver] = true
+    M.QuestFlags()
+    check(E.globals[q.giverOfferVar] == 1, "giverOfferVar == 1 in Tier 1")
+    check(E.globals[q.giverOpenVar] == 0, "giverOpenVar == 0 before accept")
+
+    local giver = E.soul(q.giver)
+    E.look(giver)
+    check(M.HasMeta(giver, q.giverMeta), "giverMeta granted on look in Tier 1")
+    M.namedSouls[q.giver] = prevNamed
+
+    -- Non-quest townsfolk gets no Chat action when app is down
+    local otherName
+    for s, _ in pairs(M.namedSouls) do
+        if M.questsBySoul[s] == nil and M.guardSouls[s] == nil then otherName = s; break end
+    end
+    local other = E.soul(otherName)
+    local acts = E.look(other)
+    check(#acts == 0, "non-quest townsfolk offers no Chat action in Tier 1")
+
+    -- Moonshine.Voice suppresses BRIDGE voice in Tier 1
+    local before = #E.lines
+    M.Voice("henry", "Should not log in Tier 1", nil, nil, "test_key_tier1")
+    local loggedVoice = false
+    for i = before + 1, #E.lines do
+        if string.find(E.lines[i], "BRIDGE voice", 1, true) then loggedVoice = true end
+    end
+    check(not loggedVoice, "Moonshine.Voice suppressed BRIDGE voice in Tier 1")
+end)
+
+case("Two-tier Option B: Tier 2 GiverFreeformStart opens carrier and @quest accept syncs Skald giver globals", function(E, M, check)
+    E.arrive()
+    E.appUp = true
+    check(M.RefreshAppAlive(true) == true, "RefreshAppAlive reports true in Tier 2")
+    check(E.globals[M.appAliveVar] == 1, "app_alive global set to 1 in Tier 2")
+
+    local qid, q
+    for id, qq in pairs(M.quests) do
+        if M.QuestOfferable(id) then qid, q = id, qq; break end
+    end
+    check(qid ~= nil, "found an offerable quest")
+    local giver = E.soul(q.giver)
+    M.QuestFlags()
+    check(E.globals[q.giverOfferVar] == 1, "giverOfferVar == 1 before Option B accept")
+
+    local before = #E.lines
+    M.GiverFreeformStart(qid)
+    check(M.active == true and M.npc == giver, "GiverFreeformStart opened live carrier session on giver")
+    local sawBegin = false
+    for i = before + 1, #E.lines do
+        if string.find(E.lines[i], "BRIDGE begin npc=" .. q.giver, 1, true) then sawBegin = true end
+    end
+    check(sawBegin, "GiverFreeformStart logged BRIDGE begin for giver")
+
+    -- Option B: companion app issues @quest <id> accept during freeform session
+    M.QuestCommand(qid, "accept")
+    check(E.globals[q.giverOfferVar] == 0, "giverOfferVar flipped to 0 after Option B accept")
+    check(E.globals[q.giverOpenVar] == 1, "giverOpenVar flipped to 1 after Option B accept")
+end)
+
+case("Two-tier baked audio: Moonshine.Voice suppresses BRIDGE voice for keys in moonshine_baked_voice.txt", function(E, M, check)
+    E.arrive()
+    E.appUp = true
+    M.RefreshAppAlive(true)
+    E.files["Localization/moonshine_baked_voice.txt"] = "moonshine_names_test_baked_1\n"
+    M.bakedVoiceLoaded = false
+    M.bakedVoice = {}
+
+    check(M.IsBakedVoice("moonshine_names_test_baked_1") == true, "manifest key recognized as baked")
+    check(M.IsBakedVoice("moonshine_names_unbaked_2") == false, "missing key not marked baked")
+
+    local before = #E.lines
+    M.Voice("henry", "Baked line", nil, nil, "moonshine_names_test_baked_1")
+    local loggedBaked = false
+    for i = before + 1, #E.lines do
+        if string.find(E.lines[i], "BRIDGE voice", 1, true) then loggedBaked = true end
+    end
+    check(not loggedBaked, "baked key suppressed BRIDGE voice in Tier 2")
+
+    local before2 = #E.lines
+    M.Voice("henry", "Unbaked line", nil, nil, "moonshine_names_unbaked_2")
+    local loggedUnbaked = false
+    for i = before2 + 1, #E.lines do
+        if string.find(E.lines[i], "BRIDGE voice", 1, true) then loggedUnbaked = true end
+    end
+    check(loggedUnbaked, "unbaked key still logged BRIDGE voice in Tier 2")
+end)
+
 return { cases = cases, order = order }

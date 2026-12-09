@@ -73,6 +73,21 @@ std::string holder_role(const std::string& quest_id);
 std::string holder_metarole(const std::string& quest_id);
 std::string holder_node(const std::string& quest_id);
 
+// Native Skald quest-giver dialogue role, metarole, node, and freeform handoff prompt.
+struct QuestBeat;
+std::string app_alive_variable(const std::string& modid);
+std::string giver_metarole(const std::string& quest_id);
+std::string giver_role(const std::string& quest_id);
+std::string giver_node(const std::string& quest_id);
+std::string giver_freeform_prompt_key(const std::string& modid);
+std::string giver_freeform_prompt_text();
+std::string emit_giver_dialogue(const std::string& modid,
+                                const Quest& quest,
+                                double beat_seconds,
+                                const std::vector<QuestBeat>& all_beats);
+std::vector<std::pair<std::string, std::string>> giver_localization(const std::string& modid,
+                                                                    const Quest& quest);
+
 // A pray's token: the item class the Lua makes in the player's pocket for a moment when
 // Henry has knelt, and the graph's ItemDescriptorTrigger fires on. A guid of the mod's own
 // from the quest id, and the item row's name (token_q_<id>).
