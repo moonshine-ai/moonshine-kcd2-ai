@@ -84,9 +84,11 @@ std::string giver_freeform_prompt_text();
 std::string emit_giver_dialogue(const std::string& modid,
                                 const Quest& quest,
                                 double beat_seconds,
-                                const std::vector<QuestBeat>& all_beats);
+                                const std::vector<QuestBeat>& all_beats,
+                                const std::string& auto_next_offer = {});
 std::vector<std::pair<std::string, std::string>> giver_localization(const std::string& modid,
-                                                                    const Quest& quest);
+                                                                    const Quest& quest,
+                                                                    const std::string& auto_next_offer = {});
 
 // A pray's token: the item class the Lua makes in the player's pocket for a moment when
 // Henry has knelt, and the graph's ItemDescriptorTrigger fires on. A guid of the mod's own

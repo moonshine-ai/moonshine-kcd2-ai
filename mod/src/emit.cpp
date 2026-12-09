@@ -2102,6 +2102,20 @@ std::string emit_quest_level(const std::string& modid,
                 s += "\t\t\t\t\t<Edge From=\"" + gv + "." + command + "\" To=\"" +
                      target_port + "\" />\r\n";
             }
+            // If another quest `prev` auto-starts this leg on completion (`auto_next`),
+            // wire `prev`'s native Skald giver complete ports directly into this leg's
+            // accept port so Tier 1 / native Skald turn-in activates this leg's Skald graph
+            // immediately (enabling Look-At triggers, holder Port('active'), etc.).
+            const std::string acc_port = multi ? quest_port({leg->id, "accept", 0}) : "accept";
+            for (const Quest& prev : quests) {
+                if (prev.auto_next != leg->id) continue;
+                const std::string pgv = giver_node(prev.id);
+                s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete\" To=\"" + acc_port + "\" />\r\n";
+                const std::vector<std::string> pcmds = quest_commands(prev);
+                if (std::find(pcmds.begin(), pcmds.end(), "complete_secret") != pcmds.end()) {
+                    s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete_secret\" To=\"" + acc_port + "\" />\r\n";
+                }
+            }
         }
         // A run's head may follow another giver's scene; its legs follow only each other.
         if (q.is_link()) {
@@ -9720,7 +9734,8 @@ std::string giver_default_give_up_reply(const Quest& quest) {
 std::string emit_giver_dialogue(const std::string& modid,
                                 const Quest& quest,
                                 double beat_seconds,
-                                const std::vector<QuestBeat>& all_beats) {
+                                const std::vector<QuestBeat>& all_beats,
+                                const std::string& auto_next_offer) {
     if (beat_seconds <= 0) throw std::runtime_error("a beat needs a length in seconds");
     const std::string node = giver_node(quest.id);
     const std::string role = xml_escape(giver_role(quest.id));
@@ -9773,9 +9788,38 @@ std::string emit_giver_dialogue(const std::string& modid,
     }
     s += t(3) + "</Ports>\r\n";
     s += t(3) + "<Text Text=\"" + xml_escape(quest.name + " (giver)") + "\" />\r\n";
+    const bool has_greet = !quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty();
     s += t(3) + kMenuDialogue;
-    s += t(4) + "<Decision Name=\"dec1\" Priority=\"General\">\r\n";
-    s += t(5) + "<Sequences>\r\n";
+    if (has_greet) {
+        s += t(4) + "<Decision Name=\"dec1\" Autoselect=\"true\">\r\n";
+        s += t(5) + "<Sequences>\r\n";
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_offer) + "')==1 AND " +
+             not_talking + "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_offer\">\r\n";
+        s += t(7) + "<Elements>\r\n";
+        if (!quest.giver_greet_offer.empty()) {
+            s += line(8, role, "greet_offer", quest.giver_greet_offer);
+        } else {
+            s += t(8) + "<Response Role=\"" + role + "\" />\r\n";
+        }
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND " +
+             not_talking + "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_owed\">\r\n";
+        s += t(7) + "<Elements>\r\n";
+        if (!quest.giver_greet_owed.empty()) {
+            s += line(8, role, "greet_owed", quest.giver_greet_owed);
+        } else {
+            s += t(8) + "<Response Role=\"" + role + "\" />\r\n";
+        }
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        s += t(6) + "<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"menu_dec__c\">\r\n";
+        s += t(7) + "<Decision Name=\"menu_dec\" Priority=\"General\">\r\n";
+        s += t(8) + "<Sequences>\r\n";
+    } else {
+        s += t(4) + "<Decision Name=\"dec1\" Priority=\"General\">\r\n";
+        s += t(5) + "<Sequences>\r\n";
+    }
 
     // 1. Offer branch (g_offer == 1)
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_offer) + "')==1 AND " +
@@ -9872,7 +9916,7 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(7) + "</Decision>\r\n";
     s += t(6) + "</Sequence>\r\n";
 
-    // 2. Turn-in branch (g_open == 1 AND g_turnin == 1)
+    // 2. Turn-in branches (TOP of menu_dec when g_turnin >= 1: truth option always comes first!)
     bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
          xml_escape(v_turnin) + "')==1 AND " + not_talking + "\" EndType=\"" +
@@ -9885,6 +9929,9 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(7) + "<Elements>\r\n";
     s += line(8, "HENRY", "turnin", turnin_prompt);
     s += line(8, role, "thanks", thanks);
+    if (!auto_next_offer.empty()) {
+        s += line(8, role, "auto_next_offer", auto_next_offer);
+    }
     if (has_opinion) {
         s += line(8, role, "opinion_ask", quest.giver_opinion_ask);
     }
@@ -9912,6 +9959,33 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(7) + "</Decision>\r\n";
     }
     s += t(6) + "</Sequence>\r\n";
+    if (!quest.giver_tell_angry.empty() && !quest.giver_thanks_angry.empty()) {
+        const std::string ap = port_or_complete("complete_quiet");
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==2 AND " + not_talking +
+             "\" EndType=\"EndDialogue\" Name=\"turnin_angry\" ExitScript=\"Moonshine.QuestCommand('" +
+             quest.id + "', 'quiet', true)\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("tell_angry") + "\" Text=\"" + xml_escape(quest.giver_tell_angry) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"" + xml_escape(ap) + "\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "tell_angry", quest.giver_tell_angry);
+        s += line(8, role, "thanks_angry", quest.giver_thanks_angry);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    }
+    if (!quest.giver_tell_escaped.empty() && !quest.giver_thanks_escaped.empty()) {
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_turnin) + "')==3 AND " + not_talking +
+             "\" EndType=\"EndDialogue\" Name=\"turnin_escaped\" ExitScript=\"Moonshine.QuestCommand('" +
+             quest.id + "', 'complete', true)\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("tell_escaped") + "\" Text=\"" + xml_escape(quest.giver_tell_escaped) + "\" />\r\n";
+        s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"complete\" />\r\n" + t(7) + "</Triggers>\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "tell_escaped", quest.giver_tell_escaped);
+        s += line(8, role, "thanks_escaped", quest.giver_thanks_escaped);
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    }
 
     // 3. Alternate endings when open: target dead, lie, keep, quiet
     if (!quest.giver_confess.empty() && !quest.giver_dead_reply.empty()) {
@@ -9957,7 +10031,7 @@ std::string emit_giver_dialogue(const std::string& modid,
     if (!quest.giver_quiet.empty() && !quest.giver_quiet_reply.empty()) {
         const std::string qp = port_or_complete("complete_quiet");
         s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
-             xml_escape(v_turnin) + "')==1 AND " + not_talking +
+             xml_escape(v_turnin) + "')>=1 AND " + not_talking +
              "\" EndType=\"EndDialogue\" Name=\"quiet\" ExitScript=\"Moonshine.QuestCommand('" +
              quest.id + "', 'quiet', true)\">\r\n";
         s += t(7) + "<UiPrompt StringName=\"" + key("quiet") + "\" Text=\"" + xml_escape(quest.giver_quiet) + "\" />\r\n";
@@ -10005,7 +10079,7 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(6) + "</Sequence>\r\n";
     }
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
-         xml_escape(v_turnin) + "')!=1 AND " + not_talking + "\" EndType=\"EndDialogue\" Name=\"remind\">\r\n";
+         xml_escape(v_turnin) + "')==0 AND " + not_talking + "\" EndType=\"EndDialogue\" Name=\"remind\">\r\n";
     s += t(7) + "<UiPrompt StringName=\"" + key("remind") + "\" Text=\"Remind me what you needed.\" />\r\n";
     s += t(7) + "<Elements>\r\n";
     s += line(8, "HENRY", "remind", "Remind me what you needed.");
@@ -10036,6 +10110,17 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(8) + "<Response Role=\"" + role + "\" />\r\n";
     s += t(7) + "</Elements>\r\n";
     s += t(6) + "</Sequence>\r\n";
+    if (has_greet) {
+        s += t(6) + "<Sequence EndType=\"EndDialogue\" Name=\"leave\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("leave") + "\" Text=\"I'll be on my way.\" />\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "leave", "I'll be on my way.");
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+        s += t(8) + "</Sequences>\r\n";
+        s += t(7) + "</Decision>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    }
 
     // Embedded unreachable carrier loop (same mechanics as emit_guard_dialogue, plus Option B
     // quest-command beats so freeform `@quest <id> accept|complete|...` fires this quest's ports).
@@ -10180,7 +10265,8 @@ std::string emit_giver_dialogue(const std::string& modid,
 }
 
 std::vector<std::pair<std::string, std::string>> giver_localization(const std::string& modid,
-                                                                    const Quest& quest) {
+                                                                    const Quest& quest,
+                                                                    const std::string& auto_next_offer) {
     auto key = [&](const std::string& field) {
         return quest_key(modid, quest.id, "gv_" + field);
     };
@@ -10188,6 +10274,11 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     auto add = [&](const std::string& field, const std::string& text) {
         if (!text.empty()) rows.emplace_back(key(field), text);
     };
+    add("greet_offer", quest.giver_greet_offer);
+    add("greet_owed", quest.giver_greet_owed);
+    if (!quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty()) {
+        add("leave", "I'll be on my way.");
+    }
     add("opener", giver_default_opener(quest));
     add("offer", giver_default_offer(quest));
     add("accept", giver_default_accept(quest));
@@ -10220,6 +10311,17 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     }
     add("turnin", giver_default_turnin_prompt(quest));
     add("thanks", giver_default_thanks(quest));
+    if (!auto_next_offer.empty()) {
+        add("auto_next_offer", auto_next_offer);
+    }
+    if (!quest.giver_tell_angry.empty() && !quest.giver_thanks_angry.empty()) {
+        add("tell_angry", quest.giver_tell_angry);
+        add("thanks_angry", quest.giver_thanks_angry);
+    }
+    if (!quest.giver_tell_escaped.empty() && !quest.giver_thanks_escaped.empty()) {
+        add("tell_escaped", quest.giver_tell_escaped);
+        add("thanks_escaped", quest.giver_thanks_escaped);
+    }
     if (!quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty()) {
         add("opinion_ask", quest.giver_opinion_ask);
         for (int oi = 0; oi < 3; ++oi) {
@@ -10490,6 +10592,12 @@ std::string state_lua(const std::string& g) {
     s += "\t\t" + g + ".voicedTalk = false\n";
     s += "\t\t" + g + ".talkIn = false\n";
     s += "\t\t" + g + ".talkOverSaid = false\n";
+    s += "\t\t" + g + ".bakedLineQueue = {}\n";
+    s += "\t\t" + g + ".bakedShowing = false\n";
+    s += "\t\t" + g + ".bakedLineAt = -10\n";
+    s += "\t\t" + g + ".bakedTalkIn = false\n";
+    s += "\t\t" + g + ".bakedLipEnt = nil\n";
+    s += "\t\t" + g + ".skipLineAt = -1\n";
     // And the roles granted to the last world's souls went with it: a metarole added at
     // run time is not in the save, so every holder of an errand under way is granted
     // theirs again by name from the watch (RegrantRoles), and the once-per-soul memo of
@@ -11098,9 +11206,19 @@ std::string state_lua(const std::string& g) {
     s += "\t\tend\n";
     s += "\t\tlocal brokerReady = isOpen and q.dispute == true and f.broker == true and not f.promised and not f.refused\n";
     s += "\t\tlocal ftReady = isOpen and q.fastTravel ~= nil\n";
+    s += "\t\tlocal turninVal = 0\n";
+    s += "\t\tif turnin then\n";
+    s += "\t\t\tif q.hasEscapedTruth and f.escaped == true and not f.arrested then\n";
+    s += "\t\t\t\tturninVal = 3\n";
+    s += "\t\t\telseif q.hasAngryTruth and not f.arrested and not f.escaped then\n";
+    s += "\t\t\t\tturninVal = 2\n";
+    s += "\t\t\telse\n";
+    s += "\t\t\t\tturninVal = 1\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     s += "\t\tif q.giverOfferVar ~= nil then pcall(function() Variables.SetGlobal(q.giverOfferVar, offerable and 1 or 0) end) end\n";
     s += "\t\tif q.giverOpenVar ~= nil then pcall(function() Variables.SetGlobal(q.giverOpenVar, isOpen and 1 or 0) end) end\n";
-    s += "\t\tif q.giverTurninVar ~= nil then pcall(function() Variables.SetGlobal(q.giverTurninVar, turnin and 1 or 0) end) end\n";
+    s += "\t\tif q.giverTurninVar ~= nil then pcall(function() Variables.SetGlobal(q.giverTurninVar, turninVal) end) end\n";
     s += "\t\tif q.giverDeadVar ~= nil then pcall(function() Variables.SetGlobal(q.giverDeadVar, (isOpen and f.targetDead) and 1 or 0) end) end\n";
     s += "\t\tif q.giverBrokerVar ~= nil then pcall(function() Variables.SetGlobal(q.giverBrokerVar, brokerReady and 1 or 0) end) end\n";
     s += "\t\tif q.giverFtVar ~= nil then pcall(function() Variables.SetGlobal(q.giverFtVar, ftReady and 1 or 0) end) end\n";
@@ -12457,7 +12575,9 @@ std::string emit_conversation_lua(const std::string& modid,
              "\", giverBrokerVar = \"" + lua_escape(giver_var(modid, q.id, "broker")) +
              "\", giverFtVar = \"" + lua_escape(giver_var(modid, q.id, "ft")) +
              "\", giverPaperVar = \"" + lua_escape(giver_var(modid, q.id, "paper")) +
-             "\", pay = " + std::to_string(q.pay_groschen) +
+             "\", hasAngryTruth = " + ((!q.giver_tell_angry.empty() && !q.giver_thanks_angry.empty()) ? "true" : "false") +
+             ", hasEscapedTruth = " + ((!q.giver_tell_escaped.empty() && !q.giver_thanks_escaped.empty()) ? "true" : "false") +
+             ", pay = " + std::to_string(q.pay_groschen) +
              ", reward = " + std::to_string(q.reward_tier.empty() ? q.reward_groschen : 0) +
              ", chain = \"" + lua_escape(q.chain_id) + "\", order = " + std::to_string(q.chain_order) +
              ", requires = \"" + lua_escape(q.requires_quest_id) + "\", after = \"" +
@@ -14249,9 +14369,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // 2026, appdown_probe.lua) had the check come back alive from the pump while the same
     // call from a probe step had just said missing, and nothing in the log told which
     // road it took.
-    s += "function " + g + ".AppAlive()\n";
+    s += "function " + g + ".AppAlive(quiet)\n";
     s += "\tlocal function unchecked(why)\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE app heartbeat not checked -- \" .. why)\n";
+    s += "\t\tif not quiet then " + g + ".Log(\"BRIDGE app heartbeat not checked -- \" .. why) end\n";
     s += "\t\treturn true\n";
     s += "\tend\n";
     s += "\tif System.LoadTextFile == nil then return unchecked(\"no System.LoadTextFile\") end\n";
@@ -14268,12 +14388,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tlocal path = (string.gsub(patterns[i], \"turn_#%.txt\", name))\n";
     s += "\t\t\tlocal read, got = pcall(function() return System.LoadTextFile(path) end)\n";
     s += "\t\t\tif read and type(got) == \"string\" and got ~= \"\" then\n";
-    s += "\t\t\t\t" + g + ".Log(\"BRIDGE app heartbeat \" .. name .. \" under \" .. patterns[i])\n";
+    s += "\t\t\t\tif not quiet then " + g + ".Log(\"BRIDGE app heartbeat \" .. name .. \" under \" .. patterns[i]) end\n";
     s += "\t\t\t\treturn true\n";
     s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\tend\n";
-    s += "\t" + g + ".Log(\"BRIDGE app heartbeat missing, looked for alive_\" .. string.format(\"%d\", bucket) .. \".txt and its neighbours\")\n";
+    s += "\tif not quiet then " + g + ".Log(\"BRIDGE app heartbeat missing, looked for alive_\" .. string.format(\"%d\", bucket) .. \".txt and its neighbours\") end\n";
     s += "\treturn false\n";
     s += "end\n";
     s += "\n";
@@ -14289,9 +14409,14 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif not force and " + g + ".appAliveCheckedAt >= 0 and (now - " + g + ".appAliveCheckedAt) < " + g + ".appAliveCheckPeriod then\n";
     s += "\t\treturn " + g + ".appAlive\n";
     s += "\tend\n";
+    s += "\tlocal first = " + g + ".appAliveCheckedAt < 0\n";
+    s += "\tlocal prev = " + g + ".appAlive\n";
     s += "\t" + g + ".appAliveCheckedAt = now\n";
-    s += "\tlocal alive = " + g + ".AppAlive()\n";
+    s += "\tlocal alive = " + g + ".AppAlive(not first)\n";
     s += "\t" + g + ".appAlive = alive\n";
+    s += "\tif first or alive ~= prev then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE mode \" .. (alive and \"tier2 (companion app)\" or \"tier1 (file-only)\"))\n";
+    s += "\tend\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".appAliveVar, alive and 1 or 0) end)\n";
     s += "\treturn alive\n";
     s += "end\n";
@@ -18729,6 +18854,8 @@ std::string emit_conversation_lua(const std::string& modid,
     // StringName per line): when a Skald line has a baked .ogg in Localization/English.pak,
     // KCD2 plays it natively so Voice() suppresses BRIDGE voice to prevent double audio in Tier 2.
     s += g + ".bakedVoice = {}\n";
+    s += g + ".bakedVoiceDur = {}\n";
+    s += g + ".bakedVoiceEnv = {}\n";
     s += g + ".bakedVoiceLoaded = false\n";
     s += "function " + g + ".IsBakedVoice(key)\n";
     s += "\tif key == nil or key == \"\" then return false end\n";
@@ -18738,7 +18865,14 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tlocal ok, txt = pcall(function() return System.LoadTextFile(\"Localization/moonshine_baked_voice.txt\") end)\n";
     s += "\t\t\tif ok and type(txt) == \"string\" and txt ~= \"\" then\n";
     s += "\t\t\t\tfor line in string.gmatch(txt, \"[^\\r\\n]+\") do\n";
-    s += "\t\t\t\t\tif line ~= \"\" then " + g + ".bakedVoice[line] = true end\n";
+    s += "\t\t\t\t\tlocal k, dur, env = string.match(line, \"^([^%s]+)%s+([%d%.]+)%s*([01]*)\")\n";
+    s += "\t\t\t\t\tif k ~= nil then\n";
+    s += "\t\t\t\t\t\t" + g + ".bakedVoice[k] = true\n";
+    s += "\t\t\t\t\t\t" + g + ".bakedVoiceDur[k] = tonumber(dur)\n";
+    s += "\t\t\t\t\t\tif env ~= nil and env ~= \"\" then " + g + ".bakedVoiceEnv[k] = env end\n";
+    s += "\t\t\t\t\telseif line ~= \"\" then\n";
+    s += "\t\t\t\t\t\t" + g + ".bakedVoice[line] = true\n";
+    s += "\t\t\t\t\tend\n";
     s += "\t\t\t\tend\n";
     s += "\t\t\tend\n";
     s += "\t\tend\n";
@@ -18746,10 +18880,166 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\treturn " + g + ".bakedVoice[key] == true\n";
     s += "end\n";
     s += "\n";
+    s += g + ".bakedLipMale = {\n";
+    s += "\t{ clip = \"tmck_dial_henry_odnesu_te_vybc\", sec = 2.93 },\n";
+    s += "\t{ clip = \"tmck_zada_henry_buh_mozna_ale__f4py\", sec = 2.93 },\n";
+    s += "\t{ clip = \"tmck_kore_henry_nemas_bydlet_v_8wkv\", sec = 3.00 },\n";
+    s += "}\n";
+    s += g + ".bakedLipFemale = {\n";
+    s += "\t{ clip = \"aals_fank_kucharka__teda_vim_a_9pci\", sec = 2.53 },\n";
+    s += "\t{ clip = \"aals_zena_skillteac_co_bys_cht_gejl\", sec = 2.73 },\n";
+    s += "\t{ clip = \"aals_fank_kucharka__teda_vim_a_9pci\", sec = 2.53 },\n";
+    s += "}\n";
+    s += g + ".bakedLipShut = \"tmck_s_ho_henry__doxh\"\n";
+    s += g + ".bakedLipGen = 0\n";
+    s += g + ".bakedLipEnt = nil\n";
+    s += "function " + g + ".BakedLipStop(why)\n";
+    s += "\t" + g + ".bakedLipGen = " + g + ".bakedLipGen + 1\n";
+    s += "\tlocal ent = " + g + ".bakedLipEnt\n";
+    s += "\t" + g + ".bakedLipEnt = nil\n";
+    s += "\tif ent ~= nil then\n";
+    s += "\t\tpcall(function() ent:StartAnimation(0, " + g + ".bakedLipShut, " + g + ".lipLayer, " + g + ".lipRestBlend, 1, false) end)\n";
+    s += "\t\tlocal gen = " + g + ".bakedLipGen\n";
+    s += "\t\tpcall(function() Script.SetTimer(" + g + ".lipLetGoMillis, function()\n";
+    s += "\t\t\tif gen ~= " + g + ".bakedLipGen or " + g + ".bakedLipEnt ~= nil then return end\n";
+    s += "\t\t\tpcall(function() ent:StopAnimation(0, " + g + ".lipLayer) end)\n";
+    s += "\t\tend) end)\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".BakedLipStart(who, durSec, env)\n";
+    s += "\t" + g + ".BakedLipStop(\"next baked line\")\n";
+    s += "\tif durSec == nil or durSec <= 0.2 then return end\n";
+    s += "\tlocal ent = " + g + ".LipEntity(who)\n";
+    s += "\tif ent == nil or ent.StartAnimation == nil then return end\n";
+    s += "\t" + g + ".bakedLipEnt = ent\n";
+    s += "\tlocal gen = " + g + ".bakedLipGen\n";
+    s += "\tlocal pool = (who == \"female\") and " + g + ".bakedLipFemale or " + g + ".bakedLipMale\n";
+    s += "\tlocal t0 = " + g + ".Now()\n";
+    s += "\tlocal idx = 1\n";
+    s += "\tlocal state = \"none\"\n";
+    s += "\tlocal clipEndAt = 0\n";
+    s += "\tlocal function tick()\n";
+    s += "\t\tif gen ~= " + g + ".bakedLipGen or " + g + ".active or not " + g + ".talkCaption then return end\n";
+    s += "\t\tlocal now = " + g + ".Now()\n";
+    s += "\t\tlocal elapsed = now - t0\n";
+    s += "\t\tif elapsed >= durSec then\n";
+    s += "\t\t\t" + g + ".BakedLipStop(\"baked line ended\")\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal speaking = true\n";
+    s += "\t\tif env ~= nil and #env > 0 then\n";
+    s += "\t\t\tlocal bi = math.floor(elapsed / 0.25) + 1\n";
+    s += "\t\t\tif bi <= #env then speaking = (string.sub(env, bi, bi) == \"1\") end\n";
+    s += "\t\tend\n";
+    s += "\t\tif speaking then\n";
+    s += "\t\t\tif state ~= \"talk\" or now >= clipEndAt then\n";
+    s += "\t\t\t\tlocal entry = pool[idx]\n";
+    s += "\t\t\t\tidx = (idx % #pool) + 1\n";
+    s += "\t\t\t\tpcall(function() ent:StartAnimation(0, entry.clip, " + g + ".lipLayer, " + g + ".lipBlend, 1.0, false) end)\n";
+    s += "\t\t\t\tstate = \"talk\"\n";
+    s += "\t\t\t\tclipEndAt = now + math.max(0.5, entry.sec - 0.25)\n";
+    s += "\t\t\tend\n";
+    s += "\t\telse\n";
+    s += "\t\t\tif state ~= \"shut\" then\n";
+    s += "\t\t\t\tpcall(function() ent:StartAnimation(0, " + g + ".bakedLipShut, " + g + ".lipLayer, " + g + ".lipRestBlend, 1, false) end)\n";
+    s += "\t\t\t\tstate = \"shut\"\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Script.SetTimer(200, tick) end)\n";
+    s += "\tend\n";
+    s += "\ttick()\n";
+    s += "end\n";
+    s += "\n";
+    s += g + ".bakedLineQueue = {}\n";
+    s += g + ".bakedLineGen = 0\n";
+    s += g + ".bakedLineAt = -10\n";
+    s += g + ".bakedShowing = false\n";
+    s += g + ".bakedWatchGen = 0\n";
+    s += g + ".bakedTalkIn = false\n";
+    s += "function " + g + ".BakedCaptionWatch()\n";
+    s += "\t" + g + ".bakedWatchGen = " + g + ".bakedWatchGen + 1\n";
+    s += "\tlocal gen = " + g + ".bakedWatchGen\n";
+    s += "\tlocal startedAt = " + g + ".Now()\n";
+    s += "\tlocal function tick()\n";
+    s += "\t\tif gen ~= " + g + ".bakedWatchGen or " + g + ".active or not " + g + ".talkCaption then return end\n";
+    s += "\t\tif " + g + ".InDialog() then\n";
+    s += "\t\t\t" + g + ".bakedTalkIn = true\n";
+    s += "\t\t\tif " + g + ".bakedShowing then pcall(" + g + ".Caption, false) end\n";
+    s += "\t\telseif " + g + ".bakedTalkIn or (" + g + ".Now() - startedAt) > 2.5 then\n";
+    s += "\t\t\t" + g + ".bakedLineQueue = {}\n";
+    s += "\t\t\t" + g + ".bakedShowing = false\n";
+    s += "\t\t\t" + g + ".bakedLineGen = " + g + ".bakedLineGen + 1\n";
+    s += "\t\t\t" + g + ".bakedTalkIn = false\n";
+    s += "\t\t\tpcall(" + g + ".BakedLipStop, \"baked talk over\")\n";
+    s += "\t\t\tpcall(" + g + ".TalkCaptionDown, \"baked talk over\")\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Script.SetTimer(250, tick) end)\n";
+    s += "\tend\n";
+    s += "\tpcall(function() Script.SetTimer(250, tick) end)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".BakedCaptionNext(gen)\n";
+    s += "\tif gen ~= " + g + ".bakedLineGen or " + g + ".active or not " + g + ".talkCaption then\n";
+    s += "\t\t" + g + ".bakedShowing = false\n";
+    s += "\t\tpcall(" + g + ".BakedLipStop, \"baked queue stopped\")\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal nxt = table.remove(" + g + ".bakedLineQueue, 1)\n";
+    s += "\tif nxt == nil then\n";
+    s += "\t\t" + g + ".bakedShowing = false\n";
+    s += "\t\tpcall(" + g + ".BakedLipStop, \"baked queue empty\")\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\t" + g + ".bakedShowing = true\n";
+    s += "\tif nxt.soul ~= nil and nxt.soul ~= \"\" then " + g + ".voicedSoul = nxt.soul end\n";
+    s += "\tlocal exactDur = (nxt.key ~= nil) and " + g + ".bakedVoiceDur[nxt.key] or nil\n";
+    s += "\tlocal env = (nxt.key ~= nil) and " + g + ".bakedVoiceEnv[nxt.key] or nil\n";
+    s += "\tlocal rate = " + g + ".speakRate or 14\n";
+    s += "\tlocal durSec = (exactDur ~= nil and exactDur > 0.3) and exactDur or math.max(1.8, #nxt.text / rate + 0.5)\n";
+    s += "\tpcall(" + g + ".Caption, false)\n";
+    s += "\tpcall(" + g + ".TalkLine, nxt.who, nxt.text)\n";
+    s += "\tif exactDur ~= nil and exactDur > 0.3 and " + g + ".pages ~= nil and #" + g + ".pages > 1 and " + g + ".pageDur ~= nil and #" + g + ".pageDur == #" + g + ".pages then\n";
+    s += "\t\tlocal tot = 0\n";
+    s += "\t\tfor i = 1, #" + g + ".pageDur do tot = tot + (" + g + ".pageDur[i] or 0) end\n";
+    s += "\t\tif tot > 0 then\n";
+    s += "\t\t\tlocal scale = exactDur / tot\n";
+    s += "\t\t\tfor i = 1, #" + g + ".pageDur do " + g + ".pageDur[i] = math.max(0.8, (" + g + ".pageDur[i] or 0) * scale) end\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".BakedLipStart, nxt.who, durSec + 0.25, env)\n";
+    s += "\tlocal gap = (#" + g + ".bakedLineQueue > 0) and 0.35 or 0.0\n";
+    s += "\tlocal durMs = math.floor((durSec + gap) * 1000)\n";
+    s += "\tpcall(function() Script.SetTimer(durMs, function() " + g + ".BakedCaptionNext(gen) end) end)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".BakedCaptionQueue(who, text, soul, key)\n";
+    s += "\tif " + g + ".active then return end\n";
+    s += "\tif not " + g + ".InDialog() and (key == nil or string.find(key, \"_self_\", 1, true) ~= nil) then return end\n";
+    s += "\tif soul ~= nil and soul ~= \"\" then " + g + ".voicedSoul = soul end\n";
+    s += "\tlocal now = " + g + ".Now()\n";
+    s += "\tif now - (" + g + ".bakedLineAt or -10) > 1.0 then\n";
+    s += "\t\t" + g + ".bakedLineQueue = {}\n";
+    s += "\t\t" + g + ".bakedShowing = false\n";
+    s += "\t\t" + g + ".bakedLineGen = " + g + ".bakedLineGen + 1\n";
+    s += "\t\t" + g + ".bakedTalkIn = false\n";
+    s += "\tend\n";
+    s += "\t" + g + ".bakedLineAt = now\n";
+    s += "\tpcall(" + g + ".TalkCaption, true)\n";
+    s += "\t" + g + ".bakedLineQueue[#" + g + ".bakedLineQueue + 1] = { who = who, text = text, soul = soul, key = key }\n";
+    s += "\tif not " + g + ".bakedShowing then\n";
+    s += "\t\tpcall(" + g + ".BakedCaptionWatch)\n";
+    s += "\t\t" + g + ".BakedCaptionNext(" + g + ".bakedLineGen)\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".Voice(who, text, soul, pieced, key)\n";
     s += "\tif text == nil or text == \"\" or text == \"...\" then return end\n";
-    s += "\tif key ~= nil and " + g + ".IsBakedVoice(key) then return end\n";
-    s += "\tif not " + g + ".active and not " + g + ".appAlive then return end\n";
+    s += "\tif (key ~= nil and " + g + ".IsBakedVoice(key)) or (not " + g + ".active and not " + g + ".appAlive) then\n";
+    s += "\t\tpcall(" + g + ".BakedCaptionQueue, who, text, soul, key)\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
     s += "\tif not " + g + ".active and soul ~= nil and soul ~= \"\" then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE voice \" .. who .. \" soul=\" .. soul .. \" \" .. text)\n";
     s += "\telse\n";
@@ -19437,7 +19727,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // 10.8 s line dropped 0.2 s after it started). A second action within skipLineDebounce
     // seconds of the first is the same tap, and says nothing.
     s += "\tif not " + g + ".active then\n";
-    s += "\t\tif " + g + ".voicedTalk and " + g + ".buttonActions[action] == true and activation == \"press\" then\n";
+    s += "\t\tif (" + g + ".voicedTalk or " + g + ".bakedShowing) and " + g + ".buttonActions[action] == true and activation == \"press\" then\n";
     s += "\t\t\tlocal now = " + g + ".Now()\n";
     s += "\t\t\tif " + g + ".skipLineAt >= 0 and now - " + g + ".skipLineAt < " + g + ".skipLineDebounce then return false end\n";
     s += "\t\t\t" + g + ".skipLineAt = now\n";
@@ -19445,6 +19735,14 @@ std::string emit_conversation_lua(const std::string& modid,
     // it and is kept from the game, whose skip would end the row under it. The same road
     // the session's tap takes (LineSkip, bugs.txt 19 Nov 2026).
     s += "\t\t\tif " + g + ".talkCaption and " + g + ".LineSkip() then return true end\n";
+    s += "\t\t\tif " + g + ".bakedShowing then\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE skipped baked line\")\n";
+    s += "\t\t\t\t" + g + ".LineCut()\n";
+    s += "\t\t\t\tpcall(" + g + ".BakedLipStop, \"skipped\")\n";
+    s += "\t\t\t\t" + g + ".bakedLineGen = " + g + ".bakedLineGen + 1\n";
+    s += "\t\t\t\t" + g + ".BakedCaptionNext(" + g + ".bakedLineGen)\n";
+    s += "\t\t\t\treturn false\n";
+    s += "\t\t\tend\n";
     s += "\t\t\t" + g + ".Log(\"BRIDGE skipped line\")\n";
     s += "\t\t\t" + g + ".LineCut()\n";
     s += "\t\t\tpcall(" + g + ".LipStop, \"skipped\")\n";
@@ -19847,9 +20145,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // The voiced Talk's side. TalkCaption takes the caption over for the Talk (once,
     // at its first line); TalkLine shows the line whose mouth was just armed; LineTimer
     // turns its pages; TalkCaptionDown gives the game's caption back.
-    s += "function " + g + ".TalkCaption()\n";
+    s += "function " + g + ".TalkCaption(allowNoLip)\n";
     s += "\tif " + g + ".active or " + g + ".talkCaption then return end\n";
-    s += "\tif not " + g + ".lipsync or " + g + ".mode ~= \"caption\" then return end\n";
+    s += "\tif (not allowNoLip and not " + g + ".lipsync) or " + g + ".mode ~= \"caption\" then return end\n";
     s += "\t" + g + ".talkCaption = true\n";
     s += "\t" + g + ".wrote = nil\n";
     s += "\t" + g + ".shown = \"\"\n";
@@ -22145,7 +22443,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal text = q[field]\n";
     s += "\tif (text == nil or text == \"\") and q.asideTexts ~= nil then text = q.asideTexts[field] end\n";
     s += "\tif text == nil or text == \"\" then return 0 end\n";
-    s += "\t" + g + ".Voice(\"henry\", text)\n";
+    s += "\tlocal asideVoiceKey = \"" + lua_escape(modid) + "_q_\" .. id .. \"_self_\" .. field\n";
+    s += "\t" + g + ".Voice(\"henry\", text, nil, nil, asideVoiceKey)\n";
     s += "\tlocal class = q.asides ~= nil and q.asides[field] or nil\n";
     s += "\tif class == nil then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" Henry to himself (\" .. field .. \"): no bark of it, his voice alone\")\n";
@@ -25208,22 +25507,28 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tif q.caughtToken ~= nil then " + g + ".Token(q, q.caughtToken) end\n";
     s += "\t\tend) end)\n";
     s += "\t\t-- 3) Smooth 1000ms fade-in after 4.0s of pure pitch black, while door is STILL CLOSED!\n";
-    s += "\t\t--    Trigger 12.5s of audible stone-tunnel footsteps through moonshine_app and walk Andrew up the tunnel.\n";
+    s += "\t\t--    Play 12.5s of approaching heavy boots: baked into the cellar_noises/drunk aside .ogg\n";
+    s += "\t\t--    when available (Tier 1 & baked Tier 2), or via BRIDGE sfx cellar_footsteps in live Tier 2.\n";
+    s += "\t\tlocal asideKey = wasDrunk and \"drunk\" or \"cellar_noises\"\n";
+    s += "\t\tlocal bakedAside = " + g + ".IsBakedVoice(\"" + lua_escape(modid) + "_q_\" .. id .. \"_self_\" .. asideKey)\n";
     s += "\t\tpcall(function() Script.SetTimer(4000, function()\n";
     s += "\t\t\t" + g + ".CellarFade(false, 1000, \"cellar noises\")\n";
-    s += "\t\t\tif " + g + ".appAlive then\n";
+    s += "\t\t\tif bakedAside then\n";
+    s += "\t\t\t\t" + g + ".SayAside(id, asideKey)\n";
+    s += "\t\t\telseif " + g + ".appAlive then\n";
     s += "\t\t\t\t" + g + ".Log(\"BRIDGE sfx cellar_footsteps 12.5\")\n";
     s += "\t\t\telse\n";
-    s += "\t\t\t\t-- Tier 1 (file-only) fallback: close-range unoccluded foley cue\n";
     s += "\t\t\t\t" + g + ".CellarNoise(doorVec, \"f_ge_knocking_wall\")\n";
     s += "\t\t\t\tpcall(function() Script.SetTimer(3200, function() " + g + ".CellarNoise(doorVec, \"f_ge_stone_drop\") end) end)\n";
     s += "\t\t\t\tpcall(function() Script.SetTimer(6400, function() " + g + ".CellarNoise(doorVec, \"f_ge_knocking_wall\") end) end)\n";
     s += "\t\t\tend\n";
     s += "\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" cellar stakeout unfading; awaiting 12.5s approaching footsteps\")\n";
     s += "\t\tend) end)\n";
-    s += "\t\tpcall(function() Script.SetTimer(6800, function()\n";
-    s += "\t\t\t" + g + ".SayAside(id, wasDrunk and \"drunk\" or \"cellar_noises\")\n";
-    s += "\t\tend) end)\n";
+    s += "\t\tif not bakedAside then\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(6800, function()\n";
+    s += "\t\t\t\t" + g + ".SayAside(id, asideKey)\n";
+    s += "\t\t\tend) end)\n";
+    s += "\t\tend\n";
     s += "\t\t-- Start Andrew's 7m tunnel walk at +8.7s so he arrives right outside the closed door as the 12.5s footsteps crescendo\n";
     s += "\t\tpcall(function() Script.SetTimer(8700, function()\n";
     s += "\t\t\tif dbl ~= nil then\n";
@@ -25932,9 +26237,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif command == \"secret\" then " + g + ".PayReward(quest) end\n";
     s += "\tif (command == \"complete\" or command == \"secret\") and quest.autoNext ~= nil then\n";
     s += "\t\tlocal nxt = quest.autoNext\n";
+    s += "\t\tlocal autoFired = fired == true\n";
     s += "\t\tpcall(function() Script.SetTimer(1500, function()\n";
     s += "\t\t\tlocal nf = (" + g + ".state.quests or {})[nxt] or {}\n";
-    s += "\t\t\tif not nf.accepted and not nf.done then " + g + ".QuestCommand(nxt, \"accept\") end\n";
+    s += "\t\t\tif not nf.accepted and not nf.done then " + g + ".QuestCommand(nxt, \"accept\", autoFired) end\n";
     s += "\t\tend) end)\n";
     s += "\tend\n";
     s += "\tif command == \"threaten\" then " + g + ".Log(\"BRIDGE quest \" .. id .. \" Henry will threaten the man himself; paid at the plea\") end\n";
@@ -26526,11 +26832,15 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "function " + g + ".RegrantRoles()\n";
     s += "\tif " + g + ".regrantLeft <= 0 then return end\n";
     s += "\t" + g + ".regrantLeft = " + g + ".regrantLeft - 1\n";
+    s += "\tpcall(" + g + ".QuestFlags)\n";
     s += "\tlocal quests = (" + g + ".state or {}).quests or {}\n";
-    s += "\tfor id, f in pairs(quests) do\n";
-    s += "\t\tlocal q = " + g + ".quests[id]\n";
-    s += "\t\tif type(f) == \"table\" and q ~= nil and f.accepted and not f.done then\n";
-    s += "\t\t\tfor _, name in ipairs({ q.target, q.onward, q.helper, q.counsel }) do\n";
+    s += "\tfor id, q in pairs(" + g + ".quests) do\n";
+    s += "\t\tlocal f = quests[id] or {}\n";
+    s += "\t\tlocal isOpen = (f.accepted == true) and (not f.done)\n";
+    s += "\t\tlocal offerable = " + g + ".QuestOfferable(id)\n";
+    s += "\t\tif isOpen or offerable then\n";
+    s += "\t\t\tlocal names = isOpen and { q.giver, q.target, q.onward, q.helper, q.counsel } or { q.giver }\n";
+    s += "\t\t\tfor _, name in ipairs(names) do\n";
     s += "\t\t\t\tif name ~= nil and name ~= \"\" and not " + g + ".holderGranted[name] then\n";
     s += "\t\t\t\t\tlocal soul = nil\n";
     s += "\t\t\t\t\tpcall(function() soul = System.GetEntityByName(name) end)\n";
@@ -26543,7 +26853,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif p ~= nil and p.GetWorldPos ~= nil and System.GetEntitiesInSphere ~= nil then\n";
     s += "\t\tlocal ok, ents = pcall(function() return System.GetEntitiesInSphere(p:GetWorldPos(), 40.0) end)\n";
     s += "\t\tif ok and type(ents) == \"table\" then\n";
-    s += "\t\t\tfor i = 1, #ents do pcall(function() " + g + ".GrantGuard(ents[i], false) end) end\n";
+    s += "\t\t\tlocal alive = " + g + ".RefreshAppAlive()\n";
+    s += "\t\t\tfor i = 1, #ents do\n";
+    s += "\t\t\t\tlocal e = ents[i]\n";
+    s += "\t\t\t\tpcall(function() " + g + ".GrantHolder(e) end)\n";
+    s += "\t\t\t\tif alive then pcall(function() " + g + ".GrantGuard(e, false) end) end\n";
+    s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\tend\n";
     s += "end\n";
@@ -27621,9 +27936,20 @@ std::string emit_conversation_lua(const std::string& modid,
     // went Active or the engine does not count our dialogue, and nothing else in the log
     // tells those apart from a menu that simply was not offered.
     s += "\tif " + g + ".questsBySoul[npcName] ~= nil then\n";
-    s += "\t\t-- The holder menus' globals, if a load left them unset (Variables may not be\n";
-    s += "\t\t-- ready when OnLoad runs); by the time somebody is looked at, it is.\n";
-    s += "\t\tif not " + g + ".flagsSynced then pcall(" + g + ".QuestFlags) end\n";
+    s += "\t\t-- Re-sync Skald globals if OnLoad ran before Variables was ready, or if any giver\n";
+    s += "\t\t-- offerable/open flag drifted from Lua state.\n";
+    s += "\t\tlocal needSync = not " + g + ".flagsSynced\n";
+    s += "\t\tif not needSync then\n";
+    s += "\t\t\tfor _, qid in ipairs(" + g + ".questsBySoul[npcName]) do\n";
+    s += "\t\t\t\tlocal q = " + g + ".quests[qid]\n";
+    s += "\t\t\t\tif q ~= nil and q.giver == npcName and q.giverOfferVar ~= nil then\n";
+    s += "\t\t\t\t\tlocal want = " + g + ".QuestOfferable(qid) and 1 or 0\n";
+    s += "\t\t\t\t\tlocal okV, gotV = pcall(function() return Variables.GetGlobal(q.giverOfferVar) end)\n";
+    s += "\t\t\t\t\tif not okV or gotV ~= want then needSync = true; break end\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tif needSync then pcall(" + g + ".QuestFlags) end\n";
     s += "\t\tlocal ok, can = pcall(function() return npc.actor:CanTalk(user.id) end)\n";
     s += "\t\tlocal said = ok and tostring(can) or (\"raised \" .. tostring(can))\n";
     s += "\t\t" + g + ".LogOnce(\"cantalk \" .. npcName .. \" \" .. said,\n";

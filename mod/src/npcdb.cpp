@@ -1359,6 +1359,10 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "keepsake_class") return &q.keepsake_class;
         if (field == "keepsake_name") return &q.keepsake_name;
         if (field == "thanks_keepsake") return &q.giver_thanks_keepsake;
+        if (field == "tell_angry") return &q.giver_tell_angry;
+        if (field == "thanks_angry") return &q.giver_thanks_angry;
+        if (field == "tell_escaped") return &q.giver_tell_escaped;
+        if (field == "thanks_escaped") return &q.giver_thanks_escaped;
         if (field == "onward_soul") return &q.onward_soul;
         if (field == "onward_name") return &q.onward_name;
         if (field == "onward_hand") return &q.onward_hand;

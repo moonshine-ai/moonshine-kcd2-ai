@@ -482,9 +482,18 @@ int main(int argc, char** argv) {
             }
             for (const auto& q : quests) {
                 const std::string level_dir = level_dir_of(q);
+                std::string auto_next_offer;
+                if (!q.auto_next.empty()) {
+                    for (const auto& nq : quests) {
+                        if (nq.id == q.auto_next) {
+                            auto_next_offer = nq.giver_offer;
+                            break;
+                        }
+                    }
+                }
                 data_pak.add(level_dir + kcd2::giver_node(q.id) + ".xml",
-                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats));
-                for (auto& row : kcd2::giver_localization(o.modid, q)) {
+                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats, auto_next_offer));
+                for (auto& row : kcd2::giver_localization(o.modid, q, auto_next_offer)) {
                     loc_extras.push_back(std::move(row));
                 }
                 for (auto& row : kcd2::quest_localization(o.modid, q)) {

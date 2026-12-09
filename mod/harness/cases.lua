@@ -8534,4 +8534,41 @@ case("Two-tier baked audio: Moonshine.Voice suppresses BRIDGE voice for keys in 
     check(loggedUnbaked, "unbaked key still logged BRIDGE voice in Tier 2")
 end)
 
+case("Tier 1 baked dialogue: long lines paginate via TalkCaption without app lipsync and drive layer-13 lips", function(E, M, check)
+    E.arrive()
+    E.appUp = false
+    M.RefreshAppAlive(true)
+    M.lipsync = false
+    M.mode = "caption"
+    E.inDialog = true
+    E.files["Localization/moonshine_baked_voice.txt"] = "moonshine_names_long_line\t18.50\n"
+    M.bakedVoiceLoaded = false
+    M.bakedVoice = {}
+    M.bakedVoiceDur = {}
+
+    check(M.IsBakedVoice("moonshine_names_long_line") == true, "tab-delimited manifest key recognized")
+    check(M.bakedVoiceDur["moonshine_names_long_line"] == 18.50, "exact duration parsed from manifest")
+
+    local longText = "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows."
+    local kunz = E.soul("kkut_man_15")
+    M.Voice("male", longText, "kkut_man_15", nil, "moonshine_names_long_line")
+    M.Voice("henry", "I will look into it right away.", nil, nil, "moonshine_names_henry_reply")
+    check(M.talkCaption == true, "TalkCaption took over caption box in Tier 1 even when lipsync=false")
+    check(M.pages ~= nil and #M.pages > 1, "long line broken into multiple subtitle pages")
+    check(M.bakedLipEnt == kunz, "Tier 1 lip-sync started on speaker entity")
+
+    -- Pressing B once on a 2-page line turns to page 2; pressing B again skips to Henry's line and starts Henry's lip-sync.
+    M.OnPlayerAction("dialog_skip", "press")
+    check(M.page == 2, "first B press turns to page 2 of baked caption")
+    E.advance(500)
+    M.OnPlayerAction("dialog_skip", "press")
+    check(M.bakedLipEnt == player, "second B press skips NPC line and starts Henry lip-sync")
+
+    -- When dialogue ends, BakedCaptionWatch tears down TalkCaption and stops lip-sync.
+    E.inDialog = false
+    E.advance(3000)
+    check(M.talkCaption == false, "TalkCaption given back after dialogue ended")
+    check(M.bakedLipEnt == nil, "Tier 1 lip-sync stopped after dialogue ended")
+end)
+
 return { cases = cases, order = order }

@@ -1056,6 +1056,10 @@ struct Quest {
     std::string giver_decline_row;
     std::string giver_decline_reply;
     std::string giver_thanks_rough;
+    std::string giver_tell_angry;
+    std::string giver_thanks_angry;
+    std::string giver_tell_escaped;
+    std::string giver_thanks_escaped;
     std::string giver_apologise;
     std::string giver_apologise_yes;
     std::string giver_apologise_no;
