@@ -202,3 +202,53 @@ TEST_CASE("a streamed piece holds back what a later byte could change") {
     const std::string head = undashed(first.substr(0, safe));
     CHECK(undashed(whole).compare(0, head.size(), head) == 0);
 }
+
+TEST_CASE("leaked prompt brackets and fake turn headers are stripped while preserving streaming prefixes") {
+    // Exact failure observed from Qwen3-4B when temperature climbed on retry.
+    const std::string leaked_user =
+        "user\nI am not your enemy. [If they asked about something in particular, you know "
+        "nothing of it: say so in your own way, briefly.] [Answer them briefly in character, spoken aloud.]";
+    CHECK(speakable(leaked_user, true).empty());
+
+    // Leading assistant\n header is stripped while keeping the real reply.
+    CHECK(speakable("assistant\nGood day to you, sir.", true) == "Good day to you, sir.");
+
+    // Mid-reply fake turn boundary truncates everything after the real line.
+    CHECK(speakable("I know nothing of that.\nuser\nTell me more.", true) ==
+          "I know nothing of that.");
+    CHECK(speakable("Be off with you.<|im_start|>user\nWait.", true) == "Be off with you.");
+
+    // Bracketed system instructions (closed or truncated) are stripped.
+    CHECK(speakable("Aye, sir. [Answer them briefly in character, spoken aloud.]", true) ==
+          "Aye, sir. ");
+    CHECK(speakable("I know nothing of it. [If they asked about something in particular", true) ==
+          "I know nothing of it. ");
+    CHECK(speakable("[Answer them briefly in character, spoken aloud.]", true).empty());
+
+    // Normal words that share a prefix with role headers pass through untouched.
+    CHECK(speakable("under the bridge, sir.", true) == "under the bridge, sir.");
+    CHECK(speakable("asking for trouble.", true) == "asking for trouble.");
+
+    // Byte-by-byte streaming prefix invariant across all leak patterns.
+    const std::vector<std::string> cases = {
+        leaked_user,
+        "assistant\nGood day, sir. [Answer briefly.]",
+        "I know nothing of that.\nuser\nI am not your enemy.",
+        "Aye. [If they asked about something, say so.] Well, move along.",
+        "Wait here. [Unclosed prompt leak",
+        "under the bridge\nstill waiting.",
+    };
+    for (const std::string& whole : cases) {
+        const std::string all = speakable(whole, true);
+        CHECK(all.find('[') == std::string::npos);
+        CHECK(all.find("<|im_start|>") == std::string::npos);
+        std::size_t before = 0;
+        for (std::size_t cut = 0; cut <= whole.size(); ++cut) {
+            const std::string head = speakable(whole.substr(0, cut), false);
+            CAPTURE(whole.substr(0, cut));
+            CHECK(all.compare(0, head.size(), head) == 0);
+            CHECK(head.size() >= before);
+            before = head.size();
+        }
+    }
+}

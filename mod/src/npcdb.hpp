@@ -1401,4 +1401,96 @@ void apply_quest_defaults(std::vector<Quest>& quests, bool all_on);
 // to it through after_quest_id or through a chain, either way round.
 std::vector<std::size_t> story_of(const std::vector<Quest>& quests, std::size_t at);
 
+// A single pre-generated Q&A pair unlocked once Henry earns an NPC's trust.
+struct QaPair {
+    int slot = 0;  // 1..4
+    std::string category;  // herb, hunting, who_needs_help, service, routine, scandal, character, trade_color, politics, legend, confession
+    std::string question;
+    std::string answer;
+    std::string quest_id;      // non-empty only for who_needs_help (hidden unless QuestOfferable)
+    std::string marker_soul;   // optional temporary tracked soul marker (Moonshine.Locate)
+    std::string marker_pos;    // optional "x,y,z" temporary tracked point marker
+    std::string marker_label;  // optional short label for point marker
+};
+
+// Pre-generated favor task & trust-gating metadata for an NPC's standalone Q&A flow.
+struct QaFavor {
+    bool present = false;
+    bool flat_refusal = false;   // true for full-quest NPCs (flat brush-off, no task, no Q&A)
+    int min_charisma = 0;        // 16 for nobles (wedding threshold)
+    std::string flat_refusal_line;
+    std::string charisma_refusal;
+    std::string bypass_line;
+    std::string refusal_pitch;
+    std::string accept_prompt;
+    std::string accept_reply;
+    std::string decline_prompt;
+    std::string reminder_line;
+    std::string complete_prompt;
+    std::string complete_reply;
+    std::string task_kind;       // loan, treat, supply, forage, deliver, message, check_in, collect, pray, write_letter, drop_off, settle_tab, diagnose
+    int task_groschen = 0;
+    std::string task_item_class;
+    int task_item_count = 1;
+    std::string task_item_name;
+    std::string task_target_soul;
+    std::string task_pos;        // "x,y,z" for pray, drop_off, check_in, forage
+    std::string task_label;      // short objective/prompt text
+    std::string task_skill;      // alchemy, scholarship, survival (for diagnose)
+    std::string task_difficulty; // Easy, Medium, Hard
+    std::string task_diag_prompt;
+    std::string task_diag_yes;
+    std::string task_diag_no;
+    std::string task_consequence; // burgher_crime, criminal_brawl
+    std::string kin_souls;        // comma-separated soul_names for auto-trust bypass
+    std::string task_message;     // for message tasks: Henry's spoken line repeating the message to the recipient
+    struct LetterStage {
+        std::string npc_line;     // what the NPC dictates for this stage
+        std::string lit_prompt;   // Henry's literal choice (UI prompt & spoken)
+        std::string imp_prompt;   // Henry's improved/eloquent choice (UI prompt & spoken)
+        std::string dec_prompt;   // Henry's deceptive/mischievous choice (UI prompt only — what he actually writes)
+        std::string dec_spoken;   // Henry's poker-faced spoken line to NPC (does NOT reveal the prank)
+    };
+    std::vector<LetterStage> letter_stages; // 3 stages for kind=write_letter
+};
+
+// Pre-generated "Do you have any tips for me?" entry for an NPC (either a ~1/3 direct
+// verifiable tip or a ~2/3 referral to a circle tipster with auto-unlock + Directions).
+struct QaTip {
+    bool present = false;
+    bool is_tipster = false;      // true = direct tip, false = referral to ref_soul
+    std::string tip_kind;         // herb, hunting, teacher, quest, service, referral
+    std::string question;         // paraphrased "Do you have any tips for me?"
+    std::string answer;           // direct tip or referral hinting what ref_name knows
+    std::string marker_soul;      // for teacher/quest/service tips (Locate target)
+    std::string marker_pos;       // for herb/hunting tips ("x,y,z" LocatePoint target)
+    std::string marker_label;     // short pin label
+    std::string quest_id;         // non-empty only for tip_kind=="quest"
+    std::string ref_soul;         // for referrals: the real tipster's soul_name (auto-unlocked!)
+    std::string ref_name;         // for referrals: the real tipster's display name
+    std::string dir_prompt;       // for referrals: "Where can I find <ref_name>?"
+    std::string dir_reply;        // for referrals: short directions reply
+};
+
+// Pre-generated Tier 1 Q&A lines for an NPC (greeting + "about" + "help" + optional favor/Q&A),
+// loaded from npc_default_greeting, npc_seed_answer, npc_qa_favor, npc_qa_pair, and npc_qa_tip.
+struct QaNpc {
+    int id = 0;  // 1-based global index across all levels (stored in moonshine_names_qa_npc)
+    std::string soul_name;
+    std::string full_name;
+    std::string gender;
+    std::string level;  // "kutnohorsko", "trosecko", or "klaster"
+    bool is_beggar = false;
+    std::string greet_first;
+    std::string greet_repeat;
+    std::string about;
+    std::string help;
+    QaFavor favor;
+    std::vector<QaPair> pairs;
+    QaTip tip;
+};
+
+std::vector<QaNpc> read_qa_npcs(const std::string& db_path,
+                                const std::vector<Persona>& personas);
+
 }  // namespace kcd2

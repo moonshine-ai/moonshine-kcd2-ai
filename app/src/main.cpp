@@ -1691,17 +1691,21 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                     // (23 Oct 2026) a holder's Talk borrowed the last session's face, and
                     // Father Ernest's reading moved in Christine's actor's clips, which
                     // his head could not play.
+                    std::string soul_voice;
                     if (event.intent == "henry") {
                         lips.face = std::string(kHenryFace);
                     } else if (!event.soul.empty()) {
                         if (const std::optional<Soul> who = personas.find(event.soul)) {
                             lips.face = actor_abbr(who->voice_id);
+                            soul_voice = voice_for(who->gender, who->age, who->soul);
                         }
                     } else {
                         lips.face = session.face();
                     }
                     lips.key = lip_key(event.intent, event.said);
-                    speaker->say(event.said, clone_for(event.intent, session.actor(), args.henry_voice), std::move(lips));
+                    const std::string voice_actor = !soul_voice.empty() ? soul_voice : session.actor();
+                    const std::string_view voice_who = !soul_voice.empty() ? std::string_view("npc") : std::string_view(event.intent);
+                    speaker->say(event.said, clone_for(voice_who, voice_actor, args.henry_voice), std::move(lips));
                 } else if (event.marker == Marker::Sfx) {
                     double dur = 12.0;
                     if (!event.said.empty()) {

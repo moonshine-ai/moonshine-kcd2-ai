@@ -21,6 +21,7 @@
 #include "emit.hpp"
 #include "npcdb.hpp"
 #include "pak.hpp"
+#include "stall_hails.hpp"
 
 namespace {
 
@@ -329,6 +330,8 @@ int main(int argc, char** argv) {
             o.dialogue ? kcd2::read_locate_souls(o.db, filter) : std::vector<kcd2::LocateSoul>{};
         std::vector<std::string> story_souls =
             o.dialogue ? kcd2::read_story_souls(o.db, filter) : std::vector<std::string>{};
+        std::vector<kcd2::QaNpc> qa_npcs =
+            o.dialogue ? kcd2::read_qa_npcs(o.db, personas) : std::vector<kcd2::QaNpc>{};
 
         // Two souls sharing a soul_name would mean two rules fighting over one
         // <hasName> selector, so refuse rather than ship an ambiguous mod.
@@ -422,7 +425,13 @@ int main(int argc, char** argv) {
             const std::vector<kcd2::QuestBeat> all_beats = kcd2::quest_beats(quests);
             beats = all_beats.size();
             const std::string dialogue =
-                kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role, o.beat_seconds, all_beats);
+                kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role, o.beat_seconds, all_beats, qa_npcs);
+            for (auto& row : kcd2::qa_localization(o.modid, qa_npcs)) {
+                loc_extras.push_back(std::move(row));
+            }
+            for (auto& row : kcd2::stick_self_localization(o.modid)) {
+                loc_extras.push_back(std::move(row));
+            }
             const std::string guard_dialogue =
                 with_guards ? kcd2::emit_guard_dialogue(o.modid, kcd2::guard_dialogue_node(),
                                                         kcd2::guard_role(o.modid), o.beat_seconds)
@@ -433,7 +442,7 @@ int main(int argc, char** argv) {
                 const std::string level_dir = "Quests/" + o.modid + "/" + level + "/";
                 data_pak.add("Quests/" + o.modid + "/" + level + ".xml",
                              kcd2::emit_quest_level(o.modid, level, dialogue_name, personas, quests,
-                                                    locate_souls, with_guards));
+                                                    locate_souls, with_guards, qa_npcs));
                 data_pak.add(level_dir + dialogue_name + ".xml", dialogue);
                 if (with_guards) {
                     data_pak.add(level_dir + kcd2::guard_dialogue_node() + ".xml", guard_dialogue);
@@ -444,10 +453,27 @@ int main(int argc, char** argv) {
                     data_pak.add(level_dir + kcd2::thanks_node(female) + ".xml",
                                  kcd2::emit_thanks_dialogue(o.modid, level, female));
                 }
+                data_pak.add(level_dir + kcd2::stick_self_node() + ".xml",
+                             kcd2::emit_stick_self_dialogue(o.modid, level));
+                if (std::string_view(level) == "kutnohorsko") {
+                    for (std::size_t si = 0; si < kcd2::kKuttenbergStallHails.size(); ++si) {
+                        const auto& st = kcd2::kKuttenbergStallHails[si];
+                        for (std::size_t v = 0; v < st.lines.size(); ++v) {
+                            data_pak.add(level_dir + kcd2::stall_hail_node(st.soul_name, v) + ".xml",
+                                         kcd2::emit_stall_hail_dialogue(o.modid, si, v));
+                        }
+                    }
+                }
                 // Legacy @locate save-compatibility shim + sharded per-soul SoulAsset quests.
                 data_pak.add(level_dir + kcd2::locate_node(level) + ".xml",
                              kcd2::emit_locate_quest(o.modid, level));
                 for (auto& row : kcd2::locate_localization(o.modid, level)) {
+                    loc_extras.push_back(std::move(row));
+                }
+                // Legacy single-slot QA favor save-compatibility shim.
+                data_pak.add(level_dir + kcd2::qa_favor_node(level) + ".xml",
+                             kcd2::emit_qa_favor_quest(o.modid, level));
+                for (auto& row : kcd2::qa_favor_localization(o.modid, level)) {
                     loc_extras.push_back(std::move(row));
                 }
                 const std::vector<const kcd2::LocateSoul*> lvl_souls =
@@ -463,6 +489,38 @@ int main(int argc, char** argv) {
             }
             for (auto& row : kcd2::locate_souls_localization(o.modid, locate_souls)) {
                 loc_extras.push_back(std::move(row));
+            }
+            // Individual per-NPC micro favor quests (q_qaf_<id>.xml).
+            {
+                std::map<std::string, std::string> soul_guids;
+                std::map<std::string, std::string> soul_names;
+                for (const auto& ls : locate_souls) {
+                    if (!ls.soul_guid.empty()) soul_guids[ls.soul_name] = ls.soul_guid;
+                    if (!ls.full_name.empty()) soul_names[ls.soul_name] = ls.full_name;
+                }
+                for (const auto& p : personas) {
+                    if (!p.soul_guid.empty()) soul_guids[p.soul_name] = p.soul_guid;
+                    if (!p.full_name.empty()) soul_names[p.soul_name] = p.full_name;
+                }
+                for (const auto& q : qa_npcs) {
+                    if (!kcd2::qa_has_quest(q)) continue;
+                    const std::string qdir = "Quests/" + o.modid + "/" + q.level + "/";
+                    auto git = soul_guids.find(q.soul_name);
+                    const std::string giver_guid = (git != soul_guids.end()) ? git->second : "";
+                    std::string target_guid;
+                    std::string target_name;
+                    if (!q.favor.task_target_soul.empty()) {
+                        auto tit = soul_guids.find(q.favor.task_target_soul);
+                        if (tit != soul_guids.end()) target_guid = tit->second;
+                        auto nit = soul_names.find(q.favor.task_target_soul);
+                        if (nit != soul_names.end()) target_name = nit->second;
+                    }
+                    data_pak.add(qdir + kcd2::qa_npc_quest_node(q.id) + ".xml",
+                                 kcd2::emit_qa_npc_favor_quest(o.modid, q, giver_guid, target_guid, target_name));
+                    for (auto& row : kcd2::qa_npc_favor_localization(o.modid, q, target_name)) {
+                        loc_extras.push_back(std::move(row));
+                    }
+                }
             }
             // One file per quest beside its level's dialogue, and its journal rows in the
             // same table as everything else the mod says.
@@ -564,7 +622,7 @@ int main(int argc, char** argv) {
             }
             // The mod's own item rows, when a favour is about a thing the shipped tables
             // cannot put in a pocket, and their names for the inventory.
-            if (const std::string items = kcd2::emit_item_table(o.modid, quests, personas, locate_souls); !items.empty()) {
+            if (const std::string items = kcd2::emit_item_table(o.modid, quests, personas, locate_souls, qa_npcs); !items.empty()) {
                 data_pak.add("Libs/Tables/item/item__" + o.modid + ".xml", items);
                 for (auto& row : kcd2::item_localization(o.modid, quests)) {
                     loc_extras.push_back(std::move(row));
@@ -636,7 +694,7 @@ int main(int argc, char** argv) {
                      kcd2::emit_conversation_lua(o.modid, personas, o.dialogue_role,
                                                  o.dialogue_metarole, o.leave_hint, o.screen,
                                                  inboxes, quests, locate_souls, guard_souls,
-                                                 story_souls));
+                                                 story_souls, qa_npcs));
         data_pak.write(o.out + "/Data/" + o.modid + ".pak");
 
         kcd2::Pak loc_pak;

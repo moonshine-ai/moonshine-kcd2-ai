@@ -2099,4 +2099,255 @@ void apply_quest_defaults(std::vector<Quest>& quests, bool all_on) {
     }
 }
 
+std::vector<QaNpc> read_qa_npcs(const std::string& db_path,
+                                const std::vector<Persona>& personas) {
+    sqlite3* db = nullptr;
+    if (sqlite3_open_v2(db_path.c_str(), &db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) {
+        if (db) sqlite3_close(db);
+        return {};
+    }
+    struct Guard {
+        sqlite3* db;
+        ~Guard() { sqlite3_close(db); }
+    } guard{db};
+
+    std::unordered_map<std::string, const Persona*> by_soul;
+    for (const Persona& p : personas) by_soul[p.soul_name] = &p;
+
+    const char* sql =
+        "SELECT p.soul_name, COALESCE(gn.full_name, ''), COALESCE(n.gender, 'male'), COALESCE(n.region, ''),"
+        "  (SELECT words FROM npc_default_greeting g WHERE g.soul_name=p.soul_name AND g.met=0 LIMIT 1),"
+        "  (SELECT words FROM npc_default_greeting g WHERE g.soul_name=p.soul_name AND g.met=1 LIMIT 1),"
+        "  (SELECT text FROM npc_seed_answer s WHERE s.soul_name=p.soul_name AND s.intent='about' AND s.variant=0 LIMIT 1),"
+        "  (SELECT text FROM npc_seed_answer s WHERE s.soul_name=p.soul_name AND s.intent='help' AND s.variant=0 LIMIT 1),"
+        "  COALESCE(n.social_class, '')"
+        " FROM npc_person p"
+        " JOIN npc n ON n.soul_name=p.soul_name"
+        " LEFT JOIN generated_name gn ON gn.soul_id=n.soul_id";
+
+    sqlite3_stmt* st = nullptr;
+    if (sqlite3_prepare_v2(db, sql, -1, &st, nullptr) != SQLITE_OK) return {};
+
+    std::map<std::string, QaNpc> found;
+    while (sqlite3_step(st) == SQLITE_ROW) {
+        auto col = [&](int i) -> std::string {
+            const unsigned char* t = sqlite3_column_text(st, i);
+            return t ? reinterpret_cast<const char*>(t) : std::string();
+        };
+        const std::string soul = col(0);
+        if (soul.empty() || by_soul.find(soul) == by_soul.end()) continue;
+        if (found.find(soul) != found.end()) continue;
+
+        const std::string level = level_for_region(col(3));
+        if (level.empty()) continue;  // skip "Dead bodies" / non-level NPCs
+
+        QaNpc q;
+        q.soul_name = soul;
+        q.full_name = col(1).empty() ? by_soul[soul]->full_name : col(1);
+        q.gender = col(2);
+        q.level = level;
+        q.greet_first = col(4);
+        q.greet_repeat = col(5);
+        if (q.greet_repeat.empty()) q.greet_repeat = q.greet_first;
+        q.about = col(6);
+        q.help = col(7);
+        const std::string scls = col(8);
+        q.is_beggar = (scls == "beggar" || scls == "refugee");
+        if (q.greet_first.empty() || (q.about.empty() && q.help.empty())) continue;
+        found[soul] = std::move(q);
+    }
+    sqlite3_finalize(st);
+
+    // Optional standalone Q&A favor & pair tables (skipped cleanly if absent in older DBs).
+    auto table_exists = [&](const char* name) -> bool {
+        sqlite3_stmt* chk = nullptr;
+        bool ok = false;
+        if (sqlite3_prepare_v2(db, "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", -1, &chk, nullptr) ==
+            SQLITE_OK) {
+            sqlite3_bind_text(chk, 1, name, -1, SQLITE_STATIC);
+            ok = (sqlite3_step(chk) == SQLITE_ROW);
+        }
+        if (chk) sqlite3_finalize(chk);
+        return ok;
+    };
+
+    if (table_exists("npc_qa_favor")) {
+        bool has_task_message = false;
+        {
+            sqlite3_stmt* pst = nullptr;
+            if (sqlite3_prepare_v2(db, "PRAGMA table_info(npc_qa_favor)", -1, &pst, nullptr) == SQLITE_OK) {
+                while (sqlite3_step(pst) == SQLITE_ROW) {
+                    const unsigned char* cname = sqlite3_column_text(pst, 1);
+                    if (cname && std::string(reinterpret_cast<const char*>(cname)) == "task_message") {
+                        has_task_message = true;
+                    }
+                }
+                sqlite3_finalize(pst);
+            }
+        }
+        const std::string fsql =
+            std::string("SELECT soul_name, flat_refusal, min_charisma, COALESCE(flat_refusal_line,''),"
+            "  COALESCE(charisma_refusal,''), COALESCE(bypass_line,''), COALESCE(refusal_pitch,''),"
+            "  COALESCE(accept_prompt,''), COALESCE(accept_reply,''), COALESCE(decline_prompt,''),"
+            "  COALESCE(reminder_line,''), COALESCE(complete_prompt,''), COALESCE(complete_reply,''),"
+            "  COALESCE(task_kind,''), COALESCE(task_groschen,0), COALESCE(task_item_class,''),"
+            "  COALESCE(task_item_count,1), COALESCE(task_item_name,''), COALESCE(task_target_soul,''),"
+            "  COALESCE(task_pos,''), COALESCE(task_label,''), COALESCE(task_skill,''),"
+            "  COALESCE(task_difficulty,'Medium'), COALESCE(task_diag_prompt,''),"
+            "  COALESCE(task_diag_yes,''), COALESCE(task_diag_no,''), COALESCE(task_consequence,''),"
+            "  COALESCE(kin_souls,''), ") +
+            (has_task_message ? "COALESCE(task_message,'')" : "''") +
+            " FROM npc_qa_favor";
+        sqlite3_stmt* fst = nullptr;
+        if (sqlite3_prepare_v2(db, fsql.c_str(), -1, &fst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(fst) == SQLITE_ROW) {
+                auto fcol = [&](int i) -> std::string {
+                    const unsigned char* t = sqlite3_column_text(fst, i);
+                    return t ? reinterpret_cast<const char*>(t) : std::string();
+                };
+                const std::string soul = fcol(0);
+                auto it = found.find(soul);
+                if (it == found.end()) continue;
+                QaFavor& f = it->second.favor;
+                f.present = true;
+                f.flat_refusal = sqlite3_column_int(fst, 1) != 0;
+                f.min_charisma = sqlite3_column_int(fst, 2);
+                f.flat_refusal_line = fcol(3);
+                f.charisma_refusal = fcol(4);
+                f.bypass_line = fcol(5);
+                f.refusal_pitch = fcol(6);
+                f.accept_prompt = fcol(7);
+                f.accept_reply = fcol(8);
+                f.decline_prompt = fcol(9);
+                f.reminder_line = fcol(10);
+                f.complete_prompt = fcol(11);
+                f.complete_reply = fcol(12);
+                f.task_kind = fcol(13);
+                f.task_groschen = sqlite3_column_int(fst, 14);
+                f.task_item_class = fcol(15);
+                f.task_item_count = sqlite3_column_int(fst, 16);
+                if (f.task_item_count < 1) f.task_item_count = 1;
+                f.task_item_name = fcol(17);
+                f.task_target_soul = fcol(18);
+                f.task_pos = fcol(19);
+                f.task_label = fcol(20);
+                f.task_skill = fcol(21);
+                f.task_difficulty = fcol(22);
+                f.task_diag_prompt = fcol(23);
+                f.task_diag_yes = fcol(24);
+                f.task_diag_no = fcol(25);
+                f.task_consequence = fcol(26);
+                f.kin_souls = fcol(27);
+                f.task_message = fcol(28);
+            }
+            sqlite3_finalize(fst);
+        }
+    }
+
+    if (table_exists("npc_qa_letter")) {
+        const char* lsql =
+            "SELECT soul_name, stage, COALESCE(npc_line,''), COALESCE(lit_prompt,''),"
+            "  COALESCE(imp_prompt,''), COALESCE(dec_prompt,''), COALESCE(dec_spoken,'')"
+            " FROM npc_qa_letter ORDER BY soul_name, stage";
+        sqlite3_stmt* lst = nullptr;
+        if (sqlite3_prepare_v2(db, lsql, -1, &lst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(lst) == SQLITE_ROW) {
+                auto lcol = [&](int i) -> std::string {
+                    const unsigned char* t = sqlite3_column_text(lst, i);
+                    return t ? reinterpret_cast<const char*>(t) : std::string();
+                };
+                auto it = found.find(lcol(0));
+                if (it == found.end()) continue;
+                QaFavor::LetterStage st;
+                st.npc_line = lcol(2);
+                st.lit_prompt = lcol(3);
+                st.imp_prompt = lcol(4);
+                st.dec_prompt = lcol(5);
+                st.dec_spoken = lcol(6);
+                if (!st.npc_line.empty() && !st.lit_prompt.empty() && !st.imp_prompt.empty() &&
+                    !st.dec_prompt.empty() && !st.dec_spoken.empty()) {
+                    it->second.favor.letter_stages.push_back(std::move(st));
+                }
+            }
+            sqlite3_finalize(lst);
+        }
+    }
+
+    if (table_exists("npc_qa_pair")) {
+        const char* psql =
+            "SELECT soul_name, slot, COALESCE(category,''), COALESCE(question,''), COALESCE(answer,''),"
+            "  COALESCE(quest_id,''), COALESCE(marker_soul,''), COALESCE(marker_pos,''), COALESCE(marker_label,'')"
+            " FROM npc_qa_pair ORDER BY soul_name, slot";
+        sqlite3_stmt* pst = nullptr;
+        if (sqlite3_prepare_v2(db, psql, -1, &pst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(pst) == SQLITE_ROW) {
+                auto pcol = [&](int i) -> std::string {
+                    const unsigned char* t = sqlite3_column_text(pst, i);
+                    return t ? reinterpret_cast<const char*>(t) : std::string();
+                };
+                const std::string soul = pcol(0);
+                auto it = found.find(soul);
+                if (it == found.end()) continue;
+                int slot = sqlite3_column_int(pst, 1);
+                if (slot < 1 || slot > 4) continue;
+                QaPair pr;
+                pr.slot = slot;
+                pr.category = pcol(2);
+                pr.question = pcol(3);
+                pr.answer = pcol(4);
+                pr.quest_id = pcol(5);
+                pr.marker_soul = pcol(6);
+                pr.marker_pos = pcol(7);
+                pr.marker_label = pcol(8);
+                if (pr.question.empty() || pr.answer.empty()) continue;
+                it->second.pairs.push_back(std::move(pr));
+            }
+            sqlite3_finalize(pst);
+        }
+    }
+
+    if (table_exists("npc_qa_tip")) {
+        const char* tsql =
+            "SELECT soul_name, is_tipster, COALESCE(tip_kind,''), COALESCE(question,''), COALESCE(answer,''),"
+            "  COALESCE(marker_soul,''), COALESCE(marker_pos,''), COALESCE(marker_label,''), COALESCE(quest_id,''),"
+            "  COALESCE(ref_soul,''), COALESCE(ref_name,''), COALESCE(dir_prompt,''), COALESCE(dir_reply,'')"
+            " FROM npc_qa_tip";
+        sqlite3_stmt* tst = nullptr;
+        if (sqlite3_prepare_v2(db, tsql, -1, &tst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(tst) == SQLITE_ROW) {
+                auto tcol = [&](int i) -> std::string {
+                    const unsigned char* t = sqlite3_column_text(tst, i);
+                    return t ? reinterpret_cast<const char*>(t) : std::string();
+                };
+                auto it = found.find(tcol(0));
+                if (it == found.end()) continue;
+                QaTip& tp = it->second.tip;
+                tp.is_tipster = sqlite3_column_int(tst, 1) != 0;
+                tp.tip_kind = tcol(2);
+                tp.question = tcol(3);
+                tp.answer = tcol(4);
+                tp.marker_soul = tcol(5);
+                tp.marker_pos = tcol(6);
+                tp.marker_label = tcol(7);
+                tp.quest_id = tcol(8);
+                tp.ref_soul = tcol(9);
+                tp.ref_name = tcol(10);
+                tp.dir_prompt = tcol(11);
+                tp.dir_reply = tcol(12);
+                tp.present = !tp.question.empty() && !tp.answer.empty();
+            }
+            sqlite3_finalize(tst);
+        }
+    }
+
+    std::vector<QaNpc> out;
+    out.reserve(found.size());
+    int next_id = 1;
+    for (auto& kv : found) {
+        kv.second.id = next_id++;
+        out.push_back(std::move(kv.second));
+    }
+    return out;
+}
+
 }  // namespace kcd2

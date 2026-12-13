@@ -1,5 +1,6 @@
 #include "emit.hpp"
 #include "settlement_boundaries.hpp"
+#include "stall_hails.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -1172,6 +1173,33 @@ std::string thanks_alias(const std::string& modid, const std::string& level, boo
 
 std::string thanks_key(const std::string& modid) { return modid + "_alms_thanks"; }
 
+std::string stall_hail_class(std::size_t stall_index, std::size_t variant) {
+    // Stall-holder hail token GUIDs under 7368 ("sh"): 1-based sequential id.
+    char tail[16];
+    std::snprintf(tail, sizeof tail, "%012zx", stall_index * 4 + variant + 1);
+    return std::string("6d6f6f6e-7368-7368-8000-") + tail;
+}
+
+std::string stall_hail_name(const char* soul_name, std::size_t variant) {
+    return std::string("stall_hail_") + soul_name + "_" + std::to_string(variant);
+}
+
+std::string stall_hail_asset(const char* soul_name) {
+    return std::string("stall_") + soul_name;
+}
+
+std::string stall_hail_node(const char* soul_name, std::size_t variant) {
+    return std::string("stall_") + soul_name + "_" + std::to_string(variant);
+}
+
+std::string stall_hail_alias(const std::string& modid, const char* soul_name, std::size_t variant) {
+    return modid + "_stall_" + soul_name + "_" + std::to_string(variant);
+}
+
+std::string stall_hail_key(const std::string& modid, const char* soul_name, std::size_t variant) {
+    return modid + "_stall_" + soul_name + "_" + std::to_string(variant);
+}
+
 std::string follow_class(const Quest& quest) {
     // The followed token: the same shape under 46 (the letter F). Made by the Lua when it
     // judges a sighting the graph reported to be the holder catching Henry behind him on
@@ -1925,7 +1953,8 @@ std::string emit_quest_level(const std::string& modid,
                              const std::vector<Persona>& personas,
                              const std::vector<Quest>& all_quests,
                              const std::vector<LocateSoul>& locate_souls,
-                             bool with_guards) {
+                             bool with_guards,
+                             const std::vector<QaNpc>& qa_npcs) {
     require_identifier(level, "level");
     // This level's quests only (Quest::level): a quest's graph belongs in the Level that is
     // awake where its parties live, and a link's before is looked for among these alone,
@@ -1966,8 +1995,22 @@ std::string emit_quest_level(const std::string& modid,
     for (const bool female : {false, true}) {
         s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + thanks_node(female) + ".xml") + "\" />\r\n";
     }
+    s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + stick_self_node() + ".xml") + "\" />\r\n";
+    if (level == "kutnohorsko") {
+        for (const auto& st : kKuttenbergStallHails) {
+            for (std::size_t v = 0; v < st.lines.size(); ++v) {
+                s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + stall_hail_node(st.soul_name, v) + ".xml") + "\" />\r\n";
+            }
+        }
+    }
     const std::size_t loc_shards = locate_shard_count(locate_souls, level);
     s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + locate_node(level) + ".xml") + "\" />\r\n";
+    s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + qa_favor_node(level) + ".xml") + "\" />\r\n";
+    for (const QaNpc& q : qa_npcs) {
+        if (qa_has_quest(q) && q.level == level) {
+            s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + qa_npc_quest_node(q.id) + ".xml") + "\" />\r\n";
+        }
+    }
     for (std::size_t sh = 0; sh < loc_shards; ++sh) {
         s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + locate_shard_node(level, sh) + ".xml") + "\" />\r\n";
     }
@@ -1983,6 +2026,13 @@ std::string emit_quest_level(const std::string& modid,
         s += "\t\t\t\t<" + gv + " Name=\"" + gv + "\" />\r\n";
     }
     s += "\t\t\t\t<" + locate_node(level) + " Name=\"" + locate_node(level) + "\" />\r\n";
+    s += "\t\t\t\t<" + qa_favor_node(level) + " Name=\"" + qa_favor_node(level) + "\" />\r\n";
+    for (const QaNpc& q : qa_npcs) {
+        if (qa_has_quest(q) && q.level == level) {
+            const std::string qnode = qa_npc_quest_node(q.id);
+            s += "\t\t\t\t<" + qnode + " Name=\"" + qnode + "\" />\r\n";
+        }
+    }
     for (std::size_t sh = 0; sh < loc_shards; ++sh) {
         const std::string sh_node = locate_shard_node(level, sh);
         s += "\t\t\t\t<" + sh_node + " Name=\"" + sh_node + "\" />\r\n";
@@ -2015,6 +2065,26 @@ std::string emit_quest_level(const std::string& modid,
     for (const bool female : {false, true}) {
         s += "\t\t\t\t<" + thanks_node(female) + " Name=\"almsThanks" + (female ? "F" : "M") + "\" />\r\n";
     }
+    s += "\t\t\t\t<" + stick_self_node() + " Name=\"stickSelf\" />\r\n";
+    s += "\t\t\t\t<Function Name=\"stickBarkClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
+         "DeclaringType=\"wh::entitymodule\">\r\n";
+    s += "\t\t\t\t\t<Constant Name=\"ItemClass\" Value=\"" + std::string(kStickBarkClass) + "\" />\r\n";
+    s += "\t\t\t\t\t<Constant Name=\"Amount\" Value=\"1\" />\r\n";
+    s += "\t\t\t\t</Function>\r\n";
+    s += "\t\t\t\t<ItemDescriptorTrigger Name=\"stickBarkTrig\">\r\n";
+    s += "\t\t\t\t\t<Edge From=\"stickBarkClass.ItemDescriptor\" To=\"ItemDescriptor\" />\r\n";
+    s += "\t\t\t\t\t<Edge From=\"almsPlayer.Inventory\" To=\"Inventory\" />\r\n";
+    s += "\t\t\t\t\t<Edge From=\"almsAlways.bool\" To=\"IsActive\" />\r\n";
+    s += "\t\t\t\t</ItemDescriptorTrigger>\r\n";
+    s += "\t\t\t\t<Function Name=\"stickBarkReq\" MethodName=\"wh::xgenaimodule::RequestMonologue\" "
+         "DeclaringType=\"wh::xgenaimodule\">\r\n";
+    s += "\t\t\t\t\t<Asset Name=\"Souls\" Alias=\"player\" />\r\n";
+    s += "\t\t\t\t\t<Constant Name=\"DecisionAlias\" Value=\"" +
+         xml_escape(modid + "_" + level + "_stick_self") + "\" />\r\n";
+    s += "\t\t\t\t\t<Constant Name=\"CanBeDelayed\" Value=\"true\" />\r\n";
+    s += "\t\t\t\t\t<Constant Name=\"OverrideContextSuppress\" Value=\"true\" />\r\n";
+    s += "\t\t\t\t\t<Edge From=\"stickBarkTrig.OnAcquire\" To=\"Exec\" />\r\n";
+    s += "\t\t\t\t</Function>\r\n";
     for (const Persona* p : beggars) {
         const std::string n = "_" + p->soul_name;
         s += "\t\t\t\t<Function Name=\"almsClass" + n + "\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
@@ -2036,6 +2106,41 @@ std::string emit_quest_level(const std::string& modid,
         s += "\t\t\t\t\t<Constant Name=\"OverrideContextSuppress\" Value=\"true\" />\r\n";
         s += "\t\t\t\t\t<Edge From=\"almsThanked" + n + ".OnAcquire\" To=\"Exec\" />\r\n";
         s += "\t\t\t\t</Function>\r\n";
+    }
+    // Prototype: suppress base-game passing greetings (crime_dontGreetPlayer) on all
+    // Kuttenberg outdoor stall holders and wire their 4 custom RequestMonologue barks each.
+    if (level == "kutnohorsko") {
+        s += "\t\t\t\t<SetEntityContext Name=\"stallQuiet\">\r\n";
+        s += "\t\t\t\t\t<Constant Name=\"Context\" Value=\"crime_dontGreetPlayer\" />\r\n";
+        s += "\t\t\t\t\t<Asset Name=\"Souls\" Alias=\"stallHolders\" />\r\n";
+        s += "\t\t\t\t\t<Edge From=\"almsAlways.bool\" To=\"IsActive\" />\r\n";
+        s += "\t\t\t\t</SetEntityContext>\r\n";
+        for (std::size_t si = 0; si < kKuttenbergStallHails.size(); ++si) {
+            const auto& st = kKuttenbergStallHails[si];
+            for (std::size_t v = 0; v < st.lines.size(); ++v) {
+                const std::string tag = std::string("_") + st.soul_name + "_" + std::to_string(v);
+                s += "\t\t\t\t<" + stall_hail_node(st.soul_name, v) + " Name=\"stallTalk" + tag + "\" />\r\n";
+                s += "\t\t\t\t<Function Name=\"stallClass" + tag + "\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
+                     "DeclaringType=\"wh::entitymodule\">\r\n";
+                s += "\t\t\t\t\t<Constant Name=\"ItemClass\" Value=\"" + xml_escape(stall_hail_class(si, v)) + "\" />\r\n";
+                s += "\t\t\t\t\t<Constant Name=\"Amount\" Value=\"1\" />\r\n";
+                s += "\t\t\t\t</Function>\r\n";
+                s += "\t\t\t\t<ItemDescriptorTrigger Name=\"stallTrig" + tag + "\">\r\n";
+                s += "\t\t\t\t\t<Edge From=\"stallClass" + tag + ".ItemDescriptor\" To=\"ItemDescriptor\" />\r\n";
+                s += "\t\t\t\t\t<Edge From=\"almsPlayer.Inventory\" To=\"Inventory\" />\r\n";
+                s += "\t\t\t\t\t<Edge From=\"almsAlways.bool\" To=\"IsActive\" />\r\n";
+                s += "\t\t\t\t</ItemDescriptorTrigger>\r\n";
+                s += "\t\t\t\t<Function Name=\"stallBark" + tag + "\" MethodName=\"wh::xgenaimodule::RequestMonologue\" "
+                     "DeclaringType=\"wh::xgenaimodule\">\r\n";
+                s += "\t\t\t\t\t<Asset Name=\"Souls\" Alias=\"" + xml_escape(stall_hail_asset(st.soul_name)) + "\" />\r\n";
+                s += "\t\t\t\t\t<Constant Name=\"DecisionAlias\" Value=\"" +
+                     xml_escape(stall_hail_alias(modid, st.soul_name, v)) + "\" />\r\n";
+                s += "\t\t\t\t\t<Constant Name=\"CanBeDelayed\" Value=\"true\" />\r\n";
+                s += "\t\t\t\t\t<Constant Name=\"OverrideContextSuppress\" Value=\"true\" />\r\n";
+                s += "\t\t\t\t\t<Edge From=\"stallTrig" + tag + ".OnAcquire\" To=\"Exec\" />\r\n";
+                s += "\t\t\t\t</Function>\r\n";
+            }
+        }
     }
     // Every quest hangs off the one dialogue: an Edge from the port a sequence fires
     // to the In port of the quest it belongs to, the way a shipped Level wires its
@@ -2148,6 +2253,18 @@ std::string emit_quest_level(const std::string& modid,
     for (const Persona* p : beggars) {
         s += "\t\t\t\t<SoulAsset Name=\"" + xml_escape(thanks_asset(*p)) + "\" SharedSoulGuids=\"" +
              xml_escape(p->soul_guid) + "\" />\r\n";
+    }
+    if (level == "kutnohorsko") {
+        std::string all_guids;
+        for (std::size_t si = 0; si < kKuttenbergStallHails.size(); ++si) {
+            if (si > 0) all_guids += ",";
+            all_guids += kKuttenbergStallHails[si].soul_guid;
+        }
+        s += "\t\t\t\t<SoulAsset Name=\"stallHolders\" SharedSoulGuids=\"" + xml_escape(all_guids) + "\" />\r\n";
+        for (const auto& st : kKuttenbergStallHails) {
+            s += "\t\t\t\t<SoulAsset Name=\"" + xml_escape(stall_hail_asset(st.soul_name)) +
+                 "\" SharedSoulGuids=\"" + xml_escape(st.soul_guid) + "\" />\r\n";
+        }
     }
     s += "\t\t\t</Assets>\r\n";
     s += "\t\t</Level>\r\n";
@@ -5239,6 +5356,322 @@ std::string locate_node(const std::string& level) {
     return "q_locate_" + level;
 }
 
+bool qa_has_quest(const QaNpc& q) {
+    if (!q.favor.present || q.favor.flat_refusal || q.id <= 0) return false;
+    const std::string& k = q.favor.task_kind;
+    return !k.empty() && k != "loan" && k != "write_letter";
+}
+
+bool qa_npc_needs_pin(const QaNpc& q) {
+    return qa_has_quest(q) &&
+           (q.favor.task_kind == "pray" || q.favor.task_kind == "drop_off") &&
+           !q.favor.task_pos.empty();
+}
+
+std::string qa_npc_quest_node(int id) {
+    return "q_qaf_" + std::to_string(id);
+}
+
+std::string qa_npc_sel_class(int id) {
+    char buf[40];
+    std::snprintf(buf, sizeof(buf), "6d6f6f6e-7368-7162-8000-%012x", static_cast<unsigned int>(id));
+    return buf;
+}
+
+std::string qa_npc_sel_name(int id) {
+    return "qa_sel_" + std::to_string(id);
+}
+
+std::string qa_npc_pin_class(int id) {
+    char buf[40];
+    std::snprintf(buf, sizeof(buf), "6d6f6f6e-7368-7163-8000-%012x", static_cast<unsigned int>(id));
+    return buf;
+}
+
+std::string qa_npc_pin_name(int id) {
+    return "qa_pin_" + std::to_string(id);
+}
+
+std::string qa_favor_node(const std::string& level) {
+    require_identifier(level, "level");
+    return "q_qa_favor_" + level;
+}
+
+namespace {
+std::string qa_lower(std::string s) {
+    for (char& c : s) {
+        if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+    }
+    return s;
+}
+
+std::string qa_clean_task_label(const QaNpc& q, const std::string& target_name) {
+    std::string lbl = q.favor.task_label;
+    while (!lbl.empty() && (lbl.back() == '.' || lbl.back() == ' ')) lbl.pop_back();
+    const std::string& k = q.favor.task_kind;
+    if (lbl.empty()) {
+        if (k == "deliver") lbl = "Deliver the wrapped parcel";
+        else if (k == "message") lbl = "Carry the message";
+        else if (k == "collect") lbl = "Collect what is owed";
+        else if (k == "settle_tab") lbl = "Settle the tavern tab";
+        else if (k == "check_in") lbl = "Check in";
+        else if (k == "pray") lbl = "Pray at the marked wayside shrine";
+        else if (k == "drop_off") lbl = "Leave the parcel at the marked spot";
+        else if (k == "treat") lbl = "Bring the requested food or drink";
+        else if (k == "supply") lbl = "Bring the requested supplies";
+        else if (k == "forage") lbl = "Gather the requested fresh herbs";
+        else if (k == "diagnose") lbl = "Bring the requested remedy";
+        else lbl = "Complete the favour";
+    } else if (lbl[0] >= 'a' && lbl[0] <= 'z') {
+        lbl[0] = static_cast<char>(lbl[0] - 'a' + 'A');
+    }
+    if (!target_name.empty()) {
+        const std::string lbl_lo = qa_lower(lbl);
+        const std::string tgt_lo = qa_lower(target_name);
+        const std::size_t sp = tgt_lo.find(' ');
+        const std::string first_lo = (sp == std::string::npos) ? tgt_lo : tgt_lo.substr(0, sp);
+        const bool has_name = (lbl_lo.find(tgt_lo) != std::string::npos) ||
+                              (first_lo.size() >= 3 && lbl_lo.find(first_lo) != std::string::npos);
+        if (!has_name) {
+            if (k == "deliver" || k == "message") lbl += " to " + target_name;
+            else if (k == "collect") lbl += " from " + target_name;
+            else if (k == "settle_tab") lbl += " with " + target_name;
+            else if (k == "check_in") lbl += " on " + target_name;
+            else lbl += " (" + target_name + ")";
+        }
+    }
+    return lbl;
+}
+}  // namespace
+
+// Legacy save-compatibility shim for q_qa_favor_<level>.xml: resets to None when
+// kQaFavorClearClass is pulsed so a save made before per-NPC quests closes cleanly.
+std::string emit_qa_favor_quest(const std::string& modid, const std::string& level) {
+    require_identifier(modid, "modid");
+    require_identifier(level, "level");
+    const std::string node = qa_favor_node(level);
+    const std::string rfo = " RequiredForOutput=\"" + xml_escape(level) + "\"";
+    auto key = [&](const std::string& part) { return modid + "_" + node + "_" + part; };
+    auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
+
+    std::string s = skald_header(modid);
+    s += t(2) + "<Quest Name=\"" + node + "\" Type=\"Micro\">\r\n";
+    s += t(3) + "<Ports />\r\n";
+    s += t(3) + "<Nodes>\r\n";
+    s += t(4) + "<ObjectProperties Name=\"playerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
+    s += t(5) + "<Asset Name=\"I_Soul\" Alias=\"player\" />\r\n";
+    s += t(4) + "</ObjectProperties>\r\n";
+    s += t(4) + "<Function Name=\"clearClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
+                "DeclaringType=\"wh::entitymodule\">\r\n";
+    s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + std::string(kQaFavorClearClass) + "\" />\r\n";
+    s += t(5) + "<Constant Name=\"Amount\" Value=\"1\" />\r\n";
+    s += t(4) + "</Function>\r\n";
+    s += t(4) + "<ItemDescriptorTrigger Name=\"clearTrig\">\r\n";
+    s += t(5) + "<Edge From=\"clearClass.ItemDescriptor\" To=\"ItemDescriptor\" />\r\n";
+    s += t(5) + "<Edge From=\"playerSoul.Inventory\" To=\"Inventory\" />\r\n";
+    s += t(5) + "<Edge From=\"questState.Active\" To=\"IsActive\" />\r\n";
+    s += t(4) + "</ItemDescriptorTrigger>\r\n";
+    s += t(4) + "<State Name=\"questState\"" + rfo + " TypeT=\"wh::questmodule::QuestProgress\">\r\n";
+    s += t(5) + "<Edge From=\"clearTrig.OnAcquire\" To=\"SetNone\" />\r\n";
+    s += t(4) + "</State>\r\n";
+    s += t(4) + "<Output Name=\"Output\">\r\n";
+    s += t(5) + "<Edge From=\"questState.State\" To=\"Progress\" />\r\n";
+    s += t(4) + "</Output>\r\n";
+    s += t(3) + "</Nodes>\r\n";
+    s += t(3) + "<Assets>\r\n";
+    s += t(4) + "<SoulAsset Name=\"player\" SharedSoulGuids=\"" + std::string(kPlayerSoulGuid) + "\" />\r\n";
+    s += t(3) + "</Assets>\r\n";
+    s += t(3) + "<Text StringName=\"" + key("title") + "\" Text=\"A Small Favour\" />\r\n";
+    s += t(3) + "<QuestName StringName=\"" + key("name") + "\" Text=\"A Small Favour\" />\r\n";
+    s += t(3) + "<QuestDescription StringName=\"" + key("description") +
+         "\" Text=\"A local resident asked Henry for a small favour in return for answering his questions.\" />\r\n";
+    s += t(3) + "<Objectives />\r\n";
+    s += t(2) + "</Quest>\r\n";
+    s += "\t</Skald>\r\n";
+    s += "</Database>\r\n";
+    return s;
+}
+
+std::vector<std::pair<std::string, std::string>> qa_favor_localization(const std::string& modid,
+                                                                       const std::string& level) {
+    const std::string node = qa_favor_node(level);
+    auto key = [&](const std::string& part) { return modid + "_" + node + "_" + part; };
+    return {
+        {key("title"), "A Small Favour"},
+        {key("name"), "A Small Favour"},
+        {key("description"), "A local resident asked Henry for a small favour in return for answering his questions."},
+    };
+}
+
+// Individual per-NPC Type="Micro" favor quest (q_qaf_<id>.xml).
+// Driven by a 2-step pocket token pulse: qa_sel_<id> arms `arm`, then one of the four
+// shared action tokens (open / ready / done / fail) fires the transition and disarms `arm`.
+std::string emit_qa_npc_favor_quest(const std::string& modid,
+                                    const QaNpc& q,
+                                    const std::string& giver_guid,
+                                    const std::string& target_guid,
+                                    const std::string& target_name) {
+    require_identifier(modid, "modid");
+    require_identifier(q.level, "level");
+    const std::string node = qa_npc_quest_node(q.id);
+    const std::string rfo = " RequiredForOutput=\"" + xml_escape(q.level) + "\"";
+    auto key = [&](const std::string& part) { return modid + "_" + node + "_" + part; };
+    auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
+
+    const std::string who = q.full_name.empty() ? q.soul_name : q.full_name;
+    const std::string title = "A Favour for " + who;
+    const std::string label = qa_clean_task_label(q, target_name);
+    const std::string desc = who + " asked Henry for a small favour: " + label +
+                             ". Finish it within three days and return to ask your questions.";
+    const std::string obj1_log = who + " asked Henry to: " + label + ".";
+    const std::string obj2_name = "Return to " + who;
+    const std::string obj2_log = "The favour is done. Return to " + who + " to claim their answers.";
+    const bool use_target = !target_guid.empty();
+    const bool use_pin = !use_target && qa_npc_needs_pin(q);
+    const bool use_giver = !giver_guid.empty();
+
+    std::string s = skald_header(modid);
+    s += t(2) + "<Quest Name=\"" + node + "\" Type=\"Micro\">\r\n";
+    s += t(3) + "<Ports />\r\n";
+    s += t(3) + "<Nodes>\r\n";
+    s += t(4) + "<ObjectProperties Name=\"playerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
+    s += t(5) + "<Asset Name=\"I_Soul\" Alias=\"player\" />\r\n";
+    s += t(4) + "</ObjectProperties>\r\n";
+    s += t(4) + "<Function Name=\"alwaysTrue\" MethodName=\"math::boolean::Or\" DeclaringType=\"math::boolean\">\r\n";
+    s += t(5) + "<Constant Name=\"A\" Value=\"true\" />\r\n";
+    s += t(5) + "<Constant Name=\"B\" Value=\"true\" />\r\n";
+    s += t(4) + "</Function>\r\n";
+
+    auto emit_tok = [&](const char* cname, const char* tname, const std::string& cls, const char* gate) {
+        s += t(4) + "<Function Name=\"" + std::string(cname) +
+             "\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" DeclaringType=\"wh::entitymodule\">\r\n";
+        s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + cls + "\" />\r\n";
+        s += t(5) + "<Constant Name=\"Amount\" Value=\"1\" />\r\n";
+        s += t(4) + "</Function>\r\n";
+        s += t(4) + "<ItemDescriptorTrigger Name=\"" + std::string(tname) + "\">\r\n";
+        s += t(5) + "<Edge From=\"" + std::string(cname) + ".ItemDescriptor\" To=\"ItemDescriptor\" />\r\n";
+        s += t(5) + "<Edge From=\"playerSoul.Inventory\" To=\"Inventory\" />\r\n";
+        s += t(5) + "<Edge From=\"" + std::string(gate) + "\" To=\"IsActive\" />\r\n";
+        s += t(4) + "</ItemDescriptorTrigger>\r\n";
+    };
+
+    emit_tok("selClass", "selTrig", qa_npc_sel_class(q.id), "alwaysTrue.bool");
+    s += t(4) + "<State Name=\"arm\" TypeT=\"bool\">\r\n";
+    s += t(5) + "<Edge From=\"selTrig.OnAcquire\" To=\"SetTrue\" />\r\n";
+    s += t(5) + "<Edge From=\"openTrig.OnAcquire\" To=\"SetFalse\" />\r\n";
+    s += t(5) + "<Edge From=\"readyTrig.OnAcquire\" To=\"SetFalse\" />\r\n";
+    s += t(5) + "<Edge From=\"doneTrig.OnAcquire\" To=\"SetFalse\" />\r\n";
+    s += t(5) + "<Edge From=\"failTrig.OnAcquire\" To=\"SetFalse\" />\r\n";
+    s += t(4) + "</State>\r\n";
+    emit_tok("openClass", "openTrig", kQaActOpenClass, "arm.State");
+    emit_tok("readyClass", "readyTrig", kQaActReadyClass, "arm.State");
+    emit_tok("doneClass", "doneTrig", kQaActDoneClass, "arm.State");
+    emit_tok("failClass", "failTrig", kQaActFailClass, "arm.State");
+
+    s += t(4) + "<State Name=\"questState\"" + rfo + " TypeT=\"wh::questmodule::QuestProgress\">\r\n";
+    s += t(5) + "<Edge From=\"openTrig.OnAcquire\" To=\"SetActive\" />\r\n";
+    s += t(5) + "<Edge From=\"doneTrig.OnAcquire\" To=\"SetDone\" />\r\n";
+    s += t(5) + "<Edge From=\"failTrig.OnAcquire\" To=\"SetFailed\" />\r\n";
+    s += t(4) + "</State>\r\n";
+
+    s += t(4) + "<State Name=\"obj1State\"" + rfo + " TypeT=\"Progress\">\r\n";
+    s += t(5) + "<Edge From=\"openTrig.OnAcquire\" To=\"SetActive\" />\r\n";
+    s += t(5) + "<Edge From=\"readyTrig.OnAcquire\" To=\"SetDone\" />\r\n";
+    s += t(5) + "<Edge From=\"doneTrig.OnAcquire\" To=\"SetDone\" />\r\n";
+    s += t(5) + "<Edge From=\"failTrig.OnAcquire\" To=\"SetNone\" />\r\n";
+    s += t(4) + "</State>\r\n";
+    s += t(4) + "<obj_task Name=\"obj1Vis\"" + rfo + ">\r\n";
+    s += t(5) + "<Edge From=\"obj1State.State\" To=\"Progress\" />\r\n";
+    s += t(4) + "</obj_task>\r\n";
+
+    s += t(4) + "<State Name=\"obj2State\"" + rfo + " TypeT=\"Progress\">\r\n";
+    s += t(5) + "<Edge From=\"readyTrig.OnAcquire\" To=\"SetActive\" />\r\n";
+    s += t(5) + "<Edge From=\"doneTrig.OnAcquire\" To=\"SetDone\" />\r\n";
+    s += t(5) + "<Edge From=\"failTrig.OnAcquire\" To=\"SetNone\" />\r\n";
+    s += t(4) + "</State>\r\n";
+    s += t(4) + "<obj_return Name=\"obj2Vis\"" + rfo + ">\r\n";
+    s += t(5) + "<Edge From=\"obj2State.State\" To=\"Progress\" />\r\n";
+    s += t(4) + "</obj_return>\r\n";
+
+    s += t(4) + "<Output Name=\"Output\">\r\n";
+    s += t(5) + "<Edge From=\"questState.State\" To=\"Progress\" />\r\n";
+    s += t(4) + "</Output>\r\n";
+    s += t(3) + "</Nodes>\r\n";
+
+    s += t(3) + "<Assets>\r\n";
+    s += t(4) + "<SoulAsset Name=\"player\" SharedSoulGuids=\"" + std::string(kPlayerSoulGuid) + "\" />\r\n";
+    if (use_giver) {
+        s += t(4) + "<SoulAsset Name=\"giver\" SharedSoulGuids=\"" + xml_escape(giver_guid) + "\" />\r\n";
+    }
+    if (use_target) {
+        s += t(4) + "<SoulAsset Name=\"target\" SharedSoulGuids=\"" + xml_escape(target_guid) + "\" />\r\n";
+    }
+    if (use_pin) {
+        s += t(4) + "<ItemOnGroundAsset Name=\"spotmark\" ItemClassGuids=\"" + qa_npc_pin_class(q.id) + "\" />\r\n";
+    }
+    s += t(3) + "</Assets>\r\n";
+
+    s += t(3) + "<Text StringName=\"" + key("title") + "\" Text=\"" + xml_escape(title) + "\" />\r\n";
+    s += t(3) + "<QuestName StringName=\"" + key("name") + "\" Text=\"" + xml_escape(title) + "\" />\r\n";
+    s += t(3) + "<QuestDescription StringName=\"" + key("description") + "\" Text=\"" + xml_escape(desc) + "\" />\r\n";
+    s += t(3) + "<Objectives>\r\n";
+
+    s += t(4) + "<Objective TypeT=\"Progress\" Name=\"obj_task\">\r\n";
+    s += t(5) + "<LocalizedName StringName=\"" + key("obj_task") + "\" Text=\"" + xml_escape(label) + "\" />\r\n";
+    s += t(5) + "<Logs>\r\n";
+    s += t(6) + "<EnumLog Type=\"None\" Name=\"None\" />\r\n";
+    s += t(6) + "<EnumLog Type=\"Started\" Name=\"Active\" IsTracked=\"true\"" +
+         std::string(use_target ? " Marker=\"target\"" : (use_pin ? " Marker=\"spotmark\"" : "")) + ">\r\n";
+    s += t(7) + "<Log StringName=\"" + key("log_task") + "\" Text=\"" + xml_escape(obj1_log) + "\" />\r\n";
+    s += t(6) + "</EnumLog>\r\n";
+    s += t(6) + "<EnumLog Type=\"Completed\" Name=\"Done\" />\r\n";
+    s += t(5) + "</Logs>\r\n";
+    s += t(4) + "</Objective>\r\n";
+
+    s += t(4) + "<Objective TypeT=\"Progress\" Name=\"obj_return\">\r\n";
+    s += t(5) + "<LocalizedName StringName=\"" + key("obj_return") + "\" Text=\"" + xml_escape(obj2_name) + "\" />\r\n";
+    s += t(5) + "<Logs>\r\n";
+    s += t(6) + "<EnumLog Type=\"None\" Name=\"None\" />\r\n";
+    s += t(6) + "<EnumLog Type=\"Started\" Name=\"Active\" IsTracked=\"true\"" +
+         std::string(use_giver ? " Marker=\"giver\"" : "") + ">\r\n";
+    s += t(7) + "<Log StringName=\"" + key("log_return") + "\" Text=\"" + xml_escape(obj2_log) + "\" />\r\n";
+    s += t(6) + "</EnumLog>\r\n";
+    s += t(6) + "<EnumLog Type=\"Completed\" Name=\"Done\" />\r\n";
+    s += t(5) + "</Logs>\r\n";
+    s += t(4) + "</Objective>\r\n";
+
+    s += t(3) + "</Objectives>\r\n";
+    s += t(2) + "</Quest>\r\n";
+    s += "\t</Skald>\r\n";
+    s += "</Database>\r\n";
+    return s;
+}
+
+std::vector<std::pair<std::string, std::string>> qa_npc_favor_localization(
+    const std::string& modid,
+    const QaNpc& q,
+    const std::string& target_name) {
+    const std::string node = qa_npc_quest_node(q.id);
+    auto key = [&](const std::string& part) { return modid + "_" + node + "_" + part; };
+    const std::string who = q.full_name.empty() ? q.soul_name : q.full_name;
+    const std::string title = "A Favour for " + who;
+    const std::string label = qa_clean_task_label(q, target_name);
+    const std::string desc = who + " asked Henry for a small favour: " + label +
+                             ". Finish it within three days and return to ask your questions.";
+    const std::string obj1_log = who + " asked Henry to: " + label + ".";
+    const std::string obj2_name = "Return to " + who;
+    const std::string obj2_log = "The favour is done. Return to " + who + " to claim their answers.";
+    return {
+        {key("title"), title},
+        {key("name"), title},
+        {key("description"), desc},
+        {key("obj_task"), label},
+        {key("log_task"), obj1_log},
+        {key("obj_return"), obj2_name},
+        {key("log_return"), obj2_log},
+    };
+}
+
 // Legacy save-compatibility shim for q_locate_<level>.xml: carries no ItemOnGroundAsset and no
 // Marker, and resets to None when kLocateClearClass is pulsed so a save made before sharding
 // loses its old ground-pin markers and closes the retired task cleanly.
@@ -5261,7 +5694,22 @@ std::string emit_locate_quest(const std::string& modid, const std::string& level
     s += t(2) + "<Quest Name=\"" + node + "\" Type=\"Micro\">\r\n";
     s += t(3) + "<Ports />\r\n";
     s += t(3) + "<Nodes>\r\n";
+    s += t(4) + "<Function Name=\"alwaysTrue\" MethodName=\"math::boolean::Or\" DeclaringType=\"math::boolean\">\r\n";
+    s += t(5) + "<Constant Name=\"A\" Value=\"true\" />\r\n";
+    s += t(5) + "<Constant Name=\"B\" Value=\"true\" />\r\n";
+    s += t(4) + "</Function>\r\n";
+    s += t(4) + "<Function Name=\"spotOpenClass\" MethodName=\"wh::entitymodule::CreateItemClassDescriptor\" "
+                "DeclaringType=\"wh::entitymodule\">\r\n";
+    s += t(5) + "<Constant Name=\"ItemClass\" Value=\"" + std::string(kLocateShownClass) + "\" />\r\n";
+    s += t(5) + "<Constant Name=\"Amount\" Value=\"1\" />\r\n";
+    s += t(4) + "</Function>\r\n";
+    s += t(4) + "<ItemDescriptorTrigger Name=\"spotOpen\">\r\n";
+    s += t(5) + "<Edge From=\"spotOpenClass.ItemDescriptor\" To=\"ItemDescriptor\" />\r\n";
+    s += t(5) + "<Edge From=\"playerSoul.Inventory\" To=\"Inventory\" />\r\n";
+    s += t(5) + "<Edge From=\"alwaysTrue.bool\" To=\"IsActive\" />\r\n";
+    s += t(4) + "</ItemDescriptorTrigger>\r\n";
     s += t(4) + "<State Name=\"questState\"" + rfo + " TypeT=\"wh::questmodule::QuestProgress\">\r\n";
+    s += t(5) + "<Edge From=\"spotOpen.OnAcquire\" To=\"SetActive\" />\r\n";
     s += t(5) + "<Edge From=\"locateClear.OnAcquire\" To=\"SetNone\" />\r\n";
     s += t(4) + "</State>\r\n";
     s += t(4) + "<ObjectProperties Name=\"playerSoul\" DeclaringType=\"wh::rpgmodule::I_Soul\">\r\n";
@@ -5278,6 +5726,7 @@ std::string emit_locate_quest(const std::string& modid, const std::string& level
     s += t(5) + "<Edge From=\"questState.Active\" To=\"IsActive\" />\r\n";
     s += t(4) + "</ItemDescriptorTrigger>\r\n";
     s += t(4) + "<State Name=\"locateState\"" + rfo + " TypeT=\"" + type_name + "\">\r\n";
+    s += t(5) + "<Edge From=\"spotOpen.OnAcquire\" To=\"SetActive\" />\r\n";
     s += t(5) + "<Edge From=\"locateClear.OnAcquire\" To=\"SetNone\" />\r\n";
     s += t(4) + "</State>\r\n";
     s += t(4) + "<locate Name=\"objectiveVisualLocate\"" + rfo + ">\r\n";
@@ -5299,6 +5748,7 @@ std::string emit_locate_quest(const std::string& modid, const std::string& level
     s += t(3) + "</Types>\r\n";
     s += t(3) + "<Assets>\r\n";
     s += t(4) + "<SoulAsset Name=\"player\" SharedSoulGuids=\"" + std::string(kPlayerSoulGuid) + "\" />\r\n";
+    s += t(4) + "<ItemOnGroundAsset Name=\"spotmark\" ItemClassGuids=\"" + std::string(kLocatePinClass) + "\" />\r\n";
     s += t(3) + "</Assets>\r\n";
     s += t(3) + "<Text StringName=\"" + key("title") + "\" Text=\"Directions\" />\r\n";
     s += t(3) + "<QuestName StringName=\"" + key("name") + "\" Text=\"Directions\" />\r\n";
@@ -5309,7 +5759,7 @@ std::string emit_locate_quest(const std::string& modid, const std::string& level
     s += t(5) + "<LocalizedName StringName=\"" + key("objective") + "\" Text=\"Follow the directions given\" />\r\n";
     s += t(5) + "<Logs>\r\n";
     s += t(6) + "<EnumLog Type=\"None\" Name=\"None\" />\r\n";
-    s += t(6) + "<EnumLog Type=\"Started\" Name=\"Active\" />\r\n";
+    s += t(6) + "<EnumLog Type=\"Started\" Name=\"Active\" IsTracked=\"true\" Marker=\"spotmark\" />\r\n";
     s += t(6) + "<EnumLog Type=\"Updated\" Name=\"Shown\" />\r\n";
     s += t(6) + "<EnumLog Type=\"Updated\" Name=\"Hidden\" />\r\n";
     s += t(6) + "<EnumLog Type=\"Completed\" Name=\"Done\" />\r\n";
@@ -8247,6 +8697,15 @@ std::string emit_thanks_dialogue(const std::string& modid, const std::string& le
                            kAlmsClothesThanks);
 }
 
+std::string emit_stall_hail_dialogue(const std::string& modid, std::size_t stall_index, std::size_t variant) {
+    const auto& st = kKuttenbergStallHails[stall_index];
+    const bool female = std::string_view(st.gender) == "female";
+    return bubble_dialogue(modid, stall_hail_node(st.soul_name, variant),
+                           std::string("Stall hail (") + st.soul_name + " #" + std::to_string(variant + 1) + ")",
+                           stall_hail_alias(modid, st.soul_name, variant), female, "hail",
+                           stall_hail_key(modid, st.soul_name, variant), st.lines[variant]);
+}
+
 std::string self_alias(const std::string& modid, const std::string& quest_id, const SelfLine& line) {
     return quest_key(modid, quest_id, std::string("self_") + line.name);
 }
@@ -8290,6 +8749,82 @@ std::string emit_self_dialogue(const std::string& modid, const Quest& quest, con
     return s;
 }
 
+
+namespace {
+struct StickLineSpec {
+    const char* kind;
+    int idx;
+    const char* text;
+};
+constexpr StickLineSpec kStickLineSpecs[] = {
+    {"whistle", 1, "Here, Mutt! Come on, boy!"},
+    {"whistle", 2, "Mutt, to heel!"},
+    {"throw", 1, "Fetch, Mutt!"},
+    {"throw", 2, "Go on, boy - fetch!"},
+    {"throw", 3, "Get it, Mutt!"},
+    {"throw", 4, "After it, lad!"},
+    {"praise", 1, "Good boy, Mutt!"},
+    {"praise", 2, "That's my lad!"},
+    {"praise", 3, "Well fetched, boy!"},
+    {"praise", 4, "Good dog, Mutt!"},
+    {"pumpfake", 1, "Haha, eyes on the stick, boy!"},
+    {"pumpfake", 2, "Easy, lad - haven't thrown it yet!"},
+    {"unreachable", 1, "Ah, you can't get to that one, can you, boy?"},
+    {"unreachable", 2, "Never mind that stick, Mutt - come on back."},
+    {"unreachable", 3, "Too tricky to reach, eh, lad? Leave it."},
+    {"water", 1, "Too deep out there, boy - stay dry!"},
+    {"water", 2, "Best stay out of the deep water, Mutt."},
+};
+}  // namespace
+
+std::string stick_self_node() { return "stick_self"; }
+std::string stick_line_variable(const std::string& modid) { return modid + "_stick_line"; }
+
+std::string emit_stick_self_dialogue(const std::string& modid, const std::string& level) {
+    require_identifier(modid, "modid");
+    require_identifier(level, "level");
+    const std::string var = xml_escape(stick_line_variable(modid));
+    auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
+    std::string s = skald_header(modid);
+    s += t(2) + "<Dialog Name=\"" + stick_self_node() + "\">\r\n";
+    s += t(3) + "<Text Text=\"Stick Fetch (Henry)\" />\r\n";
+    s += t(3) + "<Dialogue Type=\"ingame monolog\" TechnicalStatus=\"Enabled\" Initiator=\"NonPlayer\" "
+                "ClashPriority=\"Crime\" GesturesNotNeeded=\"true\">\r\n";
+    s += t(4) + "<Decision Name=\"dec1\" Priority=\"General\" Included=\"true\" Autoselect=\"true\" Alias=\"" +
+         xml_escape(modid + "_" + level + "_stick_self") + "\">\r\n";
+    s += t(5) + "<Sequences>\r\n";
+    int num = 0;
+    for (const StickLineSpec& sp : kStickLineSpecs) {
+        ++num;
+        const std::string key = modid + "_stick_" + std::string(sp.kind) + "_" + std::to_string(sp.idx);
+        char length[32];
+        std::snprintf(length, sizeof length, "%.2f", self_seconds(sp.text));
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + var + "')==" + std::to_string(num) +
+             "\" EndType=\"EndDialogue\" Name=\"stick_" + std::to_string(num) + "\">\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += t(8) + "<Response Role=\"HENRY\" ReferenceLength=\"" + length + "\">\r\n";
+        s += t(9) + "<Text StringName=\"" + xml_escape(key) + "\" Text=\"" + xml_escape(sp.text) + "\" />\r\n";
+        s += t(8) + "</Response>\r\n";
+        s += t(7) + "</Elements>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    }
+    s += t(5) + "</Sequences>\r\n";
+    s += t(4) + "</Decision>\r\n";
+    s += t(3) + "</Dialogue>\r\n";
+    s += t(2) + "</Dialog>\r\n";
+    s += "\t</Skald>\r\n";
+    s += "</Database>\r\n";
+    return s;
+}
+
+std::vector<std::pair<std::string, std::string>> stick_self_localization(const std::string& modid) {
+    std::vector<std::pair<std::string, std::string>> out;
+    for (const StickLineSpec& sp : kStickLineSpecs) {
+        out.emplace_back(modid + "_stick_" + std::string(sp.kind) + "_" + std::to_string(sp.idx), sp.text);
+    }
+    return out;
+}
+
 // The mod's own item rows, by the class guid the database names them by. The generator
 // derives the guid (uuid5 of "moonshine:item:<name>") and writes it into npc_slate and
 // npc_quest as though it were a shipped class; this table is what makes it one. Model
@@ -8331,6 +8866,9 @@ const CustomItem kCustomItems[] = {
     {"ac5e3fab-7909-5f0f-b4d1-33c60b325d48", "moonshine_sealed_letter", "Sealed letter",
      "A letter under a family's seal, the wax unbroken. Whoever holds it holds the family.",
      "characters/assets/parchment_folded/parchment_folded.cdf", "letter_fancy", "0.1", "5"},
+    {kQaParcelClass, "moonshine_qa_parcel", "Wrapped parcel",
+     "A tied bundle someone asked Henry to deliver as a small favour.",
+     "manmade/common_furniture/sacks/sack_items/sack_items.cgf", "foodInSack", "0.5", "0"},
     {"eb1037c6-c59b-51f5-b814-ad88d199e4a8", "moonshine_hood", "Good hood",
      "A woman's good hood, folded round whatever else she owned.",
      "manmade/task_specific_props/clothing_industry/tailoring/cloth_folded_a.cgf", "budovaniLazni_hood", "0.4", "12"},
@@ -8438,6 +8976,10 @@ std::vector<const RepricedItem*> repriced_items_used(const std::vector<Quest>& q
 std::vector<const CustomItem*> custom_items_used(const std::vector<Quest>& quests) {
     std::vector<const CustomItem*> out;
     for (const CustomItem& item : kCustomItems) {
+        if (std::string(kQaParcelClass) == item.guid) {
+            out.push_back(&item);
+            continue;
+        }
         for (const Quest& q : quests) {
             if (q.item_class == item.guid || q.carry_class == item.guid || q.keepsake_class == item.guid ||
                 (q.has_search() && item.guid == std::string(kSearchMarkClass)) ||
@@ -8531,7 +9073,8 @@ std::string letter_page(const Quest& quest) {
 
 std::string emit_item_table(const std::string& modid, const std::vector<Quest>& quests,
                             const std::vector<Persona>& personas,
-                            const std::vector<LocateSoul>& locate_souls) {
+                            const std::vector<LocateSoul>& locate_souls,
+                            const std::vector<QaNpc>& qa_npcs) {
     const std::vector<const CustomItem*> used = custom_items_used(quests);
     const std::vector<const RepricedItem*> repriced = repriced_items_used(quests);
     std::vector<const Quest*> letters, tokens, keys, papers, hails, follows, heads, clued, counsels;
@@ -8692,6 +9235,12 @@ std::string emit_item_table(const std::string& modid, const std::vector<Quest>& 
         }
         for (const Persona& p : personas) {
             if (p.beggar) bubbles.push_back({thanks_name(p), thanks_class(p), "thanks"});
+        }
+        for (std::size_t si = 0; si < kKuttenbergStallHails.size(); ++si) {
+            const auto& st = kKuttenbergStallHails[si];
+            for (std::size_t v = 0; v < st.lines.size(); ++v) {
+                bubbles.push_back({stall_hail_name(st.soul_name, v), stall_hail_class(si, v), "stall_hail"});
+            }
         }
         for (const Bubble& b : bubbles) {
             s += "\t\t<MiscItem Type=\"5\" SubType=\"0\" IconId=\"rutina_rustyAxe\" UIInfo=\"" +
@@ -8856,6 +9405,24 @@ std::string emit_item_table(const std::string& modid, const std::vector<Quest>& 
     emit_locate_token_row(kLocateShownName, kLocateShownClass, kLocateShownName);
     emit_locate_token_row(kLocateHiddenName, kLocateHiddenClass, kLocateHiddenName);
     emit_locate_token_row(kLocateClearName, kLocateClearClass, kLocateHiddenName);
+    emit_locate_token_row(kQaFavorClearName, kQaFavorClearClass, kLocateHiddenName);
+    emit_locate_token_row("qa_act_open", kQaActOpenClass, kLocateShownName);
+    emit_locate_token_row("qa_act_ready", kQaActReadyClass, kLocateShownName);
+    emit_locate_token_row("qa_act_done", kQaActDoneClass, kLocateHiddenName);
+    emit_locate_token_row("qa_act_fail", kQaActFailClass, kLocateHiddenName);
+    emit_locate_token_row("stick_bark", kStickBarkClass, kLocateShownName);
+    for (const QaNpc& q : qa_npcs) {
+        if (!qa_has_quest(q)) continue;
+        emit_locate_token_row(qa_npc_sel_name(q.id), qa_npc_sel_class(q.id), kLocateShownName);
+        if (qa_npc_needs_pin(q)) {
+            s += "\t\t<MiscItem Type=\"5\" SubType=\"0\" IconId=\"egg\" UIInfo=\"" +
+                 xml_escape(item_info_key(modid, kLocatePinName)) + "\" UIName=\"" +
+                 xml_escape(item_ui_key(modid, kLocatePinName)) +
+                 "\" PickpocketInPouch=\"true\" Model=\"manmade/food/food/egg.cgf\" Weight=\"0\" Price=\"0\" "
+                 "FadeCoef=\"1\" VisibilityCoef=\"0\" Id=\"" + qa_npc_pin_class(q.id) + "\" Name=\"" +
+                 xml_escape(modid + "_" + qa_npc_pin_name(q.id)) + "\" />\r\n";
+        }
+    }
     if (!locate_souls.empty()) {
         for (std::size_t sl = 0; sl < kLocateShardSize; ++sl) {
             emit_locate_token_row(locate_slot_name(sl), locate_slot_class(sl), kLocateShownName);
@@ -8983,6 +9550,14 @@ std::vector<std::pair<std::string, std::string>> item_localization(const std::st
     rows.emplace_back(item_info_key(modid, kLocateHiddenName), "Henry found who he was looking for.");
     // And the thanks itself, for its bubble (emit_thanks_dialogue).
     rows.emplace_back(thanks_key(modid), kAlmsClothesThanks);
+    // Prototype: Kuttenberg outdoor stall-holder hail tokens & bubble lines.
+    rows.emplace_back(item_ui_key(modid, "stall_hail"), "A stall holder's cry");
+    rows.emplace_back(item_info_key(modid, "stall_hail"), "A Kuttenberg stall holder hailed Henry.");
+    for (const auto& st : kKuttenbergStallHails) {
+        for (std::size_t v = 0; v < st.lines.size(); ++v) {
+            rows.emplace_back(stall_hail_key(modid, st.soul_name, v), st.lines[v]);
+        }
+    }
     for (const Quest& q : quests) {
         for (const SelfLine& line : self_lines(q)) {
             rows.emplace_back(item_ui_key(modid, self_name(q, line)), "A thought");
@@ -9062,6 +9637,150 @@ std::vector<std::pair<std::string, std::string>> item_localization(const std::st
 }
 
 std::string talking_variable(const std::string& modid) { return modid + "_talking"; }
+std::string qa_npc_variable(const std::string& modid) { return modid + "_qa_npc"; }
+std::string qa_met_variable(const std::string& modid) { return modid + "_qa_met"; }
+std::string qa_state_variable(const std::string& modid) { return modid + "_qa_state"; }
+std::string qa_target_variable(const std::string& modid) { return modid + "_qa_target"; }
+std::string qa_msg_variable(const std::string& modid) { return modid + "_qa_msg"; }
+std::string qa_tip_variable(const std::string& modid) { return modid + "_qa_tip"; }
+std::string qa_drunk_variable(const std::string& modid) { return modid + "_qa_drunk"; }
+std::string qa_slot_variable(const std::string& modid, int slot) {
+    return modid + "_qa_s" + std::to_string(slot);
+}
+
+std::string qa_line_key(const std::string& modid, const std::string& soul, const std::string& field) {
+    return modid + "_qa_" + soul + "_" + field;
+}
+
+std::vector<std::pair<std::string, std::string>> qa_localization(
+    const std::string& modid, const std::vector<QaNpc>& qa_npcs) {
+    std::vector<std::pair<std::string, std::string>> out;
+    if (qa_npcs.empty()) return out;
+    out.push_back({modid + "_qa_ask_about", "Tell me about yourself."});
+    out.push_back({modid + "_qa_ask_q", "I'd like to ask you a question."});
+    out.push_back({modid + "_qa_back", "Let's talk of something else."});
+    out.push_back({modid + "_qa_accept_def", "Very well, I'll do it."});
+    out.push_back({modid + "_qa_decline_def", "Not right now."});
+    out.push_back({modid + "_qa_complete_def", "I've done what you asked."});
+    out.push_back({modid + "_qa_leave", "I'll be on my way."});
+    out.push_back({modid + "_qa_say", "(Say something else)"});
+    out.push_back({"ui_mn_qa_pray", "Say a prayer"});
+    out.push_back({"ui_mn_qa_praying", "You kneel and say a quiet prayer..."});
+    out.push_back({"ui_mn_qa_dropoff", "Leave parcel"});
+    out.push_back({"ui_mn_qa_dropped", "You leave the parcel at the spot."});
+    out.push_back({"ui_mn_qa_writing", "You pen the letter..."});
+    out.push_back({"ui_mn_qa_favor_done", "Favor completed. Return to ask your questions."});
+    out.push_back({"ui_mn_qa_favor_expired", "You took too long to keep your word. Word of it has spread."});
+    out.push_back({"ui_mn_qa_beggar_thanks", "They thank you warmly and are ready to answer your questions."});
+    out.push_back({modid + "_qa_alms_p", "I'd like to give you something."});
+    out.push_back({modid + "_qa_alms_coin", "Coin."});
+    out.push_back({modid + "_qa_alms_c1", "Give 1 Groschen."});
+    out.push_back({modid + "_qa_alms_c1_s", "Here's a groschen for you."});
+    out.push_back({modid + "_qa_alms_c5", "Give 5 Groschen."});
+    out.push_back({modid + "_qa_alms_c5_s", "Here's five groschen for you."});
+    out.push_back({modid + "_qa_alms_c10", "Give 10 Groschen."});
+    out.push_back({modid + "_qa_alms_c10_s", "Here's ten groschen—buy yourself a proper meal."});
+    out.push_back({modid + "_qa_alms_food", "Food."});
+    out.push_back({modid + "_qa_alms_food_s", "Here, take something to eat."});
+    out.push_back({modid + "_qa_alms_drink", "Drink."});
+    out.push_back({modid + "_qa_alms_drink_s", "Here, have something to drink."});
+    out.push_back({modid + "_qa_alms_cloth", "Clothing."});
+    out.push_back({modid + "_qa_alms_cloth_s", "Here, take some clothes to keep warm."});
+    out.push_back({modid + "_qa_alms_back", "I've changed my mind."});
+    out.push_back({modid + "_qa_beggar_thanks_r", "God bless you, kind sir! That's a true mercy—ask me whatever you wish."});
+    out.push_back({modid + "_qa_beggar_thanks_r_drk", "God bless you, kind sir! That's a true mercy—ask me whatever you wish."});
+    out.push_back({modid + "_qa_tip_nodir", "Thanks, I'll keep an eye out for them."});
+    out.push_back({modid + "_qa_rep_refusal", "I've heard about your doings around here. I'm not trusting you to carry anything of mine."});
+    out.push_back({modid + "_qa_t_deliv_p", "I have a wrapped parcel to deliver to you."});
+    out.push_back({modid + "_qa_t_deliv_r", "Ah, thank you for bringing that over. Let them know I received it safely."});
+    out.push_back({modid + "_qa_t_msg_p", "I've a message to pass along to you."});
+    out.push_back({modid + "_qa_t_msg_r", "I see. Thank you for bringing me word—tell them I understood."});
+    out.push_back({modid + "_qa_t_tab_p", "I'm here to settle a tavern tab on someone's behalf."});
+    out.push_back({modid + "_qa_t_tab_r", "Coin's coin—their tab is settled. You can tell them they're clear."});
+    out.push_back({modid + "_qa_t_col_p", "Someone says you owe them coin—I'm here to collect."});
+    out.push_back({modid + "_qa_t_col_r", "Fine, fine—take it and tell them we're square. I want no trouble."});
+    out.push_back({modid + "_qa_t_chk_p", "Someone sent me to check in and make sure you're alright."});
+    out.push_back({modid + "_qa_t_chk_r", "Still on my feet, as you can see. Tell them there's no need to fret."});
+    for (const QaNpc& q : qa_npcs) {
+        if (!q.greet_first.empty()) out.push_back({qa_line_key(modid, q.soul_name, "g0"), q.greet_first});
+        if (!q.greet_repeat.empty() && q.greet_repeat != q.greet_first) {
+            out.push_back({qa_line_key(modid, q.soul_name, "g1"), q.greet_repeat});
+        }
+        if (!q.about.empty()) out.push_back({qa_line_key(modid, q.soul_name, "about"), q.about});
+        if (q.favor.present) {
+            const QaFavor& f = q.favor;
+            auto add = [&](const char* fld, const std::string& txt) {
+                if (!txt.empty()) out.push_back({qa_line_key(modid, q.soul_name, fld), txt});
+            };
+            add("f_flat", f.flat_refusal_line);
+            add("f_cha", f.charisma_refusal);
+            add("f_byp", f.bypass_line);
+            add("f_pitch", f.refusal_pitch);
+            add("f_acc_p", f.accept_prompt);
+            add("f_acc_r", f.accept_reply);
+            add("f_dec_p", f.decline_prompt);
+            add("f_rem", f.reminder_line);
+            add("f_cmp_p", f.complete_prompt);
+            add("f_cmp_r", f.complete_reply);
+            add("f_diag_p", f.task_diag_prompt);
+            add("f_diag_y", f.task_diag_yes);
+            add("f_diag_n", f.task_diag_no);
+            add("t_msg", f.task_message);
+            for (std::size_t li = 0; li < f.letter_stages.size(); ++li) {
+                const std::string pfx = "wl" + std::to_string(li + 1) + "_";
+                add((pfx + "npc").c_str(), f.letter_stages[li].npc_line);
+                add((pfx + "lit").c_str(), f.letter_stages[li].lit_prompt);
+                add((pfx + "imp").c_str(), f.letter_stages[li].imp_prompt);
+                add((pfx + "dec_p").c_str(), f.letter_stages[li].dec_prompt);
+                add((pfx + "dec_s").c_str(), f.letter_stages[li].dec_spoken);
+            }
+        }
+        for (const QaPair& pr : q.pairs) {
+            const std::string sn = std::to_string(pr.slot);
+            out.push_back({qa_line_key(modid, q.soul_name, "q" + sn), pr.question});
+            out.push_back({qa_line_key(modid, q.soul_name, "a" + sn), pr.answer});
+        }
+        if (q.tip.present) {
+            out.push_back({qa_line_key(modid, q.soul_name, "tip_q"), q.tip.question});
+            out.push_back({qa_line_key(modid, q.soul_name, "tip_a"), q.tip.answer});
+            if (!q.tip.is_tipster && !q.tip.dir_prompt.empty() && !q.tip.dir_reply.empty()) {
+                out.push_back({qa_line_key(modid, q.soul_name, "tip_dp"), q.tip.dir_prompt});
+                out.push_back({qa_line_key(modid, q.soul_name, "tip_dr"), q.tip.dir_reply});
+            }
+        }
+        if (q.is_beggar && !q.favor.flat_refusal) {
+            auto add_drk = [&](const std::string& fld, const std::string& txt) {
+                if (!txt.empty()) out.push_back({qa_line_key(modid, q.soul_name, fld + "_drk"), txt});
+            };
+            add_drk("g0", q.greet_first);
+            if (!q.greet_repeat.empty() && q.greet_repeat != q.greet_first) add_drk("g1", q.greet_repeat);
+            add_drk("about", q.about);
+            if (q.favor.present) {
+                const QaFavor& f = q.favor;
+                add_drk("f_byp", f.bypass_line);
+                add_drk("f_pitch", f.refusal_pitch);
+                add_drk("f_acc_r", f.accept_reply);
+                add_drk("f_rem", f.reminder_line);
+                add_drk("f_cmp_r", f.complete_reply);
+                add_drk("f_diag_y", f.task_diag_yes);
+                add_drk("f_diag_n", f.task_diag_no);
+                for (std::size_t li = 0; li < f.letter_stages.size(); ++li) {
+                    add_drk("wl" + std::to_string(li + 1) + "_npc", f.letter_stages[li].npc_line);
+                }
+            }
+            for (const QaPair& pr : q.pairs) {
+                add_drk("a" + std::to_string(pr.slot), pr.answer);
+            }
+            if (q.tip.present) {
+                add_drk("tip_a", q.tip.answer);
+                if (!q.tip.is_tipster && !q.tip.dir_prompt.empty() && !q.tip.dir_reply.empty()) {
+                    add_drk("tip_dr", q.tip.dir_reply);
+                }
+            }
+        }
+    }
+    return out;
+}
 
 std::string face_variable(const std::string& modid) { return modid + "_face"; }
 
@@ -9181,7 +9900,8 @@ std::string emit_dialogue(const std::string& modid,
                           const std::string& name,
                           const std::string& role,
                           double beat_seconds,
-                          const std::vector<QuestBeat>& beats) {
+                          const std::vector<QuestBeat>& beats,
+                          const std::vector<QaNpc>& qa_npcs) {
     if (beat_seconds <= 0) throw std::runtime_error("a beat needs a length in seconds");
     require_identifier(role, "dialogue role");
 
@@ -9420,7 +10140,10 @@ std::string emit_dialogue(const std::string& modid,
     // both. Lua raises this global just before it asks for the session and lowers it
     // when the conversation ends, so between conversations nothing here can be entered
     // and a Talk prompt on one of these souls is always the game's own.
-    const std::string talking = "gvar('" + xml_escape(talk_var) + "')==1 AND ";
+    const std::string qa_var = qa_npc_variable(modid);
+    const std::string qa_met_var = qa_met_variable(modid);
+    const std::string talking =
+        "gvar('" + xml_escape(talk_var) + "')==1 AND gvar('" + xml_escape(qa_var) + "')==0 AND ";
 
     s += "\t\t\t\t<Decision Name=\"dec1\" Autoselect=\"true\">\r\n";
     s += "\t\t\t\t\t<Sequences>\r\n";
@@ -9506,6 +10229,700 @@ std::string emit_dialogue(const std::string& modid,
         s += "\t\t\t\t\t\t\t\t</Sequences>\r\n";
         s += "\t\t\t\t\t\t\t</Decision>\r\n";
         s += "\t\t\t\t\t\t</Sequence>\r\n";
+    }
+    if (!qa_npcs.empty()) {
+        std::string qa_bodies;
+        const std::string ask_about_key = xml_escape(modid + "_qa_ask_about");
+        const std::string ask_q_key = xml_escape(modid + "_qa_ask_q");
+        const std::string back_key = xml_escape(modid + "_qa_back");
+        const std::string acc_def_key = xml_escape(modid + "_qa_accept_def");
+        const std::string dec_def_key = xml_escape(modid + "_qa_decline_def");
+        const std::string cmp_def_key = xml_escape(modid + "_qa_complete_def");
+        const std::string leave_key = xml_escape(modid + "_qa_leave");
+        const std::string say_key = xml_escape(modid + "_qa_say");
+        const std::string app_var = xml_escape(app_alive_variable(modid));
+        const std::string state_var = xml_escape(qa_state_variable(modid));
+        const std::string target_var = xml_escape(qa_target_variable(modid));
+        const std::string msg_var = xml_escape(qa_msg_variable(modid));
+        const std::string drunk_var = xml_escape(qa_drunk_variable(modid));
+        const std::string role_esc = xml_escape(role);
+        std::map<std::string, std::vector<const QaNpc*>> msg_by_target;
+        for (const QaNpc& mq : qa_npcs) {
+            if (mq.favor.present && mq.favor.task_kind == "message" &&
+                !mq.favor.task_target_soul.empty() && !mq.favor.task_message.empty()) {
+                msg_by_target[mq.favor.task_target_soul].push_back(&mq);
+            }
+        }
+        for (std::size_t i = 0; i < qa_npcs.size(); ++i) {
+            const QaNpc& q = qa_npcs[i];
+            const std::string idx = std::to_string(q.id > 0 ? q.id : static_cast<int>(i + 1));
+            const bool has_drunk = (q.is_beggar && !q.favor.flat_refusal);
+            const std::string cond = "gvar('" + xml_escape(talk_var) + "')==1 AND gvar('" +
+                                     xml_escape(qa_var) + "')==" + idx +
+                                     (has_drunk ? (" AND gvar('" + drunk_var + "')==0") : "");
+            const std::string g0_key = xml_escape(qa_line_key(modid, q.soul_name, "g0"));
+            const std::string g1_key = xml_escape(qa_line_key(
+                modid, q.soul_name,
+                (!q.greet_repeat.empty() && q.greet_repeat != q.greet_first) ? "g1" : "g0"));
+            const std::string g1_text =
+                (!q.greet_repeat.empty() && q.greet_repeat != q.greet_first) ? q.greet_repeat
+                                                                             : q.greet_first;
+
+            std::string npc_xml;
+            if (q.is_beggar && !q.favor.flat_refusal) {
+                const std::string thxk = xml_escape(modid + "_qa_beggar_thanks_r");
+                const std::string soul_lua_thx = xml_escape(lua_escape(q.soul_name));
+                const std::string thx_dest = (!q.pairs.empty() || q.tip.present) ? ("qa_qmenu_" + idx) : ("qa_menu_" + idx);
+                npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + cond + " AND gvar('" + state_var +
+                           "')==8\" EndType=\"GoTo\" GoToDecision=\"" + thx_dest + "\" Name=\"qa_alms_thx_" + idx +
+                           "\" ExitScript=\"Moonshine.QaAlmsThanksDone('" + soul_lua_thx + "')\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t<Elements>\r\n";
+                npc_xml += talk_response(8, role_esc, thxk,
+                                         "God bless you, kind sir! That's a true mercy—ask me whatever you wish.");
+                npc_xml += "\t\t\t\t\t\t\t</Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+            }
+            const std::string not_thx = (q.is_beggar && !q.favor.flat_refusal)
+                                            ? (" AND gvar('" + state_var + "')!=8")
+                                            : "";
+            npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + cond + " AND gvar('" +
+                       xml_escape(qa_met_var) + "')==0" + not_thx + "\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" +
+                       idx + "\" Name=\"qa_g0_" + idx + "\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t<Elements>\r\n";
+            npc_xml += talk_response(8, role_esc, g0_key, q.greet_first);
+            npc_xml += "\t\t\t\t\t\t\t</Elements>\r\n";
+            npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+
+            npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + cond + " AND gvar('" +
+                       xml_escape(qa_met_var) + "')==1" + not_thx + "\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" +
+                       idx + "\" Name=\"qa_g1_" + idx + "\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t<Elements>\r\n";
+            npc_xml += talk_response(8, role_esc, g1_key, g1_text);
+            npc_xml += "\t\t\t\t\t\t\t</Elements>\r\n";
+            npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+
+            // Returned from Tier 2 freeform via "(Go back)": jump straight to the Tier 1
+            // menu without replaying a greeting.
+            npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + cond + " AND gvar('" +
+                       xml_escape(qa_met_var) + "')==2" + not_thx + "\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" +
+                       idx + "\" Name=\"qa_res_" + idx + "\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+            npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+
+            npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"qa_mhold_" +
+                       idx + "\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t<Decision Name=\"qa_menu_" + idx + "\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
+            {
+                const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::pair<const char*, const char*> tgt_rows[5] = {
+                    {"deliv", "I have a wrapped parcel to deliver to you."},
+                    {"msg", "I've a message to pass along to you."},
+                    {"tab", "I'm here to settle a tavern tab on someone's behalf."},
+                    {"col", "Someone says you owe them coin—I'm here to collect."},
+                    {"chk", "Someone sent me to check in and make sure you're alright."},
+                };
+                const char* tgt_replies[5] = {
+                    "Ah, thank you for bringing that over. Let them know I received it safely.",
+                    "I see. Thank you for bringing me word—tell them I understood.",
+                    "Coin's coin—their tab is settled. You can tell them they're clear.",
+                    "Fine, fine—take it and tell them we're square. I want no trouble.",
+                    "Still on my feet, as you can see. Tell them there's no need to fret.",
+                };
+                for (int ti = 0; ti < 5; ++ti) {
+                    const std::string pk = xml_escape(modid + "_qa_t_" + tgt_rows[ti].first + "_p");
+                    const std::string rk = xml_escape(modid + "_qa_t_" + tgt_rows[ti].first + "_r");
+                    std::string tcond = "gvar('" + target_var + "')==" + std::to_string(ti + 1);
+                    if (ti == 1) tcond += " AND gvar('" + msg_var + "')==0";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"" + tcond +
+                               "\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_tgt_" + std::to_string(ti + 1) + "_" + idx +
+                               "\" ExitScript=\"Moonshine.QaTargetHandover('" + soul_lua + "')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + pk + "\" Text=\"" +
+                               xml_escape(tgt_rows[ti].second) + "\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", pk, tgt_rows[ti].second);
+                    npc_xml += talk_response(11, role_esc, rk, tgt_replies[ti]);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                auto mit = msg_by_target.find(q.soul_name);
+                if (mit != msg_by_target.end()) {
+                    const std::string rk = xml_escape(modid + "_qa_t_msg_r");
+                    for (const QaNpc* mq : mit->second) {
+                        const std::string gidx = std::to_string(mq->id);
+                        const std::string mk = xml_escape(qa_line_key(modid, mq->soul_name, "t_msg"));
+                        npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + target_var +
+                                   "')==2 AND gvar('" + msg_var + "')==" + gidx +
+                                   "\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                                   "\" Name=\"qa_tmsg_" + gidx + "_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaTargetHandover('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + mk + "\" Text=\"" +
+                                   xml_escape(mq->favor.task_message) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(11, "HENRY", mk, mq->favor.task_message);
+                        npc_xml += talk_response(11, role_esc, rk, tgt_replies[1]);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                }
+            }
+            if (q.favor.present || !q.pairs.empty()) {
+                const QaFavor& f = q.favor;
+                const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::string qmenu = "qa_qmenu_" + idx;
+                if (f.present && f.flat_refusal && !f.flat_refusal_line.empty()) {
+                    const std::string fk = xml_escape(qa_line_key(modid, q.soul_name, "f_flat"));
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==0\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_flat_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += talk_response(11, role_esc, fk, f.flat_refusal_line);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (f.present && f.min_charisma > 0 && !f.charisma_refusal.empty()) {
+                    const std::string ck = xml_escape(qa_line_key(modid, q.soul_name, "f_cha"));
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==1\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_cha_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += talk_response(11, role_esc, ck, f.charisma_refusal);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (f.present && !f.flat_refusal && f.task_kind == "deliver") {
+                    const std::string rrk = xml_escape(modid + "_qa_rep_refusal");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==7\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_rep_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += talk_response(11, role_esc, rrk,
+                                             "I've heard about your doings around here. I'm not trusting you to carry anything of mine.");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (f.present && !f.flat_refusal && !f.refusal_pitch.empty()) {
+                    const std::string pk = xml_escape(qa_line_key(modid, q.soul_name, "f_pitch"));
+                    const std::string dec_k = f.decline_prompt.empty()
+                                                  ? dec_def_key
+                                                  : xml_escape(qa_line_key(modid, q.soul_name, "f_dec_p"));
+                    const std::string dec_t = f.decline_prompt.empty() ? "Not right now." : f.decline_prompt;
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==2\" EndType=\"Decision\" Name=\"qa_pitch_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += talk_response(11, role_esc, pk, f.refusal_pitch);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Decision Name=\"qa_fdec_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                    if (f.task_kind == "diagnose" && !f.task_diag_prompt.empty()) {
+                        const std::string sk = f.task_skill.empty() ? "scholarship" : xml_escape(f.task_skill);
+                        const std::string df = f.task_difficulty.empty() ? "Medium" : xml_escape(f.task_difficulty);
+                        const std::string dpk = xml_escape(qa_line_key(modid, q.soul_name, "f_diag_p"));
+                        const std::string dyk = xml_escape(qa_line_key(modid, q.soul_name, "f_diag_y"));
+                        const std::string dnk = xml_escape(qa_line_key(modid, q.soul_name, "f_diag_n"));
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"Decision\" SkillCheckType=\"" + sk +
+                                   "\" Type=\"Skillcheck\" SkillCheck=\"" + df + "\" Name=\"qa_diag_" + idx + "\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dpk + "\" Text=\"" +
+                                   xml_escape(f.task_diag_prompt) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(14, "HENRY", dpk, f.task_diag_prompt);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Decision Name=\"qa_diag_res_" + idx +
+                                   "\" Priority=\"General\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<Sequence SkillcheckCondition=\"Success\" "
+                                   "EndType=\"GoTo\" GoToDecision=\"" +
+                                   qmenu + "\" Name=\"qa_diag_ok_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaFavorDone('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(17, role_esc, dyk, f.task_diag_yes);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<Sequence SkillcheckCondition=\"Fail\" "
+                                   "EndType=\"GoTo\" GoToDecision=\"qa_menu_" +
+                                   idx + "\" Name=\"qa_diag_no_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaFavorAccept('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(17, role_esc, dnk, f.task_diag_no);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Decision>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    } else if (f.task_kind == "write_letter" && f.letter_stages.size() == 3) {
+                        const std::string acc_k = f.accept_prompt.empty()
+                                                      ? acc_def_key
+                                                      : xml_escape(qa_line_key(modid, q.soul_name, "f_acc_p"));
+                        const std::string acc_t = f.accept_prompt.empty() ? "I can write the letter for you." : f.accept_prompt;
+                        const std::string wl1_nk = xml_escape(qa_line_key(modid, q.soul_name, "wl1_npc"));
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_wl1_" + idx +
+                                   "\" Name=\"qa_acc_" + idx + "\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + acc_k + "\" Text=\"" +
+                                   xml_escape(acc_t) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(14, "HENRY", acc_k, acc_t);
+                        npc_xml += talk_response(14, role_esc, wl1_nk, f.letter_stages[0].npc_line);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    } else {
+                        const std::string acc_k = f.accept_prompt.empty()
+                                                      ? acc_def_key
+                                                      : xml_escape(qa_line_key(modid, q.soul_name, "f_acc_p"));
+                        const std::string acc_t = f.accept_prompt.empty() ? "Very well, I'll do it." : f.accept_prompt;
+                        const bool instant = (f.task_kind == "loan" || f.task_kind == "write_letter");
+                        const std::string acc_cond =
+                            (f.task_kind == "loan" && f.task_groschen > 0)
+                                ? (" EntryCondition=\"GetActorMoney()[0] &gt;= " + std::to_string(f.task_groschen) +
+                                   "\"")
+                                : "";
+                        const std::string acc_dest = instant ? qmenu : ("qa_menu_" + idx);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence" + acc_cond +
+                                   " EndType=\"GoTo\" GoToDecision=\"" + acc_dest + "\" Name=\"qa_acc_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaFavorAccept('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + acc_k + "\" Text=\"" +
+                                   xml_escape(acc_t) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(14, "HENRY", acc_k, acc_t);
+                        if (!f.accept_reply.empty()) {
+                            const std::string ark = xml_escape(qa_line_key(modid, q.soul_name, "f_acc_r"));
+                            npc_xml += talk_response(14, role_esc, ark, f.accept_reply);
+                        }
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                    if (q.is_beggar) {
+                        const std::string alms_k = xml_escape(modid + "_qa_alms_p");
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_alms_menu_" +
+                                   idx + "\" Name=\"qa_alms_" + idx + "\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + alms_k +
+                                   "\" Text=\"I'd like to give you something.\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(14, "HENRY", alms_k, "I'd like to give you something.");
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_dec_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dec_k + "\" Text=\"" +
+                               xml_escape(dec_t) + "\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(14, "HENRY", dec_k, dec_t);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Decision>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (f.present && !f.flat_refusal && !f.reminder_line.empty()) {
+                    const std::string rk = xml_escape(qa_line_key(modid, q.soul_name, "f_rem"));
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==3\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_rem_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += talk_response(11, role_esc, rk, f.reminder_line);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (q.is_beggar && f.present && !f.flat_refusal) {
+                    const std::string alms_k = xml_escape(modid + "_qa_alms_p");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==3\" EndType=\"EndDialogue\" Name=\"qa_alms_act_" + idx +
+                               "\" ExitScript=\"Moonshine.QaBeggarTransfer('" + soul_lua + "')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + alms_k +
+                               "\" Text=\"Here, take some food or coin.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", alms_k, "Here, take some food or coin.");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (f.present && !f.flat_refusal && !q.pairs.empty()) {
+                    const std::string cpk = f.complete_prompt.empty()
+                                                ? cmp_def_key
+                                                : xml_escape(qa_line_key(modid, q.soul_name, "f_cmp_p"));
+                    const std::string cpt = f.complete_prompt.empty() ? "I've done what you asked." : f.complete_prompt;
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==4\" EndType=\"GoTo\" GoToDecision=\"" + qmenu + "\" Name=\"qa_cmp_" + idx +
+                               "\" ExitScript=\"Moonshine.QaFavorComplete('" + soul_lua + "')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + cpk + "\" Text=\"" +
+                               xml_escape(cpt) + "\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", cpk, cpt);
+                    if (!f.complete_reply.empty()) {
+                        const std::string crk = xml_escape(qa_line_key(modid, q.soul_name, "f_cmp_r"));
+                        npc_xml += talk_response(11, role_esc, crk, f.complete_reply);
+                    }
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (!q.pairs.empty() && !f.flat_refusal) {
+                    if (f.present && !f.bypass_line.empty()) {
+                        const std::string bk = xml_escape(qa_line_key(modid, q.soul_name, "f_byp"));
+                        npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                                   "')==6\" EndType=\"GoTo\" GoToDecision=\"" + qmenu + "\" Name=\"qa_byp_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaFavorBypass('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                                   "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                        npc_xml += talk_response(11, role_esc, bk, f.bypass_line);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + state_var +
+                               "')==5\" EndType=\"GoTo\" GoToDecision=\"" + qmenu + "\" Name=\"qa_open_" + idx +
+                               "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_q_key +
+                               "\" Text=\"I'd like to ask you a question.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", ask_q_key, "I'd like to ask you a question.");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (q.is_beggar && !f.flat_refusal) {
+                    const std::string alms_k = xml_escape(modid + "_qa_alms_p");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_alms_menu_" + idx +
+                               "\" Name=\"qa_alms_top_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + alms_k +
+                               "\" Text=\"I'd like to give you something.\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", alms_k, "I'd like to give you something.");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+            }
+            if (!q.about.empty()) {
+                const std::string ab_key = xml_escape(qa_line_key(modid, q.soul_name, "about"));
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_menu_" +
+                           idx + "\" Name=\"qa_about_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_about_key +
+                           "\" Text=\"Tell me about yourself.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                npc_xml += talk_response(11, "HENRY", ask_about_key, "Tell me about yourself.");
+                npc_xml += talk_response(11, role_esc, ab_key, q.about);
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+            }
+            npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
+                       "')==1\" EndType=\"GoTo\" GoToDecision=\"dec1\" Name=\"qa_say_" + idx +
+                       "\" ExitScript=\"Moonshine.QaEnterFreeform()\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + say_key +
+                       "\" Text=\"(Say something else)\" />\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"EndDialogue\" Name=\"qa_leave_" + idx +
+                       "\" ExitScript=\"Moonshine.QaEnd()\">\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + leave_key +
+                       "\" Text=\"I'll be on my way.\" />\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+            npc_xml += "\t\t\t\t\t\t\t\t</Sequences>\r\n";
+            npc_xml += "\t\t\t\t\t\t\t</Decision>\r\n";
+            npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+
+            if (!q.pairs.empty() && !q.favor.flat_refusal) {
+                const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::string qmenu = "qa_qmenu_" + idx;
+                npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"qa_qhold_" +
+                           idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t<Decision Name=\"" + qmenu + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                for (const QaPair& pr : q.pairs) {
+                    const std::string sn = std::to_string(pr.slot);
+                    const std::string qk = xml_escape(qa_line_key(modid, q.soul_name, "q" + sn));
+                    const std::string ak = xml_escape(qa_line_key(modid, q.soul_name, "a" + sn));
+                    const std::string sv = xml_escape(qa_slot_variable(modid, pr.slot));
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + sv +
+                               "')==1\" EndType=\"GoTo\" GoToDecision=\"" + qmenu + "\" Name=\"qa_p" + sn + "_" + idx +
+                               "\" ExitScript=\"Moonshine.QaPairAsked('" + soul_lua + "', " + sn + ")\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + qk + "\" Text=\"" +
+                               xml_escape(pr.question) + "\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", qk, pr.question);
+                    npc_xml += talk_response(11, role_esc, ak, pr.answer);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                if (q.tip.present) {
+                    const std::string tqk = xml_escape(qa_line_key(modid, q.soul_name, "tip_q"));
+                    const std::string tak = xml_escape(qa_line_key(modid, q.soul_name, "tip_a"));
+                    const std::string tv = xml_escape(qa_tip_variable(modid));
+                    const bool has_dir = !q.tip.is_tipster && !q.tip.ref_soul.empty() &&
+                                         !q.tip.dir_prompt.empty() && !q.tip.dir_reply.empty();
+                    if (has_dir) {
+                        const std::string dpk = xml_escape(qa_line_key(modid, q.soul_name, "tip_dp"));
+                        const std::string drk = xml_escape(qa_line_key(modid, q.soul_name, "tip_dr"));
+                        const std::string nodir_k = xml_escape(modid + "_qa_tip_nodir");
+                        npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + tv +
+                                   "')==1\" EndType=\"Decision\" Name=\"qa_tip_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaTipAsked('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + tqk + "\" Text=\"" +
+                                   xml_escape(q.tip.question) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(11, "HENRY", tqk, q.tip.question);
+                        npc_xml += talk_response(11, role_esc, tak, q.tip.answer);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Decision Name=\"qa_tipdir_" + idx + "\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"" + qmenu +
+                                   "\" Name=\"qa_tipdir_y_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaTipDirections('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dpk + "\" Text=\"" +
+                                   xml_escape(q.tip.dir_prompt) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(14, "HENRY", dpk, q.tip.dir_prompt);
+                        npc_xml += talk_response(14, role_esc, drk, q.tip.dir_reply);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"" + qmenu +
+                                   "\" Name=\"qa_tipdir_n_" + idx + "\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + nodir_k +
+                                   "\" Text=\"Thanks, I'll keep an eye out for them.\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Decision>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    } else {
+                        npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + tv +
+                                   "')==1\" EndType=\"GoTo\" GoToDecision=\"" + qmenu + "\" Name=\"qa_tip_" + idx +
+                                   "\" ExitScript=\"Moonshine.QaTipAsked('" + soul_lua + "')\">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + tqk + "\" Text=\"" +
+                                   xml_escape(q.tip.question) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(11, "HENRY", tqk, q.tip.question);
+                        npc_xml += talk_response(11, role_esc, tak, q.tip.answer);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                }
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                           "\" Name=\"qa_qback_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + back_key +
+                           "\" Text=\"Let's talk of something else.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t</Decision>\r\n";
+                npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+            }
+            if (q.is_beggar && !q.favor.flat_refusal) {
+                const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::string dest_after = (!q.pairs.empty() || q.tip.present) ? ("qa_qmenu_" + idx) : ("qa_menu_" + idx);
+                const std::string k_coin = xml_escape(modid + "_qa_alms_coin");
+                const std::string k_c1 = xml_escape(modid + "_qa_alms_c1");
+                const std::string k_c1s = xml_escape(modid + "_qa_alms_c1_s");
+                const std::string k_c5 = xml_escape(modid + "_qa_alms_c5");
+                const std::string k_c5s = xml_escape(modid + "_qa_alms_c5_s");
+                const std::string k_c10 = xml_escape(modid + "_qa_alms_c10");
+                const std::string k_c10s = xml_escape(modid + "_qa_alms_c10_s");
+                const std::string k_food = xml_escape(modid + "_qa_alms_food");
+                const std::string k_foods = xml_escape(modid + "_qa_alms_food_s");
+                const std::string k_drink = xml_escape(modid + "_qa_alms_drink");
+                const std::string k_drinks = xml_escape(modid + "_qa_alms_drink_s");
+                const std::string k_cloth = xml_escape(modid + "_qa_alms_cloth");
+                const std::string k_cloths = xml_escape(modid + "_qa_alms_cloth_s");
+                const std::string k_back = xml_escape(modid + "_qa_alms_back");
+                const std::string k_thx = xml_escape(modid + "_qa_beggar_thanks_r");
+                const std::string thx_txt = "God bless you, kind sir! That's a true mercy—ask me whatever you wish.";
+                npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"qa_almshold_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t<Decision Name=\"qa_alms_menu_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                // 1. Coin (sub-menu: 1, 5, 10 Groschen, I've changed my mind)
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"Decision\" Name=\"qa_alms_coin_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_coin + "\" Text=\"Coin.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Decision Name=\"qa_alms_cdec_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                struct CoinOpt { int amt; std::string pk; std::string pt; std::string sk; std::string st; };
+                const CoinOpt copts[3] = {
+                    {1, k_c1, "Give 1 Groschen.", k_c1s, "Here's a groschen for you."},
+                    {5, k_c5, "Give 5 Groschen.", k_c5s, "Here's five groschen for you."},
+                    {10, k_c10, "Give 10 Groschen.", k_c10s, "Here's ten groschen—buy yourself a proper meal."},
+                };
+                for (const CoinOpt& co : copts) {
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"GetActorMoney()[0] &gt;= " +
+                               std::to_string(co.amt) + "\" EndType=\"GoTo\" GoToDecision=\"" + dest_after +
+                               "\" Name=\"qa_alms_c" + std::to_string(co.amt) + "_" + idx +
+                               "\" ExitScript=\"Moonshine.QaBeggarGiveCoin('" + soul_lua + "', " +
+                               std::to_string(co.amt) + ")\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + co.pk + "\" Text=\"" +
+                               xml_escape(co.pt) + "\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(14, "HENRY", co.sk, co.st);
+                    npc_xml += talk_response(14, role_esc, k_thx, thx_txt);
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_alms_menu_" + idx +
+                           "\" Name=\"qa_alms_cback_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_back +
+                           "\" Text=\"I've changed my mind.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t</Decision>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                // 2. Food
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"EndDialogue\" Name=\"qa_alms_food_" + idx +
+                           "\" ExitScript=\"Moonshine.QaBeggarTransfer('" + soul_lua + "', 'food')\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_food + "\" Text=\"Food.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                npc_xml += talk_response(11, "HENRY", k_foods, "Here, take something to eat.");
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                // 3. Drink
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"EndDialogue\" Name=\"qa_alms_drink_" + idx +
+                           "\" ExitScript=\"Moonshine.QaBeggarTransfer('" + soul_lua + "', 'drink')\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_drink + "\" Text=\"Drink.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                npc_xml += talk_response(11, "HENRY", k_drinks, "Here, have something to drink.");
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                // 4. Clothing
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"EndDialogue\" Name=\"qa_alms_cloth_" + idx +
+                           "\" ExitScript=\"Moonshine.QaBeggarTransfer('" + soul_lua + "', 'clothes')\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_cloth + "\" Text=\"Clothing.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                npc_xml += talk_response(11, "HENRY", k_cloths, "Here, take some clothes to keep warm.");
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                // 5. I've changed my mind
+                npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                           "\" Name=\"qa_alms_back_" + idx + "\">\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + k_back +
+                           "\" Text=\"I've changed my mind.\" />\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements><Response Role=\"HENRY\" /></Elements>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                npc_xml += "\t\t\t\t\t\t\t</Decision>\r\n";
+                npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+            }
+            if (q.favor.present && !q.favor.flat_refusal && q.favor.task_kind == "write_letter" &&
+                q.favor.letter_stages.size() == 3) {
+                const QaFavor& f = q.favor;
+                const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::string qmenu = "qa_qmenu_" + idx;
+                const std::string cmp_rk = f.complete_reply.empty()
+                                               ? xml_escape(qa_line_key(modid, q.soul_name, "f_acc_r"))
+                                               : xml_escape(qa_line_key(modid, q.soul_name, "f_cmp_r"));
+                const std::string cmp_rt = f.complete_reply.empty()
+                                               ? (f.accept_reply.empty() ? "Thank you kindly—that's a weight off my mind."
+                                                                         : f.accept_reply)
+                                               : f.complete_reply;
+                for (std::size_t si = 0; si < 3; ++si) {
+                    const std::string sn = std::to_string(si + 1);
+                    const std::string pfx = "wl" + sn + "_";
+                    const auto& st = f.letter_stages[si];
+                    const bool last = (si == 2);
+                    const std::string next_dec = last ? qmenu : ("qa_wl" + std::to_string(si + 2) + "_" + idx);
+                    const std::string next_nk = last ? cmp_rk
+                                                     : xml_escape(qa_line_key(modid, q.soul_name,
+                                                                              "wl" + std::to_string(si + 2) + "_npc"));
+                    const std::string next_nt = last ? cmp_rt : f.letter_stages[si + 1].npc_line;
+                    npc_xml += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"qa_wl" + sn +
+                               "hold_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t<Decision Name=\"qa_wl" + sn + "_" + idx + "\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
+                    struct WlOpt {
+                        const char* tag;
+                        std::string pk;
+                        std::string pt;
+                        std::string sk;
+                        std::string st;
+                    };
+                    const WlOpt opts[3] = {
+                        {"lit", xml_escape(qa_line_key(modid, q.soul_name, pfx + "lit")), st.lit_prompt,
+                         xml_escape(qa_line_key(modid, q.soul_name, pfx + "lit")), st.lit_prompt},
+                        {"imp", xml_escape(qa_line_key(modid, q.soul_name, pfx + "imp")), st.imp_prompt,
+                         xml_escape(qa_line_key(modid, q.soul_name, pfx + "imp")), st.imp_prompt},
+                        {"dec", xml_escape(qa_line_key(modid, q.soul_name, pfx + "dec_p")), st.dec_prompt,
+                         xml_escape(qa_line_key(modid, q.soul_name, pfx + "dec_s")), st.dec_spoken},
+                    };
+                    for (const WlOpt& o : opts) {
+                        const std::string exit_attr =
+                            last ? (" ExitScript=\"Moonshine.QaWriteLetterDone('" + soul_lua + "', '" + o.tag + "')\"")
+                                 : "";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"GoTo\" GoToDecision=\"" + next_dec +
+                                   "\" Name=\"qa_wl" + sn + "_" + o.tag + "_" + idx + "\"" + exit_attr + ">\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + o.pk + "\" Text=\"" +
+                                   xml_escape(o.pt) + "\" />\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                        npc_xml += talk_response(11, "HENRY", o.sk, o.st);
+                        npc_xml += talk_response(11, role_esc, next_nk, next_nt);
+                        npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                        npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    }
+                    npc_xml += "\t\t\t\t\t\t\t\t</Sequences>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t</Decision>\r\n";
+                    npc_xml += "\t\t\t\t\t\t</Sequence>\r\n";
+                }
+            }
+
+            const std::string npc_gender = q.gender == "female" ? "female" : "male";
+            s += voiced_sequences(npc_xml, npc_gender, q.soul_name, qa_bodies);
+            if (has_drunk) {
+                // Emit a mirrored drunken-inflection branch for this beggar gated on gvar(qa_drunk)==1.
+                std::string drk_xml = npc_xml;
+                auto replace_all = [](std::string& str, const std::string& from, const std::string& to) {
+                    std::size_t pos = 0;
+                    while ((pos = str.find(from, pos)) != std::string::npos) {
+                        str.replace(pos, from.size(), to);
+                        pos += to.size();
+                    }
+                };
+                replace_all(drk_xml, "Name=\"qa_", "Name=\"qad_");
+                replace_all(drk_xml, "GoToDecision=\"qa_", "GoToDecision=\"qad_");
+                replace_all(drk_xml, "gvar('" + drunk_var + "')==0", "gvar('" + drunk_var + "')==1");
+                // Append _drk to every NPC-spoken StringName for this beggar (and beggar thanks).
+                const std::string npc_pfx = "StringName=\"" + xml_escape(modid + "_qa_" + q.soul_name + "_");
+                const std::string resp_tag = "<Response Role=\"" + role_esc + "\"";
+                std::size_t rpos = 0;
+                while ((rpos = drk_xml.find(resp_tag, rpos)) != std::string::npos) {
+                    const std::size_t rend = drk_xml.find("</Response>", rpos);
+                    if (rend == std::string::npos) break;
+                    const std::string thx_from = "StringName=\"" + xml_escape(modid + "_qa_beggar_thanks_r") + "\"";
+                    const std::string thx_to = "StringName=\"" + xml_escape(modid + "_qa_beggar_thanks_r_drk") + "\"";
+                    const std::size_t tpos = drk_xml.find(thx_from, rpos);
+                    if (tpos != std::string::npos && tpos < rend) {
+                        drk_xml.replace(tpos, thx_from.size(), thx_to);
+                        rpos = rend + (thx_to.size() - thx_from.size());
+                        continue;
+                    }
+                    const std::size_t spos = drk_xml.find(npc_pfx, rpos);
+                    if (spos != std::string::npos && spos < rend) {
+                        const std::size_t qend = drk_xml.find('"', spos + 12);
+                        if (qend != std::string::npos && qend < rend) {
+                            drk_xml.insert(qend, "_drk");
+                            rpos = rend + 4;
+                            continue;
+                        }
+                    }
+                    rpos = rend + 11;
+                }
+                s += voiced_sequences(drk_xml, npc_gender, q.soul_name, qa_bodies);
+            }
+        }
+        if (!qa_bodies.empty()) {
+            s += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"__voiced\">"
+                 "<Decision Name=\"__voiced_dec\" Autoselect=\"true\"><Sequences>\r\n" +
+                 qa_bodies + "</Sequences></Decision></Sequence>\r\n";
+        }
     }
     s += "\t\t\t\t\t</Sequences>\r\n";
     s += "\t\t\t\t</Decision>\r\n";
@@ -10587,6 +12004,9 @@ std::string state_lua(const std::string& g) {
     // a reading, not a step.
     s += "\t\t" + g + ".travelLast = nil\n";
     s += "\t\t" + g + ".travelGraceAt = nil\n";
+    s += "\t\t" + g + ".hailBusyUntil = 0\n";
+    s += "\t\t" + g + ".hailSpeaker = nil\n";
+    s += "\t\t" + g + ".stallHailed = {}\n";
     // A Talk's caption of ours is the last world's too; the new world's HUD is its own.
     s += "\t\t" + g + ".talkCaption = false\n";
     s += "\t\t" + g + ".voicedTalk = false\n";
@@ -12184,7 +13604,8 @@ std::string emit_conversation_lua(const std::string& modid,
                                   const std::vector<Quest>& quests,
                                   const std::vector<LocateSoul>& locate_souls,
                                   const std::vector<GuardSoul>& guards,
-                                  const std::vector<std::string>& story_souls) {
+                                  const std::vector<std::string>& story_souls,
+                                  const std::vector<QaNpc>& qa_npcs) {
     if (inboxes.empty()) throw std::runtime_error("nowhere to read a turn's words from");
     if (screen.mode != "draw" && screen.mode != "info" && screen.mode != "caption") {
         throw std::runtime_error(
@@ -12283,6 +13704,28 @@ std::string emit_conversation_lua(const std::string& modid,
         if (p.beggar) s += "[\"" + lua_escape(p.soul_name) + "\"]=\"" + lua_escape(thanks_class(p)) + "\",\n";
     }
     s += "}\n";
+    // Prototype: Kuttenberg outdoor stall holders (53 NPCs x 4 variations).
+    s += g + ".stallHails = {\n";
+    for (std::size_t si = 0; si < kKuttenbergStallHails.size(); ++si) {
+        const auto& st = kKuttenbergStallHails[si];
+        s += "{soul=\"" + lua_escape(st.soul_name) + "\",voice=\"" + lua_escape(st.gender) + "\",lines={";
+        for (std::size_t v = 0; v < st.lines.size(); ++v) {
+            if (v > 0) s += ",";
+            s += "\"" + lua_escape(st.lines[v]) + "\"";
+        }
+        s += "},tokens={";
+        for (std::size_t v = 0; v < st.lines.size(); ++v) {
+            if (v > 0) s += ",";
+            s += "\"" + lua_escape(stall_hail_class(si, v)) + "\"";
+        }
+        s += "},keys={";
+        for (std::size_t v = 0; v < st.lines.size(); ++v) {
+            if (v > 0) s += ",";
+            s += "\"" + lua_escape(stall_hail_key(modid, st.soul_name, v)) + "\"";
+        }
+        s += "}},\n";
+    }
+    s += "}\n";
     s += g + ".npcName = \"\"\n";
     s += "\n";
     s += g + ".hint = \"@" + lua_escape(conversation_hint_key(modid)) + "\"\n";
@@ -12305,6 +13748,94 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "-- come round again. Setting it is how a session is held open, and clearing it\n";
     s += "-- is how we are let out.\n";
     s += g + ".talkVar = \"" + lua_escape(talking_variable(modid)) + "\"\n";
+    s += g + ".qaNpcVar = \"" + lua_escape(qa_npc_variable(modid)) + "\"\n";
+    s += g + ".qaMetVar = \"" + lua_escape(qa_met_variable(modid)) + "\"\n";
+    s += g + ".qaStateVar = \"" + lua_escape(qa_state_variable(modid)) + "\"\n";
+    s += g + ".qaTargetVar = \"" + lua_escape(qa_target_variable(modid)) + "\"\n";
+    s += g + ".qaMsgVar = \"" + lua_escape(qa_msg_variable(modid)) + "\"\n";
+    s += g + ".qaTipVar = \"" + lua_escape(qa_tip_variable(modid)) + "\"\n";
+    s += g + ".qaDrunkVar = \"" + lua_escape(qa_drunk_variable(modid)) + "\"\n";
+    s += g + ".qaParcelClass = \"" + std::string(kQaParcelClass) + "\"\n";
+    s += g + ".qaFavorClearClass = \"" + std::string(kQaFavorClearClass) + "\"\n";
+    s += g + ".qaActClass = {\n";
+    s += "\topen = \"" + std::string(kQaActOpenClass) + "\",\n";
+    s += "\tready = \"" + std::string(kQaActReadyClass) + "\",\n";
+    s += "\tdone = \"" + std::string(kQaActDoneClass) + "\",\n";
+    s += "\tfail = \"" + std::string(kQaActFailClass) + "\",\n";
+    s += "}\n";
+    s += g + ".qaPulseQueue = {}\n";
+    s += g + ".qaPulseBusy = false\n";
+    s += g + ".qaSlotVars = { \"" + lua_escape(qa_slot_variable(modid, 1)) + "\", \"" +
+         lua_escape(qa_slot_variable(modid, 2)) + "\", \"" + lua_escape(qa_slot_variable(modid, 3)) + "\", \"" +
+         lua_escape(qa_slot_variable(modid, 4)) + "\" }\n";
+    s += g + ".qaRepThreshold = 75\n";
+    s += g + ".qaDeliverRepMin = 50\n";
+    s += g + ".qaDeadlineHours = 72\n";
+    s += g + ".qaItemPrice = {\n";
+    s += "\t[\"c707733a-c0a7-4f02-b684-9392b0b15b83\"] = 50.0,\n";   // repairKit_weaponSmall
+    s += "\t[\"9f7a0c0a-6458-4622-9cc5-2f4dd4898b50\"] = 30.0,\n";   // repairKit_tailorsSmall
+    s += "\t[\"85310d06-2845-46ee-be8f-295503b35035\"] = 40.0,\n";   // repairKit_cobblersSmall
+    s += "\t[\"167eb312-0e9d-4c2f-8ce3-56c32f5a84cb\"] = 57.0,\n";   // repairKit_armourSmall
+    s += "\t[\"8d76f58e-a521-4205-a7e8-9ac077eee5f0\"] = 12.0,\n";   // player_lockpick
+    s += "\t[\"7259b9bc-dfae-487e-a8bb-c1f500894e0c\"] = 0.2,\n";    // herb_chamomile
+    s += "\t[\"bf7b7c2a-017b-4c7b-b9aa-0c4e29ce5913\"] = 0.4,\n";    // herb_marigold
+    s += "\t[\"27b8a61f-36e4-4101-9be5-1b814d43bd8f\"] = 0.3,\n";    // herb_valerian
+    s += "\t[\"7da04bba-0564-42da-bcf1-9a2fc5faf025\"] = 0.8,\n";    // herb_mint
+    s += "\t[\"0290b689-c01c-480f-b121-bed71ad1f5e0\"] = 0.4,\n";    // herb_eyewort
+    s += "\t[\"05bef17b-ddeb-426d-aa53-52ff6d4f521e\"] = 0.3,\n";    // herb_poppy
+    s += "\t[\"4d9e61aa-3f90-4e5d-b836-f9e158196438\"] = 1.8,\n";    // herb_wormwood
+    s += "\t[\"5e9b4fa1-aafa-4352-b5d6-58df2c263caa\"] = 0.1,\n";    // herb_urticaria
+    s += "\t[\"9b771c16-c0b1-438c-aeda-8c4d3ce28465\"] = 0.6,\n";    // herb_hypericum
+    s += "}\n";
+    s += g + ".qaActive = false\n";
+    s += g + ".qaNpcs = {\n";
+    for (std::size_t i = 0; i < qa_npcs.size(); ++i) {
+        const int id = qa_npcs[i].id > 0 ? qa_npcs[i].id : static_cast<int>(i + 1);
+        s += "\t[\"" + lua_escape(qa_npcs[i].soul_name) + "\"] = " + std::to_string(id) + ",\n";
+    }
+    s += "}\n";
+    s += g + ".qaData = {\n";
+    for (const QaNpc& q : qa_npcs) {
+        if (!q.favor.present && q.pairs.empty()) continue;
+        s += "\t[\"" + lua_escape(q.soul_name) + "\"] = {\n";
+        if (q.favor.present) {
+            const QaFavor& f = q.favor;
+            s += "\t\tfavor = { flat = " + std::string(f.flat_refusal ? "true" : "false") +
+                 ", minCha = " + std::to_string(f.min_charisma) +
+                 ", kind = \"" + lua_escape(f.task_kind) + "\"" +
+                 ", groschen = " + std::to_string(f.task_groschen) +
+                 ", item = \"" + lua_escape(f.task_item_class) + "\"" +
+                 ", count = " + std::to_string(f.task_item_count) +
+                 ", target = \"" + lua_escape(f.task_target_soul) + "\"" +
+                 ", pos = \"" + lua_escape(f.task_pos) + "\"" +
+                 ", label = \"" + lua_escape(f.task_label) + "\"" +
+                 ", kin = \"" + lua_escape(f.kin_souls) + "\"" +
+                 ", hasMsg = " + std::string(!f.task_message.empty() ? "true" : "false") + " },\n";
+        }
+        if (!q.pairs.empty()) {
+            s += "\t\tpairs = {\n";
+            for (const QaPair& pr : q.pairs) {
+                s += "\t\t\t[" + std::to_string(pr.slot) + "] = { cat = \"" + lua_escape(pr.category) +
+                     "\", qid = \"" + lua_escape(pr.quest_id) +
+                     "\", msoul = \"" + lua_escape(pr.marker_soul) +
+                     "\", mpos = \"" + lua_escape(pr.marker_pos) +
+                     "\", mlabel = \"" + lua_escape(pr.marker_label) + "\" },\n";
+            }
+            s += "\t\t},\n";
+        }
+        if (q.tip.present) {
+            const QaTip& tp = q.tip;
+            s += "\t\ttip = { isTipster = " + std::string(tp.is_tipster ? "true" : "false") +
+                 ", kind = \"" + lua_escape(tp.tip_kind) + "\"" +
+                 ", msoul = \"" + lua_escape(tp.marker_soul) + "\"" +
+                 ", mpos = \"" + lua_escape(tp.marker_pos) + "\"" +
+                 ", mlabel = \"" + lua_escape(tp.marker_label) + "\"" +
+                 ", qid = \"" + lua_escape(tp.quest_id) + "\"" +
+                 ", refSoul = \"" + lua_escape(tp.ref_soul) + "\" },\n";
+        }
+        s += "\t},\n";
+    }
+    s += "}\n";
     s += "-- Which face the next beat plays. The graph Autoselects a sequence per value,\n";
     s += "-- so this is the only way Lua can ask for a mouth or an expression. 0 is idle\n";
     s += "-- (camera only). Speak() writes the speak code for a stretch of ticks and then\n";
@@ -12327,6 +13858,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "-- the say row and the way out.\n";
     s += g + ".menuOptionRows = " + std::to_string(kMenuOptionRows) + "\n";
     s += g + ".menuLeave = \"(End dialog)\"\n";
+    s += g + ".menuBack = \"(Go back)\"\n";
     s += "-- The row above the way out: picked, the menu goes and the keyboard opens for a\n";
     s += "-- line of Henry's own, typed on the mod's keyboard (say-mode, SayOpen). The same\n";
     s += "-- line spoken is the talk button (SayTalk), held on a menu that has this row.\n";
@@ -12369,6 +13901,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".menuSpoken = false\n";
     s += "-- Where the say row was drawn at the last draw (SayRow), like menuLeaveRow.\n";
     s += g + ".menuSayRow = " + std::to_string(kMenuRows - 1) + "\n";
+    s += g + ".menuBackRow = 0\n";
+    s += g + ".qaReturnIdx = 0\n";
+    s += g + ".qaReturnSoul = nil\n";
+    s += g + ".qaReturnDrunk = 0\n";
+    s += g + ".qaScene = \"\"\n";
+    s += g + ".qaVoiceStanding = false\n";
     s += "-- Off, and Henry answers on the keyboard as before: for a writer that sends no\n";
     s += "-- options, and for the harness, which drives the keyboard.\n";
     s += g + ".menuOn = true\n";
@@ -14412,7 +15950,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal first = " + g + ".appAliveCheckedAt < 0\n";
     s += "\tlocal prev = " + g + ".appAlive\n";
     s += "\t" + g + ".appAliveCheckedAt = now\n";
+    s += "\tlocal needDisk = not " + g + ".diskOn\n";
+    s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRead, true) end\n";
     s += "\tlocal alive = " + g + ".AppAlive(not first)\n";
+    s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRest, true) end\n";
     s += "\t" + g + ".appAlive = alive\n";
     s += "\tif first or alive ~= prev then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE mode \" .. (alive and \"tier2 (companion app)\" or \"tier1 (file-only)\"))\n";
@@ -14566,6 +16107,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal alive = " + g + ".AppAlive()\n";
     s += "\t" + g + ".Disk(" + g + ".diskRest, true)\n";
     s += "\tif not alive then\n";
+    s += "\t\tif cmd == \"goto\" then return " + g + ".GotoConsole(words) end\n";
+    s += "\t\tif cmd == \"quests\" then return " + g + ".QuestsConsole(words) end\n";
     s += "\t\t" + g + ".Log(\"[Moonshine] the conversation app is not running, so nobody can answer \" .. text .. \"; start moonshine_app\")\n";
     s += "\t\treturn\n";
     s += "\tend\n";
@@ -16086,6 +17629,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".dogObj = { Wait = 0, Bark = 2, Follow = 4, FollowHeel = 5, Move = 14, ShakeOut = 20, Pet = 22, Teleport = 24 }\n";
     s += g + ".dogPrio = { Duty = 4, Follow = 5, ExecutingOrder = 7, GettingOrder = 9, RunAway = 10 }\n";
     s += g + ".dogMode = { Wait = 0, Follow = 1, Free = 2 }\n";
+    s += g + ".stickBarkClass = \"" + std::string(kStickBarkClass) + "\"\n";
+    s += g + ".stickLineVar = \"" + lua_escape(stick_line_variable(modid)) + "\"\n";
+    s += g + ".stickLineNum = {\n";
+    s += "\twhistle = { 1, 2 }, throw = { 3, 4, 5, 6 }, praise = { 7, 8, 9, 10 },\n";
+    s += "\tpumpfake = { 11, 12 }, unreachable = { 13, 14, 15 }, water = { 16, 17 },\n";
+    s += "}\n";
     s += g + ".stickLines = {\n";
     s += "\twhistle = { \"Here, Mutt! Come on, boy!\", \"Mutt, to heel!\" },\n";
     s += "\tthrow = { \"Fetch, Mutt!\", \"Go on, boy - fetch!\", \"Get it, Mutt!\", \"After it, lad!\" },\n";
@@ -16249,17 +17798,24 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".stickSayIdx[kind] = idx\n";
     s += "\tlocal line = pool[idx]\n";
     s += "\tlocal stickKey = \"" + lua_escape(modid) + "_stick_\" .. tostring(kind) .. \"_\" .. tostring(idx)\n";
-    s += "\t" + g + ".Voice(\"henry\", line, nil, nil, stickKey)\n";
-    s += "\tpcall(function()\n";
-    s += "\t\t" + g + ".Write(line, " + g + ".playerName)\n";
-    s += "\t\tlocal wroteKey = " + g + ".wrote\n";
-    s += "\t\tlocal durMs = math.floor(math.max(2.3, #line / (" + g + ".speakRate or 14)) * 1000)\n";
-    s += "\t\tScript.SetTimer(durMs, function()\n";
-    s += "\t\t\tif not " + g + ".active and not " + g + ".talkCaption and " + g + ".wrote == wroteKey then\n";
-    s += "\t\t\t\tpcall(" + g + ".Write, \"\", \"\")\n";
-    s += "\t\t\tend\n";
+    s += "\tlocal lineNum = " + g + ".stickLineNum[kind] and " + g + ".stickLineNum[kind][idx] or nil\n";
+    s += "\tif " + g + ".RefreshAppAlive() then\n";
+    s += "\t\t" + g + ".Voice(\"henry\", line, nil, nil, stickKey)\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\t" + g + ".Write(line, " + g + ".playerName)\n";
+    s += "\t\t\tlocal wroteKey = " + g + ".wrote\n";
+    s += "\t\t\tlocal durMs = math.floor(math.max(2.3, #line / (" + g + ".speakRate or 14)) * 1000)\n";
+    s += "\t\t\tScript.SetTimer(durMs, function()\n";
+    s += "\t\t\t\tif not " + g + ".active and not " + g + ".talkCaption and " + g + ".wrote == wroteKey then\n";
+    s += "\t\t\t\t\tpcall(" + g + ".Write, \"\", \"\")\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend)\n";
     s += "\t\tend)\n";
-    s += "\tend)\n";
+    s += "\telseif lineNum ~= nil then\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".stickLineVar, lineNum) end)\n";
+    s += "\t\t" + g + ".CreateLocateToken(" + g + ".stickBarkClass)\n";
+    s += "\t\tScript.SetTimer(250, function() " + g + ".DeleteLocateToken(" + g + ".stickBarkClass) end)\n";
+    s += "\tend\n";
     s += "\treturn true\n";
     s += "end\n";
     s += "\n";
@@ -17294,6 +18850,98 @@ std::string emit_conversation_lua(const std::string& modid,
     // check a second on says in the log whether either held, since without -devmode
     // neither may. A mounted Henry is dismounted first and moved four seconds later.
     // Returns a line for the hook's log entry, which the app prints.
+    s += "function " + g + ".QuestsConsole(words)\n";
+    s += "\tlocal filter = #words > 0 and string.lower(table.concat(words, \" \")) or nil\n";
+    s += "\tlocal ids = {}\n";
+    s += "\tfor id, q in pairs(" + g + ".quests or {}) do\n";
+    s += "\t\tif type(id) == \"string\" and not string.match(id, \"^q_?qaf?_\") and (type(q) ~= \"table\" or q.kind ~= \"favor\") then\n";
+    s += "\t\t\tids[#ids + 1] = id\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\ttable.sort(ids)\n";
+    s += "\tlocal shown = 0\n";
+    s += "\tfor i, id in ipairs(ids) do\n";
+    s += "\t\tlocal q = " + g + ".quests[id]\n";
+    s += "\t\tlocal gname = (" + g + ".soulNames and " + g + ".soulNames[q.giver]) or q.giver or \"?\"\n";
+    s += "\t\tlocal title = (type(q.name) == \"string\" and q.name ~= \"\") and (q.name .. \" [\" .. id .. \"]\") or id\n";
+    s += "\t\tlocal line = string.format(\"%d. %s (%s -> %s)\", i, title, gname, tostring(q.holder or \"-\"))\n";
+    s += "\t\tif filter == nil or string.find(string.lower(line), filter, 1, true) ~= nil then\n";
+    s += "\t\t\t" + g + ".Log(\"[Moonshine] \" .. line)\n";
+    s += "\t\t\tshown = shown + 1\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\t" + g + ".Log(\"[Moonshine] \" .. tostring(shown) .. \" quest(s) listed (use /goto N [target] or /goto <name|soul|x y [z]>)\")\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".GotoConsole(words)\n";
+    s += "\tif words == nil or #words == 0 then\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] usage: /goto <x y [z] | questN [target] | soul_name | NPC name>\")\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal x, y = tonumber(words[1]), tonumber(words[2])\n";
+    s += "\tif x ~= nil and y ~= nil then\n";
+    s += "\t\tlocal z = tonumber(words[3]) or (" + g + ".Ground and " + g + ".Ground(x, y, 100)) or 60\n";
+    s += "\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\tpcall(function() System.ExecuteCommand(string.format(\"goto %.2f %.2f %.2f\", x, y, z)) end)\n";
+    s += "\t\tif me ~= nil and me.SetWorldPos ~= nil then\n";
+    s += "\t\t\tlocal pp = me:GetWorldPos()\n";
+    s += "\t\t\tif pp == nil or (pp.x - x)^2 + (pp.y - y)^2 > 4 then pcall(function() me:SetWorldPos({ x = x, y = y, z = z }) end) end\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".Log(string.format(\"[Moonshine] /goto %.1f %.1f %.1f\", x, y, z))\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal wantTarget = (#words >= 2 and string.lower(words[#words]) == \"target\")\n";
+    s += "\tlocal qn = tonumber(words[1])\n";
+    s += "\tif qn ~= nil then\n";
+    s += "\t\tlocal ids = {}\n";
+    s += "\t\tfor id, q in pairs(" + g + ".quests or {}) do\n";
+    s += "\t\t\tif type(id) == \"string\" and not string.match(id, \"^q_?qaf?_\") and (type(q) ~= \"table\" or q.kind ~= \"favor\") then\n";
+    s += "\t\t\t\tids[#ids + 1] = id\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\ttable.sort(ids)\n";
+    s += "\t\tlocal qid = ids[qn]\n";
+    s += "\t\tlocal q = qid ~= nil and " + g + ".quests[qid] or nil\n";
+    s += "\t\tif q == nil then " + g + ".Log(\"[Moonshine] no quest #\" .. tostring(qn)); return end\n";
+    s += "\t\tlocal soul = (wantTarget and q.holder ~= nil and q.holder ~= \"\") and q.holder or q.giver\n";
+    s += "\t\tlocal lbl = (" + g + ".soulNames and " + g + ".soulNames[soul]) or soul\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] \" .. tostring(" + g + ".Teleport(soul, lbl, nil)))\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal qExact = " + g + ".quests and " + g + ".quests[words[1]] or nil\n";
+    s += "\tif qExact ~= nil then\n";
+    s += "\t\tlocal soul = (wantTarget and qExact.holder ~= nil and qExact.holder ~= \"\") and qExact.holder or qExact.giver\n";
+    s += "\t\tlocal lbl = (" + g + ".soulNames and " + g + ".soulNames[soul]) or soul\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] \" .. tostring(" + g + ".Teleport(soul, lbl, nil)))\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal query = table.concat(words, \" \")\n";
+    s += "\tif System.GetEntityByName(query) ~= nil or (" + g + ".soulNames and " + g + ".soulNames[query] ~= nil) then\n";
+    s += "\t\tlocal lbl = (" + g + ".soulNames and " + g + ".soulNames[query]) or query\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] \" .. tostring(" + g + ".Teleport(query, lbl, nil)))\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tlocal qlo = string.lower(query)\n";
+    s += "\tlocal bestSoul, bestName, bestScore = nil, nil, 0\n";
+    s += "\tfor sn, fn in pairs(" + g + ".soulNames or {}) do\n";
+    s += "\t\tlocal flo = string.lower(fn)\n";
+    s += "\t\tlocal score = 0\n";
+    s += "\t\tif flo == qlo or string.lower(sn) == qlo then score = 4\n";
+    s += "\t\telseif string.find(flo, qlo, 1, true) ~= nil then score = 2\n";
+    s += "\t\telseif string.find(string.lower(sn), qlo, 1, true) ~= nil then score = 1 end\n";
+    s += "\t\tif score > 0 then\n";
+    s += "\t\t\tlocal loaded = (System.GetEntityByName(sn) ~= nil) and 1 or 0\n";
+    s += "\t\t\tlocal total = score * 2 + loaded\n";
+    s += "\t\t\tif total > bestScore then bestSoul, bestName, bestScore = sn, fn, total end\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tif bestSoul ~= nil then\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] \" .. tostring(" + g + ".Teleport(bestSoul, bestName, nil)))\n";
+    s += "\telse\n";
+    s += "\t\t" + g + ".Log(\"[Moonshine] /goto: no loaded entity or NPC matched '\" .. query .. \"'\")\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".Teleport(soul, label, spots)\n";
     s += "\tlocal me = " + g + ".Player()\n";
     s += "\tif me == nil or me.GetWorldPos == nil then return \"no player to move\" end\n";
@@ -18861,40 +20509,61 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif key == nil or key == \"\" then return false end\n";
     s += "\tif not " + g + ".bakedVoiceLoaded then\n";
     s += "\t\t" + g + ".bakedVoiceLoaded = true\n";
-    s += "\t\tif System ~= nil and System.LoadTextFile ~= nil then\n";
+    s += "\t\tlocal loaded = 0\n";
+    s += "\t\tif rawget(_G, \"MoonshineBakedVoice\") == nil and Script ~= nil and Script.LoadScript ~= nil then\n";
+    s += "\t\t\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_baked_voice.lua\") end)\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal tbl = rawget(_G, \"MoonshineBakedVoice\")\n";
+    s += "\t\tif type(tbl) == \"table\" then\n";
+    s += "\t\t\tfor k, v in pairs(tbl) do\n";
+    s += "\t\t\t\t" + g + ".bakedVoice[k] = true\n";
+    s += "\t\t\t\tif type(v) == \"table\" then\n";
+    s += "\t\t\t\t\tif tonumber(v[1]) ~= nil then " + g + ".bakedVoiceDur[k] = tonumber(v[1]) end\n";
+    s += "\t\t\t\t\tif type(v[2]) == \"string\" and v[2] ~= \"\" then " + g + ".bakedVoiceEnv[k] = v[2] end\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\tloaded = loaded + 1\n";
+    s += "\t\t\tend\n";
+    s += "\t\telseif System ~= nil and System.LoadTextFile ~= nil then\n";
     s += "\t\t\tlocal ok, txt = pcall(function() return System.LoadTextFile(\"Localization/moonshine_baked_voice.txt\") end)\n";
     s += "\t\t\tif ok and type(txt) == \"string\" and txt ~= \"\" then\n";
     s += "\t\t\t\tfor line in string.gmatch(txt, \"[^\\r\\n]+\") do\n";
-    s += "\t\t\t\t\tlocal k, dur, env = string.match(line, \"^([^%s]+)%s+([%d%.]+)%s*([01]*)\")\n";
+    s += "\t\t\t\t\tlocal k, dur, env = string.match(line, \"^([^%s]+)%s+([%d%.]+)%s*(.*)\")\n";
     s += "\t\t\t\t\tif k ~= nil then\n";
     s += "\t\t\t\t\t\t" + g + ".bakedVoice[k] = true\n";
     s += "\t\t\t\t\t\t" + g + ".bakedVoiceDur[k] = tonumber(dur)\n";
     s += "\t\t\t\t\t\tif env ~= nil and env ~= \"\" then " + g + ".bakedVoiceEnv[k] = env end\n";
+    s += "\t\t\t\t\t\tloaded = loaded + 1\n";
     s += "\t\t\t\t\telseif line ~= \"\" then\n";
     s += "\t\t\t\t\t\t" + g + ".bakedVoice[line] = true\n";
+    s += "\t\t\t\t\t\tloaded = loaded + 1\n";
     s += "\t\t\t\t\tend\n";
     s += "\t\t\t\tend\n";
     s += "\t\t\tend\n";
     s += "\t\tend\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE baked voice manifest loaded \" .. tostring(loaded) .. \" lines\")\n";
     s += "\tend\n";
     s += "\treturn " + g + ".bakedVoice[key] == true\n";
     s += "end\n";
     s += "\n";
     s += g + ".bakedLipMale = {\n";
-    s += "\t{ clip = \"tmck_dial_henry_odnesu_te_vybc\", sec = 2.93 },\n";
-    s += "\t{ clip = \"tmck_zada_henry_buh_mozna_ale__f4py\", sec = 2.93 },\n";
-    s += "\t{ clip = \"tmck_kore_henry_nemas_bydlet_v_8wkv\", sec = 3.00 },\n";
+    s += "\t{ clip = \"tmck_holk_henry_co_mas_proti_e_on6x\", sec = 1.70 },\n";
+    s += "\t{ clip = \"tmck_rozh_henry_ale_ptal_se_co_lysu\", sec = 1.40 },\n";
+    s += "\t{ clip = \"tmck_dial_henry_tak_co_jak_se__ullp\", sec = 1.30 },\n";
+    s += "\t{ clip = \"tmck_zada_henry_cus_nemas_pro__xvh8\", sec = 1.20 },\n";
     s += "}\n";
     s += g + ".bakedLipFemale = {\n";
-    s += "\t{ clip = \"aals_fank_kucharka__teda_vim_a_9pci\", sec = 2.53 },\n";
-    s += "\t{ clip = \"aals_zena_skillteac_co_bys_cht_gejl\", sec = 2.73 },\n";
-    s += "\t{ clip = \"aals_fank_kucharka__teda_vim_a_9pci\", sec = 2.53 },\n";
+    s += "\t{ clip = \"aals_obje_lazebnice_ale_bez_ni_xm1g\", sec = 1.50 },\n";
+    s += "\t{ clip = \"aals_zaca_hospodska_vsak_si_mi_pxrs\", sec = 1.50 },\n";
+    s += "\t{ clip = \"aals_svep_svepomoc__tys_nam_no_9lhk\", sec = 1.40 },\n";
+    s += "\t{ clip = \"aals_s_ho_hospodska_ale_ale_al_rxwp\", sec = 1.30 },\n";
     s += "}\n";
-    s += g + ".bakedLipShut = \"tmck_s_ho_henry__doxh\"\n";
+    s += g + ".bakedLipShut = \"tmck_dial_henry__jqhp\"\n";
     s += g + ".bakedLipGen = 0\n";
     s += g + ".bakedLipEnt = nil\n";
+    s += g + ".bakedLipUntil = nil\n";
     s += "function " + g + ".BakedLipStop(why)\n";
     s += "\t" + g + ".bakedLipGen = " + g + ".bakedLipGen + 1\n";
+    s += "\t" + g + ".bakedLipUntil = nil\n";
     s += "\tlocal ent = " + g + ".bakedLipEnt\n";
     s += "\t" + g + ".bakedLipEnt = nil\n";
     s += "\tif ent ~= nil then\n";
@@ -18907,46 +20576,250 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".BakedLipStart(who, durSec, env)\n";
+    s += g + ".bakedVisemes = {\n";
+    s += "\tSIL = { \"tmck_dial_henry__jqhp\", \"tmck_fals_henry__kmfd\" },\n";
+    s += "\tPBM = { \"vpai_dial_malir_tak_hele_vloup_dzpy\", \"jpres_mila_majitelka_akorat_mis_izkv\" },\n";
+    s += "\tFV  = { \"jbea_over_strazny_z_kdyby_neby_1abd\", \"jelm_hyne_zajaty_hy_kde_ses_tu_fkg8\" },\n";
+    s += "\tTH  = { \"bbor_zaty_opat_zaty_je_potreba_jae3\", \"tmck_dial_henry_mnich_rikal_ze_kx9k\" },\n";
+    s += "\tTD  = { \"m29_jan__laszlo_fa_pockej_jin_rxqj\", \"jcom_ques_quest_tip_slysel_sem_zlbj\" },\n";
+    s += "\tSH  = { \"cduk_dami_kovarovic_radsi_bych_1s7t\", \"icha_tria_gerhart_nebo_jsou_ty_zmxr\" },\n";
+    s += "\tKG  = { \"bcas_poly_dlc3_jesek_meli_jsme_h3ci\", \"jstra_hejt_hejtman_f_vyhrali_js_fjak\" },\n";
+    s += "\tR   = { \"dcol_bals_jan_balsa_dobre_jind_v0dz\", \"tmck_anim_henry_hahaha_6mav\" },\n";
+    s += "\tW   = { \"jhig1_hrac_erik_smrt_ti_kraci_v_v72j\", \"mgla_s_fr_hejtman_f_jasny_hlwl\" },\n";
+    s += "\tIY  = { \"ldal_hrac_ptacek_vykaslat_se_n_9pes\", \"m31_bark_npc_dokon_a_tak_pekn_ecwq\" },\n";
+    s += "\tEH  = { \"dcol_hynk_hynkova_s_hej_kam_si_d4ls\", \"tmck_vask_henry_chci_si_zkusit_tc8d\" },\n";
+    s += "\tAA  = { \"jhig1_hrac_erik_ja_chci_neco_ji_ehqk\", \"jric_lore_brabant_byli_jsme_na_a8zv\" },\n";
+    s += "\tOH  = { \"tmck_reak_henry_kdo_tu_mohl_by_woc9\", \"m29_bark_npc_dokon_uch_sakra__wqkr\" },\n";
+    s += "\tUW  = { \"jhig1_erik_erik_zasa_ty_zizka_i_tcpu\", \"dcol_jind_jan_balsa_jak_myslis_qtjs\" },\n";
+    s += "\tAX  = { \"dbro_tria_velitel_d_byl_pekne__czp7\", \"tmck_tobi_henry_jdem_se_rvat_iwxh\" },\n";
+    s += "}\n";
+    s += g + ".lipProbe = false\n";
+    s += g + ".lipProbeJaw = { \"FA_POSE_C_jawDrop\", \"FA_POSE_C_lipPart\", \"FA_POSE_C_mouthStretch\" }\n";
+    s += g + ".lipProbeRound = { \"FA_POSE_C_O\", \"FA_POSE_C_U\", \"FA_POSE_C_funnel\" }\n";
+    s += g + ".lipProbeWide = { \"FA_POSE_L_lipStretcher\", \"FA_POSE_R_lipStretcher\", \"FA_POSE_L_cornerPull\", \"FA_POSE_R_cornerPull\" }\n";
+    s += "function " + g + ".LipProbeMeasure(ent)\n";
+    s += "\tif ent == nil or ent.GetBonePos == nil then return -1, -1, -1 end\n";
+    s += "\tlocal ok, jv, rv, wv = pcall(function()\n";
+    s += "\t\tlocal root = ent:GetBonePos(\"root\") or (ent.GetWorldPos ~= nil and ent:GetWorldPos() or nil)\n";
+    s += "\t\tif root == nil then return -1, -1, -1 end\n";
+    s += "\t\tlocal function sumPoses(list)\n";
+    s += "\t\t\tlocal s, n = 0, 0\n";
+    s += "\t\t\tfor i = 1, #list do\n";
+    s += "\t\t\t\tlocal bp = ent:GetBonePos(list[i])\n";
+    s += "\t\t\t\tif bp ~= nil then\n";
+    s += "\t\t\t\t\tlocal dx, dy, dz = bp.x - root.x, bp.y - root.y, bp.z - root.z\n";
+    s += "\t\t\t\t\ts = s + math.sqrt(dx * dx + dy * dy + dz * dz)\n";
+    s += "\t\t\t\t\tn = n + 1\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\treturn n > 0 and s or -1\n";
+    s += "\t\tend\n";
+    s += "\t\treturn sumPoses(" + g + ".lipProbeJaw), sumPoses(" + g + ".lipProbeRound), sumPoses(" + g + ".lipProbeWide)\n";
+    s += "\tend)\n";
+    s += "\tif ok and type(jv) == \"number\" then return jv, rv, wv end\n";
+    s += "\treturn -1, -1, -1\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".BakedLipStart(who, durSec, env, key)\n";
     s += "\t" + g + ".BakedLipStop(\"next baked line\")\n";
     s += "\tif durSec == nil or durSec <= 0.2 then return end\n";
-    s += "\tlocal ent = " + g + ".LipEntity(who)\n";
-    s += "\tif ent == nil or ent.StartAnimation == nil then return end\n";
+    s += "\tlocal ent, isTwin = " + g + ".LipEntity(who)\n";
+    s += "\tif ent == nil or ent.StartAnimation == nil then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE baked_lip no entity who=\" .. tostring(who) .. \" key=\" .. tostring(key) .. \" soul=\" .. tostring(" + g + ".voicedSoul))\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
     s += "\t" + g + ".bakedLipEnt = ent\n";
     s += "\tlocal gen = " + g + ".bakedLipGen\n";
     s += "\tlocal pool = (who == \"female\") and " + g + ".bakedLipFemale or " + g + ".bakedLipMale\n";
+    s += "\t-- Parse pre-baked viseme timeline ('V:0.00:SIL,0.20:PBM,...') or clip plan ('R:0.20,clip:1.40,...')\n";
+    s += "\tlocal visemes = nil\n";
+    s += "\tlocal plan = nil\n";
+    s += "\tif env ~= nil and string.sub(env, 1, 2) == \"V:\" then\n";
+    s += "\t\tvisemes = {}\n";
+    s += "\t\tfor item in string.gmatch(string.sub(env, 3), \"[^,]+\") do\n";
+    s += "\t\t\tlocal ts, sh = string.match(item, \"^([%d%.]+):([A-Z]+)$\")\n";
+    s += "\t\t\tlocal tv = tonumber(ts)\n";
+    s += "\t\t\tif tv ~= nil and sh ~= nil then visemes[#visemes + 1] = { at = tv, shape = sh } end\n";
+    s += "\t\tend\n";
+    s += "\t\tif #visemes == 0 then visemes = nil end\n";
+    s += "\telseif env ~= nil and string.find(env, \":\", 1, true) ~= nil then\n";
+    s += "\t\tplan = {}\n";
+    s += "\t\tlocal acc = 0\n";
+    s += "\t\tfor item in string.gmatch(env, \"[^,]+\") do\n";
+    s += "\t\t\tlocal cl, ds = string.match(item, \"^([^:]+):([%d%.]+)$\")\n";
+    s += "\t\t\tlocal d = tonumber(ds)\n";
+    s += "\t\t\tif cl ~= nil and d ~= nil and d > 0 then\n";
+    s += "\t\t\t\tplan[#plan + 1] = { t0 = acc, t1 = acc + d, clip = cl }\n";
+    s += "\t\t\t\tacc = acc + d\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tif #plan == 0 then plan = nil end\n";
+    s += "\tend\n";
     s += "\tlocal t0 = " + g + ".Now()\n";
+    s += "\t" + g + ".bakedLipUntil = t0 + durSec\n";
     s += "\tlocal idx = 1\n";
     s += "\tlocal state = \"none\"\n";
+    s += "\tlocal lastClip = " + g + ".bakedLipShut\n";
     s += "\tlocal clipEndAt = 0\n";
+    s += "\tlocal planIdx = 0\n";
+    s += "\tlocal visIdx = 1\n";
+    s += "\tlocal curShape = nil\n";
+    s += "\tlocal holdAt = nil\n";
+    s += "\tlocal holdLeft = 0\n";
+    s += "\tlocal probeKey = tostring(key or \"unknown\")\n";
+    s += "\tlocal probeBuf = {}\n";
+    s += "\tlocal function entNameOf(e)\n";
+    s += "\t\tlocal okN, nm = pcall(function() return EntityUtils.GetName(e) end)\n";
+    s += "\t\treturn (okN and nm ~= nil) and tostring(nm) or tostring(who)\n";
+    s += "\tend\n";
+    s += "\tlocal function flushProbe()\n";
+    s += "\t\tif #probeBuf == 0 then return end\n";
+    s += "\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe key=%s who=%s ent=%s twin=%s dur=%.2f samples=%s\",\n";
+    s += "\t\t\tprobeKey, tostring(who), entNameOf(ent), tostring(isTwin), durSec, table.concat(probeBuf, \",\")))\n";
+    s += "\t\tprobeBuf = {}\n";
+    s += "\tend\n";
+    s += "\tlocal function sample()\n";
+    s += "\t\tif gen ~= " + g + ".bakedLipGen or " + g + ".active or not " + g + ".talkCaption then\n";
+    s += "\t\t\tflushProbe()\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal elapsed = " + g + ".Now() - t0\n";
+    s += "\t\tif elapsed >= durSec then\n";
+    s += "\t\t\tflushProbe()\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal jv, rv, wv = " + g + ".LipProbeMeasure(ent)\n";
+    s += "\t\tprobeBuf[#probeBuf + 1] = string.format(\"%.2f:%.3f/%.3f/%.3f\", elapsed, jv, rv, wv)\n";
+    s += "\t\tif #probeBuf >= 24 then flushProbe() end\n";
+    s += "\t\tpcall(function() Script.SetTimer(33, sample) end)\n";
+    s += "\tend\n";
+    s += "\tif " + g + ".lipProbe then pcall(function() Script.SetTimer(33, sample) end) end\n";
     s += "\tlocal function tick()\n";
-    s += "\t\tif gen ~= " + g + ".bakedLipGen or " + g + ".active or not " + g + ".talkCaption then return end\n";
+    s += "\t\tif gen ~= " + g + ".bakedLipGen or " + g + ".active or not " + g + ".talkCaption then\n";
+    s += "\t\t\tflushProbe()\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\t-- Re-check LipEntity in case DialogTwin_<name> spawned a frame after Voice() fired\n";
+    s += "\t\tlocal curEnt, curTwin = " + g + ".LipEntity(who)\n";
+    s += "\t\tif curEnt ~= nil and curEnt ~= ent and curEnt.StartAnimation ~= nil then\n";
+    s += "\t\t\tflushProbe()\n";
+    s += "\t\t\tlocal twinJustSpawned = (not isTwin) and curTwin\n";
+    s += "\t\t\tent = curEnt; isTwin = curTwin; " + g + ".bakedLipEnt = ent; state = \"none\"; lastClip = nil; planIdx = 0; curShape = nil\n";
+    s += "\t\t\tif twinJustSpawned then\n";
+    s += "\t\t\t\tt0 = " + g + ".Now()\n";
+    s += "\t\t\t\tvisIdx = 1\n";
+    s += "\t\t\t\t" + g + ".bakedLipUntil = t0 + durSec\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     s += "\t\tlocal now = " + g + ".Now()\n";
     s += "\t\tlocal elapsed = now - t0\n";
     s += "\t\tif elapsed >= durSec then\n";
+    s += "\t\t\tflushProbe()\n";
     s += "\t\t\t" + g + ".BakedLipStop(\"baked line ended\")\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tif visemes ~= nil then\n";
+    s += "\t\t\tlocal tLead = elapsed + 0.06\n";
+    s += "\t\t\tlocal pick, gap = nil, 0.14\n";
+    s += "\t\t\twhile visIdx <= #visemes do\n";
+    s += "\t\t\t\tlocal g_i = (visIdx > 1) and (visemes[visIdx].at - visemes[visIdx - 1].at) or 0.14\n";
+    s += "\t\t\t\tlocal b = math.max(0.13, math.min(0.24, g_i * 1.1))\n";
+    s += "\t\t\t\tif visemes[visIdx].at - b * 0.5 > tLead then break end\n";
+    s += "\t\t\t\tpick, gap = visemes[visIdx], b\n";
+    s += "\t\t\t\tvisIdx = visIdx + 1\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif pick ~= nil and pick.shape ~= curShape then\n";
+    s += "\t\t\t\tlocal pair = " + g + ".bakedVisemes[pick.shape] or " + g + ".bakedVisemes.AX\n";
+    s += "\t\t\t\tif pair ~= nil then\n";
+    s += "\t\t\t\t\tcurShape = pick.shape\n";
+    s += "\t\t\t\t\tlocal clip = (pair[1] ~= lastClip) and pair[1] or pair[2]\n";
+    s += "\t\t\t\t\tif clip ~= nil and clip ~= lastClip then\n";
+    s += "\t\t\t\t\t\t-- Smooth CryEngine crossfade into a t=0-aligned shipped viseme clip (ZERO SetAnimationTime snap!)\n";
+    s += "\t\t\t\t\t\tlocal okV, tookV = pcall(function() return ent:StartAnimation(0, clip, " + g + ".lipLayer, gap, 0.70, false) end)\n";
+    s += "\t\t\t\t\t\tif not (okV and tookV == true) and pair[2] ~= nil and pair[2] ~= clip and pair[2] ~= lastClip then\n";
+    s += "\t\t\t\t\t\t\tclip = pair[2]\n";
+    s += "\t\t\t\t\t\t\tokV, tookV = pcall(function() return ent:StartAnimation(0, clip, " + g + ".lipLayer, gap, 0.70, false) end)\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\tif okV and tookV == true then\n";
+    s += "\t\t\t\t\t\t\tlastClip = clip\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\tif " + g + ".lipProbe and not (okV and tookV == true) then\n";
+    s += "\t\t\t\t\t\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe_clip key=%s t=%.2f ent=%s twin=%s clip=%s took=false\",\n";
+    s += "\t\t\t\t\t\t\t\tprobeKey, elapsed, entNameOf(ent), tostring(isTwin), clip))\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(45, tick) end)\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tif plan ~= nil then\n";
+    s += "\t\t\tlocal segI = #plan\n";
+    s += "\t\t\tfor i = 1, #plan do\n";
+    s += "\t\t\t\tif elapsed < plan[i].t1 then segI = i; break end\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif segI ~= planIdx then\n";
+    s += "\t\t\t\tplanIdx = segI\n";
+    s += "\t\t\t\tlocal cl = plan[segI].clip\n";
+    s += "\t\t\t\tif cl == \"R\" then\n";
+    s += "\t\t\t\t\tif lastClip ~= " + g + ".bakedLipShut then\n";
+    s += "\t\t\t\t\t\tlocal okS, tookS = pcall(function() return ent:StartAnimation(0, " + g + ".bakedLipShut, " + g + ".lipLayer, " + g + ".lipRestBlend, 1, false) end)\n";
+    s += "\t\t\t\t\t\tif " + g + ".lipProbe then\n";
+    s += "\t\t\t\t\t\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe_clip key=%s t=%.2f ent=%s twin=%s clip=%s took=%s\",\n";
+    s += "\t\t\t\t\t\t\t\tprobeKey, elapsed, entNameOf(ent), tostring(isTwin), " + g + ".bakedLipShut, tostring(okS and tookS == true)))\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\tlastClip = " + g + ".bakedLipShut\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\telse\n";
+    s += "\t\t\t\t\tlocal okA, took = pcall(function() return ent:StartAnimation(0, cl, " + g + ".lipLayer, " + g + ".lipBlend, 1.0, false) end)\n";
+    s += "\t\t\t\t\tif " + g + ".lipProbe then\n";
+    s += "\t\t\t\t\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe_clip key=%s t=%.2f ent=%s twin=%s clip=%s took=%s\",\n";
+    s += "\t\t\t\t\t\t\tprobeKey, elapsed, entNameOf(ent), tostring(isTwin), cl, tostring(okA and took == true)))\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\t\tlastClip = cl\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(50, tick) end)\n";
     s += "\t\t\treturn\n";
     s += "\t\tend\n";
     s += "\t\tlocal speaking = true\n";
     s += "\t\tif env ~= nil and #env > 0 then\n";
     s += "\t\t\tlocal bi = math.floor(elapsed / 0.25) + 1\n";
-    s += "\t\t\tif bi <= #env then speaking = (string.sub(env, bi, bi) == \"1\") end\n";
+    s += "\t\t\tif bi <= #env then\n";
+    s += "\t\t\t\tlocal cur = string.sub(env, bi, bi)\n";
+    s += "\t\t\t\tlocal nxt = (bi < #env) and string.sub(env, bi + 1, bi + 1) or cur\n";
+    s += "\t\t\t\tspeaking = (cur == \"1\") or (nxt == \"1\")\n";
+    s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\t\tif speaking then\n";
     s += "\t\t\tif state ~= \"talk\" or now >= clipEndAt then\n";
     s += "\t\t\t\tlocal entry = pool[idx]\n";
     s += "\t\t\t\tidx = (idx % #pool) + 1\n";
-    s += "\t\t\t\tpcall(function() ent:StartAnimation(0, entry.clip, " + g + ".lipLayer, " + g + ".lipBlend, 1.0, false) end)\n";
+    s += "\t\t\t\tif entry.clip == lastClip then\n";
+    s += "\t\t\t\t\tentry = pool[idx]\n";
+    s += "\t\t\t\t\tidx = (idx % #pool) + 1\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\tlocal okA, took = pcall(function() return ent:StartAnimation(0, entry.clip, " + g + ".lipLayer, " + g + ".lipBlend, 1.0, false) end)\n";
+    s += "\t\t\t\tif " + g + ".lipProbe then\n";
+    s += "\t\t\t\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe_clip key=%s t=%.2f ent=%s twin=%s clip=%s took=%s\",\n";
+    s += "\t\t\t\t\t\tprobeKey, elapsed, entNameOf(ent), tostring(isTwin), entry.clip, tostring(okA and took == true)))\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\tlastClip = entry.clip\n";
     s += "\t\t\t\tstate = \"talk\"\n";
-    s += "\t\t\t\tclipEndAt = now + math.max(0.5, entry.sec - 0.25)\n";
+    s += "\t\t\t\tclipEndAt = now + math.max(0.5, entry.sec - 0.10)\n";
     s += "\t\t\tend\n";
     s += "\t\telse\n";
     s += "\t\t\tif state ~= \"shut\" then\n";
-    s += "\t\t\t\tpcall(function() ent:StartAnimation(0, " + g + ".bakedLipShut, " + g + ".lipLayer, " + g + ".lipRestBlend, 1, false) end)\n";
+    s += "\t\t\t\tlocal okS, tookS = pcall(function() return ent:StartAnimation(0, " + g + ".bakedLipShut, " + g + ".lipLayer, " + g + ".lipRestBlend, 1, false) end)\n";
+    s += "\t\t\t\tif " + g + ".lipProbe then\n";
+    s += "\t\t\t\t\t" + g + ".Log(string.format(\"BRIDGE lipprobe_clip key=%s t=%.2f ent=%s twin=%s clip=%s took=%s\",\n";
+    s += "\t\t\t\t\t\tprobeKey, elapsed, entNameOf(ent), tostring(isTwin), " + g + ".bakedLipShut, tostring(okS and tookS == true)))\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\tlastClip = " + g + ".bakedLipShut\n";
     s += "\t\t\t\tstate = \"shut\"\n";
     s += "\t\t\tend\n";
     s += "\t\tend\n";
-    s += "\t\tpcall(function() Script.SetTimer(200, tick) end)\n";
+    s += "\t\tpcall(function() Script.SetTimer(150, tick) end)\n";
     s += "\tend\n";
     s += "\ttick()\n";
     s += "end\n";
@@ -18988,6 +20861,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\tlocal nxt = table.remove(" + g + ".bakedLineQueue, 1)\n";
     s += "\tif nxt == nil then\n";
+    s += "\t\tlocal rem = (" + g + ".bakedLipUntil ~= nil) and (" + g + ".bakedLipUntil - " + g + ".Now()) or 0\n";
+    s += "\t\tif rem > 0.1 and " + g + ".bakedLipEnt ~= nil then\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(math.floor(rem * 1000) + 50, function() " + g + ".BakedCaptionNext(gen) end) end)\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
     s += "\t\t" + g + ".bakedShowing = false\n";
     s += "\t\tpcall(" + g + ".BakedLipStop, \"baked queue empty\")\n";
     s += "\t\treturn\n";
@@ -19008,18 +20886,34 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tfor i = 1, #" + g + ".pageDur do " + g + ".pageDur[i] = math.max(0.8, (" + g + ".pageDur[i] or 0) * scale) end\n";
     s += "\t\tend\n";
     s += "\tend\n";
-    s += "\tpcall(" + g + ".BakedLipStart, nxt.who, durSec + 0.25, env)\n";
+    s += "\tpcall(" + g + ".BakedLipStart, nxt.who, durSec + 0.25, env, nxt.key)\n";
     s += "\tlocal gap = (#" + g + ".bakedLineQueue > 0) and 0.35 or 0.0\n";
     s += "\tlocal durMs = math.floor((durSec + gap) * 1000)\n";
     s += "\tpcall(function() Script.SetTimer(durMs, function() " + g + ".BakedCaptionNext(gen) end) end)\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".BakedCaptionQueue(who, text, soul, key)\n";
+    s += "\tif " + g + ".qaVoiceStanding then\n";
+    s += "\t\t" + g + ".qaVoiceStanding = false\n";
+    s += "\t\tif " + g + ".saying then " + g + ".SayStop(\"tier1 pick\") end\n";
+    s += "\t\t" + g + ".SayReset()\n";
+    s += "\t\t" + g + ".active = false\n";
+    s += "\t\t" + g + ".opened = false\n";
+    s += "\t\t" + g + ".choosing = false\n";
+    s += "\t\tpcall(" + g + ".LipStop, \"qa baked\")\n";
+    s += "\t\t" + g + ".lipKey = nil\n";
+    s += "\t\t" + g + ".lipQueue = {}\n";
+    s += "\t\t" + g + ".Disk(" + g + ".diskRest)\n";
+    s += "\t\t" + g + ".diskOn = false\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE left\")\n";
+    s += "\tend\n";
     s += "\tif " + g + ".active then return end\n";
     s += "\tif not " + g + ".InDialog() and (key == nil or string.find(key, \"_self_\", 1, true) ~= nil) then return end\n";
     s += "\tif soul ~= nil and soul ~= \"\" then " + g + ".voicedSoul = soul end\n";
     s += "\tlocal now = " + g + ".Now()\n";
-    s += "\tif now - (" + g + ".bakedLineAt or -10) > 1.0 then\n";
+    s += "\t-- Same-ExitScript Henry+NPC pairs arrive within the same frame (<80ms); any later Voice() is a\n";
+    s += "\t-- new sequence (e.g. Skillcheck result or fast-skipped line) and must preempt immediately.\n";
+    s += "\tif now - (" + g + ".bakedLineAt or -10) > 0.08 then\n";
     s += "\t\t" + g + ".bakedLineQueue = {}\n";
     s += "\t\t" + g + ".bakedShowing = false\n";
     s += "\t\t" + g + ".bakedLineGen = " + g + ".bakedLineGen + 1\n";
@@ -19337,6 +21231,731 @@ std::string emit_conversation_lua(const std::string& modid,
     // used to travel out through the pcall that called the pump and take the next
     // timer with it, which stopped the conversation dead and said nothing about why
     // -- indistinguishable from a conversation that had simply ended.
+    s += "function " + g + ".QaRecord(soulId)\n";
+    s += "\t" + g + ".state = " + g + ".state or { souls = {} }\n";
+    s += "\t" + g + ".state.souls = " + g + ".state.souls or {}\n";
+    s += "\tlocal rec = " + g + ".state.souls[soulId]\n";
+    s += "\tif rec == nil then\n";
+    s += "\t\trec = { met = 0, rev = 0, memory = {}, stats = {} }\n";
+    s += "\t\t" + g + ".state.souls[soulId] = rec\n";
+    s += "\tend\n";
+    s += "\treturn rec\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaCharisma()\n";
+    s += "\tlocal cha = 0\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tif p ~= nil and p.soul ~= nil and p.soul.GetDerivedStat then\n";
+    s += "\t\t\tlocal rch = tonumber(p.soul:GetDerivedStat(\"rch\"))\n";
+    s += "\t\t\tif rch ~= nil then cha = math.floor(rch * 30 + 0.5) end\n";
+    s += "\t\tend\n";
+    s += "\tend)\n";
+    s += "\treturn cha\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFactionRep(npc)\n";
+    s += "\tlocal rep = 0\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tif npc == nil or npc.soul == nil or not npc.soul.GetFactionID then return end\n";
+    s += "\t\tlocal fid = npc.soul:GetFactionID()\n";
+    s += "\t\tif fid ~= nil and RPG ~= nil and RPG.GetFactionById then\n";
+    s += "\t\t\tlocal fac = RPG.GetFactionById(fid)\n";
+    s += "\t\t\tif fac ~= nil and fac.GetReputation then rep = tonumber(fac:GetReputation()) or 0 end\n";
+    s += "\t\tend\n";
+    s += "\tend)\n";
+    s += "\treturn rep\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaHelpedKin(kinCsv)\n";
+    s += "\tif type(kinCsv) ~= \"string\" or kinCsv == \"\" then return false end\n";
+    s += "\tfor ks in string.gmatch(kinCsv, \"[^,]+\") do\n";
+    s += "\t\tlocal k = ks:match(\"^%s*(.-)%s*$\")\n";
+    s += "\t\tif k ~= \"\" then\n";
+    s += "\t\t\tlocal krec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[k]\n";
+    s += "\t\t\tif krec ~= nil and krec.qaTrust == true then return true end\n";
+    s += "\t\t\tfor _, qid in ipairs(" + g + ".questsBySoul[k] or {}) do\n";
+    s += "\t\t\t\tlocal f = " + g + ".flags and " + g + ".flags[qid]\n";
+    s += "\t\t\t\tif f ~= nil and f.done then return true end\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\treturn false\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFavorReady(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tif d == nil or d.favor == nil then return false end\n";
+    s += "\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\tif rec == nil or rec.qaFavor ~= \"active\" then return false end\n";
+    s += "\tif rec.qaReady == true then return true end\n";
+    s += "\tlocal f = d.favor\n";
+    s += "\tif (f.kind == \"treat\" or f.kind == \"supply\" or f.kind == \"forage\" or f.kind == \"diagnose\") and f.item ~= \"\" then\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tif p ~= nil and " + g + ".Count(p, f.item) >= (f.count or 1) then return true end\n";
+    s += "\tend\n";
+    s += "\treturn false\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaComputeState(soulId, npc)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tif d == nil then return 5 end\n";
+    s += "\tlocal f = d.favor\n";
+    s += "\tif f ~= nil and f.flat then return 0 end\n";
+    s += "\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\tif rec ~= nil and rec.qaTrust == true then return 5 end\n";
+    s += "\tif f ~= nil and (f.minCha or 0) > 0 and " + g + ".QaCharisma() < f.minCha then return 1 end\n";
+    s += "\tif rec ~= nil and rec.qaFavor == \"active\" then\n";
+    s += "\t\treturn " + g + ".QaFavorReady(soulId) and 4 or 3\n";
+    s += "\tend\n";
+    s += "\tlocal facRep = " + g + ".QaFactionRep(npc)\n";
+    s += "\tif f ~= nil and (facRep >= " + g + ".qaRepThreshold or " + g + ".QaHelpedKin(f.kin)) then\n";
+    s += "\t\treturn 6\n";
+    s += "\tend\n";
+    s += "\tif f ~= nil and f.kind == \"deliver\" and npc ~= nil and facRep < " + g + ".qaDeliverRepMin then\n";
+    s += "\t\treturn 7\n";
+    s += "\tend\n";
+    s += "\treturn (f ~= nil) and 2 or 5\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaSyncSlots(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tfor slot = 1, 4 do\n";
+    s += "\t\tlocal show = 0\n";
+    s += "\t\tlocal pr = d ~= nil and d.pairs ~= nil and d.pairs[slot] or nil\n";
+    s += "\t\tif pr ~= nil then\n";
+    s += "\t\t\tif pr.qid ~= nil and pr.qid ~= \"\" then\n";
+    s += "\t\t\t\tshow = (" + g + ".QuestOfferable(pr.qid) == true) and 1 or 0\n";
+    s += "\t\t\telse\n";
+    s += "\t\t\t\tshow = 1\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaSlotVars[slot], show) end)\n";
+    s += "\tend\n";
+    s += "\tlocal showTip = 0\n";
+    s += "\tlocal tp = d ~= nil and d.tip or nil\n";
+    s += "\tif tp ~= nil then\n";
+    s += "\t\tif tp.qid ~= nil and tp.qid ~= \"\" then\n";
+    s += "\t\t\tshowTip = (" + g + ".QuestOfferable(tp.qid) == true) and 1 or 0\n";
+    s += "\t\telse\n";
+    s += "\t\t\tshowTip = 1\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTipVar, showTip) end)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaParsePos(posStr)\n";
+    s += "\tif type(posStr) ~= \"string\" or posStr == \"\" then return nil end\n";
+    s += "\tlocal x, y, z = posStr:match(\"^%s*([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*,%s*([%-%d%.]+)%s*$\")\n";
+    s += "\tif x == nil then return nil end\n";
+    s += "\treturn { tonumber(x), tonumber(y), tonumber(z) }\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaCarryClass(f)\n";
+    s += "\tif f ~= nil and type(f.item) == \"string\" and f.item ~= \"\" then return f.item end\n";
+    s += "\treturn " + g + ".qaParcelClass\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaPinInfo(soulId)\n";
+    s += "\tlocal id = " + g + ".qaNpcs and " + g + ".qaNpcs[soulId] or nil\n";
+    s += "\tif id == nil then return nil, nil end\n";
+    s += "\treturn string.format(\"6d6f6f6e-7368-7163-8000-%012x\", id), \"qa_pin_\" .. tostring(id)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaClearPin(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData and " + g + ".qaData[soulId] or nil\n";
+    s += "\tlocal f = d ~= nil and d.favor or nil\n";
+    s += "\tlocal _, needle = " + g + ".QaPinInfo(soulId)\n";
+    s += "\tif f ~= nil and f.pos ~= nil and f.pos ~= \"\" and needle ~= nil then\n";
+    s += "\t\tlocal pt = " + g + ".QaParsePos(f.pos)\n";
+    s += "\t\tif pt ~= nil then pcall(" + g + ".ClearHiddenMarker, pt, needle) end\n";
+    s += "\tend\n";
+    s += "\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\tif type(rec) == \"table\" then rec.qaPinPlaced = nil end\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaDrainPulse()\n";
+    s += "\tif " + g + ".qaPulseQueue == nil or #" + g + ".qaPulseQueue == 0 then\n";
+    s += "\t\t" + g + ".qaPulseBusy = false\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\t" + g + ".qaPulseBusy = true\n";
+    s += "\tlocal job = table.remove(" + g + ".qaPulseQueue, 1)\n";
+    s += "\tlocal selCls = string.format(\"6d6f6f6e-7368-7162-8000-%012x\", job.id)\n";
+    s += "\t" + g + ".CreateLocateToken(selCls)\n";
+    s += "\tScript.SetTimer(150, function()\n";
+    s += "\t\t" + g + ".DeleteLocateToken(selCls)\n";
+    s += "\t\t" + g + ".CreateLocateToken(job.actCls)\n";
+    s += "\t\tScript.SetTimer(150, function()\n";
+    s += "\t\t\t" + g + ".DeleteLocateToken(job.actCls)\n";
+    s += "\t\t\tScript.SetTimer(50, function() " + g + ".QaDrainPulse() end)\n";
+    s += "\t\tend)\n";
+    s += "\tend)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaQuestPulse(soulId, act)\n";
+    s += "\tlocal id = " + g + ".qaNpcs and " + g + ".qaNpcs[soulId] or nil\n";
+    s += "\tlocal actCls = " + g + ".qaActClass and " + g + ".qaActClass[act] or nil\n";
+    s += "\tif id == nil or actCls == nil then return end\n";
+    s += "\t" + g + ".qaPulseQueue = " + g + ".qaPulseQueue or {}\n";
+    s += "\ttable.insert(" + g + ".qaPulseQueue, { id = id, act = act, actCls = actCls, soulId = soulId })\n";
+    s += "\tif not " + g + ".qaPulseBusy then " + g + ".QaDrainPulse() end\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaJournalClear()\n";
+    s += "\t" + g + ".CreateLocateToken(" + g + ".qaFavorClearClass)\n";
+    s += "\tScript.SetTimer(350, function() " + g + ".DeleteLocateToken(" + g + ".qaFavorClearClass) end)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFindTargetGiver(targetSoul)\n";
+    s += "\tlocal souls = " + g + ".state and " + g + ".state.souls or nil\n";
+    s += "\tif type(souls) ~= \"table\" then return nil, 0 end\n";
+    s += "\tlocal map = { deliver = 1, message = 2, settle_tab = 3, collect = 4, check_in = 5 }\n";
+    s += "\tfor giverId, rec in pairs(souls) do\n";
+    s += "\t\tif type(rec) == \"table\" and rec.qaFavor == \"active\" and rec.qaReady ~= true then\n";
+    s += "\t\t\tlocal d = " + g + ".qaData and " + g + ".qaData[giverId] or nil\n";
+    s += "\t\t\tlocal f = d ~= nil and d.favor or nil\n";
+    s += "\t\t\tif f ~= nil and f.target == targetSoul and map[f.kind] ~= nil then\n";
+    s += "\t\t\t\tlocal msgIdx = (f.kind == \"message\" and f.hasMsg and " + g + ".qaNpcs and " + g + ".qaNpcs[giverId]) or 0\n";
+    s += "\t\t\t\treturn giverId, map[f.kind], msgIdx\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\treturn nil, 0, 0\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaTargetHandover(targetSoul)\n";
+    s += "\tlocal giverId, code = " + g + ".QaFindTargetGiver(targetSoul)\n";
+    s += "\tif giverId == nil then return end\n";
+    s += "\tlocal d = " + g + ".qaData[giverId]\n";
+    s += "\tlocal f = d ~= nil and d.favor or nil\n";
+    s += "\tlocal p = " + g + ".Player()\n";
+    s += "\tif f ~= nil and f.kind == \"deliver\" and p ~= nil and p.inventory ~= nil then\n";
+    s += "\t\tlocal carry = " + g + ".QaCarryClass(f)\n";
+    s += "\t\tpcall(function() p.inventory:DeleteItemOfClass(carry, 1) end)\n";
+    s += "\t\tpcall(function() if Game ~= nil and Game.ShowItemsTransfer then Game.ShowItemsTransfer(carry, -1) end end)\n";
+    s += "\telseif f ~= nil and f.kind == \"settle_tab\" and (f.groschen or 0) > 0 then\n";
+    s += "\t\tlocal dec = math.floor(f.groschen * 10)\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal tNpc = System.GetEntityByName(targetSoul)\n";
+    s += "\t\t\tif tNpc ~= nil and Shops ~= nil and Shops.DoMoneyTransaction then Shops.DoMoneyTransaction(tNpc.id, dec, 0)\n";
+    s += "\t\t\telseif p ~= nil and p.inventory ~= nil and ItemUtils and ItemUtils.itemIDs then p.inventory:DeleteItemOfClass(ItemUtils.itemIDs.money, dec) end\n";
+    s += "\t\t\tif Game ~= nil and Game.ShowItemsTransfer and ItemUtils and ItemUtils.itemIDs then Game.ShowItemsTransfer(ItemUtils.itemIDs.money, -dec) end\n";
+    s += "\t\tend)\n";
+    s += "\tend\n";
+    s += "\tlocal rec = " + g + ".QaRecord(giverId)\n";
+    s += "\trec.qaReady = true\n";
+    s += "\trec.qaReadyPulsed = true\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTargetVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMsgVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTipVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, 0) end)\n";
+    s += "\tpcall(" + g + ".QaQuestPulse, giverId, \"ready\")\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa target handover giver=\" .. tostring(giverId) .. \" target=\" .. tostring(targetSoul) .. \" code=\" .. tostring(code))\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaAlmsThanksDone(soulId)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 5) end)\n";
+    s += "\tpcall(" + g + ".QaSyncSlots, soulId)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaBeggarUnlock(soulId)\n";
+    s += "\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\tif rec.qaFavor == \"active\" then\n";
+    s += "\t\tpcall(" + g + ".QaClearPin, soulId)\n";
+    s += "\t\tpcall(" + g + ".QaQuestPulse, soulId, \"done\")\n";
+    s += "\tend\n";
+    s += "\t" + g + ".QaFavorDone(soulId)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaBeggarGiveCoin(soulId, groschen)\n";
+    s += "\tlocal dec = math.floor((tonumber(groschen) or 1) * 10)\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tlocal npc = System.GetEntityByName(soulId)\n";
+    s += "\t\tif npc ~= nil and Shops ~= nil and Shops.DoMoneyTransaction then\n";
+    s += "\t\t\tShops.DoMoneyTransaction(npc.id, dec, 0)\n";
+    s += "\t\telseif p ~= nil and p.inventory ~= nil and ItemUtils and ItemUtils.itemIDs then\n";
+    s += "\t\t\tp.inventory:DeleteItemOfClass(ItemUtils.itemIDs.money, dec)\n";
+    s += "\t\tend\n";
+    s += "\t\tif Game ~= nil and Game.ShowItemsTransfer and ItemUtils and ItemUtils.itemIDs then\n";
+    s += "\t\t\tGame.ShowItemsTransfer(ItemUtils.itemIDs.money, -dec)\n";
+    s += "\t\tend\n";
+    s += "\tend)\n";
+    s += "\t" + g + ".QaBeggarUnlock(soulId)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa beggar coin given npc=\" .. tostring(soulId) .. \" gr=\" .. tostring(groschen))\n";
+    s += "end\n";
+    s += "\n";
+    s += g + ".almsFoodFilter = \"food.fruit.*|food.meat.*|food.vegetable.*|food.mushroom.*|food.pastry.*|food.dairy.*\"\n";
+    s += g + ".almsDrinkFilter = \"food.drink.*\"\n";
+    s += g + ".npcDrunkBuff = \"21be065a-31f3-44bb-85c3-96ce42445fd0\"\n";
+    s += g + ".drinkAlcohol = {\n";
+    s += "\t[\"01d468fe-0fe8-4bb3-9bcc-e8abcbb9e9a4\"] = 15, [\"0b2fcda5-11d1-46c4-9336-67f433136fbf\"] = 3,\n";
+    s += "\t[\"0cfe3456-8eee-4cf5-bbaf-b632e3879be7\"] = 6,  [\"125ce7ce-2289-4419-a8cc-a4675bfb83c1\"] = 11,\n";
+    s += "\t[\"18920886-b5cf-45a6-86f9-eb92268f48bc\"] = 5,  [\"2529e246-6f1b-4529-8d6b-64245207bae8\"] = 30,\n";
+    s += "\t[\"38df365c-a4bb-462b-80cc-eb92f16930fa\"] = 10, [\"390c0dc8-23fd-42a0-91f2-a4d42f96a387\"] = 15,\n";
+    s += "\t[\"448d0ea2-c3b4-42ed-aadb-95bddecd206a\"] = 6,  [\"52afd6fa-9377-457c-83a2-b5b39321a4dc\"] = 5,\n";
+    s += "\t[\"573f381a-884a-4afd-b7f9-5d13342decbf\"] = 50, [\"5afcf991-f1ce-48f6-8188-71710835e538\"] = 6,\n";
+    s += "\t[\"5f4b1982-77c8-4d6a-a3b1-e3aa5ee499cc\"] = 8,  [\"60fa1492-0a52-48b5-8134-787453cdbcd3\"] = 6,\n";
+    s += "\t[\"671df15c-3341-440a-ad0e-e3f3eed603cc\"] = 70, [\"78c516d4-f64c-4d26-b59a-7a6a793632f4\"] = 10,\n";
+    s += "\t[\"7c5126cd-b010-4484-8465-22a3d69fa0df\"] = 11, [\"856c0dc8-23fd-23a0-91f2-a4d42f96a946\"] = 10,\n";
+    s += "\t[\"856c0dc8-23fd-43a0-91f2-a4d42f96a946\"] = 10, [\"856c0dc8-23fd-57a0-91f2-a4d42f96a946\"] = 10,\n";
+    s += "\t[\"856c0dc8-23fd-85a0-91f2-a4d42f96a841\"] = 10, [\"856c0dc8-23fd-85a0-91f2-a4d42f96a946\"] = 10,\n";
+    s += "\t[\"856c0dc8-23fd-95a0-91f2-a4d42f96a946\"] = 10, [\"86e325c8-9104-4e55-9c2c-8797f29ffc58\"] = 5,\n";
+    s += "\t[\"8eee3594-8fe9-4eb0-8971-07bfe8643898\"] = 11, [\"8f9a404d-3c13-4abb-91f7-7d111fe93782\"] = 12,\n";
+    s += "\t[\"93595b3f-64b1-411b-bd7d-79518aff3e35\"] = 5,  [\"99f1aec0-1f14-4006-ac1d-5614b28c5ba4\"] = 100,\n";
+    s += "\t[\"a0ab454f-2935-4744-8115-53aafe17d66b\"] = 11, [\"a19f631a-cde3-49fa-97c8-8dc7ef8eab03\"] = 4,\n";
+    s += "\t[\"a9ae4ee2-b096-423f-8ac7-c375acc17bec\"] = 90, [\"aa3286d9-2f20-43e9-a492-ade194ef62f4\"] = 11,\n";
+    s += "\t[\"bc8759ad-fc9b-4577-88a4-2008dbda647f\"] = 11, [\"c4e0a19f-43d8-4b8a-aa83-25f919e69a8b\"] = 11,\n";
+    s += "\t[\"c64b7286-07b8-4bdf-afd0-359171d35249\"] = 20, [\"c93e2332-2902-4d88-bdb1-cde721a77d9b\"] = 4,\n";
+    s += "\t[\"ca5a0aa3-e373-48ec-96e4-1c3b9907bac3\"] = 11, [\"d896e858-2a93-48bc-8c55-81eee57f82a6\"] = 20,\n";
+    s += "\t[\"da94ed8b-5b3b-4e2f-8c85-34ea3d0090ea\"] = 6,  [\"dea2883f-6bd9-4f6e-bae8-80322d428652\"] = 12,\n";
+    s += "\t[\"e1cfd45b-f055-41ad-9393-2609cfd0d3b8\"] = 15, [\"ebec6979-8181-491e-b28a-8252f9d782f5\"] = 11,\n";
+    s += "\t[\"f31650f8-cf73-4c97-85dc-2860c212b339\"] = 2,  [\"f6713b92-f35e-4b86-bd7a-02eeac968295\"] = 10,\n";
+    s += "\t[\"f831eca7-ee22-4d69-b08e-ce701e09eb9e\"] = 5,\n";
+    s += "}\n";
+    s += "\n";
+    s += "function " + g + ".QaBeggarDrink(soulId, alcAdded)\n";
+    s += "\tlocal alc = tonumber(alcAdded) or 0\n";
+    s += "\tlocal getDrunk = false\n";
+    s += "\tif alc > 0 then\n";
+    s += "\t\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\t\trec.beggarAlc = (tonumber(rec.beggarAlc) or 0) + alc\n";
+    s += "\t\tgetDrunk = (alc >= 15) or (rec.beggarAlc >= 12) or (math.random() < (alc / 18.0))\n";
+    s += "\t\tif getDrunk then rec.beggarDrunkUntil = " + g + ".Now() + 200 end\n";
+    s += "\tend\n";
+    s += "\tlocal tries = 0\n";
+    s += "\tlocal function doDrink()\n";
+    s += "\t\ttries = tries + 1\n";
+    s += "\t\tif " + g + ".InDialog() and tries < 60 then\n";
+    s += "\t\t\tScript.SetTimer(250, doDrink)\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal tgt = System.GetEntityByName(soulId)\n";
+    s += "\t\tif tgt == nil then return end\n";
+    s += "\t\tif " + g + ".NpcPlayUnstance ~= nil then\n";
+    s += "\t\t\tpcall(" + g + ".NpcPlayUnstance, tgt, \"camper_wineDrinking\", { hold = 6 })\n";
+    s += "\t\tend\n";
+    s += "\t\tif alc > 0 and tgt.soul ~= nil then\n";
+    s += "\t\t\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\t\t\tpcall(function()\n";
+    s += "\t\t\t\tif tgt.soul.SetState ~= nil then tgt.soul:SetState(\"alc\", math.min(1.0, (rec.beggarAlc or alc) / 25.0)) end\n";
+    s += "\t\t\tend)\n";
+    s += "\t\t\tif getDrunk then\n";
+    s += "\t\t\t\trec.beggarDrunkUntil = " + g + ".Now() + 200\n";
+    s += "\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\tif tgt.soul.AddBuff ~= nil then tgt.soul:AddBuff(" + g + ".npcDrunkBuff) end\n";
+    s += "\t\t\t\tend)\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE qa beggar drunk npc=\" .. tostring(soulId) .. \" alc=\" .. tostring(rec.beggarAlc))\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE qa beggar drank npc=\" .. tostring(soulId) .. \" alc=\" .. tostring(alc))\n";
+    s += "\tend\n";
+    s += "\tScript.SetTimer(200, doDrink)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaIsDrunk(soulId, npc)\n";
+    s += "\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\tif type(rec) == \"table\" and type(rec.beggarDrunkUntil) == \"number\" and " + g + ".Now() < rec.beggarDrunkUntil then\n";
+    s += "\t\treturn 1\n";
+    s += "\tend\n";
+    s += "\tlocal drunk = 0\n";
+    s += "\tif npc ~= nil and npc.soul ~= nil and npc.soul.GetState ~= nil then\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal a = tonumber(npc.soul:GetState(\"alc\")) or 0\n";
+    s += "\t\t\tlocal d = tonumber(npc.soul:GetState(\"dru\")) or 0\n";
+    s += "\t\t\tif a > 0.25 or d > 0.2 then drunk = 1 end\n";
+    s += "\t\tend)\n";
+    s += "\tend\n";
+    s += "\treturn drunk\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaBeggarTransfer(soulId, category)\n";
+    s += "\tlocal filter = \"\"\n";
+    s += "\tif category == \"food\" then filter = " + g + ".almsFoodFilter\n";
+    s += "\telseif category == \"drink\" then filter = " + g + ".almsDrinkFilter\n";
+    s += "\telseif category == \"clothes\" then filter = " + g + ".almsFilter\n";
+    s += "\tend\n";
+    s += "\tlocal tries = 0\n";
+    s += "\tlocal function openPicker()\n";
+    s += "\t\ttries = tries + 1\n";
+    s += "\t\tif " + g + ".InDialog() and tries < 30 then\n";
+    s += "\t\t\tScript.SetTimer(120, openPicker)\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tlocal npc = System.GetEntityByName(soulId)\n";
+    s += "\t\tif p == nil or p.actor == nil or npc == nil then return end\n";
+    s += "\t\tlocal pp = p:GetWorldPos()\n";
+    s += "\t\tlocal tname = \"mn_qa_alms_\" .. tostring(soulId)\n";
+    s += "\t\tlocal old = System.GetEntityByName(tname)\n";
+    s += "\t\tif old ~= nil then pcall(function() System.RemoveEntity(old.id) end) end\n";
+    s += "\t\tlocal ok, trig = pcall(System.SpawnEntity, {\n";
+    s += "\t\t\tclass = \"InteractionTrigger\", name = tname,\n";
+    s += "\t\t\tposition = { x = pp.x, y = pp.y, z = pp.z - 5.0 },\n";
+    s += "\t\t\torientation = { x = 0, y = 1, z = 0 },\n";
+    s += "\t\t\tproperties = { bQuestSystemTrigger = false, Click = { bIsActive = false }, Hold = { bIsActive = false } },\n";
+    s += "\t\t})\n";
+    s += "\t\tif not ok or trig == nil then return end\n";
+    s += "\t\ttrig.usedItems = {}\n";
+    s += "\t\ttrig.OnInventoryItemUsed = function(self, itemWuid)\n";
+    s += "\t\t\ttable.insert(self.usedItems, itemWuid)\n";
+    s += "\t\tend\n";
+    s += "\t\ttrig.OnInventoryClosed = function(self)\n";
+    s += "\t\t\tlocal given = 0\n";
+    s += "\t\t\tlocal drinkAlc = 0\n";
+    s += "\t\t\tlocal pl = " + g + ".Player()\n";
+    s += "\t\t\tlocal tgt = System.GetEntityByName(soulId)\n";
+    s += "\t\t\tif pl ~= nil and pl.inventory ~= nil and tgt ~= nil and tgt.inventory ~= nil then\n";
+    s += "\t\t\t\tfor _, wuid in ipairs(self.usedItems or {}) do\n";
+    s += "\t\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\t\tlocal it = ItemManager ~= nil and ItemManager.GetItem and ItemManager.GetItem(wuid) or nil\n";
+    s += "\t\t\t\t\t\tlocal cls = it ~= nil and it.class or nil\n";
+    s += "\t\t\t\t\t\tlocal moved = (cls ~= nil) and " + g + ".MoveOne(pl, tgt, cls) or 0\n";
+    s += "\t\t\t\t\t\tif moved > 0 then\n";
+    s += "\t\t\t\t\t\t\tgiven = given + 1\n";
+    s += "\t\t\t\t\t\t\tif Game ~= nil and Game.ShowItemsTransfer then Game.ShowItemsTransfer(cls, -1) end\n";
+    s += "\t\t\t\t\t\t\tif category == \"clothes\" and tgt.actor ~= nil and tgt.actor.EquipInventoryItem ~= nil then\n";
+    s += "\t\t\t\t\t\t\t\tlocal rows = " + g + ".Rows(tgt, cls)\n";
+    s += "\t\t\t\t\t\t\t\tif rows ~= nil and rows[1] ~= nil and rows[1].id ~= nil then\n";
+    s += "\t\t\t\t\t\t\t\t\tpcall(function() tgt.actor:EquipInventoryItem(rows[1].id) end)\n";
+    s += "\t\t\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\t\telseif category == \"drink\" then\n";
+    s += "\t\t\t\t\t\t\t\tpcall(function() tgt.inventory:DeleteItemOfClass(cls, 1) end)\n";
+    s += "\t\t\t\t\t\t\t\tlocal a = " + g + ".drinkAlcohol and " + g + ".drinkAlcohol[string.lower(tostring(cls))] or 0\n";
+    s += "\t\t\t\t\t\t\t\tdrinkAlc = drinkAlc + a\n";
+    s += "\t\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\tend)\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tpcall(function() System.RemoveEntity(self.id) end)\n";
+    s += "\t\t\tif given > 0 then\n";
+    s += "\t\t\t\t" + g + ".QaBeggarUnlock(soulId)\n";
+    s += "\t\t\t\tif category == \"drink\" then\n";
+    s += "\t\t\t\t\t" + g + ".QaBeggarDrink(soulId, drinkAlc)\n";
+    s += "\t\t\t\t\t" + g + ".Log(\"BRIDGE qa beggar alms given npc=\" .. tostring(soulId) .. \" cat=drink items=\" .. tostring(given))\n";
+    s += "\t\t\t\t\treturn\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE qa beggar alms given npc=\" .. tostring(soulId) .. \" cat=\" .. tostring(category) .. \" items=\" .. tostring(given))\n";
+    s += "\t\t\t\tlocal qaIdx = " + g + ".qaNpcs and " + g + ".qaNpcs[soulId] or 0\n";
+    s += "\t\t\t\tif qaIdx > 0 and tgt ~= nil and tgt.actor ~= nil and tgt.actor.RequestDialog ~= nil then\n";
+    s += "\t\t\t\t\t" + g + ".npc = tgt; " + g + ".user = pl; " + g + ".qaActive = true\n";
+    s += "\t\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, qaIdx) end)\n";
+    s += "\t\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 8) end)\n";
+    s += "\t\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, " + g + ".QaIsDrunk(soulId, tgt)) end)\n";
+    s += "\t\t\t\t\tpcall(" + g + ".QaSyncSlots, soulId)\n";
+    s += "\t\t\t\t\t" + g + ".Talking(true)\n";
+    s += "\t\t\t\t\tpcall(function() Script.SetTimer(180, function()\n";
+    s += "\t\t\t\t\t\tpcall(function() tgt.actor:RequestDialog(pl.id, \"\", false, true, false) end)\n";
+    s += "\t\t\t\t\t\tpcall(" + g + ".QaWatch)\n";
+    s += "\t\t\t\t\tend) end)\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal opened = pcall(function() p.actor:OpenItemSelectionFilter(trig.id, filter) end)\n";
+    s += "\t\tif not opened then pcall(function() p.actor:OpenItemMultiselectionFilter(trig.id, filter) end) end\n";
+    s += "\tend\n";
+    s += "\tScript.SetTimer(150, openPicker)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFavorDone(soulId)\n";
+    s += "\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\trec.qaTrust = true\n";
+    s += "\trec.qaFavor = \"done\"\n";
+    s += "\trec.qaReady = nil\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 5) end)\n";
+    s += "\t" + g + ".QaSyncSlots(soulId)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa favor done npc=\" .. tostring(soulId))\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFavorBypass(soulId)\n";
+    s += "\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\trec.qaTrust = true\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 5) end)\n";
+    s += "\t" + g + ".QaSyncSlots(soulId)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa favor bypass npc=\" .. tostring(soulId))\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaWriteLetterDone(soulId, style)\n";
+    s += "\tpcall(function() Game.SendInfoText(\"@ui_mn_qa_writing\", true, nil, 3.0) end)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa write_letter done npc=\" .. tostring(soulId) .. \" style=\" .. tostring(style))\n";
+    s += "\t" + g + ".QaFavorDone(soulId)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFavorAccept(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tif d == nil or d.favor == nil then return end\n";
+    s += "\tlocal f = d.favor\n";
+    s += "\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\tif f.kind == \"loan\" and (f.groschen or 0) > 0 then\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\tlocal npc = System.GetEntityByName(soulId)\n";
+    s += "\t\t\tlocal dec = math.floor(f.groschen * 10)\n";
+    s += "\t\t\tif npc ~= nil and Shops ~= nil and Shops.DoMoneyTransaction then\n";
+    s += "\t\t\t\tShops.DoMoneyTransaction(npc.id, dec, 0)\n";
+    s += "\t\t\telseif p ~= nil and p.inventory ~= nil and ItemUtils and ItemUtils.itemIDs then\n";
+    s += "\t\t\t\tp.inventory:DeleteItemOfClass(ItemUtils.itemIDs.money, dec)\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif Game ~= nil and Game.ShowItemsTransfer and ItemUtils and ItemUtils.itemIDs then\n";
+    s += "\t\t\t\tGame.ShowItemsTransfer(ItemUtils.itemIDs.money, -dec)\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend)\n";
+    s += "\t\t" + g + ".QaFavorDone(soulId)\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tif f.kind == \"write_letter\" then\n";
+    s += "\t\tpcall(function() Game.SendInfoText(\"@ui_mn_qa_writing\", true, nil, 3.0) end)\n";
+    s += "\t\t" + g + ".QaFavorDone(soulId)\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\trec.qaFavor = \"active\"\n";
+    s += "\trec.qaReady = false\n";
+    s += "\trec.qaReadyPulsed = false\n";
+    s += "\trec.qaPinPlaced = false\n";
+    s += "\trec.qaAcceptedAt = " + g + ".WorldTime()\n";
+    s += "\tlocal nextState = " + g + ".QaFavorReady(soulId) and 4 or 3\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, nextState) end)\n";
+    s += "\tif f.kind == \"deliver\" or f.kind == \"drop_off\" then\n";
+    s += "\t\tlocal carry = " + g + ".QaCarryClass(f)\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\tif p ~= nil and p.inventory ~= nil then\n";
+    s += "\t\t\t\tp.inventory:CreateItem(carry, 100, 1)\n";
+    s += "\t\t\t\tif Game ~= nil and Game.ShowItemsTransfer then Game.ShowItemsTransfer(carry, 1) end\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend)\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".QaQuestPulse, soulId, \"open\")\n";
+    s += "\tif nextState == 4 then\n";
+    s += "\t\trec.qaReadyPulsed = true\n";
+    s += "\t\tpcall(" + g + ".QaQuestPulse, soulId, \"ready\")\n";
+    s += "\tend\n";
+    s += "\tif (f.kind == \"pray\" or f.kind == \"drop_off\") and f.pos ~= nil and f.pos ~= \"\" then\n";
+    s += "\t\tlocal pt = " + g + ".QaParsePos(f.pos)\n";
+    s += "\t\tif pt ~= nil then\n";
+    s += "\t\t\t" + g + ".qaShrineActive = " + g + ".qaShrineActive or {}\n";
+    s += "\t\t\t" + g + ".qaShrineActive[soulId] = pt\n";
+    s += "\t\t\tpcall(" + g + ".QaSpawnShrineTrigger, soulId, pt, f.kind)\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".WatchArm, \"locate\")\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa favor accept npc=\" .. tostring(soulId) .. \" kind=\" .. tostring(f.kind))\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaSpawnShrineTrigger(soulId, pt, kind)\n";
+    s += "\tlocal isDrop = (kind == \"drop_off\")\n";
+    s += "\tlocal tname = (isDrop and \"mn_qa_drop_\" or \"mn_qa_pray_\") .. tostring(soulId)\n";
+    s += "\tif System.GetEntityByName(tname) ~= nil then return end\n";
+    s += "\tlocal hint = isDrop and \"@ui_mn_qa_dropoff\" or \"@ui_mn_qa_pray\"\n";
+    s += "\tlocal msg = isDrop and \"@ui_mn_qa_dropped\" or \"@ui_mn_qa_praying\"\n";
+    s += "\tpcall(" + g + ".SpawnClueTrigger, tname, pt, hint, 3.2, function()\n";
+    s += "\t\tlocal rec = " + g + ".QaRecord(soulId)\n";
+    s += "\t\trec.qaReady = true\n";
+    s += "\t\trec.qaReadyPulsed = true\n";
+    s += "\t\tif isDrop then\n";
+    s += "\t\t\tlocal d = " + g + ".qaData and " + g + ".qaData[soulId] or nil\n";
+    s += "\t\t\tlocal carry = " + g + ".QaCarryClass(d ~= nil and d.favor or nil)\n";
+    s += "\t\t\tpcall(function()\n";
+    s += "\t\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\t\tif p ~= nil and p.inventory ~= nil then p.inventory:DeleteItemOfClass(carry, 1) end\n";
+    s += "\t\t\t\tif Game ~= nil and Game.ShowItemsTransfer then Game.ShowItemsTransfer(carry, -1) end\n";
+    s += "\t\t\tend)\n";
+    s += "\t\tend\n";
+    s += "\t\tif " + g + ".qaShrineActive then " + g + ".qaShrineActive[soulId] = nil end\n";
+    s += "\t\tpcall(" + g + ".QaClearPin, soulId)\n";
+    s += "\t\tpcall(function() Game.SendInfoText(msg, true, nil, 3.5) end)\n";
+    s += "\t\tpcall(" + g + ".QaQuestPulse, soulId, \"ready\")\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE qa shrine prayed npc=\" .. tostring(soulId))\n";
+    s += "\tend)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaFavorComplete(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tif d ~= nil and d.favor ~= nil then\n";
+    s += "\t\tlocal f = d.favor\n";
+    s += "\t\tif (f.kind == \"treat\" or f.kind == \"supply\" or f.kind == \"forage\" or f.kind == \"diagnose\") and f.item ~= \"\" then\n";
+    s += "\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\tlocal npc = System.GetEntityByName(soulId)\n";
+    s += "\t\t\tlocal need = f.count or 1\n";
+    s += "\t\t\tlocal moved = 0\n";
+    s += "\t\t\tif p ~= nil and npc ~= nil and " + g + ".MoveOne ~= nil then\n";
+    s += "\t\t\t\tfor _ = 1, need do\n";
+    s += "\t\t\t\t\tlocal m = " + g + ".MoveOne(p, npc, f.item) or 0\n";
+    s += "\t\t\t\t\tif m < 1 then break end\n";
+    s += "\t\t\t\t\tmoved = moved + m\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif moved < need and p ~= nil and p.inventory ~= nil then\n";
+    s += "\t\t\t\tpcall(function() p.inventory:DeleteItemOfClass(f.item, need - moved) end)\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tpcall(function() if Game ~= nil and Game.ShowItemsTransfer then Game.ShowItemsTransfer(f.item, -need) end end)\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE qa item handed npc=\" .. tostring(soulId) .. \" item=\" .. tostring(f.item) .. \" need=\" .. tostring(need) .. \" moved=\" .. tostring(moved) .. \" remain=\" .. tostring(p ~= nil and " + g + ".Count(p, f.item) or -1))\n";
+    s += "\t\t\tif f.kind == \"supply\" or f.kind == \"forage\" then\n";
+    s += "\t\t\t\tlocal unit = " + g + ".qaItemPrice[f.item] or 0\n";
+    s += "\t\t\t\tif unit > 0 then\n";
+    s += "\t\t\t\t\tlocal pay = math.max(1, math.floor(unit * need + 0.5))\n";
+    s += "\t\t\t\t\tpcall(" + g + ".PayMoney, pay, \"qa fetch reimbursed \" .. tostring(soulId))\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".QaClearPin, soulId)\n";
+    s += "\tpcall(" + g + ".QaQuestPulse, soulId, \"done\")\n";
+    s += "\t" + g + ".QaFavorDone(soulId)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaPairAsked(soulId, slot)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tlocal pr = d ~= nil and d.pairs ~= nil and d.pairs[slot] or nil\n";
+    s += "\tif pr == nil then return end\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa pair asked npc=\" .. tostring(soulId) .. \" slot=\" .. tostring(slot) .. \" cat=\" .. tostring(pr.cat))\n";
+    s += "\tif pr.msoul ~= nil and pr.msoul ~= \"\" then\n";
+    s += "\t\tpcall(" + g + ".Locate, pr.msoul, nil)\n";
+    s += "\telseif pr.mpos ~= nil and pr.mpos ~= \"\" then\n";
+    s += "\t\tlocal pt = " + g + ".QaParsePos(pr.mpos)\n";
+    s += "\t\tif pt ~= nil then pcall(" + g + ".LocatePoint, pt[1], pt[2], pt[3], pr.mlabel) end\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaTipAsked(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tlocal tp = d ~= nil and d.tip or nil\n";
+    s += "\tif tp == nil then return end\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa tip asked npc=\" .. tostring(soulId) .. \" tipster=\" .. tostring(tp.isTipster) .. \" kind=\" .. tostring(tp.kind) .. \" ref=\" .. tostring(tp.refSoul))\n";
+    s += "\tif tp.isTipster then\n";
+    s += "\t\tif tp.msoul ~= nil and tp.msoul ~= \"\" then\n";
+    s += "\t\t\tpcall(" + g + ".Locate, tp.msoul, nil)\n";
+    s += "\t\telseif tp.mpos ~= nil and tp.mpos ~= \"\" then\n";
+    s += "\t\t\tlocal pt = " + g + ".QaParsePos(tp.mpos)\n";
+    s += "\t\t\tif pt ~= nil then pcall(" + g + ".LocatePoint, pt[1], pt[2], pt[3], tp.mlabel) end\n";
+    s += "\t\tend\n";
+    s += "\telseif tp.refSoul ~= nil and tp.refSoul ~= \"\" then\n";
+    s += "\t\tlocal tref = " + g + ".Soul(tp.refSoul)\n";
+    s += "\t\ttref.qaTrust = true\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE qa tip referral unlocked \" .. tostring(tp.refSoul))\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaTipDirections(soulId)\n";
+    s += "\tlocal d = " + g + ".qaData[soulId]\n";
+    s += "\tlocal tp = d ~= nil and d.tip or nil\n";
+    s += "\tif tp == nil or tp.refSoul == nil or tp.refSoul == \"\" then return end\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa tip directions npc=\" .. tostring(soulId) .. \" to=\" .. tostring(tp.refSoul))\n";
+    s += "\tpcall(" + g + ".Locate, tp.refSoul, nil)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaWatchDeadlines()\n";
+    s += "\tlocal souls = " + g + ".state and " + g + ".state.souls or nil\n";
+    s += "\tif type(souls) ~= \"table\" then return end\n";
+    s += "\tlocal now = " + g + ".WorldTime()\n";
+    s += "\tif type(now) ~= \"number\" then return end\n";
+    s += "\tlocal limit = (" + g + ".qaDeadlineHours or 72) * 3600\n";
+    s += "\tfor sid, rec in pairs(souls) do\n";
+    s += "\t\tif type(rec) == \"table\" and rec.qaFavor == \"active\" and type(rec.qaAcceptedAt) == \"number\" and (now - rec.qaAcceptedAt) >= limit then\n";
+    s += "\t\t\trec.qaFavor = \"expired\"\n";
+    s += "\t\t\trec.qaReady = nil\n";
+    s += "\t\t\trec.qaReadyPulsed = nil\n";
+    s += "\t\t\trec.qaAcceptedAt = nil\n";
+    s += "\t\t\tif " + g + ".qaShrineActive then " + g + ".qaShrineActive[sid] = nil end\n";
+    s += "\t\t\tpcall(" + g + ".QaClearPin, sid)\n";
+    s += "\t\t\tpcall(" + g + ".QaQuestPulse, sid, \"fail\")\n";
+    s += "\t\t\tlocal ent = System.GetEntityByName(sid)\n";
+    s += "\t\t\tif ent ~= nil and ent.soul ~= nil then\n";
+    s += "\t\t\t\tpcall(function() ent.soul:ModifyPlayerReputation(\"quest_decrease_3_small\", 1) end)\n";
+    s += "\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\tlocal fid = ent.soul:GetFactionID()\n";
+    s += "\t\t\t\t\tlocal fac = fid ~= nil and RPG ~= nil and RPG.GetFactionById and RPG.GetFactionById(fid) or nil\n";
+    s += "\t\t\t\t\tif fac ~= nil and fac.AddReputation then fac:AddReputation(-10) end\n";
+    s += "\t\t\t\tend)\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tlocal d = " + g + ".qaData and " + g + ".qaData[sid] or nil\n";
+    s += "\t\t\tif d ~= nil and d.favor ~= nil and type(d.favor.kin) == \"string\" and d.favor.kin ~= \"\" then\n";
+    s += "\t\t\t\tfor ks in string.gmatch(d.favor.kin, \"[^,]+\") do\n";
+    s += "\t\t\t\t\tlocal k = ks:match(\"^%s*(.-)%s*$\")\n";
+    s += "\t\t\t\t\tlocal ke = k ~= \"\" and System.GetEntityByName(k) or nil\n";
+    s += "\t\t\t\t\tif ke ~= nil and ke.soul ~= nil then\n";
+    s += "\t\t\t\t\t\tpcall(function() ke.soul:ModifyPlayerReputation(\"quest_decrease_2_minor\", 1) end)\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tpcall(function() Game.SendInfoText(\"@ui_mn_qa_favor_expired\", true, nil, 4.0) end)\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE qa favor expired npc=\" .. tostring(sid))\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaEnd()\n";
+    s += "\tif not " + g + ".qaActive then return end\n";
+    s += "\t" + g + ".qaActive = false\n";
+    s += "\tif " + g + ".qaVoiceStanding then\n";
+    s += "\t\t" + g + ".qaVoiceStanding = false\n";
+    s += "\t\tif " + g + ".saying then " + g + ".SayStop(\"conversation over\") end\n";
+    s += "\t\t" + g + ".SayReset()\n";
+    s += "\t\t" + g + ".active = false\n";
+    s += "\t\t" + g + ".opened = false\n";
+    s += "\t\t" + g + ".choosing = false\n";
+    s += "\t\tpcall(" + g + ".LipStop, \"qa end\")\n";
+    s += "\t\t" + g + ".Caption(false)\n";
+    s += "\t\t" + g + ".Disk(" + g + ".diskRest)\n";
+    s += "\t\t" + g + ".diskOn = false\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE left\")\n";
+    s += "\tend\n";
+    s += "\t" + g + ".SayHint(false)\n";
+    s += "\t" + g + ".sayHintPushed = false\n";
+    s += "\t" + g + ".sayHintControl = nil\n";
+    s += "\t" + g + ".TypingClose()\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMetVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTargetVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMsgVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTipVar, 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, 0) end)\n";
+    s += "\tfor slot = 1, 4 do pcall(function() Variables.SetGlobal(" + g + ".qaSlotVars[slot], 0) end) end\n";
+    s += "\t" + g + ".Talking(false)\n";
+    s += "\tpcall(" + g + ".BakedLipStop, \"qa end\")\n";
+    s += "\t" + g + ".npc = nil\n";
+    s += "\t" + g + ".user = nil\n";
+    s += "\t" + g + ".qaReturnIdx = 0\n";
+    s += "\t" + g + ".qaReturnSoul = nil\n";
+    s += "\t" + g + ".qaReturnDrunk = 0\n";
+    s += "\t" + g + ".qaScene = \"\"\n";
+    s += "\tpcall(" + g + ".FramesDrop)\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".QaWatch()\n";
+    s += "\tlocal sawDialog = false\n";
+    s += "\tlocal hintShown = false\n";
+    s += "\tlocal wasSpeaking = false\n";
+    s += "\tlocal lastHintAt = 0\n";
+    s += "\tlocal startedAt = " + g + ".Now()\n";
+    s += "\tlocal function tick()\n";
+    s += "\t\tif not " + g + ".qaActive then return end\n";
+    s += "\t\tif " + g + ".InDialog() then\n";
+    s += "\t\t\tsawDialog = true\n";
+    s += "\t\t\tlocal speaking = " + g + ".talkCaption == true or " + g + ".bakedLipKey ~= nil\n";
+    s += "\t\t\tif speaking then wasSpeaking = true end\n";
+    s += "\t\t\tif " + g + ".appAlive and not " + g + ".saying then\n";
+    s += "\t\t\t\tlocal now = " + g + ".Now()\n";
+    s += "\t\t\t\tlocal finishedLine = wasSpeaking and not speaking\n";
+    s += "\t\t\t\tif finishedLine then wasSpeaking = false end\n";
+    s += "\t\t\t\tif not hintShown or finishedLine or (now - lastHintAt) >= 1.5 or (" + g + ".sayHintControl ~= nil and " + g + ".SayHintControl() ~= " + g + ".sayHintControl) then\n";
+    s += "\t\t\t\t\t" + g + ".SayHint(true)\n";
+    s += "\t\t\t\t\thintShown = true\n";
+    s += "\t\t\t\t\tlastHintAt = now\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\telseif sawDialog or (" + g + ".Now() - startedAt) > 3.0 then\n";
+    s += "\t\t\t" + g + ".QaEnd()\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Script.SetTimer(250, tick) end)\n";
+    s += "\tend\n";
+    s += "\tpcall(function() Script.SetTimer(250, tick) end)\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".Step()\n";
     // Standing next to the other party is what says the conversation is still
     // wanted. Walking off is the way out of something that offers no menu to leave
@@ -19363,6 +21982,40 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".turnAtOpen = " + g + ".turn\n";
     s += "\t\t" + g + ".appChecked = false\n";
     s += "\t\t" + g + ".appDown = false\n";
+    s += "\t\tlocal soulId = " + g + ".SoulName(" + g + ".npc)\n";
+    s += "\t\tlocal qaIdx = soulId ~= nil and " + g + ".qaNpcs[soulId] or nil\n";
+    s += "\t\tif qaIdx ~= nil then\n";
+    s += "\t\t\t" + g + ".Disk(" + g + ".diskRead, true)\n";
+    s += "\t\t\tlocal alive = " + g + ".AppAlive()\n";
+    s += "\t\t\t" + g + ".Disk(" + g + ".diskRest, true)\n";
+    s += "\t\t\tif not alive then\n";
+    s += "\t\t\t\tlocal met = 0\n";
+    s += "\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\t\t\t\t\tif rec ~= nil and (rec.met or 0) > 1 then met = 1 end\n";
+    s += "\t\t\t\tend)\n";
+                s += "\t\t\t\t" + g + ".active = false\n";
+                s += "\t\t\t\t" + g + ".opened = false\n";
+                s += "\t\t\t\t" + g + ".qaActive = true\n";
+                s += "\t\t\t\tlocal qaState = " + g + ".QaComputeState(soulId, " + g + ".npc)\n";
+                s += "\t\t\t\tlocal _, qaTarget, qaMsg = " + g + ".QaFindTargetGiver(soulId)\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, qaIdx) end)\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaMetVar, met) end)\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, qaState) end)\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaTargetVar, qaTarget or 0) end)\n";
+                s += "\t\t\t\tlocal qaDrunk = " + g + ".QaIsDrunk(soulId, " + g + ".npc)\n";
+                s += "\t\t\t\tif " + g + ".NpcStop ~= nil and " + g + ".npcOrders ~= nil and " + g + ".npcOrders[soulId] ~= nil then pcall(" + g + ".NpcStop, " + g + ".npc) end\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaMsgVar, qaMsg or 0) end)\n";
+                s += "\t\t\t\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, qaDrunk) end)\n";
+                s += "\t\t\t\tpcall(" + g + ".QaSyncSlots, soulId)\n";
+                s += "\t\t\t\t" + g + ".Talking(true)\n";
+                s += "\t\t\t\t" + g + ".Attempt(" + g + ".npc, " + g + ".user)\n";
+                s += "\t\t\t\tpcall(" + g + ".QaWatch)\n";
+                s += "\t\t\t\t" + g + ".Log(\"BRIDGE qa start npc=\" .. tostring(soulId) .. \" idx=\" .. tostring(qaIdx) .. \" met=\" .. tostring(met) .. \" state=\" .. tostring(qaState) .. \" drunk=\" .. tostring(qaDrunk))\n";
+                s += "\t\t\t\treturn\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
     s += "\t\t" + g + ".Talking(true)\n";
     s += "\t\t" + g + ".Attempt(" + g + ".npc, " + g + ".user)\n";
     s += "\tend\n";
@@ -19410,7 +22063,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // lines captioned over it and the menu never drawn. The old talk is cut (InterruptDialogs,
     // which takes IsInDialog down in the same call) and ours asked for again, once; the
     // clocks start over from here.
-    s += "\tif " + g + ".opened and " + g + ".InDialog() and " + g + ".beats == 0 and not " + g + ".retaken and\n";
+    s += "\tif " + g + ".opened and " + g + ".InDialog() and " + g + ".beats == 0 and not " + g + ".retaken and not " + g + ".qaVoiceStanding and\n";
     s += "\t\t\t" + g + ".ticks - " + g + ".openedAt >= " + std::to_string(kNoBeatTicks) + " then\n";
     s += "\t\t" + g + ".retaken = true\n";
     s += "\t\t" + g + ".Log(\"BRIDGE opened but no beat in \" .. ((" + g + ".ticks - " + g + ".openedAt) * 0.4) ..\n";
@@ -19441,7 +22094,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // the first beat -- the greeting and a 423-character offer, forty seconds of voice --
     // and was cut at fifteen as stuck, the player dropped to the autosave's black screen
     // with no menu. A line being read or spoken is the graph moving, not resting.
-    s += "\tif " + g + ".beats == 0 and " + g + ".InDialog() and not " + g + ".menuHeld and\n";
+    s += "\tif " + g + ".beats == 0 and " + g + ".InDialog() and not " + g + ".menuHeld and not " + g + ".qaVoiceStanding and\n";
     s += "\t\t\t" + g + ".ticks >= " + g + ".hold and\n";
     s += "\t\t\t" + g + ".ticks - math.max(" + g + ".openedAt, " + g + ".playedAt) > " + g + ".stuckTicks then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE open but never beat, the graph is stuck\")\n";
@@ -19633,6 +22286,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".lipPieced = false\n";
     s += "\t" + g + ".cutShort = false\n";
     s += "\t" + g + ".menuHeld = false\n";
+    s += "\t" + g + ".qaReturnIdx = 0\n";
+    s += "\t" + g + ".qaReturnSoul = nil\n";
+    s += "\t" + g + ".qaReturnDrunk = 0\n";
     // A beat still waiting to play is not going to now, and a code left up would gate
     // every face of the next conversation.
     s += "\tif " + g + ".questCode ~= 0 or #" + g + ".questQueue > 0 then\n";
@@ -20942,6 +23598,11 @@ std::string emit_conversation_lua(const std::string& modid,
     // the last one until the player picks.
     s += "function " + g + ".Choose()\n";
     s += "\tif not " + g + ".active then return end\n";
+    s += "\tif " + g + ".qaVoiceStanding then\n";
+    s += "\t\t" + g + ".choosing = false\n";
+    s += "\t\tif " + g + ".qaActive and " + g + ".appAlive and not " + g + ".saying then " + g + ".SayHint(true) end\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
     // The round after a spoken line: the engine's decision from the last round is still
     // presented (MenuSpoken), so there is no code to set and no boundary to wait for. The
     // round's bookkeeping, and the rows drawn over the standing list as they land
@@ -20955,6 +23616,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".menuDrawn = 0\n";
     s += "\t\t" + g + ".menuLeaveRow = " + g + ".menuRows\n";
     s += "\t\t" + g + ".menuSayRow = " + g + ".menuRows - 1\n";
+    s += "\t\t" + g + ".menuBackRow = 0\n";
     s += "\t\t" + g + ".optionsTotal = nil\n";
     s += "\t\t" + g + ".menuClosed = false\n";
     s += "\t\t" + g + ".menuSayLabel = nil\n";
@@ -20980,6 +23642,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".menuDrawn = 0\n";
     s += "\t" + g + ".menuLeaveRow = " + g + ".menuRows\n";
     s += "\t" + g + ".menuSayRow = " + g + ".menuRows - 1\n";
+    s += "\t" + g + ".menuBackRow = 0\n";
     s += "\t" + g + ".optionsTotal = nil\n";
     s += "\t" + g + ".menuClosed = false\n";
     s += "\t" + g + ".menuSayLabel = nil\n";
@@ -21145,9 +23808,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tif " + g + ".options[row] ~= nil then last = row end\n";
     s += "\tend\n";
     s += "\tlocal closed = " + g + ".menuClosed and last > 0\n";
-    s += "\tlocal extra = closed and 0 or 2\n";
+    s += "\tlocal hasBack = not closed and (" + g + ".qaReturnIdx or 0) > 0\n";
+    s += "\tlocal extra = closed and 0 or (hasBack and 3 or 2)\n";
     s += "\t" + g + ".menuSayRow = closed and 0 or last + 1\n";
-    s += "\t" + g + ".menuLeaveRow = closed and 0 or last + 2\n";
+    s += "\t" + g + ".menuBackRow = hasBack and (last + 2) or 0\n";
+    s += "\t" + g + ".menuLeaveRow = closed and 0 or (hasBack and last + 3 or last + 2)\n";
     s += "\tfor row = 1, last + extra do\n";
     s += "\t\tlocal text = " + g + ".menuLeave\n";
     s += "\t\tif row <= last then\n";
@@ -21155,6 +23820,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tif opt ~= nil then text = opt.text; have = have + 1 else text = \"\"; empty[#empty + 1] = row end\n";
     s += "\t\telseif row == last + 1 then\n";
     s += "\t\t\ttext = sayText or " + g + ".menuSayLabel or " + g + ".menuSay\n";
+    s += "\t\telseif hasBack and row == last + 2 then\n";
+    s += "\t\t\ttext = " + g + ".menuBack\n";
     s += "\t\tend\n";
     s += "\t\tvalues[#values + 1] = text\n";
     s += "\t\tvalues[#values + 1] = false\n";
@@ -21322,7 +23989,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal opt = " + g + ".options[row]\n";
     // The way out is the last row of the graph, or wherever the short list drew it.
     s += "\tlocal leaving = row == " + g + ".menuRows or (opt == nil and row == " + g + ".menuLeaveRow)\n";
-    s += "\tlocal saying = not leaving and opt == nil and row == " + g + ".menuSayRow\n";
+    s += "\tlocal backing = not leaving and opt == nil and " + g + ".menuBackRow > 0 and row == " + g + ".menuBackRow\n";
+    s += "\tlocal saying = not leaving and not backing and opt == nil and row == " + g + ".menuSayRow\n";
     s += "\tlocal heard = nil\n";
     s += "\tif " + g + ".SayVoice() then\n";
     s += "\t\tif saying and " + g + ".typed ~= \"\" then heard = " + g + ".typed end\n";
@@ -21338,6 +24006,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".Log(\"BRIDGE picked \" .. row .. \" leave -- \" .. " + g + ".menuLeave)\n";
     s += "\t\t" + g + ".Leave(\"ended\")\n";
     s += "\t\t" + g + ".OnClosed()\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\tif backing then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE picked \" .. row .. \" back -- \" .. " + g + ".menuBack)\n";
+    s += "\t\t" + g + ".QaReturnFromFreeform()\n";
     s += "\t\treturn\n";
     s += "\tend\n";
     s += "\tif " + g + ".face == " + g + ".chooseCode then " + g + ".SetFaceCode(" + g + ".restFace) end\n";
@@ -21437,7 +24110,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // cancelled and the line waits for the next release. In the typed slot, and anywhere
     // else, the button is nothing.
     s += "function " + g + ".SayTalk(activation)\n";
-    s += "\tif not " + g + ".active then return true end\n";
+    s += "\tif not " + g + ".active and not (" + g + ".qaActive and " + g + ".appAlive) then return true end\n";
     s += "\tif activation == \"press\" then\n";
     s += "\t\tif " + g + ".SayVoice() then\n";
     s += "\t\t\t" + g + ".talkDown = true\n";
@@ -21446,6 +24119,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\treturn true\n";
     s += "\t\tend\n";
     s += "\t\tif " + g + ".saying then return true end\n";
+    s += "\t\tif " + g + ".qaActive and " + g + ".appAlive then\n";
+    s += "\t\t\tif not " + g + ".active then " + g + ".QaStartVoice() end\n";
+    s += "\t\t\t" + g + ".SayVoiceOpen()\n";
+    s += "\t\t\treturn true\n";
+    s += "\t\tend\n";
     s += "\t\tif not " + g + ".choosing or not " + g + ".menuUp or " + g + ".menuSayRow <= 0 then\n";
     s += "\t\t\t" + g + ".Log(\"BRIDGE talk pressed with no say row to take it\")\n";
     s += "\t\t\treturn true\n";
@@ -21476,7 +24154,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".cursorOn = true\n";
     s += "\t" + g + ".typingDismissed = false\n";
     s += "\t" + g + ".Log(\"BRIDGE say start voice\")\n";
-    s += "\t" + g + ".MenuDraw(" + g + ".menuSayListening)\n";
+    s += "\tif " + g + ".qaVoiceStanding then\n";
+    s += "\t\t" + g + ".SayHint(false)\n";
+    s += "\telse\n";
+    s += "\t\t" + g + ".MenuDraw(" + g + ".menuSayListening)\n";
+    s += "\tend\n";
     s += "\t" + g + ".BlinkArm()\n";
     s += "\t" + g + ".Refresh()\n";
     s += "end\n";
@@ -21501,7 +24183,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".SayStop(why)\n";
     s += "\t" + g + ".typed = \"\"\n";
     s += "\t" + g + ".Refresh()\n";
-    s += "\tif " + g + ".choosing and " + g + ".menuUp then " + g + ".MenuDraw() end\n";
+    s += "\tif " + g + ".qaVoiceStanding then\n";
+    s += "\t\tif " + g + ".qaActive and " + g + ".appAlive then " + g + ".SayHint(true) end\n";
+    s += "\telseif " + g + ".choosing and " + g + ".menuUp then\n";
+    s += "\t\t" + g + ".MenuDraw()\n";
+    s += "\tend\n";
     s += "end\n";
     s += "\n";
     // The app has no ear to open (a build without one, no microphone): the voice slot
@@ -21535,7 +24221,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".SayStop(\"sent\")\n";
     s += "\tif voice then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE picked \" .. " + g + ".menuSayRow .. \" say -- \" .. line)\n";
-    s += "\t\tif " + g + ".choosing and " + g + ".menuUp then " + g + ".MenuSpoken(line) end\n";
+    s += "\t\tif not " + g + ".qaVoiceStanding and " + g + ".choosing and " + g + ".menuUp then " + g + ".MenuSpoken(line) end\n";
     s += "\tend\n";
     s += "\t" + g + ".Said(line)\n";
     s += "end\n";
@@ -22107,6 +24793,11 @@ std::string emit_conversation_lua(const std::string& modid,
     // And every run's head while its giver's marker is up (WatchGiver): the gate reads where
     // he stands each tick.
     s += "\t\t\tor (q.giverClosed ~= nil and not (type(f) == \"table\" and (f.accepted or f.done)))\n";
+    // Ambient clue props (red torn cloth, ladder scrapes, cellar chalk marks, lootable silver sack)
+    // are always present in the world near the location even before the quest starts, while their
+    // interactive Look-At/Examine prompts and Wait-for-midnight chair stay gated on acceptance.
+    s += "\t\t\tor (q.inspect ~= nil and not (type(f) == \"table\" and f.done) and " + g + ".QuestOn(id))\n";
+    s += "\t\t\tor (q.stakeout ~= nil and q.stakeout.chair ~= nil and not (type(f) == \"table\" and f.done) and " + g + ".QuestOn(id))\n";
     s += "\t\tif pre then out[#out + 1] = id end\n";
     s += "\t\tif type(f) == \"table\" and f.accepted and not f.done and not pre then\n";
     s += "\t\t\tif q.kind == \"travel\" and not f.seen then out[#out + 1] = id end\n";
@@ -22162,7 +24853,14 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tout[#out + 1] = id\n";
     s += "\t\tend\n";
     s += "\tend\n";
-    s += "\tif type(" + g + ".state.locate) == \"table\" then out[#out + 1] = \"@locate\" end\n";
+    s += "\tlocal wantLoc = type(" + g + ".state.locate) == \"table\" or type(" + g + ".state.locatePoint) == \"table\"\n";
+    s += "\tif not wantLoc and type(" + g + ".state.souls) == \"table\" then\n";
+    s += "\t\tfor _, rec in pairs(" + g + ".state.souls) do\n";
+    s += "\t\t\tif type(rec) == \"table\" and rec.qaFavor == \"active\" then wantLoc = true; break end\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tif wantLoc then out[#out + 1] = \"@locate\" end\n";
+    s += "\tif type(" + g + ".stallHails) == \"table\" and #" + g + ".stallHails > 0 then out[#out + 1] = \"@stalls\" end\n";
     s += "\treturn out\n";
     s += "end\n";
     s += "\n";
@@ -22234,12 +24932,16 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tfor _, id in ipairs(pending) do\n";
     s += "\t\t\tif id == \"@locate\" then\n";
     s += "\t\t\t\tpcall(" + g + ".WatchLocate, pp)\n";
+    s += "\t\t\telseif id == \"@stalls\" then\n";
+    s += "\t\t\t\tpcall(" + g + ".WatchStallHail, pp)\n";
     s += "\t\t\telse\n";
     s += "\t\t\tlocal q = " + g + ".quests[id]\n";
     s += "\t\t\tif q.hail ~= nil then pcall(" + g + ".WatchHail, id, q, pp) end\n";
     s += "\t\t\tif q.dress ~= nil then pcall(" + g + ".WatchDress, id, q, pp) end\n";
     s += "\t\t\tif q.wedDress ~= nil then pcall(" + g + ".WatchWed, id, q, pp) end\n";
     s += "\t\t\tif q.giverClosed ~= nil then pcall(" + g + ".WatchGiver, id, q) end\n";
+    s += "\t\t\tif q.inspect ~= nil then pcall(" + g + ".WatchInspectProps, id, q, pp) end\n";
+    s += "\t\t\tif q.stakeout ~= nil and q.stakeout.chair ~= nil then pcall(" + g + ".WatchCellarProps, id, q, pp) end\n";
     // The kinds' own watches are for an errand under way (every kind's line of WatchPending
     // is under `accepted`); a head pending only for its hail or its marker gate is not
     // theirs to look at, and a find's keepsake watch would read a spot it has no business with.
@@ -22295,6 +24997,34 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".hailAgain = " + std::to_string(kHailAgainSeconds) + "\n";
     s += g + ".hailWaveTimes = " + std::to_string(kHailWaveTimes) + "\n";
     s += g + ".hailed = {}\n";
+    // Shared single-active-hail lock across quest-giver hails AND stall-holder hails.
+    s += g + ".hailBusyUntil = 0\n";
+    s += g + ".hailSpeaker = nil\n";
+    s += g + ".stallHailMetres = " + std::to_string(kStallHailMetres) + "\n";
+    s += g + ".stallHailAgain = " + std::to_string(kStallHailAgainSeconds) + "\n";
+    s += g + ".stallHailed = {}\n";
+    s += "function " + g + ".HailBusy()\n";
+    s += "\tif " + g + ".active or " + g + ".InDialog() or " + g + ".SelfTalking() or " + g + ".OnRoad() then return true end\n";
+    s += "\tlocal now = " + g + ".Now()\n";
+    s += "\tif (" + g + ".hailBusyUntil or 0) - now > 60 then " + g + ".hailBusyUntil = 0; " + g + ".hailSpeaker = nil end\n";
+    s += "\tif now < (" + g + ".hailBusyUntil or 0) then return true end\n";
+    s += "\tlocal sp = " + g + ".hailSpeaker\n";
+    s += "\tif sp ~= nil then\n";
+    s += "\t\tlocal busy = false\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal e = System.GetEntityByName(sp)\n";
+    s += "\t\t\tif e ~= nil and ((e.human ~= nil and e.human.IsInDialog ~= nil and e.human:IsInDialog()) or (e.actor ~= nil and e.actor.IsInDialog ~= nil and e.actor:IsInDialog())) then busy = true end\n";
+    s += "\t\tend)\n";
+    s += "\t\tif busy then return true end\n";
+    s += "\t\t" + g + ".hailSpeaker = nil\n";
+    s += "\tend\n";
+    s += "\treturn false\n";
+    s += "end\n";
+    s += "function " + g + ".MarkHailBusy(soul, text)\n";
+    s += "\tlocal dur = math.max(2.5, (#(text or \"\") / 11.0) + 1.5)\n";
+    s += "\t" + g + ".hailBusyUntil = " + g + ".Now() + dur\n";
+    s += "\t" + g + ".hailSpeaker = soul\n";
+    s += "end\n";
     // Henry carried by the map (emit.hpp kTravelJumpMetres, kTravelClockSeconds,
     // kTravelGraceSeconds; bugs.txt 19 Nov 2026): WatchRoad keeps where he stood and what
     // the clock said last tick, and the real time of the last tick that found him stepped or
@@ -22331,10 +25061,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal f = ((" + g + ".state or {}).quests or {})[id]\n";
     s += "\tif type(f) == \"table\" and (f.accepted or f.done) then return end\n";
     s += "\tif not " + g + ".QuestOn(id) then return end\n";
-    // Not over a conversation, nor over a line Henry is saying to himself: the next tick will do.
-    s += "\tif " + g + ".active or " + g + ".InDialog() or " + g + ".SelfTalking() then return end\n";
-    // Nor through a fast travel, nor for a moment after it (WatchRoad; bugs.txt 19 Nov 2026).
-    s += "\tif " + g + ".OnRoad() then return end\n";
+    // Not over a conversation, Henry self-talk, fast travel, or another active hail.
+    s += "\tif " + g + ".HailBusy() then return end\n";
     // Her day (hail_hours; notes.md 25 Oct 2026): asleep or at her supper she does not call
     // Henry over, and her marker is off the map (the graph's giverDay).
     s += "\tif q.hailHours ~= nil and not " + g + ".HourIn(q.hailHours) then return end\n";
@@ -22354,12 +25082,74 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\tif was ~= nil and (not was.away or " + g + ".Now() - was.at < " + g + ".hailAgain) then return end\n";
     s += "\t" + g + ".hailed[id] = { at = " + g + ".Now(), away = false }\n";
+    s += "\t" + g + ".MarkHailBusy(q.giver, q.hail)\n";
     s += "\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" hail \" .. q.giver .. \" at \" .. string.format(\"%.1f\", d) .. \"m\")\n";
+    s += "\tpcall(" + g + ".RefreshAppAlive)\n";
     // The giver named as the third argument, so the shout's mouth is his (LipEntity): without
     // it the mouth was armed and found no entity (14 Oct 2026).
     s += "\t" + g + ".Voice(q.hailVoice or \"male\", q.hail, q.giver)\n";
     s += "\t" + g + ".HailWave(ge, d)\n";
     s += "\tif q.hailToken ~= nil then " + g + ".Token(q, q.hailToken) end\n";
+    s += "end\n";
+    s += "\n";
+    s += "function " + g + ".WatchStallHail(pp)\n";
+    s += "\tif " + g + ".HailBusy() then return end\n";
+    s += "\tif " + g + ".Indoors ~= nil and " + g + ".Indoors(pp) then return end\n";
+    s += "\tlocal list = " + g + ".stallHails\n";
+    s += "\tif type(list) ~= \"table\" or #list == 0 then return end\n";
+    s += "\tlocal now = " + g + ".Now()\n";
+    s += "\tlocal best, bestE, bestD = nil, nil, (" + g + ".stallHailMetres or 12) + 0.001\n";
+    s += "\tfor i = 1, #list do\n";
+    s += "\t\tlocal s = list[i]\n";
+    s += "\t\tlocal was = " + g + ".stallHailed[s.soul]\n";
+    s += "\t\tif was == nil or (now - was.at) >= (" + g + ".stallHailAgain or 15) then\n";
+    s += "\t\t\tlocal skipQuest = false\n";
+    s += "\t\t\tfor _, qid in ipairs((" + g + ".questsBySoul or {})[s.soul] or {}) do\n";
+    s += "\t\t\t\tlocal q = (" + g + ".quests or {})[qid]\n";
+    s += "\t\t\t\tlocal f = ((" + g + ".state or {}).quests or {})[qid]\n";
+    s += "\t\t\t\tif q ~= nil and q.hail ~= nil and (type(f) ~= \"table\" or (not f.accepted and not f.done)) and " + g + ".QuestOn(qid) then\n";
+    s += "\t\t\t\t\tskipQuest = true\n";
+    s += "\t\t\t\t\tbreak\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif not skipQuest then\n";
+    s += "\t\t\t\tlocal ep, ge = nil, nil\n";
+    s += "\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\tlocal e = System.GetEntityByName(s.soul)\n";
+    s += "\t\t\t\t\tif e == nil then return end\n";
+    s += "\t\t\t\t\tif e.IsHidden ~= nil and e:IsHidden() then return end\n";
+    s += "\t\t\t\t\tif e.actor ~= nil and e.actor.IsDead ~= nil and e.actor:IsDead() then return end\n";
+    s += "\t\t\t\t\tif e.human ~= nil and e.human.IsInDialog ~= nil and e.human:IsInDialog() then return end\n";
+    s += "\t\t\t\t\tif e.actor ~= nil and e.actor.IsInDialog ~= nil and e.actor:IsInDialog() then return end\n";
+    s += "\t\t\t\t\tif e.soul ~= nil and e.soul.HasScriptContext ~= nil and e.soul:HasScriptContext(\"speech_sleeping\") then return end\n";
+    s += "\t\t\t\t\tep = e:GetWorldPos()\n";
+    s += "\t\t\t\t\tge = e\n";
+    s += "\t\t\t\tend)\n";
+    s += "\t\t\t\tif ep ~= nil then\n";
+    s += "\t\t\t\t\tlocal d = math.sqrt((pp.x - ep.x) ^ 2 + (pp.y - ep.y) ^ 2)\n";
+    s += "\t\t\t\t\tif d < bestD then best, bestE, bestD = s, ge, d end\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tif best == nil then return end\n";
+    s += "\tlocal prev = " + g + ".stallHailed[best.soul]\n";
+    s += "\tlocal lastIdx = prev ~= nil and prev.last or 0\n";
+    s += "\tlocal n = #best.lines\n";
+    s += "\tlocal idx = math.random(1, n)\n";
+    s += "\tif n > 1 and idx == lastIdx then idx = (idx % n) + 1 end\n";
+    s += "\tlocal line = best.lines[idx]\n";
+    s += "\tlocal tok = best.tokens[idx]\n";
+    s += "\tlocal key = best.keys and best.keys[idx] or nil\n";
+    s += "\t" + g + ".stallHailed[best.soul] = { at = now, last = idx }\n";
+    s += "\t" + g + ".MarkHailBusy(best.soul, line)\n";
+    s += "\t" + g + ".Log(\"BRIDGE stall hail \" .. best.soul .. \" #\" .. tostring(idx) .. \" at \" .. string.format(\"%.1f\", bestD) .. \"m: \" .. line)\n";
+    s += "\tif key == nil or not " + g + ".IsBakedVoice(key) then\n";
+    s += "\t\tpcall(" + g + ".RefreshAppAlive)\n";
+    s += "\t\t" + g + ".Voice(best.voice or \"male\", line, best.soul, nil, key)\n";
+    s += "\tend\n";
+    s += "\t" + g + ".HailWave(bestE, bestD, 1)\n";
+    s += "\tif tok ~= nil then " + g + ".Token(nil, tok) end\n";
     s += "end\n";
     s += "\n";
     // The wave with the shout (19 Nov 2026). The pickpocket random event's "Kind fellow,
@@ -23658,6 +26448,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // asks for new directions (so at most one directions quest & marker exists at a time),
     // or after locateExpireHours in-game hours.
     s += g + ".locateClearClass = \"" + std::string(kLocateClearClass) + "\"\n";
+    s += g + ".locatePinClass = \"" + std::string(kLocatePinClass) + "\"\n";
+    s += g + ".locateShownClass = \"" + std::string(kLocateShownClass) + "\"\n";
+    s += g + ".locatePinNeedle = \"" + lua_escape(modid + "_" + std::string(kLocatePinName)) + "\"\n";
     s += g + ".locateReachMetres = " + health_text(kLocateReachMetres) + "\n";
     s += g + ".locateExpireHours = " + health_text(kLocateExpireHours) + "\n";
     s += g + ".locateSeq = 0\n";
@@ -23848,7 +26641,95 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".Log(\"BRIDGE locate cleared \" .. soul .. \" (\" .. tostring(why) .. \")\")\n";
     s += "\treturn true\n";
     s += "end\n";
+    s += "function " + g + ".LocatePoint(x, y, z, label, noDirections)\n";
+    s += "\tif type(x) ~= \"number\" or type(y) ~= \"number\" then return false end\n";
+    s += "\tz = tonumber(z) or 0\n";
+    s += "\tlocal prev = " + g + ".state.locatePoint\n";
+    s += "\tif type(prev) == \"table\" and prev.pos ~= nil then\n";
+    s += "\t\tpcall(" + g + ".ClearHiddenMarker, prev.pos, " + g + ".locatePinNeedle)\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".ClearLocate, \"replaced_by_point\")\n";
+    s += "\tlocal pos = { x, y, z }\n";
+    s += "\tlocal placed = false\n";
+    s += "\tif not " + g + ".InDialog() then\n";
+    s += "\t\tpcall(" + g + ".PlaceHiddenMarker, \"qa_spot\", \"pin\", " + g + ".locatePinClass, pos, " + g + ".locatePinNeedle)\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tif p ~= nil and " + g + ".Count(p, " + g + ".locatePinClass) == 0 then placed = true end\n";
+    s += "\tend\n";
+    s += "\t" + g + ".state.locatePoint = { pos = pos, label = tostring(label or \"\"), askedAt = " + g + ".WorldTime(), placed = placed }\n";
+    s += "\tif not noDirections then\n";
+    s += "\t\t" + g + ".CreateLocateToken(" + g + ".locateShownClass)\n";
+    s += "\t\tScript.SetTimer(350, function() " + g + ".DeleteLocateToken(" + g + ".locateShownClass) end)\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".WatchArm, \"locate\")\n";
+    s += "\t" + g + ".Log(\"BRIDGE locate point \" .. string.format(\"%.1f,%.1f,%.1f\", x, y, z) .. \" (\" .. tostring(label or \"\") .. \")\")\n";
+    s += "\treturn true\n";
+    s += "end\n";
+    s += "function " + g + ".ClearPoint(why)\n";
+    s += "\tlocal lp = " + g + ".state.locatePoint\n";
+    s += "\tif type(lp) ~= \"table\" then return false end\n";
+    s += "\tif lp.pos ~= nil then pcall(" + g + ".ClearHiddenMarker, lp.pos, " + g + ".locatePinNeedle) end\n";
+    s += "\t" + g + ".state.locatePoint = nil\n";
+    s += "\t" + g + ".CreateLocateToken(" + g + ".locateClearClass)\n";
+    s += "\tScript.SetTimer(350, function() " + g + ".DeleteLocateToken(" + g + ".locateClearClass) end)\n";
+    s += "\t" + g + ".Log(\"BRIDGE locate point cleared (\" .. tostring(why) .. \")\")\n";
+    s += "\treturn true\n";
+    s += "end\n";
+    s += g + ".locateDwellSeconds = 30\n";
     s += "function " + g + ".WatchLocate(pp)\n";
+    s += "\tpcall(" + g + ".QaWatchDeadlines)\n";
+    s += "\tif pp ~= nil and " + g + ".state ~= nil and type(" + g + ".state.souls) == \"table\" then\n";
+    s += "\t\tlocal inDlg = " + g + ".InDialog()\n";
+    s += "\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\tfor sid, rec in pairs(" + g + ".state.souls) do\n";
+    s += "\t\t\tif type(rec) == \"table\" and rec.qaFavor == \"active\" then\n";
+    s += "\t\t\t\tlocal d = " + g + ".qaData and " + g + ".qaData[sid] or nil\n";
+    s += "\t\t\t\tlocal f = d ~= nil and d.favor or nil\n";
+    s += "\t\t\t\tif f ~= nil and rec.qaReady ~= true then\n";
+    s += "\t\t\t\t\tif (f.kind == \"pray\" or f.kind == \"drop_off\") and f.pos ~= \"\" then\n";
+    s += "\t\t\t\t\t\tlocal pt = " + g + ".QaParsePos(f.pos)\n";
+    s += "\t\t\t\t\t\tif pt ~= nil then\n";
+    s += "\t\t\t\t\t\t\tlocal pinCls, needle = " + g + ".QaPinInfo(sid)\n";
+    s += "\t\t\t\t\t\t\tif rec.qaPinPlaced ~= true and not inDlg and pinCls ~= nil then\n";
+    s += "\t\t\t\t\t\t\t\tpcall(" + g + ".PlaceHiddenMarker, \"qaf_\" .. tostring(" + g + ".qaNpcs[sid]), \"pin\", pinCls, pt, needle)\n";
+    s += "\t\t\t\t\t\t\t\tif p ~= nil and " + g + ".Count(p, pinCls) == 0 then\n";
+    s += "\t\t\t\t\t\t\t\t\trec.qaPinPlaced = true\n";
+    s += "\t\t\t\t\t\t\t\t\t" + g + ".Log(\"BRIDGE qa pin placed npc=\" .. tostring(sid))\n";
+    s += "\t\t\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\t\telseif rec.qaPinPlaced == true and needle ~= nil then\n";
+    s += "\t\t\t\t\t\t\t\tpcall(" + g + ".HideMarkerEntities, pt, needle)\n";
+    s += "\t\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\t\t\tlocal dx, dy = pp.x - pt[1], pp.y - pt[2]\n";
+    s += "\t\t\t\t\t\t\tif dx * dx + dy * dy <= 1600 then pcall(" + g + ".QaSpawnShrineTrigger, sid, pt, f.kind) end\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\telseif rec.qaReadyPulsed ~= true and " + g + ".QaFavorReady(sid) then\n";
+    s += "\t\t\t\t\t\trec.qaReady = true\n";
+    s += "\t\t\t\t\t\trec.qaReadyPulsed = true\n";
+    s += "\t\t\t\t\t\tpcall(" + g + ".QaQuestPulse, sid, \"ready\")\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tlocal lp = " + g + ".state and " + g + ".state.locatePoint or nil\n";
+    s += "\tif type(lp) == \"table\" and pp ~= nil and lp.pos ~= nil then\n";
+    s += "\t\tif lp.placed ~= true and not " + g + ".InDialog() then\n";
+    s += "\t\t\tpcall(" + g + ".PlaceHiddenMarker, \"qa_spot\", \"pin\", " + g + ".locatePinClass, lp.pos, " + g + ".locatePinNeedle)\n";
+    s += "\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\tif p ~= nil and " + g + ".Count(p, " + g + ".locatePinClass) == 0 then lp.placed = true end\n";
+    s += "\t\tend\n";
+    s += "\t\tpcall(" + g + ".HideMarkerEntities, lp.pos, " + g + ".locatePinNeedle)\n";
+    s += "\t\tlocal dx, dy = pp.x - lp.pos[1], pp.y - lp.pos[2]\n";
+    s += "\t\tif dx * dx + dy * dy <= " + g + ".locateReachMetres * " + g + ".locateReachMetres then\n";
+    s += "\t\t\tif lp.reachedAt == nil then\n";
+    s += "\t\t\t\tlp.reachedAt = " + g + ".Now()\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE locate point near (completing in \" .. tostring(" + g + ".locateDwellSeconds) .. \"s)\")\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
+    s += "\t\tif lp.reachedAt ~= nil and (" + g + ".Now() - lp.reachedAt) >= " + g + ".locateDwellSeconds then\n";
+    s += "\t\t\t" + g + ".ClearPoint(\"reached\")\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
     s += "\tlocal loc = " + g + ".state.locate\n";
     s += "\tif type(loc) ~= \"table\" or pp == nil then return end\n";
     s += "\tif loc.legacy then\n";
@@ -23868,9 +26749,15 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif source == \"loaded\" and tx ~= nil and ty ~= nil then\n";
     s += "\t\tlocal dx, dy = pp.x - tx, pp.y - ty\n";
     s += "\t\tif dx * dx + dy * dy <= " + g + ".locateReachMetres * " + g + ".locateReachMetres then\n";
-    s += "\t\t\t" + g + ".ClearLocate(\"reached\")\n";
-    s += "\t\t\treturn\n";
+    s += "\t\t\tif loc.reachedAt == nil then\n";
+    s += "\t\t\t\tloc.reachedAt = " + g + ".Now()\n";
+    s += "\t\t\t\t" + g + ".Log(\"BRIDGE locate near \" .. tostring(loc.soul or \"\") .. \" (completing in \" .. tostring(" + g + ".locateDwellSeconds) .. \"s)\")\n";
+    s += "\t\t\tend\n";
     s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tif loc.reachedAt ~= nil and (" + g + ".Now() - loc.reachedAt) >= " + g + ".locateDwellSeconds then\n";
+    s += "\t\t" + g + ".ClearLocate(\"reached\")\n";
+    s += "\t\treturn\n";
     s += "\tend\n";
     s += "end\n";
     s += "\n";
@@ -24844,6 +27731,75 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
+    s += "function " + g + ".WatchInspectProps(id, q, pp)\n";
+    s += "\tlocal ins = q.inspect\n";
+    s += "\tif ins == nil or ins.pos == nil or pp == nil then return end\n";
+    s += "\tlocal d1 = math.sqrt((pp.x - ins.pos[1]) ^ 2 + (pp.y - ins.pos[2]) ^ 2)\n";
+    s += "\tlocal d2 = ins.pos2 ~= nil and math.sqrt((pp.x - ins.pos2[1]) ^ 2 + (pp.y - ins.pos2[2]) ^ 2) or 999\n";
+    s += "\t-- Single visible torn dark-red cloth scrap color-matched to Alice's dress (always present in the world; non-interactive until quest accepted)\n";
+    s += "\tlocal clothKey = \"cloth_\" .. id\n";
+    s += "\tif d1 <= 22 and not " + g + ".scrapeDecalsSpawned[clothKey] then\n";
+    s += "\t\t" + g + ".scrapeDecalsSpawned[clothKey] = true\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal old = System.GetEntityByName(\"mn_inspect_cloth_\" .. id)\n";
+    s += "\t\t\tif old ~= nil then System.RemoveEntity(old.id) end\n";
+    s += "\t\tend)\n";
+    s += "\t\t" + g + ".bonePropSeq = (" + g + ".bonePropSeq or 0) + 1\n";
+    s += "\t\tlocal cname = \"mn_inspect_cloth_\" .. id .. \"_\" .. tostring(" + g + ".bonePropSeq)\n";
+    s += "\t\tlocal sok, cloth = pcall(System.SpawnEntity, { class = \"BasicEntity\", name = cname,\n";
+    s += "\t\t\tposition = { x = 3056.90, y = 748.05, z = 56.05 },\n";
+    s += "\t\t\torientation = { x = 1, y = 0, z = 0 },\n";
+    s += "\t\t\tscale = { x = 0.90, y = 0.90, z = 0.90 },\n";
+    s += "\t\t\tproperties = { object_Model = \"Objects/quest_items/torn_cloth/torn_cloth_wb.cgf\",\n";
+    s += "\t\t\t\tPhysics = { bPhysicalize = false, bRigidBody = false, bPushableByPlayers = false } } })\n";
+    s += "\t\tif sok and cloth ~= nil then\n";
+    s += "\t\t\t" + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"] = cname\n";
+    s += "\t\t\tlocal function applyRed()\n";
+    s += "\t\t\t\tpcall(function()\n";
+    s += "\t\t\t\t\tlocal ce = System.GetEntityByName(cname)\n";
+    s += "\t\t\t\t\tif ce ~= nil then\n";
+    s += "\t\t\t\t\t\tce:SetAngles({ x = 0.05, y = 0.08, z = 0.55 })\n";
+    s += "\t\t\t\t\t\tce:SetMaterial(\"Objects/quest_items/torn_cloth/torn_cloth_alice_red\")\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend)\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tapplyRed()\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(500, applyRed) end)\n";
+    s += "\t\t\tpcall(function() Script.SetTimer(1500, applyRed) end)\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" inspect dark red torn cloth spawned=\" .. tostring(sok and cloth ~= nil))\n";
+    s += "\tend\n";
+    s += "\tif d1 <= 20 and " + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"] ~= nil then\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal ce = System.GetEntityByName(" + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"])\n";
+    s += "\t\t\tif ce ~= nil then\n";
+    s += "\t\t\t\tlocal mat = ce.GetMaterial ~= nil and string.lower(tostring(ce:GetMaterial())) or \"\"\n";
+    s += "\t\t\t\tif string.find(mat, \"torn_cloth_alice_red\", 1, true) == nil then\n";
+    s += "\t\t\t\t\tce:SetMaterial(\"Objects/quest_items/torn_cloth/torn_cloth_alice_red\")\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend)\n";
+    s += "\tend\n";
+    s += "\t-- Deferred wall scrape decals (always present on the wall; non-interactive until quest accepted)\n";
+    s += "\tif ins.pos2 ~= nil and d2 <= 40 and not " + g + ".scrapeDecalsSpawned[id] then\n";
+    s += "\t\t" + g + ".scrapeDecalsSpawned[id] = true\n";
+    s += "\t\tlocal cx, cy = 3057.165, 759.530\n";
+    s += "\t\tlocal nrm = { x = -0.848, y = -0.530, z = 0 }\n";
+    s += "\t\tlocal tx, ty = -0.530, 0.848\n";
+    s += "\t\tlocal mat = \"Materials/decals/decal_leaking_black\"\n";
+    s += "\t\tlocal marks = {\n";
+    s += "\t\t\t{ s =  0.18, z = 62.00, sz = 0.28 }, { s =  0.18, z = 61.55, sz = 0.25 },\n";
+    s += "\t\t\t{ s =  0.18, z = 62.08, sz = 0.24 }, { s =  0.18, z = 61.72, sz = 0.22 },\n";
+    s += "\t\t\t{ s = -0.28, z = 61.95, sz = 0.28 }, { s = -0.28, z = 61.50, sz = 0.25 },\n";
+    s += "\t\t\t{ s = -0.28, z = 62.03, sz = 0.24 }, { s = -0.28, z = 61.68, sz = 0.22 },\n";
+    s += "\t\t}\n";
+    s += "\t\tfor _, m in ipairs(marks) do\n";
+    s += "\t\t\tpcall(Particle.CreateMatDecal, { x = cx + tx * m.s, y = cy + ty * m.s, z = m.z }, nrm, m.sz, 86400, mat, 0)\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" projected deferred ladder scrape decals on wall\")\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".WatchInspect(id, q, pp)\n";
     s += "\tlocal ins = q.inspect\n";
     s += "\tif ins == nil or ins.pos == nil or pp == nil then return end\n";
@@ -24855,6 +27811,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\tlocal p = " + g + ".Player()\n";
     s += "\tif p == nil then return end\n";
+    s += "\t" + g + ".WatchInspectProps(id, q, pp)\n";
     s += "\t-- Keep Alice accessible on the ground floor/outside during daytime (even in rain)\n";
     s += "\tif not " + g + ".aliceNudged[id] then\n";
     s += "\t\tpcall(function()\n";
@@ -24879,73 +27836,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\t\t" + g + ".HideMarkerEntities(ins.pos, \"moonshine_red_scrap\")\n";
-    s += "\t\t-- Single visible torn dark-red cloth scrap color-matched to Alice's dress (spawned only once Henry is within 22m so SetMaterial never races async CGF streaming!)\n";
-    s += "\t\tlocal clothKey = \"cloth_\" .. id\n";
-    s += "\t\tif d1 <= 22 and not " + g + ".scrapeDecalsSpawned[clothKey] then\n";
-    s += "\t\t\t" + g + ".scrapeDecalsSpawned[clothKey] = true\n";
-    s += "\t\t\tpcall(function()\n";
-    s += "\t\t\t\tlocal old = System.GetEntityByName(\"mn_inspect_cloth_\" .. id)\n";
-    s += "\t\t\t\tif old ~= nil then System.RemoveEntity(old.id) end\n";
-    s += "\t\t\tend)\n";
-    s += "\t\t\t" + g + ".bonePropSeq = (" + g + ".bonePropSeq or 0) + 1\n";
-    s += "\t\t\tlocal cname = \"mn_inspect_cloth_\" .. id .. \"_\" .. tostring(" + g + ".bonePropSeq)\n";
-    s += "\t\t\tlocal sok, cloth = pcall(System.SpawnEntity, { class = \"BasicEntity\", name = cname,\n";
-    s += "\t\t\t\tposition = { x = 3056.90, y = 748.05, z = 56.05 },\n";
-    s += "\t\t\t\torientation = { x = 1, y = 0, z = 0 },\n";
-    s += "\t\t\t\tscale = { x = 0.90, y = 0.90, z = 0.90 },\n";
-    s += "\t\t\t\tproperties = { object_Model = \"Objects/quest_items/torn_cloth/torn_cloth_wb.cgf\",\n";
-    s += "\t\t\t\t\tPhysics = { bPhysicalize = false, bRigidBody = false, bPushableByPlayers = false } } })\n";
-    s += "\t\t\tif sok and cloth ~= nil then\n";
-    s += "\t\t\t\t" + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"] = cname\n";
-    s += "\t\t\t\tlocal function applyRed()\n";
-    s += "\t\t\t\t\tpcall(function()\n";
-    s += "\t\t\t\t\t\tlocal ce = System.GetEntityByName(cname)\n";
-    s += "\t\t\t\t\t\tif ce ~= nil then\n";
-    s += "\t\t\t\t\t\t\tce:SetAngles({ x = 0.05, y = 0.08, z = 0.55 })\n";
-    s += "\t\t\t\t\t\t\tce:SetMaterial(\"Objects/quest_items/torn_cloth/torn_cloth_alice_red\")\n";
-    s += "\t\t\t\t\t\tend\n";
-    s += "\t\t\t\t\tend)\n";
-    s += "\t\t\t\tend\n";
-    s += "\t\t\t\tapplyRed()\n";
-    s += "\t\t\t\tpcall(function() Script.SetTimer(500, applyRed) end)\n";
-    s += "\t\t\t\tpcall(function() Script.SetTimer(1500, applyRed) end)\n";
-    s += "\t\t\tend\n";
-    s += "\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" inspect dark red torn cloth spawned=\" .. tostring(sok and cloth ~= nil))\n";
-    s += "\t\tend\n";
-    s += "\t\t-- Re-verify custom red material when Henry is close to the ladder so it never reverts to gray\n";
-    s += "\t\tif d1 <= 20 and " + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"] ~= nil then\n";
-    s += "\t\t\tpcall(function()\n";
-    s += "\t\t\t\tlocal ce = System.GetEntityByName(" + g + ".scrapeDecalsSpawned[clothKey .. \"_name\"])\n";
-    s += "\t\t\t\tif ce ~= nil then\n";
-    s += "\t\t\t\t\tlocal mat = ce.GetMaterial ~= nil and string.lower(tostring(ce:GetMaterial())) or \"\"\n";
-    s += "\t\t\t\t\tif string.find(mat, \"torn_cloth_alice_red\", 1, true) == nil then\n";
-    s += "\t\t\t\t\t\tce:SetMaterial(\"Objects/quest_items/torn_cloth/torn_cloth_alice_red\")\n";
-    s += "\t\t\t\t\tend\n";
-    s += "\t\t\t\tend\n";
-    s += "\t\t\tend)\n";
-    s += "\t\tend\n";
     s += "\t\tif not f.inspected1 then\n";
     s += "\t\t\t" + g + ".SpawnClueTrigger(\"mn_inspect_ribbon_trig_\" .. id, ins.pos, \"@ui_mn_examine_ribbon\", 3.5, function()\n";
     s += "\t\t\t\t" + g + ".InspectClue(id, 1)\n";
     s += "\t\t\tend)\n";
-    s += "\t\tend\n";
-    s += "\t\t-- Deferred wall scrape decals (wl2-verified wall normal -0.848,-0.530,0 & tangent -0.530,0.848,0)\n";
-    s += "\t\tif ins.pos2 ~= nil and d2 <= 40 and not " + g + ".scrapeDecalsSpawned[id] then\n";
-    s += "\t\t\t" + g + ".scrapeDecalsSpawned[id] = true\n";
-    s += "\t\t\tlocal cx, cy = 3057.165, 759.530\n";
-    s += "\t\t\tlocal nrm = { x = -0.848, y = -0.530, z = 0 }\n";
-    s += "\t\t\tlocal tx, ty = -0.530, 0.848\n";
-    s += "\t\t\tlocal mat = \"Materials/decals/decal_leaking_black\"\n";
-    s += "\t\t\tlocal marks = {\n";
-    s += "\t\t\t\t{ s =  0.18, z = 62.00, sz = 0.28 }, { s =  0.18, z = 61.55, sz = 0.25 },\n";
-    s += "\t\t\t\t{ s =  0.18, z = 62.08, sz = 0.24 }, { s =  0.18, z = 61.72, sz = 0.22 },\n";
-    s += "\t\t\t\t{ s = -0.28, z = 61.95, sz = 0.28 }, { s = -0.28, z = 61.50, sz = 0.25 },\n";
-    s += "\t\t\t\t{ s = -0.28, z = 62.03, sz = 0.24 }, { s = -0.28, z = 61.68, sz = 0.22 },\n";
-    s += "\t\t\t}\n";
-    s += "\t\t\tfor _, m in ipairs(marks) do\n";
-    s += "\t\t\t\tpcall(Particle.CreateMatDecal, { x = cx + tx * m.s, y = cy + ty * m.s, z = m.z }, nrm, m.sz, 86400, mat, 0)\n";
-    s += "\t\t\tend\n";
-    s += "\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" projected deferred ladder scrape decals on wall\")\n";
     s += "\t\tend\n";
     s += "\t\tif ins.pos2 ~= nil and not f.inspected2 then\n";
     s += "\t\t\tlocal gz = " + g + ".Ground(3056.2, 758.6, 56.5)\n";
@@ -25614,6 +28508,99 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
+    s += "function " + g + ".WatchCellarProps(id, q, pp)\n";
+    s += "\tlocal st = q.stakeout\n";
+    s += "\tif st == nil or st.chair == nil or pp == nil then return end\n";
+    s += "\tlocal f = (" + g + ".state.quests or {})[id] or {}\n";
+    s += "\tlocal dcellar = math.sqrt((pp.x - st.dest[1]) ^ 2 + (pp.y - st.dest[2]) ^ 2)\n";
+    s += "\tif dcellar > 15 or pp.z > 55.0 then return end\n";
+    s += "\t-- Project medieval Bauernzahlen 150 chalk tally marks onto the stone wall (always visible; non-interactive until quest accepted)\n";
+    s += "\tif st.chalkPos ~= nil and not " + g + ".chalkDecalsSpawned[id] then\n";
+    s += "\t\t" + g + ".chalkDecalsSpawned[id] = true\n";
+    s += "\t\tlocal lpos = { x = 3063.48, y = 758.27, z = 52.52 }\n";
+    s += "\t\tlocal lnrm = { x = -0.53, y = 0.85, z = 0 }\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal ox, oy, oz = 3062.2, 759.2, 52.52\n";
+    s += "\t\t\tlocal dx, dy = lpos.x - ox, lpos.y - oy\n";
+    s += "\t\t\tlocal d = math.max(math.sqrt(dx * dx + dy * dy), 0.01)\n";
+    s += "\t\t\tlocal hits = {}\n";
+    s += "\t\t\tlocal n = Physics.RayWorldIntersection({ x = ox, y = oy, z = oz }, { x = (dx / d) * 3.5, y = (dy / d) * 3.5, z = 0 }, 1, ent_static, nil, nil, hits)\n";
+    s += "\t\t\tif n and n > 0 and hits[1] ~= nil and hits[1].pos ~= nil and hits[1].normal ~= nil then\n";
+    s += "\t\t\t\tlpos = hits[1].pos\n";
+    s += "\t\t\t\tlnrm = hits[1].normal\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend)\n";
+    s += "\t\tpcall(Particle.CreateMatDecal, lpos, lnrm, 0.20, 86400, \"Materials/decals/moonshine_bauernzahlen_150\", 0)\n";
+    s += "\t\t" + g + ".Log(string.format(\"BRIDGE quest %s projected Bauernzahlen 150 chalk decal at %.2f,%.2f,%.2f nrm=%.2f,%.2f,%.2f\", id, lpos.x, lpos.y, lpos.z, lnrm.x, lnrm.y, lnrm.z))\n";
+    s += "\tend\n";
+    s += "\t-- Hidden lootable silver sack (3 x 50-groschen silver bars = 150 groschen) directly below the 150 tally marks (always lootable!)\n";
+    s += "\tlocal sname = \"mn_cellar_silver_sack_\" .. id\n";
+    s += "\tlocal sack = System.GetEntityByName(sname)\n";
+    s += "\tif sack == nil then\n";
+    s += "\t\tlocal okS, sEnt = pcall(System.SpawnEntity, {\n";
+    s += "\t\t\tclass = \"Stash\", name = sname,\n";
+    s += "\t\t\tposition = { x = 3063.59, y = 758.58, z = 51.54 },\n";
+    s += "\t\t\torientation = { x = -0.82, y = 0.57, z = 0 },\n";
+    s += "\t\t\tproperties = {\n";
+    s += "\t\t\t\tobject_Model = \"Objects/manmade/task_specific_props/metal_industry/mining/leather_sack_silver.cgf\",\n";
+    s += "\t\t\t\tsWH_AI_EntityCategory = \"Chest\", bOwnedByHome = false, bSkipAngleCheck = true,\n";
+    s += "\t\t\t\tsOpenMessage = \"@ui_mn_search_sack\",\n";
+    s += "\t\t\t\tsUiHeaderName = \"@ui_mn_sack_header\",\n";
+    s += "\t\t\t\tLock = { bLocked = false, bCanLockPick = false, bCanUnlockWithDynamicKey = false },\n";
+    s += "\t\t\t\tDatabase = { sInventoryPreset = \"inventory_empty\", nRestockPeriodDays = 0, nDestockPeriodDays = 0 },\n";
+    s += "\t\t\t\tPhysics = { bPhysicalize = true, bRigidBody = false, bPushableByPlayers = false },\n";
+    s += "\t\t\t},\n";
+    s += "\t\t})\n";
+    s += "\t\tif okS and sEnt ~= nil then\n";
+    s += "\t\t\tsack = sEnt\n";
+    s += "\t\t\tlocal moved = 0\n";
+    s += "\t\t\tif not f.silverLaid then\n";
+    s += "\t\t\t\tlocal p = " + g + ".Player()\n";
+    s += "\t\t\t\tlocal okm, err = pcall(function()\n";
+    s += "\t\t\t\t\tlocal inv = sack:GetInventoryToOpen()\n";
+    s += "\t\t\t\t\tif inv == nil or inv == 0 then error(\"silver sack has no inventory\") end\n";
+    s += "\t\t\t\t\tfor _ = 1, 3 do\n";
+    s += "\t\t\t\t\t\tp.inventory:CreateItem(\"" + std::string(kSilverBarClass) + "\", 100, 1)\n";
+    s += "\t\t\t\t\t\tmoved = moved + (p.inventory:MoveItemOfClass(inv, \"" + std::string(kSilverBarClass) + "\", 1, true) or 0)\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend)\n";
+    s += "\t\t\t\tif not okm then " + g + ".Log(\"BRIDGE quest \" .. id .. \" silver sack fill error: \" .. tostring(err)) end\n";
+    s += "\t\t\t\tpcall(" + g + ".StateQuest, id, \"silverlaid\")\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tlocal function onSilverInspect()\n";
+    s += "\t\t\t\tlocal cf = (" + g + ".state.quests or {})[id] or {}\n";
+    s += "\t\t\t\tif not cf.silverFound then\n";
+    s += "\t\t\t\t\tpcall(" + g + ".StateQuest, id, \"silver\")\n";
+    s += "\t\t\t\t\tpcall(" + g + ".QuestFlags)\n";
+    s += "\t\t\t\t\t" + g + ".SayAside(id, \"silver_found\")\n";
+    s += "\t\t\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" player searched hidden cellar silver sack (150g)\")\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tlocal origOpen = sack.Open\n";
+    s += "\t\t\tsack.Open = function(self, user, ...)\n";
+    s += "\t\t\t\tonSilverInspect()\n";
+    s += "\t\t\t\tif origOpen ~= nil then return origOpen(self, user, ...) end\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tlocal origUsed = sack.OnUsed\n";
+    s += "\t\t\tsack.OnUsed = function(self, user, ...)\n";
+    s += "\t\t\t\tonSilverInspect()\n";
+    s += "\t\t\t\tif origUsed ~= nil then return origUsed(self, user, ...) end\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" spawned hidden cellar silver sack (3x50g=150g, moved=\" .. tostring(moved) .. \") at 3063.59,758.58,51.54\")\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "\tif not f.silverFound then\n";
+    s += "\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\tlocal hasBar = me ~= nil and " + g + ".Count(me, \"" + std::string(kSilverBarClass) + "\") > 0\n";
+    s += "\t\tif hasBar then\n";
+    s += "\t\t\tpcall(" + g + ".StateQuest, id, \"silver\")\n";
+    s += "\t\t\tpcall(" + g + ".QuestFlags)\n";
+    s += "\t\t\t" + g + ".SayAside(id, \"silver_found\")\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" detected silver bar in player inventory\")\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".WatchCellar(id, q, pp)\n";
     s += "\tlocal st = q.stakeout\n";
     s += "\tlocal f = " + g + ".state.quests[id] or {}\n";
@@ -25628,6 +28615,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tend\n";
     s += "\t\treturn\n";
     s += "\tend\n";
+    s += "\t" + g + ".WatchCellarProps(id, q, pp)\n";
     s += "\tif dcellar <= 30 then\n";
     s += "\t\t" + g + ".CellarPatchChair(id, q)\n";
     s += "\t\t-- Respawn Andrew double in the cellar if a save was reloaded after catching him but before talking\n";
@@ -25635,96 +28623,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\t" + g + ".UnlockAndOpenDoor({ x = 3059.13, y = 762.41, z = 52.5 }, 3.0)\n";
     s += "\t\t\t" + g + ".SpawnNpcDouble(id, q, { 3059.9, 761.5, 51.55 }, { x = 0.5, y = -0.86, z = 0 })\n";
     s += "\t\tend\n";
-    s += "\t\t-- Project medieval Bauernzahlen 150 chalk tally marks onto the stone wall at 3063.48, 758.27, 52.49\n";
-    s += "\t\tif st.chalkPos ~= nil and dcellar <= 15 and pp.z <= 55.0 and not " + g + ".chalkDecalsSpawned[id] then\n";
-    s += "\t\t\t" + g + ".chalkDecalsSpawned[id] = true\n";
-    s += "\t\t\tlocal lpos = { x = 3063.48, y = 758.27, z = 52.52 }\n";
-    s += "\t\t\tlocal lnrm = { x = -0.53, y = 0.85, z = 0 }\n";
-    s += "\t\t\tpcall(function()\n";
-    s += "\t\t\t\tlocal ox, oy, oz = 3062.2, 759.2, 52.52\n";
-    s += "\t\t\t\tlocal dx, dy = lpos.x - ox, lpos.y - oy\n";
-    s += "\t\t\t\tlocal d = math.max(math.sqrt(dx * dx + dy * dy), 0.01)\n";
-    s += "\t\t\t\tlocal hits = {}\n";
-    s += "\t\t\t\tlocal n = Physics.RayWorldIntersection({ x = ox, y = oy, z = oz }, { x = (dx / d) * 3.5, y = (dy / d) * 3.5, z = 0 }, 1, ent_static, nil, nil, hits)\n";
-    s += "\t\t\t\tif n and n > 0 and hits[1] ~= nil and hits[1].pos ~= nil and hits[1].normal ~= nil then\n";
-    s += "\t\t\t\t\tlpos = hits[1].pos\n";
-    s += "\t\t\t\t\tlnrm = hits[1].normal\n";
-    s += "\t\t\t\tend\n";
-    s += "\t\t\tend)\n";
-    s += "\t\t\tpcall(Particle.CreateMatDecal, lpos, lnrm, 0.20, 86400, \"Materials/decals/moonshine_bauernzahlen_150\", 0)\n";
-    s += "\t\t\t" + g + ".Log(string.format(\"BRIDGE quest %s projected Bauernzahlen 150 chalk decal at %.2f,%.2f,%.2f nrm=%.2f,%.2f,%.2f\", id, lpos.x, lpos.y, lpos.z, lnrm.x, lnrm.y, lnrm.z))\n";
-    s += "\t\tend\n";
     s += "\t\tif st.chalkPos ~= nil and not f.chalkSeen and not f.caught then\n";
     s += "\t\t\t" + g + ".SpawnClueTrigger(\"mn_cellar_chalk_trig_\" .. id, { 3063.10, 758.15, 52.35 }, \"@ui_mn_examine_chalk\", 2.5, function()\n";
     s += "\t\t\t\t" + g + ".CellarChalkInspect(id)\n";
     s += "\t\t\tend)\n";
-    s += "\t\tend\n";
-    s += "\t\t-- Hidden lootable silver sack (3 x 50-groschen silver bars = 150 groschen) directly below the 150 tally marks!\n";
-    s += "\t\tif dcellar <= 15 and pp.z <= 55.0 then\n";
-    s += "\t\t\tlocal sname = \"mn_cellar_silver_sack_\" .. id\n";
-    s += "\t\t\tlocal sack = System.GetEntityByName(sname)\n";
-    s += "\t\t\tif sack == nil then\n";
-    s += "\t\t\t\tlocal okS, sEnt = pcall(System.SpawnEntity, {\n";
-    s += "\t\t\t\t\tclass = \"Stash\", name = sname,\n";
-    s += "\t\t\t\t\tposition = { x = 3063.59, y = 758.58, z = 51.54 },\n";
-    s += "\t\t\t\t\torientation = { x = -0.82, y = 0.57, z = 0 },\n";
-    s += "\t\t\t\t\tproperties = {\n";
-    s += "\t\t\t\t\t\tobject_Model = \"Objects/manmade/task_specific_props/metal_industry/mining/leather_sack_silver.cgf\",\n";
-    s += "\t\t\t\t\t\tsWH_AI_EntityCategory = \"Chest\", bOwnedByHome = false, bSkipAngleCheck = true,\n";
-    s += "\t\t\t\t\t\tsOpenMessage = \"@ui_mn_search_sack\",\n";
-    s += "\t\t\t\t\t\tsUiHeaderName = \"@ui_mn_sack_header\",\n";
-    s += "\t\t\t\t\t\tLock = { bLocked = false, bCanLockPick = false, bCanUnlockWithDynamicKey = false },\n";
-    s += "\t\t\t\t\t\tDatabase = { sInventoryPreset = \"inventory_empty\", nRestockPeriodDays = 0, nDestockPeriodDays = 0 },\n";
-    s += "\t\t\t\t\t\tPhysics = { bPhysicalize = true, bRigidBody = false, bPushableByPlayers = false },\n";
-    s += "\t\t\t\t\t},\n";
-    s += "\t\t\t\t})\n";
-    s += "\t\t\t\tif okS and sEnt ~= nil then\n";
-    s += "\t\t\t\t\tsack = sEnt\n";
-    s += "\t\t\t\t\tlocal moved = 0\n";
-    s += "\t\t\t\t\tif not f.silverLaid then\n";
-    s += "\t\t\t\t\t\tlocal p = " + g + ".Player()\n";
-    s += "\t\t\t\t\t\tlocal okm, err = pcall(function()\n";
-    s += "\t\t\t\t\t\t\tlocal inv = sack:GetInventoryToOpen()\n";
-    s += "\t\t\t\t\t\t\tif inv == nil or inv == 0 then error(\"silver sack has no inventory\") end\n";
-    s += "\t\t\t\t\t\t\tfor _ = 1, 3 do\n";
-    s += "\t\t\t\t\t\t\t\tp.inventory:CreateItem(\"" + std::string(kSilverBarClass) + "\", 100, 1)\n";
-    s += "\t\t\t\t\t\t\t\tmoved = moved + (p.inventory:MoveItemOfClass(inv, \"" + std::string(kSilverBarClass) + "\", 1, true) or 0)\n";
-    s += "\t\t\t\t\t\t\tend\n";
-    s += "\t\t\t\t\t\tend)\n";
-    s += "\t\t\t\t\t\tif not okm then " + g + ".Log(\"BRIDGE quest \" .. id .. \" silver sack fill error: \" .. tostring(err)) end\n";
-    s += "\t\t\t\t\t\tpcall(" + g + ".StateQuest, id, \"silverlaid\")\n";
-    s += "\t\t\t\t\tend\n";
-    s += "\t\t\t\t\tlocal function onSilverInspect()\n";
-    s += "\t\t\t\t\t\tlocal cf = (" + g + ".state.quests or {})[id] or {}\n";
-    s += "\t\t\t\t\t\tif not cf.silverFound then\n";
-    s += "\t\t\t\t\t\t\tpcall(" + g + ".StateQuest, id, \"silver\")\n";
-    s += "\t\t\t\t\t\t\t" + g + ".SayAside(id, \"silver_found\")\n";
-    s += "\t\t\t\t\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" player searched hidden cellar silver sack (150g)\")\n";
-    s += "\t\t\t\t\t\tend\n";
-    s += "\t\t\t\t\tend\n";
-    s += "\t\t\t\t\tlocal origOpen = sack.Open\n";
-    s += "\t\t\t\t\tsack.Open = function(self, user, ...)\n";
-    s += "\t\t\t\t\t\tonSilverInspect()\n";
-    s += "\t\t\t\t\t\tif origOpen ~= nil then return origOpen(self, user, ...) end\n";
-    s += "\t\t\t\t\tend\n";
-    s += "\t\t\t\t\tlocal origUsed = sack.OnUsed\n";
-    s += "\t\t\t\t\tsack.OnUsed = function(self, user, ...)\n";
-    s += "\t\t\t\t\t\tonSilverInspect()\n";
-    s += "\t\t\t\t\t\tif origUsed ~= nil then return origUsed(self, user, ...) end\n";
-    s += "\t\t\t\t\tend\n";
-    s += "\t\t\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" spawned hidden cellar silver sack (3x50g=150g, moved=\" .. tostring(moved) .. \") at 3063.59,758.58,51.54\")\n";
-    s += "\t\t\t\tend\n";
-    s += "\t\t\tend\n";
-    s += "\t\t\t-- Also detect if player looted any silver bar directly via engine stash UI\n";
-    s += "\t\t\tif not f.silverFound then\n";
-    s += "\t\t\t\tlocal me = " + g + ".Player()\n";
-    s += "\t\t\t\tlocal hasBar = me ~= nil and " + g + ".Count(me, \"" + std::string(kSilverBarClass) + "\") > 0\n";
-    s += "\t\t\t\tif hasBar then\n";
-    s += "\t\t\t\t\tpcall(" + g + ".StateQuest, id, \"silver\")\n";
-    s += "\t\t\t\t\t" + g + ".SayAside(id, \"silver_found\")\n";
-    s += "\t\t\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" detected silver bar in player inventory\")\n";
-    s += "\t\t\t\tend\n";
-    s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\t\t-- If Henry kept Alice's secret in Scene 1, place a pint of ale on the table once Henry enters the cellar\n";
     s += "\t\tif st.alePos ~= nil and not f.aleLaid and dcellar <= 12 and pp.z <= 55.0 then\n";
@@ -27457,9 +30359,10 @@ std::string emit_conversation_lua(const std::string& modid,
     // Opened by the mod for a scene to be offered (QuestLead): the scene named, once, and
     // only on its own giver.
     s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tlocal isLead = false\n";
     s += "\tif " + g + ".leadQuest ~= nil then\n";
     s += "\t\tlocal lq = " + g + ".quests[" + g + ".leadQuest]\n";
-    s += "\t\tif lq ~= nil and lq.giver == soulId then scene = scene .. \" lead=\" .. " + g + ".leadQuest end\n";
+    s += "\t\tif lq ~= nil and lq.giver == soulId then scene = scene .. \" lead=\" .. " + g + ".leadQuest; isLead = true end\n";
     s += "\t\t" + g + ".leadQuest = nil\n";
     s += "\tend\n";
     // The store first: met goes up, this conversation's gap entry is written with the same
@@ -27470,6 +30373,53 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(function() " + g + ".ScanNearby(npc) end)\n";
     s += "\tif type(" + g + ".state.locate) == \"table\" and " + g + ".state.locate.soul == soulId then\n";
     s += "\t\tpcall(" + g + ".ClearLocate, \"talked\")\n";
+    s += "\tend\n";
+    // NPCs with Tier 1 Q&A/favors/tips/alms always open on their Tier 1 menu first (even
+    // when the companion app is alive), with "(Say something else)" handing off to Tier 2
+    // inside the same FaderDialog session via QaEnterFreeform().
+    s += "\tlocal qaIdx = (not isLead and soulId ~= nil and " + g + ".qaNpcs ~= nil and (" + g + ".questsBySoul == nil or " + g + ".questsBySoul[soulId] == nil)) and " + g + ".qaNpcs[soulId] or nil\n";
+    s += "\tif qaIdx ~= nil and not " + g + ".active then\n";
+    s += "\t\t" + g + ".Log(\"  metaroles \" .. " + g + ".MetaRoles(npc))\n";
+    s += "\t\tpcall(function() " + g + ".Grant(npc) end)\n";
+    s += "\t\t" + g + ".Log(\"  after grant \" .. " + g + ".MetaRoles(npc))\n";
+    s += "\t\t" + g + ".npc = npc\n";
+    s += "\t\t" + g + ".user = user\n";
+    s += "\t\tlocal named = \"\"\n";
+    s += "\t\tpcall(function() named = " + g + ".soulNames[soulId] or \"\" end)\n";
+    s += "\t\t" + g + ".npcName = named\n";
+    s += "\t\t" + g + ".qaScene = scene\n";
+    s += "\t\t" + g + ".qaReturnIdx = 0\n";
+    s += "\t\t" + g + ".qaReturnSoul = nil\n";
+    s += "\t\t" + g + ".qaReturnDrunk = 0\n";
+    s += "\t\t" + g + ".Disk(" + g + ".diskRead, true)\n";
+    s += "\t\tpcall(" + g + ".RefreshAppAlive, true)\n";
+    s += "\t\t" + g + ".Disk(" + g + ".diskRest, true)\n";
+    s += "\t\tlocal met = 0\n";
+    s += "\t\tpcall(function()\n";
+    s += "\t\t\tlocal rec = " + g + ".state and " + g + ".state.souls and " + g + ".state.souls[soulId]\n";
+    s += "\t\t\tif rec ~= nil and (rec.met or 0) > 1 then met = 1 end\n";
+    s += "\t\tend)\n";
+    s += "\t\tpcall(" + g + ".SelfHush, \"a conversation is opening\")\n";
+    s += "\t\t" + g + ".active = false\n";
+    s += "\t\t" + g + ".opened = false\n";
+    s += "\t\t" + g + ".qaActive = true\n";
+    s += "\t\tlocal qaState = " + g + ".QaComputeState(soulId, npc)\n";
+    s += "\t\tlocal _, qaTarget, qaMsg = " + g + ".QaFindTargetGiver(soulId)\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, qaIdx) end)\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaMetVar, met) end)\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, qaState) end)\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaTargetVar, qaTarget or 0) end)\n";
+    s += "\t\tlocal qaDrunk = " + g + ".QaIsDrunk(soulId, npc)\n";
+    s += "\t\tif " + g + ".NpcStop ~= nil and " + g + ".npcOrders ~= nil and " + g + ".npcOrders[soulId] ~= nil then pcall(" + g + ".NpcStop, npc) end\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaMsgVar, qaMsg or 0) end)\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, qaDrunk) end)\n";
+    s += "\t\tpcall(" + g + ".QaSyncSlots, soulId)\n";
+    s += "\t\t" + g + ".Talking(true)\n";
+    s += "\t\tif " + g + ".appAlive then pcall(function() " + g + ".TypingOpen(user) end) end\n";
+    s += "\t\t" + g + ".Attempt(npc, user)\n";
+    s += "\t\tpcall(" + g + ".QaWatch)\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE qa start npc=\" .. tostring(soulId) .. \" idx=\" .. tostring(qaIdx) .. \" met=\" .. tostring(met) .. \" state=\" .. tostring(qaState) .. \" drunk=\" .. tostring(qaDrunk) .. \" app=\" .. tostring(" + g + ".appAlive))\n";
+    s += "\t\treturn\n";
     s += "\tend\n";
     s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId)\n";
     s += "\t\t.. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\")\n";
@@ -27860,6 +30810,180 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(" + g + ".Pump)\n";
     s += "end\n";
     s += "\n";
+    // Lightweight voice-only Tier 2 session started when holding RT/V directly on a Tier 1
+    // menu: keeps the standing Tier 1 menu intact while speaking and answering in voice.
+    s += "function " + g + ".QaStartVoice()\n";
+    s += "\tlocal npc = " + g + ".npc\n";
+    s += "\tlocal user = " + g + ".user or " + g + ".Player()\n";
+    s += "\tif npc == nil or user == nil or " + g + ".active then return end\n";
+    s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tpcall(" + g + ".BakedLipStop, \"qa voice\")\n";
+    s += "\tlocal scene = " + g + ".qaScene\n";
+    s += "\tif scene == nil or scene == \"\" then\n";
+    s += "\t\tlocal holding = \"\"\n";
+    s += "\t\tpcall(function() holding = " + g + ".Holding(npc, user) end)\n";
+    s += "\t\tpcall(function() holding = holding .. " + g + ".AlmsLine(npc, user) end)\n";
+    s += "\t\tscene = " + g + ".Seen(user) .. " + g + ".SoulState(npc) .. " + g + ".World() .. holding .. \" qset=\" .. tostring(" + g + ".questSet)\n";
+    s += "\tend\n";
+    s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId) .. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\") .. scene .. \" mode=qa_freeform\")\n";
+    s += "\t" + g + ".qaVoiceStanding = true\n";
+    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".beganAt = " + g + ".Now()\n";
+    s += "\t" + g + ".diskOn = true\n";
+    s += "\t" + g + ".Disk(" + g + ".diskRead)\n";
+    s += "\tpcall(" + g + ".FramesHold)\n";
+    s += "\t" + g + ".opened = true\n";
+    s += "\t" + g + ".openedAt = " + g + ".ticks\n";
+    s += "\t" + g + ".turnAtOpen = " + g + ".turn\n";
+    s += "\t" + g + ".appChecked = false\n";
+    s += "\t" + g + ".appDown = false\n";
+    s += "\t" + g + ".pushed = false\n";
+    s += "\t" + g + ".beats = 0\n";
+    s += "\t" + g + ".hold = 0\n";
+    s += "\t" + g + ".questQueue = {}\n";
+    s += "\t" + g + ".SetQuestCode(0)\n";
+    s += "\t" + g + ".down = false\n";
+    s += "\t" + g + ".pending = 0\n";
+    s += "\t" + g + ".shown = \"\"\n";
+    s += "\t" + g + ".above = \"\"\n";
+    s += "\t" + g + ".drawShape = 0\n";
+    s += "\t" + g + ".paints = 0\n";
+    s += "\t" + g + ".paintFrom = " + g + ".ticks\n";
+    s += "\t" + g + ".rateTold = false\n";
+    s += "\t" + g + ".wrote = nil\n";
+    s += "\t" + g + ".talkCaption = false\n";
+    s += "\t" + g + ".Caption(false)\n";
+    s += "\tif " + g + ".mode == \"caption\" then " + g + ".Plate() end\n";
+    s += "\tpcall(" + g + ".Pump)\n";
+    s += "end\n";
+    s += "\n";
+    // Seamless handoff from a Tier 1 Q&A menu's "(Say something else)" into the Tier 2
+    // freeform loop inside the same FaderDialog session (no duplicate opening greeting).
+    s += "function " + g + ".QaEnterFreeform()\n";
+    s += "\tlocal npc = " + g + ".npc\n";
+    s += "\tlocal user = " + g + ".user or " + g + ".Player()\n";
+    s += "\tif npc == nil or user == nil then return end\n";
+    s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tlocal qaIdx = soulId ~= nil and " + g + ".qaNpcs and " + g + ".qaNpcs[soulId] or 0\n";
+    s += "\t" + g + ".qaReturnIdx = qaIdx\n";
+    s += "\t" + g + ".qaReturnSoul = soulId\n";
+    s += "\t" + g + ".qaReturnDrunk = " + g + ".QaIsDrunk(soulId, npc)\n";
+    s += "\t" + g + ".qaActive = false\n";
+    s += "\tpcall(" + g + ".BakedLipStop, \"qa freeform\")\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
+    s += "\t" + g + ".Talking(true)\n";
+    s += "\t" + g + ".Face(\"idle\")\n";
+    s += "\tif " + g + ".qaVoiceStanding and " + g + ".active then\n";
+    s += "\t\t" + g + ".qaVoiceStanding = false\n";
+    s += "\t\tif " + g + ".menuOn then " + g + ".Choose() end\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\t" + g + ".qaVoiceStanding = false\n";
+    s += "\tlocal scene = " + g + ".qaScene\n";
+    s += "\tif scene == nil or scene == \"\" then\n";
+    s += "\t\tlocal holding = \"\"\n";
+    s += "\t\tpcall(function() holding = " + g + ".Holding(npc, user) end)\n";
+    s += "\t\tpcall(function() holding = holding .. " + g + ".AlmsLine(npc, user) end)\n";
+    s += "\t\tscene = " + g + ".Seen(user) .. " + g + ".SoulState(npc) .. " + g + ".World() .. holding .. \" qset=\" .. tostring(" + g + ".questSet)\n";
+    s += "\tend\n";
+    s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId) .. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\") .. scene .. \" mode=qa_freeform\")\n";
+    s += "\t" + g + ".npc = npc\n";
+    s += "\t" + g + ".user = user\n";
+    s += "\t" + g + ".npcName = " + g + ".soulNames[soulId] or \"\"\n";
+    s += "\tif " + g + ".active then return end\n";
+    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".beganAt = " + g + ".Now()\n";
+    s += "\t" + g + ".diskOn = true\n";
+    s += "\t" + g + ".Disk(" + g + ".diskRead)\n";
+    s += "\tpcall(" + g + ".FramesHold)\n";
+    s += "\t" + g + ".opened = true\n";
+    s += "\t" + g + ".openedAt = " + g + ".ticks\n";
+    s += "\t" + g + ".turnAtOpen = " + g + ".turn\n";
+    s += "\t" + g + ".appChecked = false\n";
+    s += "\t" + g + ".appDown = false\n";
+    s += "\t" + g + ".pushed = false\n";
+    s += "\t" + g + ".beats = 0\n";
+    s += "\t" + g + ".hold = 0\n";
+    s += "\t" + g + ".questQueue = {}\n";
+    s += "\t" + g + ".SetQuestCode(0)\n";
+    s += "\t" + g + ".down = false\n";
+    s += "\t" + g + ".pending = 0\n";
+    s += "\tpcall(function() " + g + ".TypingOpen(user) end)\n";
+    s += "\t" + g + ".shown = \"\"\n";
+    s += "\t" + g + ".above = \"\"\n";
+    s += "\t" + g + ".drawShape = 0\n";
+    s += "\t" + g + ".paints = 0\n";
+    s += "\t" + g + ".paintFrom = " + g + ".ticks\n";
+    s += "\t" + g + ".rateTold = false\n";
+    s += "\t" + g + ".wrote = nil\n";
+    s += "\t" + g + ".talkCaption = false\n";
+    s += "\t" + g + ".Caption(false)\n";
+    s += "\tif " + g + ".mode == \"caption\" then " + g + ".Plate() end\n";
+    s += "\tif " + g + ".menuOn then " + g + ".Choose() end\n";
+    s += "\tpcall(" + g + ".Pump)\n";
+    s += "end\n";
+    s += "\n";
+    // Return from Tier 2 freeform to the Tier 1 Q&A menu via "(Go back)" inside the same
+    // FaderDialog session (qa_met_var = 2 jumps straight to qa_menu_<idx> with no greeting).
+    s += "function " + g + ".QaReturnFromFreeform()\n";
+    s += "\tlocal retIdx = " + g + ".qaReturnIdx or 0\n";
+    s += "\tlocal retSoul = " + g + ".qaReturnSoul\n";
+    s += "\tlocal retDrunk = " + g + ".qaReturnDrunk or 0\n";
+    s += "\tlocal npc = " + g + ".npc\n";
+    s += "\tlocal user = " + g + ".user\n";
+    s += "\t" + g + ".active = false\n";
+    s += "\t" + g + ".opened = false\n";
+    s += "\t" + g + ".streaming = false\n";
+    s += "\t" + g + ".ending = false\n";
+    s += "\t" + g + ".voiced = false\n";
+    s += "\t" + g + ".spoken = false\n";
+    s += "\t" + g + ".henryUntil = 0\n";
+    s += "\tif " + g + ".saying then " + g + ".SayStop(\"back to menu\") end\n";
+    s += "\t" + g + ".SayReset()\n";
+    s += "\t" + g + ".menuSpoken = false\n";
+    s += "\t" + g + ".choosing = false\n";
+    s += "\t" + g + ".menuWait = false\n";
+    s += "\t" + g + ".menuUp = false\n";
+    s += "\t" + g + ".menuToken = " + g + ".menuToken + 1\n";
+    s += "\t" + g + ".SayHint(false)\n";
+    s += "\t" + g + ".TypingClose()\n";
+    s += "\tpcall(" + g + ".LipStop, \"back to menu\")\n";
+    s += "\t" + g + ".lipKey = nil\n";
+    s += "\t" + g + ".lipQueue = {}\n";
+    s += "\t" + g + ".lipPieced = false\n";
+    s += "\t" + g + ".Caption(false)\n";
+    s += "\t" + g + ".Disk(" + g + ".diskRest)\n";
+    s += "\t" + g + ".diskOn = false\n";
+    s += "\t" + g + ".Log(\"BRIDGE left\")\n";
+    s += "\t" + g + ".qaReturnIdx = 0\n";
+    s += "\t" + g + ".qaReturnSoul = nil\n";
+    s += "\t" + g + ".qaReturnDrunk = 0\n";
+    s += "\tif retIdx <= 0 or npc == nil then\n";
+    s += "\t\t" + g + ".Talking(false)\n";
+    s += "\t\treturn\n";
+    s += "\tend\n";
+    s += "\t" + g + ".npc = npc\n";
+    s += "\t" + g + ".user = user\n";
+    s += "\t" + g + ".qaActive = true\n";
+    s += "\tlocal qaState = retSoul ~= nil and " + g + ".QaComputeState(retSoul, npc) or 0\n";
+    s += "\tlocal _, qaTarget, qaMsg = nil, 0, 0\n";
+    s += "\tif retSoul ~= nil then _, qaTarget, qaMsg = " + g + ".QaFindTargetGiver(retSoul) end\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, retIdx) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMetVar, 2) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, qaState) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaTargetVar, qaTarget or 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMsgVar, qaMsg or 0) end)\n";
+    s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaDrunkVar, retDrunk) end)\n";
+    s += "\tif retSoul ~= nil then pcall(" + g + ".QaSyncSlots, retSoul) end\n";
+    s += "\t" + g + ".Talking(true)\n";
+    s += "\tif " + g + ".appAlive then\n";
+    s += "\t\tpcall(function() " + g + ".TypingOpen(user) end)\n";
+    s += "\t\t" + g + ".SayHint(true)\n";
+    s += "\tend\n";
+    s += "\tpcall(" + g + ".QaWatch)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa return npc=\" .. tostring(retSoul) .. \" idx=\" .. tostring(retIdx))\n";
+    s += "end\n";
+    s += "\n";
     s += state_lua(g);
     // The player has this soul in their sights from talking distance -- GetActions is only
     // asked then -- and has not pressed. Told to the app as a begin that has not happened:
@@ -27971,10 +31095,16 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tend\n";
     s += "\tend\n";
     s += "\n";
+    s += "\t-- Non-quest NPCs do not respond to chat requests while asleep.\n";
+    s += "\tif " + g + ".questsBySoul[npcName] == nil and npc.soul ~= nil and npc.soul.HasScriptContext ~= nil then\n";
+    s += "\t\tlocal okS, asleep = pcall(function() return npc.soul:HasScriptContext(\"speech_sleeping\") end)\n";
+    s += "\t\tif okS and asleep == true then return end\n";
+    s += "\tend\n";
+    s += "\n";
     s += "\t-- In Tier 1 (file-only mod, no companion app running), non-quest townsfolk do not\n";
     s += "\t-- offer a free-form Chat prompt; quest givers/holders/etc. are already served by\n";
-    s += "\t-- native Skald Talk above.\n";
-    s += "\tif not " + g + ".RefreshAppAlive() then return end\n";
+    s += "\t-- native Skald Talk above. Tier 1 Q&A NPCs (qaNpcs) still get Chat without the app.\n";
+    s += "\tif not " + g + ".RefreshAppAlive() and " + g + ".qaNpcs[npcName] == nil then return end\n";
     s += "\n";
     s += "\t-- This soul is one the conversation would be offered on, so the app is told\n";
     s += "\t-- they are being looked at. Before the firstFast return, which is most frames.\n";

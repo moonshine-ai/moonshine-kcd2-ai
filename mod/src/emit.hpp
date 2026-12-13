@@ -390,6 +390,54 @@ std::vector<std::pair<std::string, std::string>> locate_localization(const std::
 std::vector<std::pair<std::string, std::string>> locate_souls_localization(
     const std::string& modid, const std::vector<LocateSoul>& locate_souls);
 
+// Standalone (Tier 1) Q&A + per-NPC micro favor quests (q_qaf_<id>.xml).
+constexpr const char* kQaParcelClass = "6d6f6f6e-7368-7170-8000-000000000001";
+constexpr const char* kQaFavorClearClass = "6d6f6f6e-7368-7166-8000-000000000000";
+constexpr const char* kQaFavorClearName = "qa_favor_clear";
+constexpr const char* kQaActOpenClass = "6d6f6f6e-7368-7161-8000-000000000001";
+constexpr const char* kQaActReadyClass = "6d6f6f6e-7368-7161-8000-000000000002";
+constexpr const char* kQaActDoneClass = "6d6f6f6e-7368-7161-8000-000000000003";
+constexpr const char* kQaActFailClass = "6d6f6f6e-7368-7161-8000-000000000004";
+
+bool qa_has_quest(const QaNpc& q);
+std::string qa_favor_node(const std::string& level);
+std::string emit_qa_favor_quest(const std::string& modid, const std::string& level);
+std::vector<std::pair<std::string, std::string>> qa_favor_localization(const std::string& modid,
+                                                                       const std::string& level);
+std::string qa_npc_quest_node(int id);
+std::string qa_npc_sel_class(int id);
+std::string qa_npc_sel_name(int id);
+std::string qa_npc_pin_class(int id);
+std::string qa_npc_pin_name(int id);
+bool qa_npc_needs_pin(const QaNpc& q);
+std::string emit_qa_npc_favor_quest(const std::string& modid,
+                                    const QaNpc& q,
+                                    const std::string& giver_guid,
+                                    const std::string& target_guid,
+                                    const std::string& target_name = "");
+std::vector<std::pair<std::string, std::string>> qa_npc_favor_localization(
+    const std::string& modid,
+    const QaNpc& q,
+    const std::string& target_name = "");
+std::string qa_npc_variable(const std::string& modid);
+std::string qa_met_variable(const std::string& modid);
+std::string qa_state_variable(const std::string& modid);
+std::string qa_target_variable(const std::string& modid);
+std::string qa_msg_variable(const std::string& modid);
+std::string qa_tip_variable(const std::string& modid);
+std::string qa_drunk_variable(const std::string& modid);
+std::string qa_slot_variable(const std::string& modid, int slot);
+std::string qa_line_key(const std::string& modid, const std::string& soul, const std::string& field);
+std::vector<std::pair<std::string, std::string>> qa_localization(
+    const std::string& modid, const std::vector<QaNpc>& qa_npcs);
+
+// Native Tier 1 Henry self-talk dialogue for Mutt stick-fetch (17 lines, Phonon spencer voiced).
+constexpr const char* kStickBarkClass = "6d6f6f6e-7368-7374-8000-000000000001";
+std::string stick_self_node();
+std::string stick_line_variable(const std::string& modid);
+std::string emit_stick_self_dialogue(const std::string& modid, const std::string& level);
+std::vector<std::pair<std::string, std::string>> stick_self_localization(const std::string& modid);
+
 // A giver's hail as the game's own bark (notes.md 14 Oct 2026, In the Stocks: Benesh's
 // words over his head, not on the dialogue's caption). q_<id>_hail.xml is a one-line
 // `ingame monolog` dialogue on the giver -- the shape ambient-design/plan.md section 1.1
@@ -504,6 +552,15 @@ std::string thanks_alias(const std::string& modid, const std::string& level, boo
 std::string thanks_key(const std::string& modid);
 std::string emit_thanks_dialogue(const std::string& modid, const std::string& level, bool female);
 
+// Prototype: Kuttenberg outdoor stall-holder replacement hails (stall_hails.hpp).
+std::string stall_hail_class(std::size_t stall_index, std::size_t variant);
+std::string stall_hail_name(const char* soul_name, std::size_t variant);
+std::string stall_hail_asset(const char* soul_name);
+std::string stall_hail_node(const char* soul_name, std::size_t variant);
+std::string stall_hail_alias(const std::string& modid, const char* soul_name, std::size_t variant);
+std::string stall_hail_key(const std::string& modid, const char* soul_name, std::size_t variant);
+std::string emit_stall_hail_dialogue(const std::string& modid, std::size_t stall_index, std::size_t variant);
+
 // A street night's marker (has_follow; bugs.txt 28 Oct 2026: "Ernest's map quest marker
 // only active when he's walking home to his love nest and for the night he's in bed, and
 // disable it if he discovers he's being followed"). The objective's marker is the one on
@@ -559,7 +616,8 @@ std::string link_open_name(const Quest& quest);
 // rows the inventory shows for them go in the same localization table as everything else.
 std::string emit_item_table(const std::string& modid, const std::vector<Quest>& quests,
                             const std::vector<Persona>& personas,
-                            const std::vector<LocateSoul>& locate_souls = {});
+                            const std::vector<LocateSoul>& locate_souls = {},
+                            const std::vector<QaNpc>& qa_npcs = {});
 std::vector<std::pair<std::string, std::string>> item_localization(const std::string& modid,
                                                                    const std::vector<Quest>& quests);
 
@@ -618,7 +676,8 @@ std::string emit_quest_level(const std::string& modid,
                              const std::vector<Persona>& personas,
                              const std::vector<Quest>& quests,
                              const std::vector<LocateSoul>& locate_souls = {},
-                             bool with_guards = false);
+                             bool with_guards = false,
+                             const std::vector<QaNpc>& qa_npcs = {});
 
 // Data/Quests/<modid>/q_<id>.xml -- one Micro quest in the shipped shape: a
 // QuestProgress state driven by two In ports, one objective whose journal logs are
@@ -674,8 +733,8 @@ std::string dialogue_hold_key(const std::string& modid, const std::string& name)
 // row that turns into a slot for a typed or spoken line (the Lua's say-mode) -- and the
 // way out. A short list draws the say row straight after its last row and the way out
 // after that, so the two are indices the Lua works out per draw, not fixed ones.
-constexpr int kMenuRows = 6;
-constexpr int kMenuOptionRows = kMenuRows - 2;
+constexpr int kMenuRows = 7;
+constexpr int kMenuOptionRows = 4;
 std::string menu_row_key(const std::string& modid, int row);
 
 // A travel is seen when Henry is this near the one he was sent to look at: a dozen paces,
@@ -856,7 +915,11 @@ constexpr int kTravelMoodMetres = 40;
 // own lines left it on 16 Nov 2026 (SelfLine) and those two the same day.
 constexpr int kHailMetres = 15;
 constexpr int kHailBubbleMetres = 25;
-constexpr int kHailAgainSeconds = 90;
+// PROTOTYPE: temporarily lowered from 90s to 25s so hails fire frequently while testing.
+constexpr int kHailAgainSeconds = 25;
+// PROTOTYPE: Kuttenberg outdoor stall-holder hail trigger radius (m) and per-NPC cooldown (s).
+constexpr int kStallHailMetres = 12;
+constexpr int kStallHailAgainSeconds = 15;
 // And not from a fast travel (bugs.txt 19 Nov 2026: "As fat as a prior"'s hail heard
 // while the map carried Henry past its giver). The engine moves Henry along the road at
 // the map's pace with the world clock wound with him, so a tick that finds him stepped
@@ -1385,7 +1448,8 @@ std::string emit_dialogue(const std::string& modid,
                           const std::string& name,
                           const std::string& role,
                           double beat_seconds,
-                          const std::vector<QuestBeat>& beats);
+                          const std::vector<QuestBeat>& beats,
+                          const std::vector<QaNpc>& qa_npcs = {});
 
 // Data/Quests/<modid>/<level>/guard_talk.xml -- adds "Can you help me find someone?"
 // as a Priority="General" root option on friendly guards without overriding their
@@ -1510,7 +1574,8 @@ std::string emit_conversation_lua(const std::string& modid,
                                   const std::vector<Quest>& quests,
                                   const std::vector<LocateSoul>& locate_souls = {},
                                   const std::vector<GuardSoul>& guards = {},
-                                  const std::vector<std::string>& story_souls = {});
+                                  const std::vector<std::string>& story_souls = {},
+                                  const std::vector<QaNpc>& qa_npcs = {});
 
 // Data/Libs/Config/<modid>_typing.xml -- a keyboard, as two actionmaps, which the
 // conversation Lua loads at runtime with ActionMapManager.LoadFromXML rather than by

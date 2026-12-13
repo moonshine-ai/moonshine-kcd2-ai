@@ -388,6 +388,7 @@ case("The begin and look lines carry the build's quest set (qset=)", function(E,
     check(type(M.questSet) == "string" and #M.questSet == 16 and M.questSet:match("^%x+$") ~= nil,
           "questSet is sixteen hex digits: " .. tostring(M.questSet))
     local npc = E.soul("kkut_additive_man_10")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_10"] = nil end
     check(E.begin(npc), "the prompt opens the conversation")
     local begin = E.find("BRIDGE begin npc=kkut_additive_man_10")
     check(begin ~= nil and begin:find(" qset=" .. M.questSet, 1, true) ~= nil, "begin line carries qset: " .. tostring(begin))
@@ -397,6 +398,7 @@ case("The begin line says whether the soul stands under a roof (in=), and nothin
     -- The level's `interior` label at their feet (Indoors; bugs.txt 2 Nov 2026: a
     -- housekeeper met sweeping the street step spoke of the kitchen).
     local npc = E.soul("kkut_additive_man_10", { pos = { x = 10, y = 20, z = 0 } })
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_10"] = nil end
     check(E.begin(npc), "the prompt opens the conversation")
     local begin = E.find("BRIDGE begin npc=kkut_additive_man_10")
     check(begin ~= nil and begin:find(" at=10,20", 1, true) ~= nil and begin:find(" in=", 1, true) == nil,
@@ -421,6 +423,7 @@ case("Frames: the game is held to framesTalk for the conversation and given back
     -- already holds at or under ours is not touched.
     E.cvars.sys_MaxFPS = 60
     local npc = E.soul("kkut_additive_man_10")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_10"] = nil end
     check(E.begin(npc), "the prompt opens the conversation")
     check(tostring(E.cvars.sys_MaxFPS) == tostring(M.framesTalk), "held to " .. M.framesTalk .. ": " .. tostring(E.cvars.sys_MaxFPS))
     check(E.find("BRIDGE asked for sys_MaxFPS " .. M.framesTalk .. ", it reads " .. M.framesTalk), "the hold is logged")
@@ -2180,6 +2183,7 @@ end)
 
 case("Store: begin counts met and remembers the gap entry; the dump comes first", function(E, M, check)
     local npc = E.soul("kkut_additive_man_47")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     E.begin(npc)
     local soul = M.state.souls["kkut_additive_man_47"]
     check(soul.met == 1, "met 1")
@@ -2192,6 +2196,7 @@ end)
 
 case("Store: @heard goes in the save and comes back on the dump with the souls met", function(E, M, check)
     local npc = E.soul("kkut_additive_man_47")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     E.begin(npc)
     -- Nobody heard of yet, but one soul met: the dump names him and nobody else.
     local line = E.find("BRIDGE known npc=kkut_additive_man_47")
@@ -2233,6 +2238,7 @@ end)
 case("Store: the save round-trips and OnInit resets", function(E, M, check)
     local id = byName(M, "Charity Begins at Home")
     local npc = E.soul("kkut_additive_man_47")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     E.begin(npc)
     M.StateSaid("Which way to the mill?")
     M.StateReply("Past the smithy.")
@@ -2261,6 +2267,7 @@ case("Store: a load over an open conversation ends it, and the next Talk opens a
     -- with the old world, the pump's timer with it, and `active` stayed up, so every
     -- Begin returned at once.
     local npc = E.soul("kkut_additive_man_47")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     turn(E, 1, "Good day. What brings you?")
     turn(E, 2, "@opt 1 ask 20:Who are your people? @rows 1")
     check(E.begin(npc), "begun")
@@ -2792,6 +2799,7 @@ end)
 
 case("Menu: the last row, or the leave row of a short list, leaves", function(E, M, check)
     local npc = E.soul("kkut_additive_man_47")
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     E.begin(npc)
     M.Choose()
     M.Directives("@opt 1 help 5:Help? @rows 1")
@@ -2828,6 +2836,7 @@ end)
 -- A conversation open at the engine, with a menu of these rows presented and drawn.
 local function sayMenu(E, M, directives)
     local npc = E.soul("kkut_additive_man_47", { pos = { x = 1, y = 0, z = 0 } })
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_additive_man_47"] = nil end
     turn(E, 1, "Good day. What brings you?")
     -- Begin() opens the typing maps itself, as in the game, before any line has asked
     -- for a menu; opened again here afterwards, a map Choose() had taken down would come
@@ -3525,12 +3534,18 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     E.advance(2100)
     check(M.hooked == 1 and E.find("[21] Barking Stew -- ask (word)", mark), "the answer is in the log")
     check(E.infoTexts[#E.infoTexts] == "going nowhere in a test", "and the teleport's word on the HUD")
-    -- The app down: said at once, nothing sent.
+    -- The app down: app-only commands say so at once, while /quests and /goto answer locally in Tier 1.
     E.appUp = false
     mark = E.mark()
-    E.console("/quests bees")
-    check(E.find("[Moonshine] the conversation app is not running, so nobody can answer /quests bees", mark), "told the app is down")
+    E.console("/enable bees")
+    check(E.find("[Moonshine] the conversation app is not running, so nobody can answer /enable bees", mark), "told the app is down")
     check(not E.find("BRIDGE console line", mark), "and nothing sent")
+    mark = E.mark()
+    E.console("/quests")
+    check(E.find("quest(s) listed", mark), "/quests works locally in Tier 1")
+    mark = E.mark()
+    E.console("/goto 100 200 50")
+    check(E.find("/goto 100.0 200.0 50.0", mark), "/goto coords works locally in Tier 1")
     E.appUp = true
     -- Before a save is loaded: the same.
     local soul = player.soul
@@ -7501,11 +7516,14 @@ case("Locate: @locate opens named SoulAsset objective with zero ground pins, rep
     E.advance(700)
     check(M.state.locate.opened == true and M.Count(player, M.LocateSlotClass(otherEntry.slot)) == 0, "new slot opened and pocket scrubbed")
 
-    -- Henry walks within locateReachMetres (6m) of the loaded target: clears via locateClearClass.
+    -- Henry walks within locateReachMetres (6m) of the loaded target: stays visible for 30s
+    -- (locateDwellSeconds) to give Henry time to spot them, then clears via locateClearClass.
     player:SetWorldPos({ x = 297, y = 202, z = 18 })
     mark = E.mark()
     E.advance(2100)
-    check(M.state.locate == nil, "locate state cleared upon reaching loaded NPC")
+    check(M.state.locate ~= nil and M.state.locate.reachedAt ~= nil, "locate stays active during 30s spot dwell")
+    E.advance(30500)
+    check(M.state.locate == nil, "locate state cleared 30s after reaching loaded NPC")
     check(E.find("BRIDGE locate cleared " .. otherSoul .. " (reached)", mark) ~= nil, "arrival logged")
     check(E.find("BRIDGE locate token made " .. M.locateClearClass, mark) ~= nil, "clear token pulsed on arrival")
     E.advance(400)
@@ -7920,6 +7938,7 @@ end)
 
 case("Nearby: Begin emits a 35m sphere of live named souls before BRIDGE begin, skipping the speaker and the dead", function(E, M, check)
     local speaker = E.soul("kkut_woman_22", { pos = { x = 3094, y = 875, z = 60.4 } })
+    if M.qaNpcs ~= nil then M.qaNpcs["kkut_woman_22"] = nil end
     local paul = E.soul("kkut_man_51", { pos = { x = 3093, y = 872, z = 60.4 } })
     local deadPeer = E.soul("kkut_man_52", { pos = { x = 3095, y = 876, z = 60.4 } })
     deadPeer.alive = false
@@ -8457,14 +8476,30 @@ case("Two-tier: Tier 1 (app down) hides non-quest Chat and suppresses BRIDGE voi
     check(M.HasMeta(giver, q.giverMeta), "giverMeta granted on look in Tier 1")
     M.namedSouls[q.giver] = prevNamed
 
-    -- Non-quest townsfolk gets no Chat action when app is down
+    -- Non-quest, non-Q&A background townsfolk gets no Chat action when app is down
     local otherName
-    for s, _ in pairs(M.namedSouls) do
-        if M.questsBySoul[s] == nil and M.guardSouls[s] == nil then otherName = s; break end
+    for s, _ in pairs(M.soulNames) do
+        if M.questsBySoul[s] == nil and M.guardSouls[s] == nil and (M.qaNpcs == nil or M.qaNpcs[s] == nil) then
+            otherName = s; break
+        end
     end
-    local other = E.soul(otherName)
-    local acts = E.look(other)
-    check(#acts == 0, "non-quest townsfolk offers no Chat action in Tier 1")
+    if otherName ~= nil then
+        local other = E.soul(otherName)
+        local acts = E.look(other)
+        check(#acts == 0, "non-quest non-Q&A townsfolk offers no Chat action in Tier 1")
+    end
+
+    -- Tier 1 Q&A NPC (qaNpcs) DOES offer Chat when app is down
+    if M.qaNpcs ~= nil then
+        local qaName
+        for s, _ in pairs(M.namedSouls) do
+            if M.qaNpcs[s] ~= nil and M.questsBySoul[s] == nil and M.guardSouls[s] == nil then qaName = s; break end
+        end
+        if qaName ~= nil then
+            local qaActs = E.look(E.soul(qaName))
+            check(#qaActs > 0, "Tier 1 Q&A townsfolk offers Chat action when app is down")
+        end
+    end
 
     -- Moonshine.Voice suppresses BRIDGE voice in Tier 1
     local before = #E.lines
@@ -8569,6 +8604,275 @@ case("Tier 1 baked dialogue: long lines paginate via TalkCaption without app lip
     E.advance(3000)
     check(M.talkCaption == false, "TalkCaption given back after dialogue ended")
     check(M.bakedLipEnt == nil, "Tier 1 lip-sync stopped after dialogue ended")
+end)
+
+case("Ambient quest props: red cloth, ladder marks, cellar chalk, and lootable silver sack spawn pre-accept without interactive clues", function(E, M, check)
+    E.arrive()
+    local q1 = M.quests["f26563c14f8a"]
+    local q2 = M.quests["8128f3728506"]
+    check(q1 ~= nil and q2 ~= nil, "both A Bump in the Night and Digging in the Dark exist")
+
+    -- Neither quest is accepted yet; walk near the backyard ladder & wall
+    player:SetWorldPos({ x = 3056.9, y = 748.5, z = 56.1 })
+    M.WatchInspectProps("f26563c14f8a", q1, player:GetWorldPos())
+    check(M.scrapeDecalsSpawned["cloth_f26563c14f8a"] == true, "red torn cloth spawned pre-accept")
+    check(M.scrapeDecalsSpawned["f26563c14f8a"] == true, "ladder scrape decals projected pre-accept")
+    check(System.GetEntityByName("mn_inspect_ribbon_trig_f26563c14f8a") == nil, "no interactive Examine cloth trigger pre-accept")
+    check(System.GetEntityByName("mn_inspect_scrape_trig_f26563c14f8a") == nil, "no interactive Examine ladder trigger pre-accept")
+
+    -- Walk into Kunz's cellar before Digging in the Dark is accepted
+    local mark = E.mark()
+    player:SetWorldPos({ x = 3061.5, y = 759.5, z = 52.0 })
+    M.WatchCellarProps("8128f3728506", q2, player:GetWorldPos())
+    check(M.chalkDecalsSpawned["8128f3728506"] == true, "chalk tally marks projected pre-accept")
+    check(E.find("spawned hidden cellar silver sack", mark), "silver sack spawned and lootable pre-accept")
+    check(System.GetEntityByName("mn_cellar_chalk_trig_8128f3728506") == nil, "no interactive Examine chalk trigger pre-accept")
+    check(not M.cellarChairPatched["8128f3728506"], "Wait for midnight chair not patched pre-accept")
+end)
+
+case("Standalone Q&A favors: flat refusal, noble charisma gate, auto-trust bypass, tasks, and offerable-only Who Needs Help", function(E, M, check)
+    E.arrive()
+    -- Seed synthetic qaData entries covering each rule so the harness exercises all branches
+    -- independently of whether the DB already has bulk-generated rows.
+    M.qaData["qa_test_quest_npc"] = { favor = { flat = true } }
+    M.qaData["qa_test_noble"] = {
+        favor = { flat = false, minCha = 16, kind = "loan", groschen = 150, item = "", count = 1, target = "", pos = "", label = "", kin = "" },
+        pairs = { [1] = { cat = "politics", qid = "", msoul = "", mpos = "", mlabel = "" } },
+    }
+    M.qaData["qa_test_beggar"] = {
+        favor = { flat = false, minCha = 0, kind = "loan", groschen = 12, item = "", count = 1, target = "", pos = "", label = "", kin = "qa_test_kin" },
+        pairs = {
+            [1] = { cat = "who_needs_help", qid = "f26563c14f8a", msoul = "kkut_man_15", mpos = "", mlabel = "" },
+            [2] = { cat = "scandal", qid = "", msoul = "", mpos = "", mlabel = "" },
+        },
+    }
+    M.qaData["qa_test_guard"] = {
+        favor = { flat = false, minCha = 0, kind = "treat", groschen = 0, item = "test_wine_guid", count = 1, target = "", pos = "", label = "", kin = "" },
+        pairs = { [1] = { cat = "service", qid = "", msoul = "", mpos = "", mlabel = "" } },
+    }
+    M.qaData["qa_test_miner"] = {
+        favor = { flat = false, minCha = 0, kind = "pray", groschen = 0, item = "", count = 1, target = "", pos = "3070,761,61", label = "Pray for Andreas", kin = "" },
+        pairs = { [1] = { cat = "herb", qid = "", msoul = "", mpos = "3080,770,61", mlabel = "Marigold" } },
+    }
+
+    -- 1. Full-quest NPC gets flat refusal (state 0)
+    check(M.QaComputeState("qa_test_quest_npc", nil) == 0, "full-quest NPC returns flat refusal state 0")
+
+    -- 2. Noble charisma gate (< 16 => state 1, >= 16 => state 2)
+    local origCha = M.QaCharisma
+    M.QaCharisma = function() return 12 end
+    check(M.QaComputeState("qa_test_noble", nil) == 1, "noble refuses Henry below Charisma 16")
+    M.QaCharisma = function() return 18 end
+    check(M.QaComputeState("qa_test_noble", nil) == 2, "noble offers favor at Charisma >= 16")
+    M.QaCharisma = origCha
+
+    -- 3. Auto-trust bypass: high faction reputation (>= 75) OR helped kin
+    local fakeNpc = { soul = { GetFactionID = function() return "kuttenberg_test" end } }
+    local origRPG = rawget(_G, "RPG")
+    rawset(_G, "RPG", { GetFactionById = function() return { GetReputation = function() return 80 end } end })
+    check(M.QaComputeState("qa_test_beggar", fakeNpc) == 6, "high faction reputation triggers auto-trust bypass (state 6)")
+    rawset(_G, "RPG", { GetFactionById = function() return { GetReputation = function() return 50 end } end })
+    check(M.QaComputeState("qa_test_beggar", fakeNpc) == 2, "normal reputation requires favor (state 2)")
+    M.QaRecord("qa_test_kin").qaTrust = true
+    check(M.QaComputeState("qa_test_beggar", fakeNpc) == 6, "helping kin triggers auto-trust bypass (state 6)")
+    M.QaRecord("qa_test_kin").qaTrust = false
+    rawset(_G, "RPG", origRPG)
+
+    -- 4. Loan task immediately unlocks trust (state 5)
+    M.QaFavorAccept("qa_test_beggar")
+    check(M.QaComputeState("qa_test_beggar", nil) == 5, "loan favor unlocks trusted Q&A state 5")
+
+    -- 5. Who Needs Help slot visibility tracks QuestOfferable(qid)
+    local origOfferable = M.QuestOfferable
+    M.QuestOfferable = function(qid) return qid == "f26563c14f8a" end
+    M.QaSyncSlots("qa_test_beggar")
+    check(E.globals[M.qaSlotVars[1]] == 1, "who_needs_help slot visible when quest is offerable")
+    check(E.globals[M.qaSlotVars[2]] == 1, "regular scandal slot visible")
+    M.QuestOfferable = function() return false end
+    M.QaSyncSlots("qa_test_beggar")
+    check(E.globals[M.qaSlotVars[1]] == 0, "who_needs_help slot hidden when quest is not offerable")
+    M.QuestOfferable = origOfferable
+
+    -- 6. Treat task: active (state 3) -> ready when item in inventory (state 4) -> complete (state 5)
+    M.QaFavorAccept("qa_test_guard")
+    check(M.QaComputeState("qa_test_guard", nil) == 3, "treat favor active without item is state 3")
+    player.inventory:CreateItem("test_wine_guid", 100, 1)
+    check(M.QaComputeState("qa_test_guard", nil) == 4, "treat favor ready with item in inventory is state 4")
+    M.QaFavorComplete("qa_test_guard")
+    check(M.QaComputeState("qa_test_guard", nil) == 5, "treat favor complete transitions to trusted state 5")
+    check(M.Count(player, "test_wine_guid") == 0, "treat item consumed on completion")
+
+    -- 6b. Same-conversation handover + neutral-rep merchant reimbursement on supply fetch
+    local tailorKit = "9f7a0c0a-6458-4622-9cc5-2f4dd4898b50"
+    M.qaData["qa_test_instant_supply"] = {
+        favor = { flat = false, minCha = 0, kind = "supply", groschen = 0, item = tailorKit, count = 1, target = "", pos = "", label = "Tailor kit", kin = "" },
+        pairs = { [1] = { cat = "scandal", qid = "", msoul = "", mpos = "", mlabel = "" } },
+    }
+    player.inventory:CreateItem(tailorKit, 100, 1)
+    local purseBefore = player.inventory:GetCountOfClass(ItemUtils.itemIDs.money)
+    M.QaFavorAccept("qa_test_instant_supply")
+    check(E.globals[M.qaStateVar] == 4, "accepting supply task while already holding item sets qaStateVar=4 immediately")
+    M.QaFavorComplete("qa_test_instant_supply")
+    local purseAfter = player.inventory:GetCountOfClass(ItemUtils.itemIDs.money)
+    check(purseAfter - purseBefore == 300, "supply fetch reimburses neutral-rep merchant price (30 groschen = 300 decigroschen)")
+
+    -- 7. Pray task: custom perk-free InteractionTrigger marks favor ready on ReportUse
+    M.QaFavorAccept("qa_test_miner")
+    check(M.QaComputeState("qa_test_miner", nil) == 3, "pray favor active before praying is state 3")
+    local trig = System.GetEntityByName("mn_qa_pray_qa_test_miner")
+    check(trig ~= nil, "custom perk-free shrine InteractionTrigger spawned")
+    trig:ReportUse(player, nil, nil)
+    check(M.QaComputeState("qa_test_miner", nil) == 4, "praying at custom shrine trigger marks favor ready (state 4)")
+
+    -- 8. Deliver reputation check (< 50 => state 7 refusal; >= 50 => state 2 offer)
+    M.qaData["qa_test_deliver"] = {
+        favor = { flat = false, minCha = 0, kind = "deliver", groschen = 0, item = "", count = 1, target = "kkut_man_15", pos = "", label = "Deliver parcel", kin = "qa_test_kin" },
+        pairs = { [1] = { cat = "scandal", qid = "", msoul = "", mpos = "", mlabel = "" } },
+    }
+    local delivNpc = { soul = { GetFactionID = function() return "kuttenberg_test" end } }
+    rawset(_G, "RPG", { GetFactionById = function() return { GetReputation = function() return 35 end } end })
+    check(M.QaComputeState("qa_test_deliver", delivNpc) == 7, "deliver task refused when faction rep < 50 (state 7)")
+    rawset(_G, "RPG", { GetFactionById = function() return { GetReputation = function() return 55 end } end })
+    check(M.QaComputeState("qa_test_deliver", delivNpc) == 2, "deliver task offered when faction rep >= 50 (state 2)")
+    rawset(_G, "RPG", origRPG)
+
+    -- 9. 3-day (72h) deadline expires active favor and applies reputation penalty
+    M.QaFavorAccept("qa_test_deliver")
+    check(M.QaRecord("qa_test_deliver").qaFavor == "active", "deliver favor active after accept")
+    check(M.Count(player, M.qaParcelClass) >= 1, "deliver favor puts Wrapped parcel in Henry's inventory")
+    local gid, tcode = M.QaFindTargetGiver("kkut_man_15")
+    check(gid == "qa_test_deliver" and tcode == 1, "target NPC recognizes active deliver favor (code 1)")
+    M.QaTargetHandover("kkut_man_15")
+    check(M.QaRecord("qa_test_deliver").qaReady == true, "target handover marks deliver favor ready to turn in")
+    check(M.Count(player, M.qaParcelClass) == 0, "target handover removes Wrapped parcel from Henry's inventory")
+
+    M.QaRecord("qa_test_deliver").qaReady = false
+    M.QaRecord("qa_test_deliver").qaAcceptedAt = (M.WorldTime() or 0) - (73 * 3600)
+    M.QaWatchDeadlines()
+    check(M.QaRecord("qa_test_deliver").qaFavor == "expired", "favor expires after > 72 in-game hours")
+end)
+
+case("Stall hails: 53 Kuttenberg stall holders x 4 variations, rotation, and single-active-hail lock with quest givers", function(E, M, check)
+    check(type(M.stallHails) == "table" and #M.stallHails == 53, "53 Kuttenberg outdoor stall holders emitted")
+    local allFour = true
+    for i = 1, #M.stallHails do
+        local s = M.stallHails[i]
+        if type(s.lines) ~= "table" or #s.lines ~= 4 or type(s.tokens) ~= "table" or #s.tokens ~= 4 then
+            allFour = false
+            break
+        end
+    end
+    check(allFour, "every stall holder has 4 lines and 4 tokens")
+
+    -- Place two stall holders and a quest giver right next to Henry.
+    local savedAgain = M.stallHailAgain
+    M.stallHailAgain = 22
+    local s1 = M.stallHails[1]
+    local s2 = M.stallHails[2]
+    local qid, q = byName(M, "In the Stocks")
+    E.soul(s1.soul, { pos = { x = 100, y = 100, z = 0 } })
+    E.soul(s2.soul, { pos = { x = 103, y = 100, z = 0 } })
+    player:SetWorldPos({ x = 101, y = 100, z = 0 })
+
+    -- First tick: closest stall holder (s1) hails; s2 does NOT fire on the same tick.
+    local mark = E.mark()
+    M.WatchStallHail(player:GetWorldPos())
+    check(E.count("BRIDGE stall hail " .. s1.soul, mark) == 1, "closest stall holder hailed")
+    check(E.count("BRIDGE stall hail " .. s2.soul, mark) == 0, "second stall holder did not overlap")
+    check(M.HailBusy() == true, "shared single-active-hail lock is busy immediately after stall hail")
+
+    -- While s1's hail is active, neither s2 nor a quest giver can hail.
+    if q ~= nil and q.hail ~= nil then
+        E.soul(q.giver, { pos = { x = 102, y = 100, z = 0 } })
+        M.WatchHail(qid, q, player:GetWorldPos())
+        check(E.count("BRIDGE quest " .. qid .. " hail", mark) == 0, "quest giver blocked while stall hail is active")
+    end
+    M.WatchStallHail(player:GetWorldPos())
+    check(E.count("BRIDGE stall hail", mark) == 1, "no second stall hail while first is active")
+
+    -- After s1's hail finishes, the quest giver (if present) takes priority on the next tick
+    -- and re-engages the lock so s2 still does not overlap; once that finishes, s2 hails.
+    local firstIdx = M.stallHailed[s1.soul].last
+    E.advance(10500)
+    if q ~= nil and q.hail ~= nil then
+        check(E.count("BRIDGE quest " .. qid .. " hail", mark) == 1, "quest giver takes priority once stall hail ends")
+        check(E.count("BRIDGE stall hail " .. s2.soul, mark) == 0, "second stall holder still waits for quest giver hail")
+        E.advance(10500)
+    end
+    check(E.count("BRIDGE stall hail " .. s2.soul, mark) == 1, "second stall holder hails once prior hail clears")
+
+    -- After s1's per-NPC cooldown and lock expire, s1 hails with a DIFFERENT variation.
+    E.advance(12000)
+    M.WatchStallHail(player:GetWorldPos())
+    check(E.count("BRIDGE stall hail " .. s1.soul, mark) >= 2, "first stall holder hails again after cooldown")
+    check(M.stallHailed[s1.soul].last ~= firstIdx, "variation rotates without immediate repeat")
+    M.stallHailAgain = savedAgain
+end)
+
+case("Tier 1 -> Tier 2 freeform handoff: QA NPC opens Tier 1 even with app alive, hands off via QaEnterFreeform, and returns via (Go back)", function(E, M, check)
+    E.arrive()
+    E.appUp = true
+    local qaName
+    if M.qaNpcs ~= nil then
+        for s, _ in pairs(M.namedSouls) do
+            if M.qaNpcs[s] ~= nil and M.questsBySoul[s] == nil and M.guardSouls[s] == nil then qaName = s; break end
+        end
+    end
+    check(qaName ~= nil, "found a Tier 1 Q&A NPC")
+    if qaName == nil then return end
+    local npc = E.soul(qaName)
+    local mark = E.mark()
+    E.begin(npc)
+    check(M.qaActive == true and M.active == false, "QA NPC opens Tier 1 menu even when companion app is alive")
+    check(E.globals[M.appAliveVar] == 1, "app_alive global is 1 so (Say something else) is visible")
+    check(E.globals[M.qaNpcVar] == M.qaNpcs[qaName], "qaNpcVar set to NPC index")
+    check(E.count("BRIDGE begin npc=" .. qaName, mark) == 0, "no premature BRIDGE begin before freeform handoff")
+
+    -- QaWatch pushes the RT/V "Speak" hint on Tier 1 menus when the companion app is alive,
+    -- and holding RT directly on a Tier 1 menu starts voice without overwriting the menu.
+    E.advance(300)
+    check(M.sayHintPushed == true, "RT/V Speak hint shown on Tier 1 menu when app is alive")
+    local markV = E.mark()
+    M.SayTalk("press")
+    check(M.qaVoiceStanding == true and M.active == true and M.SayVoice() == true, "holding RT on Tier 1 starts standing voice slot")
+    check(E.count("mode=qa_freeform", markV) == 1, "standing voice starts Tier 2 session with mode=qa_freeform")
+    check(E.count("BRIDGE say start voice", markV) == 1, "standing voice tells app to listen")
+    M.SayVoiceCancel("test")
+    -- Advancing past kNoBeatTicks (8s) and stuckTicks (15s) while on Tier 1 standing voice
+    -- must NOT trigger InterruptDialogs or Leave("graph never beat").
+    E.advance(16000)
+    check(M.qaVoiceStanding == true and M.active == true and M.qaActive == true, "no-beat watchdogs do not kick player out of Tier 1 standing voice")
+    -- Picking a Tier 1 baked line after standing voice tears down standing voice cleanly
+    -- so TalkCaption and BakedLipStart run normally instead of returning early on active=true.
+    M.bakedVoice["test_about_after_voice"] = true
+    M.BakedCaptionQueue("male", "I am William Mailer.", qaName, "test_about_after_voice")
+    check(M.qaVoiceStanding == false and M.active == false and M.bakedShowing == true, "Tier 1 baked caption and lip-sync play cleanly after standing voice")
+    M.QaEnd()
+    check(M.qaVoiceStanding == false and M.active == false and M.sayHintPushed == false, "QaEnd cleans up standing voice and hint")
+
+    -- Re-open Tier 1 and enter full Tier 2 freeform via "(Say something else)"
+    E.begin(npc)
+    local mark2 = E.mark()
+    M.QaEnterFreeform()
+    check(M.qaActive == false and M.active == true, "QaEnterFreeform activates Tier 2 session")
+    check(E.globals[M.qaNpcVar] == 0, "qaNpcVar cleared for dec1 Tier 2 loop")
+    check(M.qaReturnIdx == M.qaNpcs[qaName], "qaReturnIdx recorded for (Go back)")
+    check(E.count("mode=qa_freeform", mark2) == 1, "BRIDGE begin logged with mode=qa_freeform")
+
+    -- MenuDraw renders (Say something else), (Go back), and (End dialog)
+    M.Option(1, "ask:life", "How goes it?")
+    M.optionsTotal = 1
+    M.MenuDraw()
+    check(M.menuSayRow == 2 and M.menuBackRow == 3 and M.menuLeaveRow == 4, "menu draws say=2, back=3, leave=4")
+    check(hudRow(E, 3) == M.menuBack, "row 3 renders (Go back)")
+
+    -- Picking (Go back) closes Tier 2 and returns straight to Tier 1 menu (qa_met_var == 2)
+    local mark3 = E.mark()
+    M.Picked(M.menuBackRow)
+    check(M.active == false and M.qaActive == true, "picking (Go back) returns to Tier 1")
+    check(E.globals[M.qaNpcVar] == M.qaNpcs[qaName], "qaNpcVar restored to NPC index")
+    check(E.globals[M.qaMetVar] == 2, "qaMetVar set to 2 to resume menu without duplicate greeting")
+    check(E.count("BRIDGE left", mark3) == 1, "BRIDGE left sent to close Tier 2 session")
 end)
 
 return { cases = cases, order = order }

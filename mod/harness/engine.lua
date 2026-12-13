@@ -1354,6 +1354,9 @@ function Engine.reset()
     Moonshine.henryUntil = 0
     -- A line Henry was saying to himself in the case before (SelfTalk): the clock starts over.
     Moonshine.selfUntil = 0
+    Moonshine.hailBusyUntil = 0
+    Moonshine.hailSpeaker = nil
+    Moonshine.stallHailed = {}
     Moonshine.lipKey = nil
     Moonshine.lipSeq = 1
     Moonshine.lipWho = nil

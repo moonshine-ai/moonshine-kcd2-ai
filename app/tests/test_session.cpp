@@ -917,6 +917,58 @@ TEST_CASE("what the model writes of what the person does never reaches the scree
     REQUIRE(f.llm.calls.size() == calls + 2);
     CHECK(f.llm.calls[calls + 1].messages.back().content.find("Answer in words") != std::string::npos);
     CHECK(f.session.history()[f.session.history().size() - 2].content == "Is the road to Kuttenberg open?");
+
+    // A reply that leaks a fake user turn + bracketed prompt directives is stripped to empty,
+    // triggering a clean retry rather than showing prompt text to the player.
+    const std::size_t leak_calls = f.llm.calls.size();
+    f.llm.replies.push_back(
+        "user\nI am not your enemy. [If they asked about something in particular, say so.]");
+    f.llm.replies.push_back("I don't know you from Adam, lad.");
+    f.session.say("I am no spy.");
+    shown.clear();
+    while (const std::optional<std::string> update = f.game.play()) shown.push_back(*update);
+    REQUIRE_FALSE(shown.empty());
+    CHECK(shown.back() == "I don't know you from Adam, lad.");
+    REQUIRE(f.llm.calls.size() == leak_calls + 2);
+
+    // A reply that starts reciting the character sheet ("You are Bartel...") is aborted
+    // immediately before any word reaches the game or voice, and retried at cooler temp.
+    const std::size_t sheet_calls = f.llm.calls.size();
+    f.spoken.clear();
+    f.llm.replies.push_back(
+        "You are Bartel, a woodcutter in Kuttenberg. You have spoken with Henry once before.");
+    f.llm.replies.push_back("Same day, is it? Well, God bless us both.");
+    f.session.say("We share the same name-day.");
+    shown.clear();
+    while (const std::optional<std::string> update = f.game.play()) shown.push_back(*update);
+    REQUIRE_FALSE(shown.empty());
+    CHECK(shown.back() == "Same day, is it? Well, God bless us both.");
+    for (const std::string& s : shown) CHECK(s.find("You are Bartel") == std::string::npos);
+    for (const std::string& s : f.spoken) CHECK(s.find("You are Bartel") == std::string::npos);
+    REQUIRE(f.llm.calls.size() == sheet_calls + 2);
+}
+
+TEST_CASE("qa_freeform mode skips the duplicate opening greeting and offers the menu immediately") {
+    Fixture f;
+    f.session.set_menu(true);
+    f.with_greeting("Good day to you, lad.");
+    Approach app;
+    app.mode = "qa_freeform";
+    Event ev;
+    ev.marker = Marker::Begin;
+    ev.soul = kBartel;
+    ev.approach = app;
+    f.session.handle(ev);
+    // No spoken greeting turn was emitted; instead the menu (@rows) was offered directly.
+    CHECK(f.spoken.empty());
+    CHECK(f.llm.calls.empty());
+    REQUIRE(f.session.history().size() == 1);
+    CHECK(f.session.history().front().content == "Good day to you, lad.");
+    const std::string raw_turn = f.game.whole(1);
+    CHECK(raw_turn.find("@rows ") != std::string::npos);
+    const std::optional<std::string> first_turn = f.game.play();
+    REQUIRE(first_turn.has_value());
+    CHECK(first_turn->empty());
 }
 
 namespace {

@@ -1,5 +1,6 @@
 #include "sentence.h"
 
+#include <algorithm>
 #include <cctype>
 #include <utility>
 
@@ -125,12 +126,106 @@ std::pair<Star, std::size_t> star_at(std::string_view s, std::size_t i, bool who
     return {s[after] >= 'a' && s[after] <= 'z' ? Star::Stress : Star::Direction, close};
 }
 
-// The text without its directions, as far as it is settled: all of it when `whole`.
+// Strip leaked chat-template turn headers and fake follow-up turns.
+// - A leading "assistant\n" header is skipped so the real reply survives.
+// - A leading "user\n" / "system\n" / "<|im_start|>" means the model hallucinated a
+//   non-assistant turn; drop the whole turn so the caller retries or falls back.
+// - A mid-reply "\nuser\n" / "\nsystem\n" / "\nassistant\n" / "<|im_start|>" truncates
+//   the reply right before the hallucinated turn boundary.
+// When `whole` is false, any prefix/suffix that could still complete into one of these
+// markers is held back so the streamed result stays a prefix of the final result.
+std::string_view strip_leaked_turns(std::string_view s, bool whole) {
+    constexpr std::string_view kStartDrop[] = {
+        "user\n",          "user\r\n",       "system\n",      "system\r\n",
+        "<|im_start|>",    "<|im_end|>",     "<start_of_turn>", "<end_of_turn>",
+    };
+    constexpr std::string_view kStartSkip[] = {
+        "assistant\n",     "assistant\r\n",
+    };
+    constexpr std::string_view kMidStop[] = {
+        "<|im_start|>",    "<|im_end|>",     "<start_of_turn>", "<end_of_turn>",
+        "\nuser\n",        "\nuser\r\n",     "\nsystem\n",      "\nsystem\r\n",
+        "\nassistant\n",   "\nassistant\r\n",
+    };
+
+    std::size_t lead = 0;
+    while (lead < s.size() && is_space(s[lead])) ++lead;
+    const std::string_view head = s.substr(lead);
+    if (!head.empty()) {
+        for (const std::string_view m : kStartDrop) {
+            if (head.size() >= m.size() && head.compare(0, m.size(), m) == 0) {
+                return {};
+            }
+            if (!whole && head.size() < m.size() && m.compare(0, head.size(), head) == 0) {
+                return {};
+            }
+        }
+        for (const std::string_view m : kStartSkip) {
+            if (head.size() >= m.size() && head.compare(0, m.size(), m) == 0) {
+                s = head.substr(m.size());
+                break;
+            }
+            if (!whole && head.size() < m.size() && m.compare(0, head.size(), head) == 0) {
+                return {};
+            }
+        }
+    }
+
+    std::size_t cut = s.size();
+    for (const std::string_view m : kMidStop) {
+        const std::size_t pos = s.find(m);
+        if (pos != std::string_view::npos && pos < cut) cut = pos;
+    }
+    s = s.substr(0, cut);
+
+    if (!whole) {
+        // Hold back a trailing suffix that is a strict prefix of any mid-reply stop marker.
+        std::size_t safe = s.size();
+        for (const std::string_view m : kMidStop) {
+            const std::size_t max_k = std::min(s.size(), m.size() - 1);
+            for (std::size_t k = max_k; k >= 1; --k) {
+                if (s.compare(s.size() - k, k, m, 0, k) == 0) {
+                    if (s.size() - k < safe) safe = s.size() - k;
+                    break;
+                }
+            }
+        }
+        s = s.substr(0, safe);
+    }
+    return s;
+}
+
+// The text without its directions or leaked [...] prompt directives, as far as it is
+// settled: all of it when `whole`.
 std::string undirect(std::string_view s, bool whole) {
     std::string out;
     out.reserve(s.size());
     std::size_t i = 0;
     while (i < s.size()) {
+        if (s[i] == '[') {
+            const std::size_t close = s.find(']', i + 1);
+            if (close == std::string_view::npos) {
+                // Unclosed bracket: hold back while streaming; drop the leaked directive
+                // if the reply ended before closing it.
+                break;
+            }
+            std::size_t next = close + 1;
+            if (next < s.size() && is_mark(s[next])) {
+                const std::size_t last = out.find_last_not_of(' ');
+                if (last == std::string::npos || is_mark(out[last]) || is_space(out[last]) || out[last] == '(') {
+                    while (next < s.size() && is_mark(s[next])) ++next;
+                } else {
+                    out.erase(last + 1);
+                }
+            }
+            if (out.empty() || is_space(out.back())) {
+                while (next < s.size() && is_space(s[next])) ++next;
+            } else if (next < s.size() && is_word(s[next])) {
+                out += ' ';
+            }
+            i = next;
+            continue;
+        }
         if (s[i] != '*') {
             out += s[i++];
             continue;
@@ -177,7 +272,8 @@ std::string undirected(std::string_view s) {
 }
 
 std::string speakable(std::string_view reply, bool whole) {
-    const std::string words = undirect(reply, whole);
+    const std::string_view turned = strip_leaked_turns(reply, whole);
+    const std::string words = undirect(turned, whole);
     if (whole) return undashed(words);
     return undashed(std::string_view(words).substr(0, undash_safe(words)));
 }

@@ -159,6 +159,21 @@ struct LlamaLlm::Impl {
         return std::string(buf, static_cast<std::size_t>(len));
     }
 
+    // Stop if the model emits a chat-template turn boundary control token (e.g. Qwen3
+    // emitting <|im_start|> to start a hallucinated user turn). Without this check,
+    // piece() with special=false silently drops <|im_start|> and streams "user\n..."
+    // and any echoed system/bracketed instructions straight to the game.
+    bool is_turn_boundary(llama_token token) const {
+        if (!llama_vocab_is_control(vocab, token)) return false;
+        char buf[64];
+        const int len = llama_token_to_piece(vocab, token, buf, sizeof(buf), 0,
+                                             /*special=*/true);
+        if (len <= 0) return false;
+        const std::string_view text(buf, static_cast<std::size_t>(len));
+        return text == "<|im_start|>" || text == "<|im_end|>" ||
+               text == "<start_of_turn>" || text == "<end_of_turn>";
+    }
+
     // The prompt as the model's own template says it should look. Taken from the GGUF rather
     // than written out here: the template is a property of the weights, and a second copy in
     // this file would be a second thing to get wrong when the model changes. Ollama was
@@ -461,7 +476,7 @@ Timing LlamaLlm::chat(const std::vector<Message>& messages,
     Utf8Gate gate;
     for (int spoken = 0; spoken < options.reply_tokens; ++spoken) {
         const llama_token token = llama_sampler_sample(chain, impl_->ctx, -1);
-        if (llama_vocab_is_eog(impl_->vocab, token)) break;
+        if (llama_vocab_is_eog(impl_->vocab, token) || impl_->is_turn_boundary(token)) break;
 
         ++timing.reply_tokens;
         if (const std::string_view ready = gate.take(impl_->piece(token)); !ready.empty()) {

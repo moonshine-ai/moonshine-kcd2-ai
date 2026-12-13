@@ -65,15 +65,20 @@ stage_only=0
 publish_only=0
 quick=0
 skip_tests=0
+skip_mod=0
+audio_dir="${MOONSHINE_AUDIO_DIR:-build/tier1_baked_audio}"
 dirty=0
 nosign=""
 while (( $# )); do
     case "$1" in
         --version) version="$2"; shift 2 ;;
         --version=*) version="${1#--version=}"; shift ;;
+        --audio-dir) audio_dir="$2"; shift 2 ;;
+        --audio-dir=*) audio_dir="${1#--audio-dir=}"; shift ;;
+        --skip-mod) skip_mod=1; shift ;;
         --stage-only) stage_only=1; shift ;;
         --publish-only) publish_only=1; shift ;;
-        --quick) quick=1; stage_only=1; shift ;;
+        --quick) quick=1; stage_only=1; skip_mod=1; shift ;;
         --skip-tests) skip_tests=1; shift ;;
         --dirty) dirty=1; shift ;;
         --no-sign) nosign="-NoSign"; shift ;;
@@ -113,6 +118,7 @@ if (( publish_only )); then
     publish
     echo
     echo "published: $base/$version/Moonshine-$version-setup.exe"
+echo "tier 1 (on $host): $checkout\\release\\out\\$version\\moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop)"
     if git diff --quiet -- VERSION README.md; then
         echo "VERSION and README.md are committed already"
     else
@@ -160,6 +166,18 @@ restore() {
 }
 trap 'restore' ERR
 
+# --- mod + baked English.pak, over to the build machine ----------------------------------------
+if (( ! skip_mod )); then
+    [[ -d "$audio_dir" ]] || { echo "no baked voice audio directory at '$audio_dir' (set MOONSHINE_AUDIO_DIR or --audio-dir; pass --skip-mod if release/mod on $host is already baked)" >&2; exit 1; }
+    step "building mod + baking English.pak (scripts/build_mod.sh --audio-dir $audio_dir)"
+    MOD_VERSION="$version" scripts/build_mod.sh release/mod/moonshine_names --audio-dir "$audio_dir"
+    step "mod to $host:$checkout\\release\\mod"
+    remote 'if exist release\mod\moonshine_names rmdir /s /q release\mod\moonshine_names'
+    remote 'if not exist release\mod mkdir release\mod'
+    COPYFILE_DISABLE=1 tar -C release/mod -cf - moonshine_names | ssh "$host" "tar -xf - -C $checkout\\release\\mod"
+    remote 'findstr /c:"<version>" release\mod\moonshine_names\mod.manifest' | sed 's/^[[:space:]]*/  /'
+fi
+
 # --- the source, over to the build machine ----------------------------------------------------
 step "source to $host:$checkout"
 # The tracked files as a tar stream, less the submodules (git lists each as its path, and
@@ -202,6 +220,7 @@ if (( stage_only )); then
     trap - ERR
     echo
     echo "staged, not published. On $host: $checkout\\release\\out\\$version\\Moonshine-$version-setup.exe,"
+    echo "  plus Tier 1 packages: moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop),"
     echo "with $checkout\\release\\stage\\Moonshine as /MIRROR for the verifiers. VERSION and README.md are"
     echo "left at $version, uncommitted; when it is good:  scripts/release.sh --publish-only --version $version"
     exit 0
@@ -217,3 +236,4 @@ git tag -a "v$version" -m "Moonshine $version"
 echo "  Release $version, tagged v$version (not pushed)"
 echo
 echo "published: $base/$version/Moonshine-$version-setup.exe"
+echo "tier 1 (on $host): $checkout\\release\\out\\$version\\moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop)"

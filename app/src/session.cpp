@@ -323,6 +323,13 @@ void Session::open(std::string_view soul, const Approach& approach,
     dictation_due_ = false;
     opinion_round_ = false;
     closing_words_.clear();
+    // Sweep any turn files written for this conversation that the game never read (e.g.
+    // player walked away or closed mid-stream) and rewind written_ to played_, so the
+    // next NPC's session cannot read leftover lines from this one in the wrong voice.
+    for (int t = played_ + 1; t <= written_; ++t) {
+        writer_.forget(t);
+    }
+    written_ = played_;
     henry_words_.clear();
     pieced_reply_.clear();
     rows_.clear();
@@ -480,6 +487,18 @@ void Session::open(std::string_view soul, const Approach& approach,
                (guard_location_.empty() ? std::string() : (" in " + guard_location_)) +
                ", so the guard asks who they are looking for");
         greet();
+        return;
+    }
+
+    if (approach.mode == "qa_freeform") {
+        // Entered mid-conversation from a Tier 1 Q&A menu's "(Say something else)": the
+        // NPC already greeted Henry in Tier 1, so record their greeting silently for LLM
+        // context and immediately offer the Tier 2 menu without speaking a second greeting.
+        if (!persona_.greeting.empty()) {
+            history_.push_back({"assistant", persona_.greeting});
+        }
+        status("entered Tier 2 freeform from Tier 1 menu; skipping duplicate greeting");
+        offer();
         return;
     }
 
@@ -862,6 +881,13 @@ void Session::close() {
     set_listening(false, "the conversation ended");
     talking_ = false;
     closing_words_.clear();
+    // Sweep any turn files written for this conversation that the game never read (e.g.
+    // player walked away or closed mid-stream) and rewind written_ to played_, so the
+    // next NPC's session cannot read leftover lines from this one in the wrong voice.
+    for (int t = played_ + 1; t <= written_; ++t) {
+        writer_.forget(t);
+    }
+    written_ = played_;
     henry_words_.clear();
     pieced_reply_.clear();
     history_.clear();
@@ -1551,16 +1577,68 @@ void Session::answer(std::string_view said, bool remember) {
             if (previous.size() - next >= 24) copies.emplace_back(previous.data() + next, previous.size() - next);
         }
     }
+    // Catch the model reciting its own character sheet, world prompt, or memory transcript
+    // verbatim (e.g. Qwen3-4B locking onto "You are Alice Miller, a townsman..." in its KV
+    // cache and copying the whole system prompt aloud).
+    const std::string self_you = !persona_.name.empty() ? ("You are " + persona_.name) : std::string();
+    const std::string_view sheet_head =
+        std::string_view(persona_.sheet).substr(0, std::min<std::size_t>(persona_.sheet.size(), 48));
+    const auto is_prompt_leak_prefix = [&](std::string_view text) {
+        if (!self_you.empty() && text.size() < self_you.size() &&
+            self_you.compare(0, text.size(), text) == 0) {
+            return true;
+        }
+        if (sheet_head.size() >= 24 && text.size() < 24 &&
+            sheet_head.compare(0, text.size(), text) == 0) {
+            return true;
+        }
+        for (const std::string_view hdr : {"Henry: ", "You: "}) {
+            if (text.size() < hdr.size() && hdr.compare(0, text.size(), text) == 0) return true;
+        }
+        return false;
+    };
+    const auto is_prompt_leak = [&](std::string_view text) {
+        if (!self_you.empty() && text.find(self_you) != std::string_view::npos) return true;
+        if (sheet_head.size() >= 24 && text.size() >= 24 &&
+            text.compare(0, 24, sheet_head.substr(0, 24)) == 0) {
+            return true;
+        }
+        if ((text.size() >= 7 && text.compare(0, 7, "Henry: ") == 0) ||
+            (text.size() >= 5 && text.compare(0, 5, "You: ") == 0) ||
+            text.find("\nHenry: ") != std::string_view::npos ||
+            text.find("\nYou: ") != std::string_view::npos) {
+            return true;
+        }
+        constexpr std::size_t kWindow = 48;
+        if (text.size() >= kWindow &&
+            (persona_.sheet.size() >= kWindow || world_.size() >= kWindow)) {
+            for (std::size_t pos = 0; pos + kWindow <= text.size(); pos += 24) {
+                const std::string_view win = text.substr(pos, kWindow);
+                if (persona_.sheet.find(win) != std::string::npos ||
+                    world_.find(win) != std::string::npos) {
+                    return true;
+                }
+            }
+            const std::string_view tail = text.substr(text.size() - kWindow, kWindow);
+            if (persona_.sheet.find(tail) != std::string::npos ||
+                world_.find(tail) != std::string::npos) {
+                return true;
+            }
+        }
+        return false;
+    };
+
     // Decides, as soon as the words allow, whether the reply opens with one of them.
     const auto settle = [&]() {
         if (skip) return;
+        const std::size_t from = raw.find_first_not_of(" \t\r\n");
+        if (from == std::string::npos) return;
+        const std::string_view text(raw.data() + from, raw.size() - from);
+        if (is_prompt_leak_prefix(text)) return;
         if (copies.empty()) {
             skip = 0;
             return;
         }
-        const std::size_t from = raw.find_first_not_of(" \t\r\n");
-        if (from == std::string::npos) return;
-        const std::string_view text(raw.data() + from, raw.size() - from);
         for (std::string_view copy : copies) {
             if (text.size() < copy.size() && copy.compare(0, text.size(), text) == 0) return;
         }
@@ -1644,7 +1722,9 @@ void Session::answer(std::string_view said, bool remember) {
     // finished were hushed by whoever answered the ask; those not yet told to the mod are
     // not going to be spoken, and the mod has nothing to wait for.
     struct Cut {};
+    struct PromptLeak {};
     bool cut = false;
+    bool leaked = false;
     std::string streamed;  // the last update the screen was sent
     // One try at the reply, streamed to the game as it settles. False means nothing was
     // written because the model could not be reached before a word had gone out.
@@ -1655,6 +1735,14 @@ void Session::answer(std::string_view said, bool remember) {
             if (!guess->done || guess->heard != said_now) continue;
             if (!guess->text.empty()) {
                 status("the reply to \"" + guess->text.substr(0, 40) + "\" was guessed ahead, and is said at once");
+            }
+            const std::size_t gfrom = guess->reply.find_first_not_of(" \t\r\n");
+            if (gfrom != std::string::npos &&
+                is_prompt_leak(std::string_view(guess->reply).substr(gfrom))) {
+                status("the guessed reply recited its prompt; dropping it");
+                leaked = true;
+                guesses_.erase(guess);
+                return true;
             }
             raw.append(guess->reply);
             settle();
@@ -1671,6 +1759,11 @@ void Session::answer(std::string_view said, bool remember) {
             timing = llm_.chat(conversation(world_, persona_, history_, said_now), options,
                                [&](std::string_view delta) {
                                    raw.append(delta);
+                                   const std::size_t rfrom = raw.find_first_not_of(" \t\r\n");
+                                   if (rfrom != std::string::npos &&
+                                       is_prompt_leak(std::string_view(raw).substr(rfrom))) {
+                                       throw PromptLeak{};
+                                   }
                                    settle();
                                    feed();
                                    drain_spoken();
@@ -1690,6 +1783,19 @@ void Session::answer(std::string_view said, bool remember) {
                                    streamed_at = now;
                                    ship("@more " + text);
                                });
+        } catch (const PromptLeak&) {
+            leaked = true;
+            status("the model began reciting its prompt; dropping it");
+            if (wrote) {
+                cut = true;
+            } else {
+                raw.clear();
+                skip.reset();
+                fed = 0;
+                clean_fed = 0;
+                buffer = SentenceBuffer{};
+            }
+            return true;
         } catch (const Cut&) {
             cut = true;
             status("the player skipped the reply; it ends where it was on the screen");
@@ -1721,7 +1827,7 @@ void Session::answer(std::string_view said, bool remember) {
         fed = 0;
         clean_fed = 0;
         Options freer = options_;
-        freer.temperature = std::min(1.5, freer.temperature + 0.3);
+        freer.temperature = std::min(1.15, freer.temperature + 0.15);
         const std::string told =
             heard + " [You have said your last line already. Do not say it again; answer them.]";
         if (!generate(told, freer)) return;
@@ -1765,6 +1871,37 @@ void Session::answer(std::string_view said, bool remember) {
         if (std::optional<std::string> last = buffer.flush()) piece(*last);
         drain_spoken();
         reply = so_far(buffer.text());
+    }
+    if (reply.empty() && !cut) {
+        status("the model said nothing; asking again");
+        raw.clear();
+        skip.reset();
+        fed = 0;
+        clean_fed = 0;
+        buffer = SentenceBuffer{};
+        Options freer = options_;
+        // If the model leaked its system prompt, cool temperature down to 0.7 to pull it
+        // back onto the rails instead of heating it further.
+        freer.temperature = leaked ? std::min(options_.temperature, 0.7)
+                                   : std::min(1.0, freer.temperature + 0.15);
+        // When no specific knowledge matched (or after a prompt leak), use the player's
+        // bare words rather than stacking a second [...] directive onto the prompt.
+        const std::string base(((leaked || !advice.knows) && !said.empty()) ? said
+                                                                            : std::string_view(heard));
+        const std::string told =
+            base + " [Answer them briefly in character, spoken aloud.]";
+        if (generate(told, freer)) {
+            feed(true);
+            if (std::optional<std::string> last = buffer.flush()) piece(*last);
+            drain_spoken();
+            reply = so_far(buffer.text());
+        }
+        if (reply.empty()) {
+            status("the model said nothing twice; using fallback");
+            reply = "I've nothing to say to that.";
+            if (live && voiced_ && listener_.on_speak_piece) piece(reply);
+            drain_spoken();
+        }
     }
     if (reply.empty()) {
         status("the model said nothing");

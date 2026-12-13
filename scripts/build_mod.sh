@@ -26,20 +26,29 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 out=""
 game="${MOONSHINE_GAME:-}"
 audio_dir="${MOONSHINE_AUDIO_DIR:-}"
+pinned_drop=0
 while (( $# )); do
     case "$1" in
         --game) game="$2"; shift 2 ;;
         --game=*) game="${1#--game=}"; shift ;;
         --audio-dir) audio_dir="$2"; shift 2 ;;
         --audio-dir=*) audio_dir="${1#--audio-dir=}"; shift ;;
+        --pinned-drop) pinned_drop=1; shift ;;
         -*) echo "unknown option $1" >&2; exit 2 ;;
         *) out="$1"; shift ;;
     esac
 done
-[[ -n "$out" ]] || { echo "usage: scripts/build_mod.sh OUT_DIR [--game KCD2_DIR]" >&2; exit 2; }
+[[ -n "$out" ]] || { echo "usage: scripts/build_mod.sh OUT_DIR [--game KCD2_DIR] [--audio-dir DIR] [--pinned-drop]" >&2; exit 2; }
 # An absolute path, since the generator is run from the repo root.
 case "$out" in /*) ;; *) out="$PWD/$out" ;; esac
 db="${MOONSHINE_DB:-$here/data/kcd2/npcs.sqlite}"
+if [[ -z "${MOONSHINE_DB:-}" && "$pinned_drop" -eq 0 ]]; then
+    sibling_db="$here/../moonshine-voice-characters/data/kcd2/npcs.sqlite"
+    if [[ -f "$sibling_db" && ( ! -f "$db" || "$sibling_db" -nt "$db" ) ]]; then
+        db="$sibling_db"
+        echo "  note: using fresher sibling DB $sibling_db (pass --pinned-drop or MOONSHINE_DB=... to override)"
+    fi
+fi
 [[ -f "$db" ]] || { echo "no database at $db; scripts/fetch_drop.sh assembles one" >&2; exit 1; }
 
 cd "$here"
@@ -66,7 +75,23 @@ echo "=== generating ==="
 mkdir -p "$out"
 version="${MOD_VERSION:-$(scripts/release_version.sh)}"
 manifest_args=(--version "$version")
+[[ -n "${MOD_NAME:-}" ]] && manifest_args+=(--name "$MOD_NAME")
+[[ -n "${MOD_AUTHOR:-}" ]] && manifest_args+=(--author "$MOD_AUTHOR")
 [[ -n "${MOD_DESCRIPTION:-}" ]] && manifest_args+=(--description "$MOD_DESCRIPTION")
+# Preserve an existing baked-voice manifest if kcd2modgen is rebuilding Data/moonshine_names.pak
+# without --audio-dir (e.g. fast --no-drop dev deploys). Dropping moonshine_baked_voice.lua while
+# Localization/English*.pak remains installed causes KCD2 and moonshine_app to both speak.
+saved_voice_manifest=""
+if [[ -z "${audio_dir:-}" && -f "$out/Data/moonshine_names.pak" ]]; then
+    if python3 -c 'import sys, zipfile; sys.exit(0 if "Scripts/mods/moonshine_baked_voice.lua" in zipfile.ZipFile(sys.argv[1]).namelist() else 1)' "$out/Data/moonshine_names.pak" 2>/dev/null; then
+        saved_voice_manifest=$(mktemp -d)
+        unzip -q -o "$out/Data/moonshine_names.pak" \
+            Scripts/mods/moonshine_baked_voice.lua \
+            Localization/moonshine_baked_voice.txt \
+            -d "$saved_voice_manifest" 2>/dev/null || true
+    fi
+fi
+
 ./mod/build/kcd2modgen --db "$db" --out "$out" --dialogue \
     --assets "$assets" --assets-text mod/assets/text.tsv \
     "${manifest_args[@]}" \
@@ -117,6 +142,93 @@ if command -v luac >/dev/null; then
     rm -rf "$lua_dir"
 else
     echo "  (luac not installed, Lua checks skipped: brew install lua luajit)"
+fi
+
+if [[ -n "$saved_voice_manifest" && -f "$saved_voice_manifest/Scripts/mods/moonshine_baked_voice.lua" ]]; then
+    python3 - "$out/Data/moonshine_names.pak" "$saved_voice_manifest" <<'PY'
+import sys, zipfile
+from pathlib import Path
+sys.path.insert(0, "scripts")
+import bake_voice_pak as bvp
+
+pak = Path(sys.argv[1])
+saved = Path(sys.argv[2])
+manifest_name = "Localization/moonshine_baked_voice.txt"
+lua_name = "Scripts/mods/moonshine_baked_voice.lua"
+entries = []
+with zipfile.ZipFile(pak, "r") as zf:
+    for info in zf.infolist():
+        if info.filename in (manifest_name, lua_name):
+            continue
+        entries.append((info.filename, zf.read(info.filename)))
+if (saved / manifest_name).is_file():
+    entries.append((manifest_name, (saved / manifest_name).read_bytes()))
+entries.append((lua_name, (saved / lua_name).read_bytes()))
+bvp.write_stored_pak(pak, entries)
+PY
+    rm -rf "$saved_voice_manifest"
+    echo "  preserved baked voice manifest in Data/moonshine_names.pak"
+fi
+
+# Cross-check: if Data/moonshine_names.pak carries a baked voice manifest, verify that
+# Localization/English_xml.pak was built from a compatible DB (catches stale-DB subtitle/audio
+# mismatches before anything is deployed).
+if python3 -c 'import sys, zipfile; sys.exit(0 if "Scripts/mods/moonshine_baked_voice.lua" in zipfile.ZipFile(sys.argv[1]).namelist() else 1)' "$out/Data/moonshine_names.pak" 2>/dev/null; then
+    python3 - "$out/Data/moonshine_names.pak" "$out/Localization/English_xml.pak" "$here/build/tier1_baked_audio/_audio_cache_meta.json" <<'PY'
+import json, re, sys, zipfile, xml.etree.ElementTree as ET
+from pathlib import Path
+
+data_pak = Path(sys.argv[1])
+xml_pak = Path(sys.argv[2])
+meta_path = Path(sys.argv[3])
+
+with zipfile.ZipFile(data_pak, "r") as zf:
+    lua_src = zf.read("Scripts/mods/moonshine_baked_voice.lua").decode("utf-8")
+baked_keys = set(re.findall(r'^t\["([^"]+)"\]=', lua_src, flags=re.M))
+
+with zipfile.ZipFile(xml_pak, "r") as zf:
+    root = ET.fromstring(zf.read("text__moonshine_names.xml").decode("utf-8"))
+xml_lines = {}
+for row in root.findall("Row"):
+    cells = [c.text or "" for c in row.findall("Cell")]
+    if len(cells) >= 3:
+        xml_lines[cells[0]] = cells[2]
+
+qa_baked = [k for k in baked_keys if "_qa_" in k and not k.endswith("_help")]
+qa_missing = [k for k in qa_baked if k not in xml_lines]
+if qa_baked:
+    miss_ratio = len(qa_missing) / len(qa_baked)
+    if miss_ratio > 0.10:
+        print(
+            f"ERROR: {len(qa_missing)}/{len(qa_baked)} ({miss_ratio:.0%}) baked QA voice keys "
+            f"are missing from Localization/English_xml.pak (e.g. {qa_missing[:3]}).\n"
+            f"  This usually means build_mod.sh ran against a stale npcs.sqlite that does not match "
+            f"the baked voice pack.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    print(f"  verified baked voice manifest against English_xml.pak ({len(qa_baked) - len(qa_missing)}/{len(qa_baked)} QA keys present)")
+
+if meta_path.is_file():
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    mismatches = []
+    for mk, entry in meta.items():
+        if not isinstance(entry, dict) or "text" not in entry:
+            continue
+        # Strip leading <abbr>_ prefix from cache filename stem
+        key = mk.split("_", 1)[1] if "_" in mk else mk
+        if key in xml_lines and entry["text"] != xml_lines[key]:
+            mismatches.append((key, xml_lines[key][:60], entry["text"][:60]))
+    if len(mismatches) > 20:
+        print(
+            f"ERROR: {len(mismatches)} active XML lines disagree with {meta_path.name} "
+            f"(first: {mismatches[0][0]}). Rebuild audio or check MOONSHINE_DB.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    elif mismatches:
+        print(f"  warning: {len(mismatches)} XML line(s) differ from {meta_path.name} (first: {mismatches[0][0]})", file=sys.stderr)
+PY
 fi
 
 # The level's scheduler override, for a quest that changes its giver's day. Written only

@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Package the Tier 1 (files-only) KCD2 mod for NexusMods and Steam Workshop.
+
+Given a built mod folder (from scripts/build_mod.sh or release/stage/Moonshine/mod/moonshine_names),
+this script verifies KCD2 mod invariants and produces two distribution-ready artifacts under --out-dir:
+
+  1. <out-dir>/workshop/<modid>/         Unpacked folder for Steam Workshop upload
+  2. <out-dir>/<modid>-<version>.zip     Deflate-compressed archive with <modid>/ at the root
+                                         for NexusMods (Vortex + manual extraction into Mods/)
+
+Called automatically by installer/Stage.ps1 during scripts/release.sh so a single release build
+produces both the Tier 2 companion installer and the Tier 1 files-only mod packages. Can also be
+run standalone on macOS/Linux/Windows.
+"""
+
+import argparse
+import os
+import re
+import shutil
+import sys
+import zipfile
+from pathlib import Path
+
+SKIP_NAMES = {"inputs.sha256", ".DS_Store", "Thumbs.db", "desktop.ini"}
+
+
+def should_skip(name: str) -> bool:
+    return name in SKIP_NAMES or name.startswith("._")
+
+
+def copy_clean_mod(src: Path, dst: Path) -> list[Path]:
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    copied: list[Path] = []
+    for root, dirs, files in os.walk(src):
+        dirs[:] = sorted(d for d in dirs if not should_skip(d))
+        rel_root = Path(root).relative_to(src)
+        out_root = dst / rel_root
+        out_root.mkdir(parents=True, exist_ok=True)
+        for fname in sorted(files):
+            if should_skip(fname):
+                continue
+            src_file = Path(root) / fname
+            dst_file = out_root / fname
+            shutil.copy2(src_file, dst_file)
+            copied.append(dst_file)
+    return copied
+
+
+def stamp_manifest(manifest_path: Path, version: str) -> str:
+    text = manifest_path.read_text(encoding="utf-8")
+    if version:
+        updated = re.sub(r"<version>[^<]*</version>", f"<version>{version}</version>", text)
+        if updated != text:
+            manifest_path.write_text(updated, encoding="utf-8", newline="")
+            text = updated
+    return text
+
+
+def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
+    manifest_path = mod_dir / "mod.manifest"
+    if not manifest_path.is_file():
+        raise SystemExit(f"ERROR: missing {manifest_path}")
+    manifest = manifest_path.read_text(encoding="utf-8")
+    if f"<modid>{modid}</modid>" not in manifest:
+        raise SystemExit(f"ERROR: mod.manifest does not declare <modid>{modid}</modid>")
+    if "<kcd_version>1.5.*</kcd_version>" not in manifest:
+        raise SystemExit("ERROR: mod.manifest must declare <kcd_version>1.5.*</kcd_version>")
+
+    paks = sorted(mod_dir.rglob("*.pak"))
+    if not paks:
+        raise SystemExit(f"ERROR: no .pak files found in {mod_dir}")
+
+    main_pak = mod_dir / "Data" / f"{modid}.pak"
+    if not main_pak.is_file():
+        raise SystemExit(f"ERROR: missing main data pak {main_pak}")
+
+    for pak in paks:
+        with zipfile.ZipFile(pak, "r") as z:
+            bad = [
+                i.filename
+                for i in z.infolist()
+                if i.compress_type != zipfile.ZIP_STORED or i.extra
+            ]
+            if bad:
+                raise SystemExit(
+                    f"ERROR: {pak.name} violates CryEngine .pak invariant "
+                    f"(must be ZIP_STORED with no extra fields): {bad[:3]}"
+                )
+
+    loc_dir = mod_dir / "Localization"
+    voice_paks = [
+        p for p in sorted(loc_dir.glob("English*.pak"))
+        if p.is_file() and p.name != "English_xml.pak"
+    ] if loc_dir.is_dir() else []
+    has_voice_pak = bool(voice_paks)
+    if require_voice and not has_voice_pak:
+        raise SystemExit(
+            "ERROR: Localization/English.pak (or English-part*.pak) is missing (--require-voice). "
+            "Build the mod with --audio-dir build/tier1_baked_audio (or scripts/bake_voice_pak.py) first."
+        )
+    with zipfile.ZipFile(main_pak, "r") as z:
+        names = set(z.namelist())
+        has_manifest = "Scripts/mods/moonshine_baked_voice.lua" in names
+        if (has_voice_pak or require_voice) and not has_manifest:
+            raise SystemExit(
+                "ERROR: Baked voice pak(s) present (" + ", ".join(p.name for p in voice_paks) +
+                "), but Scripts/mods/moonshine_baked_voice.lua is missing from Data/moonshine_names.pak. "
+                "Re-run scripts/bake_voice_pak.py before packaging."
+            )
+        lua_name = f"Scripts/mods/{modid}.lua"
+        if lua_name in names:
+            lua_src = z.read(lua_name).decode("utf-8", errors="replace")
+            if ".lipProbe = true" in lua_src:
+                print("  WARNING: lipProbe = true is enabled in emitted Lua (verbose kcd.log output)", file=sys.stderr)
+
+    if has_voice_pak:
+        print(f"  verified: Tier 1 baked voice pack present ({len(voice_paks)} voice pak(s) + moonshine_baked_voice.lua)")
+    else:
+        print("  note: no Localization/English*.pak (dialogue will use subtitles unless baked with --audio-dir)")
+
+
+def build_nexus_zip(workshop_root: Path, modid: str, zip_path: Path) -> None:
+    if zip_path.exists():
+        zip_path.unlink()
+    mod_dir = workshop_root / modid
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for path in sorted(mod_dir.rglob("*")):
+            if path.is_dir():
+                continue
+            arcname = path.relative_to(workshop_root).as_posix()
+            z.write(path, arcname)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Package Tier 1 KCD2 mod for NexusMods and Steam Workshop.")
+    ap.add_argument("--mod-dir", required=True, help="Path to built moonshine_names mod folder")
+    ap.add_argument("--out-dir", required=True, help="Output directory (e.g. release/out/<version>)")
+    ap.add_argument("--version", default="", help="Version string for mod.manifest and zip filename")
+    ap.add_argument("--modid", default="moonshine_names", help="Mod ID / top-level folder name")
+    ap.add_argument(
+        "--require-voice",
+        action="store_true",
+        help="Fail if Localization/English.pak or Scripts/mods/moonshine_baked_voice.lua is missing",
+    )
+    args = ap.parse_args()
+
+    src = Path(args.mod_dir).resolve()
+    out_dir = Path(args.out_dir).resolve()
+    if not src.is_dir():
+        raise SystemExit(f"ERROR: --mod-dir does not exist: {src}")
+
+    workshop_root = out_dir / "workshop"
+    workshop_mod = workshop_root / args.modid
+    copied = copy_clean_mod(src, workshop_mod)
+
+    manifest_text = stamp_manifest(workshop_mod / "mod.manifest", args.version)
+    version = args.version
+    if not version:
+        m = re.search(r"<version>([^<]+)</version>", manifest_text)
+        version = m.group(1).strip() if m else "dev"
+
+    verify_mod(workshop_mod, args.modid, require_voice=args.require_voice)
+
+    zip_path = out_dir / f"{args.modid}-{version}.zip"
+    build_nexus_zip(workshop_root, args.modid, zip_path)
+
+    raw_mb = sum(p.stat().st_size for p in copied) / (1024 * 1024)
+    zip_mb = zip_path.stat().st_size / (1024 * 1024)
+    print(f"  workshop: {workshop_mod} ({len(copied)} files, {raw_mb:.1f} MB)")
+    print(f"  nexus:    {zip_path} ({zip_mb:.1f} MB)")
+
+
+if __name__ == "__main__":
+    main()
