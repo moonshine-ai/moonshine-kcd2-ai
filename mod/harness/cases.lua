@@ -8869,10 +8869,39 @@ case("Tier 1 -> Tier 2 freeform handoff: QA NPC opens Tier 1 even with app alive
     -- Picking (Go back) closes Tier 2 and returns straight to Tier 1 menu (qa_met_var == 2)
     local mark3 = E.mark()
     M.Picked(M.menuBackRow)
-    check(M.active == false and M.qaActive == true, "picking (Go back) returns to Tier 1")
+    check(M.convMode == "tier1_menu" and M.active == false and M.qaActive == true, "picking (Go back) returns to tier1_menu")
     check(E.globals[M.qaNpcVar] == M.qaNpcs[qaName], "qaNpcVar restored to NPC index")
     check(E.globals[M.qaMetVar] == 2, "qaMetVar set to 2 to resume menu without duplicate greeting")
     check(E.count("BRIDGE left", mark3) == 1, "BRIDGE left sent to close Tier 2 session")
+    M.QaEnd()
+    check(M.convMode == "none", "QaEnd transitions convMode back to none")
+end)
+
+case("VoiceScripted suppresses BRIDGE voice for baked quest hails (no double audio with Kunz)", function(E, M, check)
+    E.arrive()
+    E.appUp = true
+    M.RefreshAppAlive(true)
+    local qid, q
+    for id, qq in pairs(M.quests) do
+        if M.QuestOfferable(id) and qq.hail ~= nil and qq.hail ~= ""
+           and (qq.hailHours == nil or M.HourIn(qq.hailHours)) then
+            qid, q = id, qq
+            break
+        end
+    end
+    check(qid ~= nil, "found an offerable quest with a hail")
+    if qid == nil then return end
+    local hailKey = "moonshine_names_q_" .. qid .. "_hail"
+    M.bakedVoiceLoaded = true
+    M.bakedVoice[hailKey] = true
+    local giver = E.soul(q.giver, { pos = { x = 101, y = 100, z = 0 } })
+    player:SetWorldPos({ x = 103, y = 100, z = 0 })
+    M.hailed = {}
+    M.hailBusyUntil = 0
+    local mark = E.mark()
+    M.WatchHail(qid, q, player:GetWorldPos())
+    check(E.count("BRIDGE quest " .. qid .. " hail", mark) == 1, "quest hail fired")
+    check(E.count("BRIDGE voice", mark) == 0, "baked quest hail emitted zero BRIDGE voice (no double audio)")
 end)
 
 return { cases = cases, order = order }

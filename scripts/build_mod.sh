@@ -144,7 +144,12 @@ else
     echo "  (luac not installed, Lua checks skipped: brew install lua luajit)"
 fi
 
-if [[ -n "$saved_voice_manifest" && -f "$saved_voice_manifest/Scripts/mods/moonshine_baked_voice.lua" ]]; then
+if [[ -z "${audio_dir:-}" && -d "$here/build/tier1_baked_audio" ]]; then
+    python3 scripts/bake_voice_pak.py --mod-dir "$out" --db "$db" \
+        --audio-dir "$here/build/tier1_baked_audio" --manifest-only \
+        | sed 's/^/  /'
+    [[ -n "$saved_voice_manifest" ]] && rm -rf "$saved_voice_manifest"
+elif [[ -n "$saved_voice_manifest" && -f "$saved_voice_manifest/Scripts/mods/moonshine_baked_voice.lua" ]]; then
     python3 - "$out/Data/moonshine_names.pak" "$saved_voice_manifest" <<'PY'
 import sys, zipfile
 from pathlib import Path
@@ -171,16 +176,17 @@ PY
 fi
 
 # Cross-check: if Data/moonshine_names.pak carries a baked voice manifest, verify that
-# Localization/English_xml.pak was built from a compatible DB (catches stale-DB subtitle/audio
-# mismatches before anything is deployed).
+# Localization/English_xml.pak was built from a compatible DB AND that no active baked .ogg
+# in build/tier1_baked_audio/ (tips, favors, drunk lines, hails) is missing from the manifest.
 if python3 -c 'import sys, zipfile; sys.exit(0 if "Scripts/mods/moonshine_baked_voice.lua" in zipfile.ZipFile(sys.argv[1]).namelist() else 1)' "$out/Data/moonshine_names.pak" 2>/dev/null; then
-    python3 - "$out/Data/moonshine_names.pak" "$out/Localization/English_xml.pak" "$here/build/tier1_baked_audio/_audio_cache_meta.json" <<'PY'
+    python3 - "$out/Data/moonshine_names.pak" "$out/Localization/English_xml.pak" "$here/build/tier1_baked_audio" <<'PY'
 import json, re, sys, zipfile, xml.etree.ElementTree as ET
 from pathlib import Path
 
 data_pak = Path(sys.argv[1])
 xml_pak = Path(sys.argv[2])
-meta_path = Path(sys.argv[3])
+audio_dir = Path(sys.argv[3])
+meta_path = audio_dir / "_audio_cache_meta.json"
 
 with zipfile.ZipFile(data_pak, "r") as zf:
     lua_src = zf.read("Scripts/mods/moonshine_baked_voice.lua").decode("utf-8")
@@ -209,13 +215,31 @@ if qa_baked:
         sys.exit(1)
     print(f"  verified baked voice manifest against English_xml.pak ({len(qa_baked) - len(qa_missing)}/{len(qa_baked)} QA keys present)")
 
+if audio_dir.is_dir():
+    sys.path.insert(0, "scripts")
+    import bake_voice_pak as bvp
+    skald_keys = {k for k, _role, _vdir in bvp.collect_skald_lines(data_pak.parent.parent)}
+    missing_from_manifest = []
+    for p in audio_dir.glob("*.ogg"):
+        stem = p.stem
+        key = stem.split("_", 1)[1] if "_" in stem else stem
+        if key in skald_keys and key not in baked_keys:
+            missing_from_manifest.append(key)
+    if missing_from_manifest:
+        print(
+            f"ERROR: {len(missing_from_manifest)} active Skald .ogg clip(s) in {audio_dir} are missing "
+            f"from Scripts/mods/moonshine_baked_voice.lua (e.g. {missing_from_manifest[:5]}).\n"
+            f"  Missing manifest entries cause double audio (KCD2 baked .ogg + companion app Phonon).",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
 if meta_path.is_file():
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     mismatches = []
     for mk, entry in meta.items():
         if not isinstance(entry, dict) or "text" not in entry:
             continue
-        # Strip leading <abbr>_ prefix from cache filename stem
         key = mk.split("_", 1)[1] if "_" in mk else mk
         if key in xml_lines and entry["text"] != xml_lines[key]:
             mismatches.append((key, xml_lines[key][:60], entry["text"][:60]))

@@ -220,9 +220,9 @@ std::string voice_script(const std::string& body, const std::string& npc, const 
                         // Pass StringName as the 5th argument so Voice() suppresses
                         // companion-app TTS whenever that line has a baked native .ogg.
                         const std::string soul_arg = (role == "HENRY" || soul.empty()) ? "nil" : lua_single(soul);
-                        script += "Moonshine.Voice('" + who + "', " + lua_single(words) + ", " +
-                                  soul_arg + ", nil" +
-                                  (str_name.empty() ? std::string() : ", " + lua_single(str_name)) + ")";
+                        const std::string key_arg = str_name.empty() ? "nil" : lua_single(str_name);
+                        script += "Moonshine.VoiceScripted(" + key_arg + ", '" + who + "', " +
+                                  lua_single(words) + ", " + soul_arg + ")";
                     }
                 }
             }
@@ -13906,7 +13906,41 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".qaReturnSoul = nil\n";
     s += g + ".qaReturnDrunk = 0\n";
     s += g + ".qaScene = \"\"\n";
+    s += g + ".convMode = \"none\"\n";
     s += g + ".qaVoiceStanding = false\n";
+    s += "\n";
+    // Single explicit conversation state machine:
+    //   "none"        - not in a Moonshine conversation
+    //   "tier1_menu"  - inside a Tier 1 Skald menu (qa_menu_<idx>); RT hint active if appAlive
+    //   "tier1_voice" - standing voice turn via RT on top of a Tier 1 menu
+    //   "tier2_loop"  - full Tier 2 dec1 beat loop (direct or via "(Say something else)")
+    // active, qaActive, and qaVoiceStanding are derived here so states can never collide.
+    s += "function " + g + ".SetConvMode(mode, why)\n";
+    s += "\tlocal prev = " + g + ".convMode\n";
+    s += "\tif prev == \"tier1_voice\" and mode ~= \"tier1_voice\" and mode ~= \"tier2_loop\" then\n";
+    s += "\t\tif " + g + ".saying then " + g + ".SayStop(why or \"mode change\") end\n";
+    s += "\t\t" + g + ".SayReset()\n";
+    s += "\t\t" + g + ".opened = false\n";
+    s += "\t\t" + g + ".choosing = false\n";
+    s += "\t\tpcall(" + g + ".LipStop, why or \"mode change\")\n";
+    s += "\t\t" + g + ".lipKey = nil\n";
+    s += "\t\t" + g + ".lipQueue = {}\n";
+    s += "\t\t" + g + ".Disk(" + g + ".diskRest)\n";
+    s += "\t\t" + g + ".diskOn = false\n";
+    s += "\t\tif mode == \"none\" then " + g + ".Caption(false) end\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE left\")\n";
+    s += "\tend\n";
+    s += "\tif mode == \"none\" then\n";
+    s += "\t\t" + g + ".SayHint(false)\n";
+    s += "\t\t" + g + ".sayHintPushed = false\n";
+    s += "\t\t" + g + ".sayHintControl = nil\n";
+    s += "\t\t" + g + ".TypingClose()\n";
+    s += "\tend\n";
+    s += "\t" + g + ".convMode = mode\n";
+    s += "\t" + g + ".active = (mode == \"tier1_voice\" or mode == \"tier2_loop\")\n";
+    s += "\t" + g + ".qaActive = (mode == \"tier1_menu\" or mode == \"tier1_voice\")\n";
+    s += "\t" + g + ".qaVoiceStanding = (mode == \"tier1_voice\")\n";
+    s += "end\n";
     s += "-- Off, and Henry answers on the keyboard as before: for a writer that sends no\n";
     s += "-- options, and for the harness, which drives the keyboard.\n";
     s += g + ".menuOn = true\n";
@@ -17800,7 +17834,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal stickKey = \"" + lua_escape(modid) + "_stick_\" .. tostring(kind) .. \"_\" .. tostring(idx)\n";
     s += "\tlocal lineNum = " + g + ".stickLineNum[kind] and " + g + ".stickLineNum[kind][idx] or nil\n";
     s += "\tif " + g + ".RefreshAppAlive() then\n";
-    s += "\t\t" + g + ".Voice(\"henry\", line, nil, nil, stickKey)\n";
+    s += "\t\t" + g + ".VoiceScripted(stickKey, \"henry\", line, nil)\n";
     s += "\t\tpcall(function()\n";
     s += "\t\t\t" + g + ".Write(line, " + g + ".playerName)\n";
     s += "\t\t\tlocal wroteKey = " + g + ".wrote\n";
@@ -20893,22 +20927,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "end\n";
     s += "\n";
     s += "function " + g + ".BakedCaptionQueue(who, text, soul, key)\n";
-    s += "\tif " + g + ".qaVoiceStanding then\n";
-    s += "\t\t" + g + ".qaVoiceStanding = false\n";
-    s += "\t\tif " + g + ".saying then " + g + ".SayStop(\"tier1 pick\") end\n";
-    s += "\t\t" + g + ".SayReset()\n";
-    s += "\t\t" + g + ".active = false\n";
-    s += "\t\t" + g + ".opened = false\n";
-    s += "\t\t" + g + ".choosing = false\n";
-    s += "\t\tpcall(" + g + ".LipStop, \"qa baked\")\n";
-    s += "\t\t" + g + ".lipKey = nil\n";
-    s += "\t\t" + g + ".lipQueue = {}\n";
-    s += "\t\t" + g + ".Disk(" + g + ".diskRest)\n";
-    s += "\t\t" + g + ".diskOn = false\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE left\")\n";
+    s += "\tif " + g + ".convMode == \"tier1_voice\" then\n";
+    s += "\t\t" + g + ".SetConvMode(\"tier1_menu\", \"tier1 pick\")\n";
     s += "\tend\n";
     s += "\tif " + g + ".active then return end\n";
-    s += "\tif not " + g + ".InDialog() and (key == nil or string.find(key, \"_self_\", 1, true) ~= nil) then return end\n";
+    s += "\tif not " + g + ".InDialog() and (key == nil or string.find(key, \"_self_\", 1, true) ~= nil or string.find(key, \"_hail\", 1, true) ~= nil or string.find(key, \"_street\", 1, true) ~= nil or string.find(key, \"_stall_\", 1, true) ~= nil or string.find(key, \"_alms_thanks\", 1, true) ~= nil) then return end\n";
     s += "\tif soul ~= nil and soul ~= \"\" then " + g + ".voicedSoul = soul end\n";
     s += "\tlocal now = " + g + ".Now()\n";
     s += "\t-- Same-ExitScript Henry+NPC pairs arrive within the same frame (<80ms); any later Voice() is a\n";
@@ -20928,7 +20951,21 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".Voice(who, text, soul, pieced, key)\n";
+    // Dynamic live Tier 2 speech (LLM turns and live Henry lines — never baked).
+    s += "function " + g + ".VoiceLive(who, text, pieced)\n";
+    s += "\tif text == nil or text == \"\" or text == \"...\" then return end\n";
+    s += "\t" + g + ".Log(\"BRIDGE voice \" .. who .. \" \" .. text)\n";
+    s += "\tif " + g + ".active then\n";
+    s += "\t\tif not pieced then\n";
+    s += "\t\t\t" + g + ".lipQueue = {}\n";
+    s += "\t\t\tpcall(" + g + ".LipArm, who, text)\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
+    // Scripted Skald/quest/hail/bubble/aside speech: requires its localization key as arg 1
+    // so baked .ogg lines ALWAYS suppress companion-app TTS and route to BakedCaptionQueue.
+    s += "function " + g + ".VoiceScripted(key, who, text, soul)\n";
     s += "\tif text == nil or text == \"\" or text == \"...\" then return end\n";
     s += "\tif (key ~= nil and " + g + ".IsBakedVoice(key)) or (not " + g + ".active and not " + g + ".appAlive) then\n";
     s += "\t\tpcall(" + g + ".BakedCaptionQueue, who, text, soul, key)\n";
@@ -20940,13 +20977,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".Log(\"BRIDGE voice \" .. who .. \" \" .. text)\n";
     s += "\tend\n";
     s += "\tif " + g + ".active then\n";
-    // The mouth's cues looked for, from the same words the app will key them by. A new
-    // line of either party's supersedes whatever pieces were still queued: Henry's own
-    // line is the player cutting in, and the app hushes the rest at the same marker.
-    s += "\t\tif not pieced then\n";
-    s += "\t\t\t" + g + ".lipQueue = {}\n";
-    s += "\t\t\tpcall(" + g + ".LipArm, who, text)\n";
-    s += "\t\tend\n";
+    s += "\t\t" + g + ".lipQueue = {}\n";
+    s += "\t\tpcall(" + g + ".LipArm, who, text)\n";
     s += "\t\treturn\n";
     s += "\tend\n";
     s += "\tpcall(" + g + ".VoicedFrames)\n";
@@ -20967,6 +20999,15 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\t" + g + ".voiceAt = now\n";
     s += "\t" + g + ".LipQueue(who, text)\n";
+    s += "end\n";
+    s += "\n";
+    // Legacy shim retained for harness tests that call Moonshine.Voice(...) directly.
+    s += "function " + g + ".Voice(who, text, soul, pieced, key)\n";
+    s += "\tif key ~= nil or (not " + g + ".active and not pieced) then\n";
+    s += "\t\t" + g + ".VoiceScripted(key, who, text, soul)\n";
+    s += "\telse\n";
+    s += "\t\t" + g + ".VoiceLive(who, text, pieced)\n";
+    s += "\tend\n";
     s += "end\n";
     s += "\n";
     s += g + ".voicedSoul = nil\n";
@@ -21098,7 +21139,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // So has one the player skipped while it was being written (cutShort): the app hushed
     // the voice and ends the reply with this turn, and the menu is not to wait on it.
     s += "\tif not " + g + ".more and not " + g + ".bare then\n";
-    s += "\t\t" + g + ".Voice(\"npc\", words, nil, " + g + ".lipPieced or " + g + ".cutShort)\n";
+    s += "\t\t" + g + ".VoiceLive(\"npc\", words, " + g + ".lipPieced or " + g + ".cutShort)\n";
     s += "\t\t" + g + ".lipPieced = false\n";
     s += "\t\t" + g + ".cutShort = false\n";
     s += "\tend\n";
@@ -21888,24 +21929,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\n";
     s += "function " + g + ".QaEnd()\n";
     s += "\tif not " + g + ".qaActive then return end\n";
-    s += "\t" + g + ".qaActive = false\n";
-    s += "\tif " + g + ".qaVoiceStanding then\n";
-    s += "\t\t" + g + ".qaVoiceStanding = false\n";
-    s += "\t\tif " + g + ".saying then " + g + ".SayStop(\"conversation over\") end\n";
-    s += "\t\t" + g + ".SayReset()\n";
-    s += "\t\t" + g + ".active = false\n";
-    s += "\t\t" + g + ".opened = false\n";
-    s += "\t\t" + g + ".choosing = false\n";
-    s += "\t\tpcall(" + g + ".LipStop, \"qa end\")\n";
-    s += "\t\t" + g + ".Caption(false)\n";
-    s += "\t\t" + g + ".Disk(" + g + ".diskRest)\n";
-    s += "\t\t" + g + ".diskOn = false\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE left\")\n";
-    s += "\tend\n";
-    s += "\t" + g + ".SayHint(false)\n";
-    s += "\t" + g + ".sayHintPushed = false\n";
-    s += "\t" + g + ".sayHintControl = nil\n";
-    s += "\t" + g + ".TypingClose()\n";
+    s += "\t" + g + ".SetConvMode(\"none\", \"qa end\")\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaMetVar, 0) end)\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaStateVar, 0) end)\n";
@@ -22063,7 +22087,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // lines captioned over it and the menu never drawn. The old talk is cut (InterruptDialogs,
     // which takes IsInDialog down in the same call) and ours asked for again, once; the
     // clocks start over from here.
-    s += "\tif " + g + ".opened and " + g + ".InDialog() and " + g + ".beats == 0 and not " + g + ".retaken and not " + g + ".qaVoiceStanding and\n";
+    s += "\tif " + g + ".opened and " + g + ".InDialog() and " + g + ".beats == 0 and not " + g + ".retaken and " + g + ".convMode ~= \"tier1_voice\" and\n";
     s += "\t\t\t" + g + ".ticks - " + g + ".openedAt >= " + std::to_string(kNoBeatTicks) + " then\n";
     s += "\t\t" + g + ".retaken = true\n";
     s += "\t\t" + g + ".Log(\"BRIDGE opened but no beat in \" .. ((" + g + ".ticks - " + g + ".openedAt) * 0.4) ..\n";
@@ -22094,7 +22118,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // the first beat -- the greeting and a 423-character offer, forty seconds of voice --
     // and was cut at fifteen as stuck, the player dropped to the autosave's black screen
     // with no menu. A line being read or spoken is the graph moving, not resting.
-    s += "\tif " + g + ".beats == 0 and " + g + ".InDialog() and not " + g + ".menuHeld and not " + g + ".qaVoiceStanding and\n";
+    s += "\tif " + g + ".beats == 0 and " + g + ".InDialog() and not " + g + ".menuHeld and " + g + ".convMode ~= \"tier1_voice\" and\n";
     s += "\t\t\t" + g + ".ticks >= " + g + ".hold and\n";
     s += "\t\t\t" + g + ".ticks - math.max(" + g + ".openedAt, " + g + ".playedAt) > " + g + ".stuckTicks then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE open but never beat, the graph is stuck\")\n";
@@ -22250,7 +22274,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // that both stops the pump and lets the session go.
     s += "function " + g + ".Leave(why)\n";
     s += "\tif not " + g + ".active then return end\n";
-    s += "\t" + g + ".active = false\n";
+    s += "\t" + g + ".SetConvMode(\"none\", why)\n";
     s += "\tpcall(" + g + ".StateEnd)\n";
     // A line still being written is not going to be finished for anybody.
     s += "\t" + g + ".streaming = false\n";
@@ -22870,7 +22894,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // answered it has read it.
     s += "function " + g + ".Said(line)\n";
     s += "\t" + g + ".Log(\"BRIDGE said \" .. line)\n";
-    s += "\t" + g + ".Voice(\"henry\", line)\n";
+    s += "\t" + g + ".VoiceLive(\"henry\", line)\n";
     s += "\tpcall(" + g + ".StateSaid, line)\n";
     s += "\t" + g + ".awaiting = true\n";
     s += "\t" + g + ".said = line\n";
@@ -22990,7 +23014,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // the one that leaves nothing to force. IsInDialog can still be true behind it,
     // through the fade.
     s += "\tif not " + g + ".opened then return end\n";
-    s += "\tif not " + g + ".InDialog() then return end\n";
+    s += "\tif not " + g + ".InDialog() and (key == nil or string.find(key, \"_self_\", 1, true) ~= nil or string.find(key, \"_hail\", 1, true) ~= nil or string.find(key, \"_street\", 1, true) ~= nil or string.find(key, \"_stall_\", 1, true) ~= nil or string.find(key, \"_alms_thanks\", 1, true) ~= nil) then return end\n";
     // Tried in turn, because human carries both and only the plural is known to take no
     // arguments -- the singular raises when called bare, which is all this ever did. A
     // call that returns without ending the session is not a call that worked, so the
@@ -24724,7 +24748,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif moved > 0 then\n";
     s += "\t\tlocal thanks = \"" + lua_escape(kAlmsClothesThanks) + "\"\n";
     s += "\t\tlocal voice = " + g + ".beggars[name] == \"female\" and \"female\" or \"male\"\n";
-    s += "\t\t" + g + ".Voice(voice, thanks, name)\n";
+    s += "\t\t" + g + ".VoiceScripted(\"" + lua_escape(thanks_key(modid)) + "\", voice, thanks, name)\n";
     s += "\t\t" + g + ".Bubble(" + g + ".thanksTokens[name], name, \"thanks for a garment\")\n";
     s += "\tend\n";
     s += "end\n";
@@ -25087,7 +25111,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(" + g + ".RefreshAppAlive)\n";
     // The giver named as the third argument, so the shout's mouth is his (LipEntity): without
     // it the mouth was armed and found no entity (14 Oct 2026).
-    s += "\t" + g + ".Voice(q.hailVoice or \"male\", q.hail, q.giver)\n";
+    s += "\t" + g + ".VoiceScripted(\"" + lua_escape(modid) + "_q_\" .. id .. \"_hail\", q.hailVoice or \"male\", q.hail, q.giver)\n";
     s += "\t" + g + ".HailWave(ge, d)\n";
     s += "\tif q.hailToken ~= nil then " + g + ".Token(q, q.hailToken) end\n";
     s += "end\n";
@@ -25146,7 +25170,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".Log(\"BRIDGE stall hail \" .. best.soul .. \" #\" .. tostring(idx) .. \" at \" .. string.format(\"%.1f\", bestD) .. \"m: \" .. line)\n";
     s += "\tif key == nil or not " + g + ".IsBakedVoice(key) then\n";
     s += "\t\tpcall(" + g + ".RefreshAppAlive)\n";
-    s += "\t\t" + g + ".Voice(best.voice or \"male\", line, best.soul, nil, key)\n";
+    s += "\t\t" + g + ".VoiceScripted(key, best.voice or \"male\", line, best.soul)\n";
     s += "\tend\n";
     s += "\t" + g + ".HailWave(bestE, bestD, 1)\n";
     s += "\tif tok ~= nil then " + g + ".Token(nil, tok) end\n";
@@ -25234,7 +25258,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif (text == nil or text == \"\") and q.asideTexts ~= nil then text = q.asideTexts[field] end\n";
     s += "\tif text == nil or text == \"\" then return 0 end\n";
     s += "\tlocal asideVoiceKey = \"" + lua_escape(modid) + "_q_\" .. id .. \"_self_\" .. field\n";
-    s += "\t" + g + ".Voice(\"henry\", text, nil, nil, asideVoiceKey)\n";
+    s += "\t" + g + ".VoiceScripted(asideVoiceKey, \"henry\", text, nil)\n";
     s += "\tlocal class = q.asides ~= nil and q.asides[field] or nil\n";
     s += "\tif class == nil then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" Henry to himself (\" .. field .. \"): no bark of it, his voice alone\")\n";
@@ -26167,7 +26191,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif q.followedLine == nil or q.followedLine == \"\" then return end\n";
     s += "\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" holder's Talk never opened, the row said in the street\")\n";
     s += "\tpcall(" + g + ".StateQuest, id, \"followed_said\")\n";
-    s += "\t" + g + ".Voice(q.holderVoice or \"male\", q.followedLine, q.target)\n";
+    s += "\t" + g + ".VoiceScripted(\"" + lua_escape(modid) + "_q_\" .. id .. \"_street\", q.holderVoice or \"male\", q.followedLine, q.target)\n";
     s += "\t" + g + ".Bubble(q.streetToken, q.target, \"his row said in the street\")\n";
     s += "\tlocal wait = " + g + ".Reading(q.followedLine) * 1000\n";
     s += "\tpcall(function() Script.SetTimer(wait, function()\n";
@@ -30400,9 +30424,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tif rec ~= nil and (rec.met or 0) > 1 then met = 1 end\n";
     s += "\t\tend)\n";
     s += "\t\tpcall(" + g + ".SelfHush, \"a conversation is opening\")\n";
-    s += "\t\t" + g + ".active = false\n";
     s += "\t\t" + g + ".opened = false\n";
-    s += "\t\t" + g + ".qaActive = true\n";
+    s += "\t\t" + g + ".SetConvMode(\"tier1_menu\", \"qa open\")\n";
     s += "\t\tlocal qaState = " + g + ".QaComputeState(soulId, npc)\n";
     s += "\t\tlocal _, qaTarget, qaMsg = " + g + ".QaFindTargetGiver(soulId)\n";
     s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, qaIdx) end)\n";
@@ -30444,7 +30467,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // A line Henry is saying to himself is cut short for it (SelfHush): the engine counts
     // his bark as a dialogue he is in, and the pump below reads IsInDialog for ours.
     s += "\tpcall(" + g + ".SelfHush, \"a conversation is opening\")\n";
-    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier2_loop\", \"open\")\n";
     s += "\t" + g + ".beganAt = " + g + ".Now()\n";
     // The disk is opened for reading by the pump (Step), once the dialogue is up, and not
     // here: the dialogue coming up is a load of its own -- the faces, the cameras, the
@@ -30654,7 +30677,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".npcName = named\n";
     s += "\tif " + g + ".active then return end\n";
     s += "\tpcall(" + g + ".SelfHush, \"a guard conversation is opening\")\n";
-    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier2_loop\", \"guard find\")\n";
     s += "\t" + g + ".beganAt = " + g + ".Now()\n";
     s += "\t" + g + ".diskOn = false\n";
     s += "\tpcall(" + g + ".FramesHold)\n";
@@ -30780,7 +30803,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".npcName = " + g + ".soulNames[soulId] or \"\"\n";
     s += "\tif " + g + ".active then return end\n";
     s += "\tpcall(" + g + ".SelfHush, \"giver freeform opening\")\n";
-    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier2_loop\", \"giver freeform\")\n";
     s += "\t" + g + ".beganAt = " + g + ".Now()\n";
     s += "\t" + g + ".diskOn = false\n";
     s += "\tpcall(" + g + ".FramesHold)\n";
@@ -30826,8 +30849,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tscene = " + g + ".Seen(user) .. " + g + ".SoulState(npc) .. " + g + ".World() .. holding .. \" qset=\" .. tostring(" + g + ".questSet)\n";
     s += "\tend\n";
     s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId) .. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\") .. scene .. \" mode=qa_freeform\")\n";
-    s += "\t" + g + ".qaVoiceStanding = true\n";
-    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier1_voice\", \"qa voice\")\n";
     s += "\t" + g + ".beganAt = " + g + ".Now()\n";
     s += "\t" + g + ".diskOn = true\n";
     s += "\t" + g + ".Disk(" + g + ".diskRead)\n";
@@ -30868,17 +30890,15 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".qaReturnIdx = qaIdx\n";
     s += "\t" + g + ".qaReturnSoul = soulId\n";
     s += "\t" + g + ".qaReturnDrunk = " + g + ".QaIsDrunk(soulId, npc)\n";
-    s += "\t" + g + ".qaActive = false\n";
     s += "\tpcall(" + g + ".BakedLipStop, \"qa freeform\")\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
     s += "\t" + g + ".Talking(true)\n";
     s += "\t" + g + ".Face(\"idle\")\n";
-    s += "\tif " + g + ".qaVoiceStanding and " + g + ".active then\n";
-    s += "\t\t" + g + ".qaVoiceStanding = false\n";
+    s += "\tif " + g + ".convMode == \"tier1_voice\" then\n";
+    s += "\t\t" + g + ".SetConvMode(\"tier2_loop\", \"qa upgrade\")\n";
     s += "\t\tif " + g + ".menuOn then " + g + ".Choose() end\n";
     s += "\t\treturn\n";
     s += "\tend\n";
-    s += "\t" + g + ".qaVoiceStanding = false\n";
     s += "\tlocal scene = " + g + ".qaScene\n";
     s += "\tif scene == nil or scene == \"\" then\n";
     s += "\t\tlocal holding = \"\"\n";
@@ -30891,7 +30911,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".user = user\n";
     s += "\t" + g + ".npcName = " + g + ".soulNames[soulId] or \"\"\n";
     s += "\tif " + g + ".active then return end\n";
-    s += "\t" + g + ".active = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier2_loop\", \"qa freeform\")\n";
     s += "\t" + g + ".beganAt = " + g + ".Now()\n";
     s += "\t" + g + ".diskOn = true\n";
     s += "\t" + g + ".Disk(" + g + ".diskRead)\n";
@@ -30964,7 +30984,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\t" + g + ".npc = npc\n";
     s += "\t" + g + ".user = user\n";
-    s += "\t" + g + ".qaActive = true\n";
+    s += "\t" + g + ".SetConvMode(\"tier1_menu\", \"qa return\")\n";
     s += "\tlocal qaState = retSoul ~= nil and " + g + ".QaComputeState(retSoul, npc) or 0\n";
     s += "\tlocal _, qaTarget, qaMsg = nil, 0, 0\n";
     s += "\tif retSoul ~= nil then _, qaTarget, qaMsg = " + g + ".QaFindTargetGiver(retSoul) end\n";

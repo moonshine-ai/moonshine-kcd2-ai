@@ -109,6 +109,26 @@ def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
                 "), but Scripts/mods/moonshine_baked_voice.lua is missing from Data/moonshine_names.pak. "
                 "Re-run scripts/bake_voice_pak.py before packaging."
             )
+        if has_voice_pak and has_manifest:
+            import re as _re
+            lua_manifest = z.read("Scripts/mods/moonshine_baked_voice.lua").decode("utf-8")
+            manifest_keys = set(_re.findall(r'^t\["([^"]+)"\]=', lua_manifest, flags=_re.M))
+            missing_keys = []
+            for vp in voice_paks:
+                with zipfile.ZipFile(vp, "r") as vz:
+                    for vname in vz.namelist():
+                        if not vname.lower().endswith(".ogg"):
+                            continue
+                        stem = Path(vname).stem
+                        key = stem.split("_", 1)[1] if "_" in stem else stem
+                        if key not in manifest_keys:
+                            missing_keys.append(key)
+            if missing_keys:
+                raise SystemExit(
+                    f"ERROR: {len(missing_keys)} .ogg file(s) in Localization/English*.pak are missing "
+                    f"from Scripts/mods/moonshine_baked_voice.lua (e.g. {missing_keys[:5]}). "
+                    "Run scripts/bake_voice_pak.py --manifest-only before packaging."
+                )
         lua_name = f"Scripts/mods/{modid}.lua"
         if lua_name in names:
             lua_src = z.read(lua_name).decode("utf-8", errors="replace")

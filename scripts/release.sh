@@ -28,7 +28,10 @@
 #      manifest and builds the installer with Inno Setup -- signed when that machine has
 #      installer\signing.json and an `az login`, unsigned with a note otherwise (--no-sign
 #      to leave the signing out on purpose).
-#   4. On the build machine again: installer\publish.py, which uploads what the bucket
+#   4. Exports the Steam Workshop upload folder (unpacked moonshine_names/, NexusMods zip,
+#      and any local release/workshop_kit/ media & copy) to the build machine's Desktop
+#      (<Desktop>\TalkToAnyone-Workshop\) for easy Windows Steam upload.
+#   5. On the build machine again: installer\publish.py, which uploads what the bucket
 #      lacks (the files are named by their hashes, so an unchanged database or mod costs
 #      nothing), then the installer and manifest, then latest/manifest.json, which is
 #      what every installed copy's Update looks at. The R2 credentials are read from this
@@ -36,7 +39,7 @@
 #      CLOUDFLARE_SECRET_ACCESS_KEY, or S3_ENDPOINT / AWS_ACCESS_KEY_ID /
 #      AWS_SECRET_ACCESS_KEY) and handed to the script on its standard input, over the
 #      ssh connection; they are never on a command line or on the build machine's disk.
-#   5. Commits VERSION and README.md as "Release <version>" and tags it v<version>.
+#   6. Commits VERSION and README.md as "Release <version>" and tags it v<version>.
 #      Nothing is pushed; that is yours to do when you have seen it work.
 #
 # If anything fails before the upload, VERSION and README.md are put back so the next
@@ -114,11 +117,30 @@ publish() {
         remote "$python installer\\publish.py --version $version --download-base $base --creds-stdin"
 }
 
+export_workshop_desktop() {
+    local dest_name="TalkToAnyone-Workshop"
+    step "exporting Steam Workshop bundle to $host Desktop\\$dest_name"
+    local desktop_dir
+    desktop_dir="$(ssh "$host" 'powershell -NoProfile -Command "[Environment]::GetFolderPath(\"Desktop\")"' | tr -d '\r\n')"
+    if [[ -z "$desktop_dir" ]]; then
+        echo "  WARNING: could not resolve Desktop path on $host; skipping Desktop export" >&2
+        return 0
+    fi
+    local dest="${desktop_dir}\\${dest_name}"
+    remote "powershell -NoProfile -Command \"\$d = '$dest'; if (Test-Path -LiteralPath \$d) { Remove-Item -LiteralPath \$d -Recurse -Force }; New-Item -ItemType Directory -Path \$d -Force | Out-Null; Copy-Item -LiteralPath 'release\\out\\$version\\workshop\\moonshine_names' -Destination (Join-Path \$d 'moonshine_names') -Recurse -Force; \$z = 'release\\out\\$version\\moonshine_names-$version.zip'; if (Test-Path -LiteralPath \$z) { Copy-Item -LiteralPath \$z -Destination \$d -Force }\""
+    if [[ -d "$here/release/workshop_kit" ]]; then
+        COPYFILE_DISABLE=1 tar -C "$here/release/workshop_kit" -cf - . |
+            ssh "$host" "tar -xf - -C \"$dest\""
+    fi
+    echo "  ready on $host: $dest"
+}
+
 if (( publish_only )); then
     publish
     echo
     echo "published: $base/$version/Moonshine-$version-setup.exe"
 echo "tier 1 (on $host): $checkout\\release\\out\\$version\\moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop)"
+echo "workshop desktop (on $host): Desktop\\TalkToAnyone-Workshop\\"
     if git diff --quiet -- VERSION README.md; then
         echo "VERSION and README.md are committed already"
     else
@@ -216,11 +238,14 @@ if (( quick )); then
     exit 0
 fi
 
+export_workshop_desktop
+
 if (( stage_only )); then
     trap - ERR
     echo
     echo "staged, not published. On $host: $checkout\\release\\out\\$version\\Moonshine-$version-setup.exe,"
     echo "  plus Tier 1 packages: moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop),"
+    echo "  and Desktop\\TalkToAnyone-Workshop\\ (ready for Steam Workshop upload),"
     echo "with $checkout\\release\\stage\\Moonshine as /MIRROR for the verifiers. VERSION and README.md are"
     echo "left at $version, uncommitted; when it is good:  scripts/release.sh --publish-only --version $version"
     exit 0
@@ -237,3 +262,4 @@ echo "  Release $version, tagged v$version (not pushed)"
 echo
 echo "published: $base/$version/Moonshine-$version-setup.exe"
 echo "tier 1 (on $host): $checkout\\release\\out\\$version\\moonshine_names-$version.zip (NexusMods) and workshop\\moonshine_names\\ (Steam Workshop)"
+echo "workshop desktop (on $host): Desktop\\TalkToAnyone-Workshop\\"

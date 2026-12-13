@@ -1751,6 +1751,8 @@ def main() -> int:
                     help="Skip HENRY lines when generating via Gemini (Henry is voiced by local Phonon spencer)")
     ap.add_argument("--no-pack", action="store_true",
                     help="Skip writing Localization/<language>.pak after generating audio")
+    ap.add_argument("--manifest-only", action="store_true",
+                    help="Update Scripts/mods/moonshine_baked_voice.lua and Localization/moonshine_baked_voice.txt in Data/moonshine_names.pak from --audio-dir without repacking Localization/<language>.pak")
     ap.add_argument("--export-phonon-refs", type=Path, default=None,
                     help="Export 12 ~10s 24 kHz mono WAV reference clips for Phonon voice cloning and exit")
     args = ap.parse_args()
@@ -1928,22 +1930,27 @@ def main() -> int:
             src = find_existing_audio(audio_dir, abbr, str_name)
             if src is None:
                 continue
-            if str_name in CELLAR_FOOTSTEPS_KEYS:
-                out_ogg = tmp_dir / f"{abbr}_{str_name}.ogg"
-                if footsteps_wav is None:
-                    footsteps_wav = tmp_dir / "cellar_footsteps.wav"
-                    synthesize_cellar_footsteps_wav(footsteps_wav)
-                mix_cellar_footsteps(src, footsteps_wav, out_ogg)
-            elif src.suffix.lower() == ".ogg":
+            if args.manifest_only:
                 out_ogg = src
+                ogg_bytes = out_ogg.read_bytes() if out_ogg.suffix.lower() == ".ogg" else b""
+                baked_durations[str_name] = ogg_duration_seconds(ogg_bytes) if ogg_bytes else 0.0
             else:
-                out_ogg = tmp_dir / f"{abbr}_{str_name}.ogg"
-                encode_to_ogg(src, out_ogg)
-            ogg_bytes = out_ogg.read_bytes()
-            vdirs = sorted(voice_dirs.get((str_name, abbr), {"dialog"}))
-            for vdir in vdirs:
-                entries.append((f"{vdir}/{abbr}_{str_name}.ogg", ogg_bytes))
-            baked_durations[str_name] = ogg_duration_seconds(ogg_bytes)
+                if str_name in CELLAR_FOOTSTEPS_KEYS:
+                    out_ogg = tmp_dir / f"{abbr}_{str_name}.ogg"
+                    if footsteps_wav is None:
+                        footsteps_wav = tmp_dir / "cellar_footsteps.wav"
+                        synthesize_cellar_footsteps_wav(footsteps_wav)
+                    mix_cellar_footsteps(src, footsteps_wav, out_ogg)
+                elif src.suffix.lower() == ".ogg":
+                    out_ogg = src
+                else:
+                    out_ogg = tmp_dir / f"{abbr}_{str_name}.ogg"
+                    encode_to_ogg(src, out_ogg)
+                ogg_bytes = out_ogg.read_bytes()
+                vdirs = sorted(voice_dirs.get((str_name, abbr), {"dialog"}))
+                for vdir in vdirs:
+                    entries.append((f"{vdir}/{abbr}_{str_name}.ogg", ogg_bytes))
+                baked_durations[str_name] = ogg_duration_seconds(ogg_bytes)
             ckey = f"{abbr}_{str_name}"
             st = out_ogg.stat()
             cached = ls_cache.get(ckey)
@@ -1969,6 +1976,14 @@ def main() -> int:
             cache_path.write_text(json.dumps(ls_cache), encoding="utf-8")
         except Exception:
             pass
+
+    if args.manifest_only:
+        if not baked_durations:
+            print(f"No matching audio files found in {audio_dir}; manifest not updated.")
+            return 0
+        append_manifest_to_data_pak(data_pak, baked_durations, baked_plans)
+        print(f"Updated baked voice manifest in {data_pak} ({len(baked_durations)} lines, --manifest-only).")
+        return 0
 
     if not entries:
         print(f"No matching audio files found in {audio_dir}; Localization/{args.language}.pak not written.")
