@@ -348,3 +348,26 @@ Proven live on `wl1` (2026-12-07): `System.SpawnEntity({ class = "Ladder", ... }
 - **Interior yard reference spot:** `(2696.89, 735.72, 70.97)` (terrain & static collision intact; **no MNM navmesh** inside the enclosure — `NpcWalkTo` returns `move_failed` across the yard, while working normally just outside the SE wall at `(2744.0, 710.0)`).
 - **Ladder 1 (NW / inside wall, climbing out SE):** `4.0 m` (`ladder_rustic_400.cgf` / `Ladder_400`) at `(2741.45, 715.88, 68.97)`, `ang = (0.17, 0.00, 0.72)` (`fwd = (-0.65, 0.74, 0.17)` facing NW).
 - **Ladder 2 (SE / outside wall, climbing in NW):** `4.0 m` (`ladder_rustic_400.cgf` / `Ladder_400`) at `(2741.92, 712.14, 69.23)`, `ang = (0.17, 0.00, -2.43)` (`fwd = (0.65, -0.74, 0.17)` facing SE).
+
+---
+
+## 13. Official KCD2 Modding Tools & Dev Build Reference (Warhorse `KM-A-55`)
+
+Reference from Warhorse Knowledge Base `KM-A-55` (*The Modding Tools*, separate Steam app **Kingdom Come: Deliverance II Modding tools**):
+
+- **Install & Path Length Limit:** Install into a SteamLibrary as close to drive root as possible (e.g. `Z:\SteamLibrary\...`). KCD2 quest paths reach **192 chars** from game root, leaving very little headroom under Windows' 255-char path limit once `SteamLibrary/steamapps/common/KCD2Mod/mods/<modname>` is added.
+- **Setup & Dependencies:** Run `Tools\ModdingWorkspaceSetup\WorkspaceSetup.exe` as **Admin** to symlink `.pak` files from the retail game (requires **.NET Desktop Runtime 6**; `Skald`/`Smid` require **.NET Framework 4.8**). **Never delete `Data/Developer.pak`** — it is only distributed with Modding Tools (not retail) and cannot be recreated by WorkspaceSetup.
+- **Development Build (`Bin\Win64ReleaseSteamLTO_DLL`):**
+  - Save-compatible with retail, slower due to full debug commands/functions, and includes `Editor.exe` (CryEngine Sandbox; opens `Data/Levels/` source files) plus Haste quest debug (`Data/Quests/Debug/`, hotkey `H`).
+  - **Loads loose files** from `Data/` and `mods/` (retail only loads `.pak`s and loose `.cfg`s) — useful for fast iteration without repacking.
+  - Does **not** load Steam Workshop mods subscribed to the retail KCD2 app (separate Steam AppID).
+- **Internal Debug HTTP Server (`localhost:1403`):** Both dev game and `Editor.exe` expose a localhost-only server serving `Data/Libs/CryHttp/` plus `/api` bound directly to game C++ code:
+  - Landing page: `http://localhost:1403`
+  - Interactive API bindings browser: `http://localhost:1403/static/apiBrowser.html`
+- **Key Bundled Tools & Docs:**
+  - `Tools/modding/docs/` — **official documentation for all Lua bindings**.
+  - `Tools/RemoteConsole/` — external console client for a running game instance.
+  - `Tools/TraceServer/` — live game log analyzer (auto-started by dev game / Editor).
+  - `Tools/GeneratedDatabase/` — DLL with the full game database schema.
+  - `Tools/rc/` — CryEngine `ResourceCompiler` (compiles textures/animations, builds `.pak`s; required by Editor).
+  - `Tools/Skald/` (quest scripts & dialogues), `Tools/Smid/` (NPC clothing, body parts, inventories), `Tools/SteamWorkshopUploader/` (Workshop publishing), `Tools/modding/excelAddin/` (game table editing), `Data/objects/characters/` (human & horse skeletons).

@@ -141,16 +141,37 @@ def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
         print("  note: no Localization/English*.pak (dialogue will use subtitles unless baked with --audio-dir)")
 
 
+def _is_precompressed_voice_pak(path: Path) -> bool:
+    name = path.name.lower()
+    return (
+        path.parent.name.lower() == "localization"
+        and name.endswith(".pak")
+        and (name == "english.pak" or name.startswith("english-part"))
+    )
+
+
 def build_nexus_zip(workshop_root: Path, modid: str, zip_path: Path) -> None:
     if zip_path.exists():
         zip_path.unlink()
     mod_dir = workshop_root / modid
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+    # Store pre-compressed Ogg Vorbis voice paks (English.pak / English-part*.pak) uncompressed
+    # so packaging 6+ GB of audio takes seconds instead of ~15 minutes, while fast-deflating
+    # XML/Lua/data paks (moonshine_names.pak, English_xml.pak, mod.manifest).
+    with zipfile.ZipFile(
+        zip_path,
+        "w",
+        compression=zipfile.ZIP_DEFLATED,
+        compresslevel=1,
+        allowZip64=True,
+    ) as z:
         for path in sorted(mod_dir.rglob("*")):
             if path.is_dir():
                 continue
             arcname = path.relative_to(workshop_root).as_posix()
-            z.write(path, arcname)
+            if _is_precompressed_voice_pak(path):
+                z.write(path, arcname, compress_type=zipfile.ZIP_STORED)
+            else:
+                z.write(path, arcname, compress_type=zipfile.ZIP_DEFLATED, compresslevel=1)
 
 
 def main() -> None:
