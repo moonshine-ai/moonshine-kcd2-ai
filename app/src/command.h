@@ -205,6 +205,9 @@ public:
         std::string_view target_soul,
         std::string_view location_id,
         const GuardPresence* guard_presence = nullptr);
+    std::vector<CommandCandidate> autopilot_candidates(std::string_view region,
+                                                       double px,
+                                                       double py);
     SoulWhereabouts whereabouts_of(std::string_view target_soul);
 
 private:
@@ -322,6 +325,35 @@ private:
     Options extractor_options_;
     std::mutex llm_lock_;
 };
+
+// Resolved Tier 2 voice navigation target (`"Walk to <X>"`) mapped to Mod `Moonshine.AutopilotVoiceTarget`.
+struct AutopilotTarget {
+    enum class Kind { NotFound, Stop, NextObjective, MapMarker, Soul, Pos };
+    Kind kind = Kind::NotFound;
+    std::string soul;
+    std::string label;
+    double x = 0.0;
+    double y = 0.0;
+    double radius = 0.0;
+};
+
+// Resolves a voice transcript ("Walk to Troskowitz", "Go to the blacksmith", "Stop", etc.)
+// to an autopilot target. `region` filters settlement polygons by KCD2 level when known;
+// `px`/`py` break ties and select the nearest trade/POI NPC.
+AutopilotTarget resolve_autopilot_voice(std::string_view transcript,
+                                        CommandGraph* graph,
+                                        std::string_view region = {},
+                                        double px = -1.0,
+                                        double py = -1.0);
+
+// Formats a `Moonshine.AutopilotVoiceTarget(...)` Lua hook call for `Session::hook`.
+std::string format_autopilot_voice_hook(const AutopilotTarget& target);
+
+// Returns comma-separated keyterms (settlements, trades, nearby/named NPCs) to bias Moonshine STT.
+std::string autopilot_voice_keyterms(CommandGraph* graph,
+                                     std::string_view region = {},
+                                     double px = -1.0,
+                                     double py = -1.0);
 
 }  // namespace moonshine
 

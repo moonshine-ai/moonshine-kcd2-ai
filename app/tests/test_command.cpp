@@ -749,4 +749,72 @@ TEST_CASE("Co-patrons at Havel's Tavern: Christina Alder knows Paul Schmidt on W
     CHECK(game.whole(3).find("0,1440,3093.0,872.0,60.4") != std::string::npos);
 }
 
+TEST_CASE("resolve_autopilot_voice resolves stop, objective, marker, settlements, souls, trades, and hook escaping") {
+    CommandGraph graph;
+    CommandCandidate smith_near;
+    smith_near.soul_name = "tros_smith_near";
+    smith_near.full_name = "Blacksmith Radovan";
+    smith_near.given_name = "Radovan";
+    smith_near.trade = "blacksmith";
+    CommandCandidate smith_far;
+    smith_far.soul_name = "tros_smith_far";
+    smith_far.full_name = "Blacksmith Mikesh";
+    smith_far.given_name = "Mikesh";
+    smith_far.trade = "blacksmith";
+    CommandCandidate innkeeper;
+    innkeeper.soul_name = "tros_inn_1";
+    innkeeper.full_name = "Innkeeper Lawrence";
+    innkeeper.given_name = "Lawrence";
+    innkeeper.trade = "innkeeper";
+
+    graph.hold_location(
+        "location_troskovice",
+        {smith_near, smith_far, innkeeper},
+        {
+            {"tros_smith_near", {{0, 1440, 2100.0, 1500.0, 30.0}}},
+            {"tros_smith_far", {{0, 1440, 2800.0, 2200.0, 30.0}}},
+            {"tros_inn_1", {{0, 1440, 2060.0, 1480.0, 30.0}}},
+        });
+
+    const AutopilotTarget t_stop = resolve_autopilot_voice("Stop walking", &graph);
+    CHECK(t_stop.kind == AutopilotTarget::Kind::Stop);
+
+    const AutopilotTarget t_next = resolve_autopilot_voice("walk to the next objective", &graph);
+    CHECK(t_next.kind == AutopilotTarget::Kind::NextObjective);
+
+    const AutopilotTarget t_marker = resolve_autopilot_voice("go to my map waypoint", &graph);
+    CHECK(t_marker.kind == AutopilotTarget::Kind::MapMarker);
+
+    const AutopilotTarget t_town = resolve_autopilot_voice("Walk to Troskowitz", &graph, "trosecko");
+    CHECK(t_town.kind == AutopilotTarget::Kind::Pos);
+    CHECK(t_town.radius >= 25.0);
+    CHECK(t_town.label == "Troskowitz");
+
+    const AutopilotTarget t_kut = resolve_autopilot_voice("head to Kuttenberg", &graph);
+    CHECK(t_kut.kind == AutopilotTarget::Kind::Pos);
+    CHECK(t_kut.label == "Kuttenberg");
+
+    const AutopilotTarget t_soul = resolve_autopilot_voice("take me to Lawrence", &graph, "trosecko", 2050.0, 1490.0);
+    CHECK(t_soul.kind == AutopilotTarget::Kind::Soul);
+    CHECK(t_soul.soul == "tros_inn_1");
+
+    const AutopilotTarget t_smith = resolve_autopilot_voice("walk to the nearest blacksmith", &graph, "trosecko", 2050.0, 1490.0);
+    CHECK(t_smith.kind == AutopilotTarget::Kind::Soul);
+    CHECK(t_smith.soul == "tros_smith_near");
+
+    const AutopilotTarget t_tavern = resolve_autopilot_voice("go to the tavern", &graph, "trosecko", 2050.0, 1490.0);
+    CHECK(t_tavern.kind == AutopilotTarget::Kind::Soul);
+    CHECK(t_tavern.soul == "tros_inn_1");
+
+    const AutopilotTarget t_miss = resolve_autopilot_voice("walk to Atlantis", &graph, "trosecko", 2050.0, 1490.0);
+    CHECK(t_miss.kind == AutopilotTarget::Kind::NotFound);
+    CHECK(t_miss.label == "atlantis");
+
+    AutopilotTarget esc;
+    esc.kind = AutopilotTarget::Kind::NotFound;
+    esc.label = "Bob \"The\\King\"\nPlace";
+    const std::string hook = format_autopilot_voice_hook(esc);
+    CHECK(hook == "Moonshine.AutopilotVoiceTarget(\"notfound\", nil, nil, nil, \"Bob \\\"The\\\\King\\\" Place\")");
+}
+
 

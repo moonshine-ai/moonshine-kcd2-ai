@@ -290,6 +290,10 @@ local function soulComponent(e)
     function soul:GetSkillLevel(name) return self.skills[name] or 1 end
     function soul:AddSkillXP(name, xp) self.skillXP[name] = (self.skillXP[name] or 0) + (xp or 0); return true end
     function soul:IsInCombatDanger() return Engine.combatDanger == true end
+    function soul:IsInCombatMode() return Engine.combatMode == true end
+    function soul:IsInTenseCircumstance() return Engine.tense == true end
+    function soul:IsPotentialStealth() return Engine.stealth == true or Engine.crouching == true end
+    function soul:IsInAir() return Engine.inAir == true end
     function soul:GetSocialClass() return { Id = 1, Name = "townsman" } end
     -- The game's DealDamage(stamina, health, attackerId, suppressHitreaction): any health
     -- dealt kills, as a case wants (the duel's blow); what was dealt is kept on the entity.
@@ -332,6 +336,16 @@ local function actorComponent(e)
     -- decides it from the holder XML's entry condition.
     function actor:CanTalk() return Engine.holderMenuOpen(e.name) end
     function actor:RequestDialog(userId, role, a, b, c) return Engine.requestDialog(e) end
+    function actor:CanFollow(id) return Engine.canFollow == true end
+    function actor:StartFollow(id)
+        if id == 0 or id == nil then e.followingId = nil; return true end
+        e.followingId = id
+        return true
+    end
+    function actor:IsFollowing(id)
+        if id ~= nil then return e.followingId == id end
+        return e.followingId ~= nil
+    end
     -- Dirt and blood on everything worn, <-1..1> deltas as the game's AddDirt/AddBlood take.
     e.dirt, e.blood = 0, 0
     function actor:AddDirt(d) e.dirt = math.max(0, math.min(1, e.dirt + d)) end
@@ -487,6 +501,9 @@ function Engine.makePlayer()
     function p.human:InterruptDialogs() Engine.closeDialog("interrupted") end
     function p.human:Dismount() Engine.mounted = false end
     function p.human:IsMounted() return Engine.mounted == true end
+    function p.human:IsSitting() return Engine.sitting == true end
+    function p.human:IsLaying() return Engine.laying == true end
+    function p.human:IsOnLadder() return Engine.onLadder == true end
     -- The interactor's action hints (SinglePlayer:OnChatUsableMessage hands the game's
     -- own this way): the last list handed over stands, as a case can read in
     -- Engine.luaActions.
@@ -1144,6 +1161,7 @@ function Engine.installGlobals()
     -- any label not in it is false.
     XGenAIModule = {
         IsPointInAreaWithLabel = function(p, label)
+            if type(Engine.labels) == "function" then return Engine.labels(p, label) == true end
             if Engine.labels ~= nil then return Engine.labels[label] == true end
             if type(Engine.interior) == "function" then return label == "interior" and Engine.interior(p) == true end
             if Engine.interior == nil then error("no area labels") end
@@ -1308,6 +1326,14 @@ function Engine.reset()
     Engine.consoled = {}
     Engine.mounted = false
     Engine.combatDanger = false
+    Engine.combatMode = false
+    Engine.tense = false
+    Engine.stealth = false
+    Engine.inAir = false
+    Engine.sitting = false
+    Engine.laying = false
+    Engine.onLadder = false
+    Engine.canFollow = true
     Engine.crouching = false
     Engine.waterDepth = nil
     Engine.dogMode = nil
@@ -1321,6 +1347,19 @@ function Engine.reset()
         Moonshine.stickListener = nil
         Moonshine.stickLastXpAt = 0
         Moonshine.stickLastSayAt = 0
+    end
+    if Moonshine and Moonshine.AutopilotCleanup then
+        Moonshine.apTier2Enabled = nil
+        Moonshine.apSprintHeld = false
+        Moonshine.apWalkToggle = false
+        Moonshine.apRecentNpcs = {}
+        Moonshine.apMapCache = { checkpoint = nil, questMarkers = {}, poiMarkers = {} }
+        Moonshine.apStageDigest = nil
+        Moonshine.apLastUpdatedQuestId = nil
+        Moonshine.apHintExpiresAt = -1
+        Moonshine.apBannerText = nil
+        Moonshine.apBannerExpiresAt = -1
+        Moonshine.AutopilotCleanup()
     end
     Moonshine.active = false
     Moonshine.npc = nil

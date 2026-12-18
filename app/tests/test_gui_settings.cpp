@@ -46,6 +46,7 @@ TEST_CASE("settings: a file nobody has written is the defaults") {
     CHECK_FALSE(s.api_guessing);
     // The unfinished quests are off until asked for.
     CHECK_FALSE(s.experimental_quests);
+    CHECK(s.autopilot);
     CHECK(s == Settings{});
 }
 
@@ -228,4 +229,19 @@ TEST_CASE("page: the three files become one, without the line that is only for a
     // A script would end at the first closing tag inside it.
     CHECK(page.find("var a = '<\\/script>';") != std::string::npos);
     CHECK(page.find("</body>") != std::string::npos);
+}
+
+TEST_CASE("settings: autopilot defaults on and round-trips through moonshine.cfg") {
+    Settings s;
+    CHECK(s.autopilot);
+    CHECK(parse_settings("autopilot = perhaps\n").autopilot);
+    CHECK_FALSE(parse_settings("autopilot = off\n").autopilot);
+
+    s.autopilot = false;
+    const std::string text = merge_settings("# mine\n", s);
+    CHECK(text == "# mine\nautopilot = off\n");
+    CHECK_FALSE(parse_settings(text).autopilot);
+
+    s.autopilot = true;
+    CHECK(merge_settings(text, s) == "# mine\n");
 }

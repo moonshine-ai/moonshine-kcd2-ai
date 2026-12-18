@@ -38,7 +38,7 @@
                 voice: false, ear: false, game_log: false, error: '' },
       check: { state: 'done', ready: true, game_root: items[0].text, error: '', items: JSON.parse(JSON.stringify(items)) },
       settings: { root: '', args: '', mic: true, henry_voice: '', launch_game: true, autostart: true, api: false, api_url: '',
-                  api_model: '', api_extra: '', api_guessing: false, experimental_quests: false },
+                  api_model: '', api_extra: '', api_guessing: false, experimental_quests: false, autopilot: true },
       has_key: false,
       default_henry_voice: 'spencer',
       voices: [

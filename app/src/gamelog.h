@@ -128,6 +128,10 @@ enum class Marker {
     // `BRIDGE nearby reset npc=<id>` (`intent = "reset"`, `soul = <id>`) followed by
     // zero or more `BRIDGE nearby add npc=<id> <soul@x,y,z;...>` (`intent = "add"`).
     Nearby,
+    // Tier 2 push-to-talk autopilot voice trigger (`BRIDGE autopilot voice start ...` /
+    // `BRIDGE autopilot voice stop`). `said` is "start" or "stop"; on start, `intent` holds
+    // `level=` and `autopilot_x`/`autopilot_y` hold `at=x,y` when present.
+    AutopilotVoice,
 };
 
 struct Event {
@@ -176,6 +180,10 @@ struct Event {
     // (all=1, the app's "Enable experimental quests" setting asserted) or not (all=0);
     // unset from a mod too old to say, which cannot be asked for it.
     std::optional<bool> all_quests;
+
+    // On an AutopilotVoice start marker: player world XY coordinates when provided (`at=x,y`).
+    double autopilot_x = -1.0;
+    double autopilot_y = -1.0;
 };
 
 // One log line. Anything that is not one of the mod's markers is not ours.

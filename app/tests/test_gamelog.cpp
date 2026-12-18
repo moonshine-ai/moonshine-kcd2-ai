@@ -543,3 +543,23 @@ TEST_CASE("classify parses BRIDGE sfx lines") {
     CHECK(bare.intent == "cellar_footsteps");
     CHECK(bare.said.empty());
 }
+
+TEST_CASE("classify parses BRIDGE autopilot voice start and stop lines") {
+    const Event start = classify("<14:02:11> [moonshine_names] BRIDGE autopilot voice start at=1234.5,678.9 level=trosecko");
+    CHECK(start.marker == Marker::AutopilotVoice);
+    CHECK(start.said == "start");
+    CHECK(start.intent == "trosecko");
+    CHECK(start.autopilot_x == doctest::Approx(1234.5));
+    CHECK(start.autopilot_y == doctest::Approx(678.9));
+
+    const Event bare = classify("BRIDGE autopilot voice start");
+    CHECK(bare.marker == Marker::AutopilotVoice);
+    CHECK(bare.said == "start");
+    CHECK(bare.intent.empty());
+    CHECK(bare.autopilot_x == doctest::Approx(-1.0));
+    CHECK(bare.autopilot_y == doctest::Approx(-1.0));
+
+    const Event stop = classify("<14:02:14> BRIDGE autopilot voice stop");
+    CHECK(stop.marker == Marker::AutopilotVoice);
+    CHECK(stop.said == "stop");
+}

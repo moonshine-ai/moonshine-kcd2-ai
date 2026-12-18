@@ -3235,4 +3235,560 @@ CommandOutcome CommandDirector::resolve_acquaintance(
     return out;
 }
 
+namespace {
+
+std::string normalize_autopilot_level(std::string_view region) {
+    std::string low = command_normalize(region);
+    if (const std::size_t slash = low.rfind('/'); slash != std::string::npos) {
+        low = low.substr(slash + 1);
+    }
+    low = trim_ws(low);
+    if (low.empty()) return {};
+    if (low == "trosky" || low == "trosecko") return "trosecko";
+    if (low == "kuttenberg" || low == "kutna hora" || low == "kutnohorsko") return "kutnohorsko";
+    if (low == "sedletz" || low == "sedlec" || low == "klaster") return "klaster";
+    return low;
+}
+
+std::string strip_autopilot_prefix(std::string_view norm) {
+    static constexpr std::string_view kVerbs[] = {
+        "take me to ", "lead me to ", "bring me to ", "walk me to ", "guide me to ",
+        "navigate to ", "travel to ", "walk over to ", "head over to ",
+        "walk to ", "go to ", "head to ", "run to ", "move to ",
+        "walk towards ", "head towards ", "go towards ",
+        "walk ", "go ", "head ",
+    };
+    std::string s = trim_ws(norm);
+    for (std::string_view v : kVerbs) {
+        if (s.rfind(v, 0) == 0) {
+            s = trim_ws(s.substr(v.size()));
+            break;
+        }
+    }
+    static constexpr std::string_view kDet[] = {
+        "the nearest ", "nearest ", "the closest ", "closest ", "the ", "my ", "a ", "an ",
+    };
+    bool stripped = true;
+    while (stripped) {
+        stripped = false;
+        for (std::string_view d : kDet) {
+            if (s.rfind(d, 0) == 0 && s.size() > d.size()) {
+                s = trim_ws(s.substr(d.size()));
+                stripped = true;
+                break;
+            }
+        }
+    }
+    return s;
+}
+
+std::string canonical_trade_tag(std::string_view raw) {
+    const std::string s = command_normalize(raw);
+    if (s.empty()) return {};
+    if (s.find("blacksmith") != std::string::npos || s.find("armourer") != std::string::npos ||
+        s.find("armorer") != std::string::npos || s.find("weaponsmith") != std::string::npos ||
+        s.find("swordsmith") != std::string::npos || s == "smith" || s == "forge" ||
+        s == "smithy") {
+        return "blacksmith";
+    }
+    if (s.find("innkeeper") != std::string::npos || s.find("tavern") != std::string::npos ||
+        s.find("alehouse") != std::string::npos || s == "inn" || s == "pub") {
+        return "tavern";
+    }
+    if (s.find("bath") != std::string::npos) return "bathhouse";
+    if (s.find("bailiff") != std::string::npos) return "bailiff";
+    if (s.find("apothecary") != std::string::npos || s.find("alchemist") != std::string::npos) {
+        return "apothecary";
+    }
+    if (s.find("scribe") != std::string::npos) return "scribe";
+    if (s.find("tailor") != std::string::npos) return "tailor";
+    if (s.find("cobbler") != std::string::npos || s.find("shoemaker") != std::string::npos) {
+        return "cobbler";
+    }
+    if (s.find("butcher") != std::string::npos) return "butcher";
+    if (s.find("baker") != std::string::npos) return "baker";
+    if (s.find("miller") != std::string::npos || s == "mill") return "miller";
+    if (s.find("herbalist") != std::string::npos) return "herbalist";
+    if (s.find("carpenter") != std::string::npos) return "carpenter";
+    if (s.find("tanner") != std::string::npos) return "tanner";
+    if (s.find("saddler") != std::string::npos) return "saddler";
+    if (s.find("horse") != std::string::npos || s.find("groom") != std::string::npos ||
+        s == "stable" || s == "stables") {
+        return "stable";
+    }
+    if (s.find("trader") != std::string::npos || s.find("merchant") != std::string::npos ||
+        s.find("grocer") != std::string::npos || s.find("shopkeeper") != std::string::npos ||
+        s == "shop" || s == "market") {
+        return "trader";
+    }
+    return {};
+}
+
+std::string lua_escape_single_line(std::string_view s) {
+    std::string out;
+    out.reserve(s.size());
+    for (char c : s) {
+        if (c == '\\') out += "\\\\";
+        else if (c == '"') out += "\\\"";
+        else if (c == '\r' || c == '\n') out.push_back(' ');
+        else if (static_cast<unsigned char>(c) >= 0x20) out.push_back(c);
+    }
+    return out;
+}
+
+const kcd2_settlements::SettlementPolygon* best_polygon_for_display(
+    std::string_view norm_display,
+    std::string_view norm_level) {
+    const kcd2_settlements::SettlementPolygon* best = nullptr;
+    for (std::size_t i = 0; i < kcd2_settlements::kSettlementPolygonCount; ++i) {
+        const auto& p = kcd2_settlements::kSettlementPolygons[i];
+        if (!norm_level.empty() && norm_level != p.level) continue;
+        if (command_normalize(p.display_name) == norm_display) {
+            if (!best || p.area_m2 > best->area_m2) best = &p;
+        }
+    }
+    return best;
+}
+
+}  // namespace
+
+std::vector<CommandCandidate> CommandGraph::autopilot_candidates(
+    std::string_view region, double px, double py) {
+    std::vector<CommandCandidate> out;
+    std::set<std::string, std::less<>> seen;
+    auto push_cand = [&](const CommandCandidate& c) {
+        if (!c.soul_name.empty() && seen.insert(c.soul_name).second) {
+            out.push_back(c);
+        }
+    };
+
+    {
+        std::lock_guard<std::mutex> guard(lock_);
+        for (const auto& [_, c] : held_souls_) push_cand(c);
+        for (const auto& [_, vec] : held_locations_) {
+            for (const auto& c : vec) push_cand(c);
+        }
+        for (const auto& [_, vec] : held_) {
+            for (const auto& c : vec) push_cand(c);
+        }
+    }
+
+    if (!db_) return out;
+
+    const std::string norm_level = normalize_autopilot_level(region);
+    if (px >= 0.0 && py >= 0.0) {
+        for (const auto& c : co_patrons_near(px, py, 250.0)) push_cand(c);
+        if (!norm_level.empty()) {
+            const std::string_view pop = kcd2_settlements::find_population_center(
+                norm_level, px, py, 300.0);
+            if (!pop.empty()) {
+                for (const auto& c : candidates_in_location(pop)) push_cand(c);
+            }
+        }
+    }
+
+    const bool has_skald =
+        sqlite3_table_column_metadata(db_, nullptr, "skald_character", "skald_character_name",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_trade =
+        sqlite3_table_column_metadata(db_, nullptr, "npc_trade", "trade",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_kind =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "kind",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_faction_cat =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "faction_category",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_is_named =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "is_named",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_is_unique =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "is_unique",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_vip_class =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "vip_class",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_region =
+        sqlite3_table_column_metadata(db_, nullptr, "npc", "region",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+    const bool has_hub =
+        sqlite3_table_column_metadata(db_, nullptr, "npc_routine_hub", "level",
+                                      nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK;
+
+    std::string sql =
+        "SELECT n.soul_name, COALESCE(NULLIF(g.full_name, ''), ";
+    if (has_skald) sql += "NULLIF(s.full_name, ''), NULLIF(s.ui_name, ''), ";
+    sql +=
+        "NULLIF(n.display_name, ''), ''), "
+        "COALESCE(g.given, ''), COALESCE(g.title, ''), COALESCE(g.byname, ''), "
+        "COALESCE(";
+    if (has_skald) sql += "NULLIF(s.ui_name, ''), ";
+    sql +=
+        "NULLIF(n.display_name, ''), ''), LOWER(COALESCE(n.gender, '')), "
+        "COALESCE(n.settlement, ''), COALESCE(";
+    if (has_trade) sql += "NULLIF(t.trade, ''), ";
+    sql +=
+        "NULLIF(n.occupation, ''), ''), COALESCE(n.occupation, ''), "
+        "CASE WHEN g.soul_id IS NULL AND ";
+    sql += has_is_named ? "COALESCE(n.is_named, 0) = 1 " : "0 ";
+    sql += "THEN 1 ELSE 0 END, ";
+    sql += has_is_unique ? "COALESCE(n.is_unique, 0), " : "0, ";
+    sql += has_vip_class ? "COALESCE(n.vip_class, 'none'), " : "'none', ";
+    sql += has_region ? "COALESCE(n.region, ''), " : "'', ";
+    sql += has_faction_cat ? "COALESCE(n.faction_category, '') " : "'' ";
+    sql +=
+        "FROM npc n "
+        "LEFT JOIN generated_name g ON g.soul_id = n.soul_id ";
+    if (has_skald) {
+        sql += "LEFT JOIN skald_character s ON s.skald_character_name = n.skald_character_name ";
+    }
+    if (has_trade) {
+        sql += "LEFT JOIN npc_trade t ON t.soul_name = n.soul_name ";
+    }
+    if (has_hub && !norm_level.empty()) {
+        sql += "LEFT JOIN npc_routine_hub h ON h.soul_name = n.soul_name ";
+    }
+    sql +=
+        "WHERE NULLIF(COALESCE(n.soul_id, ''), '') IS NOT NULL "
+        "AND LOWER(n.soul_name) NOT LIKE '%dead%' "
+        "AND LOWER(n.soul_name) NOT LIKE '%corpse%' ";
+    if (has_kind) sql += "AND COALESCE(n.kind, 'human') = 'human' ";
+    if (has_faction_cat) sql += "AND COALESCE(n.faction_category, '') NOT IN ('enemies', 'badGuys', 'death') ";
+    sql += "AND (g.soul_id IS NOT NULL ";
+    if (has_trade) sql += "OR NULLIF(t.trade, '') IS NOT NULL ";
+    if (has_is_named) sql += "OR COALESCE(n.is_named, 0) = 1 ";
+    if (has_is_unique) sql += "OR COALESCE(n.is_unique, 0) = 1 ";
+    sql += ") ";
+    if (has_hub && !norm_level.empty()) {
+        sql += "AND (h.level IS NULL OR h.level = ?1) ";
+    }
+    sql += "LIMIT 3000";
+
+    sqlite3_stmt* st = nullptr;
+    if (sqlite3_prepare_v2(db_, sql.c_str(), -1, &st, nullptr) == SQLITE_OK) {
+        if (has_hub && !norm_level.empty()) {
+            sqlite3_bind_text(st, 1, norm_level.c_str(), static_cast<int>(norm_level.size()), SQLITE_TRANSIENT);
+        }
+        while (sqlite3_step(st) == SQLITE_ROW) {
+            const std::string soul = col_str(st, 0);
+            if (!kcd2_settlements::is_permanent_settlement_soul(soul)) continue;
+            if (seen.count(soul) != 0) continue;
+            const std::string full = col_str(st, 1);
+            if (full.empty()) continue;
+
+            CommandCandidate c;
+            c.soul_name = soul;
+            c.full_name = full;
+            c.given_name = col_str(st, 2);
+            c.title = col_str(st, 3);
+            c.byname = col_str(st, 4);
+            c.ui_name = col_str(st, 5);
+            c.gender = col_str(st, 6);
+            c.settlement = col_str(st, 7);
+            c.trade = col_str(st, 8);
+            const std::string occ = col_str(st, 9);
+            c.is_game_named = sqlite3_column_int(st, 10) != 0;
+            const bool is_uniq = sqlite3_column_int(st, 11) != 0;
+            const std::string vip = col_str(st, 12);
+            const std::string reg = col_str(st, 13);
+            const std::string fcat = col_str(st, 14);
+            c.is_major_friend = c.is_game_named &&
+                                (reg == "Player party" || fcat == "friends" || fcat == "allies" ||
+                                 is_uniq || (!vip.empty() && vip != "none"));
+            c.hop = 2;
+            c.closeness = 0.7;
+            c.person_token = make_person_token(soul);
+            populate_canonical_name_parts(c, occ);
+            push_cand(c);
+        }
+        sqlite3_finalize(st);
+    }
+    return out;
+}
+
+AutopilotTarget resolve_autopilot_voice(std::string_view transcript,
+                                        CommandGraph* graph,
+                                        std::string_view region,
+                                        double px,
+                                        double py) {
+    AutopilotTarget out;
+    const std::string norm = trim_ws(command_normalize(transcript));
+    if (norm.empty()) return out;
+
+    // 1. Stop / cancel utterances.
+    if (norm == "stop" || norm == "cancel" || norm == "halt" || norm == "stop walking" ||
+        norm == "stop autopilot" || norm == "cancel autopilot" || norm == "never mind" ||
+        norm == "nevermind") {
+        out.kind = AutopilotTarget::Kind::Stop;
+        out.label = "Stop";
+        return out;
+    }
+
+    // 2. Strip leading travel verbs & determiners/modifiers ("walk to the nearest blacksmith").
+    const std::string subj = strip_autopilot_prefix(norm);
+    if (subj.empty()) {
+        out.label = trim_ws(transcript);
+        return out;
+    }
+    if (subj == "stop" || subj == "cancel" || subj == "halt") {
+        out.kind = AutopilotTarget::Kind::Stop;
+        out.label = "Stop";
+        return out;
+    }
+
+    // 3. Quest objective / map waypoint shorthands.
+    if (subj == "next objective" || subj == "objective" || subj == "quest" ||
+        subj == "next quest" || subj == "quest objective" || subj == "next goal" ||
+        subj == "quest marker" || subj == "current objective") {
+        out.kind = AutopilotTarget::Kind::NextObjective;
+        out.label = "Next Objective";
+        return out;
+    }
+    if (subj == "marker" || subj == "waypoint" || subj == "map marker" ||
+        subj == "map waypoint" || subj == "pin" || subj == "map pin" ||
+        subj == "checkpoint" || subj == "custom marker") {
+        out.kind = AutopilotTarget::Kind::MapMarker;
+        out.label = "Map Waypoint";
+        return out;
+    }
+
+    // 4. Canonical settlements and polygon settlements on the active map.
+    const std::string norm_level = normalize_autopilot_level(region);
+    const std::string subj_phon = phonetic_phrase(subj);
+    {
+        double best_score = 0.0;
+        const kcd2_settlements::SettlementPolygon* best_poly = nullptr;
+        std::string best_label;
+
+        auto consider_poly = [&](const kcd2_settlements::SettlementPolygon* p,
+                                 std::string_view alias_raw,
+                                 std::string_view label_raw) {
+            if (!p) return;
+            const std::string an = trim_ws(command_normalize(alias_raw));
+            if (an.empty()) return;
+            const double sc = (an == subj)
+                                  ? 1.0
+                                  : surface_and_phonetic_score(subj, subj_phon, an, phonetic_phrase(an));
+            if (sc > best_score) {
+                best_score = sc;
+                best_poly = p;
+                best_label = trim_ws(label_raw);
+            }
+        };
+
+        for (const CanonicalPlace& pl : canonical_places()) {
+            const std::string pname = trim_ws(pl.name);
+            const kcd2_settlements::SettlementPolygon* poly =
+                best_polygon_for_display(command_normalize(pname), norm_level);
+            if (!poly) continue;
+            consider_poly(poly, pname, pname);
+            for (const char* al : pl.aliases) {
+                consider_poly(poly, al, pname);
+            }
+        }
+        for (std::size_t i = 0; i < kcd2_settlements::kSettlementPolygonCount; ++i) {
+            const auto& p = kcd2_settlements::kSettlementPolygons[i];
+            if (!norm_level.empty() && norm_level != p.level) continue;
+            const kcd2_settlements::SettlementPolygon* largest =
+                best_polygon_for_display(command_normalize(p.display_name), norm_level);
+            consider_poly(largest, p.display_name, p.display_name);
+        }
+
+        if (best_poly && best_score >= 0.88 && best_poly->vertex_count > 0) {
+            double sx = 0.0, sy = 0.0;
+            for (std::size_t v = 0; v < best_poly->vertex_count; ++v) {
+                sx += best_poly->vertices[v].x;
+                sy += best_poly->vertices[v].y;
+            }
+            const double n = static_cast<double>(best_poly->vertex_count);
+            out.kind = AutopilotTarget::Kind::Pos;
+            out.x = sx / n;
+            out.y = sy / n;
+            out.radius = std::clamp(std::sqrt(std::max(1.0f, best_poly->area_m2) / 3.14159265) * 0.85,
+                                    25.0, 120.0);
+            out.label = best_label.empty() ? std::string(best_poly->display_name) : best_label;
+            return out;
+        }
+    }
+
+    // 5. Named NPCs and nearest trades/POIs via CommandGraph.
+    if (graph && graph->ok()) {
+        const std::vector<CommandCandidate> cands = graph->autopilot_candidates(region, px, py);
+        const bool has_player_pos = (px >= 0.0 && py >= 0.0);
+
+        auto distance_of = [&](const CommandCandidate& c) -> double {
+            if (!has_player_pos) return 0.0;
+            const std::vector<RoutineSpot> spots = graph->spots_of(c.soul_name);
+            double best_d = 1e18;
+            for (const auto& sp : spots) {
+                best_d = std::min(best_d, std::hypot(sp.x - px, sp.y - py));
+            }
+            return best_d;
+        };
+
+        auto label_of = [](const CommandCandidate& c) -> std::string {
+            if (!c.full_name.empty()) return c.full_name;
+            if (!c.ui_name.empty()) return c.ui_name;
+            if (!c.given_name.empty()) return c.given_name;
+            return c.soul_name;
+        };
+
+        // 5a. Proper-name match across full_name, given_name, ui_name, byname, extra_aliases.
+        const CommandCandidate* best_name_cand = nullptr;
+        double best_name_score = 0.0;
+        double best_name_dist = 1e18;
+        for (const CommandCandidate& c : cands) {
+            double sc = 0.0;
+            auto test_alias = [&](const std::string& raw) {
+                const std::string an = strip_determiners(raw);
+                if (an.empty()) return;
+                const double s = (an == subj)
+                                     ? 1.0
+                                     : surface_and_phonetic_score(subj, subj_phon, an, phonetic_phrase(an));
+                sc = std::max(sc, s);
+            };
+            test_alias(c.full_name);
+            test_alias(c.given_name);
+            test_alias(c.ui_name);
+            test_alias(c.byname);
+            for (const std::string& ex : c.extra_aliases) test_alias(ex);
+            if (sc < 0.84) continue;
+            const double d = distance_of(c);
+            const bool better =
+                (sc > best_name_score + 0.03) ||
+                (std::abs(sc - best_name_score) <= 0.03 &&
+                 (d < best_name_dist - 1e-3 ||
+                  (std::abs(d - best_name_dist) <= 1e-3 && c.is_major_friend &&
+                   best_name_cand && !best_name_cand->is_major_friend)));
+            if (!best_name_cand || better) {
+                best_name_cand = &c;
+                best_name_score = sc;
+                best_name_dist = d;
+            }
+        }
+        if (best_name_cand) {
+            out.kind = AutopilotTarget::Kind::Soul;
+            out.soul = best_name_cand->soul_name;
+            out.label = label_of(*best_name_cand);
+            return out;
+        }
+
+        // 5b. Trade / POI role match (choosing nearest match when player coordinates are known).
+        const std::string want_tag = canonical_trade_tag(subj);
+        const CommandCandidate* best_trade_cand = nullptr;
+        double best_trade_score = 0.0;
+        double best_trade_dist = 1e18;
+        for (const CommandCandidate& c : cands) {
+            std::vector<std::string_view> attrs;
+            if (!c.trade.empty()) attrs.push_back(c.trade);
+            if (!c.ui_name.empty()) attrs.push_back(c.ui_name);
+            for (const std::string& r : c.roles) attrs.push_back(r);
+            double sc = 0.0;
+            for (std::string_view attr : attrs) {
+                const std::string ctag = canonical_trade_tag(attr);
+                if (!want_tag.empty() && want_tag == ctag) {
+                    sc = std::max(sc, 0.98);
+                }
+                const std::string an = strip_determiners(attr);
+                if (!an.empty()) {
+                    sc = std::max(sc, surface_and_phonetic_score(subj, subj_phon, an, phonetic_phrase(an)));
+                }
+            }
+            if (sc < 0.86) continue;
+            const double d = distance_of(c);
+            const bool better =
+                !best_trade_cand ||
+                (has_player_pos
+                     ? (d < best_trade_dist - 1e-3 || (std::abs(d - best_trade_dist) <= 1e-3 && sc > best_trade_score))
+                     : (sc > best_trade_score));
+            if (better) {
+                best_trade_cand = &c;
+                best_trade_score = sc;
+                best_trade_dist = d;
+            }
+        }
+        if (best_trade_cand) {
+            out.kind = AutopilotTarget::Kind::Soul;
+            out.soul = best_trade_cand->soul_name;
+            out.label = label_of(*best_trade_cand);
+            return out;
+        }
+    }
+
+    out.kind = AutopilotTarget::Kind::NotFound;
+    out.label = trim_ws(subj);
+    if (out.label.empty()) out.label = trim_ws(transcript);
+    return out;
+}
+
+std::string format_autopilot_voice_hook(const AutopilotTarget& target) {
+    const std::string lbl = lua_escape_single_line(target.label);
+    switch (target.kind) {
+        case AutopilotTarget::Kind::Stop:
+            return "Moonshine.AutopilotVoiceTarget(\"stop\", nil, nil, nil, \"" + lbl + "\")";
+        case AutopilotTarget::Kind::NextObjective:
+            return "Moonshine.AutopilotVoiceTarget(\"next\", nil, nil, nil, \"" + lbl + "\")";
+        case AutopilotTarget::Kind::MapMarker:
+            return "Moonshine.AutopilotVoiceTarget(\"marker\", nil, nil, nil, \"" + lbl + "\")";
+        case AutopilotTarget::Kind::Soul: {
+            const std::string soul = lua_escape_single_line(target.soul);
+            return "Moonshine.AutopilotVoiceTarget(\"soul\", \"" + soul + "\", nil, nil, \"" + lbl + "\")";
+        }
+        case AutopilotTarget::Kind::Pos: {
+            char buf[256];
+            std::snprintf(buf, sizeof(buf),
+                          "Moonshine.AutopilotVoiceTarget(\"pos\", %.2f, %.2f, %.1f, \"%s\")",
+                          target.x, target.y, target.radius, lbl.c_str());
+            return std::string(buf);
+        }
+        case AutopilotTarget::Kind::NotFound:
+        default:
+            return "Moonshine.AutopilotVoiceTarget(\"notfound\", nil, nil, nil, \"" + lbl + "\")";
+    }
+}
+
+std::string autopilot_voice_keyterms(CommandGraph* graph,
+                                     std::string_view region,
+                                     double px,
+                                     double py) {
+    std::vector<std::string> terms;
+    std::set<std::string> seen;
+    auto push_term = [&](std::string_view t) {
+        if (terms.size() >= 90) return;
+        const std::string clean = trim_ws(t);
+        if (clean.size() < 3) return;
+        const std::string low = command_normalize(clean);
+        if (seen.insert(low).second) terms.push_back(clean);
+    };
+
+    push_term("Next Objective");
+    push_term("Map Waypoint");
+    for (const char* tr : {"blacksmith", "tavern", "innkeeper", "bathhouse", "bailiff",
+                           "apothecary", "scribe", "tailor", "miller", "trader"}) {
+        push_term(tr);
+    }
+
+    const std::string norm_level = normalize_autopilot_level(region);
+    for (std::size_t i = 0; i < kcd2_settlements::kSettlementPolygonCount; ++i) {
+        const auto& p = kcd2_settlements::kSettlementPolygons[i];
+        if (!norm_level.empty() && norm_level != p.level) continue;
+        push_term(p.display_name);
+    }
+    for (const CanonicalPlace& pl : canonical_places()) {
+        push_term(pl.name);
+    }
+    if (graph && graph->ok()) {
+        for (const auto& c : graph->autopilot_candidates(region, px, py)) {
+            if (!c.full_name.empty()) push_term(c.full_name);
+            if (terms.size() >= 90) break;
+        }
+    }
+    std::string csv;
+    for (std::size_t i = 0; i < terms.size(); ++i) {
+        if (i > 0) csv += ", ";
+        csv += terms[i];
+    }
+    return csv;
+}
+
 }  // namespace moonshine

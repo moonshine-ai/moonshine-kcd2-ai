@@ -291,6 +291,9 @@ void Session::handle(const Event& event) {
         case Marker::Sfx:
             // Played asynchronously in main.cpp (world ambient/footstep SFX).
             break;
+        case Marker::AutopilotVoice:
+            // Handled directly in main.cpp via Ear + resolve_autopilot_voice.
+            break;
         case Marker::Skipped:
             // Hushed in main.cpp, which has the speaker; a reply being written when the
             // player skipped was cut in answer (Listener::skipped), ahead of this.

@@ -11848,6 +11848,16 @@ std::string emit_localization(
     s += row("ui_mn_stick_indoors", "You cannot throw a stick indoors.");
     s += row("ui_mn_stick_no_mutt", "Mutt is not with you right now.");
     s += row("ui_mn_stick_combat", "Not now - there is danger nearby!");
+    s += row("ui_mn_ap_mounted", "Dismount your horse to walk on autopilot.");
+    s += row("ui_mn_ap_indoors", "Step outside before starting autopilot travel.");
+    s += row("ui_mn_ap_private", "Cannot start autopilot travel in a private area.");
+    s += row("ui_mn_ap_danger", "Autopilot stopped: danger nearby!");
+    s += row("ui_mn_ap_blocked", "Autopilot stopped at restricted area.");
+    s += row("ui_mn_ap_arrived", "Arrived at destination.");
+    s += row("ui_mn_ap_stopped", "Autopilot stopped.");
+    s += row("ui_mn_ap_no_target", "No autopilot destination found.");
+    s += row("ui_mn_ap_disabled", "Autopilot travel is disabled.");
+    s += row("ui_mn_ap_not_found", "Could not find that destination.");
     s += "</Table>\r\n";
     return s;
 }
@@ -12099,6 +12109,7 @@ std::string state_lua(const std::string& g) {
     s += "\tpcall(" + g + ".CleanupAllDoubles)\n";
     s += "\tpcall(" + g + ".CleanupAllBoneProps)\n";
     s += "\tpcall(" + g + ".CleanupAllStickEntities)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotCleanup then " + g + ".AutopilotCleanup() end end)\n";
     s += "\t" + g + ".dressed = {}\n";
     s += "\t" + g + ".scrapeDecalsSpawned = {}\n";
     s += "\t" + g + ".chalkDecalsSpawned = {}\n";
@@ -15539,6 +15550,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\tend\n";
+    s += "\tpcall(function() if " + g + ".AutopilotOnMapEvent then " + g + ".AutopilotOnMapEvent(event, args) end end)\n";
     s += "end\n";
     s += "function " + g + ".MapProbe()\n";
     s += "\tif " + g + ".mapProbed then return end\n";
@@ -16121,6 +16133,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t{ \"/ray\", \"ray\", \"/ray [on|off|log] -- toggle the ray-picker debug mode (also LB + A on gamepad; A logs the hit and player coordinates with a session index)\" },\n";
     s += "\t{ \"/order\", \"order\", \"/order <npc> walk|run|sprint <x> <y> [z] | dance [unstance] | stop -- directly command any NPC (spawned or level) to move or play an unstance via mrkev interrupt\" },\n";
     s += "\t{ \"/fetch\", \"fetch\", \"/fetch [on|off|throw [0..1]|debug] -- play stick-fetch with Mutt (also G outdoors, or look at Mutt)\" },\n";
+    s += "\t{ \"/autowalk\", \"autowalk\", \"/autowalk stop | next | <soul> | <x> <y> [z] [indoors] [private] -- on-foot autopilot travel\" },\n";
     s += "}\n";
     s += "function " + g + ".ConsoleSaid(cmd, ...)\n";
     s += "\tlocal text = \"/\" .. cmd\n";
@@ -16133,6 +16146,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif cmd == \"ray\" then return " + g + ".RayConsole(words[1]) end\n";
     s += "\tif cmd == \"order\" then return " + g + ".NpcOrderConsole(words) end\n";
     s += "\tif cmd == \"fetch\" then return " + g + ".StickConsole(words) end\n";
+    s += "\tif cmd == \"autowalk\" and " + g + ".AutopilotConsole ~= nil then return " + g + ".AutopilotConsole(words) end\n";
     s += "\tif not " + g + ".AutoLoaded() then\n";
     s += "\t\t" + g + ".Log(\"[Moonshine] \" .. text .. \" is answered once a save is loaded\")\n";
     s += "\t\treturn\n";
@@ -17114,6 +17128,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tanimTags = animTags,\n";
     s += "\t\thold = hold,\n";
     s += "\t\tjoinPlayer = opts.joinPlayer == true,\n";
+    s += "\t\tfollowable = opts.followable == true,\n";
     s += "\t\tanchor = opts.anchor,\n";
     s += "\t\tanchorEnt = opts.anchorEnt,\n";
     s += "\t\tlockName = (type(opts.lockName) == \"string\" and opts.lockName ~= \"\") and opts.lockName or nil,\n";
@@ -17156,6 +17171,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif type(data) ~= \"table\" then return false end\n";
     s += "\tdata.mn_doMove = false\n";
     s += "\tdata.mn_moveFailed = false\n";
+    s += "\tdata.mn_followable = false\n";
+    s += "\tdata.mn_followActive = false\n";
+    s += "\tdata.mn_guideHold = false\n";
+    s += "\tdata.mn_guideLegTime = \"1000ms\"\n";
     s += "\tdata.mn_speed = \"Walk\"\n";
     s += "\tdata.mn_stopDist = 0.8\n";
     s += "\tdata.mn_doUnstance = false\n";
@@ -17171,6 +17190,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal rec = " + g + ".NpcOrderLookupBT(entity, data)\n";
     s += "\tif rec == nil then return false end\n";
     s += "\tdata.mn_doMove = rec.doMove == true\n";
+    s += "\tdata.mn_followable = rec.followable == true\n";
+    s += "\tdata.mn_followActive = rec.followable == true\n";
     s += "\tdata.mn_speed = rec.speed or \"Walk\"\n";
     s += "\tdata.mn_stopDist = rec.stopDist or 0.8\n";
     s += "\tdata.mn_doUnstance = rec.unstance ~= nil\n";
@@ -22382,6 +22403,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // Stick-throwing & Mutt fetch mode: G outdoors toggles, LMB/RT draws & throws, RMB/LT cancels, E/A takes, B exits.
     s += "\tif action == \"mstick_toggle\" or action == \"mstick_throw\" or action == \"mstick_cancel\" or action == \"mstick_exit\" or action == \"mstick_take\" then\n";
     s += "\t\treturn " + g + ".StickAction(action, activation)\n";
+    s += "\tend\n";
+    s += "\tif string.sub(tostring(action), 1, 4) == \"map_\" and " + g + ".AutopilotOnAction ~= nil then\n";
+    s += "\t\treturn " + g + ".AutopilotOnAction(action, activation)\n";
     s += "\tend\n";
     // The skip button in a dialogue of the game's own that the app is voicing (a holder's
     // Talk, Father Ernest's reading of the letter: voicedTalk). The game ends its row on
@@ -30383,6 +30407,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // Opened by the mod for a scene to be offered (QuestLead): the scene named, once, and
     // only on its own giver.
     s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotNoteNpc then " + g + ".AutopilotNoteNpc(soulId) end end)\n";
     s += "\tlocal isLead = false\n";
     s += "\tif " + g + ".leadQuest ~= nil then\n";
     s += "\t\tlocal lq = " + g + ".quests[" + g + ".leadQuest]\n";
@@ -30791,6 +30816,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\treturn\n";
     s += "\tend\n";
     s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotNoteNpc then " + g + ".AutopilotNoteNpc(soulId) end end)\n";
     s += "\tlocal holding = \"\"\n";
     s += "\tpcall(function() holding = " + g + ".Holding(npc, user) end)\n";
     s += "\tpcall(function() holding = holding .. " + g + ".AlmsLine(npc, user) end)\n";
@@ -30840,6 +30866,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal user = " + g + ".user or " + g + ".Player()\n";
     s += "\tif npc == nil or user == nil or " + g + ".active then return end\n";
     s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotNoteNpc then " + g + ".AutopilotNoteNpc(soulId) end end)\n";
     s += "\tpcall(" + g + ".BakedLipStop, \"qa voice\")\n";
     s += "\tlocal scene = " + g + ".qaScene\n";
     s += "\tif scene == nil or scene == \"\" then\n";
@@ -30886,6 +30913,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal user = " + g + ".user or " + g + ".Player()\n";
     s += "\tif npc == nil or user == nil then return end\n";
     s += "\tlocal soulId = " + g + ".SoulName(npc)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotNoteNpc then " + g + ".AutopilotNoteNpc(soulId) end end)\n";
     s += "\tlocal qaIdx = soulId ~= nil and " + g + ".qaNpcs and " + g + ".qaNpcs[soulId] or 0\n";
     s += "\t" + g + ".qaReturnIdx = qaIdx\n";
     s += "\t" + g + ".qaReturnSoul = soulId\n";
@@ -31351,6 +31379,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(" + g + ".Install)\n";
     s += "\tpcall(" + g + ".RayArm)\n";
     s += "\tpcall(" + g + ".StickArm)\n";
+    s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_autopilot.lua\") end)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotArmMaps then " + g + ".AutopilotArmMaps() end end)\n";
     s += "\t" + g + ".Log(\"BRIDGE hot lua generation \" .. " + g + ".hotGen .. \" loaded, \" .. " +
          g + ".soulCount .. \" named souls; functions and constants replaced, state kept\")\n";
     s += "\treturn\n";
@@ -31359,6 +31389,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".DiskStart()\n";
     s += "pcall(" + g + ".ConsoleRegister)\n";
     s += "pcall(" + g + ".LoadTyping)\n";
+    s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_autopilot.lua\") end)\n";
     s += g + ".InstallWhenReady()\n";
     return hot_reload_safe(s, g);
 }

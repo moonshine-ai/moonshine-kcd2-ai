@@ -103,6 +103,7 @@ std::vector<std::string> common_arguments(const Paths& paths, const Settings& se
         args.push_back(settings.henry_voice);
     }
     if (settings.experimental_quests) args.push_back("--all-quests");
+    if (!settings.autopilot) args.push_back("--no-autopilot");
     // Last, so that what somebody wrote by hand in moonshine.cfg has the final word.
     for (std::string& arg : split_args(settings.args)) args.push_back(std::move(arg));
     return args;

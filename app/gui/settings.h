@@ -54,6 +54,9 @@ struct Settings {
     // what /enable all does by hand, for this run of the game).
     bool experimental_quests = false;
 
+    // On-foot autopilot travel along NPC paths (Tier 1 mod + Tier 2 voice "Walk to ...").
+    bool autopilot = true;
+
     // Who the last bug report was from, as they typed it, so that the next one does not
     // ask again. Both optional. Collect-Logs.ps1 leaves these two lines out of the copy of
     // this file it puts in a zip: a zip made by hand may be posted anywhere.

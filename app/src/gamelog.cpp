@@ -41,6 +41,7 @@ constexpr std::string_view kSayStart = "BRIDGE say start";
 constexpr std::string_view kSayStop = "BRIDGE say stop";
 constexpr std::string_view kGuardPresent = "BRIDGE guard_present ";
 constexpr std::string_view kNearby = "BRIDGE nearby ";
+constexpr std::string_view kAutopilotVoice = "BRIDGE autopilot voice ";
 constexpr std::string_view kNpc = "npc=";
 constexpr std::string_view kDoing = "doing=";
 
@@ -233,6 +234,33 @@ Event classify(std::string_view line) {
         if (rest.substr(0, 2) == "--") rest = trim(rest.substr(2));
         event.said = std::string(rest);
         return event;
+    }
+    // "BRIDGE autopilot voice start at=1234.5,678.9 level=trosky" or "BRIDGE autopilot voice stop":
+    // push-to-talk voice trigger for Tier 2 autopilot targets ("Walk to ...").
+    if (const std::size_t at = line.find(kAutopilotVoice); at != std::string_view::npos) {
+        const std::string_view rest = trim(line.substr(at + kAutopilotVoice.size()));
+        if (rest.rfind("start", 0) == 0) {
+            Event event{Marker::AutopilotVoice, 0, {}};
+            event.said = "start";
+            event.intent = field_from(rest, "level=");
+            const std::string coords = field_from(rest, "at=");
+            if (const std::size_t comma = coords.find(','); comma != std::string::npos) {
+                char* end1 = nullptr;
+                char* end2 = nullptr;
+                const double x = std::strtod(coords.c_str(), &end1);
+                const double y = std::strtod(coords.c_str() + comma + 1, &end2);
+                if (end1 != coords.c_str() && end2 != coords.c_str() + comma + 1) {
+                    event.autopilot_x = x;
+                    event.autopilot_y = y;
+                }
+            }
+            return event;
+        }
+        if (rest.rfind("stop", 0) == 0) {
+            Event event{Marker::AutopilotVoice, 0, {}};
+            event.said = "stop";
+            return event;
+        }
     }
     // "BRIDGE hook 3 ran -- going beside Heinz", "BRIDGE hook 3 raised ...", "BRIDGE hook 3
     // did not parse: ...": the number, then whatever the mod had to say about it.

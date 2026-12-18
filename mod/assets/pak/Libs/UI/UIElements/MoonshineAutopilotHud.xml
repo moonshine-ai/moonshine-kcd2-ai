@@ -1,0 +1,37 @@
+<UIElements name="MoonshineAutopilotHud">
+
+  <!-- KCD2-styled bottom-right HUD prompt, active indicator, and shortlist picker
+       for on-foot Autopilot Travel (tools/gen_autopilot_gfx.py). Layer 23 sits above
+       3D world/fade and below dialogue captions without stealing input focus. -->
+  <UIElement name="MoonshineAutopilotHud" mouseevents="0" keyevents="0" cursor="0" controller_input="0" force_no_unload="1">
+
+    <GFx file="MoonshineAutopilotHud.gfx" layer="23">
+      <Constraints>
+        <Align mode="fullscreen" />
+      </Constraints>
+    </GFx>
+
+    <functions>
+    </functions>
+
+    <events>
+    </events>
+
+    <variables>
+      <Variable name="panelVisible" varname="panel._visible" />
+      <Variable name="panelAlpha" varname="panel._alpha" />
+      <Variable name="bodyHtml" varname="panel.body.htmlText" />
+      <Variable name="bgScaleY" varname="panel.bg._yscale" />
+      <Variable name="bgY" varname="panel.bg._y" />
+      <Variable name="bodyY" varname="panel.body._y" />
+    </variables>
+
+    <MovieClips>
+      <MovieClip name="panel" instancename="panel" />
+      <MovieClip name="bg" instancename="panel.bg" />
+      <MovieClip name="body" instancename="panel.body" />
+    </MovieClips>
+
+  </UIElement>
+
+</UIElements>

@@ -22,6 +22,10 @@
 			<Variable name="mn_doHandItem" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_handItem" type="_wuid" values="" isPersistent="0" form="single" />
 			<Variable name="mn_lockName" type="_string" values="" isPersistent="0" form="single" />
+			<Variable name="mn_followable" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_followActive" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_guideHold" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_guideLegTime" type="_string" values="1200ms" isPersistent="0" form="single" />
 		</Variables>
 		<Parameters>
 			<Variable name="positionVec3" type="vec3" values="" isPersistent="0" form="single" requirementType="In" optional="1" />
@@ -69,9 +73,37 @@
 												<IfCondition failOnCondition="false" condition="$mn_doMove">
 													<Selector>
 														<Sequence>
-															<MoveParamsDecorator speed="$mn_speed" pathFindingParams="" doorClosingPolicy="Automatic">
-																<Move stopWithinDistance="$mn_stopDist" stopDistanceVariation="0.000000" rayCasteFlee="false" successDistance="0.000000" changeNPCState="true" fastForwardIncludesMove="false" destinationSpecification="$positionVec3" destinationSpecification2="" destinationSpecification3="" speed="$mn_speed" additionalParams="" pathFindingParams="" staminaPolicy="" pathInfo="" />
-															</MoveParamsDecorator>
+															<IfElseCondition failOnCondition="false" condition="$mn_followable" saveVersion="2">
+																<Then canSkip="1">
+																	<EntityContext context="FollowableNPCCenter" target="$this.id">
+																		<While doFail="false" propagateChildFail="false" condition="$mn_followActive">
+																			<Sequence>
+																				<ExecuteLua code="if Moonshine and Moonshine.AutopilotGuideStep then Moonshine.AutopilotGuideStep(entity, data) end" />
+																				<IfCondition failOnCondition="false" condition="$mn_followActive">
+																					<IfElseCondition failOnCondition="false" condition="$mn_guideHold" saveVersion="2">
+																						<Then canSkip="1">
+																							<Wait duration="&apos;350ms&apos;" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
+																						</Then>
+																						<Else canSkip="1">
+																							<Parallel successMode="Any" failureMode="Any">
+																								<Wait duration="$mn_guideLegTime" timeType="GameTime" doFail="false" variation="" skipInLOD="false" />
+																								<MoveParamsDecorator speed="$mn_speed" pathFindingParams="" doorClosingPolicy="Automatic">
+																									<Move stopWithinDistance="$mn_stopDist" stopDistanceVariation="0.000000" rayCasteFlee="false" successDistance="0.000000" changeNPCState="true" fastForwardIncludesMove="false" destinationSpecification="$positionVec3" destinationSpecification2="" destinationSpecification3="" speed="$mn_speed" additionalParams="" pathFindingParams="" staminaPolicy="" pathInfo="" />
+																								</MoveParamsDecorator>
+																							</Parallel>
+																						</Else>
+																					</IfElseCondition>
+																				</IfCondition>
+																			</Sequence>
+																		</While>
+																	</EntityContext>
+																</Then>
+																<Else canSkip="1">
+																	<MoveParamsDecorator speed="$mn_speed" pathFindingParams="" doorClosingPolicy="Automatic">
+																		<Move stopWithinDistance="$mn_stopDist" stopDistanceVariation="0.000000" rayCasteFlee="false" successDistance="0.000000" changeNPCState="true" fastForwardIncludesMove="false" destinationSpecification="$positionVec3" destinationSpecification2="" destinationSpecification3="" speed="$mn_speed" additionalParams="" pathFindingParams="" staminaPolicy="" pathInfo="" />
+																	</MoveParamsDecorator>
+																</Else>
+															</IfElseCondition>
 															<ExecuteLua code="if Moonshine and Moonshine.OrderEvent then Moonshine.OrderEvent(entity, data, &apos;arrived&apos;) end" />
 														</Sequence>
 														<Sequence>
