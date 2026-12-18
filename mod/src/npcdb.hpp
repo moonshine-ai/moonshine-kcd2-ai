@@ -1493,4 +1493,20 @@ struct QaNpc {
 std::vector<QaNpc> read_qa_npcs(const std::string& db_path,
                                 const std::vector<Persona>& personas);
 
+// Social metadata for deterministic partner dance evaluation (both Moonshine personas
+// and vanilla-named human civilians who use non-verbal Skald dance responses).
+struct DanceSoul {
+    std::string soul_name;
+    std::string gender;        // "male" or "female"
+    std::string social_class;  // "bathhouseMaid", "wench", "townsman", "nobleman", ...
+    std::string occupation;    // "bathmaid", "musician", "guard", "monk", ...
+    std::string age;           // "young", "adult", "middle-aged", "elderly", ""
+    std::string spouse_soul;   // husband/wife soul_name if married, else ""
+    bool silent_vanilla = false;  // true for vanilla-named civilian not in personas/VIPs
+};
+
+std::vector<DanceSoul> read_dance_souls(const std::string& db_path,
+                                        const Filter& filter,
+                                        const std::vector<Persona>& personas);
+
 }  // namespace kcd2

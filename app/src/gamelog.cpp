@@ -192,6 +192,9 @@ Event classify(std::string_view line) {
         event.approach.lead = field_from(line, " lead=");
         event.approach.mode = field_from(line, " mode=");
         event.approach.guard_location = field_from(line, " loc=");
+        event.approach.music = number_from(line, " music=") > 0.0;
+        event.approach.relationship = number_from(line, " rel=");
+        event.approach.faction_rep = number_from(line, " frep=");
         // And the same for every quest the soul is party to, "<id>:<n>,<id>:<n>", for a soul
         // on more than one; " have=" is looked for with its space so it is not this field.
         const std::string holding = field_from(line, " holding=");

@@ -266,7 +266,7 @@ private:
     // files are already in the inbox when the player presses (notes.md: the "..." flash).
     // offer() rewrites the same turn on the press, so a look at someone else cannot leave
     // the wrong list on disk.
-    void preview_opening_list(const Persona& persona);
+    void preview_opening_list(const Persona& persona, const Approach& approach);
     // The written greeting, beat by beat, to the voice to make ahead (Listener::on_prepare)
     // -- the words the mod will show if the press comes to the written line. At the look,
     // so it is made by the time the player presses; and as it is written on the press, for

@@ -297,7 +297,10 @@ local function soulComponent(e)
         e.dealt = { stamina = stamina, health = health, attacker = attackerId, suppress = suppress }
         if (health or stamina or 1) > 0 then e.alive = false end
     end
-    function soul:GetRelationship() return 0 end
+    function soul:GetRelationship()
+        if self.relationship ~= nil then return self.relationship end
+        return 0.5
+    end
     -- Buffs by guid, as the game keeps them: AddBuff returns an instance the caller may
     -- hand back to RemoveBuff; RemoveAllBuffsByGuid clears every instance of one.
     soul.buffs = {}
@@ -1411,6 +1414,11 @@ function Engine.reset()
     -- A carry's grace to the street watch and the yard's cut, which a case that ran a
     -- carry (/stage, fast_travel) leaves standing against the next case's clock.
     Moonshine.followGraceAt = nil
+    if Moonshine.CleanupAllMinstrels then Moonshine.CleanupAllMinstrels("harness reset") end
+    for _, v in ipairs(Moonshine.danceVenues or {}) do v.paidUntil = nil end
+    Moonshine.activeDance = nil
+    Moonshine.danceGranted = {}
+    Moonshine.danceGvarCache = {}
     if Moonshine.black then Moonshine.Black(false, "harness reset") end
     Engine.arrive()
 end

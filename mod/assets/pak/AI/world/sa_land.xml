@@ -1827,6 +1827,8 @@
 			<Variable name="mn_tags" type="_string" values="" isPersistent="0" form="single" />
 			<Variable name="mn_token" type="_int" values="0" isPersistent="0" form="single" />
 			<Variable name="mn_solo" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_release" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_cancelled" type="_bool" values="false" isPersistent="0" form="single" />
 		</Variables>
 		<Parameters>
 			<Variable name="keepTorch" type="_bool" values="false" isPersistent="0" form="single" requirementType="In" optional="1" />
@@ -1835,27 +1837,16 @@
 			<Behavior canSkip="1">
 				<Sequence>
 					<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderPull then Moonshine.PlayerOrderPull(entity, data) end" />
-					<IfElseCondition failOnCondition="false" condition="$mn_active" saveVersion="2">
+					<IfElseCondition failOnCondition="false" condition="$mn_release" saveVersion="2">
 						<Then canSkip="1">
-							<EntityContext context="speech_readyForSwitchDialog" target="">
-								<IfElseCondition failOnCondition="false" condition="$mn_solo" saveVersion="2">
-									<Then canSkip="1">
-										<Selector>
-											<Sequence>
-												<AnimationAction fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
-												<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
-											</Sequence>
-											<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;failed&apos;) end" />
-										</Selector>
-									</Then>
-									<Else canSkip="1">
-										<Selector>
-											<Sequence>
-												<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
-												<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
-											</Sequence>
-											<Sequence>
-												<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;fallback&apos;) end" />
+							<WaitAction />
+						</Then>
+						<Else canSkip="1">
+							<IfElseCondition failOnCondition="false" condition="$mn_active" saveVersion="2">
+								<Then canSkip="1">
+									<EntityContext context="speech_readyForSwitchDialog" target="">
+										<IfElseCondition failOnCondition="false" condition="$mn_solo" saveVersion="2">
+											<Then canSkip="1">
 												<Selector>
 													<Sequence>
 														<AnimationAction fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
@@ -1863,35 +1854,63 @@
 													</Sequence>
 													<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;failed&apos;) end" />
 												</Selector>
-											</Sequence>
-										</Selector>
-									</Else>
-								</IfElseCondition>
-							</EntityContext>
-						</Then>
-						<Else canSkip="1">
-							<Sequence>
-								<IfElseCondition failOnCondition="false" condition="$keepTorch" saveVersion="2">
-									<Then canSkip="1">
-										<IsTorchDrawn who="$this.id" saveVersion="2">
+											</Then>
+											<Else canSkip="1">
+												<Selector>
+													<Sequence>
+														<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="$mn_anchor" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+														<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
+													</Sequence>
+													<Sequence>
+														<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderCheckCancel then Moonshine.PlayerOrderCheckCancel(entity, data) end" />
+														<IfElseCondition failOnCondition="false" condition="$mn_cancelled" saveVersion="2">
+															<Then canSkip="1">
+																<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
+															</Then>
+															<Else canSkip="1">
+																<Sequence>
+																	<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;fallback&apos;) end" />
+																	<Selector>
+																		<Sequence>
+																			<AnimationAction fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+																			<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
+																		</Sequence>
+																		<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;failed&apos;) end" />
+																	</Selector>
+																</Sequence>
+															</Else>
+														</IfElseCondition>
+													</Sequence>
+												</Selector>
+											</Else>
+										</IfElseCondition>
+									</EntityContext>
+								</Then>
+								<Else canSkip="1">
+									<Sequence>
+										<IfElseCondition failOnCondition="false" condition="$keepTorch" saveVersion="2">
 											<Then canSkip="1">
-												<Expression expressions="$anyDecoratorPreset = &apos;crime_keepStateAndLeftHand&apos;" />
+												<IsTorchDrawn who="$this.id" saveVersion="2">
+													<Then canSkip="1">
+														<Expression expressions="$anyDecoratorPreset = &apos;crime_keepStateAndLeftHand&apos;" />
+													</Then>
+													<Else canSkip="1">
+														<Expression expressions="$anyDecoratorPreset = &apos;crime_keepState&apos;" />
+													</Else>
+												</IsTorchDrawn>
 											</Then>
 											<Else canSkip="1">
 												<Expression expressions="$anyDecoratorPreset = &apos;crime_keepState&apos;" />
 											</Else>
-										</IsTorchDrawn>
-									</Then>
-									<Else canSkip="1">
-										<Expression expressions="$anyDecoratorPreset = &apos;crime_keepState&apos;" />
-									</Else>
-								</IfElseCondition>
-								<AnyDecorator preset="crime_keepStance" enabled="true">
-									<AnyDecorator preset="$anyDecoratorPreset" enabled="true">
-										<WaitAction />
-									</AnyDecorator>
-								</AnyDecorator>
-							</Sequence>
+										</IfElseCondition>
+										<AnyDecorator preset="crime_keepStance" enabled="true">
+											<AnyDecorator preset="$anyDecoratorPreset" enabled="true">
+												<WaitAction />
+											</AnyDecorator>
+										</AnyDecorator>
+									</Sequence>
+								</Else>
+							</IfElseCondition>
 						</Else>
 					</IfElseCondition>
 				</Sequence>

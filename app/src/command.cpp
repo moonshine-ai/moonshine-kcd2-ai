@@ -1,4 +1,5 @@
 #include "command.h"
+#include "dance.h"
 #include "../../mod/src/settlement_boundaries.hpp"
 
 #include <sqlite3.h>
@@ -511,6 +512,7 @@ ExtractedCommand parse_extracted_command(std::string_view raw) {
         if (rest.rfind("locate_npc", 0) == 0) out.action = CommandAction::LocateNpc;
         else if (rest.rfind("follow_npc", 0) == 0) out.action = CommandAction::FollowNpc;
         else if (rest.rfind("travel_to", 0) == 0) out.action = CommandAction::TravelTo;
+        else if (rest.rfind("dance", 0) == 0) out.action = CommandAction::Dance;
         if (out.action != CommandAction::None) {
             const std::size_t tm = rest.find("target_mention:");
             if (tm != std::string::npos) {
@@ -531,6 +533,12 @@ ExtractedCommand parse_extracted_command(std::string_view raw) {
         return out;
     }
 
+    if (text == "DANCE" || text == "DANCE_WITH_NPC") {
+        out.action = CommandAction::Dance;
+        out.target_mention = "me";
+        return out;
+    }
+
     // Compact GBNF syntax: `LOCATE: Margaret` | `FOLLOW: Father Ernest` | `TRAVEL: Trosky Castle`
     const std::size_t colon = text.find(':');
     if (colon == std::string::npos) return out;
@@ -544,6 +552,7 @@ ExtractedCommand parse_extracted_command(std::string_view raw) {
     if (verb == "LOCATE" || verb == "LOCATE_NPC") out.action = CommandAction::LocateNpc;
     else if (verb == "FOLLOW" || verb == "FOLLOW_NPC") out.action = CommandAction::FollowNpc;
     else if (verb == "TRAVEL" || verb == "TRAVEL_TO") out.action = CommandAction::TravelTo;
+    else if (verb == "DANCE" || verb == "DANCE_WITH_NPC") out.action = CommandAction::Dance;
     if (out.action != CommandAction::None) {
         out.target_mention = span;
         out.is_pronoun = is_pronoun_mention(span);
@@ -2576,6 +2585,15 @@ CommandOutcome CommandDirector::link(std::string_view speaker_soul,
     const std::string q_det = strip_determiners(mention);
     const std::string q_norm = command_normalize(mention);
 
+    if (extracted.action == CommandAction::Dance) {
+        out.status = CommandStatus::ResolvedSoul;
+        out.soul_name = std::string(speaker_soul);
+        out.display_name = std::string(speaker_name);
+        out.confidence = 1.0;
+        out.note = "dance -> speaker (" + out.soul_name + ")";
+        return out;
+    }
+
     // 1. Travel destination linking
     if (extracted.action == CommandAction::TravelTo) {
         const std::string q_phon = phonetic_phrase(q_det);
@@ -3002,7 +3020,15 @@ CommandOutcome CommandDirector::resolve(
     const std::function<std::string(std::string_view)>& retranscribe_fn,
     std::string_view guard_location,
     const GuardPresence* guard_presence) {
-    if (said.empty() || !extractor_) return {};
+    if (said.empty()) return {};
+    if (asks_to_dance(said)) {
+        ExtractedCommand ext;
+        ext.action = CommandAction::Dance;
+        ext.target_mention = "me";
+        return link(speaker_soul, speaker_name, ext, history, record, kb_gate, guard_location,
+                    guard_presence);
+    }
+    if (!extractor_) return {};
 
     // Stage 1: Fast EmbeddingGemma-300M 768-d linear intent gate
     if (embedder_ && gate_.loaded()) {

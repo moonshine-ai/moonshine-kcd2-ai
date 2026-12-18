@@ -272,15 +272,20 @@ fi
 # MOONSHINE_MOUTH_SHAPES=1 being what sends the shapes: the game's own clips are the mouth
 # by default, and an image override shipped for nothing is a game patch waiting to be
 # masked.
-echo "=== mouth clips in the animation image ==="
+echo "=== animation overrides (couple dance + optional mouth shapes) ==="
 mouth=Data/moonshine_mouth.pak
 rm -f "$out/$mouth"
-if [[ "${MOONSHINE_MOUTH_SHAPES:-0}" == "1" ]]; then
-    [[ -n "$game" ]] || { echo "MOONSHINE_MOUTH_SHAPES=1 needs --game" >&2; exit 1; }
-    python3 scripts/build_mouthpak.py --clips "$assets/Animations/humans/facials/moonshine" \
-        --game "$game" --out "$out/$mouth"
+if [[ -n "$game" ]]; then
+    mouth_args=(--couple-dance --game "$game" --out "$out/$mouth")
+    if [[ "${MOONSHINE_MOUTH_SHAPES:-0}" == "1" ]]; then
+        mouth_args+=(--clips "$assets/Animations/humans/facials/moonshine")
+    fi
+    python3 scripts/build_mouthpak.py "${mouth_args[@]}"
+elif [[ "${MOONSHINE_MOUTH_SHAPES:-0}" == "1" ]]; then
+    echo "MOONSHINE_MOUTH_SHAPES=1 needs --game" >&2
+    exit 1
 else
-    echo "  not built: the game's own clips are the mouth (MOONSHINE_MOUTH_SHAPES=1 for the shapes)"
+    echo "  skipped: no --game; male couple-dance retargeting runs against the target install"
 fi
 if [[ -n "$audio_dir" ]]; then
     echo "=== baking native voice pak ==="

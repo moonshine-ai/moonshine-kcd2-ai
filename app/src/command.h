@@ -43,6 +43,7 @@ enum class CommandAction {
     LocateNpc,
     FollowNpc,
     TravelTo,
+    Dance,
 };
 
 enum class CommandStatus {

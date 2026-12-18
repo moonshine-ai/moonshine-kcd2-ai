@@ -332,6 +332,8 @@ int main(int argc, char** argv) {
             o.dialogue ? kcd2::read_story_souls(o.db, filter) : std::vector<std::string>{};
         std::vector<kcd2::QaNpc> qa_npcs =
             o.dialogue ? kcd2::read_qa_npcs(o.db, personas) : std::vector<kcd2::QaNpc>{};
+        std::vector<kcd2::DanceSoul> dance_souls =
+            o.dialogue ? kcd2::read_dance_souls(o.db, filter, personas) : std::vector<kcd2::DanceSoul>{};
 
         // Two souls sharing a soul_name would mean two rules fighting over one
         // <hasName> selector, so refuse rather than ship an ambiguous mod.
@@ -400,7 +402,7 @@ int main(int argc, char** argv) {
             guard_souls = kcd2::read_guard_souls(o.db, filter, quests);
             const bool with_guards = !guard_souls.empty();
             std::string roles = kcd2::emit_storm_roles(o.modid, personas, only, o.dialogue_role,
-                                                       quests, &talkable, guard_souls);
+                                                       quests, &talkable, guard_souls, dance_souls);
             if (talkable == 0) {
                 throw std::runtime_error("--dialogue-souls matched none of the renamed souls");
             }
@@ -420,16 +422,21 @@ int main(int argc, char** argv) {
             // The dialogue, the same words in every Level: a Level's graph is awake on its
             // own level only (emit.hpp kLevels), so each needs its own instance for a
             // Talk pressed there to find. Every quest's ports are on every copy -- the
-            // copies are one definition written three times -- and the edges from them
-            // are wired in the Level whose quests they are.
+            // Each Level gets only the QA NPCs belonging to that level (preserving each NPC's
+            // stable q.id for gvar('moonshine_names_qa_npc')), avoiding 3x duplication of the
+            // 80 MB talk.xml graph across kutnohorsko, trosecko, and klaster.
             const std::vector<kcd2::QuestBeat> all_beats = kcd2::quest_beats(quests);
             beats = all_beats.size();
-            const std::string dialogue =
-                kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role, o.beat_seconds, all_beats, qa_npcs);
             for (auto& row : kcd2::qa_localization(o.modid, qa_npcs)) {
                 loc_extras.push_back(std::move(row));
             }
             for (auto& row : kcd2::stick_self_localization(o.modid)) {
+                loc_extras.push_back(std::move(row));
+            }
+            for (auto& row : kcd2::dance_music_localization(o.modid)) {
+                loc_extras.push_back(std::move(row));
+            }
+            for (auto& row : kcd2::dance_localization(o.modid)) {
                 loc_extras.push_back(std::move(row));
             }
             const std::string guard_dialogue =
@@ -443,7 +450,29 @@ int main(int argc, char** argv) {
                 data_pak.add("Quests/" + o.modid + "/" + level + ".xml",
                              kcd2::emit_quest_level(o.modid, level, dialogue_name, personas, quests,
                                                     locate_souls, with_guards, qa_npcs));
-                data_pak.add(level_dir + dialogue_name + ".xml", dialogue);
+                // Base talk.xml holds only Tier 2 freeform + story quest beats (~150 KB).
+                data_pak.add(level_dir + dialogue_name + ".xml",
+                             kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role,
+                                                 o.beat_seconds, all_beats, {}, false));
+                // Shard this level's QA NPCs across sibling talk_qa_0..N-1 FaderDialogs so
+                // KCD2 hydrates 16 small ~3.8 MB dialogs instead of one monolithic 80 MB DOM.
+                const std::size_t qa_shards = kcd2::qa_dialogue_shard_count(qa_npcs, level);
+                if (qa_shards > 0) {
+                    std::vector<std::vector<kcd2::QaNpc>> buckets(qa_shards);
+                    for (const kcd2::QaNpc& q : qa_npcs) {
+                        if (q.level.empty() || q.level == level) {
+                            const std::size_t b = static_cast<std::size_t>(q.id > 0 ? q.id : 0) % qa_shards;
+                            buckets[b].push_back(q);
+                        }
+                    }
+                    const std::vector<kcd2::QuestBeat> no_beats;
+                    for (std::size_t sh = 0; sh < qa_shards; ++sh) {
+                        const std::string sh_node = kcd2::qa_dialogue_shard_node(sh);
+                        data_pak.add(level_dir + sh_node + ".xml",
+                                     kcd2::emit_dialogue(o.modid, sh_node, o.dialogue_role,
+                                                         o.beat_seconds, no_beats, buckets[sh], true));
+                    }
+                }
                 if (with_guards) {
                     data_pak.add(level_dir + kcd2::guard_dialogue_node() + ".xml", guard_dialogue);
                 }
@@ -455,6 +484,11 @@ int main(int argc, char** argv) {
                 }
                 data_pak.add(level_dir + kcd2::stick_self_node() + ".xml",
                              kcd2::emit_stick_self_dialogue(o.modid, level));
+                data_pak.add(level_dir + kcd2::dance_music_node() + ".xml",
+                             kcd2::emit_dance_music_dialogue(o.modid, level));
+                for (auto& df : kcd2::emit_dance_dialogues_for_level(o.modid, level)) {
+                    data_pak.add(level_dir + df.first, df.second);
+                }
                 if (std::string_view(level) == "kutnohorsko") {
                     for (std::size_t si = 0; si < kcd2::kKuttenbergStallHails.size(); ++si) {
                         const auto& st = kcd2::kKuttenbergStallHails[si];
@@ -694,7 +728,7 @@ int main(int argc, char** argv) {
                      kcd2::emit_conversation_lua(o.modid, personas, o.dialogue_role,
                                                  o.dialogue_metarole, o.leave_hint, o.screen,
                                                  inboxes, quests, locate_souls, guard_souls,
-                                                 story_souls, qa_npcs));
+                                                 story_souls, qa_npcs, dance_souls));
         data_pak.write(o.out + "/Data/" + o.modid + ".pak");
 
         kcd2::Pak loc_pak;

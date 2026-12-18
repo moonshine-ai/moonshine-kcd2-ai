@@ -24,6 +24,15 @@
 
 namespace moonshine {
 
+struct DanceProfile {
+    std::string gender;
+    std::string social_class;
+    std::string occupation;
+    std::string age;
+    std::string spouse_soul;
+    std::string spouse_name;
+};
+
 struct Persona {
     // For the subtitle and the log. Deliberately not used to build the prefix,
     // because a name placed before the world text would break the sharing.
@@ -95,6 +104,7 @@ struct Persona {
     // kApproachedAgain). Last, after everything the tests and main.cpp build a Persona
     // from by position.
     bool met = false;
+    DanceProfile dance;
 };
 
 // How a voiced NPC is to speak. True of every soul in the game, so it belongs in the

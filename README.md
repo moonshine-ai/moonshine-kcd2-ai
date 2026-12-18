@@ -793,6 +793,10 @@ Not here: the generators, the probes, the design journal and the benchmarks, whi
 in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
 `behaviors.md` or `quest-design/` refer to that journal.
 
+## Acknowledgements & Music Credits
+
+- **"Saltarello"** and **"Estampie"** performed by **Fleurdelis Ensemble (Milosz Sienkiewicz)**, licensed via [Shockwave-Sound](https://www.shockwave-sound.com/).
+
 ## Licence
 
 MIT (`LICENSE`). Third-party software and model weights come under their own licences,

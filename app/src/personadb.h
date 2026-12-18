@@ -53,6 +53,8 @@ struct Kin {
     // The other party's generated name, not their soul id. Someone who was never
     // given a name is left out rather than named by id.
     std::string name;
+    // Optional soul_name of the related NPC (e.g. husband/wife for nearby-spouse checks).
+    std::string soul;
 };
 
 // What is on file about one soul.
@@ -78,6 +80,7 @@ struct Soul {
     // or empty. With the gender, it picks which of the catalogue's voices the soul has
     // (voice.h, voice_for).
     std::string age;
+    std::string spouse_soul;
 
     // A written background, when one has been generated for this soul. Only some
     // have: there are thousands of named souls and writing a bio costs a model call

@@ -2350,4 +2350,148 @@ std::vector<QaNpc> read_qa_npcs(const std::string& db_path,
     return out;
 }
 
+std::vector<DanceSoul> read_dance_souls(const std::string& db_path,
+                                        const Filter& filter,
+                                        const std::vector<Persona>& personas) {
+    sqlite3* raw_db = nullptr;
+    if (sqlite3_open_v2(db_path.c_str(), &raw_db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) {
+        DbHandle doomed(raw_db, &sqlite3_close);
+        throw std::runtime_error("cannot open " + db_path + ": " +
+                                 (raw_db ? sqlite3_errmsg(raw_db) : "out of memory"));
+    }
+    DbHandle db_holder(raw_db, &sqlite3_close);
+    sqlite3* db = db_holder.get();
+
+    auto col_exists = [&](const char* tbl, const char* col) {
+        return sqlite3_table_column_metadata(db, nullptr, tbl, col, nullptr, nullptr, nullptr,
+                                             nullptr, nullptr) == SQLITE_OK;
+    };
+    if (!col_exists("npc", "soul_name")) return {};
+
+    std::set<std::string> persona_souls;
+    for (const auto& p : personas) persona_souls.insert(p.soul_name);
+
+    static const std::set<std::string> kVipDanceSouls = {
+        "ttro_katerina",
+        "tkop_ptacek",
+        "kkut_rozaRuthard",
+        "tneb_klara",
+        "tsem_woman_2",
+        "tsla_woman_2",
+    };
+    static const std::set<std::string> kHostileClasses = {
+        "bandit",       "banditLeader", "cuman",    "cumanLeader", "renegade",
+        "ruffian",      "prisoner",     "player",   "animal-tamed","animal-wild",
+        "dogCompanion", "dog_aggressive", "dog_home", "wolf",
+    };
+
+    std::map<std::string, std::string> spouses;
+    if (col_exists("npc_relationship", "soul_name") &&
+        col_exists("npc_relationship", "other_soul_name") &&
+        col_exists("npc_relationship", "relationship")) {
+        const char* rsql =
+            "SELECT soul_name, other_soul_name FROM npc_relationship "
+            "WHERE relationship IN ('husband', 'wife') AND other_soul_name <> '' "
+            "ORDER BY soul_name, other_soul_name";
+        sqlite3_stmt* rst = nullptr;
+        if (sqlite3_prepare_v2(db, rsql, -1, &rst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(rst) == SQLITE_ROW) {
+                const unsigned char* s0 = sqlite3_column_text(rst, 0);
+                const unsigned char* s1 = sqlite3_column_text(rst, 1);
+                if (s0 && s1) {
+                    spouses.emplace(reinterpret_cast<const char*>(s0),
+                                    reinterpret_cast<const char*>(s1));
+                }
+            }
+            sqlite3_finalize(rst);
+        }
+    }
+
+    const bool has_kind = col_exists("npc", "kind");
+    const bool has_named = col_exists("npc", "is_named");
+    const bool has_class = col_exists("npc", "social_class");
+    const bool has_occ = col_exists("npc", "occupation");
+    const bool has_gender = col_exists("npc", "gender");
+    const bool has_skald = col_exists("npc", "skald_character_name") &&
+                           col_exists("skald_character", "skald_character_name") &&
+                           col_exists("skald_character", "age_label");
+
+    std::string sql = "SELECT n.soul_name, ";
+    sql += has_gender ? "COALESCE(n.gender, ''), " : "'', ";
+    sql += has_class ? "COALESCE(n.social_class, ''), " : "'', ";
+    sql += has_occ ? "COALESCE(n.occupation, ''), " : "'', ";
+    sql += has_skald ? "COALESCE(sc.age_label, ''), " : "'', ";
+    sql += has_named ? "COALESCE(n.is_named, 0) " : "0 ";
+    sql += "FROM npc n ";
+    if (has_skald) {
+        sql += "LEFT JOIN skald_character sc ON sc.skald_character_name = n.skald_character_name ";
+    }
+    std::string where_prefix = "WHERE ";
+    if (has_kind) {
+        sql += "WHERE COALESCE(n.kind, 'human') = 'human' ";
+        where_prefix = "AND ";
+    }
+    std::vector<std::string> bound;
+    if (!filter.settlements.empty() && col_exists("npc", "settlement")) {
+        sql += where_prefix + "n.settlement IN (" + placeholders(filter.settlements.size()) + ") ";
+        where_prefix = "AND ";
+        bound.insert(bound.end(), filter.settlements.begin(), filter.settlements.end());
+    }
+    if (!filter.souls.empty()) {
+        sql += where_prefix + "n.soul_name IN (" + placeholders(filter.souls.size()) + ") ";
+        where_prefix = "AND ";
+        bound.insert(bound.end(), filter.souls.begin(), filter.souls.end());
+    }
+    sql += "ORDER BY n.soul_name";
+
+    sqlite3_stmt* raw_stmt = nullptr;
+    if (sqlite3_prepare_v2(db, sql.c_str(), -1, &raw_stmt, nullptr) != SQLITE_OK) {
+        return {};
+    }
+    StmtHandle stmt(raw_stmt, &sqlite3_finalize);
+    for (std::size_t i = 0; i < bound.size(); ++i) {
+        sqlite3_bind_text(stmt.get(), static_cast<int>(i + 1), bound[i].c_str(), -1,
+                          SQLITE_TRANSIENT);
+    }
+
+    auto text = [&](int col) {
+        const unsigned char* p = sqlite3_column_text(stmt.get(), col);
+        return p ? std::string(reinterpret_cast<const char*>(p)) : std::string();
+    };
+
+    std::vector<DanceSoul> out;
+    while (sqlite3_step(stmt.get()) == SQLITE_ROW) {
+        const std::string soul = text(0);
+        if (soul.empty()) continue;
+        if (soul == "kkut_henry" || soul.rfind("cutscene_", 0) == 0 ||
+            soul.find("Murdered") != std::string::npos || soul.find("_naked") != std::string::npos) {
+            continue;
+        }
+        const std::string gender = text(1);
+        const std::string sclass = text(2);
+        const std::string occ = text(3);
+        const std::string age = text(4);
+        const bool is_named = sqlite3_column_int(stmt.get(), 5) != 0;
+
+        if (!sclass.empty() && sclass.rfind("horse_", 0) == 0) continue;
+        if (kHostileClasses.count(sclass) != 0) continue;
+
+        const bool in_persona = persona_souls.count(soul) != 0;
+        const bool is_vip = kVipDanceSouls.count(soul) != 0;
+        if (!in_persona && !is_named && !is_vip) continue;
+
+        DanceSoul ds;
+        ds.soul_name = soul;
+        ds.gender = gender;
+        ds.social_class = sclass;
+        ds.occupation = occ;
+        ds.age = (age == "unspecified") ? "" : age;
+        auto sit = spouses.find(soul);
+        if (sit != spouses.end()) ds.spouse_soul = sit->second;
+        ds.silent_vanilla = (!in_persona && !is_vip && is_named);
+        out.push_back(std::move(ds));
+    }
+    return out;
+}
+
 }  // namespace kcd2

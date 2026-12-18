@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "command.h"
+#include "dance.h"
 #include "fake_game.h"
 #include "session.h"
 #include "stub_llm.h"
@@ -748,5 +749,84 @@ TEST_CASE("Co-patrons at Havel's Tavern: Christina Alder knows Paul Schmidt on W
     CHECK(game.whole(3).find("0,1440,3094.0,875.0,60.4") == std::string::npos);
     CHECK(game.whole(3).find("0,1440,3093.0,872.0,60.4") != std::string::npos);
 }
+
+TEST_CASE("Dance: asks_to_dance, soul_hash_mod10, and deterministic partner evaluation") {
+    // Invitation phrases match; third-person/whereabouts/negation questions do not.
+    CHECK(asks_to_dance("Care to dance?"));
+    CHECK(asks_to_dance("Would you like to dance with me?"));
+    CHECK(asks_to_dance("Shall we dance?"));
+    CHECK(asks_to_dance("Come on, let's dance!"));
+    CHECK(asks_to_dance("May I have this dance?"));
+    CHECK_FALSE(asks_to_dance("Where was the wedding dance?"));
+    CHECK_FALSE(asks_to_dance("Who did Katherine dance with?"));
+    CHECK_FALSE(asks_to_dance("I don't want to dance right now."));
+    CHECK_FALSE(asks_to_dance("Tell me about the tavern."));
+
+    // Compact command parser also recognizes DANCE
+    const ExtractedCommand ext = parse_extracted_command("DANCE: me");
+    CHECK(ext.action == CommandAction::Dance);
+
+    // Bit-exact polynomial hash check (`("abc"): (0*131+97)%1000003 -> 97*131+98=12805 -> 12805*131+99=1677554%1000003=677551 -> %10 == 1`)
+    CHECK(soul_hash_mod10("abc") == 1);
+
+    Persona maid{"Betty", "You are Betty, a bathmaid.", "Evening, handsome."};
+    maid.dance = {"female", "bathhousemaid", "bathmaid", "young", "", ""};
+    Approach app;
+    app.music = true;
+    app.charisma = 0.30;
+    app.dirt = 0.20;
+    app.blood = 0.0;
+    SoulRecord rec;
+    GuardPresence gp;
+
+    const DanceVerdict ok_maid = evaluate_dance_request("kkut_maid_1", maid, app, "", rec, gp);
+    CHECK(ok_maid.accepted);
+    CHECK(ok_maid.reason_code == "ok");
+
+    // Without music, refuses cleanly
+    Approach quiet = app;
+    quiet.music = false;
+    CHECK(evaluate_dance_request("kkut_maid_1", maid, quiet, "", rec, gp).reason_code == "no_music");
+
+    // Drawn weapon or heavy blood refuses
+    Approach bloody = app;
+    bloody.blood = 0.45;
+    CHECK(evaluate_dance_request("kkut_maid_1", maid, bloody, "", rec, gp).reason_code == "bloody");
+
+    // Married burgher with spouse in live nearby scan names the spouse in refusal direction
+    Persona wife{"Christina Alder", "You are Christina Alder.", "Good evening."};
+    wife.dance = {"female", "townsman", "carpenter's wife", "adult", "kkut_man_88", "Jacob Alder"};
+    Approach fine = app;
+    fine.charisma = 0.65;
+    rec.met = 3;
+    gp.nearby_souls["kkut_man_88"] = {3093.0, 872.0, 60.4};
+    const DanceVerdict sp_near = evaluate_dance_request("kkut_woman_22", wife, fine, "", rec, gp);
+    CHECK_FALSE(sp_near.accepted);
+    CHECK(sp_near.reason_code == "spouse_nearby");
+    CHECK(sp_near.direction.find("Jacob Alder") != std::string::npos);
+
+    // Same-sex male two-path rule: sober non-cohort declines, tipsy friendly comrade accepts, 10% cohort accepts sober
+    std::string non_cohort, cohort;
+    for (int i = 1; i <= 200; ++i) {
+        const std::string s = "kkut_test_man_" + std::to_string(i);
+        if (soul_hash_mod10(s) == 0 && cohort.empty()) cohort = s;
+        if (soul_hash_mod10(s) != 0 && non_cohort.empty()) non_cohort = s;
+    }
+    Persona carp{"Martin", "You are Martin, a carpenter.", "Aye?"};
+    carp.dance = {"male", "villager", "carpenter", "adult", "", ""};
+    SoulRecord stranger_rec;
+    CHECK(evaluate_dance_request(non_cohort, carp, fine, "", stranger_rec, {}).reason_code == "male_decline");
+
+    Approach tipsy = fine;
+    tipsy.drink = 0.30;
+    const DanceVerdict comrade_v = evaluate_dance_request(non_cohort, carp, tipsy, "", rec, {});
+    CHECK(comrade_v.accepted);
+    CHECK(comrade_v.reason_code == "comrade");
+
+    const DanceVerdict cohort_v = evaluate_dance_request(cohort, carp, fine, "", stranger_rec, {});
+    CHECK(cohort_v.accepted);
+    CHECK(cohort_v.reason_code == "ok");
+}
+
 
 

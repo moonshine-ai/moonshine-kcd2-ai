@@ -201,6 +201,7 @@ add_library(moonshine_core STATIC
     src/scripted.cpp
     src/knowledge.cpp
     src/command.cpp
+    src/dance.cpp
     src/console.cpp
     src/lipsync.cpp
     src/word_align.cpp

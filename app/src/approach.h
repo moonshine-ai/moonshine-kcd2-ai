@@ -110,6 +110,12 @@ struct Approach {
     // find someone?" on a guard.
     std::string mode;
     std::string guard_location;
+
+    // Contextual party/tavern music and native KCD2 soul relationship / faction reputation
+    // (`music=1`, `rel=0..1`, `frep=0..1` on `BRIDGE begin` / `BRIDGE look`).
+    bool music = false;
+    double relationship = kUnread;
+    double faction_rep = kUnread;
 };
 
 // Which part of the day an hour falls in, in the game's own words. Empty when unread.

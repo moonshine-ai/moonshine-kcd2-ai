@@ -8764,7 +8764,9 @@ case("Stall hails: 53 Kuttenberg stall holders x 4 variations, rotation, and sin
     end
     check(allFour, "every stall holder has 4 lines and 4 tokens")
 
-    -- Place two stall holders and a quest giver right next to Henry.
+    -- Place two stall holders and a quest giver right next to Henry during daytime market hours.
+    local savedHour = E.hour
+    E.hour = 12.0
     local savedAgain = M.stallHailAgain
     M.stallHailAgain = 22
     local s1 = M.stallHails[1]
@@ -8801,12 +8803,16 @@ case("Stall hails: 53 Kuttenberg stall holders x 4 variations, rotation, and sin
     end
     check(E.count("BRIDGE stall hail " .. s2.soul, mark) == 1, "second stall holder hails once prior hail clears")
 
-    -- After s1's per-NPC cooldown and lock expire, s1 hails with a DIFFERENT variation.
+    -- After Henry walks away (>20m) and returns past s1's cooldown, s1 hails with a DIFFERENT variation.
     E.advance(12000)
+    player:SetWorldPos({ x = 130, y = 100, z = 0 })
     M.WatchStallHail(player:GetWorldPos())
-    check(E.count("BRIDGE stall hail " .. s1.soul, mark) >= 2, "first stall holder hails again after cooldown")
+    player:SetWorldPos({ x = 101, y = 100, z = 0 })
+    M.WatchStallHail(player:GetWorldPos())
+    check(E.count("BRIDGE stall hail " .. s1.soul, mark) >= 2, "first stall holder hails again after walking away and cooldown")
     check(M.stallHailed[s1.soul].last ~= firstIdx, "variation rotates without immediate repeat")
     M.stallHailAgain = savedAgain
+    E.hour = savedHour
 end)
 
 case("Tier 1 -> Tier 2 freeform handoff: QA NPC opens Tier 1 even with app alive, hands off via QaEnterFreeform, and returns via (Go back)", function(E, M, check)
@@ -8902,6 +8908,206 @@ case("VoiceScripted suppresses BRIDGE voice for baked quest hails (no double aud
     M.WatchHail(qid, q, player:GetWorldPos())
     check(E.count("BRIDGE quest " .. qid .. " hail", mark) == 1, "quest hail fired")
     check(E.count("BRIDGE voice", mark) == 0, "baked quest hail emitted zero BRIDGE voice (no double audio)")
+end)
+
+-- -------------------------------------------------------------------- Minstrels & Couple Dancing
+
+case("Minstrels: evening automatic hours, quiet-hour 2-groschen paid tunes, and outdoor rain pause", function(E, M, check)
+    E.arrive()
+    -- Adam's Bathhouse indoor venue (`adams_bath` at 2891.0, 769.5, z=61.60, indoors=true)
+    player:SetWorldPos({ x = 2891.0, y = 769.5, z = 61.60 })
+    E.hour = 19.5
+    E.rain = 0.0
+    M.UpdateMinstrels(player:GetWorldPos())
+    local st = M.minstrels["adams_bath"]
+    check(st ~= nil and st.playing == true, "minstrel spawned and playing during evening hours (19:30)")
+    check(M.MusicActiveAt(player) == true, "MusicActiveAt is true near active evening minstrel")
+
+    -- Quiet afternoon hour (14:00): minstrel rests idle, music off until paid 2 groschen (20 decigroschen)
+    E.hour = 14.0
+    M.UpdateMinstrels(player:GetWorldPos())
+    check(st.playing == false, "minstrel stops automatic playing during quiet afternoon hours")
+    check(M.MusicActiveAt(player) == false, "MusicActiveAt is false while minstrel is idle")
+
+    local minstrelEnt = E.entities[st.entName]
+    check(minstrelEnt ~= nil, "minstrel entity present in world")
+    M.UpdateDanceSkaldState(minstrelEnt, player)
+    check(E.gvar(M.minstrelStateVar) == 1, "minstrel Skald global offers 2-groschen tune when player has coin")
+
+    local beforeMoney = player.inventory:GetCountOfClass(E.moneyClass)
+    M.MinstrelPayTune()
+    E.advance(600)
+    local afterMoney = player.inventory:GetCountOfClass(E.moneyClass)
+    check(beforeMoney - afterMoney == 20, "MinstrelPayTune deducts 2 groschen (20 decigroschen)")
+    check(st.playing == true and M.MusicActiveAt(player) == true, "paid minstrel strikes up lively music immediately")
+
+    -- Emperor Charles Tavern indoor taproom (`emperor_charles` exact minstrel spot at 3092.26, 876.55, z=60.39)
+    M.CleanupAllMinstrels()
+    player:SetWorldPos({ x = 3095.24, y = 875.93, z = 60.39 })
+    E.hour = 20.5
+    E.rain = 0.6 -- indoor tavern minstrel keeps playing even during heavy rain outside
+    M.UpdateMinstrels(player:GetWorldPos())
+    local empSt = M.minstrels["emperor_charles"]
+    check(empSt ~= nil and empSt.playing == true and M.MusicActiveAt(player) == true,
+        "Emperor Charles Tavern minstrel spawns and plays inside ground-floor taproom")
+    check(math.abs(empSt.mx - 3091.59) < 0.01 and math.abs(empSt.my - 868.01) < 0.01,
+        "Emperor Charles Tavern minstrel uses exact debug-ray coordinate without radial offset")
+
+    -- Outdoor venue (`bylany_inn` at 1756.5, 1082.0, z=98.90, indoors=false) stays absent/silent in rain >= 0.25
+    M.CleanupAllMinstrels()
+    player:SetWorldPos({ x = 1756.5, y = 1082.0, z = 98.90 })
+    E.hour = 19.5
+    E.rain = 0.5
+    M.UpdateMinstrels(player:GetWorldPos())
+    check(M.minstrels["bylany_inn"] == nil and M.MusicActiveAt(player) == false, "outdoor minstrel does not play in rain >= 0.25")
+end)
+
+case("Couple dancing: CanNpcDance social classes, hygiene, nearby spouse, two-path male rule, and CanVipDance", function(E, M, check)
+    E.arrive()
+    player:SetWorldPos({ x = 2908.0, y = 2914.0, z = 106.40 })
+    E.hour = 20.0
+    E.rain = 0.0
+    M.UpdateMinstrels(player:GetWorldPos())
+    check(M.MusicActiveAt(player) == true, "tavern music active")
+
+    -- 1. Bathmaid accepts ordinary Henry, refuses bloody or armed Henry
+    M.danceSouls["test_maid"] = { g = "female", c = "bathhousemaid", o = "bathmaid", a = "young", sp = "" }
+    local maid = E.soul("test_maid", { class = "NPC_Female", pos = { x = 2908.5, y = 2914.5, z = 106.40 } })
+    player.soul.stats.rch = 0.25
+    player.soul.stats.drt = 0.20
+    player.soul.stats.bld = 0.0
+    local st, why = M.CanNpcDance("test_maid", maid, player)
+    check(st == 1 and why == "ok", "bathmaid accepts ordinary clean Henry")
+
+    player.drawn = true
+    st, why = M.CanNpcDance("test_maid", maid, player)
+    check(st == 2 and why == "armed", "bathmaid refuses armed Henry")
+    player.drawn = false
+
+    player.soul.stats.bld = 0.45
+    st, why = M.CanNpcDance("test_maid", maid, player)
+    check(st == 2 and why == "bloody", "bathmaid refuses bloody Henry")
+    player.soul.stats.bld = 0.0
+
+    -- 2. Noblewoman refuses low-charisma Henry, accepts high-charisma friendly Henry
+    M.danceSouls["test_noble_f"] = { g = "female", c = "nobleman", o = "noblewoman", a = "adult", sp = "" }
+    local noble = E.soul("test_noble_f", { class = "NPC_Female", pos = { x = 2909.0, y = 2914.0, z = 106.40 } })
+    player.soul.stats.rch = 0.40
+    st, why = M.CanNpcDance("test_noble_f", noble, player)
+    check(st == 2 and why == "low_station", "noblewoman declines ordinary-dressed Henry")
+    player.soul.stats.rch = 0.78
+    noble.soul.relationship = 0.70
+    st, why = M.CanNpcDance("test_noble_f", noble, player)
+    check(st == 1 and why == "ok", "noblewoman accepts well-dressed friendly Henry")
+
+    -- 3. Married burgher refuses when husband is within 35 m
+    M.danceSouls["test_wife"] = { g = "female", c = "townsman", o = "burgher", a = "adult", sp = "test_husband" }
+    local wife = E.soul("test_wife", { class = "NPC_Female", pos = { x = 2908.0, y = 2915.0, z = 106.40 } })
+    local husb = E.soul("test_husband", { class = "NPC", pos = { x = 2912.0, y = 2915.0, z = 106.40 } })
+    M.state.souls["test_wife"] = { met = 3 }
+    st, why = M.CanNpcDance("test_wife", wife, player)
+    check(st == 2 and why == "spouse_nearby", "married NPC refuses when spouse is within 35 m")
+    husb:SetWorldPos({ x = 3100.0, y = 3100.0, z = 106.40 })
+    st, why = M.CanNpcDance("test_wife", wife, player)
+    check(st == 1 and why == "ok", "married non-noble friend accepts when spouse is away and Henry is well-dressed")
+
+    -- 4. Two-path male rule: sober non-cohort man refuses; drinking comrade accepts; hash==0 cohort accepts sober
+    local nonCohortId, cohortId
+    for i = 1, 200 do
+        local cand = "test_male_soul_" .. tostring(i)
+        if M.SoulHashMod10(cand) == 0 and cohortId == nil then cohortId = cand end
+        if M.SoulHashMod10(cand) ~= 0 and nonCohortId == nil then nonCohortId = cand end
+        if cohortId and nonCohortId then break end
+    end
+    M.danceSouls[nonCohortId] = { g = "male", c = "villager", o = "carpenter", a = "adult", sp = "" }
+    local man1 = E.soul(nonCohortId, { class = "NPC", pos = { x = 2907.5, y = 2914.0, z = 106.40 } })
+    player.soul.stats.dru = 0.0
+    st, why = M.CanNpcDance(nonCohortId, man1, player)
+    check(st == 2 and why == "male_decline", "sober non-cohort male villager declines couple dance")
+    M.state.souls[nonCohortId] = { met = 2 }
+    player.soul.stats.dru = 0.30
+    st, why = M.CanNpcDance(nonCohortId, man1, player)
+    check(st == 1 and why == "comrade", "friendly tipsy male villager accepts rowdy tavern comrade dance")
+    player.soul.stats.dru = 0.0
+
+    M.danceSouls[cohortId] = { g = "male", c = "villager", o = "tailor", a = "young", sp = "" }
+    local man2 = E.soul(cohortId, { class = "NPC", pos = { x = 2907.0, y = 2914.5, z = 106.40 } })
+    st, why = M.CanNpcDance(cohortId, man2, player)
+    check(st == 1 and why == "ok", "10% cohort unmarried male accepts sober couple dance")
+
+    -- 5. VIP main-character gates (Katherine safe Kuttenberg taverns only)
+    local kat = E.soul("ttro_katerina", { class = "NPC_Female", pos = { x = 2908.2, y = 2914.2, z = 106.40 } })
+    kat.soul.relationship = 0.65
+    check(M.CanVipDance("ttro_katerina", kat, player) == 1, "Katherine accepts at Devil's Den when rel >= 0.60")
+    kat:SetWorldPos({ x = 2500.0, y = 2500.0, z = 100.0 })
+    check(M.CanVipDance("ttro_katerina", kat, player) == 0, "Katherine hides dance prompt outside safe tavern hubs")
+
+    -- 6. Peripheral GetActions on Moonshine-named patrons does NOT clobber silent-patron or minstrel Skald state
+    M.danceSouls["test_silent_wench"] = { g = "female", c = "wench", o = "alehouse maid", a = "young", sp = "", sil = true }
+    local silWench = E.soul("test_silent_wench", { class = "NPC_Female", pos = { x = 2914.0, y = 2918.0, z = 106.45 } })
+    local namedPatron = E.soul("kkut_man_34", { class = "NPC", pos = { x = 2915.0, y = 2919.0, z = 106.45 } })
+    M.UpdateDanceSkaldState(silWench, player, false)
+    check(E.gvar(M.danceSilentStateVar) == 1, "silent tavern patron sets danceSilentStateVar=1")
+    M.UpdateDanceSkaldState(namedPatron, player, true)
+    M.UpdateDanceSkaldState(namedPatron, player, false)
+    check(E.gvar(M.danceSilentStateVar) == 1, "Moonshine-named patron GetActions does not clobber danceSilentStateVar")
+end)
+
+case("Couple dancing: @dance directive, male retargeted fragment selection, and StopActiveDance", function(E, M, check)
+    E.arrive()
+    player:SetWorldPos({ x = 2908.0, y = 2914.0, z = 106.40 })
+    E.hour = 20.0
+    M.UpdateMinstrels(player:GetWorldPos())
+
+    local partner = E.soul("test_partner_m", { class = "NPC", pos = { x = 2908.4, y = 2914.8, z = 106.40 } })
+    M.danceSouls["test_partner_m"] = { g = "male", c = "musician", o = "musician", a = "young", sp = "" }
+    local patron = E.soul("test_bystander", { class = "NPC", pos = { x = 2911.0, y = 2915.0, z = 106.40 } })
+
+    -- With mn_couple_in_partner_m loaded in Animations.img, male partners use precompiled tests_male.adb fragments
+    E.clipLengths["mn_couple_in_partner_m"] = 7.87
+    M.npc = partner
+    local stripped = M.Directives("@dance 2 @end Let us take the floor, then!")
+    check(stripped == "Let us take the floor, then!", "@dance directive stripped cleanly from turn text")
+    E.advance(1200)
+    check(M.activeDance ~= nil and M.activeDance.soul == "test_partner_m", "active couple dance started after dialogue closed")
+    check(M.state.souls["test_partner_m"] ~= nil and M.state.souls["test_partner_m"].stats.danced == 1, "danced stat recorded on soul")
+
+    local bt = {}
+    check(M.OrderPull(partner, bt) == true, "OrderPull populated BT blackboard for male dance partner")
+    check(bt.mn_doJoinPlayer == true and bt.mn_animFrag == "Test_HalberdierGuard_Transition" and bt.mn_animTags == "",
+        "male partner dispatched JoinedAnimationAction with precompiled Test_HalberdierGuard_Transition for variant_02")
+
+    -- Early exit via StopActiveDance queues mn_releasePlayer + player mn_release to unwind interrupts immediately
+    M.StopActiveDance("player_exit")
+    check(M.activeDance == nil, "StopActiveDance cleared activeDance")
+    local btRelease, pRelease = {}, {}
+    check(M.OrderPull(partner, btRelease) == true and btRelease.mn_releasePlayer == true,
+        "StopActiveDance set mn_releasePlayer=true on partner BT pull")
+    M.PlayerOrderPull(player, pRelease)
+    check(pRelease.mn_release == true, "StopActiveDance set mn_release=true on player BT pull")
+    -- DanceArm never fires mid-dialogue even if a reply takes >20s; launches immediately once dialogue closes
+    M.active = true
+    M.DanceArm(partner, 1)
+    E.advance(25000)
+    check(M.activeDance == nil and M.pendingDance ~= nil, "DanceArm waits patiently through >20s dialogue without premature start")
+    M.active = false
+    E.advance(1000)
+    check(M.activeDance ~= nil and M.pendingDance == nil, "DanceArm launches immediately after dialogue closes")
+    M.StopActiveDance("cleanup")
+
+    -- EndWhenRead closes immediately once Spoken('npc') fires without waiting for unvoiced reading hold
+    M.active = true
+    M.ending = true
+    M.voiced = true
+    M.spoken = false
+    M.heard = true
+    M.ticks = 10
+    M.hold = 40
+    M.Spoken("npc")
+    check(M.spoken == true, "Spoken('npc') marks closing line spoken")
+    M.EndWhenRead()
+    check(M.active == false, "EndWhenRead closes @end dialogue immediately once spoken without waiting 30 extra reading ticks")
+    local _ = patron
 end)
 
 return { cases = cases, order = order }

@@ -6,6 +6,7 @@
 #include <deque>
 #include <iterator>
 
+#include "dance.h"
 #include "personadb.h"
 #include "scripted.h"
 #include "sentence.h"
@@ -502,6 +503,19 @@ void Session::open(std::string_view soul, const Approach& approach,
         return;
     }
 
+    if (approach.mode == "qa_dance") {
+        // Entered directly from a Tier 1 Q&A menu's "Care to dance?" row while the
+        // companion app is running: record the already-spoken greeting silently and
+        // answer the dance invitation immediately in the NPC's own voice.
+        if (!persona_.greeting.empty()) {
+            history_.push_back({"assistant", persona_.greeting});
+        }
+        status("entered Tier 2 dance request from Tier 1 menu; answering immediately");
+        picked_intent_ = "dance";
+        answer(kDanceRow);
+        return;
+    }
+
     // The NPC speaks first either way: a player who pressed the button should not have to
     // open the conversation themselves.
     //
@@ -648,7 +662,7 @@ void Session::look(std::string_view soul, const Approach& approach, std::string_
     // The opening list is all written. Sent now, as the greeting's next turn, so the menu
     // is in the inbox before the press and the engine's "..." is covered as soon as it
     // appears (notes.md, 5 Oct 2026). offer() rewrites the same turn on the press.
-    if (menu_ && !same) preview_opening_list(persona);
+    if (menu_ && !same) preview_opening_list(persona, approach);
     // Whether or not a line is guessed for them: a guess still being made when the player
     // presses gives way to the written line, and that is the usual press -- a few seconds
     // after the look, with the sheet still being read in. Not started here, though: the
@@ -736,14 +750,18 @@ void Session::note_heard(std::string_view words) {
     }
 }
 
-void Session::preview_opening_list(const Persona& persona) {
+void Session::preview_opening_list(const Persona& persona, const Approach& approach) {
     Persona previous = std::move(persona_);
+    const Approach prev_approach = approach_;
+    const std::string prev_alms = alms_;
     const auto told = told_;
     const int fill = fill_offset_;
     auto held = std::move(rows_);
     auto heard = std::move(heard_);
     const auto pending = pending_.size();
     persona_ = persona;
+    approach_ = approach;
+    alms_ = approach.alms;
     told_.clear();
     fill_offset_ = 0;
     rows_.clear();
@@ -818,6 +836,8 @@ void Session::preview_opening_list(const Persona& persona) {
         status("opening rows written ahead for " + persona_.name + ", so the menu is ready on the press");
     }
     persona_ = std::move(previous);
+    approach_ = prev_approach;
+    alms_ = prev_alms;
     told_ = told;
     fill_offset_ = fill;
     rows_ = std::move(held);
@@ -1384,6 +1404,10 @@ void Session::answer(std::string_view said, bool remember) {
     CommandOutcome cmd;
     std::string kb_query(said);
     const bool was_guard_subject_turn = awaiting_guard_subject_ && picked_intent_.empty();
+    const bool dance_pick = (picked_intent_ == "dance");
+    const bool freeform_dance =
+        !dance_pick && !was_guard_subject_turn && judged.empty() && picked_intent_.empty() &&
+        !offering && asks_to_dance(said);
     if (was_guard_subject_turn) {
         awaiting_guard_subject_ = false;
         if (commands_) {
@@ -1401,7 +1425,7 @@ void Session::answer(std::string_view said, bool remember) {
                 kb_query = cmd.display_name;
             }
         }
-    } else if (commands_ && judged.empty() && picked_intent_.empty() && !offering) {
+    } else if (!freeform_dance && commands_ && judged.empty() && picked_intent_.empty() && !offering) {
         const auto retx =
             (last_said_voiced_ && listener_.on_retranscribe) ? listener_.on_retranscribe : nullptr;
         cmd = commands_->resolve(
@@ -1433,8 +1457,10 @@ void Session::answer(std::string_view said, bool remember) {
             }
         }
     }
+    const bool is_dance_request =
+        dance_pick || freeform_dance || (cmd.action == CommandAction::Dance);
     Advice advice;
-    if (judged.empty() && (picked_intent_.empty() || picked_intent_ == "help")) {
+    if (!is_dance_request && judged.empty() && (picked_intent_.empty() || picked_intent_ == "help")) {
         advice = advise(kb_query, offering || picked_intent_ == "help");
         if (commands_ && cmd.action == CommandAction::None && advice.item_id.empty() &&
             picked_intent_.empty() && !offering && guard_location_.empty()) {
@@ -1471,7 +1497,22 @@ void Session::answer(std::string_view said, bool remember) {
             status("knowledge: " + advice.note);
         }
     }
-    if (cmd.action != CommandAction::None || !cmd.direction.empty()) {
+    int pending_dance_variant = 0;
+    if (is_dance_request) {
+        const DanceVerdict dv = evaluate_dance_request(
+            soul_, persona_, approach_, anim_, record_, guard_presence_);
+        if (std::find(told_.begin(), told_.end(), "dance") == told_.end()) {
+            told_.emplace_back("dance");
+        }
+        if (!dance_pick) {
+            heard += " " + dv.direction;
+        }
+        if (dv.accepted) {
+            pending_dance_variant = dv.variant;
+        }
+        status("dance: " + std::string(dv.accepted ? "accepted" : "refused") +
+               " (" + dv.reason_code + ")");
+    } else if (cmd.action != CommandAction::None || !cmd.direction.empty()) {
         if (!cmd.directive.empty()) pending_.push_back(cmd.directive);
         if (!cmd.heard_token.empty() &&
             std::find(heard_.begin(), heard_.end(), cmd.heard_token) == heard_.end()) {
@@ -1592,7 +1633,7 @@ void Session::answer(std::string_view said, bool remember) {
             sheet_head.compare(0, text.size(), text) == 0) {
             return true;
         }
-        for (const std::string_view hdr : {"Henry: ", "You: "}) {
+        for (const std::string_view hdr : {"Henry: ", "You: ", "Note:", "Note -", "Note —", "Corrected response"}) {
             if (text.size() < hdr.size() && hdr.compare(0, text.size(), text) == 0) return true;
         }
         return false;
@@ -1605,8 +1646,12 @@ void Session::answer(std::string_view said, bool remember) {
         }
         if ((text.size() >= 7 && text.compare(0, 7, "Henry: ") == 0) ||
             (text.size() >= 5 && text.compare(0, 5, "You: ") == 0) ||
+            (text.size() >= 5 && text.compare(0, 5, "Note:") == 0) ||
+            (text.size() >= 6 && text.compare(0, 6, "Note -") == 0) ||
             text.find("\nHenry: ") != std::string_view::npos ||
-            text.find("\nYou: ") != std::string_view::npos) {
+            text.find("\nYou: ") != std::string_view::npos ||
+            text.find("The user's instruction") != std::string_view::npos ||
+            text.find("Corrected response") != std::string_view::npos) {
             return true;
         }
         constexpr std::size_t kWindow = 48;
@@ -1778,7 +1823,7 @@ void Session::answer(std::string_view said, bool remember) {
                                    if (now - streamed_at < stream_every_ && !fresh_piece) return;
                                    fresh_piece = false;
                                    const std::string text = showable();
-                                   if (text.empty() || text == streamed) return;
+                                   if (text.empty() || (text == streamed && pieces_to_tell.empty())) return;
                                    streamed = text;
                                    streamed_at = now;
                                    ship("@more " + text);
@@ -1906,6 +1951,17 @@ void Session::answer(std::string_view said, bool remember) {
     if (reply.empty()) {
         status("the model said nothing");
         return;
+    }
+    if (pending_dance_variant > 0) {
+        if (reply_refuses_dance(reply)) {
+            status("dance: model verbally refused despite accept verdict; cancelling @dance");
+        } else {
+            pending_.push_back("@dance " + std::to_string(pending_dance_variant));
+            if (!soul_.empty()) {
+                pending_.push_back("@memory " + soul_ + " stat danced 1");
+            }
+            closing_ = true;
+        }
     }
     // Whole and unflagged, even when the last update already carried every word: this is
     // the turn that says the reply is over.
@@ -2595,6 +2651,11 @@ std::vector<MenuOption> Session::written_fill(bool first_round, int room) {
             break;
         }
     }
+    // When lively tavern, minstrel, or feast music is playing nearby, offer "Care to dance?"
+    // once per conversation so Henry can ask from inside the dialogue menu.
+    if (approach_.music && !spent("dance")) {
+        take("dance", std::string(kDanceRow));
+    }
     // The offer of help and the account of themselves are the opening round's seeds, and
     // stay on offer until picked while there is a written answer to them: the offer is the
     // reason the soul is worth talking to, and a player who took another row first should
@@ -2887,6 +2948,11 @@ std::string Session::direction_for(std::string_view intent) const {
     if (intent == "named_more") {
         return " [They have asked who the girl you named is. Tell them, in a line or two: who she "
                "is to the house, where she is found by day, and that she has her price.]";
+    }
+    if (intent == "dance") {
+        return " " + evaluate_dance_request(
+                         soul_, persona_, approach_, anim_, record_, guard_presence_)
+                         .direction;
     }
     return {};
 }

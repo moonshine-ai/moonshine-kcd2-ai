@@ -41,7 +41,7 @@ inline constexpr int kMenuOptions = 4;
 inline constexpr std::string_view kIntents[] = {
     "help", "accept", "ask", "about", "agree", "decline", "press", "joke", "leave_soon", "farewell",
     "remind", "more", "more_2", "alms", "pry", "pry_press", "paper", "opinion_1", "opinion_2", "opinion_3",
-    "offer_threat", "offer_no", "refuse_lie", "accept_warn",
+    "offer_threat", "offer_no", "refuse_lie", "accept_warn", "dance",
 };
 // Whether a picked row is the errand taken up: the accepting row, or the one that takes
 // it with a promise to warn the man behind the matter off (accept_warn).
@@ -52,6 +52,7 @@ inline bool is_accept_intent(std::string_view intent) { return intent == "accept
 // which moves the thing. The clothes row closes the conversation: the mod then opens the
 // game's item selection over Henry's clothes, and puts what the player picks on him.
 inline constexpr std::string_view kAlmsRow = "I've something for you.";
+inline constexpr std::string_view kDanceRow = "Care to dance?";
 // `pry` is Henry's row at a letter's writer asking what it says (scripted.h, pry_row),
 // answered as written either way and weighed by the app against the two Speech stats;
 // `pry_press` is his second go where one is written (scripted.h, pry_press_row), the plain

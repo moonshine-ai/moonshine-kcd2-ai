@@ -144,6 +144,9 @@ std::string approach_prose(const Approach& a, std::string_view clause) {
     } else if (a.indoors > 0) {
         say("You are indoors.");
     }
+    if (a.music) {
+        say("Lively music is playing nearby.");
+    }
 
     if (asleep) {
         say("You are asleep.");

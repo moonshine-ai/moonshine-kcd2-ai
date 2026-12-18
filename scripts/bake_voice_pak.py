@@ -321,18 +321,14 @@ def flatten_text(text: str) -> str:
 
 RE_LEVEL = re.compile(r'<Level\s+[^>]*Name="([^"]+)"')
 RE_QUEST = re.compile(r'<Quest\s+[^>]*Name="([^"]+)"')
+RE_VOICENS_MODULE = re.compile(r'<Module\s+[^>]*Name="([^"]+)"[^>]*VoiceNamespace="true"')
 RE_DEFINITION = re.compile(r'<Definition\s+[^>]*File="([^"]+)"')
 
 
-def build_voice_namespaces(zf: zipfile.ZipFile) -> dict[str, str]:
-    """Map each Quests/... dialogue XML path to its KCD2 voice folder.
-
-    KCD2 resolves `<Response><Text StringName="..."/></Response>` audio at
-    `Localization/<Language>.pak :: dialog/<ancestors>/<abbr>_<StringName>.ogg`,
-    where `<ancestors>` are the enclosing `<Level Name="...">` and `<Quest Name="...">`
-    Skald nodes (matching vanilla `IPL_english.pak` / `english-part*.pak`).
-    """
+def _scan_quest_pak_namespaces(zf: zipfile.ZipFile) -> tuple[dict[str, str], set[str]]:
+    """Return (voice_dir_by_xml, vanilla_voicens_xmls) for a mod Data pak."""
     ns: dict[str, str] = {}
+    vanilla_ns: set[str] = set()
     names = set(zf.namelist())
     for lvl_path in sorted(names):
         if not (lvl_path.startswith("Quests/") and lvl_path.endswith(".xml")):
@@ -349,6 +345,18 @@ def build_voice_namespaces(zf: zipfile.ZipFile) -> dict[str, str]:
             if child not in names:
                 continue
             cxml = zf.read(child).decode("utf-8", errors="replace")
+            vm = RE_VOICENS_MODULE.search(cxml)
+            if vm:
+                m_name = html.unescape(vm.group(1))
+                vanilla_ns.add(child)
+                m_dir = str(Path(child).parent).replace("\\", "/")
+                for mdm in RE_DEFINITION.finditer(cxml):
+                    mrel = html.unescape(mdm.group(1)).replace("\\", "/")
+                    mchild = f"{m_dir}/{mrel}"
+                    if mchild in names:
+                        vanilla_ns.add(mchild)
+                        ns[mchild] = f"dialog/{level_name}/{m_name}"
+                continue
             qm = RE_QUEST.search(cxml)
             if qm:
                 q_name = html.unescape(qm.group(1))
@@ -360,7 +368,55 @@ def build_voice_namespaces(zf: zipfile.ZipFile) -> dict[str, str]:
                         ns[qchild] = f"dialog/{level_name}/{q_name}"
             else:
                 ns[child] = f"dialog/{level_name}"
+    return ns, vanilla_ns
+
+
+def build_voice_namespaces(zf: zipfile.ZipFile) -> dict[str, str]:
+    """Map each Quests/... dialogue XML path to its KCD2 voice folder.
+
+    KCD2 resolves `<Response><Text StringName="..."/></Response>` audio at
+    `Localization/<Language>.pak :: dialog/<ancestors>/<abbr>_<StringName>.ogg`,
+    where `<ancestors>` are the enclosing `<Level Name="...">` and `<Quest Name="...">`
+    Skald nodes (matching vanilla `IPL_english.pak` / `english-part*.pak`).
+    """
+    ns, _ = _scan_quest_pak_namespaces(zf)
     return ns
+
+
+def collect_skald_lines(mod_dir: Path) -> list[tuple[str, str, str]]:
+    """Return [(string_name, role, voice_dir), ...] for Moonshine-voiced Skald lines in mod_dir."""
+    data_dir = Path(mod_dir) / "Data"
+    pak_path = data_dir / "moonshine_names.pak"
+    if not pak_path.is_file():
+        paks = sorted(p for p in data_dir.glob("*.pak") if not p.name.endswith("_mouth.pak"))
+        if not paks:
+            return []
+        pak_path = paks[0]
+    out: list[tuple[str, str, str]] = []
+    with zipfile.ZipFile(pak_path, "r") as zf:
+        xml_ns, vanilla_ns = _scan_quest_pak_namespaces(zf)
+        for name in sorted(zf.namelist()):
+            if not (name.startswith("Quests/") and name.endswith(".xml")):
+                continue
+            in_vanilla = name in vanilla_ns
+            xml = zf.read(name).decode("utf-8", errors="replace")
+            if "<FaderDialog" not in xml and "<Dialog " not in xml:
+                continue
+            vdir = xml_ns.get(name, "dialog")
+            for rm in RE_RESPONSE.finditer(xml):
+                role = html.unescape(rm.group(1))
+                if role.startswith("MOONSHINE_DANCE_") or role.startswith("MOONSHINE_MINSTREL"):
+                    continue
+                tm = RE_TEXT.search(rm.group(2))
+                if not tm:
+                    continue
+                str_name = html.unescape(tm.group(1))
+                if in_vanilla and not str_name.startswith("moonshine_names_"):
+                    continue
+                text = flatten_text(tm.group(2))
+                if text:
+                    out.append((str_name, role, vdir))
+    return out
 
 
 def load_quest_givers(db_path: Path) -> dict[str, str]:
@@ -390,7 +446,7 @@ def extract_lines(
     voice_dirs: dict[tuple[str, str], set[str]] = {}
 
     with zipfile.ZipFile(pak_path, "r") as zf:
-        xml_ns = build_voice_namespaces(zf)
+        xml_ns, vanilla_ns = _scan_quest_pak_namespaces(zf)
 
         # 1. Read STORM role assignments to map role -> soul_name.
         for name in zf.namelist():
@@ -404,17 +460,22 @@ def extract_lines(
         for name in sorted(zf.namelist()):
             if not (name.startswith("Quests/") and name.endswith(".xml")):
                 continue
+            in_vanilla = name in vanilla_ns
             xml = zf.read(name).decode("utf-8", errors="replace")
             if "<FaderDialog" not in xml and "<Dialog " not in xml:
                 continue
             vdir = xml_ns.get(name, "dialog")
             for rm in RE_RESPONSE.finditer(xml):
                 role = html.unescape(rm.group(1))
+                if role.startswith("MOONSHINE_DANCE_") or role.startswith("MOONSHINE_MINSTREL"):
+                    continue
                 body = rm.group(2)
                 tm = RE_TEXT.search(body)
                 if not tm:
                     continue
                 str_name = html.unescape(tm.group(1))
+                if in_vanilla and not str_name.startswith("moonshine_names_"):
+                    continue
                 text = flatten_text(tm.group(2))
                 if not text:
                     continue

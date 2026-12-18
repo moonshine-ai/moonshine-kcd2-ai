@@ -57,7 +57,17 @@ std::string emit_storm_roles(const std::string& modid,
                              const std::string& role,
                              const std::vector<Quest>& quests,
                              std::size_t* granted,
-                             const std::vector<GuardSoul>& guards = {});
+                             const std::vector<GuardSoul>& guards = {},
+                             const std::vector<DanceSoul>& dance_souls = {});
+
+// Minstrel & couple-dancing Skald roles, metaroles, dialogues, and localization rows.
+std::string minstrel_role(const std::string& modid);
+std::string minstrel_metarole(const std::string& modid);
+std::string dance_silent_role(const std::string& modid);
+std::string dance_silent_metarole(const std::string& modid);
+std::vector<std::pair<std::string, std::string>> emit_dance_dialogues_for_level(
+    const std::string& modid, const std::string& level);
+std::vector<std::pair<std::string, std::string>> dance_localization(const std::string& modid);
 
 // Guard town-directory role, metarole, dialogue node, and root menu prompt.
 std::string guard_role(const std::string& modid);
@@ -437,6 +447,14 @@ std::string stick_self_node();
 std::string stick_line_variable(const std::string& modid);
 std::string emit_stick_self_dialogue(const std::string& modid, const std::string& level);
 std::vector<std::pair<std::string, std::string>> stick_self_localization(const std::string& modid);
+
+// Native Tier 1 dance music monologue on player (plays licensed Ogg cues from Localization/English-part*.pak
+// with zero companion app required).
+constexpr const char* kDanceMusicClass = "6d6f6f6e-7368-646d-8000-000000000001";
+std::string dance_music_node();
+std::string dance_music_variable(const std::string& modid);
+std::string emit_dance_music_dialogue(const std::string& modid, const std::string& level);
+std::vector<std::pair<std::string, std::string>> dance_music_localization(const std::string& modid);
 
 // A giver's hail as the game's own bark (notes.md 14 Oct 2026, In the Stocks: Benesh's
 // words over his head, not on the dialogue's caption). q_<id>_hail.xml is a one-line
@@ -1444,12 +1462,16 @@ constexpr const char* kPlayerSoulGuid = "4c2dcffb-dea1-6263-72d7-b39f4db2d8b5";
 // wordless beat, but carrying <Triggers> that fire the dialogue's Out port for that
 // quest command. The face sequences all require it to be 0, so while a beat is asked
 // for exactly one sequence is available, and its ExitScript hands the code back.
+std::size_t qa_dialogue_shard_count(const std::vector<QaNpc>& qa_npcs, const std::string& level);
+std::string qa_dialogue_shard_node(std::size_t shard);
+
 std::string emit_dialogue(const std::string& modid,
                           const std::string& name,
                           const std::string& role,
                           double beat_seconds,
                           const std::vector<QuestBeat>& beats,
-                          const std::vector<QaNpc>& qa_npcs = {});
+                          const std::vector<QaNpc>& qa_npcs = {},
+                          bool is_qa_shard = false);
 
 // Data/Quests/<modid>/<level>/guard_talk.xml -- adds "Can you help me find someone?"
 // as a Priority="General" root option on friendly guards without overriding their
@@ -1575,7 +1597,8 @@ std::string emit_conversation_lua(const std::string& modid,
                                   const std::vector<LocateSoul>& locate_souls = {},
                                   const std::vector<GuardSoul>& guards = {},
                                   const std::vector<std::string>& story_souls = {},
-                                  const std::vector<QaNpc>& qa_npcs = {});
+                                  const std::vector<QaNpc>& qa_npcs = {},
+                                  const std::vector<DanceSoul>& dance_souls = {});
 
 // Data/Libs/Config/<modid>_typing.xml -- a keyboard, as two actionmaps, which the
 // conversation Lua loads at runtime with ActionMapManager.LoadFromXML rather than by

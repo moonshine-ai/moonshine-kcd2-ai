@@ -325,6 +325,18 @@ Persona persona_for(const Soul& soul, Approach approach, const Doing& doing,
         }
     }
     persona.met = approach.met;
+    persona.dance.gender = soul.gender;
+    persona.dance.social_class = soul.social_class;
+    persona.dance.occupation = soul.occupation;
+    persona.dance.age = soul.age;
+    persona.dance.spouse_soul = soul.spouse_soul;
+    for (const Kin& one : soul.kin) {
+        if (one.relationship == "husband" || one.relationship == "wife") {
+            if (persona.dance.spouse_soul.empty()) persona.dance.spouse_soul = one.soul;
+            if (persona.dance.spouse_name.empty()) persona.dance.spouse_name = one.name;
+            break;
+        }
+    }
 
     // Last in the sheet, because everything above it is the same text for this soul every
     // time and so is worth prefilling, while this changes with every conversation. The
@@ -879,7 +891,7 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
     // than not mentioning him.
     {
         static constexpr char kKin[] =
-            "SELECT r.relationship, g.full_name "
+            "SELECT r.relationship, g.full_name, r.other_soul_name "
             "FROM npc_relationship r "
             "JOIN npc o ON o.soul_name = r.other_soul_name "
             "JOIN generated_name g ON g.soul_id = o.soul_id "
@@ -888,7 +900,17 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
         if (sqlite3_prepare_v2(db_, kKin, -1, &row, nullptr) == SQLITE_OK) {
             bind(row, soul);
             while (sqlite3_step(row) == SQLITE_ROW) {
-                found.kin.push_back({text_at(row, 0), text_at(row, 1)});
+                found.kin.push_back({text_at(row, 0), text_at(row, 1), text_at(row, 2)});
+            }
+            sqlite3_finalize(row);
+        }
+        static constexpr char kSpouse[] =
+            "SELECT other_soul_name FROM npc_relationship "
+            "WHERE soul_name = ? AND relationship IN ('husband', 'wife') LIMIT 1";
+        if (sqlite3_prepare_v2(db_, kSpouse, -1, &row, nullptr) == SQLITE_OK) {
+            bind(row, soul);
+            if (sqlite3_step(row) == SQLITE_ROW) {
+                found.spouse_soul = text_at(row, 0);
             }
             sqlite3_finalize(row);
         }

@@ -7,6 +7,7 @@
 
 #include "fake_game.h"
 #include "gamelog.h"
+#include "dance.h"
 #include "session.h"
 #include "stub_llm.h"
 
@@ -1430,4 +1431,100 @@ TEST_CASE("a model behind an API is asked only for what is said: no warm, and st
     CHECK_FALSE(f.session.speculate([] { return false; }));
     CHECK(f.llm.calls.size() == 2);
     CHECK(f.llm.last().options.temperature == doctest::Approx(0.3));
+}
+
+TEST_CASE("dance: contextual menu row when music=1, @dance directive on accept, and mode=qa_dance handoff") {
+    Fixture f;
+    f.session.set_menu(true);
+    f.session.set_persona_source(
+        [](std::string_view, const Approach&, std::string_view, const SoulRecord&) -> std::optional<Persona> {
+            Persona p{"Betty", "You are Betty, a bathmaid at the Adamite bathhouse.", "Evening, sir."};
+            p.dance = {"female", "bathhousemaid", "bathmaid", "young", "", ""};
+            return p;
+        });
+
+    // Without music=1, "Care to dance?" is NOT offered on the menu (turn 1 = greeting, turn 2 = menu).
+    f.session.handle(classify("<12:00:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0"));
+    CHECK(f.game.whole(2).find("Care to dance?") == std::string::npos);
+    f.session.handle(classify("<12:00:01> BRIDGE played turn=2 -- menu"));
+    f.session.handle(classify("<12:00:02> [Lua] [moonshine] BRIDGE left"));
+
+    // Looking at a patron inside a tavern with music=1 after a previous music=0 conversation
+    // pre-writes "Care to dance?" into the previewed opening menu (turn 4) before Talk is pressed.
+    f.session.handle(classify("<12:00:30> [Lua] [moonshine] BRIDGE look npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1"));
+    CHECK(f.game.whole(4).find("dance 14:Care to dance?") != std::string::npos);
+
+    // With music=1, "Care to dance?" IS offered on Round 1 (turn 3 = greeting, turn 4 = menu);
+    // picking it emits @dance, @memory stat danced 1, and @end on turn 5.
+    f.llm.replies.push_back("With pleasure, handsome — take my hand!");
+    f.session.handle(classify("<12:01:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1"));
+    const std::string menu_turn = f.game.whole(4);
+    CHECK(menu_turn.find("dance 14:Care to dance?") != std::string::npos);
+    f.session.handle(classify("<12:01:01> BRIDGE played turn=4 -- menu"));
+
+    f.session.handle(classify("<12:01:02> BRIDGE picked 3 dance -- Care to dance?"));
+    f.session.handle(classify("<12:01:02> [Lua] [moonshine] BRIDGE said Care to dance?"));
+    const std::string reply_turn = f.game.whole(5);
+    CHECK(reply_turn.find("@dance ") != std::string::npos);
+    CHECK(reply_turn.find("@memory kkut_maid_1 stat danced 1") != std::string::npos);
+    CHECK(reply_turn.find("@end") != std::string::npos);
+    f.session.handle(classify("<12:01:03> BRIDGE played turn=5 -- With pleasure, handsome — take my hand!"));
+    f.session.handle(classify("<12:01:04> [Lua] [moonshine] BRIDGE left"));
+
+    // Entering via mode=qa_dance from a Tier 1 menu skips re-speaking the greeting and answers immediately on turn 6.
+    f.llm.replies.push_back("Aye, let's spin while the lutenist plays!");
+    f.session.handle(classify("<12:02:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1 mode=qa_dance"));
+    const std::string qa_dance_turn = f.game.whole(6);
+    CHECK(qa_dance_turn.find("@dance ") != std::string::npos);
+    CHECK(qa_dance_turn.find("Aye, let's spin while the lutenist plays!") != std::string::npos);
+    CHECK(qa_dance_turn.find("@end") != std::string::npos);
+}
+
+TEST_CASE("lip sync: @lip for sentence 1 ships immediately when '.' was already streamed on the prior token") {
+    Fixture f;
+    f.session.set_stream_interval(std::chrono::milliseconds(0));
+    f.session.set_voiced(true);
+    // Token-by-token (chunk = 1) reproduces Qwen3 emitting "." as its own token (updating
+    // `streamed` to the full first sentence) before the space opening sentence 2 completes
+    // the SentenceBuffer piece while the voice still holds `showable()` at sentence 1.
+    f.llm.chunk = 1;
+    const std::string one = "Aye, brother, I'll join ye, though my feet are slow as the tide.";
+    const std::string two = "Let the music flow, and may God bless the song.";
+    f.llm.replies.push_back(one + " " + two);
+
+    std::vector<std::string> voiced;
+    Listener listener;
+    listener.on_say = [&f](std::string_view piece) { f.spoken.emplace_back(piece); };
+    listener.on_speak_piece = [&voiced](std::string_view piece) { voiced.emplace_back(piece); };
+    listener.take_spoken = [] { return std::vector<std::string>{}; };
+    f.session.set_listener(std::move(listener));
+
+    f.session.handle({Marker::Begin, 0, kBartel});
+    REQUIRE(voiced.size() == 2);
+
+    const std::string want_lip = "@lip " + std::to_string(one.size()) + ":" + one;
+    bool shipped_on_more = false;
+    for (int t = 1;; ++t) {
+        const std::string raw = f.game.whole(t);
+        if (raw.empty()) break;
+        if (raw.find(want_lip) != std::string::npos && raw.find("@more ") != std::string::npos) {
+            shipped_on_more = true;
+            break;
+        }
+    }
+    CHECK(shipped_on_more);
+}
+
+TEST_CASE("reply_refuses_dance catches spoken refusals and allows playful acceptances") {
+    CHECK(reply_refuses_dance("I'd rather scrub the floors than dance with you."));
+    CHECK(reply_refuses_dance("I\xE2\x80\x99" "d rather scrub the floors."));
+    CHECK(reply_refuses_dance("No thanks, I'm not in the mood."));
+    CHECK(reply_refuses_dance("I've no use for dancing, brother."));
+    CHECK(reply_refuses_dance("Find someone else to spin around."));
+    CHECK(reply_refuses_dance("You're welcome to dance, noble, but I'll hold my ground with my brother's die."));
+    CHECK(reply_refuses_dance("I've got better things to do."));
+    CHECK(reply_refuses_dance("I'll pass, thanks, better stay warm and dry where I am."));
+    CHECK_FALSE(reply_refuses_dance("Oh, all right then—lead the way, and don't step on my toes!"));
+    CHECK_FALSE(reply_refuses_dance("A fair chance, then, just don't expect me to go easy on you."));
+    CHECK_FALSE(reply_refuses_dance("Gladly! Let's take a turn while the lute plays."));
 }
