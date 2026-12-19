@@ -380,6 +380,10 @@ struct Args {
     // time the mod says where its switches stand, for this run of the game only: the
     // switches in the save are left as they are, so turning the setting off is enough.
     bool all_quests = false;
+    // --no-male-dance-bias, the window's "Male NPCs hesitate to dance" unchecked: lets male
+    // NPCs accept dance requests by the normal class/cleanliness rules instead of restricting
+    // them to drinking comrades and a small cohort.
+    bool male_dance_bias = true;
     // One soul to inspect. The question "why did that NPC say that" starts with what
     // the model was told about them, and this is how to read it without playing.
     std::string soul;
@@ -452,6 +456,7 @@ void usage() {
         "  --all-quests    every quest on, not only the stories switched on for a new game\n"
         "                  (the window's \"Enable experimental quests\"); for this run of\n"
         "                  the game, the save's own switches left alone\n"
+        "  --no-male-dance-bias  disable historical hesitation for male NPCs when asked to dance\n"
         "  --root DIR      game directory holding kcd.log (default: found)\n"
         "  --user DIR      what the engine calls %USER%, holding profiles and saves\n"
         "  --modid ID      mod id, must match the generator's (default moonshine_names)\n"
@@ -597,6 +602,8 @@ Args parse(int argc, char** argv, bool* stop) {
         else if (arg == "--no-guessing") args.guessing = false;
         else if (arg == "--guessing") args.guessing = true;
         else if (arg == "--all-quests") args.all_quests = true;
+        else if (arg == "--no-male-dance-bias") args.male_dance_bias = false;
+        else if (arg == "--male-dance-bias") args.male_dance_bias = true;
         else if (arg == "--root") args.root = value();
         else if (arg == "--user") args.user = value();
         else if (arg == "--modid") args.modid = value();
@@ -1463,11 +1470,15 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
     // to the end (Session::spoken, below) rather than for the reading time it guesses from
     // the words.
     session.set_voiced(speaker != nullptr);
+    session.set_male_dance_bias(args.male_dance_bias);
     // The game may have been talking before this opened: the mod's count of turns runs
     // across its whole run, and the tailer reads only what comes after now.
     const RunCounts counts = run_counts(log_path(paths));
     session.resume(counts.played);
     session.resume_hooks(counts.hooked);
+    if (!args.male_dance_bias) {
+        session.hook("Moonshine.SetMaleDanceBias(false)", "male dance bias off");
+    }
     // The slash commands (console.h), from the keyboard below or from the game's own
     // console through the log.
     Console console(personas);
@@ -1574,6 +1585,9 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                                      args.all_quests ? "every quest on (experimental quests)"
                                                      : "the save's switches (experimental quests off)");
                     }
+                    session.hook(std::string("Moonshine.SetMaleDanceBias(") +
+                                     (args.male_dance_bias ? "true" : "false") + ")",
+                                 args.male_dance_bias ? "male dance bias on" : "male dance bias off");
                     continue;
                 }
                 if (event.marker == Marker::ConsoleLine) {

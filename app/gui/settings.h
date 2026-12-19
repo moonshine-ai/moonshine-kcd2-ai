@@ -53,6 +53,10 @@ struct Settings {
     // ones still being written, played at the player's own risk (the engine's --all-quests;
     // what /enable all does by hand, for this run of the game).
     bool experimental_quests = false;
+    // Historical hesitation for male NPCs when Henry asks them to dance: on by default, so
+    // only drinking comrades and a small cohort accept. Off lets any male NPC accept by the
+    // normal class/cleanliness rules (the engine's --no-male-dance-bias).
+    bool male_dance_bias = true;
 
     // Who the last bug report was from, as they typed it, so that the next one does not
     // ask again. Both optional. Collect-Logs.ps1 leaves these two lines out of the copy of

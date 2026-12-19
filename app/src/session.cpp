@@ -503,15 +503,17 @@ void Session::open(std::string_view soul, const Approach& approach,
         return;
     }
 
-    if (approach.mode == "qa_dance") {
+    if (approach.mode == "qa_dance" || approach.mode == "qa_dance_follow") {
         // Entered directly from a Tier 1 Q&A menu's "Care to dance?" row while the
         // companion app is running: record the already-spoken greeting silently and
         // answer the dance invitation immediately in the NPC's own voice.
         if (!persona_.greeting.empty()) {
             history_.push_back({"assistant", persona_.greeting});
         }
-        status("entered Tier 2 dance request from Tier 1 menu; answering immediately");
-        picked_intent_ = "dance";
+        const bool follow = (approach.mode == "qa_dance_follow");
+        status(follow ? "entered Tier 2 dance request (follow) from Tier 1 menu; answering immediately"
+                      : "entered Tier 2 dance request from Tier 1 menu; answering immediately");
+        picked_intent_ = follow ? "dance_follow" : "dance";
         answer(kDanceRow);
         return;
     }
@@ -1404,7 +1406,8 @@ void Session::answer(std::string_view said, bool remember) {
     CommandOutcome cmd;
     std::string kb_query(said);
     const bool was_guard_subject_turn = awaiting_guard_subject_ && picked_intent_.empty();
-    const bool dance_pick = (picked_intent_ == "dance");
+    const bool dance_pick = (picked_intent_ == "dance" || picked_intent_ == "dance_follow");
+    const std::string dance_role = (picked_intent_ == "dance_follow") ? "follow" : "lead";
     const bool freeform_dance =
         !dance_pick && !was_guard_subject_turn && judged.empty() && picked_intent_.empty() &&
         !offering && asks_to_dance(said);
@@ -1498,9 +1501,11 @@ void Session::answer(std::string_view said, bool remember) {
         }
     }
     int pending_dance_variant = 0;
+    std::string pending_dance_role = "lead";
     if (is_dance_request) {
         const DanceVerdict dv = evaluate_dance_request(
-            soul_, persona_, approach_, anim_, record_, guard_presence_);
+            soul_, persona_, approach_, anim_, record_, guard_presence_,
+            male_dance_bias_, dance_role);
         if (std::find(told_.begin(), told_.end(), "dance") == told_.end()) {
             told_.emplace_back("dance");
         }
@@ -1509,9 +1514,10 @@ void Session::answer(std::string_view said, bool remember) {
         }
         if (dv.accepted) {
             pending_dance_variant = dv.variant;
+            pending_dance_role = dance_role;
         }
         status("dance: " + std::string(dv.accepted ? "accepted" : "refused") +
-               " (" + dv.reason_code + ")");
+               " (" + dv.reason_code + (dance_role == "follow" ? ", follow" : "") + ")");
     } else if (cmd.action != CommandAction::None || !cmd.direction.empty()) {
         if (!cmd.directive.empty()) pending_.push_back(cmd.directive);
         if (!cmd.heard_token.empty() &&
@@ -1719,9 +1725,11 @@ void Session::answer(std::string_view said, bool remember) {
     std::deque<Out> pieces_out;
     std::size_t pieces_end = 0;  // where the last piece handed over ends
     bool fresh_piece = false;    // one was handed over since the last update went out
+    bool spoke_any = false;      // at least one piece was handed to TTS
     const auto piece = [&](const std::string& ready) {
         if (listener_.on_say) listener_.on_say(ready);
         if (!live || !voiced_ || !listener_.on_speak_piece) return;
+        spoke_any = true;
         listener_.on_speak_piece(ready);
         pieces_to_tell.push_back(ready);
         // Pieces are the text in order, trimmed, so each is found after the one before.
@@ -1769,6 +1777,7 @@ void Session::answer(std::string_view said, bool remember) {
     struct Cut {};
     struct PromptLeak {};
     bool cut = false;
+    bool skipped_by_player = false;
     bool leaked = false;
     std::string streamed;  // the last update the screen was sent
     // One try at the reply, streamed to the game as it settles. False means nothing was
@@ -1843,6 +1852,7 @@ void Session::answer(std::string_view said, bool remember) {
             return true;
         } catch (const Cut&) {
             cut = true;
+            skipped_by_player = true;
             status("the player skipped the reply; it ends where it was on the screen");
             return true;
         } catch (const std::exception& e) {
@@ -1906,11 +1916,18 @@ void Session::answer(std::string_view said, bool remember) {
     }
     std::string reply;
     if (cut) {
-        // Nothing more is spoken, and nothing the voice was given is told to the mod: it
-        // has let the menu go already, and a mouth queued now would hold it for a line
-        // that is not coming.
-        pieces_to_tell.clear();
         reply = streamed;
+        if (skipped_by_player) {
+            // Nothing more is spoken, and nothing the voice was given is told to the mod: it
+            // has let the menu go already, and a mouth queued now would hold it for a line
+            // that is not coming.
+            pieces_to_tell.clear();
+        } else if (!spoke_any && !reply.empty() && live && voiced_ && listener_.on_speak_piece) {
+            // Truncated by PromptLeak before a full sentence reached TTS: still speak the
+            // kept words so the player hears the line shown on screen.
+            piece(reply);
+            drain_spoken();
+        }
     } else {
         feed(true);
         if (std::optional<std::string> last = buffer.flush()) piece(*last);
@@ -1953,10 +1970,37 @@ void Session::answer(std::string_view said, bool remember) {
         return;
     }
     if (pending_dance_variant > 0) {
-        if (reply_refuses_dance(reply)) {
-            status("dance: model verbally refused despite accept verdict; cancelling @dance");
+        // Flush any queued @lip piece to the game BEFORE running the dance judge so the NPC's
+        // mouth animates in real time while the voice speaks rather than waiting on the judge.
+        if (!pieces_to_tell.empty()) {
+            ship("@more " + reply);
+        }
+        bool accepted = false;
+        std::string verdict_text;
+        Verdict verdict = Verdict::Unclear;
+        try {
+            Options dopt = judge_options(options_);
+            dopt.reply_tokens = 12;
+            llm_.chat(dance_judge_messages(reply), dopt,
+                      [&](std::string_view delta) { verdict_text += delta; });
+            verdict = read_verdict(verdict_text);
+        } catch (const std::exception& e) {
+            status("dance: LLM judge failed (" + std::string(e.what()) + "); cancelling @dance");
+        }
+        if (verdict == Verdict::Yes) {
+            accepted = true;
+            status("dance: LLM judge confirmed acceptance (" + verdict_text + ")");
+        } else if (verdict == Verdict::No) {
+            accepted = false;
+            status("dance: LLM judge classified reply as refusal (" + verdict_text + "); cancelling @dance");
         } else {
-            pending_.push_back("@dance " + std::to_string(pending_dance_variant));
+            accepted = false;
+            status("dance: LLM judge unclear (" + verdict_text + "); cancelling @dance");
+        }
+        if (accepted) {
+            std::string dance_dir = "@dance " + std::to_string(pending_dance_variant);
+            if (pending_dance_role == "follow") dance_dir += " follow";
+            pending_.push_back(std::move(dance_dir));
             if (!soul_.empty()) {
                 pending_.push_back("@memory " + soul_ + " stat danced 1");
             }
@@ -2652,9 +2696,13 @@ std::vector<MenuOption> Session::written_fill(bool first_round, int room) {
         }
     }
     // When lively tavern, minstrel, or feast music is playing nearby, offer "Care to dance?"
-    // once per conversation so Henry can ask from inside the dialogue menu.
+    // once per conversation so Henry can ask from inside the dialogue menu. For male NPCs,
+    // also offer "Care to dance? (Let him lead)" so Henry can take the follow role.
     if (approach_.music && !spent("dance")) {
         take("dance", std::string(kDanceRow));
+        if (persona_.dance.gender == "male") {
+            take("dance_follow", std::string(kDanceFollowRow));
+        }
     }
     // The offer of help and the account of themselves are the opening round's seeds, and
     // stay on offer until picked while there is a written answer to them: the offer is the
@@ -2949,9 +2997,11 @@ std::string Session::direction_for(std::string_view intent) const {
         return " [They have asked who the girl you named is. Tell them, in a line or two: who she "
                "is to the house, where she is found by day, and that she has her price.]";
     }
-    if (intent == "dance") {
+    if (intent == "dance" || intent == "dance_follow") {
+        const std::string_view role = (intent == "dance_follow") ? "follow" : "lead";
         return " " + evaluate_dance_request(
-                         soul_, persona_, approach_, anim_, record_, guard_presence_)
+                         soul_, persona_, approach_, anim_, record_, guard_presence_,
+                         male_dance_bias_, role)
                          .direction;
     }
     return {};

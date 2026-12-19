@@ -138,12 +138,16 @@ std::string_view strip_leaked_turns(std::string_view s, bool whole) {
     constexpr std::string_view kStartDrop[] = {
         "user\n",          "user\r\n",       "system\n",      "system\r\n",
         "<|im_start|>",    "<|im_end|>",     "<start_of_turn>", "<end_of_turn>",
+        "<tool_call>",     "</tool_call>",   "<tool_response>", "</tool_response>",
+        "<think>",         "</think>",
     };
     constexpr std::string_view kStartSkip[] = {
         "assistant\n",     "assistant\r\n",
     };
     constexpr std::string_view kMidStop[] = {
         "<|im_start|>",    "<|im_end|>",     "<start_of_turn>", "<end_of_turn>",
+        "<tool_call>",     "</tool_call>",   "<tool_response>", "</tool_response>",
+        "<think>",         "</think>",
         "\nuser\n",        "\nuser\r\n",     "\nsystem\n",      "\nsystem\r\n",
         "\nassistant\n",   "\nassistant\r\n",
     };

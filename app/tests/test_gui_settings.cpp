@@ -46,6 +46,8 @@ TEST_CASE("settings: a file nobody has written is the defaults") {
     CHECK_FALSE(s.api_guessing);
     // The unfinished quests are off until asked for.
     CHECK_FALSE(s.experimental_quests);
+    // Male dance hesitation is on by default.
+    CHECK(s.male_dance_bias);
     CHECK(s == Settings{});
 }
 
@@ -73,6 +75,7 @@ TEST_CASE("settings: the model, the switches, and the last line for a key winnin
         "api_extra = {\"reasoning_effort\": \"low\"}\n"
         "api_guessing = true\n"
         "experimental_quests = on\n"
+        "male_dance_bias = off\n"
         "api_model = the-later-one\n");
     CHECK_FALSE(s.mic);
     CHECK(s.henry_voice == "bryony");
@@ -84,6 +87,7 @@ TEST_CASE("settings: the model, the switches, and the last line for a key winnin
     CHECK(s.api_extra == "{\"reasoning_effort\": \"low\"}");
     CHECK(s.api_guessing);
     CHECK(s.experimental_quests);
+    CHECK_FALSE(s.male_dance_bias);
 }
 
 TEST_CASE("settings: a switch that says neither yes nor no is left as it was") {

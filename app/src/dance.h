@@ -9,9 +9,11 @@
 
 #include <string>
 #include <string_view>
+#include <vector>
 
 #include "approach.h"
 #include "command.h"
+#include "llm.h"
 #include "memory.h"
 #include "prompt.h"
 
@@ -32,9 +34,9 @@ int soul_hash_mod10(std::string_view soul);
 // excluding third-person / informational questions ("Where was the dance?", "Did they dance?").
 bool asks_to_dance(std::string_view said);
 
-// Post-generation guard: true if the LLM's spoken reply clearly declines a dance
-// (e.g. "I'd rather scrub the floors"), so Session never fires @dance after a verbal refusal.
-bool reply_refuses_dance(std::string_view reply);
+// Standalone 2-message classifier asking the LLM whether an NPC's spoken reply to a dance
+// invitation is an acceptance (YES) or a refusal/deflection (NO).
+std::vector<Message> dance_judge_messages(std::string_view reply);
 
 // Deterministic partner acceptance / refusal evaluation.
 DanceVerdict evaluate_dance_request(std::string_view soul,
@@ -42,7 +44,9 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
                                     const Approach& approach,
                                     std::string_view anim,
                                     const SoulRecord& record,
-                                    const GuardPresence& guard_presence);
+                                    const GuardPresence& guard_presence,
+                                    bool male_dance_bias = true,
+                                    std::string_view role = "lead");
 
 }  // namespace moonshine
 

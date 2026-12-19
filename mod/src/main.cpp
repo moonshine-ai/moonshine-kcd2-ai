@@ -402,7 +402,7 @@ int main(int argc, char** argv) {
             guard_souls = kcd2::read_guard_souls(o.db, filter, quests);
             const bool with_guards = !guard_souls.empty();
             std::string roles = kcd2::emit_storm_roles(o.modid, personas, only, o.dialogue_role,
-                                                       quests, &talkable, guard_souls, dance_souls);
+                                                       quests, &talkable, guard_souls, dance_souls, qa_npcs);
             if (talkable == 0) {
                 throw std::runtime_error("--dialogue-souls matched none of the renamed souls");
             }
@@ -450,27 +450,26 @@ int main(int argc, char** argv) {
                 data_pak.add("Quests/" + o.modid + "/" + level + ".xml",
                              kcd2::emit_quest_level(o.modid, level, dialogue_name, personas, quests,
                                                     locate_souls, with_guards, qa_npcs));
-                // Base talk.xml holds only Tier 2 freeform + story quest beats (~150 KB).
+                // Base talk.xml holds only Tier 2 freeform + story quest beats (~0.8 MB).
                 data_pak.add(level_dir + dialogue_name + ".xml",
                              kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role,
-                                                 o.beat_seconds, all_beats, {}, false));
-                // Shard this level's QA NPCs across sibling talk_qa_0..N-1 FaderDialogs so
-                // KCD2 hydrates 16 small ~3.8 MB dialogs instead of one monolithic 80 MB DOM.
-                const std::size_t qa_shards = kcd2::qa_dialogue_shard_count(qa_npcs, level);
-                if (qa_shards > 0) {
-                    std::vector<std::vector<kcd2::QaNpc>> buckets(qa_shards);
+                                                 o.beat_seconds, all_beats, {}, false, 0));
+                // Shard this level's QA NPCs across 16 dedicated-metarole talk_qa_0..15 FaderDialogs
+                // (each ~3.3 MB / ~600 Decisions / ~6,100 Sequences) to defeat O(S^2) Skald hydration.
+                if (kcd2::level_has_qa_npcs(qa_npcs, level)) {
+                    std::vector<std::vector<kcd2::QaNpc>> buckets(kcd2::kQaDialogueShards);
                     for (const kcd2::QaNpc& q : qa_npcs) {
                         if (q.level.empty() || q.level == level) {
-                            const std::size_t b = static_cast<std::size_t>(q.id > 0 ? q.id : 0) % qa_shards;
-                            buckets[b].push_back(q);
+                            const std::size_t sh = static_cast<std::size_t>(q.id > 0 ? q.id : 0) % kcd2::kQaDialogueShards;
+                            buckets[sh].push_back(q);
                         }
                     }
                     const std::vector<kcd2::QuestBeat> no_beats;
-                    for (std::size_t sh = 0; sh < qa_shards; ++sh) {
+                    for (std::size_t sh = 0; sh < kcd2::kQaDialogueShards; ++sh) {
                         const std::string sh_node = kcd2::qa_dialogue_shard_node(sh);
                         data_pak.add(level_dir + sh_node + ".xml",
-                                     kcd2::emit_dialogue(o.modid, sh_node, o.dialogue_role,
-                                                         o.beat_seconds, no_beats, buckets[sh], true));
+                                     kcd2::emit_dialogue(o.modid, sh_node, kcd2::qa_shard_role(sh),
+                                                         o.beat_seconds, no_beats, buckets[sh], true, sh));
                     }
                 }
                 if (with_guards) {

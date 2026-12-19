@@ -120,97 +120,17 @@ bool asks_to_dance(std::string_view said) {
     return norm == " dance " || norm == " a dance ";
 }
 
-bool reply_refuses_dance(std::string_view reply) {
-    if (reply.empty()) return false;
-    // Normalize apostrophes and punctuation to spaces while keeping contractions readable.
-    std::string norm;
-    norm.reserve(reply.size() + 2);
-    norm.push_back(' ');
-    bool last_space = true;
-    for (std::size_t i = 0; i < reply.size(); ++i) {
-        const unsigned char c = static_cast<unsigned char>(reply[i]);
-        // Collapse UTF-8 right single quotation mark (U+2019: E2 80 99) and ASCII apostrophe.
-        if (c == '\'') {
-            continue;
-        }
-        if (c == 0xE2 && i + 2 < reply.size() &&
-            static_cast<unsigned char>(reply[i + 1]) == 0x80 &&
-            (static_cast<unsigned char>(reply[i + 2]) == 0x98 ||
-             static_cast<unsigned char>(reply[i + 2]) == 0x99)) {
-            i += 2;
-            continue;
-        }
-        if (std::isalnum(c)) {
-            norm.push_back(static_cast<char>(std::tolower(c)));
-            last_space = false;
-        } else if (!last_space) {
-            norm.push_back(' ');
-            last_space = true;
-        }
-    }
-    if (!last_space) norm.push_back(' ');
-
-    static constexpr std::string_view kRefusals[] = {
-        " id rather ",
-        " i would rather ",
-        " rather not ",
-        " rather scrub ",
-        " rather be ",
-        " not dancing ",
-        " wont dance ",
-        " will not dance ",
-        " dont dance ",
-        " do not dance ",
-        " cant dance ",
-        " cannot dance ",
-        " no dance ",
-        " no dancing ",
-        " no use for dancing ",
-        " no time for dancing ",
-        " not one for dancing ",
-        " not one for swaying ",
-        " not in the mood ",
-        " i decline ",
-        " i must decline ",
-        " i refuse ",
-        " must refuse ",
-        " no thank you ",
-        " no thanks ",
-        " find someone else ",
-        " ask someone else ",
-        " try someone else ",
-        " leave me be ",
-        " leave me alone ",
-        " forget it ",
-        " not with you ",
-        " keep your feet ",
-        " my feet ache ",
-        " too tired to dance ",
-        " im married ",
-        " i am married ",
-        " my husband ",
-        " my wife ",
-        " better things to do ",
-        " hold my ground ",
-        " duties to see to ",
-        " ill pass ",
-        " i will pass ",
-        " better stay ",
-        " poor choice ",
-        " not interested ",
-        " no time for ",
-        " save it ",
-        " maybe another time ",
-        " another time ",
-        " some other time ",
-        " note the user ",
-        " corrected response ",
-        " strict adherence ",
+std::vector<Message> dance_judge_messages(std::string_view reply) {
+    return {
+        {"system",
+         "You classify whether an NPC's spoken reply to a dance invitation is an acceptance or a refusal.\n"
+         "Reply with exactly one word: YES if the NPC agrees or accepts to dance now, or NO if the NPC "
+         "declines, refuses, deflects, makes an excuse, tells the player to ask someone else, or expresses "
+         "unwillingness to dance."},
+        {"user",
+         "The player asked the NPC to dance. The NPC replied:\n\"" + std::string(reply) +
+             "\"\n\nDid the NPC agree to dance now? Answer YES or NO."},
     };
-    for (std::string_view phrase : kRefusals) {
-        if (norm.find(phrase) != std::string::npos) return true;
-    }
-    return false;
 }
 
 DanceVerdict evaluate_dance_request(std::string_view soul,
@@ -218,7 +138,9 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
                                     const Approach& approach,
                                     std::string_view anim,
                                     const SoulRecord& record,
-                                    const GuardPresence& guard_presence) {
+                                    const GuardPresence& guard_presence,
+                                    bool male_dance_bias,
+                                    std::string_view role) {
     DanceVerdict out;
     out.variant = pick_dance_variant(soul, record.met);
 
@@ -352,7 +274,7 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
         }
     }
 
-    if (gender == "male") {
+    if (gender == "male" && male_dance_bias) {
         const bool rowdy_comrade =
             friendly && (dru >= 0.20 || approach.activity == "drinking" ||
                          anim_lo.find("drink") != std::string::npos ||
@@ -372,9 +294,13 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
             out.accepted = true;
             out.reason_code = "comrade";
             out.direction =
-                "[Henry invites you to join him for a lively tavern dance, and you are glad to "
-                "take a turn with a comrade. Accept cheerfully in one short spoken sentence "
-                "(under 12 words).]";
+                role == "follow"
+                    ? "[Henry invites you to join him for a lively tavern dance and offers to let "
+                      "you lead, and you are glad to take a turn with a comrade. Accept cheerfully "
+                      "in one short spoken sentence (under 12 words).]"
+                    : "[Henry invites you to join him for a lively tavern dance, and you are glad "
+                      "to take a turn with a comrade. Accept cheerfully in one short spoken "
+                      "sentence (under 12 words).]";
             return out;
         }
     }
@@ -431,8 +357,13 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
     out.accepted = true;
     out.reason_code = "ok";
     out.direction =
-        "[Henry invites you to dance while the music plays, and you are happy to join him for "
-        "a turn on the floor. Accept warmly in character in one short spoken sentence (under 12 words).]";
+        role == "follow"
+            ? "[Henry invites you to dance while the music plays and offers to let you lead, and "
+              "you are happy to take a turn on the floor. Accept warmly in character in one short "
+              "spoken sentence (under 12 words).]"
+            : "[Henry invites you to dance while the music plays, and you are happy to join him "
+              "for a turn on the floor. Accept warmly in character in one short spoken sentence "
+              "(under 12 words).]";
     return out;
 }
 

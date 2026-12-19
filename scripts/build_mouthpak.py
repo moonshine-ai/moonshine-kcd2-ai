@@ -49,6 +49,7 @@ IMG = "Animations/Animations.img"
 IMG_PAK = "Animations.pak"
 FEMALE_QUEST_DBA = "Animations/humans/female/female_quest.dba"
 TESTS_MALE_ADB = "Animations/Mannequin/ADB/tests_male.adb"
+MALE_QUEST_ADB = "Animations/Mannequin/ADB/male_quest.adb"
 MALE_CTRLDEFS = "Animations/Mannequin/ADB/kcd_male_controllerdefs.xml"
 
 CLIP_DIR = "Animations/humans/facials/moonshine"
@@ -126,6 +127,165 @@ def quat_mul(
 
 def quat_conj(q: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
     return (-q[0], -q[1], -q[2], q[3])
+
+
+def quat_rot(
+    q: tuple[float, float, float, float], v: tuple[float, float, float]
+) -> tuple[float, float, float]:
+    qx, qy, qz, qw = q
+    vx, vy, vz = v
+    tx = 2.0 * (qy * vz - qz * vy)
+    ty = 2.0 * (qz * vx - qx * vz)
+    tz = 2.0 * (qx * vy - qy * vx)
+    return (
+        vx + qw * tx + (qy * tz - qz * ty),
+        vy + qw * ty + (qz * tx - qx * tz),
+        vz + qw * tz + (qx * ty - qy * tx),
+    )
+
+
+def _sample_rot_track(
+    times: list[int], vals: list[tuple[float, float, float, float]], fr: int
+) -> tuple[float, float, float, float]:
+    if not times or fr <= times[0]:
+        return vals[0]
+    if fr >= times[-1]:
+        return vals[-1]
+    lo, hi = 0, len(times) - 1
+    while lo + 1 < hi:
+        mid = (lo + hi) >> 1
+        if times[mid] <= fr:
+            lo = mid
+        else:
+            hi = mid
+    t0, t1 = times[lo], times[hi]
+    a = (fr - t0) / (t1 - t0) if t1 > t0 else 0.0
+    q0, q1 = vals[lo], vals[hi]
+    if q0[0] * q1[0] + q0[1] * q1[1] + q0[2] * q1[2] + q0[3] * q1[3] < 0.0:
+        q1 = (-q1[0], -q1[1], -q1[2], -q1[3])
+    q = (
+        q0[0] + (q1[0] - q0[0]) * a,
+        q0[1] + (q1[1] - q0[1]) * a,
+        q0[2] + (q1[2] - q0[2]) * a,
+        q0[3] + (q1[3] - q0[3]) * a,
+    )
+    n = math.sqrt(q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3]) or 1.0
+    return (q[0] / n, q[1] / n, q[2] / n, q[3] / n)
+
+
+def _synthesize_level_camera_track(
+    m_by_name: dict[str, dict],
+    rot_tracks: dict[str, tuple[list[int], list[tuple[float, float, float, float]]]],
+) -> tuple[list[int], list[tuple[float, float, float, float]]] | None:
+    """Build a horizon-stabilized local rotation track for `camera` (child of `Head`).
+
+    CryEngine's `male.chr` `camera` bone maps local +X -> World Up, +Y -> World Forward,
+    +Z -> World Left. Cancelling `Head` roll and damping pitch to 25% keeps the first-person
+    view comfortable through the follow role's ~19 spins and the 1.48 m partner lift while
+    NPC partners (who lack `AnimateCamera`) ignore the `camera` bone completely.
+    """
+    if "camera" not in m_by_name or "Head" not in m_by_name:
+        return None
+    # Build ancestor chain from root down to Head
+    chain: list[str] = []
+    cur: str | None = "Head"
+    while cur is not None and cur in m_by_name:
+        chain.append(cur)
+        cur = m_by_name[cur]["parent_name"]
+    chain.reverse()
+
+    # Local bind rotations for chain bones lacking an animated track
+    local_bind_q: dict[str, tuple[float, float, float, float]] = {}
+    for b in chain:
+        par = m_by_name[b]["parent_name"]
+        if par is None or par not in m_by_name:
+            local_bind_q[b] = m_by_name[b]["wq"]
+        else:
+            local_bind_q[b] = quat_mul(quat_conj(m_by_name[par]["wq"]), m_by_name[b]["wq"])
+
+    max_frame = 0
+    for b in chain:
+        if b in rot_tracks and rot_tracks[b][0]:
+            max_frame = max(max_frame, rot_tracks[b][0][-1])
+    if max_frame <= 0:
+        return None
+
+    # Local forward direction of Head in bind pose (maps to world +Y)
+    head_fwd_local = quat_rot(quat_conj(m_by_name["Head"]["wq"]), (0.0, 1.0, 0.0))
+
+    step = 3  # 10 Hz at 30 fps
+    frames = list(range(0, max_frame + 1, step))
+    if frames[-1] != max_frame:
+        frames.append(max_frame)
+
+    head_wqs: list[tuple[float, float, float, float]] = []
+    raw_yaw: list[float] = []
+    raw_pitch: list[float] = []
+    for fr in frames:
+        wq = (0.0, 0.0, 0.0, 1.0)
+        for b in chain:
+            if b in rot_tracks and rot_tracks[b][0]:
+                lq = _sample_rot_track(rot_tracks[b][0], rot_tracks[b][1], fr)
+            else:
+                lq = local_bind_q[b]
+            wq = quat_mul(wq, lq)
+        head_wqs.append(wq)
+        fwd = quat_rot(wq, head_fwd_local)
+        raw_yaw.append(math.atan2(fwd[1], fwd[0]))
+        raw_pitch.append(math.asin(max(-0.95, min(0.95, fwd[2]))))
+
+    # Unwrap yaw so Gaussian smoothing never glitches across +/- pi
+    unwrapped_yaw = [raw_yaw[0]]
+    for i in range(1, len(raw_yaw)):
+        d = raw_yaw[i] - raw_yaw[i - 1]
+        while d > math.pi:
+            d -= 2.0 * math.pi
+        while d < -math.pi:
+            d += 2.0 * math.pi
+        unwrapped_yaw.append(unwrapped_yaw[-1] + d)
+
+    def _gauss_smooth(vals: list[float], sigma_samples: float) -> list[float]:
+        n = len(vals)
+        if n <= 1 or sigma_samples <= 0.0:
+            return list(vals)
+        rad = max(1, int(math.ceil(3.0 * sigma_samples)))
+        out_v: list[float] = []
+        inv2s2 = 0.5 / (sigma_samples * sigma_samples)
+        for i in range(n):
+            acc = 0.0
+            wsum = 0.0
+            lo = max(0, i - rad)
+            hi = min(n - 1, i + rad)
+            for j in range(lo, hi + 1):
+                w = math.exp(-((j - i) * (j - i)) * inv2s2)
+                acc += vals[j] * w
+                wsum += w
+            out_v.append(acc / wsum)
+        return out_v
+
+    # Strong low-pass damping on vertical pitch (sigma = 1.6s @ 10Hz -> 16 samples) to eliminate
+    # twitchy head-bob while preserving full natural vertical range; light smoothing on yaw (0.15s).
+    # Apply a -20 deg (-0.35 rad) downward bias so the partner's face, upper torso, and held
+    # hands sit comfortably in frame throughout the spins and lift.
+    smooth_pitch = [p - 0.35 for p in _gauss_smooth(raw_pitch, 16.0)]
+    smooth_yaw = _gauss_smooth(unwrapped_yaw, 1.5)
+
+    cam_rots: list[tuple[float, float, float, float]] = []
+    for wq, yaw, pitch in zip(head_wqs, smooth_yaw, smooth_pitch):
+        cp = math.cos(pitch)
+        fx, fy, fz = cp * math.cos(yaw), cp * math.sin(yaw), math.sin(pitch)
+        # Camera local +Y = world forward (fx, fy, fz)
+        # Camera local +X = world up (0, 0, 1) projected orthogonal to +Y (zero roll)
+        ux, uy, uz = -fz * fx, -fz * fy, 1.0 - fz * fz
+        un = math.sqrt(ux * ux + uy * uy + uz * uz) or 1.0
+        ux, uy, uz = ux / un, uy / un, uz / un
+        # Camera local +Z = (+X) x (+Y) (world left, right-handed)
+        lx = uy * fz - uz * fy
+        ly = uz * fx - ux * fz
+        lz = ux * fy - uy * fx
+        wq_cam = mat34_to_quat((ux, fx, lx, 0.0, uy, fy, ly, 0.0, uz, fz, lz, 0.0))
+        cam_rots.append(quat_mul(quat_conj(wq), wq_cam))
+    return frames, cam_rots
 
 
 def mat34_to_quat(m: tuple[float, ...]) -> tuple[float, float, float, float]:
@@ -255,23 +415,27 @@ def _keep_position_track(bone_name: str) -> bool:
 
 
 def retarget_couple_dance_clips(
-    dba_bytes: bytes, f_chr: bytes, m_chr: bytes
+    dba_bytes: bytes,
+    f_chr: bytes,
+    m_chr: bytes,
+    clip_map: tuple[tuple[str, str], ...] = COUPLE_DANCE_MAP,
+    synthesize_camera: bool = True,
 ) -> dict[str, tuple[bytes, str]]:
-    """Return {pak_caf_path: (caf_bytes, src_stem)} for the 4 retargeted male partner clips."""
+    """Return {pak_caf_path: (caf_bytes, src_stem)} for the requested couple-dance clips."""
     f_by_cid, f_by_name = read_skeleton_map(f_chr)
     _m_by_cid, m_by_name = read_skeleton_map(m_chr)
 
     # Per-bone character-space bind-pose correction C[m_name] = conj(B_F[f_name]) * B_M[m_name]
     c_rot: dict[str, tuple[float, float, float, float]] = {}
     for m_name, m_rec in m_by_name.items():
-        f_name = "Human_Female" if m_name == "Human_Male" else m_name
+        f_name = "Human_Female" if (m_name == "Human_Male" and "Human_Female" in f_by_name) else m_name
         if f_name in f_by_name:
             c_rot[m_name] = quat_mul(quat_conj(f_by_name[f_name]["wq"]), m_rec["wq"])
         else:
             c_rot[m_name] = (0.0, 0.0, 0.0, 1.0)
 
     hips_z_scale = m_by_name["Hips"]["wp"][2] / f_by_name["Hips"]["wp"][2]
-    want_map = dict(COUPLE_DANCE_MAP)
+    want_map = dict(clip_map)
     results: dict[str, tuple[bytes, str]] = {}
 
     for ctype, cver, _cid, c in kcd2_facial.chunks(dba_bytes):
@@ -354,6 +518,8 @@ def retarget_couple_dance_clips(
             dst_stem = want_map[stem]
             bodies: list[tuple[int, int, bytes]] = [(CHUNK_MOTION_PARAMS, 0x0925, mp_bytes)]
             ctrl_chunks: list[tuple[int, bytes]] = []
+            retargeted_rot_tracks: dict[str, tuple[list[int], list[tuple[float, float, float, float]]]] = {}
+            has_camera_track = False
 
             for k in range(n_ctrl):
                 bcid, pt, pv, rt, rv = struct.unpack_from("<5I", c, ctrl_at + 20 * k)
@@ -450,6 +616,45 @@ def retarget_couple_dance_clips(
                     if pos_info == 1:
                         payload += _padded(p_tbytes)
                 ctrl_chunks.append((m_cid, bytes(payload)))
+                if rots is not None:
+                    retargeted_rot_tracks[m_name] = (r_frames, rots)
+                if m_name == "camera":
+                    has_camera_track = True
+
+            # Synthesize a horizon-stabilized `camera` rotation track when absent (so Henry
+            # can play the follow role in first-person with AnimateCamera while NPCs ignore it).
+            if synthesize_camera and not has_camera_track and "camera" in m_by_name:
+                syn = _synthesize_level_camera_track(m_by_name, retargeted_rot_tracks)
+                if syn is not None:
+                    c_frames, c_rots = syn
+                    c_cid = m_by_name["camera"]["cid"]
+                    c_tfmt, c_tbytes = _pack_keytimes(c_frames)
+                    c_head = (
+                        struct.pack(
+                            "<IHH6B",
+                            c_cid,
+                            len(c_rots),
+                            0,
+                            FORMAT_NO_COMPRESS_QUAT,
+                            c_tfmt,
+                            0,
+                            0,
+                            0,
+                            1,
+                        )
+                        + b"\0\0"
+                    )
+                    c_payload = bytearray(c_head)
+                    prev_c = None
+                    for q in c_rots:
+                        if prev_c is not None and (
+                            prev_c[0] * q[0] + prev_c[1] * q[1] + prev_c[2] * q[2] + prev_c[3] * q[3]
+                        ) < 0.0:
+                            q = (-q[0], -q[1], -q[2], -q[3])
+                        prev_c = q
+                        c_payload += struct.pack("<4f", *q)
+                    c_payload += c_tbytes
+                    ctrl_chunks.append((c_cid, bytes(c_payload)))
 
             # CryEngine requires controller chunks sorted ascending by controller ID for binary search!
             ctrl_chunks.sort(key=lambda item: item[0])
@@ -470,10 +675,10 @@ def retarget_couple_dance_clips(
             )
             results["%s/%s.caf" % (MALE_DANCE_DIR, dst_stem)] = (caf_bytes, stem)
 
-    if len(results) != len(COUPLE_DANCE_MAP):
+    if len(results) != len(clip_map):
         raise SystemExit(
-            "expected %d couple dance clips in %s, found %d"
-            % (len(COUPLE_DANCE_MAP), FEMALE_QUEST_DBA, len(results))
+            "expected %d couple dance clips, found %d"
+            % (len(clip_map), len(results))
         )
     return results
 
@@ -484,7 +689,10 @@ def retarget_couple_dance_clips(
 def patch_male_controllerdefs(xml_bytes: bytes) -> bytes:
     """Grant FacialExpression+Looking scope ownership to the two repurposed tests_male.adb fragments."""
     text = xml_bytes.decode("utf-8")
-    for frag in ("Test_Party_Standing_Dancing_In", "Test_HalberdierGuard_Transition"):
+    for frag in (
+        "Test_Party_Standing_Dancing_In",
+        "Test_HalberdierGuard_Transition",
+    ):
         old = f'<{frag} scopes="FullBody" />'
         new = f'<{frag} scopes="FullBody+FacialExpression+Looking" />'
         if new not in text:
@@ -495,12 +703,33 @@ def patch_male_controllerdefs(xml_bytes: bytes) -> bytes:
 
 
 def patch_tests_male_adb(adb_bytes: bytes) -> bytes:
-    """Bind `Test_Party_Standing_Dancing_In` (variant 1) and `Test_HalberdierGuard_Transition` (variant 2)
-    in `tests_male.adb` while keeping their exact precompiled GUIDs from `actor_anim_action.tbl`."""
+    """Bind repurposed `tests_male.adb` fragments for male couple dancing (both Henry-leads
+    and Henry-follows roles, variants 1 and 2) while keeping their exact precompiled GUIDs."""
     text = adb_bytes.decode("utf-8")
     nl = "\r\n" if "\r\n" in text[:400] else "\n"
 
-    def dance_tag_block(tag_name: str, guid_body: str, guid_look: str, loop_clip: str) -> str:
+    def dance_tag_block(
+        tag_name: str,
+        guid_body: str,
+        guid_look: str,
+        in_clip: str,
+        loop_clip: str,
+        out_clip: str,
+        animate_camera: bool = False,
+    ) -> str:
+        cam_layer = ""
+        if animate_camera:
+            cam_layer = (
+                f"\t\t\t\t<ProcLayer>{nl}"
+                f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+                f'\t\t\t\t\t<Procedural type="AnimateCamera">{nl}'
+                f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+                f'\t\t\t\t\t\t\t<Offset value="0" />{nl}'
+                f'\t\t\t\t\t\t\t<BlendPos value="0" />{nl}'
+                f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+                f"\t\t\t\t\t</Procedural>{nl}"
+                f"\t\t\t\t</ProcLayer>{nl}"
+            )
         return (
             f"<{tag_name}>{nl}"
             f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="{guid_look}" Tags="Scope_Looking">{nl}'
@@ -512,11 +741,11 @@ def patch_tests_male_adb(adb_bytes: bytes) -> bytes:
             f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="{guid_body}" Tags="">{nl}'
             f"\t\t\t\t<AnimLayer>{nl}"
             f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0" />{nl}'
-            f'\t\t\t\t\t<Animation name="mn_couple_in_partner_m" />{nl}'
+            f'\t\t\t\t\t<Animation name="{in_clip}" />{nl}'
             f'\t\t\t\t\t<Blend ExitTime="-1" StartTime="0" Duration="0.2" />{nl}'
             f'\t\t\t\t\t<Animation name="{loop_clip}" />{nl}'
             f'\t\t\t\t\t<Blend ExitTime="-1" StartTime="0" Duration="0.2" />{nl}'
-            f'\t\t\t\t\t<Animation name="mn_couple_out_partner_m" />{nl}'
+            f'\t\t\t\t\t<Animation name="{out_clip}" />{nl}'
             f"\t\t\t\t</AnimLayer>{nl}"
             f"\t\t\t\t<ProcLayer>{nl}"
             f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
@@ -551,6 +780,7 @@ def patch_tests_male_adb(adb_bytes: bytes) -> bytes:
             f"\t\t\t\t\t\t</ProceduralParams>{nl}"
             f"\t\t\t\t\t</Procedural>{nl}"
             f"\t\t\t\t</ProcLayer>{nl}"
+            f"{cam_layer}"
             f"\t\t\t\t<ProcLayer>{nl}"
             f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
             f'\t\t\t\t\t<Procedural type="GroundAlignment">{nl}'
@@ -565,25 +795,118 @@ def patch_tests_male_adb(adb_bytes: bytes) -> bytes:
         )
 
     replacements = (
+        # Male NPC Follow (Henry leads): retargeted partner clips, no AnimateCamera
         (
             "Test_Party_Standing_Dancing_In",
             "66ac6333-e60c-4ad9-9030-1107707d5610",
             "c22662dd-5576-4dd4-8bb2-4783ca944ea1",
+            "mn_couple_in_partner_m",
             "mn_couple_a_partner_m",
+            "mn_couple_out_partner_m",
+            False,
         ),
         (
             "Test_HalberdierGuard_Transition",
             "15ec5454-31da-4c80-bd0f-7d62015c7657",
             "c20228f2-55de-4d92-b2a0-6388a27d5d65",
+            "mn_couple_in_partner_m",
             "mn_couple_b_partner_m",
+            "mn_couple_out_partner_m",
+            False,
         ),
     )
-    for tag_name, guid_body, guid_look, loop_clip in replacements:
+    for tag_name, guid_body, guid_look, in_clip, loop_clip, out_clip, anim_cam in replacements:
         pat = re.compile(rf"<{tag_name}>.*?</{tag_name}>", re.DOTALL)
         if not pat.search(text):
             raise SystemExit(f"<{tag_name}> not found in {TESTS_MALE_ADB}")
-        text = pat.sub(dance_tag_block(tag_name, guid_body, guid_look, loop_clip), text, count=1)
+        text = pat.sub(
+            dance_tag_block(tag_name, guid_body, guid_look, in_clip, loop_clip, out_clip, anim_cam),
+            text,
+            count=1,
+        )
     return text.encode("utf-8")
+
+
+def patch_male_quest_adb(adb_bytes: bytes) -> bytes:
+    """Bind `Quest_MagicArrowTest` (unused test fragment with `hasAlignProcclip="true"` and
+    identity `init_align0` in `actor_anim_action.tbl`) to Henry's Follow couple-dance role."""
+    text = adb_bytes.decode("utf-8")
+    nl = "\r\n" if "\r\n" in text[:400] else "\n"
+    block = (
+        f"<Quest_MagicArrowTest>{nl}"
+        f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="7d0a4785-668f-433f-ae8e-96d9488e44de" Tags="Scope_Looking">{nl}'
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.2" />{nl}'
+        f'\t\t\t\t\t<Procedural type="" />{nl}'
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t</Fragment>{nl}"
+        f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="6611e348-7ffa-0000-0000-000000000000" Tags="">{nl}'
+        f"\t\t\t\t<AnimLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0" />{nl}'
+        f'\t\t\t\t\t<Animation name="mn_couple_in_partner_m" />{nl}'
+        f'\t\t\t\t\t<Blend ExitTime="-1" StartTime="0" Duration="0.2" />{nl}'
+        f'\t\t\t\t\t<Animation name="mn_couple_a_partner_m" />{nl}'
+        f'\t\t\t\t\t<Blend ExitTime="-1" StartTime="0" Duration="0.2" />{nl}'
+        f'\t\t\t\t\t<Animation name="mn_couple_out_partner_m" />{nl}'
+        f"\t\t\t\t</AnimLayer>{nl}"
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0" />{nl}'
+        f'\t\t\t\t\t<Procedural type="PositionAdjustAlignBone">{nl}'
+        f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+        f'\t\t\t\t\t\t\t<UseZAxis value="true" />{nl}'
+        f'\t\t\t\t\t\t\t<RotateInAll value="false" />{nl}'
+        f'\t\t\t\t\t\t\t<AlignWOBone value="false" />{nl}'
+        f'\t\t\t\t\t\t\t<ForceAfterBlendIn value="true" />{nl}'
+        f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+        f"\t\t\t\t\t</Procedural>{nl}"
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+        f'\t\t\t\t\t<Procedural type="ColliderMode">{nl}'
+        f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+        f'\t\t\t\t\t\t\t<ColliderMode value="Interactive" />{nl}'
+        f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+        f"\t\t\t\t\t</Procedural>{nl}"
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+        f'\t\t\t\t\t<Procedural type="MovementControlMethod">{nl}'
+        f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+        f'\t\t\t\t\t\t\t<Horizontal value="2" />{nl}'
+        f'\t\t\t\t\t\t\t<Vertical value="2" />{nl}'
+        f'\t\t\t\t\t\t\t<XyMove value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<ZMove value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<Rotate value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<Velocity value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<Inertia value="0" />{nl}'
+        f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+        f"\t\t\t\t\t</Procedural>{nl}"
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+        f'\t\t\t\t\t<Procedural type="AnimateCamera">{nl}'
+        f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+        f'\t\t\t\t\t\t\t<Offset value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<BlendPos value="1" />{nl}'
+        f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+        f"\t\t\t\t\t</Procedural>{nl}"
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t\t<ProcLayer>{nl}"
+        f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+        f'\t\t\t\t\t<Procedural type="GroundAlignment">{nl}'
+        f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+        f'\t\t\t\t\t\t\t<Enable value="0" />{nl}'
+        f'\t\t\t\t\t\t\t<KeepZeroRootOffset value="false" />{nl}'
+        f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+        f"\t\t\t\t\t</Procedural>{nl}"
+        f"\t\t\t\t</ProcLayer>{nl}"
+        f"\t\t\t</Fragment>{nl}"
+        f"\t\t</Quest_MagicArrowTest>"
+    )
+    pat = re.compile(r"<Quest_MagicArrowTest>.*?</Quest_MagicArrowTest>", re.DOTALL)
+    if not pat.search(text):
+        raise SystemExit("<Quest_MagicArrowTest> not found in " + MALE_QUEST_ADB)
+    return pat.sub(block, text, count=1).encode("utf-8")
 
 
 # ------------------------------------------------------------------ the animation image
@@ -721,14 +1044,15 @@ def build(
 
     wanted_anim = [IMG]
     if couple_dance:
-        wanted_anim.extend([FEMALE_QUEST_DBA, TESTS_MALE_ADB, MALE_CTRLDEFS])
+        wanted_anim.extend([FEMALE_QUEST_DBA, TESTS_MALE_ADB, MALE_QUEST_ADB, MALE_CTRLDEFS])
     anim_files = read_from_paks([str(game / "Data" / IMG_PAK)], tuple(wanted_anim))
 
     if couple_dance:
         char_paks = sorted(glob.glob(str(game / "Data" / "IPL_Characters*.pak")))
         chrs = read_from_paks(char_paks, (FEMALE_CHR, MALE_CHR))
         retargeted = retarget_couple_dance_clips(
-            anim_files[FEMALE_QUEST_DBA], chrs[FEMALE_CHR], chrs[MALE_CHR]
+            anim_files[FEMALE_QUEST_DBA], chrs[FEMALE_CHR], chrs[MALE_CHR],
+            clip_map=COUPLE_DANCE_MAP, synthesize_camera=True,
         )
         for caf_path, (caf_bytes, src_stem) in retargeted.items():
             members[caf_path] = caf_bytes
@@ -736,6 +1060,7 @@ def build(
             template_stems[caf_path] = src_stem
         members[MALE_CTRLDEFS] = patch_male_controllerdefs(anim_files[MALE_CTRLDEFS])
         members[TESTS_MALE_ADB] = patch_tests_male_adb(anim_files[TESTS_MALE_ADB])
+        members[MALE_QUEST_ADB] = patch_male_quest_adb(anim_files[MALE_QUEST_ADB])
 
     members[IMG] = with_headers(anim_files[IMG], all_img_clips, template_stems)
 

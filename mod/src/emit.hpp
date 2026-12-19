@@ -58,7 +58,8 @@ std::string emit_storm_roles(const std::string& modid,
                              const std::vector<Quest>& quests,
                              std::size_t* granted,
                              const std::vector<GuardSoul>& guards = {},
-                             const std::vector<DanceSoul>& dance_souls = {});
+                             const std::vector<DanceSoul>& dance_souls = {},
+                             const std::vector<QaNpc>& qa_npcs = {});
 
 // Minstrel & couple-dancing Skald roles, metaroles, dialogues, and localization rows.
 std::string minstrel_role(const std::string& modid);
@@ -1462,8 +1463,11 @@ constexpr const char* kPlayerSoulGuid = "4c2dcffb-dea1-6263-72d7-b39f4db2d8b5";
 // wordless beat, but carrying <Triggers> that fire the dialogue's Out port for that
 // quest command. The face sequences all require it to be 0, so while a beat is asked
 // for exactly one sequence is available, and its ExitScript hands the code back.
-std::size_t qa_dialogue_shard_count(const std::vector<QaNpc>& qa_npcs, const std::string& level);
+constexpr std::size_t kQaDialogueShards = 16;
+std::string qa_shard_role(std::size_t shard);
+std::string qa_shard_metarole(std::size_t shard);
 std::string qa_dialogue_shard_node(std::size_t shard);
+bool level_has_qa_npcs(const std::vector<QaNpc>& qa_npcs, const std::string& level);
 
 std::string emit_dialogue(const std::string& modid,
                           const std::string& name,
@@ -1471,7 +1475,8 @@ std::string emit_dialogue(const std::string& modid,
                           double beat_seconds,
                           const std::vector<QuestBeat>& beats,
                           const std::vector<QaNpc>& qa_npcs = {},
-                          bool is_qa_shard = false);
+                          bool is_qa_shard = false,
+                          std::size_t shard_idx = 0);
 
 // Data/Quests/<modid>/<level>/guard_talk.xml -- adds "Can you help me find someone?"
 // as a Priority="General" root option on friendly guards without overriding their

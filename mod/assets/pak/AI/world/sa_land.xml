@@ -1827,6 +1827,7 @@
 			<Variable name="mn_tags" type="_string" values="" isPersistent="0" form="single" />
 			<Variable name="mn_token" type="_int" values="0" isPersistent="0" form="single" />
 			<Variable name="mn_solo" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_noAlign" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_release" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_cancelled" type="_bool" values="false" isPersistent="0" form="single" />
 		</Variables>
@@ -1858,7 +1859,14 @@
 											<Else canSkip="1">
 												<Selector>
 													<Sequence>
-														<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="$mn_anchor" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+														<IfElseCondition failOnCondition="false" condition="$mn_noAlign" saveVersion="2">
+															<Then canSkip="1">
+																<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+															</Then>
+															<Else canSkip="1">
+																<JoinedAnimationAction requiresMovement="false" lockContext="$mn_anchor" lockName="$mn_lockName" lockCount="2" timeout="&apos;10s&apos;" ignoreOthersLeaving="false" fragment="$mn_frag" tags="$mn_tags" eventReferenceObject="" alignObject="$mn_anchor" slaveObject="" resourceOverride="" allowTorchForPlayer="false" />
+															</Else>
+														</IfElseCondition>
 														<ExecuteLua code="if Moonshine and Moonshine.PlayerOrderEvent then Moonshine.PlayerOrderEvent(entity, data, &apos;done&apos;) end" />
 													</Sequence>
 													<Sequence>

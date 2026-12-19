@@ -212,8 +212,7 @@ std::string voice_script(const std::string& body, const std::string& npc, const 
                 if (end != std::string::npos) {
                     const std::string words = xml_unescape(chunk.substr(begin, end - begin));
                     if (!words.empty() && words.front() != '(' &&
-                        role.rfind("MOONSHINE_DANCE_", 0) != 0 &&
-                        str_name.find("_dance_ask") == std::string::npos) {
+                        role.rfind("MOONSHINE_DANCE_", 0) != 0) {
                         const std::string who = role == "HENRY" ? "henry" : npc;
                         if (!script.empty()) script += "; ";
                         // The speaker's entity name rides on the other party's lines, so
@@ -359,6 +358,163 @@ std::string voiced_sequences(const std::string& xml, const std::string& npc, con
         bodies += "<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"" + name +
                   "__c\"><Decision Name=\"" + name + "__v\" Autoselect=\"true\"><Sequences>" +
                   inner + "</Sequences></Decision></Sequence>\r\n";
+    }
+    return out;
+}
+
+// Compact variant of voice_script for baked QA lines: omits verbatim English text from the
+// XML ExitScript (VoiceScripted resolves localized text at runtime when needed) and prefixes
+// Moonshine.VoiceSeq(slot) so all voiced bodies for one NPC share a single qa_v_<idx> Decision.
+std::string voice_script_compact(const std::string& body, const std::string& npc, const std::string& soul, int slot) {
+    std::string script;
+    std::size_t at = 0;
+    int depth = 0;
+    while (at < body.size()) {
+        if (body.compare(at, 9, "<Sequence") == 0 &&
+            (at + 9 == body.size() || body[at + 9] == ' ' || body[at + 9] == '>')) {
+            ++depth;
+            at += 9;
+            continue;
+        }
+        if (body.compare(at, 12, "</Sequence>") == 0) {
+            if (depth > 0) --depth;
+            at += 12;
+            continue;
+        }
+        constexpr std::string_view kRole = "<Response Role=\"";
+        if (depth == 0 && body.compare(at, kRole.size(), kRole.data()) == 0) {
+            const std::size_t role_at = at + kRole.size();
+            const std::size_t role_end = body.find('"', role_at);
+            const std::size_t resp_end = body.find("</Response>", role_at);
+            if (role_end == std::string::npos || resp_end == std::string::npos) {
+                at += kRole.size();
+                continue;
+            }
+            const std::string role = body.substr(role_at, role_end - role_at);
+            const std::string chunk = body.substr(role_end, resp_end - role_end);
+            const std::size_t text_at = chunk.find("Text=\"");
+            std::string str_name;
+            const std::size_t sn_at = chunk.find("StringName=\"");
+            if (sn_at != std::string::npos) {
+                const std::size_t sn_begin = sn_at + 12;
+                const std::size_t sn_end = chunk.find('"', sn_begin);
+                if (sn_end != std::string::npos) {
+                    str_name = xml_unescape(chunk.substr(sn_begin, sn_end - sn_begin));
+                }
+            }
+            if (text_at != std::string::npos) {
+                const std::size_t begin = text_at + 6;
+                const std::size_t end = chunk.find('"', begin);
+                if (end != std::string::npos) {
+                    const std::string words = xml_unescape(chunk.substr(begin, end - begin));
+                    if (!words.empty() && words.front() != '(' &&
+                        role.rfind("MOONSHINE_DANCE_", 0) != 0) {
+                        const std::string who = role == "HENRY" ? "henry" : npc;
+                        if (script.empty()) script = "Moonshine.VoiceSeq(" + std::to_string(slot) + ")";
+                        const std::string soul_arg = (role == "HENRY" || soul.empty()) ? "nil" : lua_single(soul);
+                        const std::string key_arg = str_name.empty() ? "nil" : lua_single(str_name);
+                        script += "; Moonshine.VoiceScripted(" + key_arg + ",'" + who + "',nil," + soul_arg + ")";
+                    }
+                }
+            }
+            at = resp_end + 12;
+            continue;
+        }
+        ++at;
+    }
+    return script;
+}
+
+// Per-NPC grouped voiced_sequences: routes all voiced sequences of one QA NPC into a single
+// shared <Decision Name="<dec_name>" Autoselect="true"> gated by gvar('<vseq_var>')==<slot>.
+// Cuts Skald Decision count by ~78% and eliminates all __c wrapper Sequences while preserving
+// the exact ExitScript-before-Response pre-play timing of voiced_sequences.
+std::string voiced_sequences_grouped(const std::string& xml, const std::string& npc, const std::string& soul,
+                                     const std::string& dec_name, const std::string& vseq_var,
+                                     int& next_slot, std::string& bodies) {
+    std::string out;
+    std::size_t i = 0;
+    while (i < xml.size()) {
+        const std::size_t at = find_sequence_open(xml, i);
+        if (at == std::string::npos) {
+            out.append(xml, i, std::string::npos);
+            return out;
+        }
+        out.append(xml, i, at - i);
+        const std::size_t tag_end = xml.find('>', at);
+        if (tag_end == std::string::npos) {
+            out.append(xml, at, std::string::npos);
+            return out;
+        }
+        std::size_t j = tag_end + 1;
+        int depth = 1;
+        while (j < xml.size() && depth > 0) {
+            const std::size_t next_open = find_sequence_open(xml, j);
+            const std::size_t next_close = xml.find("</Sequence>", j);
+            if (next_close == std::string::npos) {
+                out.append(xml, at, std::string::npos);
+                return out;
+            }
+            if (next_open != std::string::npos && next_open < next_close) {
+                ++depth;
+                j = next_open + 9;
+            } else {
+                --depth;
+                j = next_close + 12;
+            }
+        }
+        const std::size_t close_at = j - 12;
+        const std::string open = xml.substr(at, tag_end - at);
+        const std::string body =
+            voiced_sequences_grouped(xml.substr(tag_end + 1, close_at - (tag_end + 1)), npc, soul,
+                                     dec_name, vseq_var, next_slot, bodies);
+        const std::string name = tag_attr(open, "Name");
+        const int slot = next_slot + 1;
+        const std::string script = name.empty() ? std::string() : voice_script_compact(body, npc, soul, slot);
+        if (script.empty()) {
+            out += open;
+            out += '>';
+            out += body;
+            out += "</Sequence>";
+            i = j;
+            continue;
+        }
+        next_slot = slot;
+        std::string prompt;
+        std::string first_role = "HENRY";
+        {
+            const std::size_t nested = find_sequence_open(body, 0);
+            const std::size_t p = body.find("<UiPrompt ");
+            if (p != std::string::npos && (nested == std::string::npos || p < nested)) {
+                const std::size_t e = body.find("/>", p);
+                if (e != std::string::npos) prompt = body.substr(p, e + 2 - p);
+            }
+            const std::size_t r = body.find("<Response Role=\"");
+            if (r != std::string::npos && (nested == std::string::npos || r < nested)) {
+                const std::size_t begin = r + 16;
+                const std::size_t e = body.find('"', begin);
+                if (e != std::string::npos) first_role = body.substr(begin, e - begin);
+            }
+        }
+        std::string row = drop_attr(drop_attr(drop_attr(open, "EndType"), "GoToDecision"), "ExitScript");
+        row += " EndType=\"GoTo\" GoToDecision=\"" + dec_name + "\" ExitScript=\"" +
+               xml_escape(script) + "\"";
+        out += row;
+        out += '>';
+        out += prompt;
+        out += "<Elements><Response Role=\"" + first_role + "\" /></Elements></Sequence>";
+        i = j;
+
+        std::string inner = "<Sequence EntryCondition=\"gvar('" + xml_escape(vseq_var) + "')==" +
+                            std::to_string(slot) + "\" Name=\"" + name + "__b\"";
+        for (const char* keep : {"EndType", "GoToDecision", "ExitScript"}) {
+            const std::string value = tag_attr(open, keep);
+            if (!value.empty()) inner += " " + std::string(keep) + "=\"" + value + "\"";
+        }
+        inner += '>';
+        inner += body;
+        inner += "</Sequence>\r\n";
+        bodies += inner;
     }
     return out;
 }
@@ -621,6 +777,25 @@ std::string dance_silent_metarole(const std::string& modid) {
     return "MOONSHINE_DANCE_SILENT_META";
 }
 
+std::string qa_shard_role(std::size_t shard) {
+    return "MOONSHINE_QA_" + std::to_string(shard);
+}
+
+std::string qa_shard_metarole(std::size_t shard) {
+    return "MOONSHINE_QA_" + std::to_string(shard) + "_META";
+}
+
+std::string qa_dialogue_shard_node(std::size_t shard) {
+    return "talk_qa_" + std::to_string(shard);
+}
+
+bool level_has_qa_npcs(const std::vector<QaNpc>& qa_npcs, const std::string& level) {
+    for (const QaNpc& q : qa_npcs) {
+        if (q.level.empty() || q.level == level) return true;
+    }
+    return false;
+}
+
 namespace {
 
 struct VipDanceRole {
@@ -640,7 +815,7 @@ constexpr VipDanceRole kVipDanceRoles[] = {
 };
 
 std::vector<std::string> dance_level_nodes_for(const std::string& level) {
-    std::vector<std::string> nodes = {"minstrel_talk", "dance_silent_talk"};
+    std::vector<std::string> nodes = {"minstrel_talk", "dance_silent_talk_v"};
     if (level == "kutnohorsko") {
         for (const char* ns : {"zikmunduvTabor", "prijezdNaSuchdol", "finale",
                                "utokNaMalesov", "rozinaKniha", "papezskyLegat"}) {
@@ -698,6 +873,9 @@ std::string emit_metarole_table(const std::string& modid, const std::string& met
             s += "\t\t<metarole metarole_name=\"" + taunt_metarole(q.id) + "\" />\r\n";
         }
     }
+    for (std::size_t sh = 0; sh < kQaDialogueShards; ++sh) {
+        s += "\t\t<metarole metarole_name=\"" + qa_shard_metarole(sh) + "\" />\r\n";
+    }
     s += "\t</metaroles>\r\n";
     s += "</database>\r\n";
     return s;
@@ -747,6 +925,9 @@ std::string emit_role_table(const std::string& modid,
     }
     triple(minstrel_role(modid), minstrel_metarole(modid));
     triple(dance_silent_role(modid), dance_silent_metarole(modid));
+    for (std::size_t sh = 0; sh < kQaDialogueShards; ++sh) {
+        triple(qa_shard_role(sh), qa_shard_metarole(sh));
+    }
     for (const auto& vr : kVipDanceRoles) {
         triple(vr.role, vr.metarole);
     }
@@ -772,7 +953,8 @@ std::string emit_storm_roles(const std::string& modid,
                              const std::vector<Quest>& quests,
                              std::size_t* granted,
                              const std::vector<GuardSoul>& guards,
-                             const std::vector<DanceSoul>& dance_souls) {
+                             const std::vector<DanceSoul>& dance_souls,
+                             const std::vector<QaNpc>& qa_npcs) {
     require_identifier(role, "dialogue role");
 
     const std::set<std::string> allowed(only_souls.begin(), only_souls.end());
@@ -809,6 +991,11 @@ std::string emit_storm_roles(const std::string& modid,
         if (!ds.silent_vanilla) continue;
         if (!allowed.empty() && allowed.count(ds.soul_name) == 0) continue;
         rule("dance_sil", ds.soul_name, ds_role);
+    }
+    for (const QaNpc& q : qa_npcs) {
+        if (!allowed.empty() && allowed.count(q.soul_name) == 0) continue;
+        const std::size_t sh = static_cast<std::size_t>(q.id > 0 ? q.id : 0) % kQaDialogueShards;
+        rule("qa", q.soul_name, qa_shard_role(sh));
     }
     // The holder of each quest gets that quest's role as well, so its dialogue has a
     // speaker from the moment the soul is made. Souls made before the mod was enabled
@@ -2096,16 +2283,20 @@ std::string emit_quest_level(const std::string& modid,
     for (std::size_t sh = 0; sh < loc_shards; ++sh) {
         s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + locate_shard_node(level, sh) + ".xml") + "\" />\r\n";
     }
-    const std::size_t qa_shards = qa_dialogue_shard_count(qa_npcs, level);
-    for (std::size_t sh = 0; sh < qa_shards; ++sh) {
-        s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + qa_dialogue_shard_node(sh) + ".xml") + "\" />\r\n";
+    const bool has_qa = level_has_qa_npcs(qa_npcs, level);
+    if (has_qa) {
+        for (std::size_t sh = 0; sh < kQaDialogueShards; ++sh) {
+            s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + qa_dialogue_shard_node(sh) + ".xml") + "\" />\r\n";
+        }
     }
     s += "\t\t\t</Definitions>\r\n";
     s += "\t\t\t<Nodes>\r\n";
     s += "\t\t\t\t<" + dialogue_name + " Name=\"" + dialogue_name + "\" />\r\n";
-    for (std::size_t sh = 0; sh < qa_shards; ++sh) {
-        const std::string qsh = qa_dialogue_shard_node(sh);
-        s += "\t\t\t\t<" + qsh + " Name=\"" + qsh + "\" />\r\n";
+    if (has_qa) {
+        for (std::size_t sh = 0; sh < kQaDialogueShards; ++sh) {
+            const std::string qsh = qa_dialogue_shard_node(sh);
+            s += "\t\t\t\t<" + qsh + " Name=\"" + qsh + "\" />\r\n";
+        }
     }
     if (with_guards) {
         const std::string gnode = guard_dialogue_node();
@@ -9816,6 +10007,7 @@ std::string dance_vip_variable(const std::string& modid, const std::string& tag)
 std::vector<std::pair<std::string, std::string>> dance_localization(const std::string& modid) {
     return {
         {modid + "_dance_ask", "Care to dance?"},
+        {modid + "_dance_ask_follow", "Care to dance? (Let him lead)"},
         {modid + "_dance_yes_silent", "(Nods warmly.)"},
         {modid + "_dance_no_silent", "(Shakes head.)"},
         {modid + "_minstrel_pay", "Strike up a lively tune. (2 groschen)"},
@@ -9858,9 +10050,12 @@ std::string emit_vip_dance_fader(const std::string& modid,
                                  bool happy,
                                  bool henry_svatba_voiced = false,
                                  bool include_silent_decline = false,
-                                 const std::string& silent_decline_exit = "") {
+                                 const std::string& silent_decline_exit = "",
+                                 bool include_follow = false,
+                                 const std::string& follow_exit_script = "") {
     const std::string talk_var = xml_escape(talking_variable(modid));
     const std::string ask_key = xml_escape(modid + "_dance_ask");
+    const std::string ask_follow_key = xml_escape(modid + "_dance_ask_follow");
     const std::string r_esc = xml_escape(role);
     const std::string v_esc = xml_escape(var_name);
     std::string s = skald_header(modid);
@@ -9889,6 +10084,30 @@ std::string emit_vip_dance_fader(const std::string& modid,
     s += "\t\t\t\t\t\t\t\t</Response>\r\n";
     s += "\t\t\t\t\t\t\t</Elements>\r\n";
     s += "\t\t\t\t\t\t</Sequence>\r\n";
+    if (include_follow) {
+        const std::string f_exit = follow_exit_script.empty() ? exit_script : follow_exit_script;
+        s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND gvar('" + v_esc +
+             "')==" + std::to_string(want_val) + "\" EndType=\"EndDialogue\" Name=\"seq_follow\" ExitScript=\"" +
+             xml_escape(f_exit) + "\">\r\n";
+        s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_follow_key +
+             "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
+        s += "\t\t\t\t\t\t\t<Elements>\r\n";
+        s += "\t\t\t\t\t\t\t\t<Response Role=\"HENRY\" ReferenceLength=\"1.5\">\r\n";
+        s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + ask_key + "\" Text=\"Care to dance?\" />\r\n";
+        s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+        s += "\t\t\t\t\t\t\t\t<Response Role=\"" + r_esc + "\" ReferenceLength=\"" + trim_number(ref_len) + "\">\r\n";
+        if (!string_name.empty()) {
+            s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + xml_escape(string_name) + "\" Text=\"" +
+                 xml_escape(fallback_text) + "\" />\r\n";
+        }
+        s += "\t\t\t\t\t\t\t\t\t<Commands>";
+        s += "<FacialMoodCommand Role=\"" + r_esc + "\" FacialMood=\"" + (happy ? "happy1" : "angry1") + "\" />";
+        s += "<CameraCommand Role=\"" + r_esc + "\" CameraType=\"CloseUp\" />";
+        s += "</Commands>\r\n";
+        s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+        s += "\t\t\t\t\t\t\t</Elements>\r\n";
+        s += "\t\t\t\t\t\t</Sequence>\r\n";
+    }
     if (include_silent_decline) {
         s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND gvar('" + v_esc +
              "')==2\" EndType=\"EndDialogue\" Name=\"seq_no\" ExitScript=\"" +
@@ -9912,6 +10131,7 @@ std::string emit_vip_dance_fader(const std::string& modid,
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
+    s = voiced_dialogue(s, "npc", "");
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -9966,6 +10186,7 @@ std::string emit_minstrel_talk_xml(const std::string& modid) {
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
+    s = voiced_dialogue(s, "npc", "");
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -9983,16 +10204,17 @@ std::string emit_dance_silent_talk_xml(const std::string& modid) {
     const std::string s_var = xml_escape(dance_silent_state_variable(modid));
     const std::string role = xml_escape(dance_silent_role(modid));
     const std::string ask_k = xml_escape(modid + "_dance_ask");
+    const std::string ask_f_k = xml_escape(modid + "_dance_ask_follow");
     const std::string yes_k = xml_escape(modid + "_dance_yes_silent");
     const std::string no_k = xml_escape(modid + "_dance_no_silent");
     std::string s = skald_header(modid);
-    s += "\t\t<FaderDialog Name=\"dance_silent_talk\">\r\n";
-    s += "\t\t\t<Text Text=\"dance_silent_talk\" />\r\n";
+    s += "\t\t<FaderDialog Name=\"dance_silent_talk_v\">\r\n";
+    s += "\t\t\t<Text Text=\"dance_silent_talk_v\" />\r\n";
     s += "\t\t\t" + std::string(kMenuDialogue);
     s += "\t\t\t\t<Decision Name=\"dec1\" Priority=\"General\">\r\n";
     s += "\t\t\t\t\t<Sequences>\r\n";
-    s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND gvar('" + s_var +
-         "')==1\" EndType=\"EndDialogue\" Name=\"dance_yes\" ExitScript=\"Moonshine.SilentDanceAccept()\">\r\n";
+    s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND (gvar('" + s_var +
+         "')==1 OR gvar('" + s_var + "')==3)\" EndType=\"EndDialogue\" Name=\"dance_yes\" ExitScript=\"Moonshine.SilentDanceAccept()\">\r\n";
     s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_k + "\" Text=\"Care to dance?\" />\r\n";
     s += "\t\t\t\t\t\t\t<Elements>\r\n";
     s += "\t\t\t\t\t\t\t\t<Response Role=\"HENRY\" ReferenceLength=\"1.5\">\r\n";
@@ -10008,8 +10230,40 @@ std::string emit_dance_silent_talk_xml(const std::string& modid) {
     s += "\t\t\t\t\t\t\t</Elements>\r\n";
     s += "\t\t\t\t\t\t</Sequence>\r\n";
     s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND gvar('" + s_var +
-         "')==2\" EndType=\"EndDialogue\" Name=\"dance_no\" ExitScript=\"Moonshine.SilentDanceRefuse()\">\r\n";
+         "')==3\" EndType=\"EndDialogue\" Name=\"dance_yes_follow\" ExitScript=\"Moonshine.SilentDanceAccept('follow')\">\r\n";
+    s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_f_k + "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
+    s += "\t\t\t\t\t\t\t<Elements>\r\n";
+    s += "\t\t\t\t\t\t\t\t<Response Role=\"HENRY\" ReferenceLength=\"1.5\">\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + ask_k + "\" Text=\"Care to dance?\" />\r\n";
+    s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+    s += "\t\t\t\t\t\t\t\t<Response Role=\"" + role + "\" ReferenceLength=\"1.8\">\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + yes_k + "\" Text=\"(Nods warmly.)\" />\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Commands><FacialMoodCommand Role=\"" + role + "\" FacialMood=\"happy1\" />"
+         "<AnimationHeadCommand Role=\"" + role + "\" Delay=\"0.15\" FragmentId=\"ADLG_FA_Smile\" "
+         "Guid=\"3213f1a5-7cef-42a5-a0ab-01b102460ffc\" Variant=\"1\" />"
+         "<CameraCommand Role=\"" + role + "\" CameraType=\"CloseUp\" /></Commands>\r\n";
+    s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+    s += "\t\t\t\t\t\t\t</Elements>\r\n";
+    s += "\t\t\t\t\t\t</Sequence>\r\n";
+    s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND (gvar('" + s_var +
+         "')==2 OR gvar('" + s_var + "')==4)\" EndType=\"EndDialogue\" Name=\"dance_no\" ExitScript=\"Moonshine.SilentDanceRefuse()\">\r\n";
     s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_k + "\" Text=\"Care to dance?\" />\r\n";
+    s += "\t\t\t\t\t\t\t<Elements>\r\n";
+    s += "\t\t\t\t\t\t\t\t<Response Role=\"HENRY\" ReferenceLength=\"1.5\">\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + ask_k + "\" Text=\"Care to dance?\" />\r\n";
+    s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+    s += "\t\t\t\t\t\t\t\t<Response Role=\"" + role + "\" ReferenceLength=\"2.2\">\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + no_k + "\" Text=\"(Shakes head.)\" />\r\n";
+    s += "\t\t\t\t\t\t\t\t\t<Commands><FacialMoodCommand Role=\"" + role + "\" FacialMood=\"angry1\" />"
+         "<AnimationHeadCommand Role=\"" + role + "\" Delay=\"0.1\" FragmentId=\"ADLG_Disagree\" "
+         "Guid=\"4d177964-b54a-d919-9459-ebcec124645f\" Variant=\"1\" />"
+         "<CameraCommand Role=\"" + role + "\" CameraType=\"CloseUp\" /></Commands>\r\n";
+    s += "\t\t\t\t\t\t\t\t</Response>\r\n";
+    s += "\t\t\t\t\t\t\t</Elements>\r\n";
+    s += "\t\t\t\t\t\t</Sequence>\r\n";
+    s += "\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + talk_var + "')!=1 AND gvar('" + s_var +
+         "')==4\" EndType=\"EndDialogue\" Name=\"dance_no_follow\" ExitScript=\"Moonshine.SilentDanceRefuse()\">\r\n";
+    s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + ask_f_k + "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
     s += "\t\t\t\t\t\t\t<Elements>\r\n";
     s += "\t\t\t\t\t\t\t\t<Response Role=\"HENRY\" ReferenceLength=\"1.5\">\r\n";
     s += "\t\t\t\t\t\t\t\t\t<Text StringName=\"" + ask_k + "\" Text=\"Care to dance?\" />\r\n";
@@ -10029,6 +10283,7 @@ std::string emit_dance_silent_talk_xml(const std::string& modid) {
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
+    s = voiced_dialogue(s, "npc", "");
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -10047,104 +10302,110 @@ std::vector<std::pair<std::string, std::string>> emit_dance_dialogues_for_level(
     const std::string& modid, const std::string& level) {
     std::vector<std::pair<std::string, std::string>> files;
     files.emplace_back("minstrel_talk.xml", emit_minstrel_talk_xml(modid));
-    files.emplace_back("dance_silent_talk.xml", emit_dance_silent_talk_xml(modid));
+    files.emplace_back("dance_silent_talk_v.xml", emit_dance_silent_talk_xml(modid));
 
     const auto vvar = [&](const char* tag) { return dance_vip_variable(modid, tag); };
 
     if (level == "kutnohorsko") {
         files.emplace_back("zikmunduvTabor.xml",
-                           emit_voice_ns_module(modid, "zikmunduvTabor", {"dance_kat_yes"}));
+                           emit_voice_ns_module(modid, "zikmunduvTabor", {"dance_kat_yes_v"}));
         files.emplace_back(
-            "zikmunduvTabor/dance_kat_yes.xml",
-            emit_vip_dance_fader(modid, "dance_kat_yes", "MOONSHINE_DANCE_KATERINA",
+            "zikmunduvTabor/dance_kat_yes_v.xml",
+            emit_vip_dance_fader(modid, "dance_kat_yes_v", "MOONSHINE_DANCE_KATERINA",
                                  vvar("katerina"), 1, "Moonshine.VipDanceAccept('ttro_katerina')",
                                  "cust_katerina_no_dobre_ty_VrTz",
                                  "Very well, my bold blacksmith, as you wish...", 4.18, true));
 
         files.emplace_back("prijezdNaSuchdol.xml",
-                           emit_voice_ns_module(modid, "prijezdNaSuchdol", {"dance_kat_no"}));
+                           emit_voice_ns_module(modid, "prijezdNaSuchdol", {"dance_kat_no_v"}));
         files.emplace_back(
-            "prijezdNaSuchdol/dance_kat_no.xml",
-            emit_vip_dance_fader(modid, "dance_kat_no", "MOONSHINE_DANCE_KATERINA",
+            "prijezdNaSuchdol/dance_kat_no_v.xml",
+            emit_vip_dance_fader(modid, "dance_kat_no_v", "MOONSHINE_DANCE_KATERINA",
                                  vvar("katerina"), 2, "Moonshine.VipDanceRefuse('ttro_katerina')",
                                  "kate_katerina_promin_ale__u8hh",
                                  "Not now, thanks. Some other time maybe...", 3.99, false));
 
         files.emplace_back("finale.xml",
-                           emit_voice_ns_module(modid, "finale", {"dance_hans_kh_yes"}));
+                           emit_voice_ns_module(modid, "finale", {"dance_hans_kh_yes_v"}));
         files.emplace_back(
-            "finale/dance_hans_kh_yes.xml",
-            emit_vip_dance_fader(modid, "dance_hans_kh_yes", "MOONSHINE_DANCE_PTACEK",
+            "finale/dance_hans_kh_yes_v.xml",
+            emit_vip_dance_fader(modid, "dance_hans_kh_yes_v", "MOONSHINE_DANCE_PTACEK",
                                  vvar("ptacek"), 1, "Moonshine.VipDanceAccept('tkop_ptacek')",
                                  "s_pt_ptacek_proc_ne_to_bu_qIgN",
-                                 "Why not? That's kind of you.", 2.2, true));
+                                 "Why not? That's kind of you.", 2.2, true,
+                                 false, false, "", true,
+                                 "Moonshine.VipDanceAccept('tkop_ptacek', 'follow')"));
 
         files.emplace_back("utokNaMalesov.xml",
-                           emit_voice_ns_module(modid, "utokNaMalesov", {"dance_hans_kh_no"}));
+                           emit_voice_ns_module(modid, "utokNaMalesov", {"dance_hans_kh_no_v"}));
         files.emplace_back(
-            "utokNaMalesov/dance_hans_kh_no.xml",
-            emit_vip_dance_fader(modid, "dance_hans_kh_no", "MOONSHINE_DANCE_PTACEK",
+            "utokNaMalesov/dance_hans_kh_no_v.xml",
+            emit_vip_dance_fader(modid, "dance_hans_kh_no_v", "MOONSHINE_DANCE_PTACEK",
                                  vvar("ptacek"), 2, "Moonshine.VipDanceRefuse('tkop_ptacek')",
-                                 "ptac_ptacek_ted_ne_jindro_8GI0", "Not now, Henry.", 1.6, false));
+                                 "ptac_ptacek_ted_ne_jindro_8GI0", "Not now, Henry.", 1.6, false,
+                                 false, false, "", true,
+                                 "Moonshine.VipDanceRefuse('tkop_ptacek')"));
 
         files.emplace_back("rozinaKniha.xml",
-                           emit_voice_ns_module(modid, "rozinaKniha", {"dance_roza_yes"}));
+                           emit_voice_ns_module(modid, "rozinaKniha", {"dance_roza_yes_v"}));
         files.emplace_back(
-            "rozinaKniha/dance_roza_yes.xml",
-            emit_vip_dance_fader(modid, "dance_roza_yes", "MOONSHINE_DANCE_ROZA",
+            "rozinaKniha/dance_roza_yes_v.xml",
+            emit_vip_dance_fader(modid, "dance_roza_yes_v", "MOONSHINE_DANCE_ROZA",
                                  vvar("roza"), 1, "Moonshine.VipDanceAccept('kkut_rozaRuthard')",
                                  "ph_r_roza_ruth_no_tak_dob_NAzq",
                                  "Very well, then. It'd just be a bit of a tease anyway...", 3.2,
                                  true));
 
         files.emplace_back("papezskyLegat.xml",
-                           emit_voice_ns_module(modid, "papezskyLegat", {"dance_roza_no"}));
+                           emit_voice_ns_module(modid, "papezskyLegat", {"dance_roza_no_v"}));
         files.emplace_back(
-            "papezskyLegat/dance_roza_no.xml",
-            emit_vip_dance_fader(modid, "dance_roza_no", "MOONSHINE_DANCE_ROZA",
+            "papezskyLegat/dance_roza_no_v.xml",
+            emit_vip_dance_fader(modid, "dance_roza_no_v", "MOONSHINE_DANCE_ROZA",
                                  vvar("roza"), 2, "Moonshine.VipDanceRefuse('kkut_rozaRuthard')",
                                  "proz_roza_ruth_rada_bych__Tp4o",
                                  "Would you please leave me alone?", 2.2, false));
     } else if (level == "trosecko") {
         files.emplace_back("prepadeni.xml",
-                           emit_voice_ns_module(modid, "prepadeni", {"dance_hans_tr_yes"}));
+                           emit_voice_ns_module(modid, "prepadeni", {"dance_hans_tr_yes_v"}));
         files.emplace_back(
-            "prepadeni/dance_hans_tr_yes.xml",
-            emit_vip_dance_fader(modid, "dance_hans_tr_yes", "MOONSHINE_DANCE_PTACEK",
+            "prepadeni/dance_hans_tr_yes_v.xml",
+            emit_vip_dance_fader(modid, "dance_hans_tr_yes_v", "MOONSHINE_DANCE_PTACEK",
                                  vvar("ptacek"), 1, "Moonshine.VipDanceAccept('tkop_ptacek')",
                                  "ptac_ptacek_no_tak_pojd_HqVh", "Alright, come on then!", 1.51,
-                                 true));
+                                 true, false, false, "", true,
+                                 "Moonshine.VipDanceAccept('tkop_ptacek', 'follow')"));
 
         files.emplace_back(
             "svatba.xml",
             emit_voice_ns_module(modid, "svatba",
-                                 {"dance_hans_tr_no", "dance_myska", "dance_doubravka"}));
+                                 {"dance_hans_tr_no_v", "dance_myska_v", "dance_doubravka_v"}));
         files.emplace_back(
-            "svatba/dance_hans_tr_no.xml",
-            emit_vip_dance_fader(modid, "dance_hans_tr_no", "MOONSHINE_DANCE_PTACEK",
+            "svatba/dance_hans_tr_no_v.xml",
+            emit_vip_dance_fader(modid, "dance_hans_tr_no_v", "MOONSHINE_DANCE_PTACEK",
                                  vvar("ptacek"), 2, "Moonshine.VipDanceRefuse('tkop_ptacek')",
                                  "s_pt_ptacek_ted_tancim_s__L2zX",
                                  "I'm dancing with a lady now. You'll have to wait.", 2.44, false,
-                                 true));
+                                 true, false, "", true,
+                                 "Moonshine.VipDanceRefuse('tkop_ptacek')"));
         files.emplace_back(
-            "svatba/dance_myska.xml",
-            emit_vip_dance_fader(modid, "dance_myska", "MOONSHINE_DANCE_MYSKA", vvar("myska"), 1,
+            "svatba/dance_myska_v.xml",
+            emit_vip_dance_fader(modid, "dance_myska_v", "MOONSHINE_DANCE_MYSKA", vvar("myska"), 1,
                                  "Moonshine.VipDanceAccept('tsem_woman_2')",
                                  "s_my_dcera_kuc_ale_ted_to_3DOp",
                                  "Let's leave it for now and go and dance!", 2.3, true, true, true,
                                  "Moonshine.VipDanceRefuse('tsem_woman_2')"));
         files.emplace_back(
-            "svatba/dance_doubravka.xml",
-            emit_vip_dance_fader(modid, "dance_doubravka", "MOONSHINE_DANCE_DOUBRAVKA",
+            "svatba/dance_doubravka_v.xml",
+            emit_vip_dance_fader(modid, "dance_doubravka_v", "MOONSHINE_DANCE_DOUBRAVKA",
                                  vvar("doubravka"), 1, "Moonshine.VipDanceAccept('tsla_woman_2')",
                                  "vyzv_nesikovna_takze_jdem_uI2P", "So, shall we dance?", 1.73,
                                  true, true, true, "Moonshine.VipDanceRefuse('tsla_woman_2')"));
 
         files.emplace_back("nebakovObrana.xml",
-                           emit_voice_ns_module(modid, "nebakovObrana", {"dance_klara"}));
+                           emit_voice_ns_module(modid, "nebakovObrana", {"dance_klara_v"}));
         files.emplace_back(
-            "nebakovObrana/dance_klara.xml",
-            emit_vip_dance_fader(modid, "dance_klara", "MOONSHINE_DANCE_KLARA", vvar("klara"), 1,
+            "nebakovObrana/dance_klara_v.xml",
+            emit_vip_dance_fader(modid, "dance_klara_v", "MOONSHINE_DANCE_KLARA", vvar("klara"), 1,
                                  "Moonshine.VipDanceAccept('tneb_klara')",
                                  "os_k_klara_tak_dobre_Imdz", "Alright, then...", 0.88, true, false,
                                  true, "Moonshine.VipDanceRefuse('tneb_klara')"));
@@ -10403,28 +10664,14 @@ std::string menu_row_key(const std::string& modid, int row) {
     return modid + "_menu_" + std::to_string(row);
 }
 
-std::size_t qa_dialogue_shard_count(const std::vector<QaNpc>& qa_npcs, const std::string& level) {
-    std::size_t n = 0;
-    for (const QaNpc& q : qa_npcs) {
-        if (q.level.empty() || q.level == level) ++n;
-    }
-    if (n == 0) return 0;
-    if (n > 400) return 16;
-    if (n > 50) return 4;
-    return 1;
-}
-
-std::string qa_dialogue_shard_node(std::size_t shard) {
-    return "talk_qa_" + std::to_string(shard);
-}
-
 std::string emit_dialogue(const std::string& modid,
                           const std::string& name,
                           const std::string& role,
                           double beat_seconds,
                           const std::vector<QuestBeat>& beats,
                           const std::vector<QaNpc>& qa_npcs,
-                          bool is_qa_shard) {
+                          bool is_qa_shard,
+                          std::size_t shard_idx) {
     if (beat_seconds <= 0) throw std::runtime_error("a beat needs a length in seconds");
     require_identifier(role, "dialogue role");
 
@@ -10606,16 +10853,19 @@ std::string emit_dialogue(const std::string& modid,
     // still wins when it is shorter.
     const double wait = std::min(beat_seconds, 2.5);
 
-    const std::string t2_dec = is_qa_shard ? "dec_t2" : "dec1";
+    const std::string sfx = is_qa_shard ? ("_s" + std::to_string(shard_idx)) : std::string();
+    const std::string root_dec = "dec1" + sfx;
+    const std::string t2_dec = is_qa_shard ? ("dec_t2" + sfx) : root_dec;
     // One beat of the loop: the prompt, the two wordless responses, and the nested
     // hold-or-leave decision. Faces and quest beats share it; they differ only in the
     // entry condition, the commands, the triggers and what the exit script is told.
     auto sequence = [&](const std::string& tag, const std::string& condition,
                         const std::string& triggers, const std::string& cmds,
                         const std::string& exit) {
+        const std::string utag = tag + sfx;
         std::string e;
         e += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + condition +
-             "\" EndType=\"Decision\" Name=\"" + tag + "\" ExitScript=\"" + exit + "\">\r\n";
+             "\" EndType=\"Decision\" Name=\"" + utag + "\" ExitScript=\"" + exit + "\">\r\n";
         e += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + xml_escape(hold_key) + "\" Text=\"" +
              xml_escape(kHoldPrompt) + "\" />\r\n";
         e += triggers;
@@ -10623,22 +10873,16 @@ std::string emit_dialogue(const std::string& modid,
         e += beat(role, 0, wait / 2, cmds);
         e += beat("HENRY", wait, wait / 2, cmds);
         e += "\t\t\t\t\t\t\t</Elements>\r\n";
-        e += "\t\t\t\t\t\t\t<Decision Name=\"hold_" + tag + "\" Autoselect=\"true\">\r\n";
+        e += "\t\t\t\t\t\t\t<Decision Name=\"hold_" + utag + "\" Autoselect=\"true\">\r\n";
         e += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
         e += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + xml_escape(talk_var) +
-             "')==1\" EndType=\"GoTo\" GoToDecision=\"" + t2_dec + "\" Name=\"stay_" + tag + "\">\r\n";
+             "')==1\" EndType=\"GoTo\" GoToDecision=\"" + t2_dec + "\" Name=\"stay_" + utag + "\">\r\n";
         e += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
         e += "\t\t\t\t\t\t\t\t\t\t\t<Response Role=\"" + xml_escape(role) + "\" />\r\n";
         e += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
         e += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
-        // One bare response each, and the bareness is the point. A sequence with an
-        // empty <Elements /> and no response at all crashes the game -- not when it
-        // loads and not when the dialogue opens, but at the moment a GoTo arrives at
-        // the decision holding it, which puts the crash several seconds after its
-        // cause. One response is safe, which hracovo_modleni.xml demonstrates on
-        // both of its branches.
         e += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + xml_escape(talk_var) +
-             "')!=1\" EndType=\"EndDialogue\" Name=\"go_" + tag + "\" ExitScript=\"" +
+             "')!=1\" EndType=\"EndDialogue\" Name=\"go_" + utag + "\" ExitScript=\"" +
              std::string("Moonshine") + ".OnClosed()\">\r\n";
         e += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
         e += "\t\t\t\t\t\t\t\t\t\t\t<Response Role=\"" + xml_escape(role) + "\" />\r\n";
@@ -10669,11 +10913,11 @@ std::string emit_dialogue(const std::string& modid,
     const std::string talking =
         "gvar('" + xml_escape(talk_var) + "')==1 AND gvar('" + xml_escape(qa_var) + "')==0 AND ";
 
-    s += "\t\t\t\t<Decision Name=\"dec1\" Autoselect=\"true\">\r\n";
+    s += "\t\t\t\t<Decision Name=\"" + root_dec + "\" Autoselect=\"true\">\r\n";
     s += "\t\t\t\t\t<Sequences>\r\n";
     if (is_qa_shard) {
-        s += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"__t2\">\r\n";
-        s += "\t\t\t\t\t\t\t<Decision Name=\"dec_t2\" Autoselect=\"true\">\r\n";
+        s += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"__t2" + sfx + "\">\r\n";
+        s += "\t\t\t\t\t\t\t<Decision Name=\"" + t2_dec + "\" Autoselect=\"true\">\r\n";
         s += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
     }
     for (int i = 0; i < kFaceCount; ++i) {
@@ -10730,7 +10974,7 @@ std::string emit_dialogue(const std::string& modid,
             "</Commands>\r\n";
         s += "\t\t\t\t\t\t<Sequence EntryCondition=\"" + talking + "gvar('" + xml_escape(face_var) +
              "')==" + std::to_string(kFaceCount) + no_quest +
-             "\" EndType=\"Decision\" Name=\"menu\">\r\n";
+             "\" EndType=\"Decision\" Name=\"menu" + sfx + "\">\r\n";
         s += "\t\t\t\t\t\t\t<UiPrompt StringName=\"" + xml_escape(hold_key) + "\" Text=\"" +
              xml_escape(kHoldPrompt) + "\" />\r\n";
         s += "\t\t\t\t\t\t\t<Elements>\r\n";
@@ -10739,13 +10983,13 @@ std::string emit_dialogue(const std::string& modid,
         s += beat(role, 0, 0.25, henry_camera);
         s += beat("HENRY", 0.25, 0.25, henry_camera);
         s += "\t\t\t\t\t\t\t</Elements>\r\n";
-        s += "\t\t\t\t\t\t\t<Decision Name=\"pick\">\r\n";
+        s += "\t\t\t\t\t\t\t<Decision Name=\"pick" + sfx + "\">\r\n";
         s += "\t\t\t\t\t\t\t\t<Sequences>\r\n";
         for (int row = 1; row <= kMenuRows; ++row) {
             const bool last = row == kMenuRows;
             s += "\t\t\t\t\t\t\t\t\t<Sequence EndType=\"" +
                  std::string(last ? "EndDialogue" : ("GoTo\" GoToDecision=\"" + t2_dec)) +
-                 "\" Name=\"row_" + std::to_string(row) + "\" ExitScript=\"Moonshine.Picked(" +
+                 "\" Name=\"row_" + std::to_string(row) + sfx + "\" ExitScript=\"Moonshine.Picked(" +
                  std::to_string(row) + ")\">\r\n";
             s += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" +
                  xml_escape(menu_row_key(modid, row)) + "\" Text=\"" + xml_escape(kHoldPrompt) +
@@ -11156,6 +11400,7 @@ std::string emit_dialogue(const std::string& modid,
             }
             {
                 const std::string soul_lua = xml_escape(lua_escape(q.soul_name));
+                const std::string dance_ask_follow_key = xml_escape(modid + "_dance_ask_follow");
                 const std::string dance_yes_key = xml_escape(modid + "_dance_yes_silent");
                 const std::string dance_no_key = xml_escape(modid + "_dance_no_silent");
                 npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
@@ -11205,6 +11450,55 @@ std::string emit_dialogue(const std::string& modid,
                 npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Response>\r\n";
                 npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
                 npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                if (q.gender == "male") {
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
+                               "')==1 AND gvar('" + dance_var +
+                               "')&gt;0\" EndType=\"GoTo\" GoToDecision=\"" + t2_dec + "\" Name=\"qa_dance_app_f_" + idx +
+                               "\" ExitScript=\"Moonshine.QaDanceFromMenu('follow')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dance_ask_follow_key +
+                               "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", dance_ask_key, "Care to dance?");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
+                               "')!=1 AND gvar('" + dance_var +
+                               "')==1\" EndType=\"EndDialogue\" Name=\"qa_dance_yes_f_" + idx +
+                               "\" ExitScript=\"Moonshine.QaDanceAccept('" + soul_lua + "', 'follow')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dance_ask_follow_key +
+                               "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", dance_ask_key, "Care to dance?");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t<Response Role=\"" + role_esc + "\" ReferenceLength=\"1.8\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Text StringName=\"" + dance_yes_key + "\" Text=\"(Nods warmly.)\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Commands><FacialMoodCommand Role=\"" + role_esc +
+                               "\" FacialMood=\"happy1\" /><AnimationHeadCommand Role=\"" + role_esc +
+                               "\" Delay=\"0.15\" FragmentId=\"ADLG_FA_Smile\" "
+                               "Guid=\"3213f1a5-7cef-42a5-a0ab-01b102460ffc\" Variant=\"1\" />"
+                               "<CameraCommand Role=\"" + role_esc + "\" CameraType=\"CloseUp\" /></Commands>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Response>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
+                               "')!=1 AND gvar('" + dance_var +
+                               "')==2\" EndType=\"GoTo\" GoToDecision=\"qa_menu_" + idx +
+                               "\" Name=\"qa_dance_no_f_" + idx +
+                               "\" ExitScript=\"Moonshine.QaDanceRefuse('" + soul_lua + "')\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<UiPrompt StringName=\"" + dance_ask_follow_key +
+                               "\" Text=\"Care to dance? (Let him lead)\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t<Elements>\r\n";
+                    npc_xml += talk_response(11, "HENRY", dance_ask_key, "Care to dance?");
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t<Response Role=\"" + role_esc + "\" ReferenceLength=\"2.2\">\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Text StringName=\"" + dance_no_key + "\" Text=\"(Shakes head.)\" />\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t\t<Commands><FacialMoodCommand Role=\"" + role_esc +
+                               "\" FacialMood=\"angry1\" /><AnimationHeadCommand Role=\"" + role_esc +
+                               "\" Delay=\"0.1\" FragmentId=\"ADLG_Disagree\" "
+                               "Guid=\"4d177964-b54a-d919-9459-ebcec124645f\" Variant=\"1\" />"
+                               "<CameraCommand Role=\"" + role_esc + "\" CameraType=\"CloseUp\" /></Commands>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t\t</Response>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t\t</Elements>\r\n";
+                    npc_xml += "\t\t\t\t\t\t\t\t\t</Sequence>\r\n";
+                }
             }
             npc_xml += "\t\t\t\t\t\t\t\t\t<Sequence EntryCondition=\"gvar('" + app_var +
                        "')==1\" EndType=\"GoTo\" GoToDecision=\"" + t2_dec + "\" Name=\"qa_say_" + idx +
@@ -11463,7 +11757,11 @@ std::string emit_dialogue(const std::string& modid,
             }
 
             const std::string npc_gender = q.gender == "female" ? "female" : "male";
-            s += voiced_sequences(npc_xml, npc_gender, q.soul_name, qa_bodies);
+            const std::string vseq_var = modid + "_vseq";
+            const std::string vdec = "qa_v_" + idx;
+            std::string npc_vbodies;
+            int next_slot = 0;
+            s += voiced_sequences_grouped(npc_xml, npc_gender, q.soul_name, vdec, vseq_var, next_slot, npc_vbodies);
             if (has_drunk) {
                 // Emit a mirrored drunken-inflection branch for this beggar gated on gvar(qa_drunk)==1.
                 std::string drk_xml = npc_xml;
@@ -11503,12 +11801,17 @@ std::string emit_dialogue(const std::string& modid,
                     }
                     rpos = rend + 11;
                 }
-                s += voiced_sequences(drk_xml, npc_gender, q.soul_name, qa_bodies);
+                s += voiced_sequences_grouped(drk_xml, npc_gender, q.soul_name, vdec, vseq_var, next_slot, npc_vbodies);
+            }
+            if (!npc_vbodies.empty()) {
+                qa_bodies += "<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"" + vdec +
+                             "__c\"><Decision Name=\"" + vdec + "\" Autoselect=\"true\"><Sequences>\r\n" +
+                             npc_vbodies + "</Sequences></Decision></Sequence>\r\n";
             }
         }
         if (!qa_bodies.empty()) {
-            s += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"__voiced\">"
-                 "<Decision Name=\"__voiced_dec\" Autoselect=\"true\"><Sequences>\r\n" +
+            s += "\t\t\t\t\t\t<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"__voiced" + sfx + "\">"
+                 "<Decision Name=\"__voiced_dec" + sfx + "\" Autoselect=\"true\"><Sequences>\r\n" +
                  qa_bodies + "</Sequences></Decision></Sequence>\r\n";
         }
     }
@@ -11519,6 +11822,7 @@ std::string emit_dialogue(const std::string& modid,
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
+    s = voiced_dialogue(s, "npc", "");
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -11693,6 +11997,7 @@ std::string emit_guard_dialogue(const std::string& modid,
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
+    s = voiced_dialogue(s, "npc", "");
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -16244,6 +16549,13 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".GrantName(npc, " + g + ".role .. \"_MUZ\")\n";
     s += "\t\t" + g + ".GrantName(npc, " + g + ".role .. \"_ZENA\")\n";
     s += "\tend\n";
+    s += "\tlocal sid = " + g + ".SoulName(npc)\n";
+    s += "\tlocal qIdx = sid ~= nil and " + g + ".qaNpcs and " + g + ".qaNpcs[sid] or 0\n";
+    s += "\tif qIdx > 0 then\n";
+    s += "\t\tlocal qsh = qIdx % " + std::to_string(kQaDialogueShards) + "\n";
+    s += "\t\tlocal qm = \"MOONSHINE_QA_\" .. tostring(qsh) .. \"_META\"\n";
+    s += "\t\t" + g + ".GrantName(npc, qm)\n";
+    s += "\tend\n";
     s += "end\n";
     s += "\n";
     // RequestDialog, which is what opened the focused session with the camera the
@@ -17648,6 +17960,18 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal ent = npc\n";
     s += "\tif type(npc) == \"string\" then\n";
     s += "\t\tpcall(function() ent = System.GetEntityByName(npc) end)\n";
+    s += "\t\tif type(ent) ~= \"table\" and " + g + ".Player ~= nil then\n";
+    s += "\t\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\t\tlocal pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil\n";
+    s += "\t\t\tif pp ~= nil then\n";
+    s += "\t\t\t\tlocal okL, list = pcall(function() return System.GetEntitiesInSphere(pp, 40.0) end)\n";
+    s += "\t\t\t\tif okL and type(list) == \"table\" then\n";
+    s += "\t\t\t\t\tfor _, e in ipairs(list) do\n";
+    s += "\t\t\t\t\t\tif type(e) == \"table\" and e.soul ~= nil and " + g + ".SoulName(e) == npc then ent = e; break end\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     s += "\tend\n";
     s += "\tif type(ent) ~= \"table\" then return nil, nil, nil, \"entity not found\" end\n";
     s += "\tlocal wuid = nil\n";
@@ -17784,6 +18108,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tlockName = (type(opts.lockName) == \"string\" and opts.lockName ~= \"\") and opts.lockName or nil,\n";
     s += "\t\tfaceEachOther = opts.faceEachOther ~= false,\n";
     s += "\t\talignDance = opts.alignDance ~= false,\n";
+    s += "\t\tnoAlign = opts.noAlign == true,\n";
+    s += "\t\tsnapNpcToAnchor = opts.snapNpcToAnchor == true,\n";
+    s += "\t\tsnapAnchorToPlayer = opts.snapAnchorToPlayer == true,\n";
     s += "\t\talignForward = tonumber(opts.alignForward),\n";
     s += "\t\talignRight = tonumber(opts.alignRight),\n";
     s += "\t\tdanceDir = opts.danceDir,\n";
@@ -17834,6 +18161,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_hold = \"0s\"\n";
     s += "\tdata.mn_token = 0\n";
     s += "\tdata.mn_doJoinPlayer = false\n";
+    s += "\tdata.mn_noAlign = false\n";
     s += "\tdata.mn_lockName = \"\"\n";
     s += "\tdata.mn_releasePlayer = false\n";
     s += "\tlocal rec = " + g + ".NpcOrderLookupBT(entity, data)\n";
@@ -17851,6 +18179,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_hold = rec.hold or \"0s\"\n";
     s += "\tdata.mn_token = rec.token or 0\n";
     s += "\tdata.mn_doJoinPlayer = rec.joinPlayer == true\n";
+    s += "\tdata.mn_noAlign = rec.noAlign == true\n";
     s += "\tdata.mn_lockName = rec.lockName or \"\"\n";
     s += "\tlocal anchorOk, anchorDbg = false, \"-\"\n";
     s += "\tif rec.anchor ~= nil then\n";
@@ -17923,6 +18252,40 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal ent = (rec ~= nil and rec.ent) or entity\n";
     s += "\tif me == nil or ent == nil or me.GetWorldPos == nil or ent.GetWorldPos == nil then return false end\n";
     s += "\tlocal pp, np = me:GetWorldPos(), ent:GetWorldPos()\n";
+    s += "\tlocal aEnt = rec ~= nil and rec.anchorEnt or nil\n";
+    s += "\tif rec ~= nil and rec.snapNpcToAnchor == true and aEnt ~= nil and aEnt.GetWorldPos ~= nil then\n";
+    s += "\t\t-- Male Lead (Henry uses alignObject=anchor -> +0.056888,+1.191359, yaw+180°;\n";
+    s += "\t\t-- male partner plays Test_Party_Standing_Dancing_In with alignObject='' at anchor (0,0,yaw)).\n";
+    s += "\t\tlocal ap = aEnt:GetWorldPos()\n";
+    s += "\t\tlocal aa = aEnt.GetAngles ~= nil and aEnt:GetAngles() or { x = 0, y = 0, z = 0 }\n";
+    s += "\t\tpcall(function() if ent.SetWorldPos ~= nil then ent:SetWorldPos({ x = ap.x, y = ap.y, z = ap.z }) end end)\n";
+    s += "\t\tpcall(function() if ent.SetAngles ~= nil then ent:SetAngles({ x = 0, y = 0, z = aa.z or 0 }) end end)\n";
+    s += "\t\t" + g + ".Log(string.format(\"BRIDGE order_align mode=npc_to_anchor pos=%.2f,%.2f,%.2f yaw=%.3f\", ap.x, ap.y, ap.z, aa.z or 0))\n";
+    s += "\t\tif type(rec.onAligned) == \"function\" then\n";
+    s += "\t\t\tlocal cb = rec.onAligned; rec.onAligned = nil; pcall(cb, ent, rec)\n";
+    s += "\t\tend\n";
+    s += "\t\treturn true\n";
+    s += "\tend\n";
+    s += "\tif rec ~= nil and rec.snapAnchorToPlayer == true and aEnt ~= nil and aEnt.GetWorldPos ~= nil then\n";
+    s += "\t\t-- Male Follow: SmartObjectHolder caches its spawn transform for alignObject=anchor,\n";
+    s += "\t\t-- so keep anchorEnt stationary and snap Henry (Quest_MagicArrowTest, alignObject='')\n";
+    s += "\t\t-- directly onto anchorEnt's exact spawn pos & yaw while the male partner aligns to anchorEnt.\n";
+    s += "\t\tlocal ap = aEnt:GetWorldPos()\n";
+    s += "\t\tlocal aa = aEnt.GetAngles ~= nil and aEnt:GetAngles() or { x = 0, y = 0, z = 0 }\n";
+    s += "\t\tlocal ayaw = aa.z or 0\n";
+    s += "\t\tpcall(function() if me.SetWorldPos ~= nil then me:SetWorldPos({ x = ap.x, y = ap.y, z = ap.z }) end end)\n";
+    s += "\t\tpcall(function() if me.SetAngles ~= nil then me:SetAngles({ x = 0, y = 0, z = ayaw }) end end)\n";
+    s += "\t\tlocal fx, fy = -math.sin(ayaw), math.cos(ayaw)\n";
+    s += "\t\tlocal tx = ap.x + fx * 1.191359 + fy * 0.056888\n";
+    s += "\t\tlocal ty = ap.y + fy * 1.191359 - fx * 0.056888\n";
+    s += "\t\tpcall(function() if ent.SetWorldPos ~= nil then ent:SetWorldPos({ x = tx, y = ty, z = ap.z }) end end)\n";
+    s += "\t\tpcall(function() if ent.SetAngles ~= nil then ent:SetAngles({ x = 0, y = 0, z = math.atan2(fx, -fy) }) end end)\n";
+    s += "\t\t" + g + ".Log(string.format(\"BRIDGE order_align mode=player_to_anchor pos=%.2f,%.2f,%.2f yaw=%.3f\", ap.x, ap.y, ap.z, ayaw))\n";
+    s += "\t\tif type(rec.onAligned) == \"function\" then\n";
+    s += "\t\t\tlocal cb = rec.onAligned; rec.onAligned = nil; pcall(cb, ent, rec)\n";
+    s += "\t\tend\n";
+    s += "\t\treturn true\n";
+    s += "\tend\n";
     s += "\tlocal fx, fy = nil, nil\n";
     s += "\tif rec ~= nil and type(rec.danceDir) == \"table\" and type(rec.danceDir.x) == \"number\" and type(rec.danceDir.y) == \"number\" then\n";
     s += "\t\tlocal dd = math.sqrt(rec.danceDir.x * rec.danceDir.x + rec.danceDir.y * rec.danceDir.y)\n";
@@ -17969,6 +18332,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_tags = \"\"\n";
     s += "\tdata.mn_token = 0\n";
     s += "\tdata.mn_solo = false\n";
+    s += "\tdata.mn_noAlign = false\n";
     s += "\tdata.mn_release = false\n";
     s += "\tdata.mn_cancelled = false\n";
     s += "\tlocal po = " + g + ".playerOrder\n";
@@ -17987,6 +18351,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tdata.mn_tags = po.tags or \"\"\n";
     s += "\tdata.mn_token = po.token or 0\n";
     s += "\tdata.mn_solo = (po.solo == true)\n";
+    s += "\tdata.mn_noAlign = (po.noAlign == true)\n";
     s += "\tlocal anchorOk, anchorDbg = false, \"-\"\n";
     s += "\tif po.anchor ~= nil then\n";
     s += "\t\tanchorOk = pcall(function() data.mn_anchor = po.anchor end)\n";
@@ -18128,16 +18493,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".playerOrder.anchorEnt = nil\n";
     s += "\t\tpcall(function() if oldA.id ~= nil then System.RemoveEntity(oldA.id) end end)\n";
     s += "\tend\n";
-    s += "\tlocal anchorEnt, anchorWuid = " + g + ".NpcSpawnDanceAnchor(anchorPos, dir)\n";
-    s += "\tif anchorWuid == nil then\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE npc_dance anchor spawn had no WUID, falling back to NPC WUID\")\n";
-    s += "\t\tanchorWuid = npcWuid\n";
-    s += "\tend\n";
     s += "\tlocal variant = (opts.variant == 2 or opts.variant == \"2\" or opts.variant == \"variant_02\") and \"variant_02\" or \"variant_01\"\n";
     s += "\tlocal isMale = (ent.class == \"NPC\") or (type(ent.AnimDatabase3P) == \"string\" and ent.AnimDatabase3P:lower():find(\"male\", 1, true) ~= nil and ent.AnimDatabase3P:lower():find(\"female\", 1, true) == nil)\n";
-    s += "\tlocal nextTok = (" + g + ".npcOrderSeq or 0) + 1\n";
-    s += "\tlocal lockName = \"moonshine_dance_\" .. tostring(nextTok)\n";
-    s += "\tlocal playerFrag = opts.playerFragment or \"Party_DancingPlayerWithFemale_Player\"\n";
     s += "\tlocal hasMaleCoupleCaf = false\n";
     s += "\tif isMale and opts.npcFragment == nil and opts.npcUnstance == nil then\n";
     s += "\t\tpcall(function()\n";
@@ -18146,11 +18503,32 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tend\n";
     s += "\t\tend)\n";
     s += "\tend\n";
+    s += "\tlocal henryFollow = isMale and hasMaleCoupleCaf and (opts.role == \"follow\" or opts.follow == true)\n";
+    s += "\tlocal anchorEnt, anchorWuid = " + g + ".NpcSpawnDanceAnchor(anchorPos, dir)\n";
+    s += "\tif anchorWuid == nil then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE npc_dance anchor spawn had no WUID, falling back to NPC WUID\")\n";
+    s += "\t\tanchorWuid = npcWuid\n";
+    s += "\tend\n";
+    s += "\tlocal nextTok = (" + g + ".npcOrderSeq or 0) + 1\n";
+    s += "\tlocal lockName = \"moonshine_dance_\" .. tostring(nextTok)\n";
+    s += "\tlocal defaultPlayerFrag = \"Party_DancingPlayerWithFemale_Player\"\n";
+    s += "\tlocal defaultPlayerTags = variant\n";
+    s += "\tif henryFollow then\n";
+    s += "\t\tdefaultPlayerFrag = \"Quest_MagicArrowTest\"\n";
+    s += "\t\tdefaultPlayerTags = \"\"\n";
+    s += "\tend\n";
+    s += "\tlocal playerFrag = opts.playerFragment or defaultPlayerFrag\n";
+    s += "\tlocal playerTags = (opts.playerTags ~= nil) and opts.playerTags or defaultPlayerTags\n";
     s += "\tlocal useMaleUnstance = isMale and (opts.npcFragment == nil) and (not hasMaleCoupleCaf)\n";
     s += "\tlocal npcUnstance = opts.npcUnstance or (useMaleUnstance and ((variant == \"variant_02\") and \"party_duo_standing_dancing_02\" or \"party_duo_standing_dancing_01\") or nil)\n";
     s += "\tlocal defaultNpcFrag = \"Party_DancingPlayerWithFemale_Female\"\n";
     s += "\tlocal defaultNpcTags = variant\n";
-    s += "\tif hasMaleCoupleCaf then\n";
+    s += "\tif henryFollow then\n";
+    s += "\t\t-- Quest_MagicArrowTest only binds mn_couple_a_partner_m (variant_01), so the\n";
+    s += "\t\t-- male partner must also play variant_01 to keep hand contact locked in sync.\n";
+    s += "\t\tdefaultNpcFrag = \"Party_DancingPlayerWithFemale_Player\"\n";
+    s += "\t\tdefaultNpcTags = \"variant_01\"\n";
+    s += "\telseif hasMaleCoupleCaf then\n";
     s += "\t\tdefaultNpcFrag = (variant == \"variant_02\") and \"Test_HalberdierGuard_Transition\" or \"Test_Party_Standing_Dancing_In\"\n";
     s += "\t\tdefaultNpcTags = \"\"\n";
     s += "\tend\n";
@@ -18164,14 +18542,17 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tnpcHold = false\n";
     s += "\t\tend\n";
     s += "\tend\n";
+    s += "\tlocal playerNoAlign = henryFollow\n";
+    s += "\tlocal npcNoAlign = isMale and hasMaleCoupleCaf and (not henryFollow)\n";
     s += "\t" + g + ".playerOrder = {\n";
     s += "\t\ttoken = nextTok,\n";
     s += "\t\tanchor = anchorWuid,\n";
     s += "\t\tanchorEnt = anchorEnt,\n";
     s += "\t\tlockName = lockName,\n";
     s += "\t\tfragment = playerFrag,\n";
-    s += "\t\ttags = variant,\n";
+    s += "\t\ttags = playerTags,\n";
     s += "\t\tsolo = (npcUnstance ~= nil),\n";
+    s += "\t\tnoAlign = playerNoAlign,\n";
     s += "\t\tconsumed = false,\n";
     s += "\t\tdone = false,\n";
     s += "\t\tnpcDone = false,\n";
@@ -18187,6 +18568,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tjoinPlayer = true,\n";
     s += "\t\tfaceEachOther = opts.face ~= false,\n";
     s += "\t\talignDance = opts.align ~= false,\n";
+    s += "\t\tnoAlign = npcNoAlign,\n";
+    s += "\t\tanchorEnt = anchorEnt,\n";
+    s += "\t\tsnapNpcToAnchor = npcNoAlign,\n";
+    s += "\t\tsnapAnchorToPlayer = playerNoAlign,\n";
     s += "\t\talignForward = opts.alignForward,\n";
     s += "\t\talignRight = opts.alignRight,\n";
     s += "\t\tdanceDir = opts.danceDir,\n";
@@ -18806,7 +19191,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\treturn true\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".StartVenueDance(npcOrName, variant)\n";
+    s += "function " + g + ".StartVenueDance(npcOrName, variant, role)\n";
     s += "\tlocal ent = npcOrName\n";
     s += "\tif type(npcOrName) == \"string\" then pcall(function() ent = System.GetEntityByName(npcOrName) end) end\n";
     s += "\tlocal me = " + g + ".Player()\n";
@@ -18842,6 +19227,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tfireDanceMusic()\n";
     s += "\t\tlocal tok, derr = " + g + ".NpcDanceWithPlayer(ent, {\n";
     s += "\t\t\tvariant = vTag,\n";
+    s += "\t\t\trole = role,\n";
     s += "\t\t\tdismount = true,\n";
     s += "\t\t\tapproach = extra.approach,\n";
     s += "\t\t\tdanceDir = extra.danceDir,\n";
@@ -18862,7 +19248,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tend,\n";
     s += "\t\t})\n";
     s += "\t\tif tok == nil then " + g + ".StopActiveDance(\"start_failed\") end\n";
-    s += "\t\t" + g + ".Log(string.format(\"BRIDGE dance started partner=%s variant=%s tok=%s err=%s\", tostring(soulId), vTag, tostring(tok), tostring(derr)))\n";
+    s += "\t\t" + g + ".Log(string.format(\"BRIDGE dance started partner=%s variant=%s role=%s tok=%s err=%s\", tostring(soulId), vTag, tostring(role or \"lead\"), tostring(tok), tostring(derr)))\n";
     s += "\t\treturn tok, derr\n";
     s += "\tend\n";
     s += "\tif spot ~= nil then\n";
@@ -18934,11 +19320,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".DanceArm(npcOrName, variant)\n";
+    s += "function " + g + ".DanceArm(npcOrName, variant, role)\n";
     s += "\tif Script == nil or Script.SetTimer == nil then\n";
-    s += "\t\treturn " + g + ".StartVenueDance(npcOrName, variant)\n";
+    s += "\t\treturn " + g + ".StartVenueDance(npcOrName, variant, role)\n";
     s += "\tend\n";
-    s += "\t" + g + ".pendingDance = { npc = npcOrName, variant = variant, armedAt = " + g + ".Now() }\n";
+    s += "\t" + g + ".pendingDance = { npc = npcOrName, variant = variant, role = role, armedAt = " + g + ".Now() }\n";
     s += "\tlocal function poll()\n";
     s += "\t\tlocal pd = " + g + ".pendingDance\n";
     s += "\t\tif pd == nil then return end\n";
@@ -18951,7 +19337,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\treturn\n";
     s += "\t\tend\n";
     s += "\t\t" + g + ".pendingDance = nil\n";
-    s += "\t\tScript.SetTimer(120, function() " + g + ".StartVenueDance(pd.npc, pd.variant) end)\n";
+    s += "\t\tScript.SetTimer(120, function() " + g + ".StartVenueDance(pd.npc, pd.variant, pd.role) end)\n";
     s += "\tend\n";
     s += "\tScript.SetTimer(150, poll)\n";
     s += "end\n";
@@ -18988,6 +19374,12 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal p1, p2 = npc:GetWorldPos(), spEnt:GetWorldPos()\n";
     s += "\tlocal dx, dy, dz = p1.x - p2.x, p1.y - p2.y, (p1.z or 0) - (p2.z or 0)\n";
     s += "\treturn (dx * dx + dy * dy + dz * dz) <= (35.0 * 35.0)\n";
+    s += "end\n";
+    s += "\n";
+    s += g + ".maleDanceBias = true\n";
+    s += "function " + g + ".SetMaleDanceBias(on)\n";
+    s += "\t" + g + ".maleDanceBias = (on ~= false)\n";
+    s += "\t" + g + ".Log(\"BRIDGE male_dance_bias=\" .. tostring(" + g + ".maleDanceBias))\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".CanNpcDance(soulId, npc, user)\n";
@@ -19037,7 +19429,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tif cls == \"nobleman\" then return 2, \"married_noble\" end\n";
     s += "\t\tif not (friendly and rch >= 0.45 and bld < 0.15 and drt <= 0.50) then return 2, \"married\" end\n";
     s += "\tend\n";
-    s += "\tif gender == \"male\" then\n";
+    s += "\tif gender == \"male\" and " + g + ".maleDanceBias ~= false then\n";
     s += "\t\tlocal animLo = string.lower(" + g + ".Anim(npc) or \"\")\n";
     s += "\t\tlocal rowdyComrade = friendly and (dru >= 0.20 or string.find(animLo, \"drink\", 1, true) ~= nil or string.find(animLo, \"party\", 1, true) ~= nil)\n";
     s += "\t\tlocal romanticMale = (spouse == \"\") and (soulId == \"ttro_cernyBartos\" or soulId == \"tkop_ptacek\" or cls == \"musician\" or occ == \"musician\" or " + g + ".SoulHashMod10(soulId or \"\") == 0)\n";
@@ -19164,7 +19556,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\t" + g + ".GrantDanceRole(npc, " + g + ".danceSilentMeta)\n";
     s += "\t\t\tif not firstFast or " + g + ".lastDanceCandidate == nil or (" + g + ".danceGvarCache[" + g + ".danceSilentStateVar] or 0) == 0 then\n";
     s += "\t\t\t\t" + g + ".lastDanceCandidate = npc\n";
-    s += "\t\t\t\t" + g + ".SetDanceGlobal(" + g + ".danceSilentStateVar, st)\n";
+    s += "\t\t\t\tlocal isMale = (ds.g == \"male\") or ((ds.g == nil or ds.g == \"\") and npc.class ~= \"NPC_Female\")\n";
+    s += "\t\t\t\t" + g + ".SetDanceGlobal(" + g + ".danceSilentStateVar, isMale and (st + 2) or st)\n";
     s += "\t\t\tend\n";
     s += "\t\telseif not firstFast or " + g + ".lastDanceCandidate == npc then\n";
     s += "\t\t\t" + g + ".SetDanceGlobal(" + g + ".danceSilentStateVar, 0)\n";
@@ -19172,13 +19565,13 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".VipDanceAccept(soulId)\n";
+    s += "function " + g + ".VipDanceAccept(soulId, role)\n";
     s += "\tlocal vd = " + g + ".vipDanceSouls[soulId]\n";
     s += "\tif vd ~= nil then " + g + ".SetDanceGlobal(vd.var, 0) end\n";
     s += "\tlocal target = (" + g + ".lastDanceCandidate ~= nil and " + g + ".SoulName(" + g + ".lastDanceCandidate) == soulId) and " + g + ".lastDanceCandidate or soulId\n";
     s += "\tlocal vnum = ((" + g + ".npcOrderSeq or 0) % 2 == 0) and 1 or 2\n";
-    s += "\t" + g + ".Log(\"BRIDGE vip dance accept soul=\" .. tostring(soulId) .. \" variant=\" .. tostring(vnum))\n";
-    s += "\t" + g + ".DanceArm(target, vnum)\n";
+    s += "\t" + g + ".Log(\"BRIDGE vip dance accept soul=\" .. tostring(soulId) .. \" variant=\" .. tostring(vnum) .. \" role=\" .. tostring(role or \"lead\"))\n";
+    s += "\t" + g + ".DanceArm(target, vnum, role)\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".VipDanceRefuse(soulId)\n";
@@ -19187,13 +19580,13 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".Log(\"BRIDGE vip dance refuse soul=\" .. tostring(soulId))\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".SilentDanceAccept()\n";
+    s += "function " + g + ".SilentDanceAccept(role)\n";
     s += "\t" + g + ".SetDanceGlobal(" + g + ".danceSilentStateVar, 0)\n";
     s += "\tlocal ent = " + g + ".lastDanceCandidate\n";
     s += "\tif ent == nil then return end\n";
     s += "\tlocal vnum = ((" + g + ".npcOrderSeq or 0) % 2 == 0) and 1 or 2\n";
-    s += "\t" + g + ".Log(\"BRIDGE silent dance accept soul=\" .. tostring(" + g + ".SoulName(ent)) .. \" variant=\" .. tostring(vnum))\n";
-    s += "\t" + g + ".DanceArm(ent, vnum)\n";
+    s += "\t" + g + ".Log(\"BRIDGE silent dance accept soul=\" .. tostring(" + g + ".SoulName(ent)) .. \" variant=\" .. tostring(vnum) .. \" role=\" .. tostring(role or \"lead\"))\n";
+    s += "\t" + g + ".DanceArm(ent, vnum, role)\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".SilentDanceRefuse()\n";
@@ -19202,14 +19595,14 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(function() if Game ~= nil and Game.SendInfoText ~= nil then Game.SendInfoText(\"@ui_mn_dance_declined\", false, nil, 3.0) end end)\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".QaDanceAccept(soulId)\n";
+    s += "function " + g + ".QaDanceAccept(soulId, role)\n";
     s += "\t" + g + ".qaDanceAsked = true\n";
     s += "\t" + g + ".SetDanceGlobal(" + g + ".qaDanceVar, 0)\n";
     s += "\tlocal ent = " + g + ".npc or soulId\n";
     s += "\t" + g + ".QaEnd()\n";
     s += "\tlocal vnum = ((" + g + ".npcOrderSeq or 0) % 2 == 0) and 1 or 2\n";
-    s += "\t" + g + ".Log(\"BRIDGE qa dance accept soul=\" .. tostring(soulId) .. \" variant=\" .. tostring(vnum))\n";
-    s += "\t" + g + ".DanceArm(ent, vnum)\n";
+    s += "\t" + g + ".Log(\"BRIDGE qa dance accept soul=\" .. tostring(soulId) .. \" variant=\" .. tostring(vnum) .. \" role=\" .. tostring(role or \"lead\"))\n";
+    s += "\t" + g + ".DanceArm(ent, vnum, role)\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".QaDanceRefuse(soulId)\n";
@@ -19281,7 +19674,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tif err ~= nil then " + g + ".Log(\"[Moonshine] /order stop: \" .. tostring(err)); return false end\n";
     s += "\t\treturn tok\n";
     s += "\telseif verb == \"dancewith\" then\n";
-    s += "\t\tlocal tok, err = " + g + ".NpcDanceWithPlayer(who, { variant = words[3], dismount = true })\n";
+    s += "\t\tlocal vArg = words[3]\n";
+    s += "\t\tlocal rArg = words[4]\n";
+    s += "\t\tif vArg == \"follow\" or vArg == \"lead\" then rArg = vArg; vArg = nil end\n";
+    s += "\t\tlocal tok, err = " + g + ".NpcDanceWithPlayer(who, { variant = vArg, role = rArg, dismount = true })\n";
     s += "\t\tif err ~= nil then " + g + ".Log(\"[Moonshine] /order dancewith: \" .. tostring(err)); return false end\n";
     s += "\t\treturn tok\n";
     s += "\telseif verb == \"dance\" then\n";
@@ -22656,7 +23052,20 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\n";
     // Scripted Skald/quest/hail/bubble/aside speech: requires its localization key as arg 1
     // so baked .ogg lines ALWAYS suppress companion-app TTS and route to BakedCaptionQueue.
+    s += g + ".vseqVar = \"" + lua_escape(modid + "_vseq") + "\"\n";
+    s += "function " + g + ".VoiceSeq(slot)\n";
+    s += "\tif Variables ~= nil and Variables.SetGlobal ~= nil then\n";
+    s += "\t\tpcall(function() Variables.SetGlobal(" + g + ".vseqVar, slot or 0) end)\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".VoiceScripted(key, who, text, soul)\n";
+    s += "\tif (text == nil or text == \"\") and key ~= nil and key ~= \"\" then\n";
+    s += "\t\tif Ui ~= nil and Ui.GetLocalizedString ~= nil then\n";
+    s += "\t\t\tpcall(function() text = Ui.GetLocalizedString(\"@\" .. key) end)\n";
+    s += "\t\tend\n";
+    s += "\t\tif (text == nil or text == \"\") and " + g + ".IsBakedVoice(key) then text = \" \" end\n";
+    s += "\tend\n";
     s += "\tif text == nil or text == \"\" or text == \"...\" then return end\n";
     s += "\tif (key ~= nil and " + g + ".IsBakedVoice(key)) or (not " + g + ".active and not " + g + ".appAlive) then\n";
     s += "\t\tpcall(" + g + ".BakedCaptionQueue, who, text, soul, key)\n";
@@ -25303,6 +25712,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif who == \"henry\" then\n";
     s += "\t\t" + g + ".HenryDone(\"spoken\")\n";
     s += "\telseif who == \"npc\" then\n";
+    s += "\t\t" + g + ".spokenAt = " + g + ".Now()\n";
     s += "\t\tif " + g + ".ending then " + g + ".spoken = true end\n";
     s += "\telse\n";
     s += "\t\t" + g + ".Log(\"BRIDGE spoken by nobody known: \" .. tostring(who))\n";
@@ -31169,19 +31579,30 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\t" + g + ".Log(\"BRIDGE command travel \" .. tplace)\n";
     s += "\t\t\twords = trest\n";
     s += "\t\telseif words == \"@dance\" or string.match(words, \"^@dance%s\") then\n";
-    s += "\t\t\tlocal dvar, drest = string.match(words, \"^@dance%s+(%S+)%s*(.*)$\")\n";
+    s += "\t\t\tlocal dvar, drole, drest = string.match(words, \"^@dance%s+(%S+)%s+(follow)%s*(.*)$\")\n";
+    s += "\t\t\tif dvar == nil then\n";
+    s += "\t\t\t\tdvar, drole, drest = string.match(words, \"^@dance%s+(%S+)%s+(lead)%s*(.*)$\")\n";
+    s += "\t\t\tend\n";
+    s += "\t\t\tif dvar == nil then\n";
+    s += "\t\t\t\tdvar, drest = string.match(words, \"^@dance%s+(%S+)%s*(.*)$\")\n";
+    s += "\t\t\t\tdrole = \"lead\"\n";
+    s += "\t\t\tend\n";
     s += "\t\t\tif dvar == nil then\n";
     s += "\t\t\t\tdvar = \"1\"\n";
+    s += "\t\t\t\tdrole = \"lead\"\n";
     s += "\t\t\t\tdrest = string.match(words, \"^@dance%s*(.*)$\") or \"\"\n";
     s += "\t\t\tend\n";
     s += "\t\t\tlocal targetEnt = " + g + ".npc\n";
-    s += "\t\t\t" + g + ".Log(\"BRIDGE command dance variant=\" .. tostring(dvar) .. \" npc=\" .. tostring(" + g + ".SoulName(targetEnt)))\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE command dance variant=\" .. tostring(dvar) .. \" role=\" .. tostring(drole) .. \" npc=\" .. tostring(" + g + ".SoulName(targetEnt)))\n";
     s += "\t\t\tpcall(" + g + ".Face, \"smile\")\n";
-    s += "\t\t\tif targetEnt ~= nil then pcall(" + g + ".DanceArm, targetEnt, dvar) end\n";
+    s += "\t\t\tif targetEnt ~= nil then pcall(" + g + ".DanceArm, targetEnt, dvar, drole) end\n";
     s += "\t\t\twords = drest\n";
     s += "\t\telseif words == \"@end\" or string.match(words, \"^@end%s\") then\n";
     // @end: these are the last words; the conversation closes once they are read (Heard).
     s += "\t\t\t" + g + ".ending = true\n";
+    s += "\t\t\tif " + g + ".spokenAt ~= nil and (" + g + ".Now() - " + g + ".spokenAt) < 5.0 then\n";
+    s += "\t\t\t\t" + g + ".spoken = true\n";
+    s += "\t\t\tend\n";
     s += "\t\t\twords = string.match(words, \"^@end%s*(.*)$\")\n";
     s += "\t\telseif words == \"@voiced\" or string.match(words, \"^@voiced%s\") then\n";
     // @voiced: the app speaks what it writes and will say when a line has been heard
@@ -31189,7 +31610,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // @more updates too; each new line is unspoken until the app says otherwise, so a
     // word about an earlier line cannot stand for this one.
     s += "\t\t\t" + g + ".voiced = true\n";
-    s += "\t\t\t" + g + ".spoken = false\n";
+    s += "\t\t\tif not (" + g + ".ending and " + g + ".spokenAt ~= nil and (" + g + ".Now() - " + g + ".spokenAt) < 5.0) then\n";
+    s += "\t\t\t\t" + g + ".spoken = false\n";
+    s += "\t\t\tend\n";
     s += "\t\t\twords = string.match(words, \"^@voiced%s*(.*)$\")\n";
     s += "\t\telseif words == \"@beat\" or string.match(words, \"^@beat%s\") then\n";
     // @beat: the speaker has more to say -- the next turn is another line of theirs (a
@@ -32641,6 +33064,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".qaReturnSoul = soulId\n";
     s += "\t" + g + ".qaReturnDrunk = " + g + ".QaIsDrunk(soulId, npc)\n";
     s += "\tpcall(" + g + ".BakedLipStop, \"qa freeform\")\n";
+    s += "\tpcall(" + g + ".LipStop, \"qa freeform\")\n";
+    s += "\t" + g + ".lipKey = nil\n";
+    s += "\t" + g + ".lipQueue = {}\n";
+    s += "\t" + g + ".lipPieced = false\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
     s += "\t" + g + ".Talking(true)\n";
     s += "\t" + g + ".Face(\"idle\")\n";
@@ -32693,7 +33120,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(" + g + ".Pump)\n";
     s += "end\n";
     s += "\n";
-    s += "function " + g + ".QaDanceFromMenu()\n";
+    s += "function " + g + ".QaDanceFromMenu(role)\n";
+    s += "\tlocal isFollow = (role == \"follow\")\n";
     s += "\tlocal npc = " + g + ".npc\n";
     s += "\tlocal user = " + g + ".user or " + g + ".Player()\n";
     s += "\tif npc == nil or user == nil then return end\n";
@@ -32705,6 +33133,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".qaDanceAsked = true\n";
     s += "\t" + g + ".SetDanceGlobal(" + g + ".qaDanceVar, 0)\n";
     s += "\tpcall(" + g + ".BakedLipStop, \"qa dance\")\n";
+    s += "\tpcall(" + g + ".LipStop, \"qa dance\")\n";
+    s += "\t" + g + ".lipKey = nil\n";
+    s += "\t" + g + ".lipQueue = {}\n";
+    s += "\t" + g + ".lipPieced = false\n";
     s += "\tpcall(function() Variables.SetGlobal(" + g + ".qaNpcVar, 0) end)\n";
     s += "\t" + g + ".Talking(true)\n";
     s += "\t" + g + ".Face(\"idle\")\n";
@@ -32713,8 +33145,13 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".menuOn = false\n";
     s += "\t\t" + g + ".heard = false\n";
     s += "\t\t" + g + ".awaiting = true\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE picked 1 dance -- Care to dance?\")\n";
-    s += "\t\t" + g + ".Log(\"BRIDGE said Care to dance?\")\n";
+    s += "\t\tif isFollow then\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE picked 1 dance_follow -- Care to dance? (Let him lead)\")\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE said Care to dance? (Let him lead)\")\n";
+    s += "\t\telse\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE picked 1 dance -- Care to dance?\")\n";
+    s += "\t\t\t" + g + ".Log(\"BRIDGE said Care to dance?\")\n";
+    s += "\t\tend\n";
     s += "\t\treturn\n";
     s += "\tend\n";
     s += "\tlocal scene = " + g + ".qaScene\n";
@@ -32727,7 +33164,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif string.find(scene, \" music=1\", 1, true) == nil and " + g + ".MusicActiveAt(npc) then\n";
     s += "\t\tscene = scene .. \" music=1\"\n";
     s += "\tend\n";
-    s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId) .. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\") .. scene .. \" mode=qa_dance\")\n";
+    s += "\t" + g + ".Log(\"BRIDGE begin npc=\" .. tostring(soulId) .. \" doing=\" .. (" + g + ".lastAnim[soulId] or \"none\") .. scene .. (isFollow and \" mode=qa_dance_follow\" or \" mode=qa_dance\"))\n";
     s += "\t" + g + ".npc = npc\n";
     s += "\t" + g + ".user = user\n";
     s += "\t" + g + ".npcName = " + g + ".soulNames[soulId] or \"\"\n";

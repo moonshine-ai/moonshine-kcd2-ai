@@ -257,6 +257,7 @@
       api_extra: $('set-api-extra').value.trim(),
       api_guessing: $('set-api-guessing').checked,
       experimental_quests: $('set-experimental').checked,
+      male_dance_bias: $('set-male-dance-bias').checked,
       args: $('set-args').value.trim(),
     };
   }
@@ -332,6 +333,7 @@
     $('set-api-extra').value = set.api_extra;
     $('set-api-guessing').checked = set.api_guessing;
     $('set-experimental').checked = set.experimental_quests;
+    $('set-male-dance-bias').checked = set.male_dance_bias;
     $('set-args').value = set.args;
     $('set-api-key').value = '';
     removeKey = false;

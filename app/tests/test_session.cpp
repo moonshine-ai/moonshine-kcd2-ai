@@ -8,6 +8,7 @@
 #include "fake_game.h"
 #include "gamelog.h"
 #include "dance.h"
+#include "sentence.h"
 #include "session.h"
 #include "stub_llm.h"
 
@@ -1455,8 +1456,9 @@ TEST_CASE("dance: contextual menu row when music=1, @dance directive on accept, 
     CHECK(f.game.whole(4).find("dance 14:Care to dance?") != std::string::npos);
 
     // With music=1, "Care to dance?" IS offered on Round 1 (turn 3 = greeting, turn 4 = menu);
-    // picking it emits @dance, @memory stat danced 1, and @end on turn 5.
+    // picking it emits @dance, @memory stat danced 1, and @end on turn 5 when the LLM dance judge says YES.
     f.llm.replies.push_back("With pleasure, handsome — take my hand!");
+    f.llm.replies.push_back("YES");
     f.session.handle(classify("<12:01:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1"));
     const std::string menu_turn = f.game.whole(4);
     CHECK(menu_turn.find("dance 14:Care to dance?") != std::string::npos);
@@ -1473,11 +1475,24 @@ TEST_CASE("dance: contextual menu row when music=1, @dance directive on accept, 
 
     // Entering via mode=qa_dance from a Tier 1 menu skips re-speaking the greeting and answers immediately on turn 6.
     f.llm.replies.push_back("Aye, let's spin while the lutenist plays!");
+    f.llm.replies.push_back("YES");
     f.session.handle(classify("<12:02:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1 mode=qa_dance"));
     const std::string qa_dance_turn = f.game.whole(6);
     CHECK(qa_dance_turn.find("@dance ") != std::string::npos);
     CHECK(qa_dance_turn.find("Aye, let's spin while the lutenist plays!") != std::string::npos);
     CHECK(qa_dance_turn.find("@end") != std::string::npos);
+    f.session.handle(classify("<12:02:01> BRIDGE played turn=6 -- Aye, let's spin while the lutenist plays!"));
+    f.session.handle(classify("<12:02:02> [Lua] [moonshine] BRIDGE left"));
+
+    // A nuanced refusal that does not match substring heuristics is caught by the LLM dance judge (NO)
+    // and cancels @dance, @memory stat danced 1, and @end.
+    f.llm.replies.push_back("My slippers are worn through and the ale has gone straight to my head — ask one of the younger girls.");
+    f.llm.replies.push_back("NO");
+    f.session.handle(classify("<12:03:00> [Lua] [moonshine] BRIDGE begin npc=kkut_maid_1 doing=StandingIdle rch=0.45 drt=0.10 bld=0.0 music=1 mode=qa_dance"));
+    const std::string refused_turn = f.game.whole(7);
+    CHECK(refused_turn.find("@dance ") == std::string::npos);
+    CHECK(refused_turn.find("@memory kkut_maid_1 stat danced 1") == std::string::npos);
+    CHECK(refused_turn.find("@end") == std::string::npos);
 }
 
 TEST_CASE("lip sync: @lip for sentence 1 ships immediately when '.' was already streamed on the prior token") {
@@ -1515,16 +1530,74 @@ TEST_CASE("lip sync: @lip for sentence 1 ships immediately when '.' was already 
     CHECK(shipped_on_more);
 }
 
-TEST_CASE("reply_refuses_dance catches spoken refusals and allows playful acceptances") {
-    CHECK(reply_refuses_dance("I'd rather scrub the floors than dance with you."));
-    CHECK(reply_refuses_dance("I\xE2\x80\x99" "d rather scrub the floors."));
-    CHECK(reply_refuses_dance("No thanks, I'm not in the mood."));
-    CHECK(reply_refuses_dance("I've no use for dancing, brother."));
-    CHECK(reply_refuses_dance("Find someone else to spin around."));
-    CHECK(reply_refuses_dance("You're welcome to dance, noble, but I'll hold my ground with my brother's die."));
-    CHECK(reply_refuses_dance("I've got better things to do."));
-    CHECK(reply_refuses_dance("I'll pass, thanks, better stay warm and dry where I am."));
-    CHECK_FALSE(reply_refuses_dance("Oh, all right then—lead the way, and don't step on my toes!"));
-    CHECK_FALSE(reply_refuses_dance("A fair chance, then, just don't expect me to go easy on you."));
-    CHECK_FALSE(reply_refuses_dance("Gladly! Let's take a turn while the lute plays."));
+TEST_CASE("dance_judge_messages builds a standalone 2-message YES/NO classifier prompt") {
+    const auto msgs = dance_judge_messages("I'll not dance with a stranger.");
+    REQUIRE(msgs.size() == 2);
+    CHECK(msgs[0].role == "system");
+    CHECK(msgs[1].role == "user");
+    CHECK(msgs[1].content.find("I'll not dance with a stranger.") != std::string::npos);
+}
+
+TEST_CASE("dance: male_dance_bias toggle and male-only follow choice") {
+    // 1. Deterministic evaluator respects male_dance_bias (default true -> male_decline; false -> ok).
+    Persona male_npc;
+    male_npc.name = "Peter";
+    male_npc.dance = {"male", "peasant", "carpenter", "adult", "", ""};
+    Approach app;
+    app.music = true;
+    app.charisma = 0.50;
+    app.dirt = 0.10;
+    app.blood = 0.0;
+    SoulRecord rec;
+    GuardPresence gp;
+    // Use a soul whose hash mod 10 != 0 so the romantic_male cohort does not trigger.
+    std::string non_cohort = "kkut_peter_1";
+    if (soul_hash_mod10(non_cohort) == 0) non_cohort = "kkut_peter_2";
+    const DanceVerdict with_bias =
+        evaluate_dance_request(non_cohort, male_npc, app, "StandingIdle", rec, gp, /*male_dance_bias=*/true);
+    CHECK_FALSE(with_bias.accepted);
+    CHECK(with_bias.reason_code == "male_decline");
+    const DanceVerdict no_bias =
+        evaluate_dance_request(non_cohort, male_npc, app, "StandingIdle", rec, gp, /*male_dance_bias=*/false, "follow");
+    CHECK(no_bias.accepted);
+    CHECK(no_bias.reason_code == "ok");
+    CHECK(no_bias.direction.find("let you lead") != std::string::npos);
+
+    // 2. Session offers "Care to dance? (Let him lead)" for male NPCs and emits @dance <v> follow.
+    Fixture f;
+    f.session.set_menu(true);
+    f.session.set_male_dance_bias(false);
+    f.session.set_persona_source([&](std::string_view soul, const Approach&, std::string_view,
+                                     const SoulRecord&) -> std::optional<Persona> {
+        if (soul == non_cohort) {
+            Persona p = male_npc;
+            p.greeting = "Evening, friend.";
+            return p;
+        }
+        return std::nullopt;
+    });
+    f.llm.replies = {"Gladly! I'll lead the way.", "YES", "Sure, let's take a turn!", "YES"};
+    f.session.handle(classify("<12:00:00> [Lua] [moonshine] BRIDGE begin npc=" + non_cohort +
+                              " doing=StandingIdle rch=0.50 drt=0.10 bld=0.0 music=1"));
+    const std::string menu_turn = f.game.whole(2);
+    CHECK(menu_turn.find("dance 14:Care to dance?") != std::string::npos);
+    CHECK(menu_turn.find("dance_follow 29:Care to dance? (Let him lead)") != std::string::npos);
+    f.session.handle(classify("<12:00:01> BRIDGE played turn=2 -- menu"));
+    f.session.handle(classify("<12:00:05> BRIDGE picked 2 dance_follow -- Care to dance? (Let him lead)"));
+    f.session.handle(classify("<12:00:05> [Lua] [moonshine] BRIDGE said Care to dance? (Let him lead)"));
+    const std::string reply_turn = f.game.whole(3);
+    CHECK(reply_turn.find("@dance ") != std::string::npos);
+    CHECK(reply_turn.find(" follow ") != std::string::npos);
+    f.session.handle(classify("<12:00:06> BRIDGE played turn=3 -- Gladly! I'll lead the way."));
+    f.session.handle(classify("<12:00:06> [Lua] [moonshine] BRIDGE left"));
+
+    // 3. mode=qa_dance_follow from Tier 1 menu triggers @dance <v> follow directly.
+    f.session.handle(classify("<12:01:00> [Lua] [moonshine] BRIDGE begin npc=" + non_cohort +
+                              " doing=StandingIdle rch=0.50 drt=0.10 bld=0.0 music=1 mode=qa_dance_follow"));
+    const std::string qa_follow_turn = f.game.whole(4);
+    CHECK(qa_follow_turn.find("@dance ") != std::string::npos);
+    CHECK(qa_follow_turn.find(" follow ") != std::string::npos);
+    // 4. Raw Qwen3 <tool_call> tags are stripped so they trigger retry instead of soft-freezing.
+    CHECK(speakable("<tool_call>", true).empty());
+    CHECK(speakable("Aye, let's dance!<tool_call>{\"x\":1}</tool_call>", true) == "Aye, let's dance!");
 }

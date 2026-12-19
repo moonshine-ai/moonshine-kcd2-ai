@@ -133,6 +133,8 @@ public:
     // reading time it guesses from the words, and spoken() tells it when a line's audio has
     // finished.
     void set_voiced(bool on) { voiced_ = on; }
+    // Whether male NPCs apply historical hesitation to dance requests (default true).
+    void set_male_dance_bias(bool on) { male_dance_bias_ = on; }
     // A line the voice is done with: heard to the end, or dropped. Two lines matter --
     // Henry's latest, which the mod keeps the camera on until it hears this, and the
     // closing words of a conversation, which it stays open for -- and each goes back as a
@@ -627,6 +629,7 @@ private:
     std::map<std::string, LiveSoulSpot, std::less<>> pending_nearby_souls_;
     GuardPresence guard_presence_;
     bool awaiting_guard_subject_ = false;
+    bool male_dance_bias_ = true;
 };
 
 }  // namespace moonshine
