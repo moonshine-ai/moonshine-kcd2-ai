@@ -1509,7 +1509,7 @@ void Session::answer(std::string_view said, bool remember) {
         if (std::find(told_.begin(), told_.end(), "dance") == told_.end()) {
             told_.emplace_back("dance");
         }
-        if (!dance_pick) {
+        if (!dv.direction.empty() && heard.find(dv.direction) == std::string::npos) {
             heard += " " + dv.direction;
         }
         if (dv.accepted) {

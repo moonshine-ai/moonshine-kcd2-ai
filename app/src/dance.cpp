@@ -306,7 +306,13 @@ DanceVerdict evaluate_dance_request(std::string_view soul,
     }
 
     bool class_ok = false;
-    if (cls == "bathhousemaid" || cls == "bathhouseabbess" || cls == "wench" ||
+    const bool romanceable =
+        (soul == "ttro_cernyBartos" || soul == "ttro_woman_11" || soul == "tkop_ptacek" ||
+         soul == "ttro_katerina" || soul == "kkut_rozaRuthard" || soul == "tneb_klara" ||
+         soul == "tsem_woman_2" || soul == "tsla_woman_2");
+    if (romanceable) {
+        class_ok = true;
+    } else if (cls == "bathhousemaid" || cls == "bathhouseabbess" || cls == "wench" ||
         cls == "bartender" || cls == "gypsy" || cls == "musician") {
         class_ok = (rch >= 0.18 && drt <= 0.70 && bld < 0.25 && rel_eff >= 0.35);
         if (!class_ok) {
