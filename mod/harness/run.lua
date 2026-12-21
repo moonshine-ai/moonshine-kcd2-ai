@@ -24,6 +24,11 @@ end
 
 local Engine = dofile(here .. "/engine.lua")
 local suite = dofile(here .. "/cases.lua")
+local apSuite = dofile(here .. "/autopilot_cases.lua")
+for _, name in ipairs(apSuite.order) do
+    suite.order[#suite.order + 1] = name
+    suite.cases[name] = apSuite.cases[name]
+end
 
 if list then
     for _, name in ipairs(suite.order) do print(name) end

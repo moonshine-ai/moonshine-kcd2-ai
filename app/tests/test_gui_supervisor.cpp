@@ -331,6 +331,11 @@ TEST_CASE("command: an API's key goes in the environment and nowhere on the comm
     settings.male_dance_bias = false;
     CHECK(has_arg(engine_command(paths, settings, key), "--no-male-dance-bias"));
     settings.male_dance_bias = true;
+    // Autopilot is on by default and only emits --no-autopilot when disabled.
+    CHECK_FALSE(has_arg(engine_command(paths, settings, key), "--no-autopilot"));
+    settings.autopilot = false;
+    CHECK(has_arg(engine_command(paths, settings, key), "--no-autopilot"));
+    settings.autopilot = true;
 
     // No key is an empty one said out loud: a key in the environment the window was itself
     // started from is not the player's.

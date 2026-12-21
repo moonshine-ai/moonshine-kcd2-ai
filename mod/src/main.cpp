@@ -758,6 +758,14 @@ int main(int argc, char** argv) {
                          kcd2::emit_manifest(o.modid, o.name, o.description,
                                              o.version, o.author, o.kcd_version,
                                              o.created_on));
+        if (!std::filesystem::exists(o.out + "/autopilot.cfg")) {
+            kcd2::write_file(o.out + "/autopilot.cfg",
+                             "# Moonshine on-foot autopilot travel (Tier 1 standalone config)\n"
+                             "# Set enabled = false to disable autopilot travel, hints, and keybinds.\n"
+                             "enabled = true\n"
+                             "show_hints = true\n"
+                             "key = n\n");
+        }
 
         std::cout << "wrote " << o.out << "\n"
                   << "  souls renamed: " << personas.size() << "\n"

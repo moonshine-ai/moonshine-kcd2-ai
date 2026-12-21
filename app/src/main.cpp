@@ -384,6 +384,8 @@ struct Args {
     // NPCs accept dance requests by the normal class/cleanliness rules instead of restricting
     // them to drinking comrades and a small cohort.
     bool male_dance_bias = true;
+    // --no-autopilot disables Tier 1/Tier 2 on-foot autopilot travel in the mod.
+    bool autopilot = true;
     // One soul to inspect. The question "why did that NPC say that" starts with what
     // the model was told about them, and this is how to read it without playing.
     std::string soul;
@@ -457,6 +459,7 @@ void usage() {
         "                  (the window's \"Enable experimental quests\"); for this run of\n"
         "                  the game, the save's own switches left alone\n"
         "  --no-male-dance-bias  disable historical hesitation for male NPCs when asked to dance\n"
+        "  --no-autopilot  disable on-foot autopilot travel and voice target navigation\n"
         "  --root DIR      game directory holding kcd.log (default: found)\n"
         "  --user DIR      what the engine calls %USER%, holding profiles and saves\n"
         "  --modid ID      mod id, must match the generator's (default moonshine_names)\n"
@@ -604,6 +607,7 @@ Args parse(int argc, char** argv, bool* stop) {
         else if (arg == "--all-quests") args.all_quests = true;
         else if (arg == "--no-male-dance-bias") args.male_dance_bias = false;
         else if (arg == "--male-dance-bias") args.male_dance_bias = true;
+        else if (arg == "--no-autopilot") args.autopilot = false;
         else if (arg == "--root") args.root = value();
         else if (arg == "--user") args.user = value();
         else if (arg == "--modid") args.modid = value();
@@ -1484,6 +1488,14 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
     Console console(personas);
     // Said once: the mod cannot take the experimental-quests setting.
     bool old_mod_for_all_quests = false;
+    bool ap_state_sent = false;
+    std::unique_ptr<CommandGraph> ap_graph_owned;
+    bool ap_voice_active = false;
+    std::string ap_voice_text;
+    std::string ap_voice_region;
+    double ap_voice_x = -1.0;
+    double ap_voice_y = -1.0;
+    std::string ap_voice_keyterms;
     // Which deal this database is, for the check against the mod's qset= on every begin
     // and look line; the mod fingerprints already warned about, so each is said once.
     const std::string quest_set = personas.quest_set();
@@ -1541,6 +1553,17 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                 // the game is. Left running, it answered the player's next game by hand with
                 // "This is canned turn ..." as the first thing anybody said (notes.md, 5 Oct
                 // 2026). An app with a model stays: the player relaunches the game under it.
+                if (event.marker == Marker::Quit && ap_voice_active) {
+                    ap_voice_active = false;
+                    if (ear) ear->stop();
+                }
+                if (event.marker == Marker::WorldChanged || event.marker == Marker::Restarted) {
+                    ap_state_sent = false;
+                    if (event.marker == Marker::Restarted && ap_voice_active) {
+                        ap_voice_active = false;
+                        if (ear) ear->stop();
+                    }
+                }
                 if (event.marker == Marker::Quit && args.canned) {
                     std::cout << "-- the game quit; a canned app has no business outliving it,"
                                  " stopping\n" << std::flush;
@@ -1588,6 +1611,67 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                     session.hook(std::string("Moonshine.SetMaleDanceBias(") +
                                      (args.male_dance_bias ? "true" : "false") + ")",
                                  args.male_dance_bias ? "male dance bias on" : "male dance bias off");
+                    if (!ap_state_sent) {
+                        ap_state_sent = true;
+                        session.hook(
+                            std::string("Moonshine.AutopilotSetEnabled(") + (args.autopilot ? "true" : "false") + ")",
+                            args.autopilot ? "autopilot enabled" : "autopilot disabled (--no-autopilot)");
+                    }
+                    continue;
+                }
+                if (event.marker == Marker::AutopilotVoice) {
+                    if (event.said == "start") {
+                        if (!args.autopilot) continue;
+                        if (!ear) {
+                            std::cout << "-- autopilot voice requested, but no microphone is active\n"
+                                      << std::flush;
+                            AutopilotTarget nf;
+                            nf.kind = AutopilotTarget::Kind::NotFound;
+                            nf.label = "microphone unavailable";
+                            session.hook(format_autopilot_voice_hook(nf), "autopilot voice unavailable");
+                            continue;
+                        }
+                        ap_voice_region = event.intent;
+                        ap_voice_x = event.autopilot_x;
+                        ap_voice_y = event.autopilot_y;
+                        ap_voice_text.clear();
+                        CommandGraph* ap_graph = commanding.graph ? commanding.graph.get() : nullptr;
+                        if (!ap_graph) {
+                            if (!ap_graph_owned && !args.personas_path.empty()) {
+                                ap_graph_owned = std::make_unique<CommandGraph>(args.personas_path);
+                            }
+                            ap_graph = ap_graph_owned.get();
+                        }
+                        ap_voice_keyterms =
+                            autopilot_voice_keyterms(ap_graph, ap_voice_region, ap_voice_x, ap_voice_y);
+                        try {
+                            ear->set_context({});
+                            ear->set_keyterms(ap_voice_keyterms);
+                            ear->start();
+                            ap_voice_active = true;
+                        } catch (const std::exception& why) {
+                            std::cerr << "ear (autopilot voice): " << why.what() << "\n";
+                            ap_voice_active = false;
+                        }
+                    } else if (event.said == "stop") {
+                        if (ap_voice_active) {
+                            ap_voice_active = false;
+                            std::string spoken;
+                            if (ear) {
+                                spoken = ear->heard().text;
+                                ear->stop();
+                                if (spoken.empty()) spoken = ap_voice_text;
+                                if (spoken.empty()) spoken = ear->retranscribe_last(ap_voice_keyterms);
+                            }
+                            CommandGraph* ap_graph =
+                                commanding.graph ? commanding.graph.get() : ap_graph_owned.get();
+                            const AutopilotTarget target = resolve_autopilot_voice(
+                                spoken, ap_graph, ap_voice_region, ap_voice_x, ap_voice_y);
+                            std::cout << "-- autopilot voice \"" << spoken << "\" -> "
+                                      << target.label << "\n" << std::flush;
+                            session.hook(format_autopilot_voice_hook(target), "autopilot voice target");
+                        }
+                    }
                     continue;
                 }
                 if (event.marker == Marker::ConsoleLine) {
@@ -1752,7 +1836,11 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                 const Heard heard = ear->heard();
                 std::lock_guard<std::mutex> held(lock);
                 if (quit) return;
-                session.heard(heard.text, heard.complete);
+                if (ap_voice_active) {
+                    if (!heard.text.empty()) ap_voice_text = heard.text;
+                } else {
+                    session.heard(heard.text, heard.complete);
+                }
                 held_by(since, "the words heard so far");
             }
 

@@ -1,0 +1,1428 @@
+-- On-foot Autopilot Travel for Moonshine (Tier 1 + Tier 2 + automated quest testing).
+-- Loaded by Data/Scripts/mods/moonshine_names.lua via Script.LoadScript.
+
+local M = rawget(_G, "Moonshine")
+if type(M) ~= "table" then return end
+
+M.apXml = "Libs/Config/moonshine_autopilot_input.xml"
+M.apMainMap = "moonshine_ap_main"
+M.apActiveMap = "moonshine_ap_active"
+M.apPickerMap = "moonshine_ap_picker"
+M.apHudElem = "MoonshineAutopilotHud"
+M.apCfgPaths = {
+	"mods/moonshine_names/autopilot.cfg",
+	"autopilot.cfg",
+}
+
+M.apPrivateLabels = {
+	"private",
+	"prohibited",
+	"personal",
+	"semipersonal",
+	"closedCastleArea",
+}
+
+M.apConfig = {
+	enabled = true,
+	show_hints = true,
+	key = "n",
+}
+M.apTier2Enabled = nil -- nil = defer to Tier 1 config; boolean = Tier 2 companion app override
+M.apMapsLoaded = false
+M.apListenerId = nil
+M.apSprintHeld = false
+M.apWalkToggle = false
+M.apLbHeld = false
+M.apTrigDown = false
+M.apTrigAt = -1
+M.apVoiceListening = false
+M.apSeq = 0
+M.apGuideDonorGuid = nil
+M.apRecentNpcs = {}
+M.apMapCache = {
+	checkpoint = nil,
+	questMarkers = {},
+	poiMarkers = {},
+}
+M.apStageDigest = nil
+M.apLastUpdatedQuestId = nil
+M.apWatcherGen = 0
+M.apHintExpiresAt = -1
+M.apBannerExpiresAt = -1
+M.apBannerText = nil
+M.apPicker = {
+	open = false,
+	items = {},
+	idx = 1,
+	expiresAt = -1,
+}
+M.ap = {
+	active = false,
+	gen = 0,
+	guide = nil,
+	guideName = nil,
+	orderToken = nil,
+	followedOnce = false,
+	startedAt = 0,
+	targetPos = nil,
+	targetEntity = nil,
+	areaRadius = 0,
+	stopDist = 2.2,
+	label = "Destination",
+	allowIndoors = false,
+	allowPrivate = false,
+	lastHealth = nil,
+	lastPos = nil,
+	lastProgressAt = 0,
+	onArrived = nil,
+	onStopped = nil,
+	onFailed = nil,
+}
+
+local function apNow()
+	if M.Now ~= nil then return M.Now() end
+	return os.clock()
+end
+
+local function apBool(v)
+	return v == true or v == 1
+end
+
+local function apLog(msg)
+	if M.Log ~= nil then M.Log(msg) end
+end
+
+local function apDist2d(a, b)
+	if a == nil or b == nil then return 1e9 end
+	local dx = (a.x or a[1] or 0) - (b.x or b[1] or 0)
+	local dy = (a.y or a[2] or 0) - (b.y or b[2] or 0)
+	return math.sqrt(dx * dx + dy * dy)
+end
+
+local function apVec(p)
+	if p == nil then return nil end
+	local x = tonumber(p.x or p[1])
+	local y = tonumber(p.y or p[2])
+	local z = tonumber(p.z or p[3])
+	if x == nil or y == nil then return nil end
+	if z == nil then
+		local gz = nil
+		if System ~= nil and System.GetTerrainElevation ~= nil then
+			pcall(function() gz = System.GetTerrainElevation({ x = x, y = y, z = 0 }) end)
+		end
+		z = gz or 0
+	end
+	return { x = x, y = y, z = z }
+end
+
+local function apBearing(from, to)
+	if from == nil or to == nil then return "" end
+	local dx = (to.x or 0) - (from.x or 0)
+	local dy = (to.y or 0) - (from.y or 0)
+	if math.abs(dx) < 0.01 and math.abs(dy) < 0.01 then return "" end
+	if M.Compass ~= nil then
+		local _, dir = M.Compass(dx, dy)
+		return dir or ""
+	end
+	return ""
+end
+
+local function apBanner(text)
+	if Game == nil or Game.SendInfoText == nil then return end
+	pcall(function() Game.SendInfoText(text, true, nil, 3.0) end)
+end
+
+local function apEscapeHtml(s)
+	s = tostring(s or "")
+	s = string.gsub(s, "&", "&amp;")
+	s = string.gsub(s, "<", "&lt;")
+	s = string.gsub(s, ">", "&gt;")
+	return s
+end
+
+-- ---- Configuration & Enable State -------------------------------------------
+
+function M.AutopilotParseConfig(txt)
+	local cfg = { enabled = true, show_hints = true, key = "n" }
+	if type(txt) ~= "string" or txt == "" then return cfg end
+	for line in string.gmatch(txt, "[^\r\n]+") do
+		local clean = string.gsub(line, "#.*$", "")
+		local k, v = string.match(clean, "^%s*([%w_]+)%s*=%s*(.-)%s*$")
+		if k ~= nil and v ~= nil then
+			k = string.lower(k)
+			local lv = string.lower(v)
+			if k == "enabled" then
+				cfg.enabled = not (lv == "false" or lv == "0" or lv == "off" or lv == "no")
+			elseif k == "show_hints" then
+				cfg.show_hints = not (lv == "false" or lv == "0" or lv == "off" or lv == "no")
+			elseif k == "key" and v ~= "" then
+				cfg.key = lv
+			end
+		end
+	end
+	return cfg
+end
+
+function M.AutopilotLoadConfig()
+	local txt = nil
+	if System ~= nil and System.LoadTextFile ~= nil then
+		local prevHold = M.diskHold
+		local diskSwitched = false
+		if M.Disk ~= nil then
+			M.diskHold = true
+			pcall(function() M.Disk(1, true); diskSwitched = true end)
+		end
+		for _, path in ipairs(M.apCfgPaths) do
+			local ok, got = pcall(function() return System.LoadTextFile(path) end)
+			if ok and type(got) == "string" and got ~= "" then
+				txt = got
+				break
+			end
+		end
+		if diskSwitched then
+			pcall(function() M.Disk(2, true) end)
+			M.diskHold = prevHold
+		end
+	end
+	M.apConfig = M.AutopilotParseConfig(txt)
+	apLog("BRIDGE autopilot config enabled=" .. tostring(M.apConfig.enabled)
+		.. " hints=" .. tostring(M.apConfig.show_hints)
+		.. " key=" .. tostring(M.apConfig.key))
+	return M.apConfig
+end
+
+function M.AutopilotIsEnabled()
+	if M.apTier2Enabled ~= nil then return M.apTier2Enabled == true end
+	return M.apConfig == nil or M.apConfig.enabled ~= false
+end
+
+function M.AutopilotSetEnabled(on)
+	local b = (on == true or on == 1 or on == "true" or on == "1")
+	M.apTier2Enabled = b
+	apLog("BRIDGE autopilot tier2_enabled=" .. tostring(b))
+	if not b then
+		if M.ap.active then M.AutopilotStop("disabled") end
+		M.AutopilotPickerClose()
+		M.AutopilotHudHide()
+	end
+end
+
+-- ---- Scaleform HUD ----------------------------------------------------------
+
+function M.AutopilotHudShow(html, bgScaleY, alpha)
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	local h = tonumber(bgScaleY) or 40
+	local topY = -(270 + h)
+	pcall(function()
+		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
+		if UI.SetVariable ~= nil then
+			UI.SetVariable(M.apHudElem, 0, "panelVisible", true)
+			UI.SetVariable(M.apHudElem, 0, "panelAlpha", alpha or 95)
+			UI.SetVariable(M.apHudElem, 0, "bgY", topY)
+			UI.SetVariable(M.apHudElem, 0, "bgScaleY", h)
+			UI.SetVariable(M.apHudElem, 0, "bodyY", topY + 6)
+			UI.SetVariable(M.apHudElem, 0, "bodyHtml", html or "")
+		end
+	end)
+end
+
+function M.AutopilotHudHide()
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	pcall(function()
+		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "panelVisible", false) end
+		if UI.HideElement ~= nil then UI.HideElement(M.apHudElem, 0) end
+	end)
+end
+
+function M.AutopilotShowNotice(text, duration)
+	M.apBannerText = tostring(text or "")
+	M.apBannerExpiresAt = apNow() + (duration or 3.2)
+	local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
+		.. apEscapeHtml(M.apBannerText) .. "</font></p>"
+	M.AutopilotHudShow(html, 44, 96)
+end
+
+function M.AutopilotRenderHud()
+	if not M.AutopilotIsEnabled() then
+		M.AutopilotHudHide()
+		return
+	end
+	local now = apNow()
+	if M.apVoiceListening then
+		local html = "<p align='right'><font face='DefaultFont' size='18' color='#9EE493'>Listening: say \"Walk to ...\"</font></p>"
+		M.AutopilotHudShow(html, 44, 98)
+		return
+	end
+	if M.apPicker.open and #M.apPicker.items > 0 then
+		if M.apPicker.expiresAt > 0 and now > M.apPicker.expiresAt then
+			M.AutopilotPickerClose()
+		else
+			local lines = {
+				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Autopilot Destinations</font> "
+				.. "<font face='DefaultFont' size='14' color='#CFC5B0'>([1-5] or Enter)</font></p>"
+			}
+			for i, item in ipairs(M.apPicker.items) do
+				local sel = (i == M.apPicker.idx)
+				local col = sel and "#FFFFFF" or "#D8D0C0"
+				local prefix = sel and "&gt; " or "  "
+				local meta = string.format("%.0fm %s", item.dist or 0, item.bearing or "")
+				lines[#lines + 1] = string.format(
+					"<p align='left'><font face='DefaultFont' size='16' color='%s'>%s%d. %s </font><font face='DefaultFont' size='14' color='#B8AC92'>(%s)</font></p>",
+					col, prefix, i, apEscapeHtml(item.label), apEscapeHtml(meta)
+				)
+			end
+			local rows = #M.apPicker.items + 1
+			M.AutopilotHudShow(table.concat(lines, ""), math.max(84, rows * 28 + 18), 98)
+			return
+		end
+	end
+	if M.ap.active then
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
+		local rem = (pp ~= nil and M.ap.targetPos ~= nil) and apDist2d(pp, M.ap.targetPos) or 0
+		local keyLabel = string.upper(tostring((M.apConfig and M.apConfig.key) or "N"))
+		local html = string.format(
+			"<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>Walking to %s</font> "
+			.. "<font face='DefaultFont' size='16' color='#E5DEC9'>(%.0fm) — [Move / %s] Stop</font></p>",
+			apEscapeHtml(M.ap.label), rem, apEscapeHtml(keyLabel)
+		)
+		M.AutopilotHudShow(html, 44, 94)
+		return
+	end
+	if M.apBannerText ~= nil and now <= M.apBannerExpiresAt then
+		local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
+			.. apEscapeHtml(M.apBannerText) .. "</font></p>"
+		M.AutopilotHudShow(html, 44, 95)
+		return
+	end
+	M.apBannerText = nil
+	if M.apConfig ~= nil and M.apConfig.show_hints ~= false and M.apHintExpiresAt > now then
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		local list = M.AutopilotShortlist(me)
+		if #list > 0 then
+			local top = list[1]
+			local keyLabel = string.upper(tostring((M.apConfig and M.apConfig.key) or "N"))
+			local holdLabel = M.appAlive and "Hold: voice" or "Hold: list"
+			local html = string.format(
+				"<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>[%s] Walk to %s</font> "
+				.. "<font face='DefaultFont' size='15' color='#D8D0C0'>(%.0fm %s · %s)</font></p>",
+				apEscapeHtml(keyLabel), apEscapeHtml(top.label), top.dist or 0,
+				apEscapeHtml(top.bearing or ""), apEscapeHtml(holdLabel)
+			)
+			M.AutopilotHudShow(html, 44, 92)
+			return
+		end
+	end
+	M.AutopilotHudHide()
+end
+
+-- ---- ActionMaps -------------------------------------------------------------
+
+function M.AutopilotEnableMap(name, on)
+	if ActionMapManager == nil or ActionMapManager.EnableActionMap == nil then return false end
+	local ok = pcall(function() ActionMapManager.EnableActionMap(name, on == true) end)
+	return ok
+end
+
+function M.AutopilotArmMaps(who)
+	if ActionMapManager == nil then return false end
+	if not M.apMapsLoaded then
+		if ActionMapManager.LoadFromXML == nil then return false end
+		local ok, err = pcall(function() ActionMapManager.LoadFromXML(M.apXml) end)
+		if not ok then
+			apLog("BRIDGE autopilot LoadFromXML raised " .. tostring(err))
+			return false
+		end
+		M.apMapsLoaded = true
+	end
+	if who == nil or who.id == nil then
+		who = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	end
+	if who ~= nil and who.id ~= nil and ActionMapManager.SetActionListener ~= nil and M.apListenerId ~= who.id then
+		for _, nm in ipairs({ M.apMainMap, M.apActiveMap, M.apPickerMap }) do
+			pcall(function() ActionMapManager.SetActionListener(nm, who.id) end)
+		end
+		M.apListenerId = who.id
+	end
+	M.AutopilotEnableMap(M.apMainMap, M.AutopilotIsEnabled())
+	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true)
+	M.AutopilotEnableMap(M.apPickerMap, M.apPicker.open == true)
+	return true
+end
+
+-- ---- Safety Predicates ------------------------------------------------------
+
+function M.AutopilotIsIndoors(pos)
+	if pos == nil then return false end
+	if M.Indoors ~= nil then
+		local res = M.Indoors(pos)
+		if res ~= nil then return res == true end
+	end
+	if XGenAIModule ~= nil and XGenAIModule.IsPointInAreaWithLabel ~= nil then
+		local ok, r = pcall(function() return XGenAIModule.IsPointInAreaWithLabel(pos, "interior") end)
+		if ok then return r == true end
+	end
+	return false
+end
+
+function M.AutopilotIsPrivate(pos)
+	if pos == nil or XGenAIModule == nil or XGenAIModule.IsPointInAreaWithLabel == nil then
+		return false
+	end
+	for _, lbl in ipairs(M.apPrivateLabels) do
+		local ok, inside = pcall(function() return XGenAIModule.IsPointInAreaWithLabel(pos, lbl) end)
+		if ok and inside == true then return true, lbl end
+	end
+	return false
+end
+
+function M.AutopilotIsMounted(me)
+	if me == nil then return false end
+	local mounted = false
+	pcall(function()
+		if me.human ~= nil and me.human.IsMounted ~= nil then
+			mounted = apBool(me.human:IsMounted())
+		end
+	end)
+	if not mounted then
+		pcall(function()
+			if me.soul ~= nil and me.soul.GetState ~= nil then
+				mounted = apBool(me.soul:GetState("IsOnHorse"))
+			end
+		end)
+	end
+	return mounted
+end
+
+function M.AutopilotIsBlockedState(me)
+	if me == nil then return "no_player" end
+	if M.AutopilotIsMounted(me) then return "mounted" end
+	if M.active or (M.InDialog ~= nil and M.InDialog()) then return "dialog" end
+	local sitting = false
+	pcall(function()
+		if me.human ~= nil and me.human.IsSitting ~= nil and apBool(me.human:IsSitting()) then sitting = true end
+		if me.human ~= nil and me.human.IsLaying ~= nil and apBool(me.human:IsLaying()) then sitting = true end
+		if me.human ~= nil and me.human.IsOnLadder ~= nil and apBool(me.human:IsOnLadder()) then sitting = true end
+	end)
+	if sitting then return "stance" end
+	local crouching = false
+	pcall(function()
+		if me.soul ~= nil and me.soul.IsPotentialStealth ~= nil and apBool(me.soul:IsPotentialStealth()) then
+			crouching = true
+		end
+	end)
+	if crouching then return "stealth" end
+	return nil
+end
+
+function M.AutopilotIsInDanger(me)
+	if me == nil or me.soul == nil then return false end
+	local combat = false
+	pcall(function()
+		if me.soul.IsInCombatDanger ~= nil and apBool(me.soul:IsInCombatDanger()) then combat = true end
+		if not combat and me.soul.IsInCombatMode ~= nil and apBool(me.soul:IsInCombatMode()) then combat = true end
+		if not combat and me.soul.IsInTenseCircumstance ~= nil and apBool(me.soul:IsInTenseCircumstance()) then combat = true end
+	end)
+	if combat then return true, "combat" end
+	local hp = nil
+	pcall(function() if me.soul.GetState ~= nil then hp = tonumber(me.soul:GetState("health")) end end)
+	if hp ~= nil and M.ap.lastHealth ~= nil and hp < M.ap.lastHealth - 0.5 then
+		return true, "damage"
+	end
+	if hp ~= nil then M.ap.lastHealth = hp end
+	local pp = me.GetWorldPos ~= nil and me:GetWorldPos() or nil
+	if pp ~= nil and System ~= nil and System.GetEntitiesInSphere ~= nil then
+		local ok, near = pcall(function() return System.GetEntitiesInSphere(pp, 24.0) end)
+		if ok and type(near) == "table" then
+			for _, e in pairs(near) do
+				if e ~= me and e.soul ~= nil and e.actor ~= nil then
+					local dead = false
+					pcall(function() if e.actor.IsDead ~= nil then dead = apBool(e.actor:IsDead()) end end)
+					if not dead then
+						local host = false
+						pcall(function()
+							if e.soul.IsInCombatMode ~= nil and apBool(e.soul:IsInCombatMode()) then host = true end
+							if not host and e.soul.IsInCombatDanger ~= nil and apBool(e.soul:IsInCombatDanger()) then host = true end
+						end)
+						if host then return true, "hostile" end
+					end
+				end
+			end
+		end
+	end
+	return false
+end
+
+function M.AutopilotCliffAhead(me, pp)
+	if me == nil or pp == nil then return false end
+	local inAir = false
+	pcall(function()
+		if me.soul ~= nil and me.soul.IsInAir ~= nil then inAir = apBool(me.soul:IsInAir()) end
+	end)
+	if inAir then return true, "air" end
+	if M.ap.lastPos ~= nil and (M.ap.lastPos.z - pp.z) > 1.5 then
+		return true, "drop"
+	end
+	if not M.AutopilotIsIndoors(pp) and System ~= nil and System.GetTerrainElevation ~= nil and me.GetDirectionVector ~= nil then
+		local dir = nil
+		pcall(function() dir = me:GetDirectionVector() end)
+		if dir ~= nil then
+			local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
+			if fl > 1e-4 then
+				local ax = pp.x + (dir.x / fl) * 2.0
+				local ay = pp.y + (dir.y / fl) * 2.0
+				local okZ, az = pcall(function() return System.GetTerrainElevation({ x = ax, y = ay, z = pp.z }) end)
+				if okZ and type(az) == "number" and (pp.z - az) > 1.8 then
+					return true, "cliff"
+				end
+			end
+		end
+	end
+	return false
+end
+
+function M.AutopilotAreaEdgeReached(pp, targetPos, areaRadius, stopDist)
+	if pp == nil or targetPos == nil then return false end
+	local d = apDist2d(pp, targetPos)
+	local r = tonumber(areaRadius) or 0
+	local s = tonumber(stopDist) or 2.2
+	local eff = s
+	if r > 0 then
+		eff = math.max(s, math.max(1.5, r - 1.5))
+	end
+	return d <= eff
+end
+
+-- ---- Objective & Shortlist Discovery ----------------------------------------
+
+function M.AutopilotNoteNpc(soul, label)
+	if type(soul) ~= "string" or soul == "" then return end
+	local disp = label
+	if (disp == nil or disp == "") and M.soulNames ~= nil then disp = M.soulNames[soul] end
+	if disp == nil or disp == "" then disp = soul end
+	local kept = { { soul = soul, label = disp, t = apNow() } }
+	for _, r in ipairs(M.apRecentNpcs) do
+		if r.soul ~= soul and #kept < 6 then kept[#kept + 1] = r end
+	end
+	M.apRecentNpcs = kept
+end
+
+function M.AutopilotOnMapEvent(event, args)
+	if event == nil then return end
+	local ev = tostring(event)
+	if ev == "SetCheckpoint" and type(args) == "table" then
+		local x = tonumber(args.x or args[1])
+		local y = tonumber(args.y or args[2])
+		if x ~= nil and y ~= nil then
+			M.apMapCache.checkpoint = apVec({ x = x, y = y })
+			apLog(string.format("BRIDGE autopilot checkpoint %.2f,%.2f", x, y))
+		end
+	elseif ev == "ResetCheckpoint" then
+		M.apMapCache.checkpoint = nil
+	end
+	if UIAction ~= nil and UIAction.GetArray ~= nil then
+		pcall(function()
+			local qm = UIAction.GetArray("ApseMap", -1, "QuestMarkers")
+			if type(qm) == "table" and #qm > 0 then M.apMapCache.questMarkers = qm end
+			local pm = UIAction.GetArray("ApseMap", -1, "PoiMarkers")
+			if type(pm) == "table" and #pm > 0 then M.apMapCache.poiMarkers = pm end
+		end)
+	end
+end
+
+function M.AutopilotResolveSoulPos(soul)
+	if type(soul) ~= "string" or soul == "" then return nil, nil end
+	local e = nil
+	if System ~= nil and System.GetEntityByName ~= nil then
+		pcall(function() e = System.GetEntityByName(soul) end)
+	end
+	if e ~= nil and e.GetWorldPos ~= nil then
+		local hidden = false
+		pcall(function() if e.IsHidden ~= nil then hidden = e:IsHidden() == true end end)
+		if not hidden then
+			local p = e:GetWorldPos()
+			if p ~= nil then return { x = p.x, y = p.y, z = p.z }, e end
+		end
+	end
+	return nil, nil
+end
+
+function M.AutopilotActiveQuestObjective(id, q)
+	if type(q) ~= "table" or M.state == nil or type(M.state.quests) ~= "table" then return nil end
+	local st = M.state.quests[id]
+	if type(st) ~= "table" or not st.accepted or st.done then return nil end
+	local targetSoul, targetPos, label = nil, nil, nil
+	if q.spot ~= nil and not st.handed then
+		targetPos = apVec(q.spot)
+		label = q.thing or q.title or q.giverName or id
+	elseif st.handed and q.giver ~= nil then
+		targetSoul = q.giver
+		label = (M.soulNames and M.soulNames[q.giver]) or q.giverName or q.giver
+	elseif q.target ~= nil and not st.handed then
+		targetSoul = q.target
+		label = (M.soulNames and M.soulNames[q.target]) or q.holderName or q.target
+	elseif q.giver ~= nil then
+		targetSoul = q.giver
+		label = (M.soulNames and M.soulNames[q.giver]) or q.giverName or q.giver
+	end
+	if targetSoul ~= nil and targetPos == nil then
+		local sp, ent = M.AutopilotResolveSoulPos(targetSoul)
+		if sp ~= nil then
+			return {
+				id = id,
+				kind = "quest",
+				label = label or targetSoul,
+				pos = sp,
+				entity = ent,
+				radius = 0,
+				soul = targetSoul,
+			}
+		end
+	elseif targetPos ~= nil then
+		return {
+			id = id,
+			kind = "quest",
+			label = label or id,
+			pos = targetPos,
+			entity = nil,
+			radius = tonumber(q.spotRadius) or 0,
+		}
+	end
+	return nil
+end
+
+function M.AutopilotComputeStageDigest()
+	if type(M.quests) ~= "table" or M.state == nil or type(M.state.quests) ~= "table" then
+		return ""
+	end
+	local ids = {}
+	for id, _ in pairs(M.state.quests) do ids[#ids + 1] = tostring(id) end
+	table.sort(ids)
+	local parts = {}
+	for _, id in ipairs(ids) do
+		local st = M.state.quests[id]
+		if type(st) == "table" then
+			local fl = {}
+			if type(st.flags) == "table" then
+				for k, v in pairs(st.flags) do fl[#fl + 1] = tostring(k) .. "=" .. tostring(v) end
+				table.sort(fl)
+			end
+			parts[#parts + 1] = id .. ":" .. tostring(st.accepted) .. ":" .. tostring(st.handed)
+				.. ":" .. tostring(st.done) .. ":" .. table.concat(fl, ",")
+		end
+	end
+	return table.concat(parts, "|")
+end
+
+function M.AutopilotWatchQuestStage()
+	local gen = M.apWatcherGen
+	local function tick()
+		if gen ~= M.apWatcherGen then return end
+		if M.AutopilotIsEnabled() then
+			local cur = M.AutopilotComputeStageDigest()
+			if M.apStageDigest == nil then
+				M.apStageDigest = cur
+			elseif cur ~= M.apStageDigest then
+				-- Find which quest transitioned
+				if type(M.state) == "table" and type(M.state.quests) == "table" then
+					for id, st in pairs(M.state.quests) do
+						if type(st) == "table" and st.accepted and not st.done then
+							M.apLastUpdatedQuestId = id
+						end
+					end
+				end
+				M.apStageDigest = cur
+				local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+				local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
+				if pp ~= nil and not M.ap.active and not M.AutopilotIsIndoors(pp) and not M.AutopilotIsPrivate(pp) then
+					local list = M.AutopilotShortlist(me)
+					if #list > 0 and (list[1].dist or 0) > 20 then
+						M.apHintExpiresAt = apNow() + 10.0
+						M.AutopilotRenderHud()
+					end
+				end
+			end
+		end
+		if M.ap.active then M.AutopilotRenderHud() end
+		if Script ~= nil and Script.SetTimer ~= nil then
+			Script.SetTimer(2000, tick)
+		end
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(2000, tick)
+	end
+end
+
+function M.AutopilotShortlist(me)
+	local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
+	local out = {}
+	local seenLabels = {}
+	local function push(entry)
+		if entry == nil or entry.pos == nil or seenLabels[entry.label] then return end
+		seenLabels[entry.label] = true
+		entry.dist = pp ~= nil and apDist2d(pp, entry.pos) or 0
+		entry.bearing = pp ~= nil and apBearing(pp, entry.pos) or ""
+		out[#out + 1] = entry
+	end
+
+	-- 1. Most recently updated active Moonshine quest
+	if M.apLastUpdatedQuestId ~= nil and type(M.quests) == "table" then
+		local q = M.quests[M.apLastUpdatedQuestId]
+		push(M.AutopilotActiveQuestObjective(M.apLastUpdatedQuestId, q))
+	end
+
+	-- 2. Custom map checkpoint
+	if M.apMapCache.checkpoint ~= nil then
+		push({
+			kind = "marker",
+			label = "Map Waypoint",
+			pos = M.apMapCache.checkpoint,
+			radius = 0,
+		})
+	end
+
+	-- 3. Other active Moonshine quests (up to 2)
+	if type(M.quests) == "table" then
+		local qids = {}
+		for id, _ in pairs(M.quests) do qids[#qids + 1] = tostring(id) end
+		table.sort(qids)
+		local added = 0
+		for _, id in ipairs(qids) do
+			if added >= 2 then break end
+			local obj = M.AutopilotActiveQuestObjective(id, M.quests[id])
+			if obj ~= nil and not seenLabels[obj.label] then
+				push(obj)
+				added = added + 1
+			end
+		end
+	end
+
+	-- 4. Recently spoken-to NPCs
+	for _, r in ipairs(M.apRecentNpcs) do
+		if #out >= 5 then break end
+		local sp, ent = M.AutopilotResolveSoulPos(r.soul)
+		if sp ~= nil and (pp == nil or apDist2d(pp, sp) > 12) then
+			push({
+				kind = "recent_npc",
+				label = r.label,
+				pos = sp,
+				entity = ent,
+				soul = r.soul,
+				radius = 0,
+			})
+		end
+	end
+
+	-- 5. Fallback nearby live named NPCs (within 400m, beyond 20m) if list still short
+	if #out < 5 and pp ~= nil and System ~= nil and System.GetEntities ~= nil then
+		local cands = {}
+		for _, e in pairs(System.GetEntities() or {}) do
+			if e ~= me and e.soul ~= nil and e.actor ~= nil then
+				local nm = e.GetName ~= nil and e:GetName() or ""
+				if nm ~= "" and string.sub(nm, 1, 12) ~= "mn_ap_guide_" then
+					local hidden, dead = false, false
+					pcall(function() if e.IsHidden ~= nil then hidden = e:IsHidden() == true end end)
+					pcall(function() if e.actor.IsDead ~= nil then dead = e.actor:IsDead() == true end end)
+					if not hidden and not dead then
+						local disp = M.soulNames and M.soulNames[nm] or nil
+						if disp ~= nil and disp ~= "" then
+							local ep = e:GetWorldPos()
+							local d = apDist2d(pp, ep)
+							if d > 20 and d <= 400 then
+								cands[#cands + 1] = { ent = e, nm = nm, disp = disp, pos = ep, d = d }
+							end
+						end
+					end
+				end
+			end
+		end
+		table.sort(cands, function(a, b) return a.d < b.d end)
+		for _, c in ipairs(cands) do
+			if #out >= 5 then break end
+			push({
+				kind = "nearby_npc",
+				label = c.disp,
+				pos = { x = c.pos.x, y = c.pos.y, z = c.pos.z },
+				entity = c.ent,
+				soul = c.nm,
+				radius = 0,
+			})
+		end
+	end
+
+	while #out > 5 do table.remove(out) end
+	return out
+end
+
+-- ---- Invisible NavMesh Guide & Watchdog -------------------------------------
+
+function M.AutopilotFindDonorGuid(me)
+	if M.apGuideDonorGuid ~= nil then return M.apGuideDonorGuid end
+	if System ~= nil and System.GetEntities ~= nil then
+		for _, e in pairs(System.GetEntities() or {}) do
+			if e ~= me and e.soul ~= nil and e.actor ~= nil then
+				local dead, hidden = false, false
+				pcall(function() if e.actor.IsDead ~= nil then dead = e.actor:IsDead() == true end end)
+				pcall(function() if e.IsHidden ~= nil then hidden = e:IsHidden() == true end end)
+				if not dead and not hidden then
+					local ok, sg = pcall(function() return e.soul:GetId() end)
+					if ok and sg ~= nil then
+						M.apGuideDonorGuid = sg
+						return sg
+					end
+				end
+			end
+		end
+	end
+	if type(M.quests) == "table" then
+		for _, q in pairs(M.quests) do
+			if q.targetGuid ~= nil and q.targetGuid ~= "" then
+				M.apGuideDonorGuid = q.targetGuid
+				return q.targetGuid
+			end
+		end
+	end
+	return nil
+end
+
+function M.AutopilotRemoveGuides()
+	if M.ap.guide ~= nil then
+		pcall(function() if M.NpcStop ~= nil then M.NpcStop(M.ap.guide) end end)
+		pcall(function() if M.ap.guide.id ~= nil and System ~= nil and System.RemoveEntity ~= nil then System.RemoveEntity(M.ap.guide.id) end end)
+		M.ap.guide = nil
+	end
+	if System ~= nil and System.GetEntitiesByClass ~= nil then
+		pcall(function()
+			for _, e in pairs(System.GetEntitiesByClass("NPC") or {}) do
+				local nm = e.GetName ~= nil and e:GetName() or ""
+				if string.sub(nm, 1, 12) == "mn_ap_guide_" then
+					if M.NpcStop ~= nil then pcall(M.NpcStop, e) end
+					if e.id ~= nil and System.RemoveEntity ~= nil then pcall(System.RemoveEntity, e.id) end
+				end
+			end
+		end)
+	end
+end
+
+function M.AutopilotDesiredPace(me, gap)
+	local enc, cap, stm = 0, 100, 100
+	pcall(function()
+		if me.soul ~= nil then
+			if me.soul.GetDerivedStat ~= nil then
+				enc = tonumber(me.soul:GetDerivedStat("enc")) or 0
+				cap = tonumber(me.soul:GetDerivedStat("cap")) or 100
+			end
+			if me.soul.GetState ~= nil then
+				stm = tonumber(me.soul:GetState("stamina")) or 100
+			end
+		end
+	end)
+	local overloaded = (cap > 0 and enc > cap)
+	local hold = (gap ~= nil and gap > 4.5)
+	local speed = "Run"
+	if overloaded or M.apWalkToggle or stm < 15 then
+		speed = "Walk"
+	elseif M.apSprintHeld and stm >= 15 then
+		speed = "Sprint"
+	end
+	return speed, hold
+end
+
+-- Called from interrupt_teleport.xml on every <While> leg inside FollowableNPCCenter.
+function M.AutopilotGuideStep(entity, data)
+	if type(data) ~= "table" then return false end
+	local ap = M.ap
+	if not ap.active or ap.guide == nil or entity == nil or entity.id ~= ap.guide.id then
+		data.mn_followActive = false
+		return false
+	end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	if me == nil or me.GetWorldPos == nil then
+		data.mn_followActive = false
+		return false
+	end
+	local pp = me:GetWorldPos()
+	local gp = entity.GetWorldPos ~= nil and entity:GetWorldPos() or pp
+	local gap = apDist2d(pp, gp)
+	local speed, hold = M.AutopilotDesiredPace(me, gap)
+	data.mn_followActive = true
+	data.mn_guideHold = hold
+	data.mn_speed = speed
+	data.mn_guideLegTime = "900ms"
+	if ap.targetPos ~= nil then
+		data.positionVec3 = { x = ap.targetPos.x, y = ap.targetPos.y, z = ap.targetPos.z }
+	end
+	return true
+end
+
+function M.AutopilotState()
+	local ap = M.ap
+	return {
+		active = ap.active,
+		label = ap.label,
+		targetPos = ap.targetPos,
+		areaRadius = ap.areaRadius,
+		allowIndoors = ap.allowIndoors,
+		allowPrivate = ap.allowPrivate,
+		followedOnce = ap.followedOnce,
+		guideName = ap.guideName,
+	}
+end
+
+function M.AutopilotStop(reason)
+	local ap = M.ap
+	local wasActive = ap.active
+	reason = tostring(reason or "stopped")
+	local onArrived, onStopped, onFailed = ap.onArrived, ap.onStopped, ap.onFailed
+	local label = ap.label
+
+	ap.active = false
+	ap.gen = ap.gen + 1
+	ap.followedOnce = false
+	M.AutopilotRemoveGuides()
+	M.AutopilotEnableMap(M.apActiveMap, false)
+
+	if wasActive then
+		apLog("BRIDGE autopilot stopped reason=" .. reason .. " target=" .. tostring(label))
+		if reason == "arrived" then
+			apBanner("@ui_mn_ap_arrived")
+			M.AutopilotShowNotice("Arrived: " .. tostring(label), 2.5)
+			if type(onArrived) == "function" then pcall(onArrived, reason) end
+		else
+			if reason == "danger" or reason == "combat" or reason == "hostile" or reason == "damage" then
+				apBanner("@ui_mn_ap_danger")
+				M.AutopilotShowNotice("Stopped: danger nearby", 2.5)
+			elseif reason == "private" or reason == "indoors" or reason == "threshold" then
+				apBanner("@ui_mn_ap_blocked")
+				M.AutopilotShowNotice("Stopped at " .. reason, 2.5)
+			elseif reason == "cliff" or reason == "air" or reason == "drop" then
+				M.AutopilotShowNotice("Stopped: steep drop ahead", 2.5)
+			else
+				M.AutopilotShowNotice("Autopilot stopped", 1.8)
+			end
+			if (reason == "move_failed" or reason == "stuck") and type(onFailed) == "function" then
+				pcall(onFailed, reason)
+			elseif type(onStopped) == "function" then
+				pcall(onStopped, reason)
+			end
+		end
+	end
+	M.AutopilotRenderHud()
+	return wasActive
+end
+
+function M.AutopilotStartWatchdog(gen)
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	local function tick()
+		local ap = M.ap
+		if not ap.active or ap.gen ~= gen then return end
+		if not M.AutopilotIsEnabled() then M.AutopilotStop("disabled"); return end
+		me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		if me == nil or me.GetWorldPos == nil then M.AutopilotStop("no_player"); return end
+
+		local blocked = M.AutopilotIsBlockedState(me)
+		if blocked ~= nil then M.AutopilotStop(blocked); return end
+
+		local danger, whyDanger = M.AutopilotIsInDanger(me)
+		if danger then M.AutopilotStop(whyDanger or "danger"); return end
+
+		local pp = me:GetWorldPos()
+		local cliff, whyCliff = M.AutopilotCliffAhead(me, pp)
+		if cliff then M.AutopilotStop(whyCliff or "cliff"); return end
+
+		if not ap.allowIndoors and M.AutopilotIsIndoors(pp) then
+			M.AutopilotStop("indoors"); return
+		end
+		if not ap.allowPrivate and M.AutopilotIsPrivate(pp) then
+			M.AutopilotStop("private"); return
+		end
+
+		if ap.targetEntity ~= nil and ap.targetEntity.GetWorldPos ~= nil then
+			local tp = ap.targetEntity:GetWorldPos()
+			if tp ~= nil then ap.targetPos = { x = tp.x, y = tp.y, z = tp.z } end
+		end
+
+		if M.AutopilotAreaEdgeReached(pp, ap.targetPos, ap.areaRadius, ap.stopDist) then
+			M.AutopilotStop("arrived"); return
+		end
+
+		if ap.guide == nil or ap.guide.GetWorldPos == nil then
+			M.AutopilotStop("guide_lost"); return
+		end
+		local gp = ap.guide:GetWorldPos()
+		if not ap.allowIndoors and M.AutopilotIsIndoors(gp) then
+			M.AutopilotStop("threshold"); return
+		end
+		if not ap.allowPrivate and M.AutopilotIsPrivate(gp) then
+			M.AutopilotStop("threshold"); return
+		end
+
+		-- Lookahead 1.8m ahead of Henry for private/indoor boundary before crossing
+		if (not ap.allowIndoors or not ap.allowPrivate) and me.GetDirectionVector ~= nil then
+			local dir = nil
+			pcall(function() dir = me:GetDirectionVector() end)
+			if dir ~= nil then
+				local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
+				if fl > 1e-4 then
+					local ahead = { x = pp.x + (dir.x / fl) * 1.8, y = pp.y + (dir.y / fl) * 1.8, z = pp.z }
+					if (not ap.allowIndoors and M.AutopilotIsIndoors(ahead))
+						or (not ap.allowPrivate and M.AutopilotIsPrivate(ahead)) then
+						M.AutopilotStop("threshold"); return
+					end
+				end
+			end
+		end
+
+		local now = apNow()
+		-- Check follow engagement / manual takeover
+		local isFol = false
+		pcall(function()
+			if me.actor ~= nil and me.actor.IsFollowing ~= nil then
+				isFol = apBool(me.actor:IsFollowing(ap.guide.id))
+			end
+		end)
+		if isFol then
+			ap.followedOnce = true
+		elseif not ap.followedOnce and (now - ap.startedAt) <= 1.8 then
+			pcall(function()
+				if me.actor ~= nil and me.actor.CanFollow ~= nil and apBool(me.actor:CanFollow(ap.guide.id)) then
+					me.actor:StartFollow(ap.guide.id)
+				end
+			end)
+		elseif ap.followedOnce and (now - ap.startedAt) > 2.0 then
+			M.AutopilotStop("manual"); return
+		end
+
+		-- Stuck watchdog (when not intentionally paused for Henry)
+		local gap = apDist2d(pp, gp)
+		local _, hold = M.AutopilotDesiredPace(me, gap)
+		if hold then
+			ap.lastProgressAt = now
+			ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
+		else
+			if ap.lastPos == nil or apDist2d(pp, ap.lastPos) >= 0.5 then
+				ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
+				ap.lastProgressAt = now
+			elseif (now - ap.lastProgressAt) > 4.5 then
+				M.AutopilotStop("stuck"); return
+			end
+		end
+
+		M.AutopilotRenderHud()
+		if Script ~= nil and Script.SetTimer ~= nil then
+			Script.SetTimer(200, tick)
+		end
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(200, tick)
+	end
+end
+
+function M.AutopilotGo(target, opts)
+	opts = opts or {}
+	if not M.AutopilotIsEnabled() then
+		apBanner("@ui_mn_ap_disabled")
+		return false, "disabled"
+	end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	if me == nil or me.GetWorldPos == nil then return false, "no_player" end
+
+	local allowIndoors = opts.allowIndoors == true
+	local allowPrivate = opts.allowPrivate == true
+
+	local blocked = M.AutopilotIsBlockedState(me)
+	if blocked ~= nil then
+		if blocked == "mounted" then apBanner("@ui_mn_ap_mounted") end
+		return false, blocked
+	end
+	local danger, whyDanger = M.AutopilotIsInDanger(me)
+	if danger then
+		apBanner("@ui_mn_ap_danger")
+		return false, whyDanger or "danger"
+	end
+
+	local pp = me:GetWorldPos()
+	if not allowIndoors and M.AutopilotIsIndoors(pp) then
+		apBanner("@ui_mn_ap_indoors")
+		return false, "indoors"
+	end
+	if not allowPrivate and M.AutopilotIsPrivate(pp) then
+		apBanner("@ui_mn_ap_private")
+		return false, "private"
+	end
+
+	-- Resolve target
+	local destPos, targetEntity, areaRadius, label = nil, nil, tonumber(opts.areaRadius or opts.radius) or 0, opts.label
+	if target == "next" or target == nil then
+		local list = M.AutopilotShortlist(me)
+		if #list == 0 then
+			apBanner("@ui_mn_ap_no_target")
+			return false, "no_target"
+		end
+		local top = list[1]
+		destPos = apVec(top.pos)
+		targetEntity = top.entity
+		areaRadius = tonumber(top.radius) or areaRadius
+		label = label or top.label
+	elseif type(target) == "string" then
+		local sp, ent = M.AutopilotResolveSoulPos(target)
+		if sp == nil then
+			apBanner("@ui_mn_ap_not_found")
+			return false, "not_found"
+		end
+		destPos = sp
+		targetEntity = ent
+		label = label or (M.soulNames and M.soulNames[target]) or target
+	elseif type(target) == "table" then
+		if target.pos ~= nil then
+			destPos = apVec(target.pos)
+			targetEntity = target.entity or targetEntity
+			areaRadius = tonumber(target.radius or target.areaRadius) or areaRadius
+			label = label or target.label
+		else
+			destPos = apVec(target)
+			areaRadius = tonumber(target.radius or target.areaRadius) or areaRadius
+			label = label or target.label
+		end
+	end
+	if destPos == nil then
+		apBanner("@ui_mn_ap_no_target")
+		return false, "invalid_target"
+	end
+	label = tostring(label or "Destination")
+	local stopDist = tonumber(opts.stopDist) or 2.2
+
+	if M.AutopilotAreaEdgeReached(pp, destPos, areaRadius, stopDist) then
+		apBanner("@ui_mn_ap_arrived")
+		return true, "already_there"
+	end
+
+	local donor = M.AutopilotFindDonorGuid(me)
+	if donor == nil then return false, "no_donor" end
+
+	if M.ap.active then M.AutopilotStop("preempted") end
+	M.AutopilotPickerClose()
+
+	M.apSeq = M.apSeq + 1
+	local gname = "mn_ap_guide_" .. tostring(M.apSeq)
+	local dx, dy = destPos.x - pp.x, destPos.y - pp.y
+	local dl = math.sqrt(dx * dx + dy * dy)
+	local fx, fy = (dl > 0.05) and (dx / dl) or 0, (dl > 0.05) and (dy / dl) or 1
+	local sx, sy = pp.x + fx * 2.2, pp.y + fy * 2.2
+	local sz = pp.z
+	if not allowIndoors and System ~= nil and System.GetTerrainElevation ~= nil then
+		local okZ, gz = pcall(function() return System.GetTerrainElevation({ x = sx, y = sy, z = pp.z }) end)
+		if okZ and type(gz) == "number" then sz = gz end
+	end
+
+	local okSpawn, guide = pcall(System.SpawnEntity, {
+		class = "NPC",
+		name = gname,
+		position = { x = sx, y = sy, z = sz },
+		orientation = { x = fx, y = fy, z = 0 },
+		properties = {
+			guidSharedSoulId = donor,
+			PerceptibleObjectAI = false,
+		},
+	})
+	if not okSpawn or guide == nil then
+		return false, "spawn_failed"
+	end
+	guide.GetActions = function() return {} end
+	pcall(function() if guide.SetScale ~= nil then guide:SetScale(0.01) end end)
+	pcall(function() if guide.DrawSlot ~= nil then guide:DrawSlot(0, 0) end end)
+	pcall(function() if guide.SetMaterial ~= nil then guide:SetMaterial("materials/special/nodraw") end end)
+
+	local ap = M.ap
+	ap.gen = ap.gen + 1
+	local myGen = ap.gen
+	ap.active = true
+	ap.guide = guide
+	ap.guideName = gname
+	ap.followedOnce = false
+	ap.startedAt = apNow()
+	ap.targetPos = destPos
+	ap.targetEntity = targetEntity
+	ap.areaRadius = areaRadius
+	ap.stopDist = stopDist
+	ap.label = label
+	ap.allowIndoors = allowIndoors
+	ap.allowPrivate = allowPrivate
+	ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
+	ap.lastProgressAt = ap.startedAt
+	ap.lastHealth = nil
+	pcall(function() if me.soul ~= nil and me.soul.GetState ~= nil then ap.lastHealth = tonumber(me.soul:GetState("health")) end end)
+	ap.onArrived = opts.onArrived
+	ap.onStopped = opts.onStopped
+	ap.onFailed = opts.onFailed
+
+	local initSpeed = M.AutopilotDesiredPace(me, 0)
+	if M.NpcOrder ~= nil then
+		local tok, oerr = M.NpcOrder(guide, {
+			pos = destPos,
+			speed = initSpeed,
+			stopDist = 1.2,
+			ground = not allowIndoors,
+			followable = true,
+			onFailed = function(_, why)
+				if ap.active and ap.gen == myGen then M.AutopilotStop(why or "move_failed") end
+			end,
+			onDone = function(_, status)
+				if ap.active and ap.gen == myGen and status ~= "ok" then M.AutopilotStop(status) end
+			end,
+		})
+		if tok == nil then
+			M.AutopilotStop(oerr or "order_failed")
+			return false, oerr or "order_failed"
+		end
+		ap.orderToken = tok
+	end
+
+	M.AutopilotArmMaps(me)
+	M.AutopilotEnableMap(M.apActiveMap, true)
+	M.AutopilotRenderHud()
+
+	local function engageFollow()
+		if not ap.active or ap.gen ~= myGen then return end
+		pcall(function()
+			if me.actor ~= nil and me.actor.StartFollow ~= nil then
+				me.actor:StartFollow(guide.id)
+			end
+		end)
+		M.AutopilotStartWatchdog(myGen)
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(600, engageFollow)
+	else
+		engageFollow()
+	end
+
+	apLog(string.format("BRIDGE autopilot start target=%s pos=%.2f,%.2f,%.2f radius=%.1f indoors=%s private=%s",
+		label, destPos.x, destPos.y, destPos.z, areaRadius, tostring(allowIndoors), tostring(allowPrivate)))
+	return true, myGen
+end
+
+-- ---- Shortlist Picker & Input Handling --------------------------------------
+
+function M.AutopilotPickerOpen()
+	if not M.AutopilotIsEnabled() then return false end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	local list = M.AutopilotShortlist(me)
+	if #list == 0 then
+		M.AutopilotShowNotice("No destinations found nearby", 2.5)
+		return false
+	end
+	M.apPicker.open = true
+	M.apPicker.items = list
+	M.apPicker.idx = 1
+	M.apPicker.expiresAt = apNow() + 6.5
+	M.AutopilotEnableMap(M.apPickerMap, true)
+	M.AutopilotRenderHud()
+	return true
+end
+
+function M.AutopilotPickerClose()
+	if not M.apPicker.open then return end
+	M.apPicker.open = false
+	M.apPicker.items = {}
+	M.apPicker.idx = 1
+	M.AutopilotEnableMap(M.apPickerMap, false)
+	M.AutopilotRenderHud()
+end
+
+function M.AutopilotPickerChoose(idx)
+	local item = M.apPicker.items[idx or M.apPicker.idx]
+	M.AutopilotPickerClose()
+	if item == nil then return false end
+	return M.AutopilotGo(item)
+end
+
+function M.AutopilotTriggerTap()
+	if not M.AutopilotIsEnabled() then return false end
+	if M.ap.active then
+		M.AutopilotStop("key")
+		return true
+	end
+	if M.apPicker.open then
+		return M.AutopilotPickerChoose(M.apPicker.idx)
+	end
+	return M.AutopilotGo("next")
+end
+
+function M.AutopilotOnAction(action, activation)
+	if not M.AutopilotIsEnabled() then return false end
+	if action == "map_sprint" then
+		M.apSprintHeld = (activation == "press")
+		return false
+	elseif action == "map_walk_toggle" then
+		if activation == "press" then M.apWalkToggle = not M.apWalkToggle end
+		return false
+	elseif action == "map_cancel_move" or action == "map_cancel_pad" then
+		if M.ap.active and activation == "press" then
+			M.AutopilotStop("manual")
+		end
+		return false
+	end
+
+	-- Controller LB+A shortcut (only when Look-at clue & ray debug aren't active)
+	if action == "map_pad_lb" then
+		M.apLbHeld = (activation == "press")
+		return false
+	elseif action == "map_pad_a" then
+		if activation == "press" and M.apLbHeld and not M.rayMode and M.spotArmed == nil and not M.active and not (M.InDialog and M.InDialog()) then
+			return M.AutopilotTriggerTap()
+		end
+		return false
+	end
+
+	-- Picker navigation
+	if M.apPicker.open and activation == "press" then
+		local n = tonumber(string.match(action, "^map_pick_(%d)$"))
+		if n ~= nil then return M.AutopilotPickerChoose(n) end
+		if action == "map_pick_next" then
+			M.apPicker.idx = (M.apPicker.idx % #M.apPicker.items) + 1
+			M.apPicker.expiresAt = apNow() + 6.5
+			M.AutopilotRenderHud()
+			return true
+		elseif action == "map_pick_prev" then
+			M.apPicker.idx = ((M.apPicker.idx - 2) % #M.apPicker.items) + 1
+			M.apPicker.expiresAt = apNow() + 6.5
+			M.AutopilotRenderHud()
+			return true
+		elseif action == "map_pick_go" then
+			return M.AutopilotPickerChoose(M.apPicker.idx)
+		elseif action == "map_pick_close" then
+			M.AutopilotPickerClose()
+			return true
+		end
+	end
+
+	-- Main trigger key (N by default): tap to walk/stop; hold opens shortlist (Tier 1) or voice PTT (Tier 2)
+	if action == "map_trigger" then
+		if M.active or (M.InDialog and M.InDialog()) then return false end
+		if activation == "press" then
+			M.apTrigDown = true
+			M.apTrigAt = apNow()
+			return true
+		elseif activation == "hold" then
+			if not M.apTrigDown then return false end
+			if M.appAlive and not M.apVoiceListening then
+				M.apVoiceListening = true
+				local pp = player and player.GetWorldPos and player:GetWorldPos() or nil
+				local lvl = (System and System.GetLevelName and System.GetLevelName()) or ""
+				if pp then
+					apLog(string.format("BRIDGE autopilot voice start at=%.1f,%.1f level=%s", pp.x, pp.y, tostring(lvl)))
+				else
+					apLog("BRIDGE autopilot voice start")
+				end
+				M.AutopilotRenderHud()
+			elseif not M.appAlive and not M.apPicker.open then
+				M.AutopilotPickerOpen()
+			end
+			return true
+		elseif activation == "release" then
+			local wasDown = M.apTrigDown
+			M.apTrigDown = false
+			if M.apVoiceListening then
+				M.apVoiceListening = false
+				apLog("BRIDGE autopilot voice stop")
+				M.AutopilotRenderHud()
+				return true
+			end
+			if wasDown and (apNow() - M.apTrigAt) < 0.42 then
+				return M.AutopilotTriggerTap()
+			end
+			return true
+		end
+	end
+	return false
+end
+
+-- ---- Tier 2 Voice Target Hook & Testing Console -----------------------------
+
+function M.AutopilotVoiceTarget(kind, arg1, arg2, arg3, label)
+	if not M.AutopilotIsEnabled() then
+		apBanner("@ui_mn_ap_disabled")
+		return false
+	end
+	if kind == "stop" then
+		return M.AutopilotStop("voice")
+	elseif kind == "next" then
+		return M.AutopilotGo("next")
+	elseif kind == "marker" then
+		if M.apMapCache.checkpoint == nil then
+			M.AutopilotShowNotice("No map waypoint set", 2.8)
+			return false, "no_marker"
+		end
+		return M.AutopilotGo({ pos = M.apMapCache.checkpoint, label = label or "Map Waypoint" })
+	elseif kind == "soul" then
+		return M.AutopilotGo(tostring(arg1 or ""), { label = label })
+	elseif kind == "pos" then
+		local x, y, r = tonumber(arg1), tonumber(arg2), tonumber(arg3) or 0
+		if x == nil or y == nil then return false, "bad_pos" end
+		return M.AutopilotGo({ pos = { x = x, y = y }, radius = r, label = label or "Destination" })
+	elseif kind == "notfound" then
+		local what = tostring(label or arg1 or "")
+		if what ~= "" then
+			M.AutopilotShowNotice("Couldn't find '" .. what .. "'", 3.0)
+		else
+			apBanner("@ui_mn_ap_not_found")
+		end
+		return false
+	end
+	return false
+end
+
+function M.AutopilotConsole(words)
+	words = words or {}
+	local w1 = words[1]
+	if w1 == nil or w1 == "" then
+		apLog("[Moonshine] usage: /autowalk stop | next | <soul> | <x> <y> [z] [indoors] [private]")
+		return false
+	end
+	local lw1 = string.lower(tostring(w1))
+	if lw1 == "stop" then
+		return M.AutopilotStop("console")
+	elseif lw1 == "next" then
+		return M.AutopilotGo("next")
+	end
+	local x, y = tonumber(words[1]), tonumber(words[2])
+	if x ~= nil and y ~= nil then
+		local z = tonumber(words[3])
+		local allowIndoors, allowPrivate = false, false
+		for i = 3, #words do
+			local f = string.lower(tostring(words[i]))
+			if f == "indoors" then allowIndoors = true
+			elseif f == "private" then allowPrivate = true end
+		end
+		return M.AutopilotGo({ x = x, y = y, z = z }, {
+			allowIndoors = allowIndoors,
+			allowPrivate = allowPrivate,
+			label = string.format("%.0f,%.0f", x, y),
+		})
+	end
+	local allowIndoors, allowPrivate = false, false
+	for i = 2, #words do
+		local f = string.lower(tostring(words[i]))
+		if f == "indoors" then allowIndoors = true
+		elseif f == "private" then allowPrivate = true end
+	end
+	return M.AutopilotGo(tostring(w1), { allowIndoors = allowIndoors, allowPrivate = allowPrivate })
+end
+
+function M.AutopilotCleanup()
+	M.ap.active = false
+	M.ap.gen = M.ap.gen + 1
+	M.apWatcherGen = M.apWatcherGen + 1
+	M.apVoiceListening = false
+	M.apPicker.open = false
+	M.apListenerId = nil
+	M.AutopilotRemoveGuides()
+	M.AutopilotLoadConfig()
+	M.AutopilotArmMaps()
+	M.AutopilotHudHide()
+	M.apStageDigest = M.AutopilotComputeStageDigest()
+	M.AutopilotWatchQuestStage()
+end

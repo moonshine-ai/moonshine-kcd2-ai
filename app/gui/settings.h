@@ -58,6 +58,9 @@ struct Settings {
     // normal class/cleanliness rules (the engine's --no-male-dance-bias).
     bool male_dance_bias = true;
 
+    // On-foot autopilot travel along NPC paths (Tier 1 mod + Tier 2 voice "Walk to ...").
+    bool autopilot = true;
+
     // Who the last bug report was from, as they typed it, so that the next one does not
     // ask again. Both optional. Collect-Logs.ps1 leaves these two lines out of the copy of
     // this file it puts in a zip: a zip made by hand may be posted anywhere.
