@@ -407,6 +407,14 @@ function Engine.soul(name, opts)
     function e:Hide(h) self.hidden = (h == 1 or h == true) end
     function e:IsHidden() return self.hidden == true end
     function e:SetMaterial(mat) self.material = mat end
+    e.scale = 1
+    function e:SetScale(s) self.scale = s end
+    function e:GetScale() return self.scale end
+    function e:SetViewDistRatio(r) self.viewDistRatio = r end
+    function e:HideAttachmentMaster(slot, hide) self.masterHidden = { slot = slot, hide = hide } end
+    function e:HideAllAttachments(slot, hide, hideShadow) self.attachmentsHidden = { slot = slot, hide = hide, hideShadow = hideShadow } end
+    e.drawSlotCalls = {}
+    function e:DrawSlot(slot, on) self.drawSlotCalls[#self.drawSlotCalls + 1] = { slot = slot, on = on } end
     function e:GetBonePos(bone)
         local b = self.bones and self.bones[bone]
         if b == nil then return nil end
@@ -1130,6 +1138,16 @@ function Engine.installGlobals()
         end,
         ShowElement = function(element) Engine.hud.shown[element] = true end,
         HideElement = function(element) Engine.hud.shown[element] = false end,
+        GetArray = function(element, instance, name)
+            local a = Engine.hud.arrays
+            if a and a[element] and a[element][name] then return a[element][name] end
+            return {}
+        end,
+        RegisterElementListener = function(tbl, element, instance, event, fn)
+            Engine.hud.listeners = Engine.hud.listeners or {}
+            Engine.hud.listeners[#Engine.hud.listeners + 1] = { tbl = tbl, element = element, instance = instance, event = event, fn = fn }
+            return true
+        end,
         GetPos = function(_, _, clip) if clip == "Subtitles" then return { x = -480, y = -122.2, z = 0 } end end,
     }
     Shops = {

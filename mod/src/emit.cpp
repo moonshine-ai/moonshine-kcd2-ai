@@ -24794,7 +24794,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // to the game.
     s += g + ".skipLineAt = -1\n";
     s += g + ".skipLineDebounce = " + health_text(kSkipLineDebounceSeconds) + "\n";
-    s += "function " + g + ".OnPlayerAction(action, activation)\n";
+    s += "function " + g + ".OnPlayerAction(action, activation, value)\n";
     // First and unconditionally, since the maps are ours by name whether or not a
     // conversation is up, and a stray F9 between conversations should do nothing at all
     // rather than reach the game as an action it has never heard of.
@@ -24828,7 +24828,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\treturn false\n";
     s += "\tend\n";
     s += "\tif string.sub(tostring(action), 1, 4) == \"map_\" and " + g + ".AutopilotOnAction ~= nil then\n";
-    s += "\t\treturn " + g + ".AutopilotOnAction(action, activation)\n";
+    s += "\t\treturn " + g + ".AutopilotOnAction(action, activation, value)\n";
     s += "\tend\n";
     // The skip button in a dialogue of the game's own that the app is voicing (a holder's
     // Talk, Father Ernest's reading of the letter: voicedTalk). The game ends its row on
@@ -33828,7 +33828,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tpcall(" + g + ".StickArm, self)\n";
     // Ours stop here; everything else goes on to the shipped handler. An error in ours
     // counts as not ours, so the game is never denied an action by a bug in this file.
-    s += "\t\t\tlocal ok, taken = pcall(" + g + ".OnPlayerAction, action, activation)\n";
+    s += "\t\t\tlocal ok, taken = pcall(" + g + ".OnPlayerAction, action, activation, value)\n";
     s += "\t\t\tif ok and taken == true then return end\n";
     s += "\t\t\treturn base(self, action, activation, value)\n";
     s += "\t\tend\n";

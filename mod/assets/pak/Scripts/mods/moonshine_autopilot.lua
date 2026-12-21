@@ -35,6 +35,7 @@ M.apWalkToggle = false
 M.apLbHeld = false
 M.apTrigDown = false
 M.apTrigAt = -1
+M.apTrigOpenedPicker = false
 M.apVoiceListening = false
 M.apSeq = 0
 M.apGuideDonorGuid = nil
@@ -42,19 +43,26 @@ M.apRecentNpcs = {}
 M.apMapCache = {
 	checkpoint = nil,
 	questMarkers = {},
+	parsedQuestMarkers = {},
+	questTimes = {},
 	poiMarkers = {},
+	lastSyncedCounts = "",
 }
-M.apStageDigest = nil
+M.apQuestLogListener = {}
+M.apQuestLogRegistered = false
+M.apQuestTouchCounter = 0
+M.apQuestTouchSeq = {}
+M.apQuestDigests = {}
 M.apLastUpdatedQuestId = nil
 M.apWatcherGen = 0
-M.apHintExpiresAt = -1
-M.apBannerExpiresAt = -1
-M.apBannerText = nil
 M.apPicker = {
 	open = false,
 	items = {},
 	idx = 1,
-	expiresAt = -1,
+	scroll = 1,
+	visibleRows = 5,
+	gen = 0,
+	lastStickAt = 0,
 }
 M.ap = {
 	active = false,
@@ -63,11 +71,12 @@ M.ap = {
 	guideName = nil,
 	orderToken = nil,
 	followedOnce = false,
+	guideArrived = false,
 	startedAt = 0,
 	targetPos = nil,
 	targetEntity = nil,
 	areaRadius = 0,
-	stopDist = 2.2,
+	stopDist = 3.8,
 	label = "Destination",
 	allowIndoors = false,
 	allowPrivate = false,
@@ -236,12 +245,15 @@ function M.AutopilotHudHide()
 	end)
 end
 
-function M.AutopilotShowNotice(text, duration)
-	M.apBannerText = tostring(text or "")
-	M.apBannerExpiresAt = apNow() + (duration or 3.2)
-	local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
-		.. apEscapeHtml(M.apBannerText) .. "</font></p>"
-	M.AutopilotHudShow(html, 44, 96)
+local function apTruncate(s, maxLen)
+	s = tostring(s or "")
+	if #s <= maxLen then return s end
+	if maxLen <= 3 then return string.sub(s, 1, maxLen) end
+	return string.sub(s, 1, maxLen - 3) .. "..."
+end
+
+function M.AutopilotShowNotice(text, _duration)
+	apLog("BRIDGE autopilot notice: " .. tostring(text or ""))
 end
 
 function M.AutopilotRenderHud()
@@ -249,71 +261,60 @@ function M.AutopilotRenderHud()
 		M.AutopilotHudHide()
 		return
 	end
-	local now = apNow()
 	if M.apVoiceListening then
 		local html = "<p align='right'><font face='DefaultFont' size='18' color='#9EE493'>Listening: say \"Walk to ...\"</font></p>"
 		M.AutopilotHudShow(html, 44, 98)
 		return
 	end
-	if M.apPicker.open and #M.apPicker.items > 0 then
-		if M.apPicker.expiresAt > 0 and now > M.apPicker.expiresAt then
-			M.AutopilotPickerClose()
-		else
+	if M.apPicker.open then
+		local items = M.apPicker.items or {}
+		local total = #items
+		if total == 0 then
 			local lines = {
-				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Autopilot Destinations</font> "
-				.. "<font face='DefaultFont' size='14' color='#CFC5B0'>([1-5] or Enter)</font></p>"
+				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Travel Destinations</font></p>",
+				"<p align='left'><font face='DefaultFont' size='16' color='#D8D0C0'>No recent quest objectives</font></p>",
+				"<p align='left'><font face='DefaultFont' size='14' color='#B8AC92'>Open Map (M) once to sync</font></p>",
+				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close</font></p>",
 			}
-			for i, item in ipairs(M.apPicker.items) do
-				local sel = (i == M.apPicker.idx)
-				local col = sel and "#FFFFFF" or "#D8D0C0"
-				local prefix = sel and "&gt; " or "  "
-				local meta = string.format("%.0fm %s", item.dist or 0, item.bearing or "")
-				lines[#lines + 1] = string.format(
-					"<p align='left'><font face='DefaultFont' size='16' color='%s'>%s%d. %s </font><font face='DefaultFont' size='14' color='#B8AC92'>(%s)</font></p>",
-					col, prefix, i, apEscapeHtml(item.label), apEscapeHtml(meta)
-				)
-			end
-			local rows = #M.apPicker.items + 1
-			M.AutopilotHudShow(table.concat(lines, ""), math.max(84, rows * 28 + 18), 98)
+			M.AutopilotHudShow(table.concat(lines, ""), 4 * 27 + 22, 98)
 			return
 		end
-	end
-	if M.ap.active then
-		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-		local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
-		local rem = (pp ~= nil and M.ap.targetPos ~= nil) and apDist2d(pp, M.ap.targetPos) or 0
-		local keyLabel = string.upper(tostring((M.apConfig and M.apConfig.key) or "N"))
-		local html = string.format(
-			"<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>Walking to %s</font> "
-			.. "<font face='DefaultFont' size='16' color='#E5DEC9'>(%.0fm) — [Move / %s] Stop</font></p>",
-			apEscapeHtml(M.ap.label), rem, apEscapeHtml(keyLabel)
-		)
-		M.AutopilotHudShow(html, 44, 94)
-		return
-	end
-	if M.apBannerText ~= nil and now <= M.apBannerExpiresAt then
-		local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
-			.. apEscapeHtml(M.apBannerText) .. "</font></p>"
-		M.AutopilotHudShow(html, 44, 95)
-		return
-	end
-	M.apBannerText = nil
-	if M.apConfig ~= nil and M.apConfig.show_hints ~= false and M.apHintExpiresAt > now then
-		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-		local list = M.AutopilotShortlist(me)
-		if #list > 0 then
-			local top = list[1]
-			local keyLabel = string.upper(tostring((M.apConfig and M.apConfig.key) or "N"))
-			local holdLabel = M.appAlive and "Hold: voice" or "Hold: list"
-			local html = string.format(
-				"<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>[%s] Walk to %s</font> "
-				.. "<font face='DefaultFont' size='15' color='#D8D0C0'>(%.0fm %s · %s)</font></p>",
-				apEscapeHtml(keyLabel), apEscapeHtml(top.label), top.dist or 0,
-				apEscapeHtml(top.bearing or ""), apEscapeHtml(holdLabel)
+		local vis = M.apPicker.visibleRows or 5
+		local scroll = math.max(1, math.min(M.apPicker.scroll or 1, math.max(1, total - vis + 1)))
+		M.apPicker.scroll = scroll
+		local last = math.min(total, scroll + vis - 1)
+		local arrows = ""
+		if scroll > 1 and last < total then
+			arrows = " [^/v]"
+		elseif scroll > 1 then
+			arrows = " [^]"
+		elseif last < total then
+			arrows = " [v]"
+		end
+		local lines = {
+			string.format(
+				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Travel Destinations (%d/%d)%s</font></p>",
+				M.apPicker.idx or 1, total, apEscapeHtml(arrows)
 			)
-			M.AutopilotHudShow(html, 44, 92)
-			return
+		}
+		for i = scroll, last do
+			local item = items[i]
+			local sel = (i == M.apPicker.idx)
+			local col = sel and "#FFFFFF" or "#D8D0C0"
+			local prefix = sel and "&gt; " or "  "
+			local meta = string.format("%.0fm %s", item.dist or 0, item.bearing or "")
+			local lbl = apTruncate(item.label, 36)
+			local rowNum = (i - scroll) + 1
+			lines[#lines + 1] = string.format(
+				"<p align='left'><font face='DefaultFont' size='16' color='%s'>%s%d. %s </font><font face='DefaultFont' size='14' color='#B8AC92'>(%s)</font></p>",
+				col, prefix, rowNum, apEscapeHtml(lbl), apEscapeHtml(meta)
+			)
 		end
+		lines[#lines + 1] = "<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[A / Enter] Walk  ·  [B / Esc] Close</font></p>"
+		local totalLines = #lines
+		local h = math.min(240, math.max(88, totalLines * 27 + 18))
+		M.AutopilotHudShow(table.concat(lines, ""), h, 98)
+		return
 	end
 	M.AutopilotHudHide()
 end
@@ -349,6 +350,15 @@ function M.AutopilotArmMaps(who)
 	M.AutopilotEnableMap(M.apMainMap, M.AutopilotIsEnabled())
 	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true)
 	M.AutopilotEnableMap(M.apPickerMap, M.apPicker.open == true)
+	if not M.apQuestLogRegistered and UIAction ~= nil and UIAction.RegisterElementListener ~= nil then
+		M.apQuestLogListener.OnQuestLogEvent = function()
+			pcall(M.AutopilotSyncVanillaQuests)
+		end
+		local ok = pcall(function()
+			UIAction.RegisterElementListener(M.apQuestLogListener, "ApseQuestLogList", -1, "", "OnQuestLogEvent")
+		end)
+		if ok then M.apQuestLogRegistered = true end
+	end
 	return true
 end
 
@@ -487,10 +497,10 @@ function M.AutopilotAreaEdgeReached(pp, targetPos, areaRadius, stopDist)
 	if pp == nil or targetPos == nil then return false end
 	local d = apDist2d(pp, targetPos)
 	local r = tonumber(areaRadius) or 0
-	local s = tonumber(stopDist) or 2.2
+	local s = tonumber(stopDist) or 3.8
 	local eff = s
 	if r > 0 then
-		eff = math.max(s, math.max(1.5, r - 1.5))
+		eff = math.max(s, math.max(2.0, r - 1.5))
 	end
 	return d <= eff
 end
@@ -509,6 +519,130 @@ function M.AutopilotNoteNpc(soul, label)
 	M.apRecentNpcs = kept
 end
 
+function M.AutopilotParseQuestMarkers(arr)
+	local out = {}
+	if type(arr) ~= "table" or #arr < 9 then return out end
+	local i = 1
+	local n = #arr
+	while i + 8 <= n do
+		local uiName = arr[i]
+		local questName = arr[i + 1]
+		local questType = tonumber(arr[i + 2]) or 0
+		local levelId = tonumber(arr[i + 3]) or 0
+		local trackingId = tonumber(arr[i + 4]) or 0
+		local objIdx = tonumber(arr[i + 5]) or 0
+		local wx = tonumber(arr[i + 6])
+		local wy = tonumber(arr[i + 7])
+		local nArea = tonumber(arr[i + 8])
+		if wx == nil or wy == nil or nArea == nil then break end
+		nArea = math.floor(nArea)
+		if nArea < 0 or nArea > 200 or (i + 9 + 2 * nArea) > (n + 1) then break end
+		local radius = 0
+		if nArea > 0 then
+			for k = 0, nArea - 1 do
+				local vx = tonumber(arr[i + 9 + k * 2])
+				local vy = tonumber(arr[i + 10 + k * 2])
+				if vx ~= nil and vy ~= nil then
+					local d = math.sqrt((vx - wx) * (vx - wx) + (vy - wy) * (vy - wy))
+					if d > radius then radius = d end
+				end
+			end
+		end
+		i = i + 10 + 2 * nArea
+		if not (wx == 0 and wy == 0) then
+			local qn = tostring(questName or "")
+			local lbl = tostring(uiName or "")
+			if lbl == "" then lbl = qn end
+			if lbl ~= "" then
+				out[#out + 1] = {
+					kind = "vanilla_quest",
+					questName = qn,
+					label = lbl,
+					pos = apVec({ x = wx, y = wy }),
+					radius = radius,
+					trackingId = trackingId,
+					objIdx = objIdx,
+					questType = questType,
+					levelId = levelId,
+				}
+			end
+		end
+	end
+	return out
+end
+
+function M.AutopilotParseQuestLog(arr)
+	local out = {}
+	if type(arr) ~= "table" or #arr < 9 then return out end
+	local n = #arr
+	local i = 1
+	while i + 8 <= n do
+		local name = arr[i]
+		local qtype = tonumber(arr[i + 1])
+		local state = tonumber(arr[i + 2])
+		local lastUpdate = tonumber(arr[i + 3])
+		local trackingId = tonumber(arr[i + 4])
+		local levelId = tonumber(arr[i + 5])
+		local levelName = arr[i + 6]
+		local isValid = arr[i + 7]
+		local playerName = arr[i + 8]
+		if type(name) == "string" and name ~= ""
+			and qtype ~= nil and state ~= nil and lastUpdate ~= nil
+			and trackingId ~= nil and levelId ~= nil
+			and (type(levelName) == "string" or levelName == nil)
+			and (isValid == nil or type(isValid) == "boolean" or type(isValid) == "number")
+			and (type(playerName) == "string" or playerName == nil) then
+			out[name] = {
+				lastUpdate = lastUpdate,
+				trackingId = trackingId,
+				state = state,
+				type = qtype,
+			}
+			i = i + 9
+		else
+			i = i + 1
+		end
+	end
+	return out
+end
+
+local function apGetUiArray(elem, name)
+	if UIAction == nil or UIAction.GetArray == nil then return nil end
+	local got = nil
+	pcall(function()
+		got = UIAction.GetArray(elem, -1, name)
+	end)
+	if type(got) == "table" and #got > 0 then return got end
+	pcall(function()
+		got = UIAction.GetArray(elem, 0, name)
+	end)
+	if type(got) == "table" and #got > 0 then return got end
+	return nil
+end
+
+function M.AutopilotSyncVanillaQuests()
+	local qm = apGetUiArray("ApseMap", "QuestMarkers")
+	if type(qm) == "table" and #qm > 0 then
+		M.apMapCache.questMarkers = qm
+		M.apMapCache.parsedQuestMarkers = M.AutopilotParseQuestMarkers(qm)
+	end
+	local ql = apGetUiArray("ApseQuestLogList", "Quests")
+	if type(ql) == "table" and #ql > 0 then
+		local parsed = M.AutopilotParseQuestLog(ql)
+		for k, v in pairs(parsed) do
+			M.apMapCache.questTimes[k] = v
+		end
+	end
+	local nTimes = 0
+	for _ in pairs(M.apMapCache.questTimes or {}) do nTimes = nTimes + 1 end
+	local nMarkers = #(M.apMapCache.parsedQuestMarkers or {})
+	local sig = tostring(nMarkers) .. ":" .. tostring(nTimes)
+	if (nMarkers > 0 or nTimes > 0) and sig ~= M.apMapCache.lastSyncedCounts then
+		M.apMapCache.lastSyncedCounts = sig
+		apLog("BRIDGE autopilot synced questMarkers=" .. tostring(nMarkers) .. " questTimes=" .. tostring(nTimes))
+	end
+end
+
 function M.AutopilotOnMapEvent(event, args)
 	if event == nil then return end
 	local ev = tostring(event)
@@ -522,11 +656,10 @@ function M.AutopilotOnMapEvent(event, args)
 	elseif ev == "ResetCheckpoint" then
 		M.apMapCache.checkpoint = nil
 	end
+	M.AutopilotSyncVanillaQuests()
 	if UIAction ~= nil and UIAction.GetArray ~= nil then
 		pcall(function()
-			local qm = UIAction.GetArray("ApseMap", -1, "QuestMarkers")
-			if type(qm) == "table" and #qm > 0 then M.apMapCache.questMarkers = qm end
-			local pm = UIAction.GetArray("ApseMap", -1, "PoiMarkers")
+			local pm = apGetUiArray("ApseMap", "PoiMarkers")
 			if type(pm) == "table" and #pm > 0 then M.apMapCache.poiMarkers = pm end
 		end)
 	end
@@ -593,6 +726,17 @@ function M.AutopilotActiveQuestObjective(id, q)
 	return nil
 end
 
+local function apQuestDigestOne(st)
+	if type(st) ~= "table" then return "" end
+	local fl = {}
+	if type(st.flags) == "table" then
+		for k, v in pairs(st.flags) do fl[#fl + 1] = tostring(k) .. "=" .. tostring(v) end
+		table.sort(fl)
+	end
+	return tostring(st.accepted) .. ":" .. tostring(st.handed)
+		.. ":" .. tostring(st.done) .. ":" .. table.concat(fl, ",")
+end
+
 function M.AutopilotComputeStageDigest()
 	if type(M.quests) ~= "table" or M.state == nil or type(M.state.quests) ~= "table" then
 		return ""
@@ -604,16 +748,32 @@ function M.AutopilotComputeStageDigest()
 	for _, id in ipairs(ids) do
 		local st = M.state.quests[id]
 		if type(st) == "table" then
-			local fl = {}
-			if type(st.flags) == "table" then
-				for k, v in pairs(st.flags) do fl[#fl + 1] = tostring(k) .. "=" .. tostring(v) end
-				table.sort(fl)
-			end
-			parts[#parts + 1] = id .. ":" .. tostring(st.accepted) .. ":" .. tostring(st.handed)
-				.. ":" .. tostring(st.done) .. ":" .. table.concat(fl, ",")
+			parts[#parts + 1] = id .. ":" .. apQuestDigestOne(st)
 		end
 	end
 	return table.concat(parts, "|")
+end
+
+function M.AutopilotSnapshotQuestDigests(markChanges)
+	if type(M.state) ~= "table" or type(M.state.quests) ~= "table" then return end
+	local changedIds = {}
+	for id, st in pairs(M.state.quests) do
+		local d = apQuestDigestOne(st)
+		local prev = M.apQuestDigests[id]
+		if markChanges and prev ~= d then
+			changedIds[#changedIds + 1] = tostring(id)
+		end
+		M.apQuestDigests[id] = d
+	end
+	table.sort(changedIds)
+	for _, id in ipairs(changedIds) do
+		local st = M.state.quests[id]
+		if type(st) == "table" and st.accepted and not st.done then
+			M.apQuestTouchCounter = M.apQuestTouchCounter + 1
+			M.apQuestTouchSeq[id] = M.apQuestTouchCounter
+			M.apLastUpdatedQuestId = id
+		end
+	end
 end
 
 function M.AutopilotWatchQuestStage()
@@ -621,31 +781,8 @@ function M.AutopilotWatchQuestStage()
 	local function tick()
 		if gen ~= M.apWatcherGen then return end
 		if M.AutopilotIsEnabled() then
-			local cur = M.AutopilotComputeStageDigest()
-			if M.apStageDigest == nil then
-				M.apStageDigest = cur
-			elseif cur ~= M.apStageDigest then
-				-- Find which quest transitioned
-				if type(M.state) == "table" and type(M.state.quests) == "table" then
-					for id, st in pairs(M.state.quests) do
-						if type(st) == "table" and st.accepted and not st.done then
-							M.apLastUpdatedQuestId = id
-						end
-					end
-				end
-				M.apStageDigest = cur
-				local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-				local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
-				if pp ~= nil and not M.ap.active and not M.AutopilotIsIndoors(pp) and not M.AutopilotIsPrivate(pp) then
-					local list = M.AutopilotShortlist(me)
-					if #list > 0 and (list[1].dist or 0) > 20 then
-						M.apHintExpiresAt = apNow() + 10.0
-						M.AutopilotRenderHud()
-					end
-				end
-			end
+			M.AutopilotSnapshotQuestDigests(true)
 		end
-		if M.ap.active then M.AutopilotRenderHud() end
 		if Script ~= nil and Script.SetTimer ~= nil then
 			Script.SetTimer(2000, tick)
 		end
@@ -658,23 +795,89 @@ end
 function M.AutopilotShortlist(me)
 	local pp = me ~= nil and me.GetWorldPos ~= nil and me:GetWorldPos() or nil
 	local out = {}
-	local seenLabels = {}
+	local seenKeys = {}
 	local function push(entry)
-		if entry == nil or entry.pos == nil or seenLabels[entry.label] then return end
-		seenLabels[entry.label] = true
+		if entry == nil or entry.pos == nil then return end
+		local key = tostring(entry.label or "") .. "|"
+			.. tostring(math.floor((entry.pos.x or 0) / 5)) .. "|"
+			.. tostring(math.floor((entry.pos.y or 0) / 5))
+		if seenKeys[key] then return end
+		seenKeys[key] = true
 		entry.dist = pp ~= nil and apDist2d(pp, entry.pos) or 0
 		entry.bearing = pp ~= nil and apBearing(pp, entry.pos) or ""
 		out[#out + 1] = entry
 	end
 
-	-- 1. Most recently updated active Moonshine quest
-	if M.apLastUpdatedQuestId ~= nil and type(M.quests) == "table" then
-		local q = M.quests[M.apLastUpdatedQuestId]
-		push(M.AutopilotActiveQuestObjective(M.apLastUpdatedQuestId, q))
+	-- 1. Active Moonshine quest objectives ordered by most recently updated first
+	if type(M.quests) == "table" then
+		local mList = {}
+		for id, q in pairs(M.quests) do
+			local obj = M.AutopilotActiveQuestObjective(id, q)
+			if obj ~= nil then
+				obj.dist = pp ~= nil and apDist2d(pp, obj.pos) or 0
+				obj._touch = M.apQuestTouchSeq[id] or 0
+				obj._isLast = (id == M.apLastUpdatedQuestId) and 1 or 0
+				mList[#mList + 1] = obj
+			end
+		end
+		table.sort(mList, function(a, b)
+			if a._touch ~= b._touch then return a._touch > b._touch end
+			if a._isLast ~= b._isLast then return a._isLast > b._isLast end
+			if a.dist ~= b.dist then return a.dist < b.dist end
+			return tostring(a.label) < tostring(b.label)
+		end)
+		for _, obj in ipairs(mList) do
+			if #out >= 12 then break end
+			obj._touch = nil
+			obj._isLast = nil
+			push(obj)
+		end
 	end
 
-	-- 2. Custom map checkpoint
-	if M.apMapCache.checkpoint ~= nil then
+	-- 2. Cached vanilla ApseMap quest objectives ordered by LastUpdateTime desc, then tracked/trackingId desc
+	local vMarkers = M.apMapCache and M.apMapCache.parsedQuestMarkers or nil
+	if type(vMarkers) == "table" and #vMarkers > 0 then
+		local qTimes = M.apMapCache.questTimes or {}
+		local vList = {}
+		for _, m in ipairs(vMarkers) do
+			if m.pos ~= nil then
+				local qt = qTimes[m.questName] or nil
+				local lastUpd = qt and tonumber(qt.lastUpdate) or 0
+				local trk = tonumber(m.trackingId) or 0
+				if trk == 0 and qt and tonumber(qt.trackingId) then
+					trk = tonumber(qt.trackingId)
+				end
+				vList[#vList + 1] = {
+					kind = "vanilla_quest",
+					questName = m.questName,
+					label = m.label,
+					pos = m.pos,
+					radius = tonumber(m.radius) or 0,
+					dist = pp ~= nil and apDist2d(pp, m.pos) or 0,
+					_lastUpd = lastUpd,
+					_tracked = (trk > 0) and 1 or 0,
+					_trk = trk,
+				}
+			end
+		end
+		table.sort(vList, function(a, b)
+			if a._lastUpd ~= b._lastUpd then return a._lastUpd > b._lastUpd end
+			if a._tracked ~= b._tracked then return a._tracked > b._tracked end
+			if a._trk ~= b._trk then return a._trk > b._trk end
+			if a.dist ~= b.dist then return a.dist < b.dist end
+			return tostring(a.label) < tostring(b.label)
+		end)
+		for _, v in ipairs(vList) do
+			if #out >= 12 then break end
+			v._lastUpd = nil
+			v._tracked = nil
+			v._trk = nil
+			push(v)
+		end
+	end
+
+	-- 3. Custom map waypoint if explicitly set by player
+	if #out < 12 and M.apMapCache and M.apMapCache.checkpoint ~= nil then
 		push({
 			kind = "marker",
 			label = "Map Waypoint",
@@ -683,76 +886,7 @@ function M.AutopilotShortlist(me)
 		})
 	end
 
-	-- 3. Other active Moonshine quests (up to 2)
-	if type(M.quests) == "table" then
-		local qids = {}
-		for id, _ in pairs(M.quests) do qids[#qids + 1] = tostring(id) end
-		table.sort(qids)
-		local added = 0
-		for _, id in ipairs(qids) do
-			if added >= 2 then break end
-			local obj = M.AutopilotActiveQuestObjective(id, M.quests[id])
-			if obj ~= nil and not seenLabels[obj.label] then
-				push(obj)
-				added = added + 1
-			end
-		end
-	end
-
-	-- 4. Recently spoken-to NPCs
-	for _, r in ipairs(M.apRecentNpcs) do
-		if #out >= 5 then break end
-		local sp, ent = M.AutopilotResolveSoulPos(r.soul)
-		if sp ~= nil and (pp == nil or apDist2d(pp, sp) > 12) then
-			push({
-				kind = "recent_npc",
-				label = r.label,
-				pos = sp,
-				entity = ent,
-				soul = r.soul,
-				radius = 0,
-			})
-		end
-	end
-
-	-- 5. Fallback nearby live named NPCs (within 400m, beyond 20m) if list still short
-	if #out < 5 and pp ~= nil and System ~= nil and System.GetEntities ~= nil then
-		local cands = {}
-		for _, e in pairs(System.GetEntities() or {}) do
-			if e ~= me and e.soul ~= nil and e.actor ~= nil then
-				local nm = e.GetName ~= nil and e:GetName() or ""
-				if nm ~= "" and string.sub(nm, 1, 12) ~= "mn_ap_guide_" then
-					local hidden, dead = false, false
-					pcall(function() if e.IsHidden ~= nil then hidden = e:IsHidden() == true end end)
-					pcall(function() if e.actor.IsDead ~= nil then dead = e.actor:IsDead() == true end end)
-					if not hidden and not dead then
-						local disp = M.soulNames and M.soulNames[nm] or nil
-						if disp ~= nil and disp ~= "" then
-							local ep = e:GetWorldPos()
-							local d = apDist2d(pp, ep)
-							if d > 20 and d <= 400 then
-								cands[#cands + 1] = { ent = e, nm = nm, disp = disp, pos = ep, d = d }
-							end
-						end
-					end
-				end
-			end
-		end
-		table.sort(cands, function(a, b) return a.d < b.d end)
-		for _, c in ipairs(cands) do
-			if #out >= 5 then break end
-			push({
-				kind = "nearby_npc",
-				label = c.disp,
-				pos = { x = c.pos.x, y = c.pos.y, z = c.pos.z },
-				entity = c.ent,
-				soul = c.nm,
-				radius = 0,
-			})
-		end
-	end
-
-	while #out > 5 do table.remove(out) end
+	while #out > 12 do table.remove(out) end
 	return out
 end
 
@@ -830,6 +964,14 @@ function M.AutopilotDesiredPace(me, gap)
 	return speed, hold
 end
 
+local function apHideGuide(guide)
+	if guide == nil then return end
+	pcall(function() if guide.HideAttachmentMaster ~= nil then guide:HideAttachmentMaster(0, true) end end)
+	pcall(function() if guide.HideAllAttachments ~= nil then guide:HideAllAttachments(0, true, true) end end)
+	pcall(function() if guide.SetViewDistRatio ~= nil then guide:SetViewDistRatio(0) end end)
+	pcall(function() if guide.SetMaterial ~= nil then guide:SetMaterial("materials/special/nodraw") end end)
+end
+
 -- Called from interrupt_teleport.xml on every <While> leg inside FollowableNPCCenter.
 function M.AutopilotGuideStep(entity, data)
 	if type(data) ~= "table" then return false end
@@ -838,6 +980,7 @@ function M.AutopilotGuideStep(entity, data)
 		data.mn_followActive = false
 		return false
 	end
+	apHideGuide(entity)
 	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
 	if me == nil or me.GetWorldPos == nil then
 		data.mn_followActive = false
@@ -847,6 +990,11 @@ function M.AutopilotGuideStep(entity, data)
 	local gp = entity.GetWorldPos ~= nil and entity:GetWorldPos() or pp
 	local gap = apDist2d(pp, gp)
 	local speed, hold = M.AutopilotDesiredPace(me, gap)
+	local distGoal = ap.targetPos ~= nil and apDist2d(gp, ap.targetPos) or 1e9
+	if distGoal <= math.max(1.8, (ap.areaRadius or 0)) then
+		ap.guideArrived = true
+		hold = true
+	end
 	data.mn_followActive = true
 	data.mn_guideHold = hold
 	data.mn_speed = speed
@@ -881,6 +1029,7 @@ function M.AutopilotStop(reason)
 	ap.active = false
 	ap.gen = ap.gen + 1
 	ap.followedOnce = false
+	ap.guideArrived = false
 	M.AutopilotRemoveGuides()
 	M.AutopilotEnableMap(M.apActiveMap, false)
 
@@ -888,19 +1037,12 @@ function M.AutopilotStop(reason)
 		apLog("BRIDGE autopilot stopped reason=" .. reason .. " target=" .. tostring(label))
 		if reason == "arrived" then
 			apBanner("@ui_mn_ap_arrived")
-			M.AutopilotShowNotice("Arrived: " .. tostring(label), 2.5)
 			if type(onArrived) == "function" then pcall(onArrived, reason) end
 		else
 			if reason == "danger" or reason == "combat" or reason == "hostile" or reason == "damage" then
 				apBanner("@ui_mn_ap_danger")
-				M.AutopilotShowNotice("Stopped: danger nearby", 2.5)
 			elseif reason == "private" or reason == "indoors" or reason == "threshold" then
 				apBanner("@ui_mn_ap_blocked")
-				M.AutopilotShowNotice("Stopped at " .. reason, 2.5)
-			elseif reason == "cliff" or reason == "air" or reason == "drop" then
-				M.AutopilotShowNotice("Stopped: steep drop ahead", 2.5)
-			else
-				M.AutopilotShowNotice("Autopilot stopped", 1.8)
 			end
 			if (reason == "move_failed" or reason == "stuck") and type(onFailed) == "function" then
 				pcall(onFailed, reason)
@@ -952,6 +1094,13 @@ function M.AutopilotStartWatchdog(gen)
 			M.AutopilotStop("guide_lost"); return
 		end
 		local gp = ap.guide:GetWorldPos()
+		local distGoalG = ap.targetPos ~= nil and apDist2d(gp, ap.targetPos) or 1e9
+		if distGoalG <= math.max(1.8, (ap.areaRadius or 0)) then
+			ap.guideArrived = true
+		end
+		if ap.guideArrived and apDist2d(pp, gp) <= 4.8 then
+			M.AutopilotStop("arrived"); return
+		end
 		if not ap.allowIndoors and M.AutopilotIsIndoors(gp) then
 			M.AutopilotStop("threshold"); return
 		end
@@ -1092,7 +1241,7 @@ function M.AutopilotGo(target, opts)
 		return false, "invalid_target"
 	end
 	label = tostring(label or "Destination")
-	local stopDist = tonumber(opts.stopDist) or 2.2
+	local stopDist = tonumber(opts.stopDist) or 3.8
 
 	if M.AutopilotAreaEdgeReached(pp, destPos, areaRadius, stopDist) then
 		apBanner("@ui_mn_ap_arrived")
@@ -1131,9 +1280,7 @@ function M.AutopilotGo(target, opts)
 		return false, "spawn_failed"
 	end
 	guide.GetActions = function() return {} end
-	pcall(function() if guide.SetScale ~= nil then guide:SetScale(0.01) end end)
-	pcall(function() if guide.DrawSlot ~= nil then guide:DrawSlot(0, 0) end end)
-	pcall(function() if guide.SetMaterial ~= nil then guide:SetMaterial("materials/special/nodraw") end end)
+	apHideGuide(guide)
 
 	local ap = M.ap
 	ap.gen = ap.gen + 1
@@ -1142,6 +1289,7 @@ function M.AutopilotGo(target, opts)
 	ap.guide = guide
 	ap.guideName = gname
 	ap.followedOnce = false
+	ap.guideArrived = false
 	ap.startedAt = apNow()
 	ap.targetPos = destPos
 	ap.targetEntity = targetEntity
@@ -1163,14 +1311,20 @@ function M.AutopilotGo(target, opts)
 		local tok, oerr = M.NpcOrder(guide, {
 			pos = destPos,
 			speed = initSpeed,
-			stopDist = 1.2,
+			stopDist = 0.8,
 			ground = not allowIndoors,
 			followable = true,
 			onFailed = function(_, why)
 				if ap.active and ap.gen == myGen then M.AutopilotStop(why or "move_failed") end
 			end,
 			onDone = function(_, status)
-				if ap.active and ap.gen == myGen and status ~= "ok" then M.AutopilotStop(status) end
+				if ap.active and ap.gen == myGen then
+					if status == "ok" then
+						ap.guideArrived = true
+					else
+						M.AutopilotStop(status)
+					end
+				end
 			end,
 		})
 		if tok == nil then
@@ -1186,6 +1340,7 @@ function M.AutopilotGo(target, opts)
 
 	local function engageFollow()
 		if not ap.active or ap.gen ~= myGen then return end
+		apHideGuide(guide)
 		pcall(function()
 			if me.actor ~= nil and me.actor.StartFollow ~= nil then
 				me.actor:StartFollow(guide.id)
@@ -1206,30 +1361,76 @@ end
 
 -- ---- Shortlist Picker & Input Handling --------------------------------------
 
+function M.AutopilotCanOpenPicker(me)
+	if not M.AutopilotIsEnabled() then return false end
+	if me == nil then return false end
+	if M.active or (M.InDialog and M.InDialog()) then return false end
+	if M.rayMode then return false end
+	local danger = M.AutopilotIsInDanger(me)
+	if danger then return false end
+	return true
+end
+
+function M.AutopilotPickerGuard(gen)
+	local function tick()
+		if not M.apPicker.open or M.apPicker.gen ~= gen then return end
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		if not M.AutopilotIsEnabled() or me == nil or M.active or (M.InDialog and M.InDialog()) or M.AutopilotIsInDanger(me) then
+			M.AutopilotPickerClose()
+			return
+		end
+		if Script ~= nil and Script.SetTimer ~= nil then
+			Script.SetTimer(400, tick)
+		end
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(400, tick)
+	end
+end
+
 function M.AutopilotPickerOpen()
 	if not M.AutopilotIsEnabled() then return false end
 	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	if not M.AutopilotCanOpenPicker(me) then return false end
+	M.AutopilotSyncVanillaQuests()
 	local list = M.AutopilotShortlist(me)
-	if #list == 0 then
-		M.AutopilotShowNotice("No destinations found nearby", 2.5)
-		return false
-	end
+	M.apPicker.gen = (M.apPicker.gen or 0) + 1
 	M.apPicker.open = true
 	M.apPicker.items = list
-	M.apPicker.idx = 1
-	M.apPicker.expiresAt = apNow() + 6.5
+	M.apPicker.idx = (#list > 0) and 1 or 0
+	M.apPicker.scroll = 1
+	M.apPicker.lastStickAt = 0
 	M.AutopilotEnableMap(M.apPickerMap, true)
 	M.AutopilotRenderHud()
+	M.AutopilotPickerGuard(M.apPicker.gen)
+	apLog("BRIDGE autopilot picker open count=" .. tostring(#list))
 	return true
 end
 
 function M.AutopilotPickerClose()
+	M.apPicker.gen = (M.apPicker.gen or 0) + 1
 	if not M.apPicker.open then return end
 	M.apPicker.open = false
 	M.apPicker.items = {}
 	M.apPicker.idx = 1
+	M.apPicker.scroll = 1
 	M.AutopilotEnableMap(M.apPickerMap, false)
 	M.AutopilotRenderHud()
+	apLog("BRIDGE autopilot picker close")
+end
+
+function M.AutopilotPickerMove(delta)
+	local items = M.apPicker.items or {}
+	if not M.apPicker.open or #items == 0 then return false end
+	local vis = M.apPicker.visibleRows or 5
+	local idx = math.max(1, math.min(#items, (M.apPicker.idx or 1) + delta))
+	local scroll = M.apPicker.scroll or 1
+	if idx < scroll then scroll = idx end
+	if idx > scroll + vis - 1 then scroll = idx - vis + 1 end
+	M.apPicker.idx = idx
+	M.apPicker.scroll = math.max(1, scroll)
+	M.AutopilotRenderHud()
+	return true
 end
 
 function M.AutopilotPickerChoose(idx)
@@ -1246,12 +1447,16 @@ function M.AutopilotTriggerTap()
 		return true
 	end
 	if M.apPicker.open then
-		return M.AutopilotPickerChoose(M.apPicker.idx)
+		if #M.apPicker.items > 0 then
+			return M.AutopilotPickerChoose(M.apPicker.idx)
+		end
+		M.AutopilotPickerClose()
+		return true
 	end
 	return M.AutopilotGo("next")
 end
 
-function M.AutopilotOnAction(action, activation)
+function M.AutopilotOnAction(action, activation, value)
 	if not M.AutopilotIsEnabled() then return false end
 	if action == "map_sprint" then
 		M.apSprintHeld = (activation == "press")
@@ -1266,72 +1471,103 @@ function M.AutopilotOnAction(action, activation)
 		return false
 	end
 
-	-- Controller LB+A shortcut (only when Look-at clue & ray debug aren't active)
+	-- Picker navigation (modal while open; persists after releasing LB/N)
+	if M.apPicker.open then
+		if action == "map_pick_hold_release" and activation == "release" then
+			M.apTrigDown = false
+			M.apTrigOpenedPicker = false
+			M.apLbHeld = false
+			return true
+		end
+		if action == "map_pick_stick_y" then
+			local v = tonumber(value) or 0
+			local now = apNow()
+			if math.abs(v) > 0.55 and (now - (M.apPicker.lastStickAt or 0)) >= 0.20 then
+				M.apPicker.lastStickAt = now
+				if v > 0 then
+					M.AutopilotPickerMove(-1)
+				else
+					M.AutopilotPickerMove(1)
+				end
+			end
+			return true
+		end
+		if activation == "press" then
+			local n = tonumber(string.match(action, "^map_pick_(%d)$"))
+			if n ~= nil then
+				local targetIdx = (M.apPicker.scroll or 1) + (n - 1)
+				if M.apPicker.items[targetIdx] ~= nil then
+					return M.AutopilotPickerChoose(targetIdx)
+				end
+				return true
+			end
+			if action == "map_pick_next" then
+				M.AutopilotPickerMove(1)
+				return true
+			elseif action == "map_pick_prev" then
+				M.AutopilotPickerMove(-1)
+				return true
+			elseif action == "map_pick_go" then
+				if #M.apPicker.items > 0 then
+					return M.AutopilotPickerChoose(M.apPicker.idx)
+				end
+				M.AutopilotPickerClose()
+				return true
+			elseif action == "map_pick_close" then
+				M.AutopilotPickerClose()
+				return true
+			end
+		end
+		return true
+	end
+
+	-- Controller LB hold opens persistent destination picker outside combat/dialog/Look-at
 	if action == "map_pad_lb" then
-		M.apLbHeld = (activation == "press")
-		return false
-	elseif action == "map_pad_a" then
-		if activation == "press" and M.apLbHeld and not M.rayMode and M.spotArmed == nil and not M.active and not (M.InDialog and M.InDialog()) then
-			return M.AutopilotTriggerTap()
+		if activation == "press" then
+			M.apLbHeld = true
+			return false
+		elseif activation == "hold" then
+			if not M.apLbHeld then return false end
+			local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+			if M.spotArmed == nil and M.AutopilotCanOpenPicker(me) and not M.apPicker.open then
+				return M.AutopilotPickerOpen()
+			end
+			return false
+		elseif activation == "release" then
+			M.apLbHeld = false
+			return false
 		end
 		return false
 	end
 
-	-- Picker navigation
-	if M.apPicker.open and activation == "press" then
-		local n = tonumber(string.match(action, "^map_pick_(%d)$"))
-		if n ~= nil then return M.AutopilotPickerChoose(n) end
-		if action == "map_pick_next" then
-			M.apPicker.idx = (M.apPicker.idx % #M.apPicker.items) + 1
-			M.apPicker.expiresAt = apNow() + 6.5
-			M.AutopilotRenderHud()
-			return true
-		elseif action == "map_pick_prev" then
-			M.apPicker.idx = ((M.apPicker.idx - 2) % #M.apPicker.items) + 1
-			M.apPicker.expiresAt = apNow() + 6.5
-			M.AutopilotRenderHud()
-			return true
-		elseif action == "map_pick_go" then
-			return M.AutopilotPickerChoose(M.apPicker.idx)
-		elseif action == "map_pick_close" then
-			M.AutopilotPickerClose()
-			return true
-		end
-	end
-
-	-- Main trigger key (N by default): tap to walk/stop; hold opens shortlist (Tier 1) or voice PTT (Tier 2)
+	-- Main trigger key (N by default): hold opens persistent destination picker outside combat; tap walks/stops
 	if action == "map_trigger" then
 		if M.active or (M.InDialog and M.InDialog()) then return false end
 		if activation == "press" then
 			M.apTrigDown = true
 			M.apTrigAt = apNow()
+			M.apTrigOpenedPicker = false
 			return true
 		elseif activation == "hold" then
 			if not M.apTrigDown then return false end
-			if M.appAlive and not M.apVoiceListening then
-				M.apVoiceListening = true
-				local pp = player and player.GetWorldPos and player:GetWorldPos() or nil
-				local lvl = (System and System.GetLevelName and System.GetLevelName()) or ""
-				if pp then
-					apLog(string.format("BRIDGE autopilot voice start at=%.1f,%.1f level=%s", pp.x, pp.y, tostring(lvl)))
-				else
-					apLog("BRIDGE autopilot voice start")
-				end
-				M.AutopilotRenderHud()
-			elseif not M.appAlive and not M.apPicker.open then
+			local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+			if M.AutopilotCanOpenPicker(me) and not M.apPicker.open then
+				M.apTrigOpenedPicker = true
 				M.AutopilotPickerOpen()
 			end
 			return true
 		elseif activation == "release" then
 			local wasDown = M.apTrigDown
+			local wasOpened = M.apTrigOpenedPicker
 			M.apTrigDown = false
+			M.apTrigOpenedPicker = false
 			if M.apVoiceListening then
 				M.apVoiceListening = false
 				apLog("BRIDGE autopilot voice stop")
 				M.AutopilotRenderHud()
 				return true
 			end
-			if wasDown and (apNow() - M.apTrigAt) < 0.42 then
+			if wasDown and not wasOpened and (apNow() - M.apTrigAt) < 0.38 then
 				return M.AutopilotTriggerTap()
 			end
 			return true
@@ -1415,14 +1651,23 @@ end
 function M.AutopilotCleanup()
 	M.ap.active = false
 	M.ap.gen = M.ap.gen + 1
+	M.ap.guideArrived = false
 	M.apWatcherGen = M.apWatcherGen + 1
 	M.apVoiceListening = false
+	M.apTrigDown = false
+	M.apTrigOpenedPicker = false
+	M.apLbHeld = false
+	M.apPicker.gen = (M.apPicker.gen or 0) + 1
 	M.apPicker.open = false
+	M.apPicker.items = {}
+	M.apPicker.idx = 1
+	M.apPicker.scroll = 1
 	M.apListenerId = nil
+	M.apQuestLogRegistered = false
 	M.AutopilotRemoveGuides()
 	M.AutopilotLoadConfig()
 	M.AutopilotArmMaps()
 	M.AutopilotHudHide()
-	M.apStageDigest = M.AutopilotComputeStageDigest()
+	M.AutopilotSnapshotQuestDigests(false)
 	M.AutopilotWatchQuestStage()
 end

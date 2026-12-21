@@ -154,30 +154,184 @@ case("autopilot_pacing_overload_and_sprint", function(E, M, check)
 	check(h4 == true, "gap > 4.5m -> hold")
 end)
 
-case("autopilot_shortlist_hint_and_onload_cleanup", function(E, M, check)
+case("autopilot_shortlist_no_hint_and_onload_cleanup", function(E, M, check)
 	setupWorld(E, M)
+	E.hud.arrays = {}
+	M.apMapCache.checkpoint = nil
+	M.apMapCache.parsedQuestMarkers = {}
+	M.apMapCache.questTimes = {}
+	M.apQuestTouchCounter = 0
+	M.apQuestTouchSeq = {}
+	M.apQuestDigests = {}
+	M.apLastUpdatedQuestId = nil
+
 	local qid, q = nil, nil
 	for id, rec in pairs(M.quests) do
-		if rec.target ~= nil and rec.giver ~= nil then qid, q = id, rec; break end
+		if rec.spot == nil and rec.target ~= nil and rec.giver ~= nil then qid, q = id, rec; break end
 	end
 	check(qid ~= nil, "need a quest with target and giver")
 	local targetEnt = E.soul(q.target, { pos = { x = 220, y = 260, z = 10 } })
 	M.soulNames[q.target] = "Target Person"
-	M.state.quests[qid] = { accepted = true, handed = false, done = false, flags = {} }
+	-- Add a random nearby NPC that is NOT in any quest
+	E.soul("random_npc_1", { pos = { x = 130, y = 100, z = 10 } })
+	M.soulNames["random_npc_1"] = "Random Villager"
 
-	M.apStageDigest = "old"
+	M.state.quests[qid] = { accepted = true, handed = false, done = false, flags = {} }
+	M.AutopilotSnapshotQuestDigests(false)
+	M.state.quests[qid].flags.stage = "updated"
 	M.AutopilotWatchQuestStage()
 	E.advance(2100)
 	local list = M.AutopilotShortlist(player)
-	check(#list >= 1 and list[1].label == "Target Person", "shortlist #1 should be active quest target, got " .. tostring(list[1] and list[1].label))
-	check(E.hud.shown[M.apHudElem] == true, "stage transition hint should show on HUD")
+	check(#list == 1 and list[1].label == "Target Person", "shortlist must contain only quest objective, got count=" .. tostring(#list) .. " #1=" .. tostring(list[1] and list[1].label))
+	check(E.hud.shown[M.apHudElem] ~= true, "stage transition must NOT show debug hint UI")
 
-	-- OnLoad cleanup removes spawned guide entity
+	-- Guide invisibility & camera fix + OnLoad cleanup
 	M.AutopilotGo(targetEnt:GetName())
 	local gname = M.AutopilotState().guideName
-	check(gname ~= nil and System.GetEntityByName(gname) ~= nil, "guide entity exists")
+	local g = System.GetEntityByName(gname)
+	check(g ~= nil, "guide entity exists")
+	check(g.scale == 1, "guide scale must remain 1 (got " .. tostring(g.scale) .. ") to avoid floor camera lock")
+	check(#(g.drawSlotCalls or {}) == 0, "guide DrawSlot must NOT be called (breaks Slot-0 skeleton & camera pitch)")
+	check(g.viewDistRatio == 0, "guide SetViewDistRatio(0) must be called")
+	check(g.material == "materials/special/nodraw", "guide SetMaterial(nodraw) must be called")
+	check(g.masterHidden ~= nil and g.masterHidden.slot == 0 and g.masterHidden.hide == true, "guide HideAttachmentMaster(0, true) must be called")
+	check(g.attachmentsHidden ~= nil and g.attachmentsHidden.slot == 0 and g.attachmentsHidden.hide == true and g.attachmentsHidden.hideShadow == true, "guide HideAllAttachments(0, true, true) must be called")
+	check(E.hud.shown[M.apHudElem] ~= true, "active walking must NOT show debug hint HUD")
 	M.AutopilotCleanup()
 	check(System.GetEntityByName(gname) == nil and not M.AutopilotState().active, "OnLoad cleanup removes guide")
+end)
+
+case("autopilot_arrives_at_follow_gap", function(E, M, check)
+	setupWorld(E, M)
+	local arrived = false
+	local stopWhy = nil
+	local ok = M.AutopilotGo({ x = 100, y = 114, z = 10, label = "Point Goal" }, {
+		onArrived = function() arrived = true end,
+		onStopped = function(r) stopWhy = r end,
+	})
+	check(ok == true, "point walk started")
+	local g = System.GetEntityByName(M.AutopilotState().guideName)
+	check(g ~= nil, "guide exists")
+	-- Engage follow & watchdog
+	E.advance(700)
+	-- Guide settles 0.8m short of destination; Henry naturally stops ~3.5m behind guide (~4.3m from target)
+	g:SetWorldPos({ x = 100, y = 113.2, z = 10 })
+	player:SetWorldPos({ x = 100, y = 109.7, z = 10 })
+	E.advance(300)
+	check(arrived == true and stopWhy == nil and not M.AutopilotState().active,
+		"must stop cleanly with reason=arrived at KCD2 follow gap (arrived=" .. tostring(arrived) .. " stopWhy=" .. tostring(stopWhy) .. ")")
+end)
+
+case("autopilot_picker_hold_lb_n_scroll_recency_and_controls", function(E, M, check)
+	setupWorld(E, M)
+	M.state.quests = {}
+	M.apMapCache.checkpoint = nil
+	M.apMapCache.parsedQuestMarkers = {}
+	M.apMapCache.questTimes = {}
+	M.apQuestTouchCounter = 0
+	M.apQuestTouchSeq = {}
+	M.apQuestDigests = {}
+	M.apLastUpdatedQuestId = nil
+
+	-- Seed a random NPC to verify it never appears in the quest-only picker
+	E.soul("nonquest_man", { pos = { x = 125, y = 100, z = 10 } })
+	M.soulNames["nonquest_man"] = "Gummy Lorenz"
+
+	-- Seed 6 vanilla quest markers (one with an area polygon) and QuestLog LastUpdateTime ordering
+	E.hud.arrays = {
+		ApseMap = {
+			QuestMarkers = {
+				"Old Errand", "q_old", 1, 1, 0, 0, 150, 100, 0, 0,
+				"Latest Hunt", "q_latest", 1, 1, 1, 0, 200, 120, 2, 210, 120, 200, 130, 1,
+				"Middle Craft", "q_mid", 2, 1, 0, 0, 160, 140, 0, 2,
+				"Fourth Talk", "q_4", 2, 1, 0, 0, 170, 150, 0, 3,
+				"Fifth Guard", "q_5", 2, 1, 0, 0, 180, 160, 0, 4,
+				"Sixth Camp", "q_6", 2, 1, 0, 0, 190, 170, 0, 5,
+			},
+		},
+		ApseQuestLogList = {
+			Quests = {
+				"q_old", 1, 1, 100, 0, 1, "kut", true, "Henry",
+				"q_mid", 2, 1, 500, 0, 1, "kut", true, "Henry",
+				"q_latest", 1, 1, 900, 1, 1, "kut", true, "Henry",
+				"q_4", 2, 1, 400, 0, 1, "kut", true, "Henry",
+				"q_5", 2, 1, 300, 0, 1, "kut", true, "Henry",
+				"q_6", 2, 1, 200, 0, 1, "kut", true, "Henry",
+			},
+		},
+	}
+
+	-- Add 1 active Moonshine quest (should sort above vanilla quests)
+	local qid, q = nil, nil
+	for id, rec in pairs(M.quests) do
+		if rec.spot == nil and rec.target ~= nil then qid, q = id, rec; break end
+	end
+	if qid ~= nil then
+		E.soul(q.target, { pos = { x = 240, y = 240, z = 10 } })
+		M.soulNames[q.target] = "Moonshine Quest Target"
+		M.state.quests[qid] = { accepted = true, handed = false, done = false, flags = {} }
+		M.AutopilotSnapshotQuestDigests(false)
+		M.state.quests[qid].flags.step = 2
+		M.AutopilotSnapshotQuestDigests(true)
+	end
+
+	-- 1. Holding LB in combat must NOT open picker
+	E.combatDanger = true
+	M.AutopilotOnAction("map_pad_lb", "press")
+	M.AutopilotOnAction("map_pad_lb", "hold")
+	check(M.apPicker.open == false, "LB hold in combat must not open picker")
+	M.AutopilotOnAction("map_pad_lb", "release")
+	E.combatDanger = false
+
+	-- 2. Holding LB outside combat opens picker; releasing LB leaves picker open indefinitely
+	M.AutopilotOnAction("map_pad_lb", "press")
+	M.AutopilotOnAction("map_pad_lb", "hold")
+	check(M.apPicker.open == true, "LB hold outside combat must open picker")
+	check(E.hud.shown[M.apHudElem] == true, "picker HUD visible when open")
+	local html = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
+	check(string.find(html, "[v]", 1, true) ~= nil, "picker header should show ASCII [v] scroll indicator")
+	check(string.find(html, "▲", 1, true) == nil and string.find(html, "▼", 1, true) == nil, "picker must not use unsupported Unicode triangle glyphs")
+	M.AutopilotOnAction("map_pick_hold_release", "release")
+	E.advance(15000)
+	check(M.apPicker.open == true, "picker must persist after releasing LB and waiting 15s")
+
+	-- Verify ordering: Moonshine quest first, then Latest Hunt (900), Middle Craft (500), Fourth (400)... and NO random NPC
+	local items = M.apPicker.items
+	check(#items == 7, "expected 7 quest objectives, got " .. tostring(#items))
+	check(items[1].label == "Moonshine Quest Target", "item 1 should be Moonshine quest, got " .. tostring(items[1] and items[1].label))
+	check(items[2].label == "Latest Hunt" and items[2].radius >= 9.5, "item 2 should be Latest Hunt with parsed area radius ~10m, got " .. tostring(items[2] and items[2].label) .. " r=" .. tostring(items[2] and items[2].radius))
+	check(items[3].label == "Middle Craft", "item 3 should be Middle Craft, got " .. tostring(items[3] and items[3].label))
+	for _, it in ipairs(items) do
+		check(it.label ~= "Gummy Lorenz", "random nearby NPC must NOT appear in quest picker")
+	end
+
+	-- 3. Vertical scrolling via D-pad / arrows and analog left stick Y
+	for _ = 1, 5 do M.AutopilotOnAction("map_pick_next", "press") end
+	check(M.apPicker.idx == 6 and M.apPicker.scroll == 2, "scrolling down to idx 6 should slide window to scroll=2 (got idx=" .. tostring(M.apPicker.idx) .. " scroll=" .. tostring(M.apPicker.scroll) .. ")")
+	E.advance(250)
+	M.AutopilotOnAction("map_pick_stick_y", "press", -0.85)
+	check(M.apPicker.idx == 7 and M.apPicker.scroll == 3, "stick down should advance to idx=7 scroll=3 (got idx=" .. tostring(M.apPicker.idx) .. " scroll=" .. tostring(M.apPicker.scroll) .. ")")
+	E.advance(250)
+	M.AutopilotOnAction("map_pick_stick_y", "press", 0.85)
+	check(M.apPicker.idx == 6, "stick up should move back to idx=6 (got " .. tostring(M.apPicker.idx) .. ")")
+
+	-- 4. B dismisses picker
+	M.AutopilotOnAction("map_pick_close", "press")
+	check(M.apPicker.open == false and E.hud.shown[M.apHudElem] == false, "B must dismiss picker and hide HUD")
+
+	-- 5. Hold N opens picker even when Tier 2 M.appAlive == true; releasing N leaves it open; A starts walk
+	M.appAlive = true
+	M.AutopilotOnAction("map_trigger", "press")
+	M.AutopilotOnAction("map_trigger", "hold")
+	check(M.apPicker.open == true, "N hold must open picker even when M.appAlive == true")
+	M.AutopilotOnAction("map_pick_hold_release", "release")
+	check(M.apPicker.open == true, "releasing N must keep picker open")
+	M.AutopilotOnAction("map_pick_next", "press")
+	M.AutopilotOnAction("map_pick_go", "press")
+	check(M.apPicker.open == false and M.AutopilotState().active == true, "A/Enter must close picker and start walk")
+	check(M.AutopilotState().label == "Latest Hunt", "should walk to selected item (Latest Hunt), got " .. tostring(M.AutopilotState().label))
+	M.appAlive = false
+	M.AutopilotStop("test")
 end)
 
 return { cases = cases, order = order }

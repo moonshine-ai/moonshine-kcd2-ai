@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <profile version="0">
 	<actionmap name="moonshine_ap_main" priority="cheats" exclusivity="0">
-		<action name="map_trigger" onPress="1" onRelease="1" onHold="1" holdTriggerDelay="0.45" keyboard="n" />
-		<action name="map_pad_lb" onPress="1" onRelease="1" xboxpad="xi_shoulderl" pspad="pad_l1" />
-		<action name="map_pad_a" onPress="1" onRelease="1" xboxpad="xi_a" pspad="pad_cross" />
+		<action name="map_trigger" onPress="1" onRelease="1" onHold="1" holdTriggerDelay="0.40" keyboard="n" />
+		<action name="map_pad_lb" onPress="1" onRelease="1" onHold="1" holdTriggerDelay="0.40" xboxpad="xi_shoulderl" pspad="pad_l1" />
 		<action name="map_sprint" onPress="1" onRelease="1" keyboard="lshift" xboxpad="xi_thumbl" pspad="pad_l3" />
 		<action name="map_walk_toggle" onPress="1" keyboard="capslock" />
 	</actionmap>
@@ -23,17 +22,23 @@
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_thumbr" pspad="pad_r3" />
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_y" pspad="pad_triangle" />
 	</actionmap>
-	<actionmap name="moonshine_ap_picker" priority="cheats" exclusivity="0">
+	<actionmap name="moonshine_ap_picker" priority="cheats_haste" exclusivity="1">
 		<action name="map_pick_1" onPress="1" keyboard="1" />
 		<action name="map_pick_2" onPress="1" keyboard="2" />
 		<action name="map_pick_3" onPress="1" keyboard="3" />
 		<action name="map_pick_4" onPress="1" keyboard="4" />
 		<action name="map_pick_5" onPress="1" keyboard="5" />
-		<action name="map_pick_next" onPress="1" keyboard="tab" xboxpad="xi_dpad_down" pspad="pad_down" />
-		<action name="map_pick_next" onPress="1" keyboard="down" />
+		<action name="map_pick_next" onPress="1" keyboard="down" xboxpad="xi_dpad_down" pspad="pad_down" />
+		<action name="map_pick_next" onPress="1" keyboard="s" />
+		<action name="map_pick_next" onPress="1" keyboard="tab" />
+		<action name="map_pick_next" onPress="1" keyboard="mwheel_down" />
 		<action name="map_pick_prev" onPress="1" keyboard="up" xboxpad="xi_dpad_up" pspad="pad_up" />
+		<action name="map_pick_prev" onPress="1" keyboard="w" />
+		<action name="map_pick_prev" onPress="1" keyboard="mwheel_up" />
+		<action name="map_pick_stick_y" retriggerable="1" xboxpad="xi_thumbly" pspad="pad_stickly" />
 		<action name="map_pick_go" onPress="1" keyboard="enter" xboxpad="xi_a" pspad="pad_cross" />
-		<action name="map_pick_go" onPress="1" keyboard="n" />
 		<action name="map_pick_close" onPress="1" keyboard="escape" xboxpad="xi_b" pspad="pad_circle" />
+		<action name="map_pick_close" onPress="1" keyboard="backspace" />
+		<action name="map_pick_hold_release" onRelease="1" keyboard="n" xboxpad="xi_shoulderl" pspad="pad_l1" />
 	</actionmap>
 </profile>
