@@ -102,9 +102,15 @@ struct LlamaLlm::Impl {
     std::filesystem::path path;
     llama_model* model = nullptr;
     llama_context* ctx = nullptr;
+    // Small auxiliary context sharing `model` weights for short standalone calls (e.g. the
+    // dance acceptance judge) that share zero prefix with the active NPC conversation. Running
+    // them here avoids evicting the 1,300+ token world+persona KV cache on `ctx`.
+    static constexpr int kAuxContextTokens = 512;
+    llama_context* aux_ctx = nullptr;
     const llama_vocab* vocab = nullptr;
     std::string chat_template;
     int context_tokens = 0;
+    int threads = 4;
     bool cpu_only = true;
 
     // What the KV cache holds, in order. The whole reason for being in this process: with
@@ -133,8 +139,21 @@ struct LlamaLlm::Impl {
     }
 
     ~Impl() {
+        if (aux_ctx) llama_free(aux_ctx);
         if (ctx) llama_free(ctx);
         if (model) llama_model_free(model);
+    }
+
+    llama_context* ensure_aux_ctx() {
+        if (aux_ctx) return aux_ctx;
+        llama_context_params p = llama_context_default_params();
+        p.n_ctx = kAuxContextTokens;
+        p.n_batch = kAuxContextTokens;
+        p.n_threads = threads;
+        p.n_threads_batch = threads;
+        p.op_offload = !cpu_only;
+        aux_ctx = llama_init_from_model(model, p);
+        return aux_ctx;
     }
 
     std::vector<llama_token> tokenize(const std::string& text) const {
@@ -267,6 +286,7 @@ LlamaLlm::LlamaLlm(std::filesystem::path gguf, const Options& options)
     ctx_params.n_batch = static_cast<std::uint32_t>(options.context_tokens);
     ctx_params.n_threads = threads_for(options);
     ctx_params.n_threads_batch = ctx_params.n_threads;
+    impl_->threads = ctx_params.n_threads;
     // With no layers on the GPU, llama.cpp would still ship the prompt's large matrix
     // multiplies there and copy the weights over for each (op_offload). A build with a GPU
     // backend in it -- CUDA on the Windows laptop for the voices -- must not do that behind this setting:
@@ -377,36 +397,50 @@ Timing LlamaLlm::chat(const std::vector<Message>& messages,
     // The cache decision, and the only part of this file that needed a test.
     std::size_t keep = reusable_prefix(impl_->held, prompt);
 
-    llama_memory_t memory = llama_get_memory(impl_->ctx);
-    // Everything from the divergence on, and nothing before it. The world prefix survives
-    // every conversation of the game this way without anything having to re-send it: it is
-    // the front of every prompt, so it is never what diverges.
-    //
-    // This REFUSES on a recurrent or hybrid model, because a linear-attention state is a fold
-    // over the sequence rather than a list indexed by position, so there is nothing to cut at
-    // `keep`. llama.cpp says so with a false and leaves the cache whole rather than half-done.
-    // Taking it for success is worse than being slow: the next prompt would be decoded on top
-    // of the last conversation's state, so the model answers as the previous NPC -- measured,
-    // with `scripts/probe_branch_cache.py`, and it reported a 94% cache hit while doing it.
-    // Dropping the lot is always allowed, and costs a full prefill instead of a wrong answer.
-    if (keep > 0 && !llama_memory_seq_rm(memory, 0, static_cast<llama_pos>(keep), -1)) {
+    // Route short standalone prompts that share no prefix with the active conversation (such as
+    // the dance acceptance judge) through a small auxiliary context so the main conversation's
+    // world+persona KV cache is not evicted.
+    const bool want_aux =
+        keep == 0 && !impl_->held.empty() &&
+        static_cast<int>(prompt.size()) + options.reply_tokens <= Impl::kAuxContextTokens;
+    llama_context* active_ctx = want_aux ? impl_->ensure_aux_ctx() : impl_->ctx;
+    if (!active_ctx) active_ctx = impl_->ctx;
+    const bool preserve_main = (active_ctx != impl_->ctx);
+
+    llama_memory_t memory = llama_get_memory(active_ctx);
+    if (preserve_main) {
         llama_memory_seq_rm(memory, 0, -1, -1);
-        keep = 0;
-        // The way back for such a model: the state copied after the world prefix, put back
-        // whole, so only the soul's sheet is prefilled rather than the world before it too.
-        // Measured on Qwen3.5-4B, that is 4.4 s against 8.1 s. Only when the prompt still
-        // begins with the branch -- a changed world text is a miss, and a miss is a cold
-        // prefill, which is always correct.
-        if (branch_covers(impl_->branch_tokens, prompt) &&
-            llama_state_seq_set_data(impl_->ctx, impl_->branch_state.data(),
-                                     impl_->branch_state.size(), 0) > 0) {
-            keep = impl_->branch_tokens.size();
-            impl_->held = impl_->branch_tokens;
-        } else {
-            impl_->held.clear();
+    } else {
+        // Everything from the divergence on, and nothing before it. The world prefix survives
+        // every conversation of the game this way without anything having to re-send it: it is
+        // the front of every prompt, so it is never what diverges.
+        //
+        // This REFUSES on a recurrent or hybrid model, because a linear-attention state is a fold
+        // over the sequence rather than a list indexed by position, so there is nothing to cut at
+        // `keep`. llama.cpp says so with a false and leaves the cache whole rather than half-done.
+        // Taking it for success is worse than being slow: the next prompt would be decoded on top
+        // of the last conversation's state, so the model answers as the previous NPC -- measured,
+        // with `scripts/probe_branch_cache.py`, and it reported a 94% cache hit while doing it.
+        // Dropping the lot is always allowed, and costs a full prefill instead of a wrong answer.
+        if (keep > 0 && !llama_memory_seq_rm(memory, 0, static_cast<llama_pos>(keep), -1)) {
+            llama_memory_seq_rm(memory, 0, -1, -1);
+            keep = 0;
+            // The way back for such a model: the state copied after the world prefix, put back
+            // whole, so only the soul's sheet is prefilled rather than the world before it too.
+            // Measured on Qwen3.5-4B, that is 4.4 s against 8.1 s. Only when the prompt still
+            // begins with the branch -- a changed world text is a miss, and a miss is a cold
+            // prefill, which is always correct.
+            if (branch_covers(impl_->branch_tokens, prompt) &&
+                llama_state_seq_set_data(impl_->ctx, impl_->branch_state.data(),
+                                         impl_->branch_state.size(), 0) > 0) {
+                keep = impl_->branch_tokens.size();
+                impl_->held = impl_->branch_tokens;
+            } else {
+                impl_->held.clear();
+            }
         }
+        impl_->held.resize(keep);
     }
-    impl_->held.resize(keep);
 
     Timing timing;
     timing.prompt_tokens = static_cast<int>(prompt.size());
@@ -434,10 +468,12 @@ Timing LlamaLlm::chat(const std::vector<Message>& messages,
             std::vector<llama_token> fresh(prompt.begin() + static_cast<std::ptrdiff_t>(at),
                                            prompt.begin() + static_cast<std::ptrdiff_t>(at + count));
             llama_batch batch = llama_batch_get_one(fresh.data(), static_cast<int>(fresh.size()));
-            if (llama_decode(impl_->ctx, batch) != 0) {
+            if (llama_decode(active_ctx, batch) != 0) {
                 throw std::runtime_error("llama.cpp could not prefill the prompt");
             }
-            impl_->held.insert(impl_->held.end(), fresh.begin(), fresh.end());
+            if (!preserve_main) {
+                impl_->held.insert(impl_->held.end(), fresh.begin(), fresh.end());
+            }
         }
     }
     const Clock::time_point prefilled = Clock::now();
@@ -475,7 +511,7 @@ Timing LlamaLlm::chat(const std::vector<Message>& messages,
 
     Utf8Gate gate;
     for (int spoken = 0; spoken < options.reply_tokens; ++spoken) {
-        const llama_token token = llama_sampler_sample(chain, impl_->ctx, -1);
+        const llama_token token = llama_sampler_sample(chain, active_ctx, -1);
         if (llama_vocab_is_eog(impl_->vocab, token) || impl_->is_turn_boundary(token)) break;
 
         ++timing.reply_tokens;
@@ -485,9 +521,10 @@ Timing LlamaLlm::chat(const std::vector<Message>& messages,
         timing.held_seconds += impl_->stand_aside();
 
         // Note: llama_sampler_sample() already calls llama_sampler_accept(chain, token).
-        impl_->held.push_back(token);
-        llama_batch one = llama_batch_get_one(&impl_->held.back(), 1);
-        if (llama_decode(impl_->ctx, one) != 0) {
+        llama_token next_tok = token;
+        if (!preserve_main) impl_->held.push_back(token);
+        llama_batch one = llama_batch_get_one(preserve_main ? &next_tok : &impl_->held.back(), 1);
+        if (llama_decode(active_ctx, one) != 0) {
             throw std::runtime_error("llama.cpp could not decode the reply");
         }
     }

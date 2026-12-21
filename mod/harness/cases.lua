@@ -2578,6 +2578,7 @@ local function opened(E, M, ticksSince)
     live(E, M)
     M.TypingOpen(player)
     M.opened = true
+    M.diskOn = true
     M.retaken = false
     M.ticks = 100
     M.openedAt = M.ticks - ticksSince
@@ -3513,8 +3514,8 @@ case("Console: /quests and /goto typed at the game's console go to the app", fun
     check(E.commands["/enable"] ~= nil and E.commands["/disable"] ~= nil, "and the two switches")
     check(E.commands["/enable"].body == "Moonshine.Console_enable(%%)", "the switch's body hands the words on: " .. tostring(E.commands["/enable"].body))
     check(E.commands["/goto"].body == "Moonshine.Console_goto(%%)", "the body hands the words on: " .. tostring(E.commands["/goto"].body))
-    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil and E.commands["/fetch"] ~= nil, "and the commands the mod answers itself")
-    check(M.ConsoleRegister() == 12 and E.find("BRIDGE console registered 12 of 12 commands"), "registering again says so")
+    check(E.commands["/mark"] ~= nil and E.commands["/frame"] ~= nil and E.commands["/place"] ~= nil and E.commands["/stage"] ~= nil and E.commands["/ray"] ~= nil and E.commands["/fetch"] ~= nil and E.commands["/nd"] ~= nil and E.commands["/pd"] ~= nil, "and the commands the mod answers itself")
+    check(M.ConsoleRegister() == 14 and E.find("BRIDGE console registered 14 of 14 commands"), "registering again says so")
     local mark = E.mark()
     E.console("/quests")
     check(E.find("BRIDGE console line /quests", mark), "a bare /quests goes over as typed")
@@ -3835,7 +3836,7 @@ case("Hot reload: the file loaded again keeps the state and replaces the functio
     local _, word = M.Compass(1, 1)
     check(word == "north", "a function replaced")
     check(M.duelPinAfterMs ~= 99, "a constant replaced")
-    check(E.find("BRIDGE console registered 12 of 12 commands", mark), "the console commands registered again")
+    check(E.find("BRIDGE console registered 14 of 14 commands", mark), "the console commands registered again")
     M.duelMade["q1"] = nil
 end)
 
@@ -9074,7 +9075,7 @@ case("Couple dancing: @dance directive, male retargeted fragment selection, and 
 
     local bt = {}
     check(M.OrderPull(partner, bt) == true, "OrderPull populated BT blackboard for male dance partner")
-    check(bt.mn_doJoinPlayer == true and bt.mn_animFrag == "Test_HalberdierGuard_Transition" and bt.mn_animTags == "",
+    check(bt.mn_doJoinPlayer == true and bt.mn_animFrag == "Test_HalberdierGuard_Transition" and bt.mn_animTags == "" and bt.mn_noAlign == true,
         "male partner dispatched JoinedAnimationAction with precompiled Test_HalberdierGuard_Transition for variant_02")
 
     -- Early exit via StopActiveDance queues mn_releasePlayer + player mn_release to unwind interrupts immediately
