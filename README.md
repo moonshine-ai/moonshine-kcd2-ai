@@ -47,6 +47,15 @@ When Mutt is with you outdoors, you can play fetch with him:
 
 [youtube.com/watch?v=QvAZvuKu9GA](https://www.youtube.com/watch?v=QvAZvuKu9GA)
 
+### On-foot autopilot travel
+
+When you're outdoors and tired of steering on foot between quests and NPCs, you can let Henry walk along roads and paths automatically:
+
+- Open the **Map** outdoors, point the cursor at any spot or marker, and press **A** (controller) or **E** (keyboard) — shown as **Walk here** on the map's bottom bar — to place a marker and arm your destination.
+- Close the map to begin walking automatically. You still control walk/sprint speed and stamina.
+- Opening and closing the map without choosing a new destination keeps your walk going; steering manually, pressing **B** / **Esc**, or entering combat cancels it. Starting from blocked locations (indoors, private/trespassing areas, combat) is disabled and shown grayed out with a notice.
+- To disable the feature, set `enabled = false` in `mods/moonshine_names/autopilot.cfg` (standalone Tier 1) or untick **On-foot autopilot travel** in **Settings** in the Moonshine companion app (Tier 2).
+
 ### Quests & stories
 
 Some of these newly-named people need your help. You'll see them marked on the map, and they may wave and call you over as you pass. Quests go beyond conversation to include tailing people through the streets after dark, duels with surrender choices, found letters and clues, weddings, and seeking counsel from third parties.
