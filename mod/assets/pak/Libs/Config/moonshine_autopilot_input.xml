@@ -15,7 +15,6 @@
 		<action name="map_cancel_move" onPress="1" keyboard="c" />
 		<action name="map_cancel_move" onPress="1" keyboard="lctrl" />
 		<action name="map_cancel_move" onPress="1" keyboard="escape" />
-		<action name="map_cancel_move" onPress="1" keyboard="m" />
 		<action name="map_cancel_move" onPress="1" keyboard="i" />
 		<action name="map_cancel_move" onPress="1" keyboard="j" />
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_b" pspad="pad_circle" />

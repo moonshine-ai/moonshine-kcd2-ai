@@ -61,6 +61,7 @@ M.apMapUi = {
 	launchGen = 0,
 	fadeAnchored = false,
 	openedCount = 0,
+	closedAt = 0,
 	placedMarker = false,
 	prevCheckpoint = nil,
 }
@@ -429,7 +430,7 @@ function M.AutopilotArmMaps(who)
 	end
 	M.AutopilotEnableMap(M.apMainMap, M.AutopilotIsEnabled())
 	M.AutopilotEnableMap(M.apDevMap, M.AutopilotIsEnabled())
-	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true)
+	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true and not (M.apMapUi ~= nil and M.apMapUi.open == true))
 	M.AutopilotEnableMap(M.apPickerMap, M.apPicker.open == true)
 	M.AutopilotEnableMap(M.apMapScreenMap, M.apMapUi ~= nil and M.apMapUi.open == true)
 	if not M.apQuestLogRegistered and UIAction ~= nil and UIAction.RegisterElementListener ~= nil then
@@ -914,6 +915,7 @@ function M.AutopilotSetMapOpen(on)
 	M.apMapUi.open = b
 	if b then
 		if M.apPicker.open then M.AutopilotPickerClose() end
+		M.AutopilotEnableMap(M.apActiveMap, false)
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.cursorOnMap = true
@@ -924,6 +926,8 @@ function M.AutopilotSetMapOpen(on)
 		M.AutopilotRenderHud()
 		M.AutopilotStartMapFade(isCold and 1350 or 1050, 220)
 	else
+		local closedAt = apNow()
+		M.apMapUi.closedAt = closedAt
 		M.apMapUi.fadeAnchored = false
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
@@ -933,6 +937,38 @@ function M.AutopilotSetMapOpen(on)
 		M.AutopilotStopMapFade()
 		M.AutopilotEnableMap(M.apMapScreenMap, false)
 		M.AutopilotRenderHud()
+		if M.ap.active then
+			local myGen = M.ap.gen
+			M.ap.lastProgressAt = closedAt
+			M.ap.guideLastProgressAt = closedAt
+			M.ap.followLostAt = nil
+			M.ap.userCancelled = false
+			local function resumeAfterMap()
+				if not M.ap.active or M.ap.gen ~= myGen or M.apMapUi.open then return end
+				local now = apNow()
+				M.ap.lastProgressAt = now
+				M.ap.guideLastProgressAt = now
+				M.ap.followLostAt = nil
+				M.AutopilotEnableMap(M.apActiveMap, true)
+				if M.ap.followArmed and M.ap.guide ~= nil and M.ap.guide.id ~= nil then
+					local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+					if me ~= nil and me.actor ~= nil then
+						local isFol = false
+						pcall(function()
+							if me.actor.IsFollowing ~= nil then isFol = apBool(me.actor:IsFollowing(M.ap.guide.id)) end
+						end)
+						if not isFol and me.actor.StartFollow ~= nil then
+							pcall(function() me.actor:StartFollow(M.ap.guide.id) end)
+						end
+					end
+				end
+			end
+			if Script ~= nil and Script.SetTimer ~= nil then
+				Script.SetTimer(650, resumeAfterMap)
+			else
+				resumeAfterMap()
+			end
+		end
 	end
 end
 
@@ -1908,6 +1944,16 @@ function M.AutopilotStartWatchdog(gen)
 		local ap = M.ap
 		if not ap.active or ap.gen ~= gen then return end
 		if not M.AutopilotIsEnabled() then M.AutopilotStop("disabled"); return end
+		if M.apMapUi ~= nil and M.apMapUi.open then
+			local nowPause = apNow()
+			ap.lastProgressAt = nowPause
+			ap.guideLastProgressAt = nowPause
+			ap.followLostAt = nil
+			if Script ~= nil and Script.SetTimer ~= nil then
+				Script.SetTimer(200, tick)
+			end
+			return
+		end
 		me = M.Player ~= nil and M.Player() or rawget(_G, "player")
 		if me == nil or me.GetWorldPos == nil then M.AutopilotStop("no_player"); return end
 
@@ -2419,12 +2465,18 @@ function M.AutopilotOnAction(action, activation, value)
 		if activation == "press" then M.apWalkToggle = not M.apWalkToggle end
 		return false
 	elseif action == "map_cancel_move" or action == "map_cancel_pad" then
+		local inMapGrace = M.apMapUi ~= nil and (M.apMapUi.open
+			or ((M.apMapUi.closedAt or 0) > 0 and (apNow() - M.apMapUi.closedAt) < 0.75))
+		if inMapGrace then return false end
 		if M.ap.active and activation == "press" then
 			M.ap.userCancelled = true
 			M.AutopilotStop("manual")
 		end
 		return false
 	elseif action == "map_cancel_stick_x" or action == "map_cancel_stick_y" then
+		local inMapGrace = M.apMapUi ~= nil and (M.apMapUi.open
+			or ((M.apMapUi.closedAt or 0) > 0 and (apNow() - M.apMapUi.closedAt) < 0.75))
+		if inMapGrace then return false end
 		if M.ap.active and math.abs(tonumber(value) or 0) > 0.45 then
 			M.ap.userCancelled = true
 			M.AutopilotStop("manual")
@@ -2651,6 +2703,7 @@ function M.AutopilotCleanup()
 	M.apMapUi.launchGen = (M.apMapUi.launchGen or 0) + 1
 	M.apMapUi.fadeAnchored = false
 	M.apMapUi.openedCount = 0
+	M.apMapUi.closedAt = 0
 	M.apMapUi.placedMarker = false
 	M.apMapUi.prevCheckpoint = nil
 	M.apInputDevice = "kb"

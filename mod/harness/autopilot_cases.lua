@@ -819,4 +819,64 @@ case("autopilot_ignores_ambient_bark_but_stops_on_modal_dialog", function(E, M, 
 	M.InDialog = origInDialog
 end)
 
+case("autopilot_map_open_close_preserves_active_walk", function(E, M, check)
+	setupWorld(E, M)
+	local stopWhy = nil
+	M.AutopilotGo({ x = 100, y = 180, z = 10, label = "First Goal" }, {
+		onStopped = function(r) stopWhy = r end,
+	})
+	E.advance(300)
+	local g = System.GetEntityByName(M.AutopilotState().guideName)
+	g:SetWorldPos({ x = 100, y = 102.0, z = 10 })
+	E.advance(400)
+	check(M.ap.followArmed == true and M.AutopilotState().followedOnce == true, "initial walk armed and following")
+
+	-- Open Map -> active cancel map must disable while walk stays active
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	check(E.maps[M.apActiveMap] == false and M.AutopilotState().active == true,
+		"Map open must disable moonshine_ap_active and keep walk active")
+
+	-- Panning/closing inputs while Map is open must NOT cancel walking
+	check(M.AutopilotOnAction("map_cancel_move", "press") == false, "WASD/Esc returns false in Map")
+	check(M.AutopilotOnAction("map_cancel_stick_x", "press", 0.9) == false, "stick pan returns false in Map")
+	check(M.AutopilotOnAction("map_cancel_pad", "press") == false, "B returns false in Map")
+	E.advance(10000) -- 10s paused in Map must NOT trigger stuck
+	check(M.AutopilotState().active == true and stopWhy == nil,
+		"staying in Map 10s with no new destination must NOT stop walk (why=" .. tostring(stopWhy) .. ")")
+
+	-- Close Map via map_ui_close / OnHide without setting a new destination
+	check(M.AutopilotOnAction("map_ui_close", "press") == false, "map_ui_close returns false")
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	check(M.AutopilotState().active == true and stopWhy == nil, "closing Map without new dest keeps walk active")
+
+	-- Close grace window (<750ms): B / Esc must still not cancel walking
+	E.advance(200)
+	check(M.AutopilotOnAction("map_cancel_pad", "press") == false, "grace window B returns false")
+	check(M.AutopilotOnAction("map_cancel_move", "press") == false, "grace window Esc returns false")
+	check(M.AutopilotState().active == true and stopWhy == nil, "grace window must not cancel walk")
+
+	-- Past grace window: active cancel map re-enables and manual key now cancels cleanly
+	E.advance(800)
+	check(E.maps[M.apActiveMap] == true and M.AutopilotState().active == true,
+		"after grace window moonshine_ap_active must re-enable and walk stays active")
+	M.AutopilotOnAction("map_cancel_move", "press")
+	check(M.AutopilotState().active == false and stopWhy == "manual",
+		"manual key after grace window must cancel with manual (got " .. tostring(stopWhy) .. ")")
+
+	-- Opening Map during walk, arming a NEW destination, and closing Map switches to the new target
+	M.AutopilotGo({ x = 100, y = 180, z = 10, label = "Old Goal" })
+	E.hud.callResults = {
+		["ApseMap:GetCurrentCursorPosX"] = 220,
+		["ApseMap:GetCurrentCursorPosY"] = 260,
+	}
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "New Spot", [1] = 400, [2] = 300 }, 130725)
+	check(M.AutopilotOnAction("map_ui_walk_kb", "press") == true, "arming new destination in Map")
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	E.advance(700)
+	check(M.AutopilotState().active == true and M.AutopilotState().label == "New Spot",
+		"closing Map with new armed target must switch to New Spot (got " .. tostring(M.AutopilotState().label) .. ")")
+	M.AutopilotStop("test")
+end)
+
 return { cases = cases, order = order }
