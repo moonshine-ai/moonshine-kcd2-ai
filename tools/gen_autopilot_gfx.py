@@ -85,6 +85,16 @@ def import_font(url, fid, name):
     return tag(71, cstr(url) + u8(1) + u8(0) + u16(1) + u16(fid) + cstr(name))
 
 
+def define_edit_text(cid, xmin, xmax, ymin, ymax, fid, height_twips, rgba, text='', align=0, leading=0):
+    flags = 1 | 4 | 8 | 32 | 64 | 256 | 4096 | 8192
+    if text: flags |= 128
+    body = u16(cid) + rect(xmin, xmax, ymin, ymax) + u16(flags) + u16(fid) + u16(height_twips) + bytes(rgba)
+    body += u8(align) + u16(0) + u16(0) + u16(0) + s16(leading)
+    body += cstr('')
+    if text: body += cstr(text)
+    return tag(37, body)
+
+
 def define_edit_text_html(cid, xmin, xmax, ymin, ymax, fid, height_twips, rgba, text='', align=1, leading=28):
     flags = 1 | 4 | 8 | 32 | 64 | 256 | 512 | 4096 | 8192
     if text: flags |= 128
@@ -121,7 +131,7 @@ def sprite(sid, inner_tags):
 def push_str(s): b = cstr(s); return u8(0x96) + u16(len(b) + 1) + u8(0) + b
 def push_int(v): return u8(0x96) + u16(5) + u8(7) + s32(v)
 GET_VARIABLE, GET_MEMBER, SET_MEMBER = u8(0x1C), u8(0x4E), u8(0x4F)
-DIVIDE, MULTIPLY, CALL_FUNCTION, POP = u8(0x0D), u8(0x0C), u8(0x3D), u8(0x17)
+ADD, DIVIDE, MULTIPLY, CALL_FUNCTION, POP = u8(0x0A), u8(0x0D), u8(0x0C), u8(0x3D), u8(0x17)
 
 
 def set_member(obj, member, value_code):
@@ -137,18 +147,29 @@ def do_action_frame():
     stage = (push_str('Stage') + GET_VARIABLE + push_str('scaleMode') + push_str('noScale') + SET_MEMBER
              + push_str('Stage') + GET_VARIABLE + push_str('align') + push_str('TL') + SET_MEMBER)
     scale_expr = push_str('sh') + GET_VARIABLE + push_int(1080) + DIVIDE + push_int(100) + MULTIPLY
+    # bar_x = sw / 2 + 80 * (sh / 1080)
+    bar_x_expr = (
+        push_str('sw') + GET_VARIABLE + push_int(2) + DIVIDE
+        + push_int(80) + push_str('sh') + GET_VARIABLE + push_int(1080) + DIVIDE + MULTIPLY
+        + ADD
+    )
     resize_body = (
         set_member('panel', '_x', push_str('sw') + GET_VARIABLE)
         + set_member('panel', '_y', push_str('sh') + GET_VARIABLE)
         + set_member('panel', '_xscale', scale_expr)
         + set_member('panel', '_yscale', scale_expr)
+        + set_member('mapBar', '_x', bar_x_expr)
+        + set_member('mapBar', '_y', push_str('sh') + GET_VARIABLE)
+        + set_member('mapBar', '_xscale', scale_expr)
+        + set_member('mapBar', '_yscale', scale_expr)
     )
+    init_hide = set_member('mapBar', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
     fn = define_function('cry_onResize', ['w', 'h', 'sw', 'sh'], resize_body)
     call = (push_str('Stage') + GET_VARIABLE + push_str('height') + GET_MEMBER
             + push_str('Stage') + GET_VARIABLE + push_str('width') + GET_MEMBER
             + push_int(0) + push_int(0) + push_int(4)
             + push_str('cry_onResize') + CALL_FUNCTION + POP)
-    return tag(12, stage + fn + call + u8(0))
+    return tag(12, stage + init_hide + fn + call + u8(0))
 
 
 def build():
@@ -173,13 +194,24 @@ def build():
         # 5: Dynamic HTML text field (536 x 240 px, top-left anchored inside bg)
         define_edit_text_html(5, 0, 536 * 20, 0, 240 * 20, 1, 20 * 20, (245, 238, 218, 248), align=1, leading=26),
 
+        # 7: Tiny hidden off-screen non-HTML EditText for Scaleform GFxTranslator lookup
+        define_edit_text(7, 0, 10 * 20, 0, 10 * 20, 1, 12 * 20, (255, 255, 255, 0), align=0, leading=0),
+
         # 6: 'panel' container placed at screen bottom-right (1920, 1080)
         sprite(6, [
             place(4, 1, 'bg', -596 * 20, -275 * 20),
             place3_shadow(5, 2, 'body', -584 * 20, -269 * 20),
+            place(7, 3, 'loc', -10000 * 20, -10000 * 20),
+        ]),
+
+        # 8, 9: Centered Map bottom-bar HTML text field (920px wide, aligned to native bottom-bar text)
+        define_edit_text_html(8, -460 * 20, 460 * 20, -28 * 20, 8 * 20, 1, 18 * 20, (239, 236, 230, 250), align=2, leading=0),
+        sprite(9, [
+            place3_shadow(8, 1, 'text', 0, 0),
         ]),
 
         place(6, 1, 'panel', 1920 * 20, 1080 * 20),
+        place(9, 2, 'mapBar', 960 * 20, 1080 * 20),
         do_action_frame(),
         tag(1, b''),
         tag(0, b''),

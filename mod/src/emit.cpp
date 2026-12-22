@@ -16496,8 +16496,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tparts[1] = tostring(args)\n";
     s += "\tend\n";
     s += "\ttable.sort(parts)\n";
-    s += "\t" + g + ".Log(\"BRIDGE map \" .. tostring(element) .. \"/\" .. tostring(instance) .. \" \" ..\n";
-    s += "\t\ttostring(event) .. \" \" .. table.concat(parts, \" \"))\n";
+    s += "\tif tostring(event) ~= \"OnUpdateTooltip\" then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE map \" .. tostring(element) .. \"/\" .. tostring(instance) .. \" \" ..\n";
+    s += "\t\t\ttostring(event) .. \" \" .. table.concat(parts, \" \"))\n";
+    s += "\tend\n";
     s += "\tif tostring(event) == \"OnDoubleClicked\" then\n";
     s += "\t\tfor _, name in ipairs({ \"QuestMarkers\", \"PoiMarkers\" }) do\n";
     s += "\t\t\tlocal ok, got = pcall(function() return UIAction.GetArray(\"ApseMap\", -1, name) end)\n";

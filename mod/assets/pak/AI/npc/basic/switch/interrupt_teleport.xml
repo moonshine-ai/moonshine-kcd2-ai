@@ -28,6 +28,12 @@
 			<Variable name="mn_followActive" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_guideHold" type="_bool" values="false" isPersistent="0" form="single" />
 			<Variable name="mn_guideLegTime" type="_string" values="1200ms" isPersistent="0" form="single" />
+			<Variable name="mn_playerPos" type="vec3" values="" isPersistent="0" form="single" />
+			<Variable name="mn_guidePos" type="vec3" values="" isPersistent="0" form="single" />
+			<Variable name="mn_playerTrespass" type="enum:trespassLevel" values="" isPersistent="0" form="single" />
+			<Variable name="mn_guideTrespass" type="enum:trespassLevel" values="" isPersistent="0" form="single" />
+			<Variable name="mn_playerTrespassBlocked" type="_bool" values="false" isPersistent="0" form="single" />
+			<Variable name="mn_guideTrespassBlocked" type="_bool" values="false" isPersistent="0" form="single" />
 		</Variables>
 		<Parameters>
 			<Variable name="positionVec3" type="vec3" values="" isPersistent="0" form="single" requirementType="In" optional="1" />
@@ -83,6 +89,22 @@
 																	<EntityContext context="FollowableNPCCenter" target="$this.id">
 																		<While doFail="false" propagateChildFail="false" condition="$mn_followActive">
 																			<Sequence>
+																				<SuppressFailure>
+																					<Sequence>
+																						<GetSpatialInfo In="$__player" Out="$mn_playerPos" What="Position" />
+																						<GetTrespass Position="$mn_playerPos" TrespassLevelOut="$mn_playerTrespass" />
+																						<GetSpatialInfo In="$this.id" Out="$mn_guidePos" What="Position" />
+																						<GetTrespass Position="$mn_guidePos" TrespassLevelOut="$mn_guideTrespass" />
+																						<IsNightTimeOfDay saveVersion="2">
+																							<Then canSkip="1">
+																								<Expression expressions="$mn_playerTrespassBlocked = ($mn_playerTrespass &gt;= $enum:trespassLevel.semipublic) &#10;$mn_guideTrespassBlocked = ($mn_guideTrespass &gt;= $enum:trespassLevel.semipublic)" />
+																							</Then>
+																							<Else canSkip="1">
+																								<Expression expressions="$mn_playerTrespassBlocked = ($mn_playerTrespass &gt; $enum:trespassLevel.semipublic) &#10;$mn_guideTrespassBlocked = ($mn_guideTrespass &gt; $enum:trespassLevel.semipublic)" />
+																							</Else>
+																						</IsNightTimeOfDay>
+																					</Sequence>
+																				</SuppressFailure>
 																				<ExecuteLua code="if Moonshine and Moonshine.AutopilotGuideStep then Moonshine.AutopilotGuideStep(entity, data) end" />
 																				<IfCondition failOnCondition="false" condition="$mn_followActive">
 																					<IfElseCondition failOnCondition="false" condition="$mn_guideHold" saveVersion="2">

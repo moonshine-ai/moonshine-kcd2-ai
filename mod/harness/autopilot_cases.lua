@@ -56,11 +56,45 @@ case("autopilot_blocks_indoors_and_private_and_allows_testing_bypass", function(
 	local ok1, r1 = M.AutopilotGo({ x = 100, y = 160, z = 10 })
 	check(ok1 == false and r1 == "indoors", "expected indoors refusal, got " .. tostring(r1))
 
-	E.labels = { interior = false, private = true }
+	E.labels = { interior = false, prohibited = true }
 	local ok2, r2 = M.AutopilotGo({ x = 100, y = 160, z = 10 })
-	check(ok2 == false and r2 == "private", "expected private refusal, got " .. tostring(r2))
+	check(ok2 == false and r2 == "private", "expected prohibited refusal, got " .. tostring(r2))
 
-	E.labels = { interior = true, private = true }
+	-- Regression: Hole in the Wall yard / city gate static labels must NOT block start on their own
+	for _, lbl in ipairs({ "private", "personal", "semipersonal", "closedCastleArea" }) do
+		E.labels = { interior = false, [lbl] = true }
+		local okL, rL = M.AutopilotGo({ x = 100, y = 160, z = 10 })
+		check(okL == true, "static label '" .. lbl .. "' must NOT falsely refuse start (got " .. tostring(rL) .. ")")
+		M.AutopilotStop("test")
+	end
+
+	-- Authoritative <GetTrespass> signal from interrupt_teleport.xml DOES block unless allowPrivate=true
+	E.labels = { interior = false }
+	local stopWhy = nil
+	M.AutopilotGo({ x = 100, y = 160, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	local g1 = System.GetEntityByName(M.AutopilotState().guideName)
+	local d1 = { mn_playerTrespassBlocked = true, mn_guideTrespassBlocked = false }
+	local keep1 = M.AutopilotGuideStep(g1, d1)
+	check(keep1 == false and d1.mn_followActive == false and stopWhy == "private",
+		"GetTrespass blocked before follow must stop with private (got " .. tostring(stopWhy) .. ")")
+
+	stopWhy = nil
+	M.AutopilotGo({ x = 100, y = 160, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	local g2 = System.GetEntityByName(M.AutopilotState().guideName)
+	M.ap.followedOnce = true
+	local d2 = { mn_playerTrespassBlocked = false, mn_guideTrespassBlocked = true }
+	local keep2 = M.AutopilotGuideStep(g2, d2)
+	check(keep2 == false and d2.mn_followActive == false and stopWhy == "threshold",
+		"GetTrespass blocked while following must stop with threshold (got " .. tostring(stopWhy) .. ")")
+
+	M.AutopilotGo({ x = 100, y = 160, z = 10 }, { allowPrivate = true })
+	local g3 = System.GetEntityByName(M.AutopilotState().guideName)
+	local d3 = { mn_playerTrespassBlocked = true, mn_guideTrespassBlocked = true }
+	local keep3 = M.AutopilotGuideStep(g3, d3)
+	check(keep3 == true and d3.mn_followActive == true, "allowPrivate=true must bypass GetTrespass block")
+	M.AutopilotStop("test")
+
+	E.labels = { interior = true, prohibited = true }
 	local ok3, _ = M.AutopilotGo({ x = 100, y = 160, z = 10 }, { allowIndoors = true, allowPrivate = true })
 	check(ok3 == true, "allowIndoors + allowPrivate must succeed for automated testing")
 	M.AutopilotStop("test")
@@ -116,13 +150,47 @@ case("autopilot_watchdog_aborts_danger_cliff_threshold_manual", function(E, M, c
 	check(stopWhy == "cliff", "must abort on cliff ahead: " .. tostring(stopWhy))
 	E.terrainZ = 10
 
-	-- 4. Private boundary threshold ahead
+	-- 4. Prohibited boundary threshold ahead
 	stopWhy = nil
-	E.labels = function(p, lbl) return lbl == "private" and p.y >= 101.5 end
+	E.labels = function(p, lbl) return lbl == "prohibited" and p.y >= 101.5 end
 	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
 	E.advance(700)
 	E.advance(300)
-	check(stopWhy == "threshold", "must stop at private threshold: " .. tostring(stopWhy))
+	check(stopWhy == "threshold", "must stop at prohibited threshold: " .. tostring(stopWhy))
+	E.labels = { interior = false }
+
+	-- 4b. Brief interior archway (Kuttenberg city gatehouse) does NOT stop; staying indoors >= 5.5s DOES stop
+	stopWhy = nil
+	E.labels = { interior = false }
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	E.advance(700)
+	E.labels = { interior = true }
+	for s = 1, 2 do
+		player:SetWorldPos({ x = 100, y = 100 + s * 2, z = 10 })
+		E.advance(1000)
+	end
+	check(stopWhy == nil and M.AutopilotState().active == true,
+		"brief 2s archway passage must NOT abort autopilot (got " .. tostring(stopWhy) .. ")")
+	E.labels = { interior = false }
+	E.advance(500)
+	E.labels = { interior = true }
+	for s = 3, 9 do
+		player:SetWorldPos({ x = 100, y = 100 + s * 2, z = 10 })
+		E.advance(1000)
+		if stopWhy ~= nil then break end
+	end
+	check(stopWhy == "indoors" and not M.AutopilotState().active,
+		"staying indoors >= 5.5s must stop with indoors (got " .. tostring(stopWhy) .. ")")
+	E.labels = { interior = false }
+
+	-- 4c. Doorway stop when approaching an indoor target within 12m
+	stopWhy = nil
+	E.labels = function(p, lbl) return lbl == "interior" and p.y >= 101.5 end
+	player:SetWorldPos({ x = 100, y = 100, z = 10 })
+	M.AutopilotGo({ x = 100, y = 110, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	E.advance(700)
+	E.advance(300)
+	check(stopWhy == "indoors", "must stop cleanly outside indoor target doorway (got " .. tostring(stopWhy) .. ")")
 	E.labels = { interior = false }
 
 	-- 5. Manual WASD cancel
@@ -350,24 +418,39 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	M.AutopilotOnMapEvent("OnUnload", {}, 0)
 	check(M.apMapUi.open == true, "dummy instance 0 OnUnload must NOT close live Map instance 130725")
 
-	-- With no hovered marker, HUD stays hidden and A/E passes through (Legend/Quests safe)
-	check(E.hud.shown[M.apHudElem] ~= true, "HUD must stay hidden when Map is open with no hovered marker")
+	-- With no hovered marker, bottom bar shows subtle idle hint (panel stays hidden) and A/E passes through
+	local idleBar = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
+	check(E.hud.shown[M.apHudElem] == true and E.hud.vars[M.apHudElem].barVisible == true
+		and E.hud.vars[M.apHudElem].panelVisible == false,
+		"Map open must render idle hint in mapBar with panel hidden")
+	check(string.find(idleBar, "Hover marker", 1, true) ~= nil, "idle bar hint missing, got: " .. tostring(idleBar))
 	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must return false when not hovering a marker")
 
 	-- Fast travel hover preserves vanilla Fast Travel (HUD hidden, A/E passes through)
 	M.AutopilotOnMapEvent("OnHighlightFastTravelPoint", { [0] = "ft_1", [1] = "Kuttenberg West" }, 130725)
 	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "Kuttenberg West", [1] = 400, [2] = 300 }, 130725)
-	check(E.hud.shown[M.apHudElem] ~= true, "HUD must stay hidden on Fast Travel icon hover")
+	check(E.hud.shown[M.apHudElem] ~= true and E.hud.vars[M.apHudElem].barVisible == false,
+		"HUD and mapBar must stay hidden on Fast Travel icon hover")
 	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must pass through on Fast Travel icon")
 	M.AutopilotOnMapEvent("OnUnhighlightFastTravelPoint", {}, 130725)
 	M.AutopilotOnMapEvent("OnHideTooltip", {}, 130725)
 
-	-- Hover a regular marker using KCD2's real 0-based event args with HTML formatting
-	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "<b>Blacksmith</b>", [1] = 400, [2] = 300 }, 130725)
+	-- Format check for raw @ui_maplegend_* localization keys
+	check(M.AutopilotFormatMapLabel("@ui_maplegend_QuestGiver") == "Quest Giver",
+		"expected 'Quest Giver', got " .. tostring(M.AutopilotFormatMapLabel("@ui_maplegend_QuestGiver")))
+	check(M.AutopilotFormatMapLabel("@ui_maplegend_blacksmithRadovan") == "Blacksmith Radovan",
+		"expected 'Blacksmith Radovan', got " .. tostring(M.AutopilotFormatMapLabel("@ui_maplegend_blacksmithRadovan")))
+
+	-- Hover a regular marker using KCD2's real 0-based event args with raw @ui_ key
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "@ui_maplegend_QuestGiver", [1] = 400, [2] = 300 }, 130725)
 	check(M.apMapUi.open == true, "map view must remain open on hover")
 	check(E.maps[M.apMapScreenMap] == true, "moonshine_ap_map must be enabled while Map is open")
-	local h1 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
-	check(string.find(h1, "[A / E] Walk to Blacksmith", 1, true) ~= nil, "hover HUD prompt missing, got: " .. tostring(h1))
+	check(E.hud.vars[M.apHudElem].barVisible == true and E.hud.vars[M.apHudElem].panelVisible == false,
+		"hover prompt must use mapBar, not floating panel")
+	local h1 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
+	check(string.find(h1, "[A / E]", 1, true) ~= nil and string.find(h1, "Walk to Quest Giver", 1, true) ~= nil
+		and string.find(h1, "@ui_", 1, true) == nil,
+		"hover barHtml prompt missing or raw key leaked, got: " .. tostring(h1))
 
 	-- LB (zoom) and N (help guide) must both pass through while Map is open
 	local lbTaken = M.AutopilotOnAction("map_pad_lb", "press")
@@ -380,11 +463,13 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	local taken = M.AutopilotOnAction("map_ui_walk", "press")
 	check(taken == true, "map_ui_walk must consume press")
 	check(M.apMapUi.pendingTarget ~= nil, "pendingTarget must be set")
-	check(M.apMapUi.pendingTarget.label == "Blacksmith", "label must strip HTML, got " .. tostring(M.apMapUi.pendingTarget.label))
+	check(M.apMapUi.pendingTarget.label == "Quest Giver", "label must be formatted, got " .. tostring(M.apMapUi.pendingTarget.label))
 	check(M.apMapUi.pendingTarget.pos.x == 140 and M.apMapUi.pendingTarget.pos.y == 160, "coords must match cursor")
 	check(M.AutopilotState().active == false, "must not start walking while Map is still open")
-	local h2 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
-	check(string.find(h2, "Walk armed: Blacksmith", 1, true) ~= nil, "armed HUD prompt missing, got: " .. tostring(h2))
+	check(E.hud.vars[M.apHudElem].barVisible == true and E.hud.vars[M.apHudElem].panelVisible == false,
+		"armed prompt must use mapBar, not floating panel")
+	local h2 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
+	check(string.find(h2, "Walk armed: Quest Giver", 1, true) ~= nil, "armed barHtml prompt missing, got: " .. tostring(h2))
 
 	-- Pressing A/E again on the same marker cancels the armed walk
 	M.AutopilotOnAction("map_ui_walk", "press")
@@ -398,11 +483,12 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	M.AutopilotOnMapEvent("OnHide", {}, 130725)
 	check(M.apMapUi.open == false, "Map must be marked closed")
 	check(E.maps[M.apMapScreenMap] == false, "moonshine_ap_map must disable on close")
-	check(E.hud.shown[M.apHudElem] == false, "HUD must hide immediately on Map close")
+	check(E.hud.shown[M.apHudElem] == false and E.hud.vars[M.apHudElem].panelVisible == false
+		and E.hud.vars[M.apHudElem].barVisible == false, "HUD, panel, and mapBar must hide immediately on Map close")
 	check(M.AutopilotState().active == false, "should wait for Apse fade-out before walking")
 
 	E.advance(700)
-	check(M.AutopilotState().active == true and M.AutopilotState().label == "Blacksmith",
+	check(M.AutopilotState().active == true and M.AutopilotState().label == "Quest Giver",
 		"autopilot must auto-start after Map closes (active=" .. tostring(M.AutopilotState().active) .. " label=" .. tostring(M.AutopilotState().label) .. ")")
 	M.AutopilotStop("test")
 end)

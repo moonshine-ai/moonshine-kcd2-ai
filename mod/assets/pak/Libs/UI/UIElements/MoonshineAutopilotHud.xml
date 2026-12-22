@@ -1,11 +1,13 @@
 <UIElements name="MoonshineAutopilotHud">
 
-  <!-- KCD2-styled bottom-right HUD prompt, active indicator, and shortlist picker
-       for on-foot Autopilot Travel (tools/gen_autopilot_gfx.py). Layer 23 sits above
-       3D world/fade and below dialogue captions without stealing input focus. -->
+  <!-- KCD2-styled bottom-right HUD prompt, active indicator, shortlist picker,
+       and centered Map bottom-bar slot for on-foot Autopilot Travel
+       (tools/gen_autopilot_gfx.py). Layer 26 sits above hud.gfx (layer 25,
+       which owns the Map bottom bar) and below modal/pause UI without stealing
+       input focus. -->
   <UIElement name="MoonshineAutopilotHud" mouseevents="0" keyevents="0" cursor="0" controller_input="0" force_no_unload="1">
 
-    <GFx file="MoonshineAutopilotHud.gfx" layer="23">
+    <GFx file="MoonshineAutopilotHud.gfx" layer="26">
       <Constraints>
         <Align mode="fullscreen" />
       </Constraints>
@@ -24,12 +26,17 @@
       <Variable name="bgScaleY" varname="panel.bg._yscale" />
       <Variable name="bgY" varname="panel.bg._y" />
       <Variable name="bodyY" varname="panel.body._y" />
+      <Variable name="barVisible" varname="mapBar._visible" />
+      <Variable name="barAlpha" varname="mapBar._alpha" />
+      <Variable name="barHtml" varname="mapBar.text.htmlText" />
+      <Variable name="locText" varname="panel.loc.text" />
     </variables>
 
     <MovieClips>
       <MovieClip name="panel" instancename="panel" />
       <MovieClip name="bg" instancename="panel.bg" />
       <MovieClip name="body" instancename="panel.body" />
+      <MovieClip name="mapBar" instancename="mapBar" />
     </MovieClips>
 
   </UIElement>

@@ -16,12 +16,9 @@ M.apCfgPaths = {
 }
 
 M.apPrivateLabels = {
-	"private",
 	"prohibited",
-	"personal",
-	"semipersonal",
-	"closedCastleArea",
 }
+M.apIndoorGraceSec = 5.5
 
 M.apConfig = {
 	enabled = true,
@@ -94,6 +91,8 @@ M.ap = {
 	lastHealth = nil,
 	lastPos = nil,
 	lastProgressAt = 0,
+	indoorsSince = nil,
+	trespassLogged = false,
 	onArrived = nil,
 	onStopped = nil,
 	onFailed = nil,
@@ -237,6 +236,7 @@ function M.AutopilotHudShow(html, bgScaleY, alpha)
 	pcall(function()
 		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
 		if UI.SetVariable ~= nil then
+			UI.SetVariable(M.apHudElem, 0, "barVisible", false)
 			UI.SetVariable(M.apHudElem, 0, "panelVisible", true)
 			UI.SetVariable(M.apHudElem, 0, "panelAlpha", alpha or 95)
 			UI.SetVariable(M.apHudElem, 0, "bgY", topY)
@@ -247,11 +247,28 @@ function M.AutopilotHudShow(html, bgScaleY, alpha)
 	end)
 end
 
+function M.AutopilotMapBarShow(html, alpha)
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	pcall(function()
+		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
+		if UI.SetVariable ~= nil then
+			UI.SetVariable(M.apHudElem, 0, "panelVisible", false)
+			UI.SetVariable(M.apHudElem, 0, "barVisible", true)
+			UI.SetVariable(M.apHudElem, 0, "barAlpha", alpha or 100)
+			UI.SetVariable(M.apHudElem, 0, "barHtml", html or "")
+		end
+	end)
+end
+
 function M.AutopilotHudHide()
 	local UI = rawget(_G, "UIAction")
 	if UI == nil then return end
 	pcall(function()
-		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "panelVisible", false) end
+		if UI.SetVariable ~= nil then
+			UI.SetVariable(M.apHudElem, 0, "panelVisible", false)
+			UI.SetVariable(M.apHudElem, 0, "barVisible", false)
+		end
 		if UI.HideElement ~= nil then UI.HideElement(M.apHudElem, 0) end
 	end)
 end
@@ -279,25 +296,31 @@ function M.AutopilotRenderHud()
 	end
 	if M.apMapUi and M.apMapUi.open then
 		if M.apMapUi.pendingTarget ~= nil then
-			local lbl = apTruncate(M.apMapUi.pendingTarget.label, 38)
-			local lines = {
-				string.format(
-					"<p align='left'><font face='DefaultFont' size='18' color='#9EE493'>Walk armed: %s</font></p>",
-					apEscapeHtml(lbl)
-				),
-				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close map to walk  ·  [A / E] Cancel</font></p>",
-			}
-			M.AutopilotHudShow(table.concat(lines, ""), 76, 98)
+			local lbl = apTruncate(M.apMapUi.pendingTarget.label, 30)
+			local html = string.format(
+				"<p align='center'><font face='DefaultFont' size='18' color='#9EE493'>Walk armed: %s</font>"
+				.. "<font face='DefaultFont' size='17' color='#D8D0C0'>   ·   [B / Esc] Close to walk   ·   [A / E] Cancel</font></p>",
+				apEscapeHtml(lbl)
+			)
+			M.AutopilotMapBarShow(html, 100)
 			return
 		end
-		if M.apMapUi.hoveredText ~= nil and M.apMapUi.hoveredText ~= "" and M.apMapUi.hoveredFastTravel == nil then
-			local msg = "[A / E] Walk to " .. apTruncate(M.apMapUi.hoveredText, 36)
-			local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
-				.. apEscapeHtml(msg) .. "</font></p>"
-			M.AutopilotHudShow(html, 44, 94)
+		if M.apMapUi.hoveredFastTravel ~= nil then
+			M.AutopilotHudHide()
 			return
 		end
-		M.AutopilotHudHide()
+		if M.apMapUi.hoveredText ~= nil and M.apMapUi.hoveredText ~= "" then
+			local lbl = apTruncate(M.apMapUi.hoveredText, 38)
+			local html = string.format(
+				"<p align='center'><font face='DefaultFont' size='18' color='#FFECA5'>[A / E]</font>"
+				.. "<font face='DefaultFont' size='18' color='#EFECE6'> Walk to %s</font></p>",
+				apEscapeHtml(lbl)
+			)
+			M.AutopilotMapBarShow(html, 100)
+			return
+		end
+		local idleHtml = "<p align='center'><font face='DefaultFont' size='16' color='#BDB4A2'>Hover marker  ·  [A / E] Walk</font></p>"
+		M.AutopilotMapBarShow(idleHtml, 95)
 		return
 	end
 	if M.apPicker.open then
@@ -688,6 +711,42 @@ local function apStripHtml(s)
 	return t
 end
 
+function M.AutopilotFormatMapLabel(raw)
+	local clean = apStripHtml(raw)
+	if clean == "" then return "" end
+	if string.sub(clean, 1, 1) == "@" then
+		local UI = rawget(_G, "UIAction")
+		if UI ~= nil and UI.SetVariable ~= nil and UI.GetVariable ~= nil then
+			local tr = nil
+			pcall(function()
+				UI.SetVariable(M.apHudElem, 0, "locText", clean)
+				tr = UI.GetVariable(M.apHudElem, 0, "locText")
+			end)
+			if type(tr) == "string" and tr ~= "" and string.sub(tr, 1, 1) ~= "@" and tr ~= clean then
+				local localized = apStripHtml(tr)
+				if localized ~= "" then return localized end
+			end
+		end
+		local s = string.sub(clean, 2)
+		local lower = string.lower(s)
+		for _, pref in ipairs({ "ui_maplegend_", "ui_map_", "ui_poi_", "ui_" }) do
+			if string.sub(lower, 1, #pref) == pref then
+				s = string.sub(s, #pref + 1)
+				break
+			end
+		end
+		s = string.gsub(s, "_", " ")
+		s = string.gsub(s, "(%l)(%u)", "%1 %2")
+		s = string.gsub(s, "  +", " ")
+		s = string.match(s, "^%s*(.-)%s*$") or ""
+		s = string.gsub(s, "(%a)([%w']*)", function(first, rest)
+			return string.upper(first) .. rest
+		end)
+		if s ~= "" then return s end
+	end
+	return clean
+end
+
 function M.AutopilotReadMapCursor()
 	if UIAction == nil or UIAction.CallFunction == nil then return nil, nil end
 	local order = {}
@@ -874,7 +933,7 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			if onArea ~= nil then M.apMapUi.cursorOnMap = (onArea == true or onArea == 1 or onArea == "true") end
 		elseif ev == "OnShowTooltipPos" and type(args) == "table" then
 			local rawTxt = (args.Text ~= nil) and args.Text or ((args[0] ~= nil) and args[0] or args[1])
-			local clean = apStripHtml(rawTxt)
+			local clean = M.AutopilotFormatMapLabel(rawTxt)
 			if clean ~= "" then M.apMapUi.hoveredText = clean end
 			M.AutopilotRenderHud()
 		elseif ev == "OnHideTooltip" then
@@ -882,7 +941,7 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			M.AutopilotRenderHud()
 		elseif ev == "OnHighlightFastTravelPoint" and type(args) == "table" then
 			local ftRaw = (args.Text ~= nil) and args.Text or ((args[1] ~= nil) and args[1] or ((args.Id ~= nil) and args.Id or args[0]))
-			local ftTxt = apStripHtml(ftRaw)
+			local ftTxt = M.AutopilotFormatMapLabel(ftRaw)
 			if ftTxt ~= "" then M.apMapUi.hoveredFastTravel = ftTxt end
 			M.AutopilotRenderHud()
 		elseif ev == "OnUnhighlightFastTravelPoint" then
@@ -1217,6 +1276,22 @@ function M.AutopilotGuideStep(entity, data)
 		data.mn_followActive = false
 		return false
 	end
+	local pTresp = data.mn_playerTrespass
+	local gTresp = data.mn_guideTrespass
+	local pBlk = apBool(data.mn_playerTrespassBlocked)
+	local gBlk = apBool(data.mn_guideTrespassBlocked)
+	if not ap.trespassLogged then
+		ap.trespassLogged = true
+		apLog(string.format("BRIDGE autopilot trespass_init player=%s(blk=%s) guide=%s(blk=%s)",
+			tostring(pTresp), tostring(pBlk), tostring(gTresp), tostring(gBlk)))
+	end
+	if not ap.allowPrivate and (pBlk or gBlk) then
+		data.mn_followActive = false
+		apLog(string.format("BRIDGE autopilot trespass_block player=%s(blk=%s) guide=%s(blk=%s) followed=%s",
+			tostring(pTresp), tostring(pBlk), tostring(gTresp), tostring(gBlk), tostring(ap.followedOnce)))
+		M.AutopilotStop(ap.followedOnce and "threshold" or "private")
+		return false
+	end
 	apHideGuide(entity)
 	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
 	if me == nil or me.GetWorldPos == nil then
@@ -1259,6 +1334,7 @@ end
 function M.AutopilotStop(reason)
 	local ap = M.ap
 	local wasActive = ap.active
+	local wasFollowed = ap.followedOnce
 	reason = tostring(reason or "stopped")
 	local onArrived, onStopped, onFailed = ap.onArrived, ap.onStopped, ap.onFailed
 	local label = ap.label
@@ -1267,6 +1343,8 @@ function M.AutopilotStop(reason)
 	ap.gen = ap.gen + 1
 	ap.followedOnce = false
 	ap.guideArrived = false
+	ap.indoorsSince = nil
+	ap.trespassLogged = false
 	M.AutopilotRemoveGuides()
 	M.AutopilotEnableMap(M.apActiveMap, false)
 
@@ -1278,7 +1356,11 @@ function M.AutopilotStop(reason)
 		else
 			if reason == "danger" or reason == "combat" or reason == "hostile" or reason == "damage" then
 				apBanner("@ui_mn_ap_danger")
-			elseif reason == "private" or reason == "indoors" or reason == "threshold" then
+			elseif reason == "indoors" then
+				apBanner("@ui_mn_ap_indoors")
+			elseif reason == "private" and not wasFollowed then
+				apBanner("@ui_mn_ap_private")
+			elseif reason == "private" or reason == "threshold" then
 				apBanner("@ui_mn_ap_blocked")
 			end
 			if (reason == "move_failed" or reason == "stuck") and type(onFailed) == "function" then
@@ -1307,12 +1389,18 @@ function M.AutopilotStartWatchdog(gen)
 		local danger, whyDanger = M.AutopilotIsInDanger(me)
 		if danger then M.AutopilotStop(whyDanger or "danger"); return end
 
+		local now = apNow()
 		local pp = me:GetWorldPos()
 		local cliff, whyCliff = M.AutopilotCliffAhead(me, pp)
 		if cliff then M.AutopilotStop(whyCliff or "cliff"); return end
 
 		if not ap.allowIndoors and M.AutopilotIsIndoors(pp) then
-			M.AutopilotStop("indoors"); return
+			if ap.indoorsSince == nil then ap.indoorsSince = now end
+			if (now - ap.indoorsSince) >= (M.apIndoorGraceSec or 5.5) then
+				M.AutopilotStop("indoors"); return
+			end
+		else
+			ap.indoorsSince = nil
 		end
 		if not ap.allowPrivate and M.AutopilotIsPrivate(pp) then
 			M.AutopilotStop("private"); return
@@ -1338,30 +1426,35 @@ function M.AutopilotStartWatchdog(gen)
 		if ap.guideArrived and apDist2d(pp, gp) <= 4.8 then
 			M.AutopilotStop("arrived"); return
 		end
-		if not ap.allowIndoors and M.AutopilotIsIndoors(gp) then
-			M.AutopilotStop("threshold"); return
-		end
 		if not ap.allowPrivate and M.AutopilotIsPrivate(gp) then
 			M.AutopilotStop("threshold"); return
 		end
 
-		-- Lookahead 1.8m ahead of Henry for private/indoor boundary before crossing
-		if (not ap.allowIndoors or not ap.allowPrivate) and me.GetDirectionVector ~= nil then
+		local checkDoorway = (not ap.allowIndoors)
+			and ap.targetPos ~= nil
+			and M.AutopilotIsIndoors(ap.targetPos)
+			and apDist2d(pp, ap.targetPos) <= 12.0
+		if checkDoorway and M.AutopilotIsIndoors(gp) then
+			M.AutopilotStop("indoors"); return
+		end
+
+		-- Lookahead 1.8m ahead of Henry for private boundary (or indoor target doorway) before crossing
+		if (not ap.allowPrivate or checkDoorway) and me.GetDirectionVector ~= nil then
 			local dir = nil
 			pcall(function() dir = me:GetDirectionVector() end)
 			if dir ~= nil then
 				local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
 				if fl > 1e-4 then
 					local ahead = { x = pp.x + (dir.x / fl) * 1.8, y = pp.y + (dir.y / fl) * 1.8, z = pp.z }
-					if (not ap.allowIndoors and M.AutopilotIsIndoors(ahead))
-						or (not ap.allowPrivate and M.AutopilotIsPrivate(ahead)) then
+					if not ap.allowPrivate and M.AutopilotIsPrivate(ahead) then
 						M.AutopilotStop("threshold"); return
+					end
+					if checkDoorway and M.AutopilotIsIndoors(ahead) then
+						M.AutopilotStop("indoors"); return
 					end
 				end
 			end
 		end
-
-		local now = apNow()
 		-- Check follow engagement / manual takeover
 		local isFol = false
 		pcall(function()
@@ -1537,6 +1630,8 @@ function M.AutopilotGo(target, opts)
 	ap.allowPrivate = allowPrivate
 	ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
 	ap.lastProgressAt = ap.startedAt
+	ap.indoorsSince = nil
+	ap.trespassLogged = false
 	ap.lastHealth = nil
 	pcall(function() if me.soul ~= nil and me.soul.GetState ~= nil then ap.lastHealth = tonumber(me.soul:GetState("health")) end end)
 	ap.onArrived = opts.onArrived
@@ -1911,6 +2006,8 @@ function M.AutopilotCleanup()
 	M.ap.active = false
 	M.ap.gen = M.ap.gen + 1
 	M.ap.guideArrived = false
+	M.ap.indoorsSince = nil
+	M.ap.trespassLogged = false
 	M.apWatcherGen = M.apWatcherGen + 1
 	M.apVoiceListening = false
 	M.apTrigDown = false
