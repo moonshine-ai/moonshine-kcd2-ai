@@ -362,9 +362,9 @@ std::string voiced_sequences(const std::string& xml, const std::string& npc, con
     return out;
 }
 
-// Compact variant of voice_script for baked QA lines: omits verbatim English text from the
-// XML ExitScript (VoiceScripted resolves localized text at runtime when needed) and prefixes
-// Moonshine.VoiceSeq(slot) so all voiced bodies for one NPC share a single qa_v_<idx> Decision.
+// Compact variant of voice_script for baked QA lines: passes verbatim lua_single(words)
+// (KCD2 Lua has no localization string lookup API) and prefixes Moonshine.VoiceSeq(slot)
+// so all voiced bodies for one NPC share a single qa_v_<idx> Decision.
 std::string voice_script_compact(const std::string& body, const std::string& npc, const std::string& soul, int slot) {
     std::string script;
     std::size_t at = 0;
@@ -413,7 +413,7 @@ std::string voice_script_compact(const std::string& body, const std::string& npc
                         if (script.empty()) script = "Moonshine.VoiceSeq(" + std::to_string(slot) + ")";
                         const std::string soul_arg = (role == "HENRY" || soul.empty()) ? "nil" : lua_single(soul);
                         const std::string key_arg = str_name.empty() ? "nil" : lua_single(str_name);
-                        script += "; Moonshine.VoiceScripted(" + key_arg + ",'" + who + "',nil," + soul_arg + ")";
+                        script += "; Moonshine.VoiceScripted(" + key_arg + ",'" + who + "'," + lua_single(words) + "," + soul_arg + ")";
                     }
                 }
             }
@@ -11822,7 +11822,8 @@ std::string emit_dialogue(const std::string& modid,
     s += "\t\t</FaderDialog>\r\n";
     s += "\t</Skald>\r\n";
     s += "</Database>\r\n";
-    s = voiced_dialogue(s, "npc", "");
+    // QA NPC sequences are already wrapped once per NPC by voiced_sequences_grouped above;
+    // the Tier 2 face/menu beats have no spoken <Text> responses.
     // Strip leading tab indentation per line to shrink Skald XML parsing overhead.
     std::string compact;
     compact.reserve(s.size());
@@ -23323,14 +23324,17 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal env = (nxt.key ~= nil) and " + g + ".bakedVoiceEnv[nxt.key] or nil\n";
     s += "\tlocal rate = " + g + ".speakRate or 14\n";
     s += "\tlocal durSec = (exactDur ~= nil and exactDur > 0.3) and exactDur or math.max(1.8, #nxt.text / rate + 0.5)\n";
-    s += "\tpcall(" + g + ".Caption, false)\n";
-    s += "\tpcall(" + g + ".TalkLine, nxt.who, nxt.text)\n";
-    s += "\tif exactDur ~= nil and exactDur > 0.3 and " + g + ".pages ~= nil and #" + g + ".pages > 1 and " + g + ".pageDur ~= nil and #" + g + ".pageDur == #" + g + ".pages then\n";
-    s += "\t\tlocal tot = 0\n";
-    s += "\t\tfor i = 1, #" + g + ".pageDur do tot = tot + (" + g + ".pageDur[i] or 0) end\n";
-    s += "\t\tif tot > 0 then\n";
-    s += "\t\t\tlocal scale = exactDur / tot\n";
-    s += "\t\t\tfor i = 1, #" + g + ".pageDur do " + g + ".pageDur[i] = math.max(0.8, (" + g + ".pageDur[i] or 0) * scale) end\n";
+    s += "\tlocal hasText = type(nxt.text) == \"string\" and string.match(nxt.text, \"%S\") ~= nil\n";
+    s += "\tif hasText then\n";
+    s += "\t\tpcall(" + g + ".Caption, false)\n";
+    s += "\t\tpcall(" + g + ".TalkLine, nxt.who, nxt.text)\n";
+    s += "\t\tif exactDur ~= nil and exactDur > 0.3 and " + g + ".pages ~= nil and #" + g + ".pages > 1 and " + g + ".pageDur ~= nil and #" + g + ".pageDur == #" + g + ".pages then\n";
+    s += "\t\t\tlocal tot = 0\n";
+    s += "\t\t\tfor i = 1, #" + g + ".pageDur do tot = tot + (" + g + ".pageDur[i] or 0) end\n";
+    s += "\t\t\tif tot > 0 then\n";
+    s += "\t\t\t\tlocal scale = exactDur / tot\n";
+    s += "\t\t\t\tfor i = 1, #" + g + ".pageDur do " + g + ".pageDur[i] = math.max(0.8, (" + g + ".pageDur[i] or 0) * scale) end\n";
+    s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\tend\n";
     s += "\tpcall(" + g + ".BakedLipStart, nxt.who, durSec + 0.25, env, nxt.key)\n";
@@ -23356,7 +23360,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".bakedTalkIn = false\n";
     s += "\tend\n";
     s += "\t" + g + ".bakedLineAt = now\n";
-    s += "\tpcall(" + g + ".TalkCaption, true)\n";
+    s += "\tif string.match(text, \"%S\") ~= nil then\n";
+    s += "\t\tpcall(" + g + ".TalkCaption, true)\n";
+    s += "\tend\n";
     s += "\t" + g + ".bakedLineQueue[#" + g + ".bakedLineQueue + 1] = { who = who, text = text, soul = soul, key = key }\n";
     s += "\tif not " + g + ".bakedShowing then\n";
     s += "\t\tpcall(" + g + ".BakedCaptionWatch)\n";

@@ -9111,4 +9111,63 @@ case("Couple dancing: @dance directive, male retargeted fragment selection, and 
     local _ = patron
 end)
 
+case("VoiceScripted baked captions appear immediately in sync with speech and blank fallback never hides native subtitles", function(E, M, check)
+    E.arrive()
+    E.dialog.open = true
+    local npc = E.soul("kkut_extras_woman_7")
+    M.soulNames["kkut_extras_woman_7"] = "Emma White"
+    M.bakedVoiceLoaded = true
+
+    local henryKey = "test_ask_about_sync"
+    local emmaKey = "test_woman_7_about_sync"
+    local henryText = "Tell me about yourself."
+    local emmaText = "I spin and card wool for the merchants here in Kuttenberg. It is hard work, picking the burrs out of the fleece and making the threads smooth, and the merchants pay us the same few pennies even though wool costs more now. My brother Fritz used to help me, but he went off to Prague to find a soldier's wage. Now I make my own way. I do good work, mind you, the best in the alley, so long as I have a good comb in my hands. I keep my head down and mind the yarn."
+
+    M.bakedVoice[henryKey] = true
+    M.bakedVoiceDur[henryKey] = 2.00
+    M.bakedVoice[emmaKey] = true
+    M.bakedVoiceDur[emmaKey] = 32.42
+
+    -- Same-frame Henry + NPC pair displays Henry immediately (not blank whitespace).
+    M.VoiceScripted(henryKey, "henry", henryText, nil)
+    M.VoiceScripted(emmaKey, "female", emmaText, "kkut_extras_woman_7")
+    check(M.talkCaption == true, "TalkCaption activated for non-empty baked speech")
+    local cap1 = captionShows(E)
+    check(cap1 ~= nil and cap1[1] == henryText, "Henry caption shown immediately instead of blank fallback: got " .. tostring(cap1 and cap1[1]))
+
+    -- After Henry's audio + 0.35s gap, advances straight to Emma's page 1 of 2.
+    E.advance(2450)
+    check(M.pages ~= nil and #M.pages == 2, "Emma long line split into 2 pages")
+    check(M.page == 1, "Emma starts on page 1 immediately after Henry finishes")
+    local cap2 = captionShows(E)
+    check(cap2 ~= nil and cap2[1] == M.pages[1], "Emma page 1 text matches MoonshineCaption")
+
+    -- Mid-speech, advances to page 2 of 2 before Emma's 32.42s audio ends.
+    local p1WaitMs = math.floor(((M.pageDur and M.pageDur[1]) or 16) * 1000) + 500
+    E.advance(p1WaitMs)
+    check(M.page == 2, "Emma advances to page 2 mid-speech")
+    local cap3 = captionShows(E)
+    check(cap3 ~= nil and cap3[1] == M.pages[2], "Emma page 2 text matches MoonshineCaption")
+
+    -- End dialogue cleanly so state resets.
+    E.dialog.open = false
+    E.advance(3000)
+    check(M.talkCaption == false, "TalkCaption torn down after dialogue ended")
+
+    -- Blank/nil fallback text on a baked key must NOT hide native subtitles or show a blank caption.
+    local blankKey = "test_blank_baked_key"
+    M.bakedVoice[blankKey] = true
+    M.bakedVoiceDur[blankKey] = 5.0
+    E.dialog.open = true
+    M.wrote = nil
+    E.hud.vars.MoonshineCaption = {}
+    M.VoiceScripted(blankKey, "female", nil, "kkut_extras_woman_7")
+    check(M.talkCaption == false, "blank fallback does not take over TalkCaption or hide native subtitles")
+    check(E.hud.vars.MoonshineCaption.html == nil, "blank fallback does not write whitespace into MoonshineCaption")
+
+    E.dialog.open = false
+    E.advance(3000)
+    local _ = npc
+end)
+
 return { cases = cases, order = order }
