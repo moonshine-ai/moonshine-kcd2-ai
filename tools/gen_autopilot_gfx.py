@@ -55,6 +55,23 @@ def matrix(tx=0, ty=0):
     return b.bytes()
 
 
+def matrix_scale(sx, sy, tx=0, ty=0):
+    b = Bits()
+    b.ub(1, 1)
+    sx_fx = int(round(sx * 65536))
+    sy_fx = int(round(sy * 65536))
+    ns = nbits_signed(sx_fx, sy_fx)
+    b.ub(5, ns); b.sb(ns, sx_fx); b.sb(ns, sy_fx)
+    b.ub(1, 0)
+    nt = nbits_signed(tx, ty)
+    b.ub(5, nt); b.sb(nt, tx); b.sb(nt, ty)
+    return b.bytes()
+
+
+def define_external_image2(cid, export_name, filename, w=64, h=64):
+    raise NotImplementedError("unused; CWS loads DDS icons via MovieClipLoader.loadClip")
+
+
 def tag(code, body):
     if len(body) < 0x3f: return u16((code << 6) | len(body)) + body
     return u16((code << 6) | 0x3f) + u32(len(body)) + body
@@ -113,6 +130,14 @@ def place(cid, depth, name=None, tx=0, ty=0):
     return tag(26, body)
 
 
+def place_scaled(cid, depth, name=None, tx=0, ty=0, sx=1.0, sy=1.0):
+    flags = 0x02 | 0x04
+    if name: flags |= 0x20
+    body = u8(flags) + u16(depth) + u16(cid) + matrix_scale(sx, sy, tx, ty)
+    if name: body += cstr(name)
+    return tag(26, body)
+
+
 def place3_shadow(cid, depth, name, tx, ty):
     flags, flags2 = 0x02 | 0x04 | 0x20, 0x01
     body = u8(flags) + u8(flags2) + u16(depth) + u16(cid) + matrix(tx, ty) + cstr(name)
@@ -132,6 +157,26 @@ def push_str(s): b = cstr(s); return u8(0x96) + u16(len(b) + 1) + u8(0) + b
 def push_int(v): return u8(0x96) + u16(5) + u8(7) + s32(v)
 GET_VARIABLE, GET_MEMBER, SET_MEMBER = u8(0x1C), u8(0x4E), u8(0x4F)
 ADD, DIVIDE, MULTIPLY, CALL_FUNCTION, POP = u8(0x0A), u8(0x0D), u8(0x0C), u8(0x3D), u8(0x17)
+NEW_OBJECT, CALL_METHOD = u8(0x40), u8(0x52)
+
+
+def get_path(parts):
+    code = push_str(parts[0]) + GET_VARIABLE
+    for p in parts[1:]:
+        code += push_str(p) + GET_MEMBER
+    return code
+
+
+def load_icon(icon_name, url):
+    # AS2 CALL_METHOD stack: argN, ..., arg1, numArgs, object, methodName
+    return (
+        get_path(['mapBar', 'group', icon_name, 'holder', 'img'])
+        + push_str(url)
+        + push_int(2)
+        + push_int(0) + push_str('MovieClipLoader') + NEW_OBJECT
+        + push_str('loadClip')
+        + CALL_METHOD + POP
+    )
 
 
 def set_member(obj, member, value_code):
@@ -163,13 +208,21 @@ def do_action_frame():
         + set_member('mapBar', '_xscale', scale_expr)
         + set_member('mapBar', '_yscale', scale_expr)
     )
-    init_hide = set_member('mapBar', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
+    init_hide = (
+        set_member('mapBar', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
+        + set_member('mapBar', '_alpha', push_int(0))
+    )
+    icons_load = (
+        load_icon('iconKb', 'img://Libs/UI/Textures/buttons/key.dds')
+        + load_icon('iconXbox', 'img://Libs/UI/Textures/buttons/xi_a.dds')
+        + load_icon('iconPs', 'img://Libs/UI/Textures/buttons/pad_cross.dds')
+    )
     fn = define_function('cry_onResize', ['w', 'h', 'sw', 'sh'], resize_body)
     call = (push_str('Stage') + GET_VARIABLE + push_str('height') + GET_MEMBER
             + push_str('Stage') + GET_VARIABLE + push_str('width') + GET_MEMBER
             + push_int(0) + push_int(0) + push_int(4)
             + push_str('cry_onResize') + CALL_FUNCTION + POP)
-    return tag(12, stage + init_hide + fn + call + u8(0))
+    return tag(12, stage + init_hide + icons_load + fn + call + u8(0))
 
 
 def build():
@@ -204,10 +257,33 @@ def build():
             place(7, 3, 'loc', -10000 * 20, -10000 * 20),
         ]),
 
-        # 8, 9: Centered Map bottom-bar HTML text field (920px wide, aligned to native bottom-bar text)
-        define_edit_text_html(8, -460 * 20, 460 * 20, -28 * 20, 8 * 20, 1, 18 * 20, (239, 236, 230, 250), align=2, leading=0),
+        # 8, 9, 13..21: Map bottom-bar hint matching native "Remove checkpoint" / "Center player"
+        # (DefaultFont 21px #FFFFFF, 24x24px native DDS button icons loaded via MovieClipLoader.loadClip)
+        import_font('gfxfontlib.gfx', 13, 'DefaultFontBold'),
+        sprite(14, []),
+        sprite(15, [
+            place(14, 1, 'img', 0, 0),
+        ]),
+        define_edit_text(17, 0, 29 * 20, -10 * 20, 12 * 20, 13, 15 * 20, (0, 0, 0, 255), text='E', align=2, leading=0),
+        sprite(18, [
+            place_scaled(15, 1, 'holder', 0, -290, 0.455, 0.455),
+            place(17, 2, 'keyLabel', 0, 0),
+        ]),
+        sprite(19, [
+            place_scaled(15, 1, 'holder', 0, -290, 0.455, 0.455),
+        ]),
+        sprite(20, [
+            place_scaled(15, 1, 'holder', 0, -290, 0.455, 0.455),
+        ]),
+        define_edit_text_html(8, 0, 480 * 20, -32 * 20, 6 * 20, 1, 20 * 20, (255, 255, 255, 255), align=0, leading=0),
+        sprite(21, [
+            place(18, 1, 'iconKb', 0, -17 * 20),
+            place(19, 2, 'iconXbox', 0, -17 * 20),
+            place(20, 3, 'iconPs', 0, -17 * 20),
+            place3_shadow(8, 4, 'text', 38 * 20, 5 * 20),
+        ]),
         sprite(9, [
-            place3_shadow(8, 1, 'text', 0, 0),
+            place(21, 1, 'group', -64 * 20, 0),
         ]),
 
         place(6, 1, 'panel', 1920 * 20, 1080 * 20),

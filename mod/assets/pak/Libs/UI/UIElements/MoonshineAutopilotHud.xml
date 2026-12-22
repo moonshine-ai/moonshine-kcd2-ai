@@ -28,7 +28,11 @@
       <Variable name="bodyY" varname="panel.body._y" />
       <Variable name="barVisible" varname="mapBar._visible" />
       <Variable name="barAlpha" varname="mapBar._alpha" />
-      <Variable name="barHtml" varname="mapBar.text.htmlText" />
+      <Variable name="barHtml" varname="mapBar.group.text.htmlText" />
+      <Variable name="barGroupX" varname="mapBar.group._x" />
+      <Variable name="barIconKb" varname="mapBar.group.iconKb._visible" />
+      <Variable name="barIconXbox" varname="mapBar.group.iconXbox._visible" />
+      <Variable name="barIconPs" varname="mapBar.group.iconPs._visible" />
       <Variable name="locText" varname="panel.loc.text" />
     </variables>
 

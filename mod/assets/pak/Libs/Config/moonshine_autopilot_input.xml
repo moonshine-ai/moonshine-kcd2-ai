@@ -41,9 +41,58 @@
 		<action name="map_pick_close" onPress="1" keyboard="backspace" />
 		<action name="map_pick_hold_release" onRelease="1" keyboard="n" xboxpad="xi_shoulderl" pspad="pad_l1" />
 	</actionmap>
+	<actionmap name="moonshine_ap_dev" priority="cheats" exclusivity="0">
+		<action name="ap_dev_kb" onPress="1" keyboard="w" />
+		<action name="ap_dev_kb" onPress="1" keyboard="a" />
+		<action name="ap_dev_kb" onPress="1" keyboard="s" />
+		<action name="ap_dev_kb" onPress="1" keyboard="d" />
+		<action name="ap_dev_kb" onPress="1" keyboard="e" />
+		<action name="ap_dev_kb" onPress="1" keyboard="f" />
+		<action name="ap_dev_kb" onPress="1" keyboard="m" />
+		<action name="ap_dev_kb" onPress="1" keyboard="escape" />
+		<action name="ap_dev_kb" onPress="1" keyboard="enter" />
+		<action name="ap_dev_kb" onPress="1" keyboard="mouse1" />
+		<action name="ap_dev_kb" onPress="1" keyboard="mouse2" />
+		<action name="ap_dev_kb" retriggerable="1" keyboard="maxis_x" />
+		<action name="ap_dev_kb" retriggerable="1" keyboard="maxis_y" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_a" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_b" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_x" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_y" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_shoulderl" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_shoulderr" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_dpad_up" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_dpad_down" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_dpad_left" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_dpad_right" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_back" />
+		<action name="ap_dev_xbox" onPress="1" xboxpad="xi_start" />
+		<action name="ap_dev_xbox" retriggerable="1" xboxpad="xi_thumblx" />
+		<action name="ap_dev_xbox" retriggerable="1" xboxpad="xi_thumbly" />
+		<action name="ap_dev_xbox" retriggerable="1" xboxpad="xi_thumbrx" />
+		<action name="ap_dev_xbox" retriggerable="1" xboxpad="xi_thumbry" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_cross" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_circle" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_square" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_triangle" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_l1" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_r1" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_up" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_down" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_left" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_right" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_touch" />
+		<action name="ap_dev_ps" onPress="1" pspad="pad_start" />
+		<action name="ap_dev_ps" retriggerable="1" pspad="pad_sticklx" />
+		<action name="ap_dev_ps" retriggerable="1" pspad="pad_stickly" />
+		<action name="ap_dev_ps" retriggerable="1" pspad="pad_stickrx" />
+		<action name="ap_dev_ps" retriggerable="1" pspad="pad_stickry" />
+	</actionmap>
 	<actionmap name="moonshine_ap_map" priority="cheats_haste" exclusivity="0">
-		<action name="map_ui_walk" onPress="1" keyboard="e" xboxpad="xi_a" pspad="pad_cross" />
-		<action name="map_ui_walk" onPress="1" keyboard="enter" />
+		<action name="map_ui_walk_kb" onPress="1" keyboard="e" />
+		<action name="map_ui_walk_kb" onPress="1" keyboard="enter" />
+		<action name="map_ui_walk_xbox" onPress="1" xboxpad="xi_a" />
+		<action name="map_ui_walk_ps" onPress="1" pspad="pad_cross" />
 		<action name="map_ui_close" onPress="1" keyboard="escape" xboxpad="xi_b" pspad="pad_circle" />
 		<action name="map_ui_close" onPress="1" keyboard="m" />
 	</actionmap>

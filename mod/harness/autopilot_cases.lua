@@ -412,26 +412,47 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	-- Simulate real wl1 ApseMap lifecycle: OnShow(130725), OnUpdatingChanged true->false, dummy instance 0 teardown
 	M.AutopilotOnMapEvent("OnShow", {}, 130725)
 	check(M.apMapUi.open == true and M.apMapUi.instanceId == 130725, "OnShow must open map and capture live instanceId")
+	check(E.hud.vars[M.apHudElem].barAlpha == 0, "mapBar must start faded out (alpha=0) on OnShow")
+	E.advance(500)
+	check(E.hud.vars[M.apHudElem].barAlpha == 100, "mapBar must fade in to alpha=100 after ~500ms (got " .. tostring(E.hud.vars[M.apHudElem].barAlpha) .. ")")
+
 	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = true }, 130725)
 	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
 	check(M.apMapUi.open == true, "OnUpdatingChanged false must NOT close the Map")
 	M.AutopilotOnMapEvent("OnUnload", {}, 0)
 	check(M.apMapUi.open == true, "dummy instance 0 OnUnload must NOT close live Map instance 130725")
 
-	-- With no hovered marker, bottom bar shows subtle idle hint (panel stays hidden) and A/E passes through
-	local idleBar = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
-	check(E.hud.shown[M.apHudElem] == true and E.hud.vars[M.apHudElem].barVisible == true
-		and E.hud.vars[M.apHudElem].panelVisible == false,
-		"Map open must render idle hint in mapBar with panel hidden")
-	check(string.find(idleBar, "Hover marker", 1, true) ~= nil, "idle bar hint missing, got: " .. tostring(idleBar))
-	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must return false when not hovering a marker")
+	-- Default device is keyboard E; exact unset copy is "Walk here" in native 21px white DefaultFont
+	local v = E.hud.vars[M.apHudElem]
+	check(E.hud.shown[M.apHudElem] == true and v.barVisible == true and v.panelVisible == false,
+		"Map open must render unset hint in mapBar with panel hidden")
+	check(string.find(v.barHtml or "", "Walk here", 1, true) ~= nil and string.find(v.barHtml or "", "size='20'", 1, true) ~= nil
+		and string.find(v.barHtml or "", "color='#FFFFFF'", 1, true) ~= nil,
+		"unset barHtml must be 20px #FFFFFF 'Walk here', got: " .. tostring(v.barHtml))
+	check(v.barIconKb == true and v.barIconXbox == false and v.barIconPs == false,
+		"default device icon must be keyboard E")
+
+	-- Input device icon switching (passive tracking always returns false)
+	check(M.AutopilotOnAction("ap_dev_xbox", "press") == false, "ap_dev_xbox must pass through")
+	check(v.barIconXbox == true and v.barIconKb == false and v.barIconPs == false, "must switch icon to Xbox A")
+	check(M.AutopilotOnAction("ap_dev_ps", "press") == false, "ap_dev_ps must pass through")
+	check(v.barIconPs == true and v.barIconKb == false and v.barIconXbox == false, "must switch icon to PS Cross")
+	check(M.AutopilotOnAction("ap_dev_kb", "press") == false, "ap_dev_kb must pass through")
+	check(v.barIconKb == true and v.barIconXbox == false and v.barIconPs == false, "must switch icon back to keyboard E")
+
+	-- Cursor off active map canvas (Legend/Quests panel) hides bar and passes A/E through
+	M.AutopilotOnMapEvent("OnCursorOnActiveAreaChanged", { [0] = false }, 130725)
+	check(E.hud.shown[M.apHudElem] ~= true and v.barVisible == false, "HUD and mapBar must hide when cursor leaves active map canvas")
+	check(M.AutopilotOnAction("map_ui_walk_kb", "press") == false, "map_ui_walk_kb must pass through outside active map canvas")
+	M.AutopilotOnMapEvent("OnCursorOnActiveAreaChanged", { [0] = true }, 130725)
+	check(v.barVisible == true, "mapBar must reappear when cursor returns to active map canvas")
 
 	-- Fast travel hover preserves vanilla Fast Travel (HUD hidden, A/E passes through)
 	M.AutopilotOnMapEvent("OnHighlightFastTravelPoint", { [0] = "ft_1", [1] = "Kuttenberg West" }, 130725)
 	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "Kuttenberg West", [1] = 400, [2] = 300 }, 130725)
-	check(E.hud.shown[M.apHudElem] ~= true and E.hud.vars[M.apHudElem].barVisible == false,
+	check(E.hud.shown[M.apHudElem] ~= true and v.barVisible == false,
 		"HUD and mapBar must stay hidden on Fast Travel icon hover")
-	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must pass through on Fast Travel icon")
+	check(M.AutopilotOnAction("map_ui_walk_kb", "press") == false, "map_ui_walk_kb must pass through on Fast Travel icon")
 	M.AutopilotOnMapEvent("OnUnhighlightFastTravelPoint", {}, 130725)
 	M.AutopilotOnMapEvent("OnHideTooltip", {}, 130725)
 
@@ -441,16 +462,43 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	check(M.AutopilotFormatMapLabel("@ui_maplegend_blacksmithRadovan") == "Blacksmith Radovan",
 		"expected 'Blacksmith Radovan', got " .. tostring(M.AutopilotFormatMapLabel("@ui_maplegend_blacksmithRadovan")))
 
+	-- Any-spot destination: press E on EMPTY open map terrain (hoveredText == nil) places SetCheckpoint pin
+	E.hud.calls = {}
+	E.hud.args = {}
+	local emptyTaken = M.AutopilotOnAction("map_ui_walk_kb", "press")
+	check(emptyTaken == true, "map_ui_walk_kb must consume press on any empty spot on the active map canvas")
+	check(M.apMapUi.pendingTarget ~= nil and M.apMapUi.pendingTarget.pos.x == 140 and M.apMapUi.pendingTarget.pos.y == 160,
+		"pendingTarget must be set at empty spot cursor coords")
+	check(M.apMapUi.placedMarker == true, "placedMarker must be true after arming empty spot")
+	local sawSetCp = false
+	for i, nm in ipairs(E.hud.calls) do
+		if nm == "SetCheckpoint" then
+			local a = E.hud.args[i]
+			if a and a[1] == 140 and a[2] == 160 then sawSetCp = true end
+		end
+	end
+	check(sawSetCp == true, "must call ApseMap:SetCheckpoint(140, 160) to place a visible map marker")
+	check(string.find(v.barHtml or "", "Walk here - Close map to start", 1, true) ~= nil,
+		"armed barHtml must read 'Walk here - Close map to start', got: " .. tostring(v.barHtml))
+
+	-- Pressing Xbox A again on the same spot cancels armed target, calls ResetCheckpoint, and switches icon to Xbox A
+	E.hud.calls = {}
+	E.hud.args = {}
+	M.AutopilotOnAction("map_ui_walk_xbox", "press")
+	check(M.apMapUi.pendingTarget == nil and M.apMapUi.placedMarker == false, "second press on same spot must cancel armed target & marker")
+	check(v.barIconXbox == true and v.barIconKb == false, "map_ui_walk_xbox must update icon to Xbox A")
+	local sawResetCp = false
+	for _, nm in ipairs(E.hud.calls) do
+		if nm == "ResetCheckpoint" then sawResetCp = true end
+	end
+	check(sawResetCp == true, "cancelling must call ApseMap:ResetCheckpoint")
+	check(string.find(v.barHtml or "", "Walk here", 1, true) ~= nil and string.find(v.barHtml or "", "Close map", 1, true) == nil,
+		"cancelled barHtml must return to 'Walk here', got: " .. tostring(v.barHtml))
+
 	-- Hover a regular marker using KCD2's real 0-based event args with raw @ui_ key
 	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "@ui_maplegend_QuestGiver", [1] = 400, [2] = 300 }, 130725)
 	check(M.apMapUi.open == true, "map view must remain open on hover")
 	check(E.maps[M.apMapScreenMap] == true, "moonshine_ap_map must be enabled while Map is open")
-	check(E.hud.vars[M.apHudElem].barVisible == true and E.hud.vars[M.apHudElem].panelVisible == false,
-		"hover prompt must use mapBar, not floating panel")
-	local h1 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
-	check(string.find(h1, "[A / E]", 1, true) ~= nil and string.find(h1, "Walk to Quest Giver", 1, true) ~= nil
-		and string.find(h1, "@ui_", 1, true) == nil,
-		"hover barHtml prompt missing or raw key leaked, got: " .. tostring(h1))
 
 	-- LB (zoom) and N (help guide) must both pass through while Map is open
 	local lbTaken = M.AutopilotOnAction("map_pad_lb", "press")
@@ -459,32 +507,18 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	local nTaken = M.AutopilotOnAction("map_trigger", "press")
 	check(nTaken == false, "N must pass through on Map (help guide)")
 
-	-- Press A/E/Enter to arm destination (does NOT start walking until Map closes)
-	local taken = M.AutopilotOnAction("map_ui_walk", "press")
-	check(taken == true, "map_ui_walk must consume press")
-	check(M.apMapUi.pendingTarget ~= nil, "pendingTarget must be set")
-	check(M.apMapUi.pendingTarget.label == "Quest Giver", "label must be formatted, got " .. tostring(M.apMapUi.pendingTarget.label))
-	check(M.apMapUi.pendingTarget.pos.x == 140 and M.apMapUi.pendingTarget.pos.y == 160, "coords must match cursor")
+	-- Arm marker destination, close Map (returns false so KCD2 closes Map), verify auto-start after fade
+	local taken = M.AutopilotOnAction("map_ui_walk_kb", "press")
+	check(taken == true and M.apMapUi.pendingTarget ~= nil and M.apMapUi.pendingTarget.label == "Quest Giver",
+		"arming hovered marker must format label and set pendingTarget")
 	check(M.AutopilotState().active == false, "must not start walking while Map is still open")
-	check(E.hud.vars[M.apHudElem].barVisible == true and E.hud.vars[M.apHudElem].panelVisible == false,
-		"armed prompt must use mapBar, not floating panel")
-	local h2 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].barHtml or ""
-	check(string.find(h2, "Walk armed: Quest Giver", 1, true) ~= nil, "armed barHtml prompt missing, got: " .. tostring(h2))
-
-	-- Pressing A/E again on the same marker cancels the armed walk
-	M.AutopilotOnAction("map_ui_walk", "press")
-	check(M.apMapUi.pendingTarget == nil, "second press on same spot must cancel armed target")
-
-	-- Arm again, then close the Map (must return false so KCD2 closes the Map)
-	M.AutopilotOnAction("map_ui_walk", "press")
-	check(M.apMapUi.pendingTarget ~= nil, "re-armed target")
 	local closeTaken = M.AutopilotOnAction("map_ui_close", "press")
 	check(closeTaken == false, "map_ui_close MUST return false to pass through to apse_close")
 	M.AutopilotOnMapEvent("OnHide", {}, 130725)
 	check(M.apMapUi.open == false, "Map must be marked closed")
 	check(E.maps[M.apMapScreenMap] == false, "moonshine_ap_map must disable on close")
-	check(E.hud.shown[M.apHudElem] == false and E.hud.vars[M.apHudElem].panelVisible == false
-		and E.hud.vars[M.apHudElem].barVisible == false, "HUD, panel, and mapBar must hide immediately on Map close")
+	check(E.hud.shown[M.apHudElem] == false and v.panelVisible == false and v.barVisible == false,
+		"HUD, panel, and mapBar must hide immediately on Map close")
 	check(M.AutopilotState().active == false, "should wait for Apse fade-out before walking")
 
 	E.advance(700)
