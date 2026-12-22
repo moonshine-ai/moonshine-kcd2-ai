@@ -779,4 +779,44 @@ case("autopilot_map_fade_fallback_timer", function(E, M, check)
 	M.AutopilotOnMapEvent("OnHide", {}, 130725)
 end)
 
+case("autopilot_ignores_ambient_bark_but_stops_on_modal_dialog", function(E, M, check)
+	setupWorld(E, M)
+	local origInDialog = M.InDialog
+	local stopWhy = nil
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	E.advance(300)
+	local g = System.GetEntityByName(M.AutopilotState().guideName)
+	g:SetWorldPos({ x = 100, y = 102.0, z = 10 })
+	E.advance(400)
+	check(M.ap.followArmed == true and player.actor:IsFollowing(g.id) == true, "follow must be armed and active")
+
+	-- 1. Ambient passing bark: InDialog()==true while KCD2 keeps Henry following -> ignore
+	M.InDialog = function() return true end
+	E.advance(600)
+	check(M.AutopilotState().active == true and stopWhy == nil,
+		"ambient bark while IsFollowing==true must NOT stop autopilot (got " .. tostring(stopWhy) .. ")")
+
+	-- 2. Modal dialog takes over (IsFollowing drops while InDialog()==true) -> stop dialog immediately
+	player.followingId = nil
+	E.advance(400)
+	check(M.AutopilotState().active == false and stopWhy == "dialog",
+		"modal dialog (IsFollowing==false, InDialog==true) must stop with dialog (got " .. tostring(stopWhy) .. ")")
+
+	-- 3. Moonshine conversation (M.active==true) stops immediately even while IsFollowing==true
+	stopWhy = nil
+	M.InDialog = origInDialog
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	E.advance(300)
+	local g2 = System.GetEntityByName(M.AutopilotState().guideName)
+	g2:SetWorldPos({ x = 100, y = 102.0, z = 10 })
+	E.advance(400)
+	M.active = true
+	E.advance(400)
+	check(M.AutopilotState().active == false and stopWhy == "dialog",
+		"Moonshine M.active==true must always stop with dialog (got " .. tostring(stopWhy) .. ")")
+
+	M.active = false
+	M.InDialog = origInDialog
+end)
+
 return { cases = cases, order = order }

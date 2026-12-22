@@ -99,6 +99,7 @@ M.ap = {
 	lastProgressAt = 0,
 	indoorsSince = nil,
 	trespassLogged = false,
+	ambientBarkLogged = false,
 	userCancelled = false,
 	recoveries = 0,
 	maxRecoveries = 3,
@@ -487,10 +488,14 @@ function M.AutopilotIsMounted(me)
 	return mounted
 end
 
-function M.AutopilotIsBlockedState(me)
+function M.AutopilotIsBlockedState(me, opts)
 	if me == nil then return "no_player" end
 	if M.AutopilotIsMounted(me) then return "mounted" end
-	if M.active or (M.InDialog ~= nil and M.InDialog()) then return "dialog" end
+	if M.active then return "dialog" end
+	if M.InDialog ~= nil and M.InDialog() then
+		local keepWalk = (type(opts) == "table" and opts.activeWalk == true and opts.isFollowing == true)
+		if not keepWalk then return "dialog" end
+	end
 	local sitting = false
 	pcall(function()
 		if me.human ~= nil and me.human.IsSitting ~= nil and apBool(me.human:IsSitting()) then sitting = true end
@@ -1742,6 +1747,7 @@ function M.AutopilotStop(reason)
 	ap.guideArrived = false
 	ap.indoorsSince = nil
 	ap.trespassLogged = false
+	ap.ambientBarkLogged = false
 	ap.userCancelled = false
 	ap.recoveries = 0
 	ap.lastRecoverAt = 0
@@ -1905,8 +1911,31 @@ function M.AutopilotStartWatchdog(gen)
 		me = M.Player ~= nil and M.Player() or rawget(_G, "player")
 		if me == nil or me.GetWorldPos == nil then M.AutopilotStop("no_player"); return end
 
-		local blocked = M.AutopilotIsBlockedState(me)
+		local isFol = false
+		if ap.guide ~= nil and ap.guide.id ~= nil then
+			pcall(function()
+				if me.actor ~= nil and me.actor.IsFollowing ~= nil then
+					isFol = apBool(me.actor:IsFollowing(ap.guide.id))
+				end
+			end)
+		end
+		local blocked = M.AutopilotIsBlockedState(me, {
+			activeWalk = true,
+			isFollowing = isFol or (not ap.followArmed),
+		})
 		if blocked ~= nil then M.AutopilotStop(blocked); return end
+
+		local inDlgNow = (M.InDialog ~= nil and M.InDialog()) == true
+		if inDlgNow and isFol then
+			if not ap.ambientBarkLogged then
+				ap.ambientBarkLogged = true
+				local pLog = me:GetWorldPos() or { x = 0, y = 0, z = 0 }
+				apLog(string.format("BRIDGE autopilot ignore_ambient_bark pos=%.2f,%.2f,%.2f",
+					pLog.x or 0, pLog.y or 0, pLog.z or 0))
+			end
+		else
+			ap.ambientBarkLogged = false
+		end
 
 		local danger, whyDanger = M.AutopilotIsInDanger(me)
 		if danger then M.AutopilotStop(whyDanger or "danger"); return end
@@ -1990,12 +2019,6 @@ function M.AutopilotStartWatchdog(gen)
 			end
 		else
 			-- Check follow engagement / manual takeover / non-user drop recovery
-			local isFol = false
-			pcall(function()
-				if me.actor ~= nil and me.actor.IsFollowing ~= nil then
-					isFol = apBool(me.actor:IsFollowing(ap.guide.id))
-				end
-			end)
 			if isFol then
 				ap.followedOnce = true
 				ap.followLostAt = nil
@@ -2173,6 +2196,7 @@ function M.AutopilotGo(target, opts)
 	ap.lastProgressAt = ap.startedAt
 	ap.indoorsSince = nil
 	ap.trespassLogged = false
+	ap.ambientBarkLogged = false
 	ap.userCancelled = false
 	ap.recoveries = 0
 	ap.lastRecoverAt = 0
@@ -2593,6 +2617,7 @@ function M.AutopilotCleanup()
 	M.ap.guideArrived = false
 	M.ap.indoorsSince = nil
 	M.ap.trespassLogged = false
+	M.ap.ambientBarkLogged = false
 	M.ap.userCancelled = false
 	M.ap.recoveries = 0
 	M.ap.lastRecoverAt = 0
