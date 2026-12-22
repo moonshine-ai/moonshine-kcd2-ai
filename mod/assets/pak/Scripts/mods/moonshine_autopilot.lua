@@ -62,6 +62,7 @@ M.apMapUi = {
 	fadeAnchored = false,
 	openedCount = 0,
 	closedAt = 0,
+	blockReason = nil,
 	placedMarker = false,
 	prevCheckpoint = nil,
 }
@@ -300,9 +301,34 @@ function M.AutopilotMapBarShow(html, _alpha, groupX)
 	end)
 end
 
+function M.AutopilotShowMapToast(msg, holdMs)
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	local html = "<p align='center'><font face='DefaultFont' size='24' color='#FFF5DC'>" .. apEscapeHtml(msg) .. "</font></p>"
+	pcall(function()
+		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
+		if UI.SetVariable ~= nil then
+			UI.SetVariable(M.apHudElem, 0, "toastHtml", html)
+		end
+		if UI.CallFunction ~= nil then
+			UI.CallFunction(M.apHudElem, 0, "ShowMapToast", tonumber(holdMs) or 2200)
+		end
+	end)
+end
+
+function M.AutopilotHideMapToast()
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	pcall(function()
+		if UI.CallFunction ~= nil then UI.CallFunction(M.apHudElem, 0, "HideMapToast") end
+		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "toastVisible", false) end
+	end)
+end
+
 function M.AutopilotHudHide()
 	local UI = rawget(_G, "UIAction")
 	if UI == nil then return end
+	M.AutopilotHideMapToast()
 	pcall(function()
 		if UI.SetVariable ~= nil then
 			UI.SetVariable(M.apHudElem, 0, "panelVisible", false)
@@ -334,13 +360,18 @@ function M.AutopilotRenderHud()
 		return
 	end
 	if M.apMapUi and M.apMapUi.open then
+		if M.apMapUi.hoveredFastTravel ~= nil or M.apMapUi.cursorOnMap == false then
+			M.AutopilotHudHide()
+			return
+		end
+		if M.apMapUi.blockReason ~= nil then
+			local html = "<p align='left'><font face='DefaultFont' size='20' color='#B8B2A8'>Walk here</font></p>"
+			M.AutopilotMapBarShow(html, 40, -65)
+			return
+		end
 		if M.apMapUi.pendingTarget ~= nil then
 			local html = "<p align='left'><font face='DefaultFont' size='20' color='#FFFFFF'>Walk here - Close map to start</font></p>"
 			M.AutopilotMapBarShow(html, 100, -165)
-			return
-		end
-		if M.apMapUi.hoveredFastTravel ~= nil or M.apMapUi.cursorOnMap == false then
-			M.AutopilotHudHide()
 			return
 		end
 		local html = "<p align='left'><font face='DefaultFont' size='20' color='#FFFFFF'>Walk here</font></p>"
@@ -888,14 +919,44 @@ function M.AutopilotClearMapMarker()
 	return false
 end
 
-function M.AutopilotStartMapFade(delayMs, durMs)
+function M.AutopilotStartBlockReason(me, opts)
+	opts = opts or {}
+	if me == nil or me.GetWorldPos == nil then return "no_player" end
+	local blocked = M.AutopilotIsBlockedState(me)
+	if blocked ~= nil then return blocked end
+	local danger, whyDanger = M.AutopilotIsInDanger(me)
+	if danger then return whyDanger or "danger" end
+	local pp = me:GetWorldPos()
+	if opts.allowIndoors ~= true and M.AutopilotIsIndoors(pp) then
+		return "indoors"
+	end
+	if opts.allowPrivate ~= true and M.AutopilotIsPrivate(pp) then
+		return "private"
+	end
+	return nil
+end
+
+function M.AutopilotBlockMessage(reason)
+	if reason == "indoors" then
+		return "You can't start walking from indoors!"
+	elseif reason == "private" then
+		return "You can't start walking from a private area!"
+	elseif reason == "mounted" then
+		return "Dismount your horse to walk from here!"
+	elseif reason == "combat" or reason == "hostile" or reason == "damage" or reason == "danger" then
+		return "You can't start walking while in danger!"
+	end
+	return "You can't start walking from this location!"
+end
+
+function M.AutopilotStartMapFade(delayMs, durMs, targetAlpha)
 	local UI = rawget(_G, "UIAction")
 	if UI == nil then return end
 	pcall(function()
 		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
 		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "barAlpha", 0) end
 		if UI.CallFunction ~= nil then
-			UI.CallFunction(M.apHudElem, 0, "StartBarFade", tonumber(delayMs) or 900, tonumber(durMs) or 220)
+			UI.CallFunction(M.apHudElem, 0, "StartBarFade", tonumber(delayMs) or 900, tonumber(durMs) or 220, tonumber(targetAlpha) or 100)
 		end
 	end)
 end
@@ -903,6 +964,7 @@ end
 function M.AutopilotStopMapFade()
 	local UI = rawget(_G, "UIAction")
 	if UI == nil then return end
+	M.AutopilotHideMapToast()
 	pcall(function()
 		if UI.CallFunction ~= nil then UI.CallFunction(M.apHudElem, 0, "StopBarFade") end
 		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "barAlpha", 0) end
@@ -920,15 +982,19 @@ function M.AutopilotSetMapOpen(on)
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.cursorOnMap = true
 		M.apMapUi.fadeAnchored = false
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		M.apMapUi.blockReason = M.AutopilotStartBlockReason(me)
+		local targetAlpha = (M.apMapUi.blockReason ~= nil) and 40 or 100
 		M.apMapUi.openedCount = (M.apMapUi.openedCount or 0) + 1
 		local isCold = (M.apMapUi.openedCount == 1)
 		M.AutopilotEnableMap(M.apMapScreenMap, true)
 		M.AutopilotRenderHud()
-		M.AutopilotStartMapFade(isCold and 1350 or 1050, 220)
+		M.AutopilotStartMapFade(isCold and 1350 or 1050, 220, targetAlpha)
 	else
 		local closedAt = apNow()
 		M.apMapUi.closedAt = closedAt
 		M.apMapUi.fadeAnchored = false
+		M.apMapUi.blockReason = nil
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.instanceId = nil
@@ -974,6 +1040,14 @@ end
 
 function M.AutopilotArmFromMap()
 	if not M.AutopilotIsEnabled() then return false end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	local blockReason = M.AutopilotStartBlockReason(me)
+	M.apMapUi.blockReason = blockReason
+	if blockReason ~= nil then
+		apLog("BRIDGE autopilot map_blocked reason=" .. tostring(blockReason))
+		M.AutopilotShowMapToast(M.AutopilotBlockMessage(blockReason), 2200)
+		return false
+	end
 	local wx, wy = M.AutopilotReadMapCursor()
 	if wx == nil and M.apMapCache and M.apMapCache.checkpoint ~= nil then
 		wx = M.apMapCache.checkpoint.x
@@ -1098,7 +1172,8 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			if M.apMapUi.open and not M.apMapUi.fadeAnchored then
 				M.apMapUi.fadeAnchored = true
 				local isCold = ((M.apMapUi.openedCount or 1) <= 1)
-				M.AutopilotStartMapFade(isCold and 1050 or 750, 220)
+				local targetAlpha = (M.apMapUi.blockReason ~= nil) and 40 or 100
+				M.AutopilotStartMapFade(isCold and 1050 or 750, 220, targetAlpha)
 			end
 		end
 	elseif ev == "OnShow"
@@ -2129,26 +2204,21 @@ function M.AutopilotGo(target, opts)
 	local allowIndoors = opts.allowIndoors == true
 	local allowPrivate = opts.allowPrivate == true
 
-	local blocked = M.AutopilotIsBlockedState(me)
-	if blocked ~= nil then
-		if blocked == "mounted" then apBanner("@ui_mn_ap_mounted") end
-		return false, blocked
-	end
-	local danger, whyDanger = M.AutopilotIsInDanger(me)
-	if danger then
-		apBanner("@ui_mn_ap_danger")
-		return false, whyDanger or "danger"
+	local blockReason = M.AutopilotStartBlockReason(me, opts)
+	if blockReason ~= nil then
+		if blockReason == "mounted" then
+			apBanner("@ui_mn_ap_mounted")
+		elseif blockReason == "combat" or blockReason == "hostile" or blockReason == "damage" or blockReason == "danger" then
+			apBanner("@ui_mn_ap_danger")
+		elseif blockReason == "indoors" then
+			apBanner("@ui_mn_ap_indoors")
+		elseif blockReason == "private" then
+			apBanner("@ui_mn_ap_private")
+		end
+		return false, blockReason
 	end
 
 	local pp = me:GetWorldPos()
-	if not allowIndoors and M.AutopilotIsIndoors(pp) then
-		apBanner("@ui_mn_ap_indoors")
-		return false, "indoors"
-	end
-	if not allowPrivate and M.AutopilotIsPrivate(pp) then
-		apBanner("@ui_mn_ap_private")
-		return false, "private"
-	end
 
 	-- Resolve target
 	local destPos, targetEntity, areaRadius, label = nil, nil, tonumber(opts.areaRadius or opts.radius) or 0, opts.label
@@ -2704,6 +2774,7 @@ function M.AutopilotCleanup()
 	M.apMapUi.fadeAnchored = false
 	M.apMapUi.openedCount = 0
 	M.apMapUi.closedAt = 0
+	M.apMapUi.blockReason = nil
 	M.apMapUi.placedMarker = false
 	M.apMapUi.prevCheckpoint = nil
 	M.apInputDevice = "kb"

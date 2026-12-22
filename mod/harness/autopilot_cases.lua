@@ -879,4 +879,74 @@ case("autopilot_map_open_close_preserves_active_walk", function(E, M, check)
 	M.AutopilotStop("test")
 end)
 
+case("autopilot_map_disables_and_toasts_in_blocked_location", function(E, M, check)
+	setupWorld(E, M)
+	E.hud.callResults = {
+		["ApseMap:GetCurrentCursorPosX"] = 140,
+		["ApseMap:GetCurrentCursorPosY"] = 160,
+	}
+
+	-- 1. Indoors: dimmed bar (#B8B2A8, targetAlpha=40) and refusal toast on E/A press
+	E.labels = { interior = true }
+	E.hud.calls = {}
+	E.hud.args = {}
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
+	check(M.apMapUi.blockReason == "indoors", "blockReason should be indoors, got " .. tostring(M.apMapUi.blockReason))
+	local v = E.hud.vars[M.apHudElem]
+	check(string.find(v.barHtml or "", "#B8B2A8", 1, true) ~= nil, "blocked barHtml must be dimmed #B8B2A8, got " .. tostring(v.barHtml))
+	local sawDimFade = false
+	for i, nm in ipairs(E.hud.calls) do
+		if nm == "StartBarFade" and E.hud.args[i] and E.hud.args[i][3] == 40 then sawDimFade = true end
+	end
+	check(sawDimFade == true, "StartBarFade must receive targetAlpha=40 when blocked")
+
+	E.hud.calls = {}
+	E.hud.args = {}
+	local taken = M.AutopilotOnAction("map_ui_walk_kb", "press")
+	check(taken == true, "blocked E press on map canvas must be consumed")
+	check(M.apMapUi.pendingTarget == nil, "must NOT arm pendingTarget when blocked")
+	local sawSetCp, sawToast = false, false
+	for _, nm in ipairs(E.hud.calls) do
+		if nm == "SetCheckpoint" then sawSetCp = true end
+		if nm == "ShowMapToast" then sawToast = true end
+	end
+	check(sawSetCp == false, "must NOT call SetCheckpoint when blocked")
+	check(sawToast == true, "must call ShowMapToast when blocked")
+	check(string.find(v.toastHtml or "", "You can't start walking from indoors!", 1, true) ~= nil,
+		"expected indoors toast text, got " .. tostring(v.toastHtml))
+
+	E.hud.calls = {}
+	E.hud.args = {}
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	local sawHideToast = false
+	for _, nm in ipairs(E.hud.calls) do
+		if nm == "HideMapToast" then sawHideToast = true end
+	end
+	check(sawHideToast == true and M.apMapUi.blockReason == nil, "OnHide must hide toast and clear blockReason")
+	E.advance(700)
+	check(M.AutopilotState().active == false, "closing Map after blocked press must NOT start walking")
+
+	-- 2. Mounted
+	E.labels = { interior = false }
+	E.mounted = true
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	check(M.apMapUi.blockReason == "mounted", "expected mounted blockReason")
+	M.AutopilotOnAction("map_ui_walk_xbox", "press")
+	check(string.find(v.toastHtml or "", "Dismount your horse", 1, true) ~= nil,
+		"expected mounted toast text, got " .. tostring(v.toastHtml))
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	E.mounted = false
+
+	-- 3. Private / prohibited area
+	E.labels = { interior = false, prohibited = true }
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	check(M.apMapUi.blockReason == "private", "expected private blockReason")
+	M.AutopilotOnAction("map_ui_walk_kb", "press")
+	check(string.find(v.toastHtml or "", "private area", 1, true) ~= nil,
+		"expected private toast text, got " .. tostring(v.toastHtml))
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	E.labels = { interior = false }
+end)
+
 return { cases = cases, order = order }

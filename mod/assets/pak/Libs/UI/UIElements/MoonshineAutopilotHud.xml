@@ -17,8 +17,13 @@
       <function name="StartBarFade" funcname="cry_startBarFade">
         <param name="delayMs" type="int" />
         <param name="durMs" type="int" />
+        <param name="targetAlpha" type="int" />
       </function>
       <function name="StopBarFade" funcname="cry_stopBarFade" />
+      <function name="ShowMapToast" funcname="cry_showMapToast">
+        <param name="holdMs" type="int" />
+      </function>
+      <function name="HideMapToast" funcname="cry_hideMapToast" />
     </functions>
 
     <events>
@@ -39,6 +44,8 @@
       <Variable name="barIconXbox" varname="mapBar.group.iconXbox._visible" />
       <Variable name="barIconPs" varname="mapBar.group.iconPs._visible" />
       <Variable name="locText" varname="panel.loc.text" />
+      <Variable name="toastHtml" varname="mapToast.text.htmlText" />
+      <Variable name="toastVisible" varname="mapToast._visible" />
     </variables>
 
     <MovieClips>
@@ -46,6 +53,7 @@
       <MovieClip name="bg" instancename="panel.bg" />
       <MovieClip name="body" instancename="panel.body" />
       <MovieClip name="mapBar" instancename="mapBar" />
+      <MovieClip name="mapToast" instancename="mapToast" />
     </MovieClips>
 
   </UIElement>

@@ -209,6 +209,7 @@ def do_action_frame():
         + push_int(80) + push_str('sh') + GET_VARIABLE + push_int(1080) + DIVIDE + MULTIPLY
         + ADD
     )
+    toast_y_expr = push_int(238) + push_str('sh') + GET_VARIABLE + push_int(1080) + DIVIDE + MULTIPLY
     resize_body = (
         set_member('panel', '_x', push_str('sw') + GET_VARIABLE)
         + set_member('panel', '_y', push_str('sh') + GET_VARIABLE)
@@ -218,13 +219,23 @@ def do_action_frame():
         + set_member('mapBar', '_y', push_str('sh') + GET_VARIABLE)
         + set_member('mapBar', '_xscale', scale_expr)
         + set_member('mapBar', '_yscale', scale_expr)
+        + set_member('mapToast', '_x', push_str('sw') + GET_VARIABLE + push_int(2) + DIVIDE)
+        + set_member('mapToast', '_y', toast_y_expr)
+        + set_member('mapToast', '_xscale', scale_expr)
+        + set_member('mapToast', '_yscale', scale_expr)
     )
     init_hide = (
         set_member('mapBar', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
         + set_member('mapBar', '_alpha', push_int(0))
+        + set_member('mapToast', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
+        + set_member('mapToast', '_alpha', push_int(0))
         + set_var('_bfOn', push_int(0))
         + set_var('_bfStart', push_int(0))
         + set_var('_bfDur', push_int(1))
+        + set_var('_bfTarget', push_int(100))
+        + set_var('_mtOn', push_int(0))
+        + set_var('_mtStart', push_int(0))
+        + set_var('_mtHold', push_int(2200))
     )
     icons_load = (
         load_icon('iconKb', 'img://Libs/UI/Textures/buttons/key.dds')
@@ -233,11 +244,13 @@ def do_action_frame():
     )
     fn_start_fade = define_function(
         'cry_startBarFade',
-        ['delayMs', 'durMs'],
+        ['delayMs', 'durMs', 'targetAlpha'],
         set_member('mapBar', '_alpha', push_int(0))
         + set_var('_bfStart', GET_TIME + push_str('delayMs') + GET_VARIABLE + ADD)
         + set_var('_bfDur', push_str('durMs') + GET_VARIABLE)
         + if_then(push_str('_bfDur') + GET_VARIABLE + push_int(1) + LESS2, set_var('_bfDur', push_int(1)))
+        + set_var('_bfTarget', push_str('targetAlpha') + GET_VARIABLE)
+        + if_then(push_str('_bfTarget') + GET_VARIABLE + push_int(1) + LESS2, set_var('_bfTarget', push_int(100)))
         + set_var('_bfOn', push_int(1)),
     )
     fn_stop_fade = define_function(
@@ -246,10 +259,60 @@ def do_action_frame():
         set_var('_bfOn', push_int(0))
         + set_member('mapBar', '_alpha', push_int(0)),
     )
+    fn_show_toast = define_function(
+        'cry_showMapToast',
+        ['holdMs'],
+        set_member('mapToast', '_visible', u8(0x96) + u16(2) + u8(5) + u8(1))
+        + set_member('mapToast', '_alpha', push_int(0))
+        + set_var('_mtStart', GET_TIME)
+        + set_var('_mtHold', push_str('holdMs') + GET_VARIABLE)
+        + if_then(push_str('_mtHold') + GET_VARIABLE + push_int(200) + LESS2, set_var('_mtHold', push_int(2200)))
+        + set_var('_mtOn', push_int(1)),
+    )
+    fn_hide_toast = define_function(
+        'cry_hideMapToast',
+        [],
+        set_var('_mtOn', push_int(0))
+        + set_member('mapToast', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
+        + set_member('mapToast', '_alpha', push_int(0)),
+    )
+    fn_toast_tick = define_function(
+        'cry_toastTick',
+        [],
+        if_then(push_str('_mtOn') + GET_VARIABLE + push_int(1) + LESS2, push_undef() + RETURN)
+        + set_var('_mtEl', GET_TIME + push_str('_mtStart') + GET_VARIABLE + SUBTRACT)
+        + if_then(
+            push_str('_mtEl') + GET_VARIABLE + push_int(180) + LESS2,
+            set_member(
+                'mapToast',
+                '_alpha',
+                push_str('_mtEl') + GET_VARIABLE + push_int(100) + MULTIPLY + push_int(180) + DIVIDE,
+            ) + push_undef() + RETURN,
+        )
+        + set_var('_mtFadeAt', push_int(180) + push_str('_mtHold') + GET_VARIABLE + ADD)
+        + if_then(
+            push_str('_mtEl') + GET_VARIABLE + push_str('_mtFadeAt') + GET_VARIABLE + LESS2,
+            set_member('mapToast', '_alpha', push_int(100)) + push_undef() + RETURN,
+        )
+        + set_var('_mtEnd', push_str('_mtFadeAt') + GET_VARIABLE + push_int(350) + ADD)
+        + if_then(
+            push_str('_mtEl') + GET_VARIABLE + push_str('_mtEnd') + GET_VARIABLE + LESS2,
+            set_member(
+                'mapToast',
+                '_alpha',
+                push_str('_mtEnd') + GET_VARIABLE + push_str('_mtEl') + GET_VARIABLE + SUBTRACT
+                + push_int(100) + MULTIPLY + push_int(350) + DIVIDE,
+            ) + push_undef() + RETURN,
+        )
+        + set_member('mapToast', '_alpha', push_int(0))
+        + set_member('mapToast', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
+        + set_var('_mtOn', push_int(0)),
+    )
     fn_bar_tick = define_function(
         'cry_barTick',
         [],
-        if_then(push_str('_bfOn') + GET_VARIABLE + push_int(1) + LESS2, push_undef() + RETURN)
+        push_int(0) + push_str('cry_toastTick') + CALL_FUNCTION + POP
+        + if_then(push_str('_bfOn') + GET_VARIABLE + push_int(1) + LESS2, push_undef() + RETURN)
         + set_var('_bfEl', GET_TIME + push_str('_bfStart') + GET_VARIABLE + SUBTRACT)
         + if_then(
             push_str('_bfEl') + GET_VARIABLE + push_int(1) + LESS2,
@@ -260,11 +323,11 @@ def do_action_frame():
             set_member(
                 'mapBar',
                 '_alpha',
-                push_str('_bfEl') + GET_VARIABLE + push_int(100) + MULTIPLY
+                push_str('_bfEl') + GET_VARIABLE + push_str('_bfTarget') + GET_VARIABLE + MULTIPLY
                 + push_str('_bfDur') + GET_VARIABLE + DIVIDE,
             ) + push_undef() + RETURN,
         )
-        + set_member('mapBar', '_alpha', push_int(100))
+        + set_member('mapBar', '_alpha', push_str('_bfTarget') + GET_VARIABLE)
         + set_var('_bfOn', push_int(0)),
     )
     bind_tick = set_var('onEnterFrame', push_str('cry_barTick') + GET_VARIABLE)
@@ -273,7 +336,12 @@ def do_action_frame():
             + push_str('Stage') + GET_VARIABLE + push_str('width') + GET_MEMBER
             + push_int(0) + push_int(0) + push_int(4)
             + push_str('cry_onResize') + CALL_FUNCTION + POP)
-    return tag(12, stage + init_hide + icons_load + fn_start_fade + fn_stop_fade + fn_bar_tick + bind_tick + fn + call + u8(0))
+    return tag(
+        12,
+        stage + init_hide + icons_load + fn_start_fade + fn_stop_fade
+        + fn_show_toast + fn_hide_toast + fn_toast_tick + fn_bar_tick
+        + bind_tick + fn + call + u8(0),
+    )
 
 
 def build():
@@ -337,8 +405,20 @@ def build():
             place(21, 1, 'group', -64 * 20, 0),
         ]),
 
+        # 22..25: Centered refusal toast banner over the Map ("You can't start walking from ...")
+        define_shape_rect(22, 680 * 20, 52 * 20, (14, 11, 8, 210)),
+        define_shape_rect(23, 680 * 20, 2 * 20, (210, 178, 112, 180)),
+        define_edit_text_html(24, 0, 640 * 20, 0, 44 * 20, 1, 24 * 20, (255, 245, 220, 255), align=2, leading=0),
+        sprite(25, [
+            place(22, 1, None, -340 * 20, -26 * 20),
+            place(23, 2, None, -340 * 20, -26 * 20),
+            place(23, 3, None, -340 * 20, 24 * 20),
+            place3_shadow(24, 4, 'text', -320 * 20, -18 * 20),
+        ]),
+
         place(6, 1, 'panel', 1920 * 20, 1080 * 20),
         place(9, 2, 'mapBar', 960 * 20, 1080 * 20),
+        place(25, 3, 'mapToast', 960 * 20, 238 * 20),
         do_action_frame(),
         tag(1, b''),
         tag(0, b''),
