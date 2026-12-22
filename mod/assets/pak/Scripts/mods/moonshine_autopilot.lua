@@ -54,6 +54,7 @@ M.apQuestLogRegistered = false
 M.apMapUi = {
 	open = false,
 	instanceId = nil,
+	cursorOnMap = true,
 	hoveredText = nil,
 	hoveredFastTravel = nil,
 	lastEventAt = 0,
@@ -284,18 +285,19 @@ function M.AutopilotRenderHud()
 					"<p align='left'><font face='DefaultFont' size='18' color='#9EE493'>Walk armed: %s</font></p>",
 					apEscapeHtml(lbl)
 				),
-				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close map to walk  ·  [N / L3] Cancel</font></p>",
+				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close map to walk  ·  [A / E] Cancel</font></p>",
 			}
 			M.AutopilotHudShow(table.concat(lines, ""), 76, 98)
 			return
 		end
-		local preview = M.apMapUi.hoveredText or M.apMapUi.hoveredFastTravel
-		local msg = (preview ~= nil and preview ~= "")
-			and ("[N / L3] Walk to " .. apTruncate(preview, 36))
-			or "[N / L3] Walk to cursor"
-		local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
-			.. apEscapeHtml(msg) .. "</font></p>"
-		M.AutopilotHudShow(html, 44, 94)
+		if M.apMapUi.hoveredText ~= nil and M.apMapUi.hoveredText ~= "" and M.apMapUi.hoveredFastTravel == nil then
+			local msg = "[A / E] Walk to " .. apTruncate(M.apMapUi.hoveredText, 36)
+			local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
+				.. apEscapeHtml(msg) .. "</font></p>"
+			M.AutopilotHudShow(html, 44, 94)
+			return
+		end
+		M.AutopilotHudHide()
 		return
 	end
 	if M.apPicker.open then
@@ -865,15 +867,22 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			M.apMapUi.instanceId = instance
 		end
 		M.AutopilotSetMapOpen(true)
-		if ev == "OnShowTooltipPos" and type(args) == "table" then
-			local clean = apStripHtml(args.Text or args[1])
+		if ev == "OnShow" then
+			M.apMapUi.cursorOnMap = true
+		elseif ev == "OnCursorOnActiveAreaChanged" and type(args) == "table" then
+			local onArea = (args.IsOnActiveArea ~= nil) and args.IsOnActiveArea or ((args[0] ~= nil) and args[0] or args[1])
+			if onArea ~= nil then M.apMapUi.cursorOnMap = (onArea == true or onArea == 1 or onArea == "true") end
+		elseif ev == "OnShowTooltipPos" and type(args) == "table" then
+			local rawTxt = (args.Text ~= nil) and args.Text or ((args[0] ~= nil) and args[0] or args[1])
+			local clean = apStripHtml(rawTxt)
 			if clean ~= "" then M.apMapUi.hoveredText = clean end
 			M.AutopilotRenderHud()
 		elseif ev == "OnHideTooltip" then
 			M.apMapUi.hoveredText = nil
 			M.AutopilotRenderHud()
 		elseif ev == "OnHighlightFastTravelPoint" and type(args) == "table" then
-			local ftTxt = apStripHtml(args.Text or args[2] or args.Id or args[1])
+			local ftRaw = (args.Text ~= nil) and args.Text or ((args[1] ~= nil) and args[1] or ((args.Id ~= nil) and args.Id or args[0]))
+			local ftTxt = apStripHtml(ftRaw)
 			if ftTxt ~= "" then M.apMapUi.hoveredFastTravel = ftTxt end
 			M.AutopilotRenderHud()
 		elseif ev == "OnUnhighlightFastTravelPoint" then
@@ -885,7 +894,8 @@ function M.AutopilotOnMapEvent(event, args, instance)
 			M.AutopilotOnMapClosed(ev)
 		end
 	elseif ev == "OnPlayAudio" and type(args) == "table" then
-		local trig = tostring(args.TriggerName or args[1] or "")
+		local trigRaw = (args.TriggerName ~= nil) and args.TriggerName or ((args[0] ~= nil) and args[0] or args[1])
+		local trig = tostring(trigRaw or "")
 		if trig == "ui_apse_close" then
 			M.AutopilotOnMapClosed("audio_close")
 		end
@@ -1687,6 +1697,14 @@ function M.AutopilotOnAction(action, activation, value)
 	if not M.AutopilotIsEnabled() then return false end
 	if action == "map_ui_walk" then
 		if activation == "press" and M.apMapUi and M.apMapUi.open then
+			-- Leave Fast Travel points to vanilla A/E fast travel
+			if M.apMapUi.hoveredFastTravel ~= nil then
+				return false
+			end
+			-- Require a hovered marker (never steal A/E in Legend or Quests panels)
+			if M.apMapUi.hoveredText == nil or M.apMapUi.hoveredText == "" then
+				return false
+			end
 			M.AutopilotArmFromMap()
 			return true
 		end
@@ -1782,13 +1800,7 @@ function M.AutopilotOnAction(action, activation, value)
 
 	-- Main trigger key (N by default): hold opens persistent destination picker outside combat; tap walks/stops
 	if action == "map_trigger" then
-		if M.apMapUi and M.apMapUi.open then
-			if activation == "press" then
-				M.AutopilotArmFromMap()
-				return true
-			end
-			return true
-		end
+		if M.apMapUi and M.apMapUi.open then return false end
 		if M.active or (M.InDialog and M.InDialog()) then return false end
 		if activation == "press" then
 			M.apTrigDown = true

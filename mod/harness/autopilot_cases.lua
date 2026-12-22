@@ -350,19 +350,33 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	M.AutopilotOnMapEvent("OnUnload", {}, 0)
 	check(M.apMapUi.open == true, "dummy instance 0 OnUnload must NOT close live Map instance 130725")
 
-	-- Hover a marker with HTML formatting
-	M.AutopilotOnMapEvent("OnShowTooltipPos", { Text = "<b>Blacksmith</b>", X = 400, Y = 300 }, 130725)
+	-- With no hovered marker, HUD stays hidden and A/E passes through (Legend/Quests safe)
+	check(E.hud.shown[M.apHudElem] ~= true, "HUD must stay hidden when Map is open with no hovered marker")
+	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must return false when not hovering a marker")
+
+	-- Fast travel hover preserves vanilla Fast Travel (HUD hidden, A/E passes through)
+	M.AutopilotOnMapEvent("OnHighlightFastTravelPoint", { [0] = "ft_1", [1] = "Kuttenberg West" }, 130725)
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "Kuttenberg West", [1] = 400, [2] = 300 }, 130725)
+	check(E.hud.shown[M.apHudElem] ~= true, "HUD must stay hidden on Fast Travel icon hover")
+	check(M.AutopilotOnAction("map_ui_walk", "press") == false, "map_ui_walk must pass through on Fast Travel icon")
+	M.AutopilotOnMapEvent("OnUnhighlightFastTravelPoint", {}, 130725)
+	M.AutopilotOnMapEvent("OnHideTooltip", {}, 130725)
+
+	-- Hover a regular marker using KCD2's real 0-based event args with HTML formatting
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { [0] = "<b>Blacksmith</b>", [1] = 400, [2] = 300 }, 130725)
 	check(M.apMapUi.open == true, "map view must remain open on hover")
 	check(E.maps[M.apMapScreenMap] == true, "moonshine_ap_map must be enabled while Map is open")
 	local h1 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
-	check(string.find(h1, "[N / L3] Walk to Blacksmith", 1, true) ~= nil, "hover HUD prompt missing, got: " .. tostring(h1))
+	check(string.find(h1, "[A / E] Walk to Blacksmith", 1, true) ~= nil, "hover HUD prompt missing, got: " .. tostring(h1))
 
-	-- LB must pass through on the Map (does not open gameplay picker)
+	-- LB (zoom) and N (help guide) must both pass through while Map is open
 	local lbTaken = M.AutopilotOnAction("map_pad_lb", "press")
 	M.AutopilotOnAction("map_pad_lb", "hold")
-	check(lbTaken == false and M.apPicker.open == false, "LB must not open gameplay picker while Map is open")
+	check(lbTaken == false and M.apPicker.open == false, "LB must pass through on Map (zoom)")
+	local nTaken = M.AutopilotOnAction("map_trigger", "press")
+	check(nTaken == false, "N must pass through on Map (help guide)")
 
-	-- Press N/L3 to arm destination (does NOT start walking until Map closes)
+	-- Press A/E/Enter to arm destination (does NOT start walking until Map closes)
 	local taken = M.AutopilotOnAction("map_ui_walk", "press")
 	check(taken == true, "map_ui_walk must consume press")
 	check(M.apMapUi.pendingTarget ~= nil, "pendingTarget must be set")
@@ -372,7 +386,7 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	local h2 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
 	check(string.find(h2, "Walk armed: Blacksmith", 1, true) ~= nil, "armed HUD prompt missing, got: " .. tostring(h2))
 
-	-- Pressing N/L3 again on the same spot cancels the armed walk
+	-- Pressing A/E again on the same marker cancels the armed walk
 	M.AutopilotOnAction("map_ui_walk", "press")
 	check(M.apMapUi.pendingTarget == nil, "second press on same spot must cancel armed target")
 
