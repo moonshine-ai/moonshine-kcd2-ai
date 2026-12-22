@@ -141,10 +141,12 @@ case("autopilot_watchdog_aborts_danger_cliff_threshold_manual", function(E, M, c
 	check(stopWhy == "damage", "must abort on health drop: " .. tostring(stopWhy))
 	player.soul.states.health = 100
 
-	-- 3. Cliff ahead
+	-- 3. Cliff ahead (sheer raw-terrain drop, no nearby guide)
 	stopWhy = nil
 	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
 	E.advance(700)
+	local cliffG = System.GetEntityByName(M.AutopilotState().guideName)
+	if cliffG ~= nil then cliffG:SetWorldPos({ x = 100, y = 112, z = 10 }) end
 	E.terrainZ = function(x, y) return (y > 101) and 2.0 or 10.0 end
 	E.advance(300)
 	check(stopWhy == "cliff", "must abort on cliff ahead: " .. tostring(stopWhy))
@@ -409,16 +411,37 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 		["ApseMap:GetCurrentCursorPosY"] = 160,
 	}
 
-	-- Simulate real wl1 ApseMap lifecycle: OnShow(130725), OnUpdatingChanged true->false, dummy instance 0 teardown
+	-- Simulate real wl1 ApseMap lifecycle: cold OnShow(130725), OnUpdatingChanged true->false, dummy instance 0 teardown
+	E.hud.calls = {}
+	E.hud.args = {}
 	M.AutopilotOnMapEvent("OnShow", {}, 130725)
 	check(M.apMapUi.open == true and M.apMapUi.instanceId == 130725, "OnShow must open map and capture live instanceId")
 	check(E.hud.vars[M.apHudElem].barAlpha == 0, "mapBar must start faded out (alpha=0) on OnShow")
-	E.advance(500)
-	check(E.hud.vars[M.apHudElem].barAlpha == 100, "mapBar must fade in to alpha=100 after ~500ms (got " .. tostring(E.hud.vars[M.apHudElem].barAlpha) .. ")")
+	local sawStartFallback = false
+	for i, nm in ipairs(E.hud.calls) do
+		if nm == "StartBarFade" then
+			local a = E.hud.args[i]
+			if a and a[1] == 1350 and a[2] == 220 then sawStartFallback = true end
+		end
+	end
+	check(sawStartFallback == true, "cold OnShow must invoke StartBarFade(1350, 220)")
 
+	E.hud.calls = {}
+	E.hud.args = {}
 	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = true }, 130725)
 	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
 	check(M.apMapUi.open == true, "OnUpdatingChanged false must NOT close the Map")
+	local sawStartAnchor = false
+	for i, nm in ipairs(E.hud.calls) do
+		if nm == "StartBarFade" then
+			local a = E.hud.args[i]
+			if a and a[1] == 1050 and a[2] == 220 then sawStartAnchor = true end
+		end
+	end
+	check(sawStartAnchor == true, "cold OnUpdatingChanged(false) must invoke StartBarFade(1050, 220) to re-anchor AS2 fade")
+
+	-- Simulate AS2 having faded barAlpha to 100; subsequent RenderHud calls must NOT overwrite barAlpha
+	E.hud.vars[M.apHudElem].barAlpha = 100
 	M.AutopilotOnMapEvent("OnUnload", {}, 0)
 	check(M.apMapUi.open == true, "dummy instance 0 OnUnload must NOT close live Map instance 130725")
 
@@ -432,13 +455,15 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	check(v.barIconKb == true and v.barIconXbox == false and v.barIconPs == false,
 		"default device icon must be keyboard E")
 
-	-- Input device icon switching (passive tracking always returns false)
+	-- Input device icon switching (passive tracking always returns false; must NOT overwrite AS2 barAlpha)
 	check(M.AutopilotOnAction("ap_dev_xbox", "press") == false, "ap_dev_xbox must pass through")
 	check(v.barIconXbox == true and v.barIconKb == false and v.barIconPs == false, "must switch icon to Xbox A")
+	check(v.barAlpha == 100, "device switch RenderHud must NOT overwrite AS2 barAlpha (got " .. tostring(v.barAlpha) .. ")")
 	check(M.AutopilotOnAction("ap_dev_ps", "press") == false, "ap_dev_ps must pass through")
 	check(v.barIconPs == true and v.barIconKb == false and v.barIconXbox == false, "must switch icon to PS Cross")
 	check(M.AutopilotOnAction("ap_dev_kb", "press") == false, "ap_dev_kb must pass through")
 	check(v.barIconKb == true and v.barIconXbox == false and v.barIconPs == false, "must switch icon back to keyboard E")
+	check(v.barAlpha == 100, "subsequent RenderHud must NOT overwrite AS2 barAlpha")
 
 	-- Cursor off active map canvas (Legend/Quests panel) hides bar and passes A/E through
 	M.AutopilotOnMapEvent("OnCursorOnActiveAreaChanged", { [0] = false }, 130725)
@@ -512,9 +537,16 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	check(taken == true and M.apMapUi.pendingTarget ~= nil and M.apMapUi.pendingTarget.label == "Quest Giver",
 		"arming hovered marker must format label and set pendingTarget")
 	check(M.AutopilotState().active == false, "must not start walking while Map is still open")
+	E.hud.calls = {}
+	E.hud.args = {}
 	local closeTaken = M.AutopilotOnAction("map_ui_close", "press")
 	check(closeTaken == false, "map_ui_close MUST return false to pass through to apse_close")
 	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	local sawStopFade = false
+	for _, nm in ipairs(E.hud.calls) do
+		if nm == "StopBarFade" then sawStopFade = true end
+	end
+	check(sawStopFade == true, "closing Map (map_ui_close / OnHide) must invoke StopBarFade()")
 	check(M.apMapUi.open == false, "Map must be marked closed")
 	check(E.maps[M.apMapScreenMap] == false, "moonshine_ap_map must disable on close")
 	check(E.hud.shown[M.apHudElem] == false and v.panelVisible == false and v.barVisible == false,
@@ -525,6 +557,149 @@ case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
 	check(M.AutopilotState().active == true and M.AutopilotState().label == "Quest Giver",
 		"autopilot must auto-start after Map closes (active=" .. tostring(M.AutopilotState().active) .. " label=" .. tostring(M.AutopilotState().label) .. ")")
 	M.AutopilotStop("test")
+end)
+
+case("autopilot_bridge_safe_cliff_and_fallback", function(E, M, check)
+	setupWorld(E, M)
+	E.labels = { interior = false }
+
+	-- 1. Sheer raw-terrain cliff (3.5m drop, no nearby guide) -> cliff
+	M.ap.guide = nil
+	M.ap.lastPos = nil
+	player:SetWorldPos({ x = 100, y = 100, z = 10 })
+	player:SetDirectionVector({ x = 0, y = 1, z = 0 })
+	E.terrainZ = function(x, y) return (y > 101) and 6.5 or 10.0 end
+	local c1, r1 = M.AutopilotCliffAhead(player, player:GetWorldPos())
+	check(c1 == true and r1 == "cliff", "sheer 3.5m raw-terrain cliff with no guide must stop with cliff (got " .. tostring(c1) .. "," .. tostring(r1) .. ")")
+
+	-- 2. Elevated 3D bridge over moat/riverbed with nearby guide at bridge elevation -> safe
+	M.AutopilotGo({ x = 100, y = 180, z = 35 })
+	local g = System.GetEntityByName(M.AutopilotState().guideName)
+	player:SetWorldPos({ x = 100, y = 100, z = 35 })
+	g:SetWorldPos({ x = 100, y = 102, z = 35 })
+	M.ap.lastPos = { x = 100, y = 99.5, z = 35 }
+	E.terrainZ = 31.0
+	local c2, r2 = M.AutopilotCliffAhead(player, player:GetWorldPos())
+	check(c2 == false, "3D bridge (pp.z=35, tz=az=31, gp.z=35) must NOT trigger cliff (got " .. tostring(r2) .. ")")
+
+	-- 2b. Elevated 3D bridge even without nearby guide -> safe
+	g:SetWorldPos({ x = 100, y = 112, z = 35 })
+	local c2b, r2b = M.AutopilotCliffAhead(player, player:GetWorldPos())
+	check(c2b == false, "elevated bridge without nearby guide must NOT trigger cliff (got " .. tostring(r2b) .. ")")
+
+	-- 3. Normal stairs/hill (pp.z=10, tz=10, az=8, gp.z=8.5) -> safe
+	player:SetWorldPos({ x = 100, y = 100, z = 10 })
+	g:SetWorldPos({ x = 100, y = 102, z = 8.5 })
+	M.ap.lastPos = { x = 100, y = 99.5, z = 10 }
+	E.terrainZ = function(x, y) return (y > 101) and 8.0 or 10.0 end
+	local c3, r3 = M.AutopilotCliffAhead(player, player:GetWorldPos())
+	check(c3 == false, "normal stairs/hill must NOT trigger cliff (got " .. tostring(r3) .. ")")
+
+	-- 4. Nearby guide suddenly dropped >2.8m below Henry -> cliff
+	g:SetWorldPos({ x = 100, y = 102, z = 6.5 })
+	local c4, r4 = M.AutopilotCliffAhead(player, player:GetWorldPos())
+	check(c4 == true and r4 == "cliff", "guide drop >2.8m must trigger cliff (got " .. tostring(c4) .. "," .. tostring(r4) .. ")")
+
+	M.AutopilotStop("test")
+end)
+
+case("autopilot_auto_recovery_and_stick_cancel", function(E, M, check)
+	setupWorld(E, M)
+	local origStartFollow = player.actor.StartFollow
+
+	-- 1. Unexpected IsFollowing == false with no cancel key/stick triggers AutopilotRecover("follow_lost")
+	local stopWhy = nil
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
+	E.advance(1000) -- engages follow & lets watchdog observe followedOnce=true
+	local g1 = System.GetEntityByName(M.AutopilotState().guideName)
+	check(g1 ~= nil and math.abs(g1:GetWorldPos().y - 100.0) < 0.05,
+		"guide must spawn at Henry's exact position (got y=" .. tostring(g1 and g1:GetWorldPos().y) .. ")")
+	check(M.AutopilotState().followedOnce == true, "watchdog must observe initial follow")
+	player.actor.StartFollow = function() return false end
+	player.followingId = nil
+	E.advance(2000) -- > 1.2s followLostAt window
+	check(M.AutopilotState().active == true and M.ap.recoveries >= 1 and stopWhy == nil,
+		"unexpected follow drop must auto-recover (active=" .. tostring(M.AutopilotState().active)
+		.. " rec=" .. tostring(M.ap.recoveries) .. " stopWhy=" .. tostring(stopWhy) .. ")")
+	player.actor.StartFollow = origStartFollow
+
+	-- 2. Left-stick cancel stops with "manual" and returns false pass-through
+	local stickRet = M.AutopilotOnAction("map_cancel_stick_y", "press", 0.7)
+	check(stickRet == false and stopWhy == "manual" and M.AutopilotState().active == false,
+		"left-stick >0.45 must stop with manual and pass through (ret=" .. tostring(stickRet) .. " why=" .. tostring(stopWhy) .. ")")
+
+	-- 3. Stuck >6.0s triggers recovery and exhausting maxRecoveries stops with "stuck"
+	stopWhy = nil
+	local failedWhy = nil
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, {
+		onStopped = function(r) stopWhy = r end,
+		onFailed = function(r) failedWhy = r end,
+	})
+	E.advance(700)
+	local rec1Done = false
+	for _ = 1, 14 do
+		E.advance(500)
+		if M.ap.recoveries >= 1 then rec1Done = true; break end
+	end
+	check(rec1Done == true and M.AutopilotState().active == true,
+		"stuck >6.0s must trigger recovery attempt 1 (rec=" .. tostring(M.ap.recoveries) .. " active=" .. tostring(M.AutopilotState().active) .. ")")
+	for _ = 1, 50 do
+		E.advance(500)
+		if not M.AutopilotState().active then break end
+	end
+	check(M.AutopilotState().active == false and failedWhy == "stuck",
+		"exhausting maxRecoveries on persistent stuck must stop with stuck (active=" .. tostring(M.AutopilotState().active)
+		.. " failed=" .. tostring(failedWhy) .. " stop=" .. tostring(stopWhy) .. ")")
+
+	-- 4. Regression: hold == true (guide 5.5m away > 3.2m) MUST NOT deadlock stuck watchdog
+	stopWhy = nil
+	failedWhy = nil
+	M.AutopilotGo({ x = 100, y = 180, z = 10 }, {
+		onStopped = function(r) stopWhy = r end,
+		onFailed = function(r) failedWhy = r end,
+	})
+	E.advance(700)
+	local holdG = System.GetEntityByName(M.AutopilotState().guideName)
+	if holdG ~= nil then holdG:SetWorldPos({ x = 100, y = 105.5, z = 10 }) end
+	local holdRec = false
+	for _ = 1, 16 do
+		E.advance(500)
+		if M.ap.recoveries >= 1 then holdRec = true; break end
+	end
+	check(holdRec == true and M.AutopilotState().active == true,
+		"hold==true (gap 5.5m) must NOT disable stuck watchdog (rec=" .. tostring(M.ap.recoveries) .. ")")
+	M.AutopilotStop("test")
+end)
+
+case("autopilot_map_fade_fallback_timer", function(E, M, check)
+	setupWorld(E, M)
+	E.hud.calls = {}
+	E.hud.args = {}
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	check(E.hud.vars[M.apHudElem].barAlpha == 0, "barAlpha starts at 0")
+	local countStart = function()
+		local n = 0
+		for _, nm in ipairs(E.hud.calls) do if nm == "StartBarFade" then n = n + 1 end end
+		return n
+	end
+	check(countStart() == 1 and E.hud.args[1][1] == 1350 and E.hud.args[1][2] == 220,
+		"cold OnShow schedules fallback StartBarFade(1350, 220)")
+
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
+	check(countStart() == 2 and E.hud.args[2][1] == 1050 and E.hud.args[2][2] == 220,
+		"cold first OnUpdatingChanged(false) re-anchors StartBarFade(1050, 220)")
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
+	check(countStart() == 2, "repeated OnUpdatingChanged(false) must NOT re-anchor again")
+
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	check(M.apMapUi.fadeAnchored == false, "OnHide must reset fadeAnchored for next open")
+	E.hud.calls = {}
+	E.hud.args = {}
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
+	check(countStart() == 2 and E.hud.args[1][1] == 1050 and E.hud.args[2][1] == 750,
+		"warm second Map open uses StartBarFade(1050, 220) fallback and (750, 220) anchor")
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
 end)
 
 return { cases = cases, order = order }

@@ -155,9 +155,20 @@ def sprite(sid, inner_tags):
 
 def push_str(s): b = cstr(s); return u8(0x96) + u16(len(b) + 1) + u8(0) + b
 def push_int(v): return u8(0x96) + u16(5) + u8(7) + s32(v)
-GET_VARIABLE, GET_MEMBER, SET_MEMBER = u8(0x1C), u8(0x4E), u8(0x4F)
-ADD, DIVIDE, MULTIPLY, CALL_FUNCTION, POP = u8(0x0A), u8(0x0D), u8(0x0C), u8(0x3D), u8(0x17)
+def push_undef(): return u8(0x96) + u16(1) + u8(3)
+GET_VARIABLE, SET_VARIABLE, GET_MEMBER, SET_MEMBER = u8(0x1C), u8(0x1D), u8(0x4E), u8(0x4F)
+ADD, SUBTRACT, DIVIDE, MULTIPLY = u8(0x0A), u8(0x0B), u8(0x0D), u8(0x0C)
+NOT, GET_TIME, CALL_FUNCTION, RETURN, POP = u8(0x12), u8(0x34), u8(0x3D), u8(0x3E), u8(0x17)
+LESS2 = u8(0x48)
 NEW_OBJECT, CALL_METHOD = u8(0x40), u8(0x52)
+
+
+def set_var(name, val_code):
+    return push_str(name) + val_code + SET_VARIABLE
+
+
+def if_then(cond_code, then_code):
+    return cond_code + NOT + u8(0x9D) + u16(2) + s16(len(then_code)) + then_code
 
 
 def get_path(parts):
@@ -211,18 +222,58 @@ def do_action_frame():
     init_hide = (
         set_member('mapBar', '_visible', u8(0x96) + u16(2) + u8(5) + u8(0))
         + set_member('mapBar', '_alpha', push_int(0))
+        + set_var('_bfOn', push_int(0))
+        + set_var('_bfStart', push_int(0))
+        + set_var('_bfDur', push_int(1))
     )
     icons_load = (
         load_icon('iconKb', 'img://Libs/UI/Textures/buttons/key.dds')
         + load_icon('iconXbox', 'img://Libs/UI/Textures/buttons/xi_a.dds')
         + load_icon('iconPs', 'img://Libs/UI/Textures/buttons/pad_cross.dds')
     )
+    fn_start_fade = define_function(
+        'cry_startBarFade',
+        ['delayMs', 'durMs'],
+        set_member('mapBar', '_alpha', push_int(0))
+        + set_var('_bfStart', GET_TIME + push_str('delayMs') + GET_VARIABLE + ADD)
+        + set_var('_bfDur', push_str('durMs') + GET_VARIABLE)
+        + if_then(push_str('_bfDur') + GET_VARIABLE + push_int(1) + LESS2, set_var('_bfDur', push_int(1)))
+        + set_var('_bfOn', push_int(1)),
+    )
+    fn_stop_fade = define_function(
+        'cry_stopBarFade',
+        [],
+        set_var('_bfOn', push_int(0))
+        + set_member('mapBar', '_alpha', push_int(0)),
+    )
+    fn_bar_tick = define_function(
+        'cry_barTick',
+        [],
+        if_then(push_str('_bfOn') + GET_VARIABLE + push_int(1) + LESS2, push_undef() + RETURN)
+        + set_var('_bfEl', GET_TIME + push_str('_bfStart') + GET_VARIABLE + SUBTRACT)
+        + if_then(
+            push_str('_bfEl') + GET_VARIABLE + push_int(1) + LESS2,
+            set_member('mapBar', '_alpha', push_int(0)) + push_undef() + RETURN,
+        )
+        + if_then(
+            push_str('_bfEl') + GET_VARIABLE + push_str('_bfDur') + GET_VARIABLE + LESS2,
+            set_member(
+                'mapBar',
+                '_alpha',
+                push_str('_bfEl') + GET_VARIABLE + push_int(100) + MULTIPLY
+                + push_str('_bfDur') + GET_VARIABLE + DIVIDE,
+            ) + push_undef() + RETURN,
+        )
+        + set_member('mapBar', '_alpha', push_int(100))
+        + set_var('_bfOn', push_int(0)),
+    )
+    bind_tick = set_var('onEnterFrame', push_str('cry_barTick') + GET_VARIABLE)
     fn = define_function('cry_onResize', ['w', 'h', 'sw', 'sh'], resize_body)
     call = (push_str('Stage') + GET_VARIABLE + push_str('height') + GET_MEMBER
             + push_str('Stage') + GET_VARIABLE + push_str('width') + GET_MEMBER
             + push_int(0) + push_int(0) + push_int(4)
             + push_str('cry_onResize') + CALL_FUNCTION + POP)
-    return tag(12, stage + init_hide + icons_load + fn + call + u8(0))
+    return tag(12, stage + init_hide + icons_load + fn_start_fade + fn_stop_fade + fn_bar_tick + bind_tick + fn + call + u8(0))
 
 
 def build():

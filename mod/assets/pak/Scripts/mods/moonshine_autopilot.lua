@@ -59,8 +59,8 @@ M.apMapUi = {
 	lastEventAt = 0,
 	pendingTarget = nil,
 	launchGen = 0,
-	fadeAlpha = 0,
-	fadeGen = 0,
+	fadeAnchored = false,
+	openedCount = 0,
 	placedMarker = false,
 	prevCheckpoint = nil,
 }
@@ -99,6 +99,11 @@ M.ap = {
 	lastProgressAt = 0,
 	indoorsSince = nil,
 	trespassLogged = false,
+	userCancelled = false,
+	recoveries = 0,
+	maxRecoveries = 3,
+	lastRecoverAt = 0,
+	followLostAt = nil,
 	onArrived = nil,
 	onStopped = nil,
 	onFailed = nil,
@@ -262,12 +267,9 @@ function M.AutopilotSetInputDevice(dev)
 	end
 end
 
-function M.AutopilotMapBarShow(html, alpha, groupX)
+function M.AutopilotMapBarShow(html, _alpha, groupX)
 	local UI = rawget(_G, "UIAction")
 	if UI == nil then return end
-	local fade = (M.apMapUi and M.apMapUi.fadeAlpha)
-	if fade == nil then fade = 100 end
-	local eff = math.floor(((alpha or 100) * fade) / 100)
 	local isXbox = (M.apInputDevice == "xbox")
 	local isPs = (M.apInputDevice == "ps")
 	local isKb = not isXbox and not isPs
@@ -276,7 +278,6 @@ function M.AutopilotMapBarShow(html, alpha, groupX)
 		if UI.SetVariable ~= nil then
 			UI.SetVariable(M.apHudElem, 0, "panelVisible", false)
 			UI.SetVariable(M.apHudElem, 0, "barVisible", true)
-			UI.SetVariable(M.apHudElem, 0, "barAlpha", eff)
 			UI.SetVariable(M.apHudElem, 0, "barGroupX", groupX or -64)
 			UI.SetVariable(M.apHudElem, 0, "barIconKb", isKb)
 			UI.SetVariable(M.apHudElem, 0, "barIconXbox", isXbox)
@@ -541,20 +542,40 @@ function M.AutopilotCliffAhead(me, pp)
 		if me.soul ~= nil and me.soul.IsInAir ~= nil then inAir = apBool(me.soul:IsInAir()) end
 	end)
 	if inAir then return true, "air" end
-	if M.ap.lastPos ~= nil and (M.ap.lastPos.z - pp.z) > 1.5 then
+	if M.ap.lastPos ~= nil and (M.ap.lastPos.z - pp.z) > 1.8 then
 		return true, "drop"
 	end
-	if not M.AutopilotIsIndoors(pp) and System ~= nil and System.GetTerrainElevation ~= nil and me.GetDirectionVector ~= nil then
-		local dir = nil
-		pcall(function() dir = me:GetDirectionVector() end)
-		if dir ~= nil then
-			local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
-			if fl > 1e-4 then
-				local ax = pp.x + (dir.x / fl) * 2.0
-				local ay = pp.y + (dir.y / fl) * 2.0
-				local okZ, az = pcall(function() return System.GetTerrainElevation({ x = ax, y = ay, z = pp.z }) end)
-				if okZ and type(az) == "number" and (pp.z - az) > 1.8 then
-					return true, "cliff"
+	if M.AutopilotIsIndoors(pp) then return false end
+
+	-- NavMesh guide check: if our active guide is nearby, trust its walkable 3D elevation.
+	local gp = (M.ap.guide ~= nil and M.ap.guide.GetWorldPos ~= nil) and M.ap.guide:GetWorldPos() or nil
+	if gp ~= nil and apDist2d(pp, gp) <= 6.0 then
+		if (pp.z - gp.z) > 2.8 then
+			return true, "cliff"
+		end
+		if math.abs(pp.z - gp.z) <= 2.0 then
+			return false
+		end
+	end
+
+	-- Bridge-safe terrain fallback: if Henry is elevated above the heightfield (bridge/rampart/gatehouse),
+	-- skip raw heightfield comparison so moats/riverbeds underneath do not trigger false cliffs.
+	if System ~= nil and System.GetTerrainElevation ~= nil and me.GetDirectionVector ~= nil then
+		local okTz, tz = pcall(function() return System.GetTerrainElevation({ x = pp.x, y = pp.y, z = pp.z }) end)
+		if not okTz or type(tz) ~= "number" then return false end
+		if (pp.z - tz) > 0.75 then return false end
+		if math.abs(pp.z - tz) <= 0.75 then
+			local dir = nil
+			pcall(function() dir = me:GetDirectionVector() end)
+			if dir ~= nil then
+				local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
+				if fl > 1e-4 then
+					local ax = pp.x + (dir.x / fl) * 2.0
+					local ay = pp.y + (dir.y / fl) * 2.0
+					local okZ, az = pcall(function() return System.GetTerrainElevation({ x = ax, y = ay, z = pp.z }) end)
+					if okZ and type(az) == "number" and (tz - az) > 2.8 then
+						return true, "cliff"
+					end
 				end
 			end
 		end
@@ -850,44 +871,50 @@ function M.AutopilotClearMapMarker()
 	return false
 end
 
+function M.AutopilotStartMapFade(delayMs, durMs)
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	pcall(function()
+		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
+		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "barAlpha", 0) end
+		if UI.CallFunction ~= nil then
+			UI.CallFunction(M.apHudElem, 0, "StartBarFade", tonumber(delayMs) or 900, tonumber(durMs) or 220)
+		end
+	end)
+end
+
+function M.AutopilotStopMapFade()
+	local UI = rawget(_G, "UIAction")
+	if UI == nil then return end
+	pcall(function()
+		if UI.CallFunction ~= nil then UI.CallFunction(M.apHudElem, 0, "StopBarFade") end
+		if UI.SetVariable ~= nil then UI.SetVariable(M.apHudElem, 0, "barAlpha", 0) end
+	end)
+end
+
 function M.AutopilotSetMapOpen(on)
 	local b = (on == true)
 	if b == M.apMapUi.open then return end
 	M.apMapUi.open = b
-	M.apMapUi.fadeGen = (M.apMapUi.fadeGen or 0) + 1
-	local myFadeGen = M.apMapUi.fadeGen
 	if b then
 		if M.apPicker.open then M.AutopilotPickerClose() end
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.cursorOnMap = true
+		M.apMapUi.fadeAnchored = false
+		M.apMapUi.openedCount = (M.apMapUi.openedCount or 0) + 1
+		local isCold = (M.apMapUi.openedCount == 1)
 		M.AutopilotEnableMap(M.apMapScreenMap, true)
-		if Script ~= nil and Script.SetTimer ~= nil then
-			M.apMapUi.fadeAlpha = 0
-			M.AutopilotRenderHud()
-			local steps = { 15, 32, 52, 72, 88, 100 }
-			local idx = 0
-			local function stepFade()
-				if myFadeGen ~= M.apMapUi.fadeGen or not M.apMapUi.open then return end
-				idx = idx + 1
-				M.apMapUi.fadeAlpha = steps[idx] or 100
-				M.AutopilotRenderHud()
-				if idx < #steps then
-					Script.SetTimer(40, stepFade)
-				end
-			end
-			Script.SetTimer(120, stepFade)
-		else
-			M.apMapUi.fadeAlpha = 100
-			M.AutopilotRenderHud()
-		end
+		M.AutopilotRenderHud()
+		M.AutopilotStartMapFade(isCold and 1350 or 1050, 220)
 	else
-		M.apMapUi.fadeAlpha = 0
+		M.apMapUi.fadeAnchored = false
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
 		M.apMapUi.instanceId = nil
 		M.apMapUi.hoveredText = nil
 		M.apMapUi.hoveredFastTravel = nil
+		M.AutopilotStopMapFade()
 		M.AutopilotEnableMap(M.apMapScreenMap, false)
 		M.AutopilotRenderHud()
 	end
@@ -1004,12 +1031,23 @@ function M.AutopilotOnMapEvent(event, args, instance)
 	end
 	if ev == "OnUpdatingChanged" then
 		M.apMapUi.lastEventAt = apNow()
-		local upd = (type(args) == "table") and (args.updating ~= nil and args.updating or args[0] or args[1]) or args
+		local upd = args
+		if type(args) == "table" then
+			upd = args.updating
+			if upd == nil then upd = args[0] end
+			if upd == nil then upd = args[1] end
+		end
 		if upd == true or upd == 1 or upd == "true" then
 			if instance ~= nil and (M.apMapUi.instanceId == nil or instance ~= 0) then
 				M.apMapUi.instanceId = instance
 			end
 			M.AutopilotSetMapOpen(true)
+		elseif upd == false or upd == 0 or upd == "false" then
+			if M.apMapUi.open and not M.apMapUi.fadeAnchored then
+				M.apMapUi.fadeAnchored = true
+				local isCold = ((M.apMapUi.openedCount or 1) <= 1)
+				M.AutopilotStartMapFade(isCold and 1050 or 750, 220)
+			end
 		end
 	elseif ev == "OnShow"
 		or ev == "OnCursorOnActiveAreaChanged"
@@ -1356,7 +1394,7 @@ function M.AutopilotDesiredPace(me, gap)
 		end
 	end)
 	local overloaded = (cap > 0 and enc > cap)
-	local hold = (gap ~= nil and gap > 4.5)
+	local hold = (gap ~= nil and gap > 3.2)
 	local speed = "Run"
 	if overloaded or M.apWalkToggle or stm < 15 then
 		speed = "Walk"
@@ -1437,13 +1475,65 @@ function M.AutopilotState()
 	}
 end
 
+local function apSpawnGuideNearPlayer(me, pp, destPos, attempt)
+	attempt = tonumber(attempt) or 0
+	local fx, fy = 0, 1
+	local dir = nil
+	if me ~= nil and me.GetDirectionVector ~= nil then
+		pcall(function() dir = me:GetDirectionVector() end)
+	end
+	if dir ~= nil then
+		local fl = math.sqrt((dir.x or 0)^2 + (dir.y or 0)^2)
+		if fl > 1e-4 then
+			fx, fy = dir.x / fl, dir.y / fl
+		else
+			local dx, dy = (destPos.x or pp.x) - pp.x, (destPos.y or pp.y) - pp.y
+			local dl = math.sqrt(dx * dx + dy * dy)
+			if dl > 0.05 then fx, fy = dx / dl, dy / dl end
+		end
+	else
+		local dx, dy = (destPos.x or pp.x) - pp.x, (destPos.y or pp.y) - pp.y
+		local dl = math.sqrt(dx * dx + dy * dy)
+		if dl > 0.05 then fx, fy = dx / dl, dy / dl end
+	end
+	if attempt <= 1 then
+		return pp.x, pp.y, pp.z, fx, fy
+	elseif attempt == 2 then
+		return pp.x - fx * 0.6, pp.y - fy * 0.6, pp.z, fx, fy
+	else
+		return pp.x - fy * 0.8, pp.y + fx * 0.8, pp.z, fx, fy
+	end
+end
+
 function M.AutopilotStop(reason)
 	local ap = M.ap
 	local wasActive = ap.active
 	local wasFollowed = ap.followedOnce
+	local savedGuide = ap.guide
+	local savedRec = ap.recoveries or 0
+	local savedMaxRec = ap.maxRecoveries or 3
 	reason = tostring(reason or "stopped")
 	local onArrived, onStopped, onFailed = ap.onArrived, ap.onStopped, ap.onFailed
 	local label = ap.label
+	local ppLog, gpLog, distLog = "nil", "nil", "nil"
+	if wasActive then
+		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+		if me ~= nil and me.GetWorldPos ~= nil then
+			local okP, pp = pcall(function() return me:GetWorldPos() end)
+			if okP and pp ~= nil then
+				ppLog = string.format("%.2f,%.2f,%.2f", pp.x or 0, pp.y or 0, pp.z or 0)
+				if ap.targetPos ~= nil then
+					distLog = string.format("%.1f", apDist2d(pp, ap.targetPos))
+				end
+			end
+		end
+		if savedGuide ~= nil and savedGuide.GetWorldPos ~= nil then
+			local okG, gp = pcall(function() return savedGuide:GetWorldPos() end)
+			if okG and gp ~= nil then
+				gpLog = string.format("%.2f,%.2f,%.2f", gp.x or 0, gp.y or 0, gp.z or 0)
+			end
+		end
+	end
 
 	ap.active = false
 	ap.gen = ap.gen + 1
@@ -1451,11 +1541,16 @@ function M.AutopilotStop(reason)
 	ap.guideArrived = false
 	ap.indoorsSince = nil
 	ap.trespassLogged = false
+	ap.userCancelled = false
+	ap.recoveries = 0
+	ap.lastRecoverAt = 0
+	ap.followLostAt = nil
 	M.AutopilotRemoveGuides()
 	M.AutopilotEnableMap(M.apActiveMap, false)
 
 	if wasActive then
-		apLog("BRIDGE autopilot stopped reason=" .. reason .. " target=" .. tostring(label))
+		apLog(string.format("BRIDGE autopilot stopped reason=%s target=%s pos=%s gp=%s dist=%s rec=%d/%d",
+			reason, tostring(label), ppLog, gpLog, distLog, savedRec, savedMaxRec))
 		if reason == "arrived" then
 			apBanner("@ui_mn_ap_arrived")
 			if type(onArrived) == "function" then pcall(onArrived, reason) end
@@ -1478,6 +1573,109 @@ function M.AutopilotStop(reason)
 	end
 	M.AutopilotRenderHud()
 	return wasActive
+end
+
+function M.AutopilotRecover(why)
+	local ap = M.ap
+	if not ap.active or ap.userCancelled then return false end
+	local maxRec = ap.maxRecoveries or 3
+	if (ap.recoveries or 0) >= maxRec then return false end
+	local now = apNow()
+	local minCool = (why == "follow_lost") and ((ap.recoveries == 0) and 1.5 or 2.5) or 3.5
+	if (ap.recoveries or 0) > 0 and (now - (ap.lastRecoverAt or 0)) < minCool then
+		return false
+	end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	if me == nil or me.GetWorldPos == nil or ap.targetPos == nil then return false end
+	local donor = M.AutopilotFindDonorGuid(me)
+	if donor == nil then return false end
+	local pp = me:GetWorldPos()
+	local sx, sy, sz, fx, fy = apSpawnGuideNearPlayer(me, pp, ap.targetPos, (ap.recoveries or 0) + 1)
+
+	ap.recoveries = (ap.recoveries or 0) + 1
+	ap.lastRecoverAt = now
+	ap.gen = ap.gen + 1
+	local myGen = ap.gen
+
+	apLog(string.format("BRIDGE autopilot recover why=%s attempt=%d/%d pos=%.2f,%.2f,%.2f target=%s",
+		tostring(why), ap.recoveries, maxRec, pp.x or 0, pp.y or 0, pp.z or 0, tostring(ap.label)))
+
+	M.AutopilotRemoveGuides()
+	M.apSeq = M.apSeq + 1
+	local gname = "mn_ap_guide_" .. tostring(M.apSeq)
+	local okSpawn, guide = pcall(System.SpawnEntity, {
+		class = "NPC",
+		name = gname,
+		position = { x = sx, y = sy, z = sz },
+		orientation = { x = fx, y = fy, z = 0 },
+		properties = {
+			guidSharedSoulId = donor,
+			PerceptibleObjectAI = false,
+		},
+	})
+	if not okSpawn or guide == nil then
+		return false
+	end
+	guide.GetActions = function() return {} end
+	apHideGuide(guide)
+
+	ap.guide = guide
+	ap.guideName = gname
+	ap.followedOnce = false
+	ap.followLostAt = nil
+	ap.guideArrived = false
+	ap.startedAt = now
+	ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
+	ap.lastProgressAt = now
+	ap.trespassLogged = false
+
+	local initSpeed = M.AutopilotDesiredPace(me, 0)
+	if M.NpcOrder ~= nil then
+		local tok = M.NpcOrder(guide, {
+			pos = ap.targetPos,
+			speed = initSpeed,
+			stopDist = 0.8,
+			ground = not ap.allowIndoors,
+			followable = true,
+			onFailed = function(_, rwhy)
+				if ap.active and ap.gen == myGen then
+					if M.AutopilotRecover(rwhy or "move_failed") then return end
+					M.AutopilotStop(rwhy or "move_failed")
+				end
+			end,
+			onDone = function(_, status)
+				if ap.active and ap.gen == myGen then
+					if status == "ok" then
+						ap.guideArrived = true
+					else
+						if M.AutopilotRecover(status) then return end
+						M.AutopilotStop(status)
+					end
+				end
+			end,
+		})
+		if tok == nil then
+			return false
+		end
+		ap.orderToken = tok
+	end
+
+	local function engageFollow()
+		if not ap.active or ap.gen ~= myGen then return end
+		apHideGuide(guide)
+		pcall(function()
+			if me.actor ~= nil and me.actor.StartFollow ~= nil then
+				me.actor:StartFollow(guide.id)
+			end
+		end)
+		M.AutopilotStartWatchdog(myGen)
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(500, engageFollow)
+	else
+		engageFollow()
+	end
+	return true
 end
 
 function M.AutopilotStartWatchdog(gen)
@@ -1561,7 +1759,7 @@ function M.AutopilotStartWatchdog(gen)
 				end
 			end
 		end
-		-- Check follow engagement / manual takeover
+		-- Check follow engagement / manual takeover / non-user drop recovery
 		local isFol = false
 		pcall(function()
 			if me.actor ~= nil and me.actor.IsFollowing ~= nil then
@@ -1570,27 +1768,41 @@ function M.AutopilotStartWatchdog(gen)
 		end)
 		if isFol then
 			ap.followedOnce = true
-		elseif not ap.followedOnce and (now - ap.startedAt) <= 1.8 then
+			ap.followLostAt = nil
+		elseif ap.userCancelled then
+			M.AutopilotStop("manual"); return
+		elseif not ap.followedOnce and (now - ap.startedAt) <= 2.2 then
 			pcall(function()
 				if me.actor ~= nil and me.actor.CanFollow ~= nil and apBool(me.actor:CanFollow(ap.guide.id)) then
 					me.actor:StartFollow(ap.guide.id)
 				end
 			end)
-		elseif ap.followedOnce and (now - ap.startedAt) > 2.0 then
-			M.AutopilotStop("manual"); return
+		else
+			pcall(function()
+				if me.actor ~= nil and me.actor.StartFollow ~= nil then
+					if me.actor.CanFollow == nil or apBool(me.actor:CanFollow(ap.guide.id)) then
+						me.actor:StartFollow(ap.guide.id)
+					end
+				end
+			end)
+			if ap.followLostAt == nil then ap.followLostAt = now end
+			if (now - ap.followLostAt) >= 1.2 then
+				if M.AutopilotRecover("follow_lost") then return end
+				M.AutopilotStop("follow_lost"); return
+			end
 		end
 
-		-- Stuck watchdog (when not intentionally paused for Henry)
+		-- Stuck watchdog (never disabled while guide is waiting for Henry; fast-recovers if separated)
 		local gap = apDist2d(pp, gp)
-		local _, hold = M.AutopilotDesiredPace(me, gap)
-		if hold then
-			ap.lastProgressAt = now
+		local zGap = math.abs((gp.z or 0) - (pp.z or 0))
+		if ap.lastPos == nil or apDist2d(pp, ap.lastPos) >= 0.5 then
 			ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
+			ap.lastProgressAt = now
 		else
-			if ap.lastPos == nil or apDist2d(pp, ap.lastPos) >= 0.5 then
-				ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
-				ap.lastProgressAt = now
-			elseif (now - ap.lastProgressAt) > 4.5 then
+			local stuckLimit = (zGap > 1.5 or gap > 10.0) and 2.5 or 6.0
+			if (now - ap.lastProgressAt) > stuckLimit then
+				local why = (zGap > 1.5 or gap > 10.0) and "guide_separated" or "stuck"
+				if M.AutopilotRecover(why) then return end
 				M.AutopilotStop("stuck"); return
 			end
 		end
@@ -1692,15 +1904,7 @@ function M.AutopilotGo(target, opts)
 
 	M.apSeq = M.apSeq + 1
 	local gname = "mn_ap_guide_" .. tostring(M.apSeq)
-	local dx, dy = destPos.x - pp.x, destPos.y - pp.y
-	local dl = math.sqrt(dx * dx + dy * dy)
-	local fx, fy = (dl > 0.05) and (dx / dl) or 0, (dl > 0.05) and (dy / dl) or 1
-	local sx, sy = pp.x + fx * 2.2, pp.y + fy * 2.2
-	local sz = pp.z
-	if not allowIndoors and System ~= nil and System.GetTerrainElevation ~= nil then
-		local okZ, gz = pcall(function() return System.GetTerrainElevation({ x = sx, y = sy, z = pp.z }) end)
-		if okZ and type(gz) == "number" then sz = gz end
-	end
+	local sx, sy, sz, fx, fy = apSpawnGuideNearPlayer(me, pp, destPos, 0)
 
 	local okSpawn, guide = pcall(System.SpawnEntity, {
 		class = "NPC",
@@ -1738,6 +1942,10 @@ function M.AutopilotGo(target, opts)
 	ap.lastProgressAt = ap.startedAt
 	ap.indoorsSince = nil
 	ap.trespassLogged = false
+	ap.userCancelled = false
+	ap.recoveries = 0
+	ap.lastRecoverAt = 0
+	ap.followLostAt = nil
 	ap.lastHealth = nil
 	pcall(function() if me.soul ~= nil and me.soul.GetState ~= nil then ap.lastHealth = tonumber(me.soul:GetState("health")) end end)
 	ap.onArrived = opts.onArrived
@@ -1753,13 +1961,17 @@ function M.AutopilotGo(target, opts)
 			ground = not allowIndoors,
 			followable = true,
 			onFailed = function(_, why)
-				if ap.active and ap.gen == myGen then M.AutopilotStop(why or "move_failed") end
+				if ap.active and ap.gen == myGen then
+					if M.AutopilotRecover(why or "move_failed") then return end
+					M.AutopilotStop(why or "move_failed")
+				end
 			end,
 			onDone = function(_, status)
 				if ap.active and ap.gen == myGen then
 					if status == "ok" then
 						ap.guideArrived = true
 					else
+						if M.AutopilotRecover(status) then return end
 						M.AutopilotStop(status)
 					end
 				end
@@ -1947,6 +2159,13 @@ function M.AutopilotOnAction(action, activation, value)
 		return false
 	elseif action == "map_cancel_move" or action == "map_cancel_pad" then
 		if M.ap.active and activation == "press" then
+			M.ap.userCancelled = true
+			M.AutopilotStop("manual")
+		end
+		return false
+	elseif action == "map_cancel_stick_x" or action == "map_cancel_stick_y" then
+		if M.ap.active and math.abs(tonumber(value) or 0) > 0.45 then
+			M.ap.userCancelled = true
 			M.AutopilotStop("manual")
 		end
 		return false
@@ -2137,6 +2356,10 @@ function M.AutopilotCleanup()
 	M.ap.guideArrived = false
 	M.ap.indoorsSince = nil
 	M.ap.trespassLogged = false
+	M.ap.userCancelled = false
+	M.ap.recoveries = 0
+	M.ap.lastRecoverAt = 0
+	M.ap.followLostAt = nil
 	M.apWatcherGen = M.apWatcherGen + 1
 	M.apVoiceListening = false
 	M.apTrigDown = false
@@ -2153,11 +2376,12 @@ function M.AutopilotCleanup()
 	M.apMapUi.hoveredFastTravel = nil
 	M.apMapUi.pendingTarget = nil
 	M.apMapUi.launchGen = (M.apMapUi.launchGen or 0) + 1
-	M.apMapUi.fadeAlpha = 0
-	M.apMapUi.fadeGen = (M.apMapUi.fadeGen or 0) + 1
+	M.apMapUi.fadeAnchored = false
+	M.apMapUi.openedCount = 0
 	M.apMapUi.placedMarker = false
 	M.apMapUi.prevCheckpoint = nil
 	M.apInputDevice = "kb"
+	M.AutopilotStopMapFade()
 	M.AutopilotEnableMap(M.apMapScreenMap, false)
 	M.apListenerId = nil
 	M.apQuestLogRegistered = false

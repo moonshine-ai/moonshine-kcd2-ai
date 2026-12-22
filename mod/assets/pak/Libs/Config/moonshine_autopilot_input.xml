@@ -21,6 +21,8 @@
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_b" pspad="pad_circle" />
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_thumbr" pspad="pad_r3" />
 		<action name="map_cancel_pad" onPress="1" xboxpad="xi_y" pspad="pad_triangle" />
+		<action name="map_cancel_stick_x" retriggerable="1" xboxpad="xi_thumblx" pspad="pad_sticklx" />
+		<action name="map_cancel_stick_y" retriggerable="1" xboxpad="xi_thumbly" pspad="pad_stickly" />
 	</actionmap>
 	<actionmap name="moonshine_ap_picker" priority="cheats_haste" exclusivity="1">
 		<action name="map_pick_1" onPress="1" keyboard="1" />
