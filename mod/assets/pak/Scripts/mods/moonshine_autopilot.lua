@@ -104,6 +104,17 @@ M.ap = {
 	maxRecoveries = 3,
 	lastRecoverAt = 0,
 	followLostAt = nil,
+	followArmed = false,
+	guideHold = false,
+	lastGuideSpeed = nil,
+	moveEpoch = 0,
+	legMode = "direct",
+	legPos = nil,
+	legTryIdx = 0,
+	legFailCount = 0,
+	guideStartPos = nil,
+	guideLastPos = nil,
+	guideLastProgressAt = 0,
 	onArrived = nil,
 	onStopped = nil,
 	onFailed = nil,
@@ -1380,7 +1391,7 @@ function M.AutopilotRemoveGuides()
 	end
 end
 
-function M.AutopilotDesiredPace(me, gap)
+function M.AutopilotDesiredPace(me, gap, prevHold)
 	local enc, cap, stm = 0, 100, 100
 	pcall(function()
 		if me.soul ~= nil then
@@ -1394,7 +1405,12 @@ function M.AutopilotDesiredPace(me, gap)
 		end
 	end)
 	local overloaded = (cap > 0 and enc > cap)
-	local hold = (gap ~= nil and gap > 3.2)
+	local hold
+	if prevHold == true then
+		hold = (gap ~= nil and gap > 2.6)
+	else
+		hold = (gap ~= nil and gap > 3.8)
+	end
 	local speed = "Run"
 	if overloaded or M.apWalkToggle or stm < 15 then
 		speed = "Walk"
@@ -1402,6 +1418,64 @@ function M.AutopilotDesiredPace(me, gap)
 		speed = "Sprint"
 	end
 	return speed, hold
+end
+
+local AP_CHUNK_CANDS = {
+	{ 280, 0 }, { 280, 20 }, { 280, -20 }, { 280, 40 }, { 280, -40 },
+	{ 180, 0 }, { 180, 30 }, { 180, -30 },
+	{ 110, 0 }, { 110, 45 }, { 110, -45 },
+}
+
+local AP_SNAP_CANDS = {
+	{ 0, 0, 3.0, 8.0 },
+	{ 6, 180, 3.0, 8.0 },
+	{ 12, 180, 4.0, 10.0 },
+	{ 8, 135, 3.0, 8.0 },
+	{ 8, -135, 3.0, 8.0 },
+	{ 16, 180, 4.0, 12.0 },
+	{ 12, 90, 4.0, 10.0 },
+	{ 12, -90, 4.0, 10.0 },
+}
+
+local function apComputeFallbackLeg(gp, targetPos, tryIdx)
+	if gp == nil or targetPos == nil then return nil end
+	local dist = apDist2d(gp, targetPos)
+	local dx = (targetPos.x or 0) - (gp.x or 0)
+	local dy = (targetPos.y or 0) - (gp.y or 0)
+	local ux, uy = (dist > 0.05) and (dx / dist) or 0, (dist > 0.05) and (dy / dist) or 1
+	if dist > 260 then
+		local cand = AP_CHUNK_CANDS[tryIdx]
+		if cand == nil then return nil end
+		local step = math.min(cand[1], math.max(20, dist - 20))
+		local ang = math.rad(cand[2])
+		local ca, sa = math.cos(ang), math.sin(ang)
+		local rx = ux * ca - uy * sa
+		local ry = ux * sa + uy * ca
+		local wx = (gp.x or 0) + rx * step
+		local wy = (gp.y or 0) + ry * step
+		return {
+			mode = "chunk",
+			pos = apVec({ x = wx, y = wy }),
+			stopDist = 6.0,
+			successDist = 12.0,
+		}
+	else
+		local cand = AP_SNAP_CANDS[tryIdx]
+		if cand == nil then return nil end
+		local off = cand[1]
+		local ang = math.rad(cand[2])
+		local ca, sa = math.cos(ang), math.sin(ang)
+		local rx = ux * ca - uy * sa
+		local ry = ux * sa + uy * ca
+		local wx = (targetPos.x or 0) + rx * off
+		local wy = (targetPos.y or 0) + ry * off
+		return {
+			mode = "snap",
+			pos = apVec({ x = wx, y = wy }),
+			stopDist = cand[3],
+			successDist = cand[4],
+		}
+	end
 end
 
 local function apHideGuide(guide)
@@ -1412,7 +1486,86 @@ local function apHideGuide(guide)
 	pcall(function() if guide.SetMaterial ~= nil then guide:SetMaterial("materials/special/nodraw") end end)
 end
 
--- Called from interrupt_teleport.xml on every <While> leg inside FollowableNPCCenter.
+function M.AutopilotGuideMoveDone(entity, data)
+	local ap = M.ap
+	if not ap.active or ap.guide == nil or entity == nil or entity.id ~= ap.guide.id then
+		return false
+	end
+	if type(data) ~= "table" then return false end
+	local gp = (entity.GetWorldPos ~= nil and entity:GetWorldPos()) or ap.guideLastPos
+	local distTarget = (gp ~= nil and ap.targetPos ~= nil) and apDist2d(gp, ap.targetPos) or 0
+	if ap.legMode == "chunk" and ap.targetPos ~= nil and distTarget > math.max(3.5, ap.areaRadius or 0) then
+		if distTarget <= 280.0 then
+			ap.legMode = "direct"
+			ap.legPos = ap.targetPos
+			ap.legTryIdx = 0
+			ap.moveEpoch = (ap.moveEpoch or 0) + 1
+			data.positionVec3 = { x = ap.targetPos.x, y = ap.targetPos.y, z = ap.targetPos.z }
+			data.mn_stopDist = 0.8
+			data.mn_successDist = 0.0
+			data.mn_moveEpoch = ap.moveEpoch
+			data.mn_followActive = true
+		else
+			local nextLeg = apComputeFallbackLeg(gp, ap.targetPos, 1)
+			if nextLeg ~= nil then
+				ap.legMode = "chunk"
+				ap.legPos = nextLeg.pos
+				ap.legTryIdx = 1
+				ap.moveEpoch = (ap.moveEpoch or 0) + 1
+				data.positionVec3 = { x = nextLeg.pos.x, y = nextLeg.pos.y, z = nextLeg.pos.z }
+				data.mn_stopDist = nextLeg.stopDist
+				data.mn_successDist = nextLeg.successDist
+				data.mn_moveEpoch = ap.moveEpoch
+				data.mn_followActive = true
+				apLog(string.format("BRIDGE autopilot chunk_advance dist=%.1f leg=%.1f,%.1f",
+					distTarget, nextLeg.pos.x or 0, nextLeg.pos.y or 0))
+			end
+		end
+		ap.guideLastPos = gp
+		ap.guideLastProgressAt = apNow()
+		return true
+	end
+	ap.guideArrived = true
+	ap.guideHold = true
+	data.mn_guideHold = true
+	return true
+end
+
+function M.AutopilotGuideMoveFailed(entity, data, why)
+	local ap = M.ap
+	if not ap.active or ap.guide == nil or entity == nil or entity.id ~= ap.guide.id then
+		return false
+	end
+	if type(data) ~= "table" then return false end
+	local gp = (entity.GetWorldPos ~= nil and entity:GetWorldPos()) or ap.guideLastPos
+	ap.legTryIdx = (ap.legTryIdx or 0) + 1
+	ap.legFailCount = (ap.legFailCount or 0) + 1
+	local cand = apComputeFallbackLeg(gp, ap.targetPos, ap.legTryIdx)
+	if cand ~= nil and cand.pos ~= nil then
+		ap.legMode = cand.mode
+		ap.legPos = cand.pos
+		ap.moveEpoch = (ap.moveEpoch or 0) + 1
+		ap.guideLastProgressAt = apNow()
+		ap.guideLastPos = gp
+		data.positionVec3 = { x = cand.pos.x, y = cand.pos.y, z = cand.pos.z }
+		data.mn_stopDist = cand.stopDist
+		data.mn_successDist = cand.successDist
+		data.mn_moveEpoch = ap.moveEpoch
+		data.mn_followActive = true
+		local distTarget = (gp ~= nil and ap.targetPos ~= nil) and apDist2d(gp, ap.targetPos) or 0
+		apLog(string.format("BRIDGE autopilot move_fallback why=%s mode=%s try=%d dist=%.1f leg=%.1f,%.1f",
+			tostring(why or "move_failed"), tostring(cand.mode), ap.legTryIdx, distTarget,
+			cand.pos.x or 0, cand.pos.y or 0))
+		return true
+	end
+	local distTarget = (gp ~= nil and ap.targetPos ~= nil) and apDist2d(gp, ap.targetPos) or 0
+	apLog(string.format("BRIDGE autopilot unreachable dist=%.1f target=%s", distTarget, tostring(ap.label)))
+	data.mn_followActive = false
+	M.AutopilotStop("unreachable")
+	return false
+end
+
+-- Called from interrupt_teleport.xml continuously inside FollowableNPCCenter.
 function M.AutopilotGuideStep(entity, data)
 	if type(data) ~= "table" then return false end
 	local ap = M.ap
@@ -1442,21 +1595,69 @@ function M.AutopilotGuideStep(entity, data)
 		data.mn_followActive = false
 		return false
 	end
+	local now = apNow()
 	local pp = me:GetWorldPos()
 	local gp = entity.GetWorldPos ~= nil and entity:GetWorldPos() or pp
 	local gap = apDist2d(pp, gp)
-	local speed, hold = M.AutopilotDesiredPace(me, gap)
+	local speed, hold = M.AutopilotDesiredPace(me, gap, ap.guideHold)
+	ap.guideHold = hold
+
 	local distGoal = ap.targetPos ~= nil and apDist2d(gp, ap.targetPos) or 1e9
 	if distGoal <= math.max(1.8, (ap.areaRadius or 0)) then
 		ap.guideArrived = true
 		hold = true
+		ap.guideHold = true
 	end
+
+	-- Track guide movement and guard against silent pathfinder stalls
+	if hold or ap.guideArrived or ap.guideLastPos == nil or apDist2d(gp, ap.guideLastPos) >= 0.8 then
+		ap.guideLastPos = { x = gp.x, y = gp.y, z = gp.z }
+		ap.guideLastProgressAt = now
+	elseif (now - (ap.guideLastProgressAt or now)) >= 3.2 then
+		if not M.AutopilotGuideMoveFailed(entity, data, "no_progress") then
+			return false
+		end
+	end
+
+	-- Rolling chunk advance while approaching intermediate long-distance waypoint
+	if not ap.guideArrived and ap.legMode == "chunk" and ap.legPos ~= nil and apDist2d(gp, ap.legPos) <= 75.0 then
+		if distGoal <= 280.0 then
+			ap.legMode = "direct"
+			ap.legPos = ap.targetPos
+			ap.legTryIdx = 0
+			ap.moveEpoch = (ap.moveEpoch or 0) + 1
+			data.mn_stopDist = 0.8
+			data.mn_successDist = 0.0
+		else
+			local nextLeg = apComputeFallbackLeg(gp, ap.targetPos, 1)
+			if nextLeg ~= nil and nextLeg.pos ~= nil then
+				ap.legPos = nextLeg.pos
+				ap.legTryIdx = 1
+				ap.moveEpoch = (ap.moveEpoch or 0) + 1
+				data.mn_stopDist = nextLeg.stopDist
+				data.mn_successDist = nextLeg.successDist
+				apLog(string.format("BRIDGE autopilot chunk_advance dist=%.1f leg=%.1f,%.1f",
+					distGoal, nextLeg.pos.x or 0, nextLeg.pos.y or 0))
+			end
+		end
+	end
+
+	if ap.lastGuideSpeed ~= nil and speed ~= ap.lastGuideSpeed then
+		ap.moveEpoch = (ap.moveEpoch or 0) + 1
+	end
+	ap.lastGuideSpeed = speed
+
+	local activeLeg = ap.legPos or ap.targetPos
 	data.mn_followActive = true
 	data.mn_guideHold = hold
 	data.mn_speed = speed
-	data.mn_guideLegTime = "900ms"
-	if ap.targetPos ~= nil then
-		data.positionVec3 = { x = ap.targetPos.x, y = ap.targetPos.y, z = ap.targetPos.z }
+	data.mn_moveEpoch = ap.moveEpoch or 0
+	if ap.legMode == "direct" then
+		data.mn_stopDist = 0.8
+		data.mn_successDist = 0.0
+	end
+	if activeLeg ~= nil then
+		data.positionVec3 = { x = activeLeg.x, y = activeLeg.y, z = activeLeg.z }
 	end
 	return true
 end
@@ -1545,6 +1746,17 @@ function M.AutopilotStop(reason)
 	ap.recoveries = 0
 	ap.lastRecoverAt = 0
 	ap.followLostAt = nil
+	ap.followArmed = false
+	ap.guideHold = false
+	ap.lastGuideSpeed = nil
+	ap.moveEpoch = 0
+	ap.legMode = "direct"
+	ap.legPos = nil
+	ap.legTryIdx = 0
+	ap.legFailCount = 0
+	ap.guideStartPos = nil
+	ap.guideLastPos = nil
+	ap.guideLastProgressAt = 0
 	M.AutopilotRemoveGuides()
 	M.AutopilotEnableMap(M.apActiveMap, false)
 
@@ -1564,7 +1776,7 @@ function M.AutopilotStop(reason)
 			elseif reason == "private" or reason == "threshold" then
 				apBanner("@ui_mn_ap_blocked")
 			end
-			if (reason == "move_failed" or reason == "stuck") and type(onFailed) == "function" then
+			if (reason == "move_failed" or reason == "stuck" or reason == "unreachable") and type(onFailed) == "function" then
 				pcall(onFailed, reason)
 			elseif type(onStopped) == "function" then
 				pcall(onStopped, reason)
@@ -1623,13 +1835,24 @@ function M.AutopilotRecover(why)
 	ap.guideName = gname
 	ap.followedOnce = false
 	ap.followLostAt = nil
+	ap.followArmed = false
 	ap.guideArrived = false
 	ap.startedAt = now
 	ap.lastPos = { x = pp.x, y = pp.y, z = pp.z }
 	ap.lastProgressAt = now
 	ap.trespassLogged = false
+	ap.legMode = "direct"
+	ap.legPos = ap.targetPos
+	ap.legTryIdx = 0
+	ap.legFailCount = 0
+	ap.moveEpoch = 0
+	ap.guideHold = false
+	ap.guideStartPos = { x = sx, y = sy, z = sz }
+	ap.guideLastPos = { x = sx, y = sy, z = sz }
+	ap.guideLastProgressAt = now
 
 	local initSpeed = M.AutopilotDesiredPace(me, 0)
+	ap.lastGuideSpeed = initSpeed
 	if M.NpcOrder ~= nil then
 		local tok = M.NpcOrder(guide, {
 			pos = ap.targetPos,
@@ -1660,20 +1883,15 @@ function M.AutopilotRecover(why)
 		ap.orderToken = tok
 	end
 
-	local function engageFollow()
+	local function startWatch()
 		if not ap.active or ap.gen ~= myGen then return end
 		apHideGuide(guide)
-		pcall(function()
-			if me.actor ~= nil and me.actor.StartFollow ~= nil then
-				me.actor:StartFollow(guide.id)
-			end
-		end)
 		M.AutopilotStartWatchdog(myGen)
 	end
 	if Script ~= nil and Script.SetTimer ~= nil then
-		Script.SetTimer(500, engageFollow)
+		Script.SetTimer(250, startWatch)
 	else
-		engageFollow()
+		startWatch()
 	end
 	return true
 end
@@ -1759,36 +1977,49 @@ function M.AutopilotStartWatchdog(gen)
 				end
 			end
 		end
-		-- Check follow engagement / manual takeover / non-user drop recovery
-		local isFol = false
-		pcall(function()
-			if me.actor ~= nil and me.actor.IsFollowing ~= nil then
-				isFol = apBool(me.actor:IsFollowing(ap.guide.id))
-			end
-		end)
-		if isFol then
-			ap.followedOnce = true
-			ap.followLostAt = nil
-		elseif ap.userCancelled then
-			M.AutopilotStop("manual"); return
-		elseif not ap.followedOnce and (now - ap.startedAt) <= 2.2 then
-			pcall(function()
-				if me.actor ~= nil and me.actor.CanFollow ~= nil and apBool(me.actor:CanFollow(ap.guide.id)) then
-					me.actor:StartFollow(ap.guide.id)
-				end
-			end)
-		else
-			pcall(function()
-				if me.actor ~= nil and me.actor.StartFollow ~= nil then
-					if me.actor.CanFollow == nil or apBool(me.actor:CanFollow(ap.guide.id)) then
+		-- Anti-spin follow engagement: wait until guide has moved >= 1.2m away before calling StartFollow
+		if not ap.followArmed then
+			if apDist2d(pp, gp) >= 1.2 then
+				ap.followArmed = true
+				ap.startedAt = now
+				pcall(function()
+					if me.actor ~= nil and me.actor.StartFollow ~= nil then
 						me.actor:StartFollow(ap.guide.id)
 					end
+				end)
+			end
+		else
+			-- Check follow engagement / manual takeover / non-user drop recovery
+			local isFol = false
+			pcall(function()
+				if me.actor ~= nil and me.actor.IsFollowing ~= nil then
+					isFol = apBool(me.actor:IsFollowing(ap.guide.id))
 				end
 			end)
-			if ap.followLostAt == nil then ap.followLostAt = now end
-			if (now - ap.followLostAt) >= 1.2 then
-				if M.AutopilotRecover("follow_lost") then return end
-				M.AutopilotStop("follow_lost"); return
+			if isFol then
+				ap.followedOnce = true
+				ap.followLostAt = nil
+			elseif ap.userCancelled then
+				M.AutopilotStop("manual"); return
+			elseif not ap.followedOnce and (now - ap.startedAt) <= 2.2 then
+				pcall(function()
+					if me.actor ~= nil and me.actor.CanFollow ~= nil and apBool(me.actor:CanFollow(ap.guide.id)) then
+						me.actor:StartFollow(ap.guide.id)
+					end
+				end)
+			else
+				pcall(function()
+					if me.actor ~= nil and me.actor.StartFollow ~= nil then
+						if me.actor.CanFollow == nil or apBool(me.actor:CanFollow(ap.guide.id)) then
+							me.actor:StartFollow(ap.guide.id)
+						end
+					end
+				end)
+				if ap.followLostAt == nil then ap.followLostAt = now end
+				if (now - ap.followLostAt) >= 1.2 then
+					if M.AutopilotRecover("follow_lost") then return end
+					M.AutopilotStop("follow_lost"); return
+				end
 			end
 		end
 
@@ -1946,6 +2177,16 @@ function M.AutopilotGo(target, opts)
 	ap.recoveries = 0
 	ap.lastRecoverAt = 0
 	ap.followLostAt = nil
+	ap.followArmed = false
+	ap.guideHold = false
+	ap.legMode = "direct"
+	ap.legPos = destPos
+	ap.legTryIdx = 0
+	ap.legFailCount = 0
+	ap.moveEpoch = 0
+	ap.guideStartPos = { x = sx, y = sy, z = sz }
+	ap.guideLastPos = { x = sx, y = sy, z = sz }
+	ap.guideLastProgressAt = ap.startedAt
 	ap.lastHealth = nil
 	pcall(function() if me.soul ~= nil and me.soul.GetState ~= nil then ap.lastHealth = tonumber(me.soul:GetState("health")) end end)
 	ap.onArrived = opts.onArrived
@@ -1953,6 +2194,7 @@ function M.AutopilotGo(target, opts)
 	ap.onFailed = opts.onFailed
 
 	local initSpeed = M.AutopilotDesiredPace(me, 0)
+	ap.lastGuideSpeed = initSpeed
 	if M.NpcOrder ~= nil then
 		local tok, oerr = M.NpcOrder(guide, {
 			pos = destPos,
@@ -1988,20 +2230,15 @@ function M.AutopilotGo(target, opts)
 	M.AutopilotEnableMap(M.apActiveMap, true)
 	M.AutopilotRenderHud()
 
-	local function engageFollow()
+	local function startWatch()
 		if not ap.active or ap.gen ~= myGen then return end
 		apHideGuide(guide)
-		pcall(function()
-			if me.actor ~= nil and me.actor.StartFollow ~= nil then
-				me.actor:StartFollow(guide.id)
-			end
-		end)
 		M.AutopilotStartWatchdog(myGen)
 	end
 	if Script ~= nil and Script.SetTimer ~= nil then
-		Script.SetTimer(600, engageFollow)
+		Script.SetTimer(250, startWatch)
 	else
-		engageFollow()
+		startWatch()
 	end
 
 	apLog(string.format("BRIDGE autopilot start target=%s pos=%.2f,%.2f,%.2f radius=%.1f indoors=%s private=%s",
@@ -2360,6 +2597,17 @@ function M.AutopilotCleanup()
 	M.ap.recoveries = 0
 	M.ap.lastRecoverAt = 0
 	M.ap.followLostAt = nil
+	M.ap.followArmed = false
+	M.ap.guideHold = false
+	M.ap.lastGuideSpeed = nil
+	M.ap.moveEpoch = 0
+	M.ap.legMode = "direct"
+	M.ap.legPos = nil
+	M.ap.legTryIdx = 0
+	M.ap.legFailCount = 0
+	M.ap.guideStartPos = nil
+	M.ap.guideLastPos = nil
+	M.ap.guideLastProgressAt = 0
 	M.apWatcherGen = M.apWatcherGen + 1
 	M.apVoiceListening = false
 	M.apTrigDown = false

@@ -219,9 +219,13 @@ case("autopilot_pacing_overload_and_sprint", function(E, M, check)
 	check(s3 == "Walk", "overloaded -> Walk")
 	player.soul.stats.enc = 10
 
-	-- Large gap pauses guide so player catches up
+	-- Large gap pauses guide so player catches up (with hysteresis)
 	local _, h4 = M.AutopilotDesiredPace(player, 5.2)
-	check(h4 == true, "gap > 4.5m -> hold")
+	check(h4 == true, "gap > 3.8m -> hold")
+	local _, h5 = M.AutopilotDesiredPace(player, 3.0, true)
+	check(h5 == true, "prevHold=true at gap=3.0m -> stay hold (>2.6m)")
+	local _, h6 = M.AutopilotDesiredPace(player, 2.2, true)
+	check(h6 == false, "prevHold=true at gap=2.2m -> resume (<=2.6m)")
 end)
 
 case("autopilot_shortlist_no_hint_and_onload_cleanup", function(E, M, check)
@@ -607,14 +611,20 @@ case("autopilot_auto_recovery_and_stick_cancel", function(E, M, check)
 	setupWorld(E, M)
 	local origStartFollow = player.actor.StartFollow
 
-	-- 1. Unexpected IsFollowing == false with no cancel key/stick triggers AutopilotRecover("follow_lost")
+	-- 1. Anti-spin guard + unexpected IsFollowing == false triggers AutopilotRecover("follow_lost")
 	local stopWhy = nil
 	M.AutopilotGo({ x = 100, y = 180, z = 10 }, { onStopped = function(r) stopWhy = r end })
-	E.advance(1000) -- engages follow & lets watchdog observe followedOnce=true
+	E.advance(700)
 	local g1 = System.GetEntityByName(M.AutopilotState().guideName)
 	check(g1 ~= nil and math.abs(g1:GetWorldPos().y - 100.0) < 0.05,
 		"guide must spawn at Henry's exact position (got y=" .. tostring(g1 and g1:GetWorldPos().y) .. ")")
-	check(M.AutopilotState().followedOnce == true, "watchdog must observe initial follow")
+	check(player.actor:IsFollowing() == false and M.ap.followArmed == false,
+		"anti-spin guard must NOT call StartFollow while guide is <1.2m away")
+	-- Guide moves 2.0m away -> follow arms and watchdog observes followedOnce=true
+	g1:SetWorldPos({ x = 100, y = 102.0, z = 10 })
+	E.advance(400)
+	check(M.ap.followArmed == true and M.AutopilotState().followedOnce == true,
+		"watchdog must arm StartFollow once guide is >=1.2m away and observe followedOnce=true")
 	player.actor.StartFollow = function() return false end
 	player.followingId = nil
 	E.advance(2000) -- > 1.2s followLostAt window
@@ -669,6 +679,73 @@ case("autopilot_auto_recovery_and_stick_cancel", function(E, M, check)
 	check(holdRec == true and M.AutopilotState().active == true,
 		"hold==true (gap 5.5m) must NOT disable stuck watchdog (rec=" .. tostring(M.ap.recoveries) .. ")")
 	M.AutopilotStop("test")
+end)
+
+case("autopilot_long_distance_chunking_and_antispins", function(E, M, check)
+	setupWorld(E, M)
+	M.apSprintHeld = false
+	M.apWalkToggle = false
+	local stopWhy, failedWhy = nil, nil
+	M.AutopilotGo({ x = 3780, y = 100, z = 10, label = "Far Point" }, {
+		onStopped = function(r) stopWhy = r end,
+		onFailed = function(r) failedWhy = r end,
+	})
+	local g = System.GetEntityByName(M.AutopilotState().guideName)
+	local data = { mn_playerTrespassBlocked = false, mn_guideTrespassBlocked = false }
+	check(M.AutopilotGuideStep(g, data) == true, "initial GuideStep succeeds")
+	local ep0 = data.mn_moveEpoch
+	E.advance(400)
+	check(M.AutopilotGuideStep(g, data) == true and data.mn_moveEpoch == ep0,
+		"unchanged speed/leg must NOT bump moveEpoch or interrupt Move")
+
+	-- Speed change bumps moveEpoch once
+	M.apSprintHeld = true
+	M.AutopilotGuideStep(g, data)
+	check(data.mn_moveEpoch == ep0 + 1, "speed change must bump moveEpoch once (got " .. tostring(data.mn_moveEpoch) .. ")")
+	M.apSprintHeld = false
+	M.AutopilotGuideStep(g, data)
+	local ep1 = data.mn_moveEpoch
+
+	-- Long-distance Move failure triggers 280m rolling chunk fallback
+	check(M.AutopilotGuideMoveFailed(g, data, "failed") == true, "first chunk fallback succeeds")
+	check(M.ap.legMode == "chunk" and data.mn_moveEpoch == ep1 + 1,
+		"expected chunk mode and incremented moveEpoch (mode=" .. tostring(M.ap.legMode) .. ")")
+	check(data.mn_stopDist == 6.0 and data.mn_successDist == 12.0,
+		"chunk tolerances must be 6.0/12.0")
+	local dChunk = math.abs(M.ap.legPos.x - 100)
+	check(dChunk >= 270 and dChunk <= 290, "first chunk should be ~280m ahead (got " .. tostring(dChunk) .. ")")
+
+	-- Guide reaching within 70m of legPos advances to the next 280m chunk
+	local epChunk1 = data.mn_moveEpoch
+	g:SetWorldPos({ x = M.ap.legPos.x - 50, y = 100, z = 10 })
+	player:SetWorldPos({ x = M.ap.legPos.x - 52, y = 100, z = 10 })
+	M.AutopilotGuideStep(g, data)
+	check(M.ap.legMode == "chunk" and data.mn_moveEpoch == epChunk1 + 1 and M.ap.legPos.x > 550,
+		"approaching chunk must advance to next ~280m chunk (legX=" .. tostring(M.ap.legPos.x) .. ")")
+
+	-- Reaching <= 280m from final target switches back to direct
+	local epChunk2 = data.mn_moveEpoch
+	g:SetWorldPos({ x = 3550, y = 100, z = 10 })
+	player:SetWorldPos({ x = 3548, y = 100, z = 10 })
+	M.ap.legPos = { x = 3570, y = 100, z = 10 }
+	M.AutopilotGuideStep(g, data)
+	check(M.ap.legMode == "direct" and data.mn_moveEpoch == epChunk2 + 1 and data.mn_stopDist == 0.8 and data.mn_successDist == 0.0,
+		"within 280m of goal must switch back to direct (mode=" .. tostring(M.ap.legMode) .. ")")
+
+	-- Off-NavMesh failure near target tries radial snap candidates then stops cleanly with unreachable
+	local tries = 0
+	local sawSnap = false
+	for _ = 1, 15 do
+		local keep = M.AutopilotGuideMoveFailed(g, data, "failed")
+		if keep then
+			tries = tries + 1
+			if M.ap.legMode == "snap" then sawSnap = true end
+		else
+			break
+		end
+	end
+	check(sawSnap == true and tries == 8 and failedWhy == "unreachable" and M.AutopilotState().active == false,
+		"off-NavMesh must try 8 snap candidates then stop unreachable (snap=" .. tostring(sawSnap) .. " tries=" .. tostring(tries) .. " failed=" .. tostring(failedWhy) .. " stop=" .. tostring(stopWhy) .. ")")
 end)
 
 case("autopilot_map_fade_fallback_timer", function(E, M, check)
