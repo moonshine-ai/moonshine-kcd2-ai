@@ -8,6 +8,7 @@ M.apXml = "Libs/Config/moonshine_autopilot_input.xml"
 M.apMainMap = "moonshine_ap_main"
 M.apActiveMap = "moonshine_ap_active"
 M.apPickerMap = "moonshine_ap_picker"
+M.apMapScreenMap = "moonshine_ap_map"
 M.apHudElem = "MoonshineAutopilotHud"
 M.apCfgPaths = {
 	"mods/moonshine_names/autopilot.cfg",
@@ -50,6 +51,15 @@ M.apMapCache = {
 }
 M.apQuestLogListener = {}
 M.apQuestLogRegistered = false
+M.apMapUi = {
+	open = false,
+	instanceId = nil,
+	hoveredText = nil,
+	hoveredFastTravel = nil,
+	lastEventAt = 0,
+	pendingTarget = nil,
+	launchGen = 0,
+}
 M.apQuestTouchCounter = 0
 M.apQuestTouchSeq = {}
 M.apQuestDigests = {}
@@ -266,6 +276,28 @@ function M.AutopilotRenderHud()
 		M.AutopilotHudShow(html, 44, 98)
 		return
 	end
+	if M.apMapUi and M.apMapUi.open then
+		if M.apMapUi.pendingTarget ~= nil then
+			local lbl = apTruncate(M.apMapUi.pendingTarget.label, 38)
+			local lines = {
+				string.format(
+					"<p align='left'><font face='DefaultFont' size='18' color='#9EE493'>Walk armed: %s</font></p>",
+					apEscapeHtml(lbl)
+				),
+				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close map to walk  ·  [N / L3] Cancel</font></p>",
+			}
+			M.AutopilotHudShow(table.concat(lines, ""), 76, 98)
+			return
+		end
+		local preview = M.apMapUi.hoveredText or M.apMapUi.hoveredFastTravel
+		local msg = (preview ~= nil and preview ~= "")
+			and ("[N / L3] Walk to " .. apTruncate(preview, 36))
+			or "[N / L3] Walk to cursor"
+		local html = "<p align='right'><font face='DefaultFont' size='18' color='#FFECA5'>"
+			.. apEscapeHtml(msg) .. "</font></p>"
+		M.AutopilotHudShow(html, 44, 94)
+		return
+	end
 	if M.apPicker.open then
 		local items = M.apPicker.items or {}
 		local total = #items
@@ -342,7 +374,7 @@ function M.AutopilotArmMaps(who)
 		who = M.Player ~= nil and M.Player() or rawget(_G, "player")
 	end
 	if who ~= nil and who.id ~= nil and ActionMapManager.SetActionListener ~= nil and M.apListenerId ~= who.id then
-		for _, nm in ipairs({ M.apMainMap, M.apActiveMap, M.apPickerMap }) do
+		for _, nm in ipairs({ M.apMainMap, M.apActiveMap, M.apPickerMap, M.apMapScreenMap }) do
 			pcall(function() ActionMapManager.SetActionListener(nm, who.id) end)
 		end
 		M.apListenerId = who.id
@@ -350,6 +382,7 @@ function M.AutopilotArmMaps(who)
 	M.AutopilotEnableMap(M.apMainMap, M.AutopilotIsEnabled())
 	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true)
 	M.AutopilotEnableMap(M.apPickerMap, M.apPicker.open == true)
+	M.AutopilotEnableMap(M.apMapScreenMap, M.apMapUi ~= nil and M.apMapUi.open == true)
 	if not M.apQuestLogRegistered and UIAction ~= nil and UIAction.RegisterElementListener ~= nil then
 		M.apQuestLogListener.OnQuestLogEvent = function()
 			pcall(M.AutopilotSyncVanillaQuests)
@@ -643,7 +676,154 @@ function M.AutopilotSyncVanillaQuests()
 	end
 end
 
-function M.AutopilotOnMapEvent(event, args)
+local function apStripHtml(s)
+	if s == nil then return "" end
+	local t = tostring(s)
+	t = string.gsub(t, "<[^>]+>", "")
+	t = string.gsub(t, "[\r\n\t]+", " ")
+	t = string.gsub(t, "  +", " ")
+	t = string.match(t, "^%s*(.-)%s*$") or ""
+	return t
+end
+
+function M.AutopilotReadMapCursor()
+	if UIAction == nil or UIAction.CallFunction == nil then return nil, nil end
+	local order = {}
+	local seen = {}
+	local function addInst(id)
+		if id ~= nil and not seen[id] then
+			seen[id] = true
+			order[#order + 1] = id
+		end
+	end
+	if M.apMapUi ~= nil then addInst(M.apMapUi.instanceId) end
+	addInst(0)
+	addInst(-1)
+	for _, inst in ipairs(order) do
+		local okX, rx = pcall(function() return UIAction.CallFunction("ApseMap", inst, "GetCurrentCursorPosX") end)
+		local okY, ry = pcall(function() return UIAction.CallFunction("ApseMap", inst, "GetCurrentCursorPosY") end)
+		local wx = okX and tonumber(rx) or nil
+		local wy = okY and tonumber(ry) or nil
+		if wx ~= nil and wy ~= nil and wx == wx and wy == wy and not (wx == 0 and wy == 0) then
+			return wx, wy
+		end
+	end
+	return nil, nil
+end
+
+function M.AutopilotIsMapVisible()
+	if UIAction ~= nil and UIAction.IsVisible ~= nil then
+		local ok, v = pcall(function() return UIAction.IsVisible("ApseMap", 0, "map") end)
+		if ok then return v == true end
+	end
+	return M.apMapUi ~= nil and M.apMapUi.open == true
+end
+
+function M.AutopilotSetMapOpen(on)
+	local b = (on == true)
+	if b == M.apMapUi.open then return end
+	M.apMapUi.open = b
+	if b then
+		if M.apPicker.open then M.AutopilotPickerClose() end
+		M.AutopilotEnableMap(M.apMapScreenMap, true)
+	else
+		M.apMapUi.instanceId = nil
+		M.apMapUi.hoveredText = nil
+		M.apMapUi.hoveredFastTravel = nil
+		M.AutopilotEnableMap(M.apMapScreenMap, false)
+	end
+	M.AutopilotRenderHud()
+end
+
+function M.AutopilotArmFromMap()
+	if not M.AutopilotIsEnabled() then return false end
+	local wx, wy = M.AutopilotReadMapCursor()
+	if wx == nil and M.apMapCache and M.apMapCache.checkpoint ~= nil then
+		wx = M.apMapCache.checkpoint.x
+		wy = M.apMapCache.checkpoint.y
+	end
+	apLog(string.format("BRIDGE autopilot map_cursor x=%s y=%s hover=%s ft=%s",
+		tostring(wx), tostring(wy), tostring(M.apMapUi.hoveredText), tostring(M.apMapUi.hoveredFastTravel)))
+	if wx == nil or wy == nil then return false end
+
+	local label = (M.apMapUi.hoveredText ~= nil and M.apMapUi.hoveredText ~= "") and M.apMapUi.hoveredText
+		or ((M.apMapUi.hoveredFastTravel ~= nil and M.apMapUi.hoveredFastTravel ~= "") and M.apMapUi.hoveredFastTravel or nil)
+	local radius = 0
+	local cursorPt = { x = wx, y = wy }
+	local bestDist = 25.0
+	local bestObj = nil
+
+	local function considerObj(obj)
+		if obj == nil or obj.pos == nil then return end
+		local d = apDist2d(cursorPt, obj.pos)
+		if d <= bestDist then
+			bestDist = d
+			bestObj = obj
+		end
+	end
+
+	for _, m in ipairs((M.apMapCache and M.apMapCache.parsedQuestMarkers) or {}) do
+		considerObj(m)
+	end
+	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
+	for _, m in ipairs(M.AutopilotShortlist(me)) do
+		considerObj(m)
+	end
+	if bestObj ~= nil then
+		wx = bestObj.pos.x
+		wy = bestObj.pos.y
+		radius = tonumber(bestObj.radius) or 0
+		if (label == nil or label == "") and bestObj.label ~= nil and bestObj.label ~= "" then
+			label = bestObj.label
+		end
+	end
+	if label == nil or label == "" then
+		label = string.format("Map Point (%.0f, %.0f)", wx, wy)
+	end
+
+	local dest = {
+		pos = apVec({ x = wx, y = wy }),
+		radius = radius,
+		label = label,
+	}
+	if M.apMapUi.pendingTarget ~= nil
+		and apDist2d(M.apMapUi.pendingTarget.pos, dest.pos) < 5.0
+		and M.apMapUi.pendingTarget.label == dest.label then
+		M.apMapUi.pendingTarget = nil
+		apLog("BRIDGE autopilot map_armed cancelled target=" .. tostring(dest.label))
+	else
+		M.apMapUi.pendingTarget = dest
+		apLog(string.format("BRIDGE autopilot map_armed target=%s pos=%.2f,%.2f radius=%.1f",
+			tostring(dest.label), dest.pos.x, dest.pos.y, dest.radius))
+	end
+	M.AutopilotRenderHud()
+	return true
+end
+
+function M.AutopilotOnMapClosed(why)
+	local pLabel = (M.apMapUi.pendingTarget and M.apMapUi.pendingTarget.label) or "none"
+	apLog("BRIDGE autopilot map_closed why=" .. tostring(why) .. " pending=" .. tostring(pLabel))
+	M.AutopilotSetMapOpen(false)
+	if M.apMapUi.pendingTarget == nil then return end
+	local target = M.apMapUi.pendingTarget
+	M.apMapUi.pendingTarget = nil
+	M.apMapUi.launchGen = (M.apMapUi.launchGen or 0) + 1
+	local gen = M.apMapUi.launchGen
+	local function launch()
+		if gen ~= M.apMapUi.launchGen then return end
+		if not M.AutopilotIsEnabled() or M.apMapUi.open then return end
+		local ok, why = M.AutopilotGo(target)
+		apLog("BRIDGE autopilot map_launch target=" .. tostring(target.label)
+			.. " ok=" .. tostring(ok) .. " why=" .. tostring(why))
+	end
+	if Script ~= nil and Script.SetTimer ~= nil then
+		Script.SetTimer(650, launch)
+	else
+		launch()
+	end
+end
+
+function M.AutopilotOnMapEvent(event, args, instance)
 	if event == nil then return end
 	local ev = tostring(event)
 	if ev == "SetCheckpoint" and type(args) == "table" then
@@ -662,6 +842,53 @@ function M.AutopilotOnMapEvent(event, args)
 			local pm = apGetUiArray("ApseMap", "PoiMarkers")
 			if type(pm) == "table" and #pm > 0 then M.apMapCache.poiMarkers = pm end
 		end)
+	end
+	if ev == "OnUpdatingChanged" then
+		M.apMapUi.lastEventAt = apNow()
+		local upd = (type(args) == "table") and (args.updating ~= nil and args.updating or args[0] or args[1]) or args
+		if upd == true or upd == 1 or upd == "true" then
+			if instance ~= nil and (M.apMapUi.instanceId == nil or instance ~= 0) then
+				M.apMapUi.instanceId = instance
+			end
+			M.AutopilotSetMapOpen(true)
+		end
+	elseif ev == "OnShow"
+		or ev == "OnCursorOnActiveAreaChanged"
+		or ev == "OnShowTooltipPos"
+		or ev == "OnUpdateTooltip"
+		or ev == "OnHideTooltip"
+		or ev == "OnHighlightFastTravelPoint"
+		or ev == "OnUnhighlightFastTravelPoint"
+		or ev == "OnDoubleClicked" then
+		M.apMapUi.lastEventAt = apNow()
+		if instance ~= nil and (M.apMapUi.instanceId == nil or instance ~= 0) then
+			M.apMapUi.instanceId = instance
+		end
+		M.AutopilotSetMapOpen(true)
+		if ev == "OnShowTooltipPos" and type(args) == "table" then
+			local clean = apStripHtml(args.Text or args[1])
+			if clean ~= "" then M.apMapUi.hoveredText = clean end
+			M.AutopilotRenderHud()
+		elseif ev == "OnHideTooltip" then
+			M.apMapUi.hoveredText = nil
+			M.AutopilotRenderHud()
+		elseif ev == "OnHighlightFastTravelPoint" and type(args) == "table" then
+			local ftTxt = apStripHtml(args.Text or args[2] or args.Id or args[1])
+			if ftTxt ~= "" then M.apMapUi.hoveredFastTravel = ftTxt end
+			M.AutopilotRenderHud()
+		elseif ev == "OnUnhighlightFastTravelPoint" then
+			M.apMapUi.hoveredFastTravel = nil
+			M.AutopilotRenderHud()
+		end
+	elseif ev == "OnHide" or ev == "OnUnload" or ev == "OnInstanceDestroyed" then
+		if M.apMapUi.open and (instance == nil or M.apMapUi.instanceId == nil or instance == M.apMapUi.instanceId) then
+			M.AutopilotOnMapClosed(ev)
+		end
+	elseif ev == "OnPlayAudio" and type(args) == "table" then
+		local trig = tostring(args.TriggerName or args[1] or "")
+		if trig == "ui_apse_close" then
+			M.AutopilotOnMapClosed("audio_close")
+		end
 	end
 end
 
@@ -1458,6 +1685,18 @@ end
 
 function M.AutopilotOnAction(action, activation, value)
 	if not M.AutopilotIsEnabled() then return false end
+	if action == "map_ui_walk" then
+		if activation == "press" and M.apMapUi and M.apMapUi.open then
+			M.AutopilotArmFromMap()
+			return true
+		end
+		return false
+	elseif action == "map_ui_close" then
+		if activation == "press" and M.apMapUi and M.apMapUi.open then
+			M.AutopilotOnMapClosed("key")
+		end
+		return false
+	end
 	if action == "map_sprint" then
 		M.apSprintHeld = (activation == "press")
 		return false
@@ -1523,6 +1762,7 @@ function M.AutopilotOnAction(action, activation, value)
 
 	-- Controller LB hold opens persistent destination picker outside combat/dialog/Look-at
 	if action == "map_pad_lb" then
+		if M.apMapUi and M.apMapUi.open then return false end
 		if activation == "press" then
 			M.apLbHeld = true
 			return false
@@ -1542,6 +1782,13 @@ function M.AutopilotOnAction(action, activation, value)
 
 	-- Main trigger key (N by default): hold opens persistent destination picker outside combat; tap walks/stops
 	if action == "map_trigger" then
+		if M.apMapUi and M.apMapUi.open then
+			if activation == "press" then
+				M.AutopilotArmFromMap()
+				return true
+			end
+			return true
+		end
 		if M.active or (M.InDialog and M.InDialog()) then return false end
 		if activation == "press" then
 			M.apTrigDown = true
@@ -1662,6 +1909,13 @@ function M.AutopilotCleanup()
 	M.apPicker.items = {}
 	M.apPicker.idx = 1
 	M.apPicker.scroll = 1
+	M.apMapUi.open = false
+	M.apMapUi.instanceId = nil
+	M.apMapUi.hoveredText = nil
+	M.apMapUi.hoveredFastTravel = nil
+	M.apMapUi.pendingTarget = nil
+	M.apMapUi.launchGen = (M.apMapUi.launchGen or 0) + 1
+	M.AutopilotEnableMap(M.apMapScreenMap, false)
 	M.apListenerId = nil
 	M.apQuestLogRegistered = false
 	M.AutopilotRemoveGuides()

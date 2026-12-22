@@ -1116,9 +1116,18 @@ function Engine.installGlobals()
             if name == "SequenceList" then Engine.hud.rows = values end
             if name == "ActionHints" then Engine.hud.hints = values end
         end,
-        CallFunction = function(_, _, name, ...)
+        CallFunction = function(element, _, name, ...)
             Engine.hud.calls[#Engine.hud.calls + 1] = name
             Engine.hud.args[#Engine.hud.calls] = { ... }
+            local cr = Engine.hud.callResults
+            if cr ~= nil then
+                local key = tostring(element) .. ":" .. tostring(name)
+                if cr[key] ~= nil then return cr[key] end
+            end
+        end,
+        IsVisible = function(element, _, mc)
+            if mc ~= nil and Engine.hud.visible[mc] ~= nil then return Engine.hud.visible[mc] == true end
+            return Engine.hud.visible[element] == true
         end,
         -- A clip of the game's HUD shown or hidden by name (the caption's Subtitles clip,
         -- emit.cpp Caption), kept in hud.visible for a case to read.

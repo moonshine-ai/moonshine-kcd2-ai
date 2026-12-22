@@ -41,4 +41,9 @@
 		<action name="map_pick_close" onPress="1" keyboard="backspace" />
 		<action name="map_pick_hold_release" onRelease="1" keyboard="n" xboxpad="xi_shoulderl" pspad="pad_l1" />
 	</actionmap>
+	<actionmap name="moonshine_ap_map" priority="cheats_haste" exclusivity="0">
+		<action name="map_ui_walk" onPress="1" keyboard="n" xboxpad="xi_thumbl" pspad="pad_l3" />
+		<action name="map_ui_close" onPress="1" keyboard="escape" xboxpad="xi_b" pspad="pad_circle" />
+		<action name="map_ui_close" onPress="1" keyboard="m" />
+	</actionmap>
 </profile>

@@ -334,4 +334,63 @@ case("autopilot_picker_hold_lb_n_scroll_recency_and_controls", function(E, M, ch
 	M.AutopilotStop("test")
 end)
 
+case("autopilot_map_view_arm_and_launch_on_close", function(E, M, check)
+	setupWorld(E, M)
+	E.hud.callResults = {
+		["ApseMap:GetCurrentCursorPosX"] = 140,
+		["ApseMap:GetCurrentCursorPosY"] = 160,
+	}
+
+	-- Simulate real wl1 ApseMap lifecycle: OnShow(130725), OnUpdatingChanged true->false, dummy instance 0 teardown
+	M.AutopilotOnMapEvent("OnShow", {}, 130725)
+	check(M.apMapUi.open == true and M.apMapUi.instanceId == 130725, "OnShow must open map and capture live instanceId")
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = true }, 130725)
+	M.AutopilotOnMapEvent("OnUpdatingChanged", { [0] = false }, 130725)
+	check(M.apMapUi.open == true, "OnUpdatingChanged false must NOT close the Map")
+	M.AutopilotOnMapEvent("OnUnload", {}, 0)
+	check(M.apMapUi.open == true, "dummy instance 0 OnUnload must NOT close live Map instance 130725")
+
+	-- Hover a marker with HTML formatting
+	M.AutopilotOnMapEvent("OnShowTooltipPos", { Text = "<b>Blacksmith</b>", X = 400, Y = 300 }, 130725)
+	check(M.apMapUi.open == true, "map view must remain open on hover")
+	check(E.maps[M.apMapScreenMap] == true, "moonshine_ap_map must be enabled while Map is open")
+	local h1 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
+	check(string.find(h1, "[N / L3] Walk to Blacksmith", 1, true) ~= nil, "hover HUD prompt missing, got: " .. tostring(h1))
+
+	-- LB must pass through on the Map (does not open gameplay picker)
+	local lbTaken = M.AutopilotOnAction("map_pad_lb", "press")
+	M.AutopilotOnAction("map_pad_lb", "hold")
+	check(lbTaken == false and M.apPicker.open == false, "LB must not open gameplay picker while Map is open")
+
+	-- Press N/L3 to arm destination (does NOT start walking until Map closes)
+	local taken = M.AutopilotOnAction("map_ui_walk", "press")
+	check(taken == true, "map_ui_walk must consume press")
+	check(M.apMapUi.pendingTarget ~= nil, "pendingTarget must be set")
+	check(M.apMapUi.pendingTarget.label == "Blacksmith", "label must strip HTML, got " .. tostring(M.apMapUi.pendingTarget.label))
+	check(M.apMapUi.pendingTarget.pos.x == 140 and M.apMapUi.pendingTarget.pos.y == 160, "coords must match cursor")
+	check(M.AutopilotState().active == false, "must not start walking while Map is still open")
+	local h2 = E.hud.vars[M.apHudElem] and E.hud.vars[M.apHudElem].bodyHtml or ""
+	check(string.find(h2, "Walk armed: Blacksmith", 1, true) ~= nil, "armed HUD prompt missing, got: " .. tostring(h2))
+
+	-- Pressing N/L3 again on the same spot cancels the armed walk
+	M.AutopilotOnAction("map_ui_walk", "press")
+	check(M.apMapUi.pendingTarget == nil, "second press on same spot must cancel armed target")
+
+	-- Arm again, then close the Map (must return false so KCD2 closes the Map)
+	M.AutopilotOnAction("map_ui_walk", "press")
+	check(M.apMapUi.pendingTarget ~= nil, "re-armed target")
+	local closeTaken = M.AutopilotOnAction("map_ui_close", "press")
+	check(closeTaken == false, "map_ui_close MUST return false to pass through to apse_close")
+	M.AutopilotOnMapEvent("OnHide", {}, 130725)
+	check(M.apMapUi.open == false, "Map must be marked closed")
+	check(E.maps[M.apMapScreenMap] == false, "moonshine_ap_map must disable on close")
+	check(E.hud.shown[M.apHudElem] == false, "HUD must hide immediately on Map close")
+	check(M.AutopilotState().active == false, "should wait for Apse fade-out before walking")
+
+	E.advance(700)
+	check(M.AutopilotState().active == true and M.AutopilotState().label == "Blacksmith",
+		"autopilot must auto-start after Map closes (active=" .. tostring(M.AutopilotState().active) .. " label=" .. tostring(M.AutopilotState().label) .. ")")
+	M.AutopilotStop("test")
+end)
+
 return { cases = cases, order = order }

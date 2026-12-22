@@ -16512,7 +16512,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\tend\n";
     s += "\t\tend\n";
     s += "\tend\n";
-    s += "\tpcall(function() if " + g + ".AutopilotOnMapEvent then " + g + ".AutopilotOnMapEvent(event, args) end end)\n";
+    s += "\tpcall(function() if " + g + ".AutopilotOnMapEvent then " + g + ".AutopilotOnMapEvent(event, args, instance) end end)\n";
     s += "end\n";
     s += "function " + g + ".MapProbe()\n";
     s += "\tif " + g + ".mapProbed then return end\n";
