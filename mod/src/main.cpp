@@ -611,6 +611,16 @@ int main(int argc, char** argv) {
                         loc_extras.push_back(std::move(row));
                     }
                 }
+                // And a seek's clue-holders (Plump as a Friar's neighbours), their native Talk rows.
+                if (!q.clues.empty()) {
+                    for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+                        data_pak.add(level_dir + kcd2::clue_node(q.id, i) + ".xml",
+                                     kcd2::emit_clue_dialogue(o.modid, q, i));
+                    }
+                    for (auto& row : kcd2::clue_localization(o.modid, q)) {
+                        loc_extras.push_back(std::move(row));
+                    }
+                }
                 // And the giver's hail as a bark of his own (In the Stocks' Benesh).
                 if (!q.hail.empty()) {
                     data_pak.add(level_dir + kcd2::hail_node(q.id) + ".xml", kcd2::emit_hail_dialogue(o.modid, q));

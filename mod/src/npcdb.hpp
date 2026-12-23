@@ -533,9 +533,12 @@ struct Quest {
     // Nov 2026: "the people to talk to should be marked on the map"; 9 Nov 2026: "a
     // separate objective to talk to each of the women"). Empty for any other quest.
     struct Clue {
-        std::string soul;  // soul_name
-        std::string name;  // their generated name, for the objective
-        std::string guid;  // their soul_id
+        std::string soul;    // soul_name
+        std::string name;    // their generated name, for the objective
+        std::string guid;    // their soul_id
+        std::string gender;  // male/female, for voicing
+        std::string label;   // topic label (npc_knowledge.label)
+        std::string text;    // spoken reply (npc_knowledge.text)
         // A holder whose answer gives nothing (npc_knowledge.clue_blank; Sibyl, who knows
         // nothing of the cat and wants to know nothing, bugs.txt 9 Nov 2026): asking them
         // closes their objective and takes their marker off like any holder's, but does

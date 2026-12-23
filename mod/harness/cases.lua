@@ -4850,6 +4850,89 @@ case("Clues: a seek's clue asked at a holder makes that holder's own token, and 
     check(M.Count(player, q.clues[1].token) == 1 and M.QuestFlagLetters(f) == "zz", "the first holder's token, two z")
 end)
 
+case("Clues: native Skald clue dialogues arm globals, grant roles, and complete with whoOverride", function(E, M, check)
+    local id, q
+    for cid, cq in pairs(M.quests) do
+        if cq.kind == "seek" and cq.clues ~= nil and (id == nil or cid < id) then id, q = cid, cq end
+    end
+    check(q ~= nil and #q.clues >= 2, "a seek with clue-holders")
+
+    local holders = {}
+    local speaking, blank = nil, nil
+    for _, c in ipairs(q.clues) do
+        check(c.meta ~= nil and string.find(c.meta, "_CLUEHOLDER", 1, true) ~= nil, "clue holder meta role set for " .. c.soul)
+        check(c.var ~= nil and c.var ~= "", "clue holder gvar set for " .. c.soul)
+        local inBySoul = false
+        for _, qid in ipairs(M.questsBySoul[c.soul] or {}) do
+            if qid == id then inBySoul = true end
+        end
+        check(inBySoul, c.soul .. " must be listed in M.questsBySoul")
+        holders[c.soul] = E.soul(c.soul)
+        if c.blank then
+            if blank == nil then blank = c end
+        else
+            if speaking == nil then speaking = c end
+        end
+    end
+    check(speaking ~= nil, "at least one speaking clue holder")
+
+    -- Before accept, all clue gvars are 0.
+    M.QuestFlags()
+    for _, c in ipairs(q.clues) do
+        check(E.gvar(c.var) == 0, "clue gvar off before accept for " .. c.soul)
+    end
+
+    -- After accept, all clue gvars are 1 and loaded holders get their metarole.
+    M.QuestCommand(id, "accept")
+    for _, c in ipairs(q.clues) do
+        check(E.gvar(c.var) == 1, "clue gvar on after accept for " .. c.soul)
+        check(M.HasMeta(holders[c.soul], c.meta), "clue role granted on accept for " .. c.soul)
+    end
+
+    -- RegrantRoles re-grants after a load.
+    M.holderGranted = {}
+    for _, c in ipairs(q.clues) do
+        holders[c.soul].soul.metaroles = {}
+    end
+    M.regrantLeft = 1
+    M.RegrantRoles()
+    for _, c in ipairs(q.clues) do
+        check(M.HasMeta(holders[c.soul], c.meta), "clue role regranted for " .. c.soul)
+    end
+
+    -- Native Skald Talk ExitScript runs with M.npc == nil and passes whoOverride.
+    M.npc = nil
+    M.QuestCommand(id, "clue", true, speaking.soul)
+    local f = M.state.quests[id]
+    check(f.clues ~= nil and f.clues[speaking.soul] == true, "speaking clue marked asked via whoOverride")
+    check(M.Count(player, speaking.token) == 1, "speaking clue token dropped")
+    if q.searchToken ~= nil then
+        check(M.Count(player, q.searchToken) == 1, "search token dropped by speaking clue")
+    end
+    check(E.gvar(speaking.var) == 0, "speaking clue gvar turns off immediately")
+    for _, c in ipairs(q.clues) do
+        if c.soul ~= speaking.soul then
+            check(E.gvar(c.var) == 1, "unasked clue gvar stays on for " .. c.soul)
+        end
+    end
+
+    -- Blank holder also drops token and turns off its own gvar immediately via whoOverride.
+    if blank ~= nil then
+        M.npc = nil
+        M.QuestCommand(id, "clue", true, blank.soul)
+        check(f.clues[blank.soul] == true, "blank clue marked asked via whoOverride")
+        check(M.Count(player, blank.token) == 1, "blank clue token dropped")
+        check(E.gvar(blank.var) == 0, "blank clue gvar turns off immediately")
+    end
+
+    -- Once the animal is found (f.heard), all remaining clue gvars turn off.
+    f.heard = true
+    M.QuestFlags()
+    for _, c in ipairs(q.clues) do
+        check(E.gvar(c.var) == 0, "clue gvar off after heard for " .. c.soul)
+    end
+end)
+
 local function bySearch(M)
     local id, q
     for cid, cq in pairs(M.quests) do

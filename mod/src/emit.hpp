@@ -319,6 +319,16 @@ std::string clue_shown_name(const Quest& quest, std::size_t index);
 std::string clue_hidden_class(const Quest& quest, std::size_t index);
 std::string clue_hidden_name(const Quest& quest, std::size_t index);
 std::string clue_type(const std::string& quest_id, std::size_t index);
+// Native Skald Talk dialogues for seek clue-holders (q_<id>_clue_<i>.xml): gated on a
+// Lua-synced global variable (clue_var) so Tier 1 and Tier 2 native Talk both offer the
+// question on fresh and in-progress saves.
+std::string clue_metarole(const std::string& quest_id, std::size_t index);
+std::string clue_role(const std::string& quest_id, std::size_t index);
+std::string clue_node(const std::string& quest_id, std::size_t index);
+std::string clue_var(const std::string& modid, const std::string& quest_id, std::size_t index);
+std::string emit_clue_dialogue(const std::string& modid, const Quest& quest, std::size_t index);
+std::vector<std::pair<std::string, std::string>> clue_localization(const std::string& modid,
+                                                                   const Quest& quest);
 // The place to search (Quest::has_search; bugs.txt 9 Nov 2026: "Once one of the NPCs has
 // mentioned the hen yards, a marker for that area should appear on the map"): the `search`
 // objective, "Search <clue_text>", opened by the token of the search class (73, the letter

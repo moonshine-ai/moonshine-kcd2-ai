@@ -1759,7 +1759,9 @@ void read_clues(sqlite3* db, std::vector<Quest>& quests) {
                                                          nullptr, nullptr, nullptr) == SQLITE_OK;
     const std::string blank = has_blank ? "MAX(COALESCE(k.clue_blank, 0))" : "0";
     const std::string sql =
-        "SELECT k.soul_name, n.soul_id, COALESCE(g.full_name, ''), " + blank + " FROM npc_knowledge k "
+        "SELECT k.soul_name, n.soul_id, COALESCE(g.full_name, ''), " + blank + ", "
+        "COALESCE(n.gender, ''), MAX(COALESCE(k.label, '')), MAX(COALESCE(k.text, '')) "
+        "FROM npc_knowledge k "
         "JOIN npc n USING (soul_name) LEFT JOIN generated_name g ON g.soul_id = n.soul_id "
         "WHERE k.clue_quest = ?1 AND n.soul_id IS NOT NULL "
         "GROUP BY k.soul_name ORDER BY k.soul_name";
@@ -1776,7 +1778,7 @@ void read_clues(sqlite3* db, std::vector<Quest>& quests) {
                 const unsigned char* p = sqlite3_column_text(stmt.get(), col);
                 return std::string(p ? reinterpret_cast<const char*>(p) : "");
             };
-            Quest::Clue clue{text(0), text(2), text(1)};
+            Quest::Clue clue{text(0), text(2), text(1), text(4), text(5), text(6)};
             clue.blank = sqlite3_column_int(stmt.get(), 3) != 0;
             if (clue.guid.empty() || clue.guid == q.giver_guid) continue;
             if (clue.name.empty()) clue.name = clue.soul;

@@ -939,6 +939,9 @@ std::string emit_role_table(const std::string& modid,
         if (q.carries_on()) triple(onward_role(q.id), onward_metarole(q.id));
         if (q.has_helper()) triple(helper_role(q.id), helper_metarole(q.id));
         if (q.has_counsel()) triple(counsel_role(q.id), counsel_metarole(q.id));
+        for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+            triple(clue_role(q.id, i), clue_metarole(q.id, i));
+        }
         if (q.has_duel_taunt()) triple(taunt_role(q.id), taunt_metarole(q.id));
     }
     s += "\t</roles>\r\n";
@@ -1006,6 +1009,9 @@ std::string emit_storm_roles(const std::string& modid,
         if (q.carries_on()) rule("onward", q.onward_soul, onward_role(q.id));
         if (q.has_helper()) rule("helper", q.helper_soul, helper_role(q.id));
         if (q.has_counsel()) rule("counsel", q.counsel_soul, counsel_role(q.id));
+        for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+            rule("clue" + std::to_string(i), q.clues[i - 1].soul, clue_role(q.id, i));
+        }
         // And a duel's man his taunt role (bugs.txt 23 Nov 2026, the yard: four runs of
         // AddMetaRoleByName(MSQ_…_TAUNT) read back false on him and his say never came,
         // where every role with a rule here -- holder, helper, counsel -- read true).
@@ -1794,6 +1800,18 @@ std::string helper_node(const std::string& quest_id) { return quest_node(quest_i
 std::string counsel_metarole(const std::string& quest_id) { return holder_metarole(quest_id) + "_COUNSEL"; }
 std::string counsel_role(const std::string& quest_id) { return counsel_metarole(quest_id) + "_ASK"; }
 std::string counsel_node(const std::string& quest_id) { return quest_node(quest_id) + "_counsel"; }
+std::string clue_metarole(const std::string& quest_id, std::size_t index) {
+    return holder_metarole(quest_id) + "_CLUEHOLDER" + std::to_string(index);
+}
+std::string clue_role(const std::string& quest_id, std::size_t index) {
+    return clue_metarole(quest_id, index) + "_ASK";
+}
+std::string clue_node(const std::string& quest_id, std::size_t index) {
+    return quest_node(quest_id) + "_clue_" + std::to_string(index);
+}
+std::string clue_var(const std::string& modid, const std::string& quest_id, std::size_t index) {
+    return quest_flag_variable(modid, quest_id, "clue_" + std::to_string(index));
+}
 
 namespace {
 
@@ -2256,6 +2274,9 @@ std::string emit_quest_level(const std::string& modid,
     }
     for (const Quest& q : quests) {
         s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + giver_node(q.id) + ".xml") + "\" />\r\n";
+        for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+            s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + clue_node(q.id, i) + ".xml") + "\" />\r\n";
+        }
     }
     for (const bool female : {false, true}) {
         s += "\t\t\t\t<Definition File=\"" + xml_escape(dir + thanks_node(female) + ".xml") + "\" />\r\n";
@@ -2305,6 +2326,10 @@ std::string emit_quest_level(const std::string& modid,
     for (const Quest& q : quests) {
         const std::string gv = giver_node(q.id);
         s += "\t\t\t\t<" + gv + " Name=\"" + gv + "\" />\r\n";
+        for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+            const std::string cn = clue_node(q.id, i);
+            s += "\t\t\t\t<" + cn + " Name=\"" + cn + "\" />\r\n";
+        }
     }
     s += "\t\t\t\t<" + locate_node(level) + " Name=\"" + locate_node(level) + "\" />\r\n";
     s += "\t\t\t\t<" + qa_favor_node(level) + " Name=\"" + qa_favor_node(level) + "\" />\r\n";
@@ -8903,6 +8928,66 @@ std::vector<std::pair<std::string, std::string>> counsel_localization(const std:
     return rows;
 }
 
+std::string emit_clue_dialogue(const std::string& modid, const Quest& quest, std::size_t index) {
+    if (index == 0 || index > quest.clues.size()) {
+        throw std::runtime_error("quest " + quest.id + " clue index out of range");
+    }
+    const Quest::Clue& clue = quest.clues[index - 1];
+    const std::string node = clue_node(quest.id, index);
+    const std::string role = xml_escape(clue_role(quest.id, index));
+    const std::string v_open = clue_var(modid, quest.id, index);
+    const std::string pfx = "clue_" + std::to_string(index) + "_";
+    auto key = [&](const char* field) {
+        return xml_escape(quest_key(modid, quest.id, pfx + field));
+    };
+    const std::string ask_text =
+        "Have you seen " + quest.giver_name + "'s " +
+        (quest.item_name.empty() ? std::string("animal") : quest.item_name) + "?";
+    const std::string reply_text =
+        !clue.text.empty() ? clue.text : std::string("I saw it heading off down the lane not long ago.");
+    auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
+    std::string s = skald_header(modid);
+    s += t(2) + "<FaderDialog Name=\"" + node + "\">\r\n";
+    s += t(3) + "<Text Text=\"" + xml_escape(quest.name + " (clue " + std::to_string(index) + ")") + "\" />\r\n";
+    s += t(3) + kMenuDialogue;
+    s += t(4) + "<Decision Name=\"dec1\" Priority=\"General\">\r\n";
+    s += t(5) + "<Sequences>\r\n";
+    s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+         xml_escape(talking_variable(modid)) + "')!=1\" EndType=\"EndDialogue\" Name=\"ask\" "
+         "ExitScript=\"Moonshine.QuestCommand('" + quest.id + "', 'clue', true, '" +
+         lua_escape(clue.soul) + "')\">\r\n";
+    s += t(7) + "<UiPrompt StringName=\"" + key("ask") + "\" Text=\"" + xml_escape(ask_text) + "\" />\r\n";
+    s += t(7) + "<Elements>\r\n";
+    s += talk_response(8, "HENRY", key("ask"), ask_text);
+    s += talk_response(8, role, key("reply"), reply_text);
+    s += t(7) + "</Elements>\r\n";
+    s += t(6) + "</Sequence>\r\n";
+    s += t(5) + "</Sequences>\r\n";
+    s += t(4) + "</Decision>\r\n";
+    s += t(3) + "</Dialogue>\r\n";
+    s += t(2) + "</FaderDialog>\r\n";
+    s += "\t</Skald>\r\n";
+    s += "</Database>\r\n";
+    return voiced_dialogue(s, clue.gender.empty() ? "female" : clue.gender, clue.soul);
+}
+
+std::vector<std::pair<std::string, std::string>> clue_localization(const std::string& modid,
+                                                                   const Quest& quest) {
+    std::vector<std::pair<std::string, std::string>> rows;
+    const std::string ask_text =
+        "Have you seen " + quest.giver_name + "'s " +
+        (quest.item_name.empty() ? std::string("animal") : quest.item_name) + "?";
+    for (std::size_t i = 1; i <= quest.clues.size(); ++i) {
+        const Quest::Clue& clue = quest.clues[i - 1];
+        const std::string pfx = "clue_" + std::to_string(i) + "_";
+        const std::string reply_text =
+            !clue.text.empty() ? clue.text : std::string("I saw it heading off down the lane not long ago.");
+        rows.emplace_back(quest_key(modid, quest.id, pfx + "ask"), ask_text);
+        rows.emplace_back(quest_key(modid, quest.id, pfx + "reply"), reply_text);
+    }
+    return rows;
+}
+
 std::string hail_alias(const std::string& modid, const std::string& quest_id) {
     return quest_key(modid, quest_id, "hail");
 }
@@ -13578,6 +13663,12 @@ std::string state_lua(const std::string& g) {
     s += "\t\tif q.giverBrokerVar ~= nil then pcall(function() Variables.SetGlobal(q.giverBrokerVar, brokerReady and 1 or 0) end) end\n";
     s += "\t\tif q.giverFtVar ~= nil then pcall(function() Variables.SetGlobal(q.giverFtVar, ftReady and 1 or 0) end) end\n";
     s += "\t\tif q.giverPaperVar ~= nil then pcall(function() Variables.SetGlobal(q.giverPaperVar, (isOpen and f.paper) and 1 or 0) end) end\n";
+    s += "\t\tif q.clues ~= nil then\n";
+    s += "\t\t\tfor _, c in ipairs(q.clues) do\n";
+    s += "\t\t\t\tlocal clueOpen = isOpen and not f.heard and not (f.clues ~= nil and f.clues[c.soul] == true)\n";
+    s += "\t\t\t\tif c.var ~= nil then pcall(function() Variables.SetGlobal(c.var, clueOpen and 1 or 0) end) end\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     s += "\tend\n";
     s += "\tpcall(" + g + ".RefreshAppAlive)\n";
     s += "\t" + g + ".flagsSynced = true\n";
@@ -15172,7 +15263,9 @@ std::string emit_conversation_lua(const std::string& modid,
                 for (std::size_t i = 0; i < q.clues.size(); ++i) {
                     s += std::string(i ? ", " : "") + "{ soul = \"" + lua_escape(q.clues[i].soul) + "\", token = \"" +
                          lua_escape(clue_class(q, i + 1)) + "\", shown = \"" + lua_escape(clue_shown_class(q, i + 1)) +
-                         "\", hidden = \"" + lua_escape(clue_hidden_class(q, i + 1)) + "\"" +
+                         "\", hidden = \"" + lua_escape(clue_hidden_class(q, i + 1)) +
+                         "\", meta = \"" + lua_escape(clue_metarole(q.id, i + 1)) +
+                         "\", var = \"" + lua_escape(clue_var(modid, q.id, i + 1)) + "\"" +
                          (q.clues[i].blank ? ", blank = true" : "") + " }";
                 }
                 s += " }";
@@ -15608,12 +15701,19 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "-- what they asked for.\n";
     s += g + ".questsBySoul = {}\n";
     for (const Quest& q : quests) {
-        for (const std::string* soul : {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul}) {
-            if (soul->empty()) continue;   // a find's empty target; a word not carried on; no helper, no counsel
-            s += g + ".questsBySoul[\"" + lua_escape(*soul) + "\"] = " + g + ".questsBySoul[\"" +
-                 lua_escape(*soul) + "\"] or {}\n";
-            s += "table.insert(" + g + ".questsBySoul[\"" + lua_escape(*soul) + "\"], \"" +
+        std::set<std::string> seen_party;
+        auto add_party = [&](const std::string& soul) {
+            if (soul.empty() || !seen_party.insert(soul).second) return;
+            s += g + ".questsBySoul[\"" + lua_escape(soul) + "\"] = " + g + ".questsBySoul[\"" +
+                 lua_escape(soul) + "\"] or {}\n";
+            s += "table.insert(" + g + ".questsBySoul[\"" + lua_escape(soul) + "\"], \"" +
                  lua_escape(q.id) + "\")\n";
+        };
+        for (const std::string* soul : {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul}) {
+            add_party(*soul);
+        }
+        for (const Quest::Clue& c : q.clues) {
+            add_party(c.soul);
         }
     }
     s += g + ".questBySoul = {}\n";
@@ -31468,7 +31568,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // queued for the app's conversation to play -- there is none following the row to play
     // it, and a code left armed gated the next conversation's every face or was dropped at
     // its opening (bugs.txt 19 Nov 2026). Everything else of the command is done.
-    s += "function " + g + ".QuestCommand(id, command, fired)\n";
+    s += "function " + g + ".QuestCommand(id, command, fired, whoOverride)\n";
     s += "\tlocal quest = " + g + ".quests[id]\n";
     s += "\tif quest == nil then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE quest unknown id=\" .. tostring(id) .. \" \" .. tostring(command))\n";
@@ -31564,8 +31664,8 @@ std::string emit_conversation_lua(const std::string& modid,
     // Who was asked is the soul Henry is talking to; a `clue` at anyone else (the app's
     // data and the mod's disagree) is logged and nothing is made. No beat.
     s += "\tif command == \"clue\" then\n";
-    s += "\t\tlocal who = \"\"\n";
-    s += "\t\tpcall(function() who = " + g + ".SoulName(" + g + ".npc) end)\n";
+    s += "\t\tlocal who = (type(whoOverride) == \"string\" and whoOverride ~= \"\") and whoOverride or \"\"\n";
+    s += "\t\tif who == \"\" then pcall(function() who = " + g + ".SoulName(" + g + ".npc) end) end\n";
     s += "\t\tlocal hit = nil\n";
     s += "\t\tfor _, c in ipairs(quest.clues or {}) do\n";
     s += "\t\t\tif c.soul == who then hit = c end\n";
@@ -31575,6 +31675,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\treturn\n";
     s += "\t\tend\n";
     s += "\t\tpcall(" + g + ".StateQuest, id, \"clue_\" .. who)\n";
+    s += "\t\tpcall(" + g + ".QuestFlags)\n";
     s += "\t\t" + g + ".Token(quest, hit.token)\n";
     // The first of them asked opens the search (bugs.txt 9 Nov 2026: "Once one of the NPCs
     // has mentioned the hen yards, a marker for that area should appear"): the search
@@ -31668,6 +31769,13 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif command == \"accept\" then\n";
     // (A duel's target is its giver, with no holder menu to be granted.)
     s += "\t\tif quest.target ~= \"\" and quest.kind ~= \"travel\" and quest.kind ~= \"duel\" then " + g + ".GrantHolderByName(quest) end\n";
+    s += "\t\tif quest.clues ~= nil then\n";
+    s += "\t\t\tfor _, c in ipairs(quest.clues) do\n";
+    s += "\t\t\t\tlocal ce = nil\n";
+    s += "\t\t\t\tpcall(function() ce = System.GetEntityByName(c.soul) end)\n";
+    s += "\t\t\t\tif ce ~= nil then pcall(function() " + g + ".GrantHolder(ce) end) end\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     // A scene opening on a warning promised (quest.openOn; npcdb.hpp open_on_quest_id),
     // taken up -- or refused, which the app says as accept and abandon in one breath -- is
     // the man warned: the warned-off token for that scene's graph closes its warn
@@ -32206,6 +32314,16 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\t\t\" granted to \" .. name .. \" -> \" .. tostring(" + g + ".HasMeta(npc, quest.helperMeta)))\n";
     s += "\t\t\tgranted = true\n";
     s += "\t\tend\n";
+    s += "\t\tif quest ~= nil and quest.clues ~= nil and npc.soul ~= nil and npc.soul.AddMetaRoleByName ~= nil then\n";
+    s += "\t\t\tfor _, c in ipairs(quest.clues) do\n";
+    s += "\t\t\t\tif c.soul == name and c.meta ~= nil and not " + g + ".HasMeta(npc, c.meta) then\n";
+    s += "\t\t\t\t\t" + g + ".GrantName(npc, c.meta)\n";
+    s += "\t\t\t\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" clue role \" .. c.meta ..\n";
+    s += "\t\t\t\t\t\t\" granted to \" .. name .. \" -> \" .. tostring(" + g + ".HasMeta(npc, c.meta)))\n";
+    s += "\t\t\t\t\tgranted = true\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\tend\n";
+    s += "\t\tend\n";
     s += "\tend\n";
     s += "\treturn granted\n";
     s += "end\n";
@@ -32272,6 +32390,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tlocal offerable = " + g + ".QuestOfferable(id)\n";
     s += "\t\tif isOpen or offerable then\n";
     s += "\t\t\tlocal names = isOpen and { q.giver, q.target, q.onward, q.helper, q.counsel } or { q.giver }\n";
+    s += "\t\t\tif isOpen and q.clues ~= nil then\n";
+    s += "\t\t\t\tfor _, c in ipairs(q.clues) do names[#names + 1] = c.soul end\n";
+    s += "\t\t\tend\n";
     s += "\t\t\tfor _, name in ipairs(names) do\n";
     s += "\t\t\t\tif name ~= nil and name ~= \"\" and not " + g + ".holderGranted[name] then\n";
     s += "\t\t\t\t\tlocal soul = nil\n";
@@ -33722,6 +33843,17 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t\t\t\tlocal want = " + g + ".QuestOfferable(qid) and 1 or 0\n";
     s += "\t\t\t\t\tlocal okV, gotV = pcall(function() return Variables.GetGlobal(q.giverOfferVar) end)\n";
     s += "\t\t\t\t\tif not okV or gotV ~= want then needSync = true; break end\n";
+    s += "\t\t\t\tend\n";
+    s += "\t\t\t\tif q ~= nil and q.clues ~= nil then\n";
+    s += "\t\t\t\t\tlocal f = (" + g + ".state.quests or {})[qid] or {}\n";
+    s += "\t\t\t\t\tfor _, c in ipairs(q.clues) do\n";
+    s += "\t\t\t\t\t\tif c.soul == npcName and c.var ~= nil then\n";
+    s += "\t\t\t\t\t\t\tlocal want = (f.accepted == true and not f.done and not f.heard and not (f.clues ~= nil and f.clues[c.soul] == true)) and 1 or 0\n";
+    s += "\t\t\t\t\t\t\tlocal okV, gotV = pcall(function() return Variables.GetGlobal(c.var) end)\n";
+    s += "\t\t\t\t\t\t\tif not okV or gotV ~= want then needSync = true; break end\n";
+    s += "\t\t\t\t\t\tend\n";
+    s += "\t\t\t\t\tend\n";
+    s += "\t\t\t\t\tif needSync then break end\n";
     s += "\t\t\t\tend\n";
     s += "\t\t\tend\n";
     s += "\t\tend\n";
