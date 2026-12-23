@@ -868,6 +868,10 @@ std::string emit_metarole_table(const std::string& modid, const std::string& met
         if (q.has_counsel()) {
             s += "\t\t<metarole metarole_name=\"" + counsel_metarole(q.id) + "\" />\r\n";
         }
+        // And one for each of a seek's clue-holders (Plump as a Friar's neighbours).
+        for (std::size_t i = 1; i <= q.clues.size(); ++i) {
+            s += "\t\t<metarole metarole_name=\"" + clue_metarole(q.id, i) + "\" />\r\n";
+        }
         // And one for a duel's man, whose taunt is forced on Henry as he lands.
         if (q.has_duel_taunt()) {
             s += "\t\t<metarole metarole_name=\"" + taunt_metarole(q.id) + "\" />\r\n";
