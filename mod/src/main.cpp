@@ -763,8 +763,7 @@ int main(int argc, char** argv) {
                              "# Moonshine on-foot autopilot travel (Tier 1 standalone config)\n"
                              "# Set enabled = false to disable autopilot travel, hints, and keybinds.\n"
                              "enabled = true\n"
-                             "show_hints = true\n"
-                             "key = n\n");
+                             "show_hints = true\n");
         }
 
         std::cout << "wrote " << o.out << "\n"

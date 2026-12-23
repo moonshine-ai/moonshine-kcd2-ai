@@ -7,7 +7,6 @@ if type(M) ~= "table" then return end
 M.apXml = "Libs/Config/moonshine_autopilot_input.xml"
 M.apMainMap = "moonshine_ap_main"
 M.apActiveMap = "moonshine_ap_active"
-M.apPickerMap = "moonshine_ap_picker"
 M.apMapScreenMap = "moonshine_ap_map"
 M.apDevMap = "moonshine_ap_dev"
 M.apHudElem = "MoonshineAutopilotHud"
@@ -32,11 +31,6 @@ M.apMapsLoaded = false
 M.apListenerId = nil
 M.apSprintHeld = false
 M.apWalkToggle = false
-M.apLbHeld = false
-M.apTrigDown = false
-M.apTrigAt = -1
-M.apTrigOpenedPicker = false
-M.apVoiceListening = false
 M.apSeq = 0
 M.apGuideDonorGuid = nil
 M.apRecentNpcs = {}
@@ -71,15 +65,6 @@ M.apQuestTouchSeq = {}
 M.apQuestDigests = {}
 M.apLastUpdatedQuestId = nil
 M.apWatcherGen = 0
-M.apPicker = {
-	open = false,
-	items = {},
-	idx = 1,
-	scroll = 1,
-	visibleRows = 5,
-	gen = 0,
-	lastStickAt = 0,
-}
 M.ap = {
 	active = false,
 	gen = 0,
@@ -246,31 +231,11 @@ function M.AutopilotSetEnabled(on)
 	apLog("BRIDGE autopilot tier2_enabled=" .. tostring(b))
 	if not b then
 		if M.ap.active then M.AutopilotStop("disabled") end
-		M.AutopilotPickerClose()
 		M.AutopilotHudHide()
 	end
 end
 
 -- ---- Scaleform HUD ----------------------------------------------------------
-
-function M.AutopilotHudShow(html, bgScaleY, alpha)
-	local UI = rawget(_G, "UIAction")
-	if UI == nil then return end
-	local h = tonumber(bgScaleY) or 40
-	local topY = -(270 + h)
-	pcall(function()
-		if UI.ShowElement ~= nil then UI.ShowElement(M.apHudElem, 0) end
-		if UI.SetVariable ~= nil then
-			UI.SetVariable(M.apHudElem, 0, "barVisible", false)
-			UI.SetVariable(M.apHudElem, 0, "panelVisible", true)
-			UI.SetVariable(M.apHudElem, 0, "panelAlpha", alpha or 95)
-			UI.SetVariable(M.apHudElem, 0, "bgY", topY)
-			UI.SetVariable(M.apHudElem, 0, "bgScaleY", h)
-			UI.SetVariable(M.apHudElem, 0, "bodyY", topY + 6)
-			UI.SetVariable(M.apHudElem, 0, "bodyHtml", html or "")
-		end
-	end)
-end
 
 function M.AutopilotSetInputDevice(dev)
 	if dev ~= "kb" and dev ~= "xbox" and dev ~= "ps" then return end
@@ -338,13 +303,6 @@ function M.AutopilotHudHide()
 	end)
 end
 
-local function apTruncate(s, maxLen)
-	s = tostring(s or "")
-	if #s <= maxLen then return s end
-	if maxLen <= 3 then return string.sub(s, 1, maxLen) end
-	return string.sub(s, 1, maxLen - 3) .. "..."
-end
-
 function M.AutopilotShowNotice(text, _duration)
 	apLog("BRIDGE autopilot notice: " .. tostring(text or ""))
 end
@@ -352,11 +310,6 @@ end
 function M.AutopilotRenderHud()
 	if not M.AutopilotIsEnabled() then
 		M.AutopilotHudHide()
-		return
-	end
-	if M.apVoiceListening then
-		local html = "<p align='right'><font face='DefaultFont' size='18' color='#9EE493'>Listening: say \"Walk to ...\"</font></p>"
-		M.AutopilotHudShow(html, 44, 98)
 		return
 	end
 	if M.apMapUi and M.apMapUi.open then
@@ -376,56 +329,6 @@ function M.AutopilotRenderHud()
 		end
 		local html = "<p align='left'><font face='DefaultFont' size='20' color='#FFFFFF'>Walk here</font></p>"
 		M.AutopilotMapBarShow(html, 100, -65)
-		return
-	end
-	if M.apPicker.open then
-		local items = M.apPicker.items or {}
-		local total = #items
-		if total == 0 then
-			local lines = {
-				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Travel Destinations</font></p>",
-				"<p align='left'><font face='DefaultFont' size='16' color='#D8D0C0'>No recent quest objectives</font></p>",
-				"<p align='left'><font face='DefaultFont' size='14' color='#B8AC92'>Open Map (M) once to sync</font></p>",
-				"<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[B / Esc] Close</font></p>",
-			}
-			M.AutopilotHudShow(table.concat(lines, ""), 4 * 27 + 22, 98)
-			return
-		end
-		local vis = M.apPicker.visibleRows or 5
-		local scroll = math.max(1, math.min(M.apPicker.scroll or 1, math.max(1, total - vis + 1)))
-		M.apPicker.scroll = scroll
-		local last = math.min(total, scroll + vis - 1)
-		local arrows = ""
-		if scroll > 1 and last < total then
-			arrows = " [^/v]"
-		elseif scroll > 1 then
-			arrows = " [^]"
-		elseif last < total then
-			arrows = " [v]"
-		end
-		local lines = {
-			string.format(
-				"<p align='left'><font face='DefaultFont' size='18' color='#FFECA5'>Travel Destinations (%d/%d)%s</font></p>",
-				M.apPicker.idx or 1, total, apEscapeHtml(arrows)
-			)
-		}
-		for i = scroll, last do
-			local item = items[i]
-			local sel = (i == M.apPicker.idx)
-			local col = sel and "#FFFFFF" or "#D8D0C0"
-			local prefix = sel and "&gt; " or "  "
-			local meta = string.format("%.0fm %s", item.dist or 0, item.bearing or "")
-			local lbl = apTruncate(item.label, 36)
-			local rowNum = (i - scroll) + 1
-			lines[#lines + 1] = string.format(
-				"<p align='left'><font face='DefaultFont' size='16' color='%s'>%s%d. %s </font><font face='DefaultFont' size='14' color='#B8AC92'>(%s)</font></p>",
-				col, prefix, rowNum, apEscapeHtml(lbl), apEscapeHtml(meta)
-			)
-		end
-		lines[#lines + 1] = "<p align='left'><font face='DefaultFont' size='14' color='#CFC5B0'>[A / Enter] Walk  ·  [B / Esc] Close</font></p>"
-		local totalLines = #lines
-		local h = math.min(240, math.max(88, totalLines * 27 + 18))
-		M.AutopilotHudShow(table.concat(lines, ""), h, 98)
 		return
 	end
 	M.AutopilotHudHide()
@@ -454,7 +357,7 @@ function M.AutopilotArmMaps(who)
 		who = M.Player ~= nil and M.Player() or rawget(_G, "player")
 	end
 	if who ~= nil and who.id ~= nil and ActionMapManager.SetActionListener ~= nil and M.apListenerId ~= who.id then
-		for _, nm in ipairs({ M.apMainMap, M.apActiveMap, M.apPickerMap, M.apMapScreenMap, M.apDevMap }) do
+		for _, nm in ipairs({ M.apMainMap, M.apActiveMap, M.apMapScreenMap, M.apDevMap }) do
 			pcall(function() ActionMapManager.SetActionListener(nm, who.id) end)
 		end
 		M.apListenerId = who.id
@@ -462,7 +365,6 @@ function M.AutopilotArmMaps(who)
 	M.AutopilotEnableMap(M.apMainMap, M.AutopilotIsEnabled())
 	M.AutopilotEnableMap(M.apDevMap, M.AutopilotIsEnabled())
 	M.AutopilotEnableMap(M.apActiveMap, M.ap.active == true and not (M.apMapUi ~= nil and M.apMapUi.open == true))
-	M.AutopilotEnableMap(M.apPickerMap, M.apPicker.open == true)
 	M.AutopilotEnableMap(M.apMapScreenMap, M.apMapUi ~= nil and M.apMapUi.open == true)
 	if not M.apQuestLogRegistered and UIAction ~= nil and UIAction.RegisterElementListener ~= nil then
 		M.apQuestLogListener.OnQuestLogEvent = function()
@@ -976,7 +878,6 @@ function M.AutopilotSetMapOpen(on)
 	if b == M.apMapUi.open then return end
 	M.apMapUi.open = b
 	if b then
-		if M.apPicker.open then M.AutopilotPickerClose() end
 		M.AutopilotEnableMap(M.apActiveMap, false)
 		M.apMapUi.placedMarker = false
 		M.apMapUi.prevCheckpoint = nil
@@ -2270,7 +2171,6 @@ function M.AutopilotGo(target, opts)
 	if donor == nil then return false, "no_donor" end
 
 	if M.ap.active then M.AutopilotStop("preempted") end
-	M.AutopilotPickerClose()
 
 	M.apSeq = M.apSeq + 1
 	local gname = "mn_ap_guide_" .. tostring(M.apSeq)
@@ -2386,102 +2286,7 @@ function M.AutopilotGo(target, opts)
 	return true, myGen
 end
 
--- ---- Shortlist Picker & Input Handling --------------------------------------
-
-function M.AutopilotCanOpenPicker(me)
-	if not M.AutopilotIsEnabled() then return false end
-	if me == nil then return false end
-	if M.active or (M.InDialog and M.InDialog()) then return false end
-	if M.rayMode then return false end
-	local danger = M.AutopilotIsInDanger(me)
-	if danger then return false end
-	return true
-end
-
-function M.AutopilotPickerGuard(gen)
-	local function tick()
-		if not M.apPicker.open or M.apPicker.gen ~= gen then return end
-		local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-		if not M.AutopilotIsEnabled() or me == nil or M.active or (M.InDialog and M.InDialog()) or M.AutopilotIsInDanger(me) then
-			M.AutopilotPickerClose()
-			return
-		end
-		if Script ~= nil and Script.SetTimer ~= nil then
-			Script.SetTimer(400, tick)
-		end
-	end
-	if Script ~= nil and Script.SetTimer ~= nil then
-		Script.SetTimer(400, tick)
-	end
-end
-
-function M.AutopilotPickerOpen()
-	if not M.AutopilotIsEnabled() then return false end
-	local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-	if not M.AutopilotCanOpenPicker(me) then return false end
-	M.AutopilotSyncVanillaQuests()
-	local list = M.AutopilotShortlist(me)
-	M.apPicker.gen = (M.apPicker.gen or 0) + 1
-	M.apPicker.open = true
-	M.apPicker.items = list
-	M.apPicker.idx = (#list > 0) and 1 or 0
-	M.apPicker.scroll = 1
-	M.apPicker.lastStickAt = 0
-	M.AutopilotEnableMap(M.apPickerMap, true)
-	M.AutopilotRenderHud()
-	M.AutopilotPickerGuard(M.apPicker.gen)
-	apLog("BRIDGE autopilot picker open count=" .. tostring(#list))
-	return true
-end
-
-function M.AutopilotPickerClose()
-	M.apPicker.gen = (M.apPicker.gen or 0) + 1
-	if not M.apPicker.open then return end
-	M.apPicker.open = false
-	M.apPicker.items = {}
-	M.apPicker.idx = 1
-	M.apPicker.scroll = 1
-	M.AutopilotEnableMap(M.apPickerMap, false)
-	M.AutopilotRenderHud()
-	apLog("BRIDGE autopilot picker close")
-end
-
-function M.AutopilotPickerMove(delta)
-	local items = M.apPicker.items or {}
-	if not M.apPicker.open or #items == 0 then return false end
-	local vis = M.apPicker.visibleRows or 5
-	local idx = math.max(1, math.min(#items, (M.apPicker.idx or 1) + delta))
-	local scroll = M.apPicker.scroll or 1
-	if idx < scroll then scroll = idx end
-	if idx > scroll + vis - 1 then scroll = idx - vis + 1 end
-	M.apPicker.idx = idx
-	M.apPicker.scroll = math.max(1, scroll)
-	M.AutopilotRenderHud()
-	return true
-end
-
-function M.AutopilotPickerChoose(idx)
-	local item = M.apPicker.items[idx or M.apPicker.idx]
-	M.AutopilotPickerClose()
-	if item == nil then return false end
-	return M.AutopilotGo(item)
-end
-
-function M.AutopilotTriggerTap()
-	if not M.AutopilotIsEnabled() then return false end
-	if M.ap.active then
-		M.AutopilotStop("key")
-		return true
-	end
-	if M.apPicker.open then
-		if #M.apPicker.items > 0 then
-			return M.AutopilotPickerChoose(M.apPicker.idx)
-		end
-		M.AutopilotPickerClose()
-		return true
-	end
-	return M.AutopilotGo("next")
-end
+-- ---- Input Handling ---------------------------------------------------------
 
 function M.AutopilotOnAction(action, activation, value)
 	if not M.AutopilotIsEnabled() then return false end
@@ -2552,111 +2357,6 @@ function M.AutopilotOnAction(action, activation, value)
 			M.AutopilotStop("manual")
 		end
 		return false
-	end
-
-	-- Picker navigation (modal while open; persists after releasing LB/N)
-	if M.apPicker.open then
-		if action == "map_pick_hold_release" and activation == "release" then
-			M.apTrigDown = false
-			M.apTrigOpenedPicker = false
-			M.apLbHeld = false
-			return true
-		end
-		if action == "map_pick_stick_y" then
-			local v = tonumber(value) or 0
-			local now = apNow()
-			if math.abs(v) > 0.55 and (now - (M.apPicker.lastStickAt or 0)) >= 0.20 then
-				M.apPicker.lastStickAt = now
-				if v > 0 then
-					M.AutopilotPickerMove(-1)
-				else
-					M.AutopilotPickerMove(1)
-				end
-			end
-			return true
-		end
-		if activation == "press" then
-			local n = tonumber(string.match(action, "^map_pick_(%d)$"))
-			if n ~= nil then
-				local targetIdx = (M.apPicker.scroll or 1) + (n - 1)
-				if M.apPicker.items[targetIdx] ~= nil then
-					return M.AutopilotPickerChoose(targetIdx)
-				end
-				return true
-			end
-			if action == "map_pick_next" then
-				M.AutopilotPickerMove(1)
-				return true
-			elseif action == "map_pick_prev" then
-				M.AutopilotPickerMove(-1)
-				return true
-			elseif action == "map_pick_go" then
-				if #M.apPicker.items > 0 then
-					return M.AutopilotPickerChoose(M.apPicker.idx)
-				end
-				M.AutopilotPickerClose()
-				return true
-			elseif action == "map_pick_close" then
-				M.AutopilotPickerClose()
-				return true
-			end
-		end
-		return true
-	end
-
-	-- Controller LB hold opens persistent destination picker outside combat/dialog/Look-at
-	if action == "map_pad_lb" then
-		if M.apMapUi and M.apMapUi.open then return false end
-		if activation == "press" then
-			M.apLbHeld = true
-			return false
-		elseif activation == "hold" then
-			if not M.apLbHeld then return false end
-			local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-			if M.spotArmed == nil and M.AutopilotCanOpenPicker(me) and not M.apPicker.open then
-				return M.AutopilotPickerOpen()
-			end
-			return false
-		elseif activation == "release" then
-			M.apLbHeld = false
-			return false
-		end
-		return false
-	end
-
-	-- Main trigger key (N by default): hold opens persistent destination picker outside combat; tap walks/stops
-	if action == "map_trigger" then
-		if M.apMapUi and M.apMapUi.open then return false end
-		if M.active or (M.InDialog and M.InDialog()) then return false end
-		if activation == "press" then
-			M.apTrigDown = true
-			M.apTrigAt = apNow()
-			M.apTrigOpenedPicker = false
-			return true
-		elseif activation == "hold" then
-			if not M.apTrigDown then return false end
-			local me = M.Player ~= nil and M.Player() or rawget(_G, "player")
-			if M.AutopilotCanOpenPicker(me) and not M.apPicker.open then
-				M.apTrigOpenedPicker = true
-				M.AutopilotPickerOpen()
-			end
-			return true
-		elseif activation == "release" then
-			local wasDown = M.apTrigDown
-			local wasOpened = M.apTrigOpenedPicker
-			M.apTrigDown = false
-			M.apTrigOpenedPicker = false
-			if M.apVoiceListening then
-				M.apVoiceListening = false
-				apLog("BRIDGE autopilot voice stop")
-				M.AutopilotRenderHud()
-				return true
-			end
-			if wasDown and not wasOpened and (apNow() - M.apTrigAt) < 0.38 then
-				return M.AutopilotTriggerTap()
-			end
-			return true
-		end
 	end
 	return false
 end
@@ -2756,15 +2456,6 @@ function M.AutopilotCleanup()
 	M.ap.guideLastPos = nil
 	M.ap.guideLastProgressAt = 0
 	M.apWatcherGen = M.apWatcherGen + 1
-	M.apVoiceListening = false
-	M.apTrigDown = false
-	M.apTrigOpenedPicker = false
-	M.apLbHeld = false
-	M.apPicker.gen = (M.apPicker.gen or 0) + 1
-	M.apPicker.open = false
-	M.apPicker.items = {}
-	M.apPicker.idx = 1
-	M.apPicker.scroll = 1
 	M.apMapUi.open = false
 	M.apMapUi.instanceId = nil
 	M.apMapUi.hoveredText = nil
