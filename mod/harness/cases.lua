@@ -4933,6 +4933,77 @@ case("Clues: native Skald clue dialogues arm globals, grant roles, and complete 
     end
 end)
 
+case("Baked world hails: quest hail and stall hail lip-sync on lipLayer without opening TalkCaption", function(E, M, check)
+    local id, q
+    for cid, cq in pairs(M.quests) do
+        if cq.hail ~= nil and cq.hail ~= "" and (id == nil or cid < id) then id, q = cid, cq end
+    end
+    check(q ~= nil, "a quest with a hail")
+    if q == nil then return end
+
+    local giver = E.soul(q.giver)
+    local anims = {}
+    giver.StartAnimation = function(_, _, clip, layer, blend, speed, loop)
+        anims[#anims + 1] = { clip = clip, layer = layer, blend = blend, speed = speed, loop = loop }
+        return true
+    end
+    giver.StopAnimation = function(_, _, layer)
+        anims[#anims + 1] = { stop = true, layer = layer }
+        return true
+    end
+
+    local hkey = "moonshine_names_q_" .. id .. "_hail"
+    M.bakedVoice = M.bakedVoice or {}
+    M.bakedVoiceDur = M.bakedVoiceDur or {}
+    M.bakedVoiceEnv = M.bakedVoiceEnv or {}
+    M.bakedVoiceLoaded = true
+    M.bakedVoice[hkey] = true
+    M.bakedVoiceDur[hkey] = 2.0
+    M.bakedVoiceEnv[hkey] = "V:0.00:SIL,0.20:AA,0.50:PBM,0.80:OH,1.20:IY"
+    M.talkCaption = false
+    E.dialog.open = false
+
+    M.VoiceScripted(hkey, q.hailVoice or "female", q.hail, q.giver)
+    check(M.talkCaption == false, "quest hail must not open TalkCaption")
+    E.advance(600)
+    local sawLip = false
+    for _, a in ipairs(anims) do
+        if not a.stop and a.layer == M.lipLayer then sawLip = true end
+    end
+    check(sawLip, "quest hail must animate lipLayer on world NPC")
+
+    -- Entering dialog stops world lip-sync cleanly
+    anims = {}
+    E.dialog.open = true
+    E.advance(200)
+    local sawStop = false
+    for _, a in ipairs(anims) do
+        if a.layer == M.lipLayer then sawStop = true end
+    end
+    check(sawStop, "entering dialog must stop world hail lip-sync")
+
+    -- Prevent Watch() from re-triggering a second live hail during the timer check
+    giver:SetWorldPos({ x = 500, y = 500, z = 0 })
+
+    -- Stall hail baked lip-sync works directly via BakedWorldLip
+    E.dialog.open = false
+    anims = {}
+    M.BakedWorldLip("female", q.giver, hkey, q.hail)
+    check(M.talkCaption == false, "stall hail must not open TalkCaption")
+    E.advance(600)
+    local sawStallLip = false
+    for _, a in ipairs(anims) do
+        if not a.stop and a.layer == M.lipLayer then sawStallLip = true end
+    end
+    check(sawStallLip, "BakedWorldLip must animate lipLayer on stall NPC")
+    E.advance(4200)
+    local sawEndStop = false
+    for _, a in ipairs(anims) do
+        if a.stop and a.layer == M.lipLayer then sawEndStop = true end
+    end
+    check(sawEndStop, "world hail lip-sync must release lipLayer when duration ends")
+end)
+
 local function bySearch(M)
     local id, q
     for cid, cq in pairs(M.quests) do

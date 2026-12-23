@@ -552,31 +552,43 @@ def find_ffmpeg() -> str:
     return "ffmpeg"
 
 
-def encode_to_ogg(src: Path, dst: Path) -> None:
+def measure_mean_volume_db(src: Path) -> float | None:
+    """Measure mean_volume (dB) via ffmpeg volumedetect; returns None if unavailable/silent."""
+    r = subprocess.run(
+        [find_ffmpeg(), "-hide_banner", "-i", str(src), "-af", "volumedetect", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
+    m = re.search(r"mean_volume:\s*(-?\d+(?:\.\d+)?)\s*dB", r.stderr)
+    if not m:
+        return None
+    val = float(m.group(1))
+    return None if val <= -90.0 else val
+
+
+def encode_to_ogg(src: Path, dst: Path, target_mean_db: float | None = None) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if src.suffix.lower() == ".ogg":
+    if src.suffix.lower() == ".ogg" and target_mean_db is None:
         shutil.copy2(src, dst)
         return
-    subprocess.run(
-        [
-            find_ffmpeg(),
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(src),
-            "-ac",
-            "1",
-            "-ar",
-            "48000",
-            "-c:a",
-            "libvorbis",
-            "-q:a",
-            "4",
-            str(dst),
-        ],
-        check=True,
-    )
+    cmd = [find_ffmpeg(), "-y", "-loglevel", "error", "-i", str(src)]
+    if target_mean_db is not None:
+        mean_db = measure_mean_volume_db(src)
+        if mean_db is not None:
+            gain = max(-6.0, min(14.0, target_mean_db - mean_db))
+            cmd += ["-af", f"volume={gain:+.2f}dB,alimiter=limit=0.95:attack=5:release=50"]
+    cmd += [
+        "-ac",
+        "1",
+        "-ar",
+        "48000",
+        "-c:a",
+        "libvorbis",
+        "-q:a",
+        "4",
+        str(dst),
+    ]
+    subprocess.run(cmd, check=True)
 
 
 def ogg_duration_seconds(ogg_bytes: bytes, sample_rate: int = 48000) -> float:
