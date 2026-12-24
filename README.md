@@ -39,8 +39,8 @@ Your partner will answer in their own voice, based on what they know, and how th
 
 When Mutt is with you outdoors, you can play fetch with him:
 
-- Walk up to Mutt and choose **Play fetch**, or press **G** outdoors to pick up a stick (if Mutt is a little way off, Henry whistles him over).
-- Hold **Left Mouse Button** (or **RT** on a controller) to aim and charge your throw with the reticle, then release to throw. Press **Right Mouse Button** (or **LT**) to cancel a throw — Henry even teases Mutt if you pump-fake. Press **G** or **B** to put the stick away.
+- Walk up to Mutt outdoors and choose **Play fetch** to pick up a stick.
+- Hold **Left Mouse Button** (or **RT** on a controller) to aim and charge your throw with the reticle, then release to throw. Press **Right Mouse Button** (or **LT**) to cancel a throw — Henry even teases Mutt if you pump-fake. Press **X** or **B** (or choose **Put stick away** on Mutt) to put the stick away.
 - Mutt sprints after the stick, carries it back in his jaws, and holds it proudly so you can take it from him (**E** / **A**) or pick it up after he drops it at your feet. He'll wade into shallow water and shake dry afterwards, stop at the shoreline if it's too deep, and reward you with Houndmaster XP and an obedience boost.
 
 [![Watch: Playing fetch with Mutt in KCD2](https://img.youtube.com/vi/QvAZvuKu9GA/hqdefault.jpg)](https://www.youtube.com/watch?v=QvAZvuKu9GA)

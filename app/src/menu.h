@@ -40,7 +40,7 @@ inline constexpr int kMenuOptions = 4;
 // behind the matter off (quest.h accept_warn) -- acted on as `accept` is.
 inline constexpr std::string_view kIntents[] = {
     "help", "accept", "ask", "about", "agree", "decline", "press", "joke", "leave_soon", "farewell",
-    "remind", "more", "more_2", "alms", "pry", "pry_press", "paper", "opinion_1", "opinion_2", "opinion_3",
+    "remind", "more", "more_2", "more_3", "alms", "pry", "pry_press", "paper", "opinion_1", "opinion_2", "opinion_3",
     "offer_threat", "offer_no", "refuse_lie", "accept_warn", "dance", "dance_follow",
 };
 // Whether a picked row is the errand taken up: the accepting row, or the one that takes
@@ -81,7 +81,7 @@ inline constexpr std::string_view kDirectorIntents[] = {"apologise", "refuse_apo
                                                         "give_up", "accept_again", "dictate",
                                                         "fast_travel", "fast_travel_later", "fast_travel_wait",
                                                         "plea_yes", "plea_no", "plea_threat", "take_chest", "decline_chest",
-                                                        "named_more", "spare", "fallen"};
+                                                        "named_more", "named_more_2", "named_more_3", "spare", "fallen"};
 bool known_intent(std::string_view intent);
 
 struct MenuOption {

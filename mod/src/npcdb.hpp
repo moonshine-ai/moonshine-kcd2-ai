@@ -1039,14 +1039,28 @@ struct Quest {
     // native Skald FaderDialog trees for quest givers (unified Tier 1 + Tier 2).
     std::string giver_offer;          // npc_quest_text.offer
     std::string giver_thanks;         // npc_quest_text.thanks
+    std::string giver_thanks_onward;  // npc_quest_lines.thanks_onward (when turn-in leads directly into a same-giver follow-up)
     std::string giver_opener;         // Henry's offer prompt (default: "Is there anything I can help you with?")
     std::string giver_greet_offer;
     std::string giver_greet_owed;
     std::string giver_greet_handed;
+    std::string giver_greet_rebuffed;
+    std::string giver_greet_rebuffed_ask;
+    std::string giver_rebuffed_row;
+    std::string giver_named_row;
+    std::string giver_named_reply;
+    std::string giver_named_more;
+    std::string giver_named_more_reply;
+    std::string giver_named_more_2;
+    std::string giver_named_more_2_reply;
+    std::string giver_named_more_3;
+    std::string giver_named_more_3_reply;
     std::string giver_more;
     std::string giver_more_reply;
     std::string giver_more_2;
     std::string giver_more_2_reply;
+    std::string giver_more_3;
+    std::string giver_more_3_reply;
     std::string giver_refuse_lie;
     std::string giver_refuse_lie_reply;
     std::string giver_accept;

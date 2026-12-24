@@ -4684,23 +4684,36 @@ case("Unyielding: the sacristan's refusal is in the store, the giver's naming ma
     local elsbeth = E.soul(q.helper)
     M.npc = benesh
     M.QuestCommand(id, "accept")
+    check(q.giverRebuffVar ~= nil and E.gvar(q.giverRebuffVar) == 0, "giverRebuffVar starts at 0 before refusal")
     -- The holder's row: no check, the refusal, and the store's n.
     M.QuestRebuffed(id, "persuade")
     local f = M.state.quests[id]
     check(f.rebuffed == true and string.find(M.QuestFlagLetters(f), "n", 1, true) ~= nil, "rebuffed, and the letter n")
+    check(E.gvar(q.giverRebuffVar) == 1, "giverRebuffVar flips to 1 so Benesh acknowledges Paul's refusal")
     check(E.find("BRIDGE quest " .. id .. " rebuffed on persuade"), "said in the log")
     M.QuestRebuffed(id, "threaten")
     check(E.find("BRIDGE quest " .. id .. " rebuffed on threaten"), "the other row the same, again")
     -- Henry tells him (the app's told_rebuffed; bugs.txt 20 Nov 2026): the store's T, and
-    -- nothing else yet -- no token, no role for her.
+    -- nothing else yet -- no token, no role for her. Also verify RefreshAppAlive inside
+    -- QuestFlags does not reset sys_PakPriority back to pak-only while a voiced Talk holds
+    -- voicedDisk open (which broke lip-sync on the following lines).
+    M.voicedDisk = true
+    M.diskOn = false
+    E.cvars.sys_PakPriority = tostring(M.diskRead)
+    M.appAliveCheckedAt = -999
     M.QuestCommand(id, "told_rebuffed")
+    check(tostring(E.cvars.sys_PakPriority) == tostring(M.diskRead),
+          "RefreshAppAlive inside QuestFlags preserves sys_PakPriority while voicedDisk is held: " .. tostring(E.cvars.sys_PakPriority))
+    M.voicedDisk = false
     check(M.state.quests[id].toldRebuffed == true, "the telling in the store")
+    check(E.gvar(q.giverRebuffVar) == 2, "giverRebuffVar advances to 2 after telling Benesh")
     check(string.find(M.QuestFlagLetters(M.state.quests[id]), "nT", 1, true) ~= nil, "the letters n and T")
     check(M.Count(player, q.token) == 0 and not M.HasMeta(elsbeth, q.helperMeta), "no token and no helper role on the telling alone")
     -- The giver names her: the token for the graph, her role, the store's a.
     M.QuestCommand(id, "named")
     check(M.Count(player, q.token) == 1, "the naming token in Henry's pocket")
     check(M.state.quests[id].named == true, "named in the store")
+    check(E.gvar(q.giverRebuffVar) == 0, "giverRebuffVar clears to 0 once Benesh names Elsbeth")
     check(string.find(M.QuestFlagLetters(M.state.quests[id]), "nTa", 1, true) ~= nil, "the letters n, T and a")
     check(M.HasMeta(elsbeth, q.helperMeta), "her menu's role granted")
     E.advance(2000)
@@ -8398,11 +8411,16 @@ case("NpcDanceWithPlayer coordinates partner + player JoinedAnimationAction and 
     check(M.playerOrder ~= nil and M.playerOrder.tags == "variant_02", "/order dancewith 2 queued variant_02")
 end)
 
-case("Stick fetch: Mutt prompt, entry gates, crouched G pass-through, bow-style draw, and pump-fake", function(E, M, check)
+case("Stick fetch: Mutt-only entry, entry gates, bow-style draw, pump-fake, and exit", function(E, M, check)
     E.arrive()
     E.interior = false
     local mutt = E.dog("tvez_vorech", { pos = { x = 0, y = 2.2, z = 0 } })
     local stray = E.dog("village_dog_1", { pos = { x = 2, y = 2.2, z = 0 }, playerDog = false, bondable = false })
+
+    -- No free-roam keyboard/controller toggle map is bound; mstick_toggle is ignored
+    check(M.stickToggleMap == nil and not E.maps[M.stickAimMap], "no free-roam stick toggle map and aim map starts off")
+    check(E.maps["moonshine_names_stick_toggle"] == nil, "stick_toggle actionmap never enabled")
+    check(M.OnPlayerAction("mstick_toggle", "press") == false and M.stickMode == false, "free-roam hotkey does not enter Stick Mode")
 
     -- Non-player dogs do not get Play fetch; Mutt gets @ui_mn_play_fetch on E/A
     local strayActs = E.look(stray)
@@ -8426,17 +8444,17 @@ case("Stick fetch: Mutt prompt, entry gates, crouched G pass-through, bow-style 
     check(not ok and err == "combat" and E.infoTexts[#E.infoTexts] == "@ui_mn_stick_combat", "combat rejected with @ui_mn_stick_combat")
     E.combatDanger = false
 
-    -- Crouched G is passed through untouched so stealth decoy throw works
-    E.crouching = true
-    check(M.StickAction("mstick_toggle", "press") == false and M.stickMode == false, "crouched G passes through")
-    E.crouching = false
-
-    -- Drawn weapon is holstered on Stick Mode entry, HUD & stickAimMap turn on
+    -- Interacting with Mutt enters Stick Mode, holsters drawn weapon, and enables stickAimMap & HUD
     player.human:DrawWeapon()
-    check(M.StickAction("mstick_toggle", "press") == true and M.stickMode == true, "standing G enters Stick Mode")
+    muttActs[2].fields.func(mutt, player)
+    check(M.stickMode == true, "Mutt Play fetch interaction enters Stick Mode")
     check(player.human:IsWeaponDrawn() == false, "drawn weapon auto-holstered on entry")
     check(E.maps[M.stickAimMap] == true and E.hud.shown[M.stickHudElement] == true, "aim map and MoonshineStickHud shown")
     check(M.stickVmEnt ~= nil and System.GetEntityByName(M.stickVmName) ~= nil, "1st-person stick viewmodel spawned")
+
+    -- While holding stick idle, Mutt offers @ui_mn_put_stick_away
+    local activeActs = E.look(mutt)
+    check(#activeActs == 2 and activeActs[2].fields.hint == "@ui_mn_put_stick_away", "Mutt offers @ui_mn_put_stick_away while Stick Mode active")
 
     -- Hold LMB to draw -> charge rises -> RMB cancels with Mutt pump-fake bark
     M.StickAction("mstick_throw", "press")
@@ -8448,10 +8466,17 @@ case("Stick fetch: Mutt prompt, entry gates, crouched G pass-through, bow-style 
     check(M.stickDrawing == false and #mutt.anims > animBefore, "RMB cancel triggers Mutt pump-fake bark")
     check(E.find("BRIDGE stick draw cancelled (pump-fake)"), "pump-fake logged")
 
-    -- Pressing G again puts stick away cleanly
-    M.StickAction("mstick_toggle", "press")
-    check(M.stickMode == false and E.maps[M.stickAimMap] == false and E.hud.shown[M.stickHudElement] == false, "Stick Mode exited cleanly")
+    -- Pressing X / B (mstick_exit) puts stick away cleanly, and Mutt can also put stick away via prompt
+    M.StickAction("mstick_exit", "press")
+    check(M.stickMode == false and E.maps[M.stickAimMap] == false and E.hud.shown[M.stickHudElement] == false, "Stick Mode exited cleanly via mstick_exit")
     check(System.GetEntityByName(M.stickVmName) == nil, "viewmodel cleaned up on exit")
+
+    muttActs = E.look(mutt)
+    muttActs[2].fields.func(mutt, player)
+    check(M.stickMode == true, "re-entered Stick Mode via Mutt")
+    activeActs = E.look(mutt)
+    activeActs[2].fields.func(mutt, player)
+    check(M.stickMode == false and E.maps[M.stickAimMap] == false, "Mutt @ui_mn_put_stick_away exits Stick Mode cleanly")
 end)
 
 case("Stick fetch: full throw, Jaw/JawEnd carry, proud hold, XP cooldown, and ground drop pickup", function(E, M, check)
@@ -9322,6 +9347,57 @@ case("VoiceScripted baked captions appear immediately in sync with speech and bl
     E.dialog.open = false
     E.advance(3000)
     local _ = npc
+end)
+
+case("HailLookStart turns NPC heads within natural FOV and QuestDelivered(chained) skips separate QuestLead", function(E, M, check)
+    E.arrive()
+    local me = M.Player()
+    local npc = E.soul("kkut_man_99", { pos = { x = 100, y = 100, z = 50 }, dir = { x = 0, y = 1, z = 0 } })
+    me:SetWorldPos({ x = 100, y = 104, z = 50 })
+    E.xgenLinks = {}
+
+    -- Henry 4m ahead (+Y, dot = 1.0 >= -0.25): HailLookStart attaches switch_forceLook.
+    local okFront = M.HailLookStart(npc, me:GetWorldPos(), 5.0)
+    check(okFront == true, "HailLookStart succeeds when Henry is in front of the NPC")
+    check(#E.xgenLinks == 1 and E.xgenLinks[1].tag == "switch_forceLook"
+          and E.xgenLinks[1].from == npc.this.id and E.xgenLinks[1].to == me.this.id,
+          "HailLookStart links NPC to Henry with switch_forceLook")
+
+    local data = {}
+    M.HailLookEnter(npc, data)
+    check(data.mn_hail == true and data.mn_keep == true, "HailLookEnter arms mn_hail and mn_keep")
+
+    E.advance(3000)
+    M.HailLookTick(npc, data)
+    check(data.mn_keep == true, "HailLookTick keeps head turn active while timer remains")
+
+    E.advance(2500)
+    M.HailLookTick(npc, data)
+    check(data.mn_keep == false, "HailLookTick releases mn_keep once hail look duration expires")
+
+    -- Henry 4m directly behind (-Y, dot = -1.0 < -0.25): HailLookStart refuses unnatural neck twist.
+    me:SetWorldPos({ x = 100, y = 96, z = 50 })
+    local prevLinks = #E.xgenLinks
+    local okBehind = M.HailLookStart(npc, me:GetWorldPos(), 5.0)
+    check(okBehind == false and #E.xgenLinks == prevLinks,
+          "HailLookStart skips switch_forceLook when Henry is behind the NPC")
+
+    -- Seamless holder-to-giver chaining: QuestDelivered(..., 'truth', true) settles Back on the Altar
+    -- without arming a separate Tier-2 QuestLead conversation.
+    local qid = "895f926a2b54"
+    local q = M.quests[qid]
+    if q ~= nil then
+        local priest = E.soul(q.target)
+        M.QuestCommand(qid, "accept", true)
+        M.leadQuest = nil
+        M.QuestDelivered(qid, "truth", true)
+        local st = M.state.quests[qid]
+        check(st ~= nil and st.done == true and st.how == "truth",
+              "QuestDelivered(chained) marks Back on the Altar done with truth")
+        check(M.leadQuest == nil,
+              "QuestDelivered(chained) does not open a separate QuestLead session")
+        local _ = priest
+    end
 end)
 
 return { cases = cases, order = order }

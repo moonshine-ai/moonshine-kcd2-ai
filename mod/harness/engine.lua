@@ -1215,6 +1215,11 @@ function Engine.installGlobals()
         GetWuidDebugString = function(wuid)
             return tostring(wuid)
         end,
+        AddLink = function(from, to, tag)
+            Engine.xgenLinks = Engine.xgenLinks or {}
+            Engine.xgenLinks[#Engine.xgenLinks + 1] = { from = from, to = to, tag = tag }
+            return true
+        end,
         MakeTableFromType = function(typeName)
             if typeName == "switch:teleportRequest" then
                 return { positionVec3 = { x = 0, y = 0, z = 0 }, positionWuid = nil, shouldUseWuidPosition = false }

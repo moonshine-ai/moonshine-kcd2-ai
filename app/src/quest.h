@@ -180,6 +180,7 @@ struct Quest {
     // Henry's second question under the offer (npc_quest_lines `more_2`, `more_2_reply`):
     // "You want me to lie to a priest?" beside "Why?". Laid with `more`, answered the same way.
     std::string more_2, more_2_reply;
+    std::string more_3, more_3_reply;
     // Henry's row that takes the favour up, in the quest's own words (npc_quest_lines
     // `accept`; bugs.txt 18 Nov 2026, A Beggar's Heart: "I'll go to Bylany and ask her,
     // Father. Quietly."). Empty, and the app composes one from the kind (scripted.cpp).
@@ -315,6 +316,7 @@ struct Quest {
     bool unyielding = false;
     std::string helper_name, greet_rebuffed, greet_rebuffed_ask, rebuffed_row, named_row, named_reply;
     std::string decline_row, decline_reply, named_more, named_more_reply;
+    std::string named_more_2, named_more_2_reply, named_more_3, named_more_3_reply;
     // The sheet in the holder's chest, in Henry's pocket (QuestFacts::paper, the mod's flag j;
     // bugs.txt 18 Nov 2026, In the Stocks' list of names): Henry's row putting it to the
     // giver (`paper_ask`) and the giver's answer (`paper_ask_reply`), while the errand is

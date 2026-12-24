@@ -229,6 +229,8 @@ struct Scripted {
     // intent `more_2`, so either may be asked first and the other stays.
     std::string more_2_row;
     std::string more_2_reply;
+    std::string more_3_row;
+    std::string more_3_reply;
     // Henry's row refusing to lie for the giver, and the giver's answer (quest.h refuse_lie;
     // bugs.txt 22 Nov 2026): laid and answered as `more` is, under the intent `refuse_lie`.
     std::string refuse_lie_row;

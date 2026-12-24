@@ -13,6 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bake_voice_pak import (  # noqa: E402
+    AudioCacheMeta,
+    audio_fingerprint,
     encode_to_ogg,
     extract_lines,
     find_existing_audio,
@@ -84,6 +86,8 @@ def main() -> int:
     ap.add_argument("--audio-dir", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--string-filter", default=None,
+                    help="Only generate HENRY lines whose StringName contains this substring")
     ap.add_argument("--normalize-existing", action="store_true",
                     help="Normalize existing tmck_*.ogg clips in --audio-dir to match NPC loudness")
     args = ap.parse_args()
@@ -103,7 +107,9 @@ def main() -> int:
 
     todo = []
     for str_name, abbr, role, text, _soul in lines:
-        if role != "HENRY" or not abbr:
+        if role != "HENRY" or not abbr or str_name.endswith("_silent"):
+            continue
+        if args.string_filter and args.string_filter not in str_name:
             continue
         if find_existing_audio(args.audio_dir, abbr, str_name) is not None:
             continue
@@ -115,11 +121,12 @@ def main() -> int:
         return 0
 
     args.audio_dir.mkdir(parents=True, exist_ok=True)
+    cache_meta = AudioCacheMeta(args.audio_dir)
     t0 = time.time()
     done = 0
     failed = 0
 
-    def _one(item: tuple[str, str, str]) -> tuple[str, str | None]:
+    def _one(item: tuple[str, str, str]) -> tuple[str, str | None, str]:
         str_name, abbr, text = item
         dst = args.audio_dir / f"{abbr}_{str_name}.ogg"
         with tempfile.TemporaryDirectory() as td:
@@ -139,26 +146,35 @@ def main() -> int:
                     timeout=60,
                 )
                 if r.returncode != 0 or not wav.is_file():
-                    return dst.name, (r.stderr or r.stdout or f"rc={r.returncode}")[:180]
+                    return dst.name, (r.stderr or r.stdout or f"rc={r.returncode}")[:180], text
                 encode_to_ogg(wav, dst, target_mean_db=HENRY_TARGET_MEAN_DB)
-                return dst.name, None
+                return dst.name, None, text
             except Exception as e:
-                return dst.name, str(e)
+                return dst.name, str(e), text
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
         futs = [ex.submit(_one, it) for it in todo]
         for fut in concurrent.futures.as_completed(futs):
-            fname, err = fut.result()
+            fname, err, text = fut.result()
             if err:
                 failed += 1
                 print(f"  FAILED {fname}: {err}", file=sys.stderr, flush=True)
             else:
+                fp = audio_fingerprint(
+                    text=text, slot="spencer", voice="spencer", accent="",
+                    lang="en-GB", prompt="", model="phonon-31m-en", backend="phonon_spencer",
+                )
+                cache_meta.record(
+                    fname, fp, text=text, slot="spencer",
+                    accent="", model="phonon-31m-en", backend="phonon_spencer",
+                )
                 done += 1
                 if done <= 5 or done % 100 == 0 or done + failed == len(todo):
                     el = time.time() - t0
                     rate = done / max(1.0, el) * 60.0
                     print(f"  [{done + failed}/{len(todo)}] {fname} ({el:.0f}s, {rate:.0f} lines/min)", flush=True)
 
+    cache_meta.save()
     print(f"Phonon spencer complete: {done} generated, {failed} failed ({time.time() - t0:.1f}s).", flush=True)
     return 0 if failed == 0 else 1
 

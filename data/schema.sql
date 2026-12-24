@@ -379,6 +379,80 @@ CREATE TABLE npc_slate (
 );
 CREATE INDEX idx_slate_circle ON npc_slate(circle_id);
 
+-- ---- standalone Tier 1 Q&A, tips & favours -------------------------------------------- mod
+
+CREATE TABLE npc_qa_favor (
+    soul_name TEXT PRIMARY KEY,
+    flat_refusal INTEGER NOT NULL DEFAULT 0,
+    min_charisma INTEGER NOT NULL DEFAULT 0,
+    flat_refusal_line TEXT,
+    charisma_refusal TEXT,
+    bypass_line TEXT,
+    refusal_pitch TEXT,
+    accept_prompt TEXT,
+    accept_reply TEXT,
+    decline_prompt TEXT,
+    reminder_line TEXT,
+    complete_prompt TEXT,
+    complete_reply TEXT,
+    task_kind TEXT NOT NULL DEFAULT '',
+    task_groschen INTEGER NOT NULL DEFAULT 0,
+    task_item_class TEXT DEFAULT '',
+    task_item_count INTEGER NOT NULL DEFAULT 1,
+    task_item_name TEXT DEFAULT '',
+    task_target_soul TEXT DEFAULT '',
+    task_pos TEXT DEFAULT '',
+    task_label TEXT DEFAULT '',
+    task_skill TEXT DEFAULT '',
+    task_difficulty TEXT DEFAULT 'Medium',
+    task_diag_prompt TEXT DEFAULT '',
+    task_diag_yes TEXT DEFAULT '',
+    task_diag_no TEXT DEFAULT '',
+    task_consequence TEXT DEFAULT '',
+    kin_souls TEXT DEFAULT '',
+    task_message TEXT DEFAULT ''
+);
+
+CREATE TABLE npc_qa_letter (
+    soul_name TEXT NOT NULL,
+    stage INTEGER NOT NULL,
+    npc_line TEXT NOT NULL,
+    lit_prompt TEXT NOT NULL,
+    imp_prompt TEXT NOT NULL,
+    dec_prompt TEXT NOT NULL,
+    dec_spoken TEXT NOT NULL,
+    PRIMARY KEY (soul_name, stage)
+);
+
+CREATE TABLE npc_qa_pair (
+    soul_name TEXT NOT NULL,
+    slot INTEGER NOT NULL,
+    category TEXT NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    quest_id TEXT DEFAULT '',
+    marker_soul TEXT DEFAULT '',
+    marker_pos TEXT DEFAULT '',
+    marker_label TEXT DEFAULT '',
+    PRIMARY KEY (soul_name, slot)
+);
+
+CREATE TABLE npc_qa_tip (
+    soul_name TEXT PRIMARY KEY,
+    is_tipster INTEGER NOT NULL,
+    tip_kind TEXT NOT NULL,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    marker_soul TEXT DEFAULT '',
+    marker_pos TEXT DEFAULT '',
+    marker_label TEXT DEFAULT '',
+    quest_id TEXT DEFAULT '',
+    ref_soul TEXT DEFAULT '',
+    ref_name TEXT DEFAULT '',
+    dir_prompt TEXT DEFAULT '',
+    dir_reply TEXT DEFAULT ''
+);
+
 -- ---- their days ------------------------------------------------------------------ app mod sched
 
 CREATE TABLE npc_routine (

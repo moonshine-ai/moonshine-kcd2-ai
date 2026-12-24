@@ -139,6 +139,54 @@ if command -v luac >/dev/null; then
     else
         echo "  (luajit not installed, harness skipped: brew install luajit)"
     fi
+    # Verify Skald XML integrity across every generated Quests/*.xml: a dangling
+    # GoToDecision, duplicate Decision name, or undeclared <Triggers><Port> crashes
+    # WHGame.dll (C_ModuleBase::ActivateNode null deref) when loading a save!
+    python3 - "$lua_dir" <<'PY'
+import collections, glob, os, sys, xml.etree.ElementTree as ET
+
+root_dir = sys.argv[1]
+errors = []
+xml_files = sorted(glob.glob(os.path.join(root_dir, "Quests", "**", "*.xml"), recursive=True))
+for path in xml_files:
+    rel = os.path.relpath(path, root_dir)
+    try:
+        tree = ET.parse(path)
+    except Exception as e:
+        errors.append(f"{rel}: XML parse error: {e}")
+        continue
+    r = tree.getroot()
+    for dlg in list(r.iter("FaderDialog")) + list(r.iter("ForcedDialog")) + list(r.iter("SubbrainDialog")):
+        out_ports = {
+            p.attrib.get("Name", "")
+            for p in dlg.findall("./Ports/Port")
+            if p.attrib.get("Direction") == "Out"
+        }
+        decs = [d.attrib.get("Name", "") for d in dlg.iter("Decision")]
+        dec_set = set(decs)
+        for name, cnt in collections.Counter(decs).items():
+            if name and cnt > 1:
+                errors.append(f"{rel}: duplicate Decision Name={name!r} ({cnt}x)")
+        for seq in dlg.iter("Sequence"):
+            if seq.attrib.get("EndType") == "GoTo":
+                target = seq.attrib.get("GoToDecision", "")
+                if target not in dec_set:
+                    errors.append(
+                        f"{rel}: Sequence {seq.attrib.get('Name')!r} has dangling GoToDecision={target!r}"
+                    )
+            for tp in seq.findall("./Triggers/Port"):
+                pname = tp.attrib.get("Name", "")
+                if pname not in out_ports:
+                    errors.append(
+                        f"{rel}: Sequence {seq.attrib.get('Name')!r} triggers undeclared Out Port={pname!r}"
+                    )
+if errors:
+    print(f"ERROR: {len(errors)} Skald XML integrity error(s):", file=sys.stderr)
+    for err in errors[:20]:
+        print(f"  {err}", file=sys.stderr)
+    sys.exit(1)
+print(f"  verified Skald XML graph integrity ({len(xml_files)} files, 0 dangling GoToDecision/Port errors)")
+PY
     rm -rf "$lua_dir"
 else
     echo "  (luac not installed, Lua checks skipped: brew install lua luajit)"
@@ -179,13 +227,15 @@ fi
 # Localization/English_xml.pak was built from a compatible DB AND that no active baked .ogg
 # in build/tier1_baked_audio/ (tips, favors, drunk lines, hails) is missing from the manifest.
 if python3 -c 'import sys, zipfile; sys.exit(0 if "Scripts/mods/moonshine_baked_voice.lua" in zipfile.ZipFile(sys.argv[1]).namelist() else 1)' "$out/Data/moonshine_names.pak" 2>/dev/null; then
-    python3 - "$out/Data/moonshine_names.pak" "$out/Localization/English_xml.pak" "$here/build/tier1_baked_audio" <<'PY'
+    python3 - "$out/Data/moonshine_names.pak" "$out/Localization/English_xml.pak" "$here/build/tier1_baked_audio" "$db" "${MOONSHINE_ALLOW_UNBAKED:-0}" <<'PY'
 import json, re, sys, zipfile, xml.etree.ElementTree as ET
 from pathlib import Path
 
 data_pak = Path(sys.argv[1])
 xml_pak = Path(sys.argv[2])
 audio_dir = Path(sys.argv[3])
+db_path = Path(sys.argv[4])
+allow_unbaked = sys.argv[5] == "1"
 meta_path = audio_dir / "_audio_cache_meta.json"
 
 with zipfile.ZipFile(data_pak, "r") as zf:
@@ -218,10 +268,16 @@ if qa_baked:
 if audio_dir.is_dir():
     sys.path.insert(0, "scripts")
     import bake_voice_pak as bvp
-    skald_keys = {k for k, _role, _vdir in bvp.collect_skald_lines(data_pak.parent.parent)}
+    repo_root = Path(".").resolve()
+    mod_root = data_pak.parent.parent
+    skald_keys = {k for k, _role, _vdir in bvp.collect_skald_lines(mod_root)}
     missing_from_manifest = []
-    for p in audio_dir.glob("*.ogg"):
+    existing_stems = set()
+    for p in audio_dir.iterdir():
+        if p.suffix.lower() not in (".ogg", ".wav", ".opus"):
+            continue
         stem = p.stem
+        existing_stems.add(stem)
         key = stem.split("_", 1)[1] if "_" in stem else stem
         if key in skald_keys and key not in baked_keys:
             missing_from_manifest.append(key)
@@ -234,19 +290,65 @@ if audio_dir.is_dir():
         )
         sys.exit(1)
 
+    if db_path.is_file():
+        voice_abbrs = bvp.load_voice_abbrs(repo_root)
+        soul_meta = bvp.load_soul_meta(db_path, voice_abbrs)
+        quest_givers = bvp.load_quest_givers(db_path)
+        lines, _vdirs = bvp.extract_lines(data_pak, soul_meta, quest_givers)
+        missing_audio = []
+        for str_name, abbr, _role, _text, _soul in lines:
+            if not abbr or str_name.endswith("_silent"):
+                continue
+            if f"{abbr}_{str_name}" not in existing_stems and str_name not in existing_stems:
+                missing_audio.append(f"{abbr}_{str_name}")
+        if missing_audio:
+            msg = (
+                f"{len(missing_audio)} spoken Skald line(s) have no baked audio clip in {audio_dir} "
+                f"(e.g. {missing_audio[:5]}).\n"
+                f"  Synthesize missing clips with:\n"
+                f"    python3 scripts/bake_voice_pak.py --mod-dir {mod_root} --db {db_path} "
+                f"--audio-dir {audio_dir} --generate-dual --no-pack\n"
+                f"  (Set MOONSHINE_ALLOW_UNBAKED=1 only for temporary local prototyping.)"
+            )
+            if allow_unbaked:
+                print(f"  warning (MOONSHINE_ALLOW_UNBAKED=1): {msg}", file=sys.stderr)
+            else:
+                print(f"ERROR: {msg}", file=sys.stderr)
+                sys.exit(1)
+        else:
+            print(f"  verified all spoken Skald lines have baked audio in {audio_dir.name} (0 missing)")
+
 if meta_path.is_file():
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    bad_henry = [
+        mk for mk, entry in meta.items()
+        if mk.startswith("tmck_") and isinstance(entry, dict) and entry.get("backend") != "phonon_spencer"
+    ]
+    if bad_henry:
+        print(
+            f"ERROR: {len(bad_henry)} Henry (tmck_) clip(s) were synthesized with non-Phonon TTS "
+            f"(e.g. {bad_henry[:5]}). Henry must only use Phonon `spencer`.\n"
+            f"  Delete them and run scripts/bake_henry_phonon.py.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
     mismatches = []
+    quest_mismatches = []
     for mk, entry in meta.items():
         if not isinstance(entry, dict) or "text" not in entry:
             continue
         key = mk.split("_", 1)[1] if "_" in mk else mk
         if key in xml_lines and entry["text"] != xml_lines[key]:
-            mismatches.append((key, xml_lines[key][:60], entry["text"][:60]))
-    if len(mismatches) > 20:
+            item = (key, xml_lines[key][:60], entry["text"][:60])
+            mismatches.append(item)
+            if "_q_" in key:
+                quest_mismatches.append(item)
+    if (quest_mismatches or len(mismatches) > 0) and not allow_unbaked:
+        first = (quest_mismatches or mismatches)[0]
         print(
-            f"ERROR: {len(mismatches)} active XML lines disagree with {meta_path.name} "
-            f"(first: {mismatches[0][0]}). Rebuild audio or check MOONSHINE_DB.",
+            f"ERROR: {len(mismatches)} active XML line(s) ({len(quest_mismatches)} quest) disagree with "
+            f"{meta_path.name} (first: {first[0]}: xml={first[1]!r} vs audio={first[2]!r}).\n"
+            f"  Re-bake stale audio with scripts/bake_voice_pak.py --generate-dual --no-pack.",
             file=sys.stderr,
         )
         sys.exit(1)

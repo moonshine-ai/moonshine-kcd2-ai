@@ -2544,14 +2544,49 @@ std::string emit_quest_level(const std::string& modid,
             // wire `prev`'s native Skald giver complete ports directly into this leg's
             // accept port so Tier 1 / native Skald turn-in activates this leg's Skald graph
             // immediately (enabling Look-At triggers, holder Port('active'), etc.).
+            // Likewise, if `prev` chains directly into this same-giver follow-up inside its
+            // turn-in conversation (`next_offer_dec`), wire `prev`'s `next_accept` port into
+            // this leg's accept port so accepting in the same dialogue activates this leg.
             const std::string acc_port = multi ? quest_port({leg->id, "accept", 0}) : "accept";
             for (const Quest& prev : quests) {
-                if (prev.auto_next != leg->id) continue;
-                const std::string pgv = giver_node(prev.id);
-                s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete\" To=\"" + acc_port + "\" />\r\n";
-                const std::vector<std::string> pcmds = quest_commands(prev);
-                if (std::find(pcmds.begin(), pcmds.end(), "complete_secret") != pcmds.end()) {
-                    s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete_secret\" To=\"" + acc_port + "\" />\r\n";
+                if (prev.auto_next == leg->id) {
+                    const std::string pgv = giver_node(prev.id);
+                    s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete\" To=\"" + acc_port + "\" />\r\n";
+                    const std::vector<std::string> pcmds = quest_commands(prev);
+                    if (std::find(pcmds.begin(), pcmds.end(), "complete_secret") != pcmds.end()) {
+                        s += "\t\t\t\t\t<Edge From=\"" + pgv + ".complete_secret\" To=\"" + acc_port + "\" />\r\n";
+                    }
+                }
+                if (const Quest* chained = find_same_giver_next(prev, quests); chained && chained->id == leg->id) {
+                    s += "\t\t\t\t\t<Edge From=\"" + giver_node(prev.id) + ".next_accept\" To=\"" + acc_port + "\" />\r\n";
+                }
+                if (const Quest* hchained = find_holder_lead_next(prev, quests); hchained && hchained->id == leg->id) {
+                    const Quest& prev_head = run_head(runs, prev.id);
+                    const bool prev_multi = prev_head.id != prev.id || [&] {
+                        for (const QuestRun& pr : runs) {
+                            if (pr.legs.front()->id == prev_head.id) return pr.legs.size() > 1;
+                        }
+                        return false;
+                    }();
+                    const std::string src_pfx =
+                        quest_node(prev_head.id) + "." + (prev_multi ? quest_node(prev.id) + "_" : "");
+                    s += "\t\t\t\t\t<Edge From=\"" + src_pfx + "next_accept\" To=\"" + acc_port + "\" />\r\n";
+                    const std::vector<std::string> lcmds = quest_commands(*leg);
+                    if (!leg->offer_threat.empty() && !leg->offer_threat_reply.empty()) {
+                        const std::string tp =
+                            std::find(lcmds.begin(), lcmds.end(), "complete_threatened") != lcmds.end()
+                                ? "complete_threatened"
+                                : "complete";
+                        const std::string threat_port = multi ? quest_port({leg->id, tp, 0}) : tp;
+                        s += "\t\t\t\t\t<Edge From=\"" + src_pfx + "next_threaten\" To=\"" + acc_port + "\" />\r\n";
+                        s += "\t\t\t\t\t<Edge From=\"" + src_pfx + "next_threaten\" To=\"" + threat_port + "\" />\r\n";
+                    }
+                    if (!leg->giver_offer_no.empty() && !leg->giver_offer_no_reply.empty() &&
+                        std::find(lcmds.begin(), lcmds.end(), "abandon") != lcmds.end()) {
+                        const std::string aban_port = multi ? quest_port({leg->id, "abandon", 0}) : "abandon";
+                        s += "\t\t\t\t\t<Edge From=\"" + src_pfx + "next_abandon\" To=\"" + acc_port + "\" />\r\n";
+                        s += "\t\t\t\t\t<Edge From=\"" + src_pfx + "next_abandon\" To=\"" + aban_port + "\" />\r\n";
+                    }
                 }
             }
         }
@@ -2644,6 +2679,31 @@ bool port_leads_on(const std::string& how, const std::string& after_how) {
 
 }  // namespace
 
+const Quest* find_same_giver_next(const Quest& prev, const std::vector<Quest>& quests) {
+    if (!prev.auto_next.empty()) return nullptr;
+    if (!prev.giver_opinion_ask.empty() && !prev.giver_opinion_rows[0].empty()) return nullptr;
+    for (const Quest& cand : quests) {
+        if (cand.id == prev.id) continue;
+        if (cand.after_quest_id != prev.id) continue;
+        if (cand.giver_soul != prev.giver_soul) continue;
+        if (port_leads_on("", cand.after_how)) return &cand;
+    }
+    return nullptr;
+}
+
+const Quest* find_holder_lead_next(const Quest& prev, const std::vector<Quest>& quests) {
+    if (prev.target_soul.empty() || (!prev.carries_word() && !prev.settles_on_truth())) return nullptr;
+    const std::string how = prev.settles_on_truth() ? "truth" : "";
+    for (const Quest& cand : quests) {
+        if (cand.id == prev.id) continue;
+        if (cand.after_quest_id != prev.id) continue;
+        if (cand.giver_soul != prev.target_soul) continue;
+        if (cand.level != prev.level) continue;
+        if (port_leads_on(how, cand.after_how)) return &cand;
+    }
+    return nullptr;
+}
+
 std::vector<QuestRun> quest_runs(const std::vector<Quest>& quests) {
     // A scene joins its predecessor's run when the giver is the same; the head of a run
     // is a scene with no such predecessor. Runs in slate order of their heads, legs in link
@@ -2695,6 +2755,7 @@ struct LegCtx {
     std::function<bool(const std::string&)> leads_on = [](const std::string&) { return false; };
     // The accept ports of the scenes that follow this one, which close its return.
     std::vector<std::string> follower_accepts;
+    const Quest* holder_next = nullptr;
 };
 
 struct LegOut {
@@ -2708,8 +2769,8 @@ struct LegOut {
     std::string objectives;
     std::string elements;     // the quest's <Elements>: the hail's look prompt
     std::string definitions;  // the holder's and the onward's files
-    std::vector<std::string> in_ports, out_ports;
-    std::vector<std::string> done_edges;  // Output edges, "<from> <to>"
+    std::vector<std::string> in_ports, out_ports, trigger_out_ports;
+    std::vector<std::string> done_edges, trigger_out_edges;  // Output edges, "<from> <to>"
     bool wants_player = false;
     std::vector<std::string> ways;
     std::vector<std::string> untrue_ways;
@@ -4629,6 +4690,21 @@ LegOut emit_leg(const std::string& modid, const Quest& quest, const LegCtx& ctx)
     for (const std::string& how : ways) {
         out.done_edges.push_back("isDone_" + how + ".bool " + done_port + "_" + how);
     }
+    if (holder && ctx.holder_next != nullptr) {
+        const std::string pfx = ctx.multi ? quest_node(quest.id) + "_" : "";
+        out.trigger_out_ports.push_back(pfx + "next_accept");
+        out.trigger_out_edges.push_back("holder.next_accept " + pfx + "next_accept");
+        const std::vector<std::string> ncmds = quest_commands(*ctx.holder_next);
+        if (!ctx.holder_next->offer_threat.empty() && !ctx.holder_next->offer_threat_reply.empty()) {
+            out.trigger_out_ports.push_back(pfx + "next_threaten");
+            out.trigger_out_edges.push_back("holder.next_threaten " + pfx + "next_threaten");
+        }
+        if (!ctx.holder_next->giver_offer_no.empty() && !ctx.holder_next->giver_offer_no_reply.empty() &&
+            std::find(ncmds.begin(), ncmds.end(), "abandon") != ncmds.end()) {
+            out.trigger_out_ports.push_back(pfx + "next_abandon");
+            out.trigger_out_edges.push_back("holder.next_abandon " + pfx + "next_abandon");
+        }
+    }
     s.clear();
     auto state = [&](const char* name, const char* value) {
         return t(5) + "<StateTypeEnumeration Name=\"" + std::string(name) +
@@ -5220,6 +5296,11 @@ std::string suffix_leg(LegOut& leg, const std::string& sfx) {
             if (edge.compare(0, name.size() + 1, name + ".") == 0) edge = name + sfx + edge.substr(name.size());
         }
     }
+    for (std::string& edge : leg.trigger_out_edges) {
+        for (const std::string& name : names) {
+            if (edge.compare(0, name.size() + 1, name + ".") == 0) edge = name + sfx + edge.substr(name.size());
+        }
+    }
     for (std::string& src : leg.row_completes) {
         for (const std::string& name : names) {
             if (src.compare(0, name.size() + 1, name + ".") == 0) src = name + sfx + src.substr(name.size());
@@ -5241,10 +5322,12 @@ std::string suffix_leg(LegOut& leg, const std::string& sfx) {
 }  // namespace
 
 std::string emit_quest(const std::string& modid, const Quest& quest) {
-    return emit_quest(modid, QuestRun{{&quest}});
+    return emit_quest(modid, QuestRun{{&quest}}, {});
 }
 
-std::string emit_quest(const std::string& modid, const QuestRun& run) {
+std::string emit_quest(const std::string& modid,
+                       const QuestRun& run,
+                       const std::vector<Quest>& all_quests) {
     if (run.legs.empty()) throw std::runtime_error("a run with no scenes");
     const Quest& head = *run.legs.front();
     const bool multi = run.legs.size() > 1;
@@ -5259,6 +5342,7 @@ std::string emit_quest(const std::string& modid, const QuestRun& run) {
         const Quest& leg = *run.legs[i];
         LegCtx ctx;
         ctx.multi = multi;
+        ctx.holder_next = all_quests.empty() ? nullptr : find_holder_lead_next(leg, all_quests);
         std::vector<const Quest*> followers;
         for (const Quest* other : run.legs) {
             if (other->after_quest_id == leg.id) followers.push_back(other);
@@ -5301,6 +5385,9 @@ std::string emit_quest(const std::string& modid, const QuestRun& run) {
     for (const LegOut& leg : legs) {
         for (const std::string& port : leg.out_ports) {
             s += t(4) + "<Port Name=\"" + port + "\" Direction=\"Out\" Type=\"bool\" />\r\n";
+        }
+        for (const std::string& port : leg.trigger_out_ports) {
+            s += t(4) + "<Port Name=\"" + port + "\" Direction=\"Out\" Type=\"trigger\" />\r\n";
         }
     }
     s += t(3) + "</Ports>\r\n";
@@ -5565,6 +5652,10 @@ std::string emit_quest(const std::string& modid, const QuestRun& run) {
     s += t(5) + "<Edge From=\"questState.State\" To=\"Progress\" />\r\n";
     for (const LegOut& leg : legs) {
         for (const std::string& edge : leg.done_edges) {
+            const std::size_t space = edge.find(' ');
+            s += t(5) + "<Edge From=\"" + edge.substr(0, space) + "\" To=\"" + edge.substr(space + 1) + "\" />\r\n";
+        }
+        for (const std::string& edge : leg.trigger_out_edges) {
             const std::size_t space = edge.find(' ');
             s += t(5) + "<Edge From=\"" + edge.substr(0, space) + "\" To=\"" + edge.substr(space + 1) + "\" />\r\n";
         }
@@ -6440,8 +6531,26 @@ std::string speech_check(const std::string& skill) {
 
 }  // namespace
 
-std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
+std::string emit_holder_dialogue(const std::string& modid,
+                                 const Quest& raw,
+                                 const Quest* next_quest) {
     const Quest quest = with_holder_lines(raw);
+    auto next_key = [&](const std::string& field) {
+        return xml_escape(quest_key(modid, next_quest->id, "gv_" + field));
+    };
+    auto next_line = [&](int depth, const std::string& who, const std::string& field, const std::string& words) {
+        return talk_response(depth, who, next_key(field), words);
+    };
+    const bool has_holder_next = next_quest != nullptr &&
+                                 ((quest.carries_word() && port_leads_on("", next_quest->after_how)) ||
+                                  (quest.settles_on_truth() && port_leads_on("truth", next_quest->after_how)));
+    const std::vector<std::string> next_cmds =
+        has_holder_next ? quest_commands(*next_quest) : std::vector<std::string>{};
+    const bool next_has_threat =
+        has_holder_next && !next_quest->offer_threat.empty() && !next_quest->offer_threat_reply.empty();
+    const bool next_has_abandon =
+        has_holder_next && !next_quest->giver_offer_no.empty() && !next_quest->giver_offer_no_reply.empty() &&
+        std::find(next_cmds.begin(), next_cmds.end(), "abandon") != next_cmds.end();
     // The other party in this graph is the holder, and target_gender is theirs. A
     // letter's receiver is not, and is spoken with it anyway until a gender is kept
     // for them.
@@ -6481,6 +6590,113 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
     // branches that do move something log theirs from inside the function they call.
     auto stage = [&](const std::string& what) {
         return "Moonshine.QuestStage('" + quest.id + "', '" + what + "')";
+    };
+    auto emit_next_offer_dec = [&]() -> std::string {
+        if (!has_holder_next) return std::string();
+        std::string nx;
+        const std::string n_accept = !next_quest->giver_accept.empty() ? next_quest->giver_accept : std::string("I'll help you.");
+        const std::string n_agreed = !next_quest->giver_agreed.empty()
+                                         ? next_quest->giver_agreed
+                                         : (!next_quest->giver_offer_2.empty()
+                                                ? next_quest->giver_offer_2
+                                                : std::string("Thank you. Come back when it's done."));
+        const std::string n_decline = (!next_quest->has_helper() && !next_quest->giver_decline_row.empty())
+                                          ? next_quest->giver_decline_row
+                                          : std::string("I'll think about it.");
+        nx += t(6) + "<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"next_offer_dec__c\">\r\n";
+        nx += t(7) + "<Decision Name=\"next_offer_dec\">\r\n";
+        nx += t(8) + "<Sequences>\r\n";
+        if (!next_quest->giver_more.empty() && !next_quest->giver_more_reply.empty()) {
+            nx += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("more") + "\" Text=\"" + xml_escape(next_quest->giver_more) + "\" />\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "more", next_quest->giver_more);
+            nx += next_line(11, role, "more_reply", next_quest->giver_more_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_more_2.empty() && !next_quest->giver_more_2_reply.empty()) {
+            nx += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more_2\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("more_2") + "\" Text=\"" + xml_escape(next_quest->giver_more_2) + "\" />\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "more_2", next_quest->giver_more_2);
+            nx += next_line(11, role, "more_2_reply", next_quest->giver_more_2_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_more_3.empty() && !next_quest->giver_more_3_reply.empty()) {
+            nx += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more_3\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("more_3") + "\" Text=\"" + xml_escape(next_quest->giver_more_3) + "\" />\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "more_3", next_quest->giver_more_3);
+            nx += next_line(11, role, "more_3_reply", next_quest->giver_more_3_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_refuse_lie.empty() && !next_quest->giver_refuse_lie_reply.empty()) {
+            nx += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_refuse_lie\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("refuse_lie") + "\" Text=\"" + xml_escape(next_quest->giver_refuse_lie) + "\" />\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "refuse_lie", next_quest->giver_refuse_lie);
+            nx += next_line(11, role, "refuse_lie_reply", next_quest->giver_refuse_lie_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        nx += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_accept\" ExitScript=\"Moonshine.QuestCommand('" +
+              next_quest->id + "', 'accept', true)\">\r\n";
+        nx += t(10) + "<UiPrompt StringName=\"" + next_key("accept") + "\" Text=\"" + xml_escape(n_accept) + "\" />\r\n";
+        nx += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_accept\" />\r\n" + t(10) + "</Triggers>\r\n";
+        nx += t(10) + "<Elements>\r\n";
+        nx += next_line(11, "HENRY", "accept", n_accept);
+        nx += next_line(11, role, "agreed", n_agreed);
+        nx += t(10) + "</Elements>\r\n";
+        nx += t(9) + "</Sequence>\r\n";
+        if (!next_quest->giver_accept_warn.empty() && !next_quest->giver_accept_warn_reply.empty()) {
+            nx += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_accept_warn\" ExitScript=\"Moonshine.QuestCommand('" +
+                  next_quest->id + "', 'accept', true); Moonshine.QuestCommand('" + next_quest->id + "', 'warn', true)\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("accept_warn") + "\" Text=\"" + xml_escape(next_quest->giver_accept_warn) + "\" />\r\n";
+            nx += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_accept\" />\r\n" + t(10) + "</Triggers>\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "accept_warn", next_quest->giver_accept_warn);
+            nx += next_line(11, role, "accept_warn_reply", next_quest->giver_accept_warn_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        if (next_has_threat) {
+            nx += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_offer_threat\" ExitScript=\"Moonshine.QuestCommand('" +
+                  next_quest->id + "', 'accept', true); Moonshine.QuestCommand('" + next_quest->id + "', 'threaten', true)\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("offer_threat") + "\" Text=\"" + xml_escape(next_quest->offer_threat) + "\" />\r\n";
+            nx += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_threaten\" />\r\n" + t(10) + "</Triggers>\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "offer_threat", next_quest->offer_threat);
+            nx += next_line(11, role, "offer_threat_reply", next_quest->offer_threat_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        if (next_has_abandon) {
+            nx += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_offer_no\" ExitScript=\"Moonshine.QuestCommand('" +
+                  next_quest->id + "', 'accept', true); Moonshine.QuestCommand('" + next_quest->id + "', 'abandon', true)\">\r\n";
+            nx += t(10) + "<UiPrompt StringName=\"" + next_key("offer_no") + "\" Text=\"" + xml_escape(next_quest->giver_offer_no) + "\" />\r\n";
+            nx += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_abandon\" />\r\n" + t(10) + "</Triggers>\r\n";
+            nx += t(10) + "<Elements>\r\n";
+            nx += next_line(11, "HENRY", "offer_no", next_quest->giver_offer_no);
+            nx += next_line(11, role, "offer_no_reply", next_quest->giver_offer_no_reply);
+            nx += t(10) + "</Elements>\r\n";
+            nx += t(9) + "</Sequence>\r\n";
+        }
+        nx += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_decline\">\r\n";
+        nx += t(10) + "<UiPrompt StringName=\"" + next_key("decline") + "\" Text=\"" + xml_escape(n_decline) + "\" />\r\n";
+        nx += t(10) + "<Elements>\r\n";
+        nx += next_line(11, "HENRY", "decline", n_decline);
+        if (!next_quest->has_helper() && !next_quest->giver_decline_reply.empty()) {
+            nx += next_line(11, role, "decline_reply", next_quest->giver_decline_reply);
+        }
+        nx += t(10) + "</Elements>\r\n";
+        nx += t(9) + "</Sequence>\r\n";
+        nx += t(8) + "</Sequences>\r\n";
+        nx += t(7) + "</Decision>\r\n";
+        nx += t(6) + "</Sequence>\r\n";
+        return nx;
     };
     // An ask with a bribe in it (gift_classes) does not end on the winning line: the holder
     // has pressed the hat and gloves on Henry with the truth, and Henry takes them or does
@@ -6566,6 +6782,11 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
     if (quest.has_bedside()) {
         s += t(4) + "<Port Name=\"denounced\" Direction=\"Out\" Type=\"trigger\" />\r\n";
     }
+    if (has_holder_next) {
+        s += t(4) + "<Port Name=\"next_accept\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+        if (next_has_threat) s += t(4) + "<Port Name=\"next_threaten\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+        if (next_has_abandon) s += t(4) + "<Port Name=\"next_abandon\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+    }
     s += t(3) + "</Ports>\r\n";
     s += t(3) + "<Text Text=\"" + xml_escape(quest.name + " (holder)") + "\" />\r\n";
     // A FaderDialog, so it is a conversation with a camera and a menu and not a bark,
@@ -6637,9 +6858,13 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
         // offered when the page was opened on the way has the receiver's remark on it
         // between taking the letter and answering it. Same prompt, same port, same exit.
         auto hand_sequence = [&](const char* name, const std::string& when, bool remark) {
+            const bool chain_word = has_holder_next && quest.carries_word();
             s += t(6) + "<Sequence EntryCondition=\"Port('active') AND !Port('handed')" + when + " AND gvar('" +
-                 xml_escape(talking_variable(modid)) + "')!=1\" EndType=\"EndDialogue\" Name=\"" + name + "\" "
-                 "ExitScript=\"Moonshine.QuestDelivered('" + quest.id + "')\">\r\n";
+                 xml_escape(talking_variable(modid)) + "')!=1\" EndType=\"" +
+                 std::string(chain_word ? "GoTo" : "EndDialogue") + "\"" +
+                 (chain_word ? " GoToDecision=\"next_offer_dec\"" : "") + " Name=\"" + name + "\" "
+                 "ExitScript=\"Moonshine.QuestDelivered('" + quest.id + "'" +
+                 (chain_word ? ", nil, true" : "") + ")\">\r\n";
             s += prompt(7, "hand", quest.receiver_hand);
             s += t(7) + "<Triggers>\r\n" + t(8) + "<Port Name=\"handover\" />\r\n" + t(7) + "</Triggers>\r\n";
             s += t(7) + "<Elements>\r\n";
@@ -6650,6 +6875,14 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
             // question) has a third line; most have none and the sequence is the two.
             if (!quest.receiver_hand_read.empty()) {
                 s += line(8, role, "hand_read", quest.receiver_hand_read);
+            }
+            if (chain_word) {
+                const std::string n_off = !next_quest->giver_offer.empty()
+                                              ? next_quest->giver_offer
+                                              : (!next_quest->description.empty()
+                                                     ? next_quest->description
+                                                     : std::string("I could use a hand, if you have a moment."));
+                s += next_line(8, role, "offer", n_off);
             }
             s += t(7) + "</Elements>\r\n";
             s += t(6) + "</Sequence>\r\n";
@@ -6665,8 +6898,9 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
         // that still hands over, since the thing is already in the receiver's sight. No
         // way out: Henry came to give it back, and he has.
         auto interrogation = [&]() {
-            auto delivered = [&](const char* how) {
-                return std::string("Moonshine.QuestDelivered('") + quest.id + "', '" + how + "')";
+            auto delivered = [&](const char* how, bool chained = false) {
+                return std::string("Moonshine.QuestDelivered('") + quest.id + "', '" + how + "'" +
+                       (chained ? ", true" : "") + ")";
             };
             // One answer: Henry's row, the receiver's reply, the handover and the end. The
             // truth's port is its own where the truth settles the errand (npcdb.hpp
@@ -6674,15 +6908,25 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
             auto answer = [&](int depth, const char* tag, const char* henry, const std::string& henry_words,
                               const char* reply, const std::string& reply_words, const char* how) {
                 const bool settles = quest.settles_on_truth() && std::string(how) == "truth";
+                const bool chain_truth = settles && has_holder_next;
                 std::string c;
-                c += t(depth) + "<Sequence EndType=\"EndDialogue\" Name=\"" + std::string(tag) + "\" ExitScript=\"" +
-                     delivered(how) + "\">\r\n";
+                c += t(depth) + "<Sequence EndType=\"" + std::string(chain_truth ? "GoTo" : "EndDialogue") + "\"" +
+                     (chain_truth ? " GoToDecision=\"next_offer_dec\"" : "") +
+                     " Name=\"" + std::string(tag) + "\" ExitScript=\"" + delivered(how, chain_truth) + "\">\r\n";
                 c += prompt(depth + 1, henry, henry_words);
                 c += t(depth + 1) + "<Triggers>\r\n" + t(depth + 2) + "<Port Name=\"" + (settles ? "truth" : "handover") +
                      "\" />\r\n" + t(depth + 1) + "</Triggers>\r\n";
                 c += t(depth + 1) + "<Elements>\r\n";
                 c += line(depth + 2, "HENRY", henry, henry_words);
                 c += line(depth + 2, role, reply, reply_words);
+                if (chain_truth) {
+                    const std::string n_off = !next_quest->giver_offer.empty()
+                                                  ? next_quest->giver_offer
+                                                  : (!next_quest->description.empty()
+                                                         ? next_quest->description
+                                                         : std::string("I could use a hand, if you have a moment."));
+                    c += next_line(depth + 2, role, "offer", n_off);
+                }
                 c += t(depth + 1) + "</Elements>\r\n";
                 c += t(depth) + "</Sequence>\r\n";
                 return c;
@@ -6886,6 +7130,7 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
         } else {
             hand_sequence("hand", "", false);
         }
+        s += emit_next_offer_dec();
         s += t(5) + "</Sequences>\r\n";
         s += t(4) + "</Decision>\r\n";
         s += t(3) + "</Dialogue>\r\n";
@@ -8020,6 +8265,7 @@ std::string emit_holder_dialogue(const std::string& modid, const Quest& raw) {
         s += t(7) + "</Decision>\r\n";
         s += t(6) + "</Sequence>\r\n";
     }
+    s += emit_next_offer_dec();
     s += t(5) + "</Sequences>\r\n";
     s += t(4) + "</Decision>\r\n";
     s += t(3) + "</Dialogue>\r\n";
@@ -12127,7 +12373,32 @@ std::string giver_default_agreed(const Quest& quest) {
 }
 
 std::string giver_default_decline(const Quest& quest) {
+    // On an unyielding helper quest (In the Stocks), decline_row is the post-rebuff chest
+    // refusal ("That sounds like thieving..."), never the initial quest offer's decline.
+    if (quest.has_helper()) return "I'll think about it.";
     return !quest.giver_decline_row.empty() ? quest.giver_decline_row : "I'll think about it.";
+}
+
+std::string giver_default_greet_rebuffed_ask(const Quest& quest) {
+    return !quest.giver_greet_rebuffed_ask.empty() ? quest.giver_greet_rebuffed_ask
+                                                   : "Well? You have been to him. What did he say?";
+}
+
+std::string giver_default_rebuffed_row(const Quest& quest) {
+    return !quest.giver_rebuffed_row.empty() ? quest.giver_rebuffed_row
+                                             : "He would not hear a word of it. He showed me the door.";
+}
+
+std::string giver_default_named_row(const Quest& quest) {
+    if (!quest.giver_named_row.empty()) return quest.giver_named_row;
+    const std::string& she = !quest.helper_name.empty() ? quest.helper_name : std::string("her");
+    return "The chest, then. I'll find this " + she + ".";
+}
+
+std::string giver_default_decline_chest(const Quest& quest) {
+    return !quest.giver_decline_row.empty()
+               ? quest.giver_decline_row
+               : "That sounds like thieving to me. I'll not break into a man's chest.";
 }
 
 std::string giver_default_turnin_prompt(const Quest& quest) {
@@ -12153,7 +12424,8 @@ std::string emit_giver_dialogue(const std::string& modid,
                                 const Quest& quest,
                                 double beat_seconds,
                                 const std::vector<QuestBeat>& all_beats,
-                                const std::string& auto_next_offer) {
+                                const std::string& auto_next_offer,
+                                const Quest* next_quest) {
     if (beat_seconds <= 0) throw std::runtime_error("a beat needs a length in seconds");
     const std::string node = giver_node(quest.id);
     const std::string role = xml_escape(giver_role(quest.id));
@@ -12170,6 +12442,7 @@ std::string emit_giver_dialogue(const std::string& modid,
     const std::string v_broker = giver_var(modid, quest.id, "broker");
     const std::string v_ft = giver_var(modid, quest.id, "ft");
     const std::string v_paper = giver_var(modid, quest.id, "paper");
+    const std::string v_rebuff = giver_var(modid, quest.id, "rebuff");
 
     const std::vector<std::string> cmds = quest_commands(quest);
     const auto has_port = [&](const std::string& p) {
@@ -12185,6 +12458,15 @@ std::string emit_giver_dialogue(const std::string& modid,
     auto t = [](int n) { return std::string(static_cast<std::size_t>(n), '\t'); };
     auto line = [&](int depth, const std::string& who, const std::string& field, const std::string& words) {
         return talk_response(depth, who, key(field), words);
+    };
+
+    const bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
+    const bool has_chained_next = next_quest != nullptr && auto_next_offer.empty() && !has_opinion;
+    auto next_key = [&](const std::string& field) {
+        return xml_escape(quest_key(modid, next_quest->id, "gv_" + field));
+    };
+    auto next_line = [&](int depth, const std::string& who, const std::string& field, const std::string& words) {
+        return talk_response(depth, who, next_key(field), words);
     };
 
     const std::string opener = giver_default_opener(quest);
@@ -12204,9 +12486,15 @@ std::string emit_giver_dialogue(const std::string& modid,
     for (const std::string& cmd : cmds) {
         s += t(4) + "<Port Name=\"" + xml_escape(cmd) + "\" Direction=\"Out\" Type=\"trigger\" />\r\n";
     }
+    if (has_chained_next) {
+        s += t(4) + "<Port Name=\"next_accept\" Direction=\"Out\" Type=\"trigger\" />\r\n";
+    }
     s += t(3) + "</Ports>\r\n";
     s += t(3) + "<Text Text=\"" + xml_escape(quest.name + " (giver)") + "\" />\r\n";
-    const bool has_greet = !quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty();
+    const bool has_helper_rebuff = quest.has_helper() && !quest.giver_greet_rebuffed.empty();
+    const bool has_expose_rebuff = quest.has_expose() && !quest.giver_greet_rebuffed.empty();
+    const bool has_greet = !quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty() ||
+                           has_helper_rebuff || has_expose_rebuff;
     s += t(3) + kMenuDialogue;
     if (has_greet) {
         s += t(4) + "<Decision Name=\"dec1\" Autoselect=\"true\">\r\n";
@@ -12221,8 +12509,27 @@ std::string emit_giver_dialogue(const std::string& modid,
         }
         s += t(7) + "</Elements>\r\n";
         s += t(6) + "</Sequence>\r\n";
-        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND " +
-             not_talking + "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_owed\">\r\n";
+        if (has_helper_rebuff) {
+            s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+                 xml_escape(v_rebuff) + "')==1 AND " + not_talking +
+                 "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_rebuffed_ask\">\r\n";
+            s += t(7) + "<Elements>\r\n";
+            s += line(8, role, "greet_rebuffed_ask", giver_default_greet_rebuffed_ask(quest));
+            s += t(7) + "</Elements>\r\n";
+            s += t(6) + "</Sequence>\r\n";
+        } else if (has_expose_rebuff) {
+            s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+                 xml_escape(v_rebuff) + "')==1 AND " + not_talking +
+                 "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_rebuffed\">\r\n";
+            s += t(7) + "<Elements>\r\n";
+            s += line(8, role, "greet_rebuffed", quest.giver_greet_rebuffed);
+            s += t(7) + "</Elements>\r\n";
+            s += t(6) + "</Sequence>\r\n";
+        }
+        const std::string owed_rebuff_guard =
+            (has_helper_rebuff || has_expose_rebuff) ? " AND gvar('" + xml_escape(v_rebuff) + "')!=1" : "";
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1" + owed_rebuff_guard +
+             " AND " + not_talking + "\" EndType=\"GoTo\" GoToDecision=\"menu_dec\" Name=\"greet_owed\">\r\n";
         s += t(7) + "<Elements>\r\n";
         if (!quest.giver_greet_owed.empty()) {
             s += line(8, role, "greet_owed", quest.giver_greet_owed);
@@ -12250,7 +12557,7 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(7) + "<Decision Name=\"offer_dec\">\r\n";
     s += t(8) + "<Sequences>\r\n";
     if (!quest.giver_more.empty() && !quest.giver_more_reply.empty()) {
-        s += t(9) + "<Sequence EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"more\">\r\n";
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"more\">\r\n";
         s += t(10) + "<UiPrompt StringName=\"" + key("more") + "\" Text=\"" + xml_escape(quest.giver_more) + "\" />\r\n";
         s += t(10) + "<Elements>\r\n";
         s += line(11, "HENRY", "more", quest.giver_more);
@@ -12259,7 +12566,7 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(9) + "</Sequence>\r\n";
     }
     if (!quest.giver_more_2.empty() && !quest.giver_more_2_reply.empty()) {
-        s += t(9) + "<Sequence EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"more_2\">\r\n";
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"more_2\">\r\n";
         s += t(10) + "<UiPrompt StringName=\"" + key("more_2") + "\" Text=\"" + xml_escape(quest.giver_more_2) + "\" />\r\n";
         s += t(10) + "<Elements>\r\n";
         s += line(11, "HENRY", "more_2", quest.giver_more_2);
@@ -12267,8 +12574,17 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(10) + "</Elements>\r\n";
         s += t(9) + "</Sequence>\r\n";
     }
+    if (!quest.giver_more_3.empty() && !quest.giver_more_3_reply.empty()) {
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"more_3\">\r\n";
+        s += t(10) + "<UiPrompt StringName=\"" + key("more_3") + "\" Text=\"" + xml_escape(quest.giver_more_3) + "\" />\r\n";
+        s += t(10) + "<Elements>\r\n";
+        s += line(11, "HENRY", "more_3", quest.giver_more_3);
+        s += line(11, role, "more_3_reply", quest.giver_more_3_reply);
+        s += t(10) + "</Elements>\r\n";
+        s += t(9) + "</Sequence>\r\n";
+    }
     if (!quest.giver_refuse_lie.empty() && !quest.giver_refuse_lie_reply.empty()) {
-        s += t(9) + "<Sequence EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"refuse_lie\">\r\n";
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"offer_dec\" Name=\"refuse_lie\">\r\n";
         s += t(10) + "<UiPrompt StringName=\"" + key("refuse_lie") + "\" Text=\"" + xml_escape(quest.giver_refuse_lie) + "\" />\r\n";
         s += t(10) + "<Elements>\r\n";
         s += line(11, "HENRY", "refuse_lie", quest.giver_refuse_lie);
@@ -12325,7 +12641,7 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(10) + "<UiPrompt StringName=\"" + key("decline") + "\" Text=\"" + xml_escape(decline) + "\" />\r\n";
     s += t(10) + "<Elements>\r\n";
     s += line(11, "HENRY", "decline", decline);
-    if (!quest.giver_decline_reply.empty()) {
+    if (!quest.has_helper() && !quest.giver_decline_reply.empty()) {
         s += line(11, role, "decline_reply", quest.giver_decline_reply);
     }
     s += t(10) + "</Elements>\r\n";
@@ -12335,10 +12651,14 @@ std::string emit_giver_dialogue(const std::string& modid,
     s += t(6) + "</Sequence>\r\n";
 
     // 2. Turn-in branches (TOP of menu_dec when g_turnin >= 1: truth option always comes first!)
-    bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
+    // When a same-giver follow-up quest chains immediately off this turn-in (e.g. In the Stocks ->
+    // Back on the Altar), `turnin` uses EndType="GoTo" GoToDecision="next_offer_dec" (a sibling
+    // unreachable decision) rather than a nested Decision so its ExitScript (QuestCommand complete,
+    // which takes back the item) finishes BEFORE next_accept runs GiveLetter for the follow-up.
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
          xml_escape(v_turnin) + "')==1 AND " + not_talking + "\" EndType=\"" +
-         std::string(has_opinion ? "Decision" : "EndDialogue") + "\" Name=\"turnin\"" +
+         std::string(has_opinion ? "Decision" : (has_chained_next ? "GoTo" : "EndDialogue")) + "\"" +
+         (has_chained_next ? " GoToDecision=\"next_offer_dec\"" : "") + " Name=\"turnin\"" +
          (has_opinion ? "" : " ExitScript=\"Moonshine.QuestCommand('" + quest.id + "', 'complete', true)\"") + ">\r\n";
     s += t(7) + "<UiPrompt StringName=\"" + key("turnin") + "\" Text=\"" + xml_escape(turnin_prompt) + "\" />\r\n";
     if (!has_opinion) {
@@ -12346,8 +12666,14 @@ std::string emit_giver_dialogue(const std::string& modid,
     }
     s += t(7) + "<Elements>\r\n";
     s += line(8, "HENRY", "turnin", turnin_prompt);
-    s += line(8, role, "thanks", thanks);
-    if (!auto_next_offer.empty()) {
+    if (has_chained_next && !quest.giver_thanks_onward.empty()) {
+        s += line(8, role, "thanks_onward", quest.giver_thanks_onward);
+    } else {
+        s += line(8, role, "thanks", thanks);
+    }
+    if (has_chained_next) {
+        s += next_line(8, role, "offer", giver_default_offer(*next_quest));
+    } else if (!auto_next_offer.empty()) {
         s += line(8, role, "auto_next_offer", auto_next_offer);
     }
     if (has_opinion) {
@@ -12403,6 +12729,113 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += line(8, role, "thanks_escaped", quest.giver_thanks_escaped);
         s += t(7) + "</Elements>\r\n";
         s += t(6) + "</Sequence>\r\n";
+    }
+
+    // 2b. Unyielding helper rebuff flow (In the Stocks): after Paul shows Henry the door
+    // (g_rebuff == 1), Henry reports the refusal, Benesh reveals the chest and names Elsbeth,
+    // and Henry chooses whether to go to Elsbeth (`named`), ask about her, or refuse as
+    // thieving (`abandon`). On a later return before deciding (g_rebuff == 2), the chest
+    // options appear directly in menu_dec.
+    if (has_helper_rebuff) {
+        const std::string r_row = giver_default_rebuffed_row(quest);
+        const std::string n_row = giver_default_named_row(quest);
+        const std::string d_row = giver_default_decline_chest(quest);
+        const std::string d_reply = !quest.giver_decline_reply.empty() ? quest.giver_decline_reply : give_up_reply;
+        auto emit_chest_choices = [&](int depth, const std::string& pfx, const std::string& cond_prefix,
+                                      const std::string& more_goto, bool include_later) {
+            std::string c;
+            const std::string ec = cond_prefix.empty() ? "" : " EntryCondition=\"" + cond_prefix + "\"";
+            // Accept the chest plan -> fires `named` token (log_named + Elsbeth objective & marker)
+            c += t(depth) + "<Sequence" + ec + " EndType=\"EndDialogue\" Name=\"" + pfx +
+                 "take_chest\" ExitScript=\"Moonshine.QuestCommand('" + quest.id + "', 'named', true)\">\r\n";
+            c += t(depth + 1) + "<UiPrompt StringName=\"" + key("named_row") + "\" Text=\"" + xml_escape(n_row) + "\" />\r\n";
+            c += t(depth + 1) + "<Elements>\r\n";
+            c += line(depth + 2, "HENRY", "named_row", n_row);
+            if (!quest.giver_named_reply.empty()) {
+                c += line(depth + 2, role, "named_reply", quest.giver_named_reply);
+            }
+            c += t(depth + 1) + "</Elements>\r\n";
+            c += t(depth) + "</Sequence>\r\n";
+            // Ask about the chest / helper (loops back to the decision)
+            const std::string q_cond = cond_prefix.empty() ? " EntryCondition=\"!ThisSequenceUsed()\""
+                                                           : " EntryCondition=\"" + cond_prefix + " AND !ThisSequenceUsed()\"";
+            if (!quest.giver_named_more.empty() && !quest.giver_named_more_reply.empty()) {
+                c += t(depth) + "<Sequence" + q_cond + " EndType=\"GoTo\" GoToDecision=\"" + more_goto + "\" Name=\"" +
+                     pfx + "named_more\">\r\n";
+                c += t(depth + 1) + "<UiPrompt StringName=\"" + key("named_more") + "\" Text=\"" +
+                     xml_escape(quest.giver_named_more) + "\" />\r\n";
+                c += t(depth + 1) + "<Elements>\r\n";
+                c += line(depth + 2, "HENRY", "named_more", quest.giver_named_more);
+                c += line(depth + 2, role, "named_more_reply", quest.giver_named_more_reply);
+                c += t(depth + 1) + "</Elements>\r\n";
+                c += t(depth) + "</Sequence>\r\n";
+            }
+            if (!quest.giver_named_more_2.empty() && !quest.giver_named_more_2_reply.empty()) {
+                c += t(depth) + "<Sequence" + q_cond + " EndType=\"GoTo\" GoToDecision=\"" + more_goto + "\" Name=\"" +
+                     pfx + "named_more_2\">\r\n";
+                c += t(depth + 1) + "<UiPrompt StringName=\"" + key("named_more_2") + "\" Text=\"" +
+                     xml_escape(quest.giver_named_more_2) + "\" />\r\n";
+                c += t(depth + 1) + "<Elements>\r\n";
+                c += line(depth + 2, "HENRY", "named_more_2", quest.giver_named_more_2);
+                c += line(depth + 2, role, "named_more_2_reply", quest.giver_named_more_2_reply);
+                c += t(depth + 1) + "</Elements>\r\n";
+                c += t(depth) + "</Sequence>\r\n";
+            }
+            if (!quest.giver_named_more_3.empty() && !quest.giver_named_more_3_reply.empty()) {
+                c += t(depth) + "<Sequence" + q_cond + " EndType=\"GoTo\" GoToDecision=\"" + more_goto + "\" Name=\"" +
+                     pfx + "named_more_3\">\r\n";
+                c += t(depth + 1) + "<UiPrompt StringName=\"" + key("named_more_3") + "\" Text=\"" +
+                     xml_escape(quest.giver_named_more_3) + "\" />\r\n";
+                c += t(depth + 1) + "<Elements>\r\n";
+                c += line(depth + 2, "HENRY", "named_more_3", quest.giver_named_more_3);
+                c += line(depth + 2, role, "named_more_3_reply", quest.giver_named_more_3_reply);
+                c += t(depth + 1) + "</Elements>\r\n";
+                c += t(depth) + "</Sequence>\r\n";
+            }
+            // Refuse as thieving -> abandons the quest
+            c += t(depth) + "<Sequence" + ec + " EndType=\"EndDialogue\" Name=\"" + pfx +
+                 "decline_chest\" ExitScript=\"Moonshine.QuestCommand('" + quest.id + "', 'abandon', true)\">\r\n";
+            c += t(depth + 1) + "<UiPrompt StringName=\"" + key("decline_chest") + "\" Text=\"" + xml_escape(d_row) + "\" />\r\n";
+            if (has_port("abandon")) {
+                c += t(depth + 1) + "<Triggers>\r\n" + t(depth + 2) + "<Port Name=\"abandon\" />\r\n" + t(depth + 1) + "</Triggers>\r\n";
+            }
+            c += t(depth + 1) + "<Elements>\r\n";
+            c += line(depth + 2, "HENRY", "decline_chest", d_row);
+            c += line(depth + 2, role, "decline_chest_reply", d_reply);
+            c += t(depth + 1) + "</Elements>\r\n";
+            c += t(depth) + "</Sequence>\r\n";
+            if (include_later) {
+                c += t(depth) + "<Sequence EndType=\"EndDialogue\" Name=\"" + pfx + "chest_later\">\r\n";
+                c += t(depth + 1) + "<UiPrompt StringName=\"" + key("chest_later") + "\" Text=\"I need to think about this.\" />\r\n";
+                c += t(depth + 1) + "<Elements>\r\n";
+                c += line(depth + 2, "HENRY", "chest_later", "I need to think about this.");
+                c += t(depth + 1) + "</Elements>\r\n";
+                c += t(depth) + "</Sequence>\r\n";
+            }
+            return c;
+        };
+
+        // First return after rebuff (g_rebuff == 1)
+        s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+             xml_escape(v_rebuff) + "')==1 AND " + not_talking +
+             "\" EndType=\"Decision\" Name=\"report_rebuffed\" ExitScript=\"Moonshine.QuestCommand('" +
+             quest.id + "', 'told_rebuffed', true)\">\r\n";
+        s += t(7) + "<UiPrompt StringName=\"" + key("rebuffed_row") + "\" Text=\"" + xml_escape(r_row) + "\" />\r\n";
+        s += t(7) + "<Elements>\r\n";
+        s += line(8, "HENRY", "rebuffed_row", r_row);
+        s += line(8, role, "greet_rebuffed", quest.giver_greet_rebuffed);
+        s += t(7) + "</Elements>\r\n";
+        s += t(7) + "<Decision Name=\"chest_dec\">\r\n";
+        s += t(8) + "<Sequences>\r\n";
+        s += emit_chest_choices(9, "", "", "chest_dec", true);
+        s += t(8) + "</Sequences>\r\n";
+        s += t(7) + "</Decision>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+
+        // Subsequent return after telling the giver, before choosing (g_rebuff == 2)
+        const std::string ret_cond = "gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
+                                     xml_escape(v_rebuff) + "')==2 AND " + not_talking;
+        s += emit_chest_choices(6, "ret_", ret_cond, "menu_dec", false);
     }
 
     // 3. Alternate endings when open: target dead, lie, keep, quiet
@@ -12496,8 +12929,11 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += t(7) + "</Elements>\r\n";
         s += t(6) + "</Sequence>\r\n";
     }
+    const std::string remind_rebuff_guard =
+        has_helper_rebuff ? " AND gvar('" + xml_escape(v_rebuff) + "')==0" : "";
     s += t(6) + "<Sequence EntryCondition=\"gvar('" + xml_escape(v_open) + "')==1 AND gvar('" +
-         xml_escape(v_turnin) + "')==0 AND " + not_talking + "\" EndType=\"EndDialogue\" Name=\"remind\">\r\n";
+         xml_escape(v_turnin) + "')==0" + remind_rebuff_guard + " AND " + not_talking +
+         "\" EndType=\"EndDialogue\" Name=\"remind\">\r\n";
     s += t(7) + "<UiPrompt StringName=\"" + key("remind") + "\" Text=\"Remind me what you needed.\" />\r\n";
     s += t(7) + "<Elements>\r\n";
     s += line(8, "HENRY", "remind", "Remind me what you needed.");
@@ -12535,6 +12971,90 @@ std::string emit_giver_dialogue(const std::string& modid,
         s += line(8, "HENRY", "leave", "I'll be on my way.");
         s += t(7) + "</Elements>\r\n";
         s += t(6) + "</Sequence>\r\n";
+        s += t(8) + "</Sequences>\r\n";
+        s += t(7) + "</Decision>\r\n";
+        s += t(6) + "</Sequence>\r\n";
+    }
+
+    // Chained same-giver follow-up offer decision (reached via GoTo from `turnin` after
+    // `quest` has completed, reusing `next_quest`'s existing localization & baked-voice keys).
+    if (has_chained_next) {
+        const std::string n_accept = giver_default_accept(*next_quest);
+        const std::string n_agreed = giver_default_agreed(*next_quest);
+        const std::string n_decline = giver_default_decline(*next_quest);
+        s += t(6) + "<Sequence EntryCondition=\"FALSE\" EndType=\"Decision\" Name=\"next_offer_dec__c\">\r\n";
+        s += t(7) + "<Decision Name=\"next_offer_dec\">\r\n";
+        s += t(8) + "<Sequences>\r\n";
+        if (!next_quest->giver_more.empty() && !next_quest->giver_more_reply.empty()) {
+            s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more\">\r\n";
+            s += t(10) + "<UiPrompt StringName=\"" + next_key("more") + "\" Text=\"" +
+                 xml_escape(next_quest->giver_more) + "\" />\r\n";
+            s += t(10) + "<Elements>\r\n";
+            s += next_line(11, "HENRY", "more", next_quest->giver_more);
+            s += next_line(11, role, "more_reply", next_quest->giver_more_reply);
+            s += t(10) + "</Elements>\r\n";
+            s += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_more_2.empty() && !next_quest->giver_more_2_reply.empty()) {
+            s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more_2\">\r\n";
+            s += t(10) + "<UiPrompt StringName=\"" + next_key("more_2") + "\" Text=\"" +
+                 xml_escape(next_quest->giver_more_2) + "\" />\r\n";
+            s += t(10) + "<Elements>\r\n";
+            s += next_line(11, "HENRY", "more_2", next_quest->giver_more_2);
+            s += next_line(11, role, "more_2_reply", next_quest->giver_more_2_reply);
+            s += t(10) + "</Elements>\r\n";
+            s += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_more_3.empty() && !next_quest->giver_more_3_reply.empty()) {
+            s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_more_3\">\r\n";
+            s += t(10) + "<UiPrompt StringName=\"" + next_key("more_3") + "\" Text=\"" +
+                 xml_escape(next_quest->giver_more_3) + "\" />\r\n";
+            s += t(10) + "<Elements>\r\n";
+            s += next_line(11, "HENRY", "more_3", next_quest->giver_more_3);
+            s += next_line(11, role, "more_3_reply", next_quest->giver_more_3_reply);
+            s += t(10) + "</Elements>\r\n";
+            s += t(9) + "</Sequence>\r\n";
+        }
+        if (!next_quest->giver_refuse_lie.empty() && !next_quest->giver_refuse_lie_reply.empty()) {
+            s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"next_offer_dec\" Name=\"next_refuse_lie\">\r\n";
+            s += t(10) + "<UiPrompt StringName=\"" + next_key("refuse_lie") + "\" Text=\"" +
+                 xml_escape(next_quest->giver_refuse_lie) + "\" />\r\n";
+            s += t(10) + "<Elements>\r\n";
+            s += next_line(11, "HENRY", "refuse_lie", next_quest->giver_refuse_lie);
+            s += next_line(11, role, "refuse_lie_reply", next_quest->giver_refuse_lie_reply);
+            s += t(10) + "</Elements>\r\n";
+            s += t(9) + "</Sequence>\r\n";
+        }
+        s += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_accept\" ExitScript=\"Moonshine.QuestCommand('" +
+             next_quest->id + "', 'accept', true)\">\r\n";
+        s += t(10) + "<UiPrompt StringName=\"" + next_key("accept") + "\" Text=\"" + xml_escape(n_accept) + "\" />\r\n";
+        s += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_accept\" />\r\n" + t(10) + "</Triggers>\r\n";
+        s += t(10) + "<Elements>\r\n";
+        s += next_line(11, "HENRY", "accept", n_accept);
+        s += next_line(11, role, "agreed", n_agreed);
+        s += t(10) + "</Elements>\r\n";
+        s += t(9) + "</Sequence>\r\n";
+        if (!next_quest->giver_accept_warn.empty() && !next_quest->giver_accept_warn_reply.empty()) {
+            s += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_accept_warn\" ExitScript=\"Moonshine.QuestCommand('" +
+                 next_quest->id + "', 'accept', true); Moonshine.QuestCommand('" + next_quest->id + "', 'warn', true)\">\r\n";
+            s += t(10) + "<UiPrompt StringName=\"" + next_key("accept_warn") + "\" Text=\"" +
+                 xml_escape(next_quest->giver_accept_warn) + "\" />\r\n";
+            s += t(10) + "<Triggers>\r\n" + t(11) + "<Port Name=\"next_accept\" />\r\n" + t(10) + "</Triggers>\r\n";
+            s += t(10) + "<Elements>\r\n";
+            s += next_line(11, "HENRY", "accept_warn", next_quest->giver_accept_warn);
+            s += next_line(11, role, "accept_warn_reply", next_quest->giver_accept_warn_reply);
+            s += t(10) + "</Elements>\r\n";
+            s += t(9) + "</Sequence>\r\n";
+        }
+        s += t(9) + "<Sequence EndType=\"EndDialogue\" Name=\"next_decline\">\r\n";
+        s += t(10) + "<UiPrompt StringName=\"" + next_key("decline") + "\" Text=\"" + xml_escape(n_decline) + "\" />\r\n";
+        s += t(10) + "<Elements>\r\n";
+        s += next_line(11, "HENRY", "decline", n_decline);
+        if (!next_quest->has_helper() && !next_quest->giver_decline_reply.empty()) {
+            s += next_line(11, role, "decline_reply", next_quest->giver_decline_reply);
+        }
+        s += t(10) + "</Elements>\r\n";
+        s += t(9) + "</Sequence>\r\n";
         s += t(8) + "</Sequences>\r\n";
         s += t(7) + "</Decision>\r\n";
         s += t(6) + "</Sequence>\r\n";
@@ -12684,7 +13204,8 @@ std::string emit_giver_dialogue(const std::string& modid,
 
 std::vector<std::pair<std::string, std::string>> giver_localization(const std::string& modid,
                                                                     const Quest& quest,
-                                                                    const std::string& auto_next_offer) {
+                                                                    const std::string& auto_next_offer,
+                                                                    const Quest* next_quest) {
     auto key = [&](const std::string& field) {
         return quest_key(modid, quest.id, "gv_" + field);
     };
@@ -12692,9 +13213,37 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     auto add = [&](const std::string& field, const std::string& text) {
         if (!text.empty()) rows.emplace_back(key(field), text);
     };
+    const bool has_helper_rebuff = quest.has_helper() && !quest.giver_greet_rebuffed.empty();
+    const bool has_expose_rebuff = quest.has_expose() && !quest.giver_greet_rebuffed.empty();
     add("greet_offer", quest.giver_greet_offer);
     add("greet_owed", quest.giver_greet_owed);
-    if (!quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty()) {
+    if (has_helper_rebuff) {
+        add("greet_rebuffed_ask", giver_default_greet_rebuffed_ask(quest));
+        add("greet_rebuffed", quest.giver_greet_rebuffed);
+        add("rebuffed_row", giver_default_rebuffed_row(quest));
+        add("named_row", giver_default_named_row(quest));
+        add("named_reply", quest.giver_named_reply);
+        if (!quest.giver_named_more.empty() && !quest.giver_named_more_reply.empty()) {
+            add("named_more", quest.giver_named_more);
+            add("named_more_reply", quest.giver_named_more_reply);
+        }
+        if (!quest.giver_named_more_2.empty() && !quest.giver_named_more_2_reply.empty()) {
+            add("named_more_2", quest.giver_named_more_2);
+            add("named_more_2_reply", quest.giver_named_more_2_reply);
+        }
+        if (!quest.giver_named_more_3.empty() && !quest.giver_named_more_3_reply.empty()) {
+            add("named_more_3", quest.giver_named_more_3);
+            add("named_more_3_reply", quest.giver_named_more_3_reply);
+        }
+        add("decline_chest", giver_default_decline_chest(quest));
+        add("decline_chest_reply",
+            !quest.giver_decline_reply.empty() ? quest.giver_decline_reply : giver_default_give_up_reply(quest));
+        add("chest_later", "I need to think about this.");
+    } else if (has_expose_rebuff) {
+        add("greet_rebuffed", quest.giver_greet_rebuffed);
+    }
+    if (!quest.giver_greet_offer.empty() || !quest.giver_greet_owed.empty() ||
+        has_helper_rebuff || has_expose_rebuff) {
         add("leave", "I'll be on my way.");
     }
     add("opener", giver_default_opener(quest));
@@ -12702,7 +13251,7 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     add("accept", giver_default_accept(quest));
     add("agreed", giver_default_agreed(quest));
     add("decline", giver_default_decline(quest));
-    add("decline_reply", quest.giver_decline_reply);
+    if (!quest.has_helper()) add("decline_reply", quest.giver_decline_reply);
     if (!quest.giver_more.empty() && !quest.giver_more_reply.empty()) {
         add("more", quest.giver_more);
         add("more_reply", quest.giver_more_reply);
@@ -12710,6 +13259,10 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     if (!quest.giver_more_2.empty() && !quest.giver_more_2_reply.empty()) {
         add("more_2", quest.giver_more_2);
         add("more_2_reply", quest.giver_more_2_reply);
+    }
+    if (!quest.giver_more_3.empty() && !quest.giver_more_3_reply.empty()) {
+        add("more_3", quest.giver_more_3);
+        add("more_3_reply", quest.giver_more_3_reply);
     }
     if (!quest.giver_refuse_lie.empty() && !quest.giver_refuse_lie_reply.empty()) {
         add("refuse_lie", quest.giver_refuse_lie);
@@ -12729,6 +13282,10 @@ std::vector<std::pair<std::string, std::string>> giver_localization(const std::s
     }
     add("turnin", giver_default_turnin_prompt(quest));
     add("thanks", giver_default_thanks(quest));
+    const bool has_opinion = !quest.giver_opinion_ask.empty() && !quest.giver_opinion_rows[0].empty();
+    if (next_quest != nullptr && auto_next_offer.empty() && !has_opinion && !quest.giver_thanks_onward.empty()) {
+        add("thanks_onward", quest.giver_thanks_onward);
+    }
     if (!auto_next_offer.empty()) {
         add("auto_next_offer", auto_next_offer);
     }
@@ -12844,6 +13401,7 @@ std::string emit_localization(
     s += row("ui_mn_search_sack", "Search sack");
     s += row("ui_mn_sack_header", "Hidden sack");
     s += row("ui_mn_play_fetch", "Play fetch");
+    s += row("ui_mn_put_stick_away", "Put stick away");
     s += row("ui_mn_take_stick", "Take stick");
     s += row("ui_mn_pick_stick", "Pick up stick");
     s += row("ui_mn_stick_indoors", "You cannot throw a stick indoors.");
@@ -13081,7 +13639,6 @@ std::string state_lua(const std::string& g) {
     s += "\tif via == \"OnInit\" or via == \"OnReset\" or via == \"OnLoad\" then " + g + ".watchDoubt = true end\n";
     s += "\tpcall(" + g + ".WatchArm, via)\n";
     s += "\tpcall(" + g + ".RayArm, entity)\n";
-    s += "\tpcall(" + g + ".StickArm, entity)\n";
     s += "end\n";
     s += "\n";
     // After a load the engine gives the autopilot no heartbeat of its own until the player
@@ -13667,6 +14224,11 @@ std::string state_lua(const std::string& g) {
     s += "\t\tif q.giverBrokerVar ~= nil then pcall(function() Variables.SetGlobal(q.giverBrokerVar, brokerReady and 1 or 0) end) end\n";
     s += "\t\tif q.giverFtVar ~= nil then pcall(function() Variables.SetGlobal(q.giverFtVar, ftReady and 1 or 0) end) end\n";
     s += "\t\tif q.giverPaperVar ~= nil then pcall(function() Variables.SetGlobal(q.giverPaperVar, (isOpen and f.paper) and 1 or 0) end) end\n";
+    s += "\t\tlocal rebuffVal = 0\n";
+    s += "\t\tif isOpen and not turnin and f.rebuffed == true and not f.named and not f.seen then\n";
+    s += "\t\t\trebuffVal = f.toldRebuffed and 2 or 1\n";
+    s += "\t\tend\n";
+    s += "\t\tif q.giverRebuffVar ~= nil then pcall(function() Variables.SetGlobal(q.giverRebuffVar, rebuffVal) end) end\n";
     s += "\t\tif q.clues ~= nil then\n";
     s += "\t\t\tfor _, c in ipairs(q.clues) do\n";
     s += "\t\t\t\tlocal clueOpen = isOpen and not f.heard and not (f.clues ~= nil and f.clues[c.soul] == true)\n";
@@ -15201,6 +15763,7 @@ std::string emit_conversation_lua(const std::string& modid,
              "\", giverBrokerVar = \"" + lua_escape(giver_var(modid, q.id, "broker")) +
              "\", giverFtVar = \"" + lua_escape(giver_var(modid, q.id, "ft")) +
              "\", giverPaperVar = \"" + lua_escape(giver_var(modid, q.id, "paper")) +
+             "\", giverRebuffVar = \"" + lua_escape(giver_var(modid, q.id, "rebuff")) +
              "\", hasAngryTruth = " + ((!q.giver_tell_angry.empty() && !q.giver_thanks_angry.empty()) ? "true" : "false") +
              ", hasEscapedTruth = " + ((!q.giver_tell_escaped.empty() && !q.giver_thanks_escaped.empty()) ? "true" : "false") +
              ", pay = " + std::to_string(q.pay_groschen) +
@@ -15971,7 +16534,6 @@ std::string emit_conversation_lua(const std::string& modid,
     s += g + ".typingXml = \"" + lua_escape(typing_actionmaps_path(modid)) + "\"\n";
     s += g + ".typingToggleMap = \"" + lua_escape(modid) + "_typing_toggle\"\n";
     s += g + ".typingKeysMap = \"" + lua_escape(modid) + "_typing\"\n";
-    s += g + ".stickToggleMap = \"" + lua_escape(modid) + "_stick_toggle\"\n";
     s += g + ".stickAimMap = \"" + lua_escape(modid) + "_stick_aim\"\n";
     s += g + ".typingLoaded = false\n";
     s += "-- Whether the pump opens the keyboard by itself after a line (TypingCheck). Off: the\n";
@@ -17072,7 +17634,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal first = " + g + ".appAliveCheckedAt < 0\n";
     s += "\tlocal prev = " + g + ".appAlive\n";
     s += "\t" + g + ".appAliveCheckedAt = now\n";
-    s += "\tlocal needDisk = not " + g + ".diskOn\n";
+    s += "\tlocal needDisk = not " + g + ".diskOn and not " + g + ".voicedDisk\n";
     s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRead, true) end\n";
     s += "\tlocal alive = " + g + ".AppAlive(not first)\n";
     s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRest, true) end\n";
@@ -17231,9 +17793,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".Log(\"[Moonshine] \" .. text .. \" is answered once a save is loaded\")\n";
     s += "\t\treturn\n";
     s += "\tend\n";
-    s += "\t" + g + ".Disk(" + g + ".diskRead, true)\n";
+    s += "\tlocal needDisk = not " + g + ".diskOn and not " + g + ".voicedDisk\n";
+    s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRead, true) end\n";
     s += "\tlocal alive = " + g + ".AppAlive()\n";
-    s += "\t" + g + ".Disk(" + g + ".diskRest, true)\n";
+    s += "\tif needDisk then " + g + ".Disk(" + g + ".diskRest, true) end\n";
     s += "\tif not alive then\n";
     s += "\t\tif cmd == \"goto\" then return " + g + ".GotoConsole(words) end\n";
     s += "\t\tif cmd == \"quests\" then return " + g + ".QuestsConsole(words) end\n";
@@ -20419,17 +20982,11 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif not " + g + ".typingLoaded then return false end\n";
     s += "\tif who == nil or who.id == nil then who = " + g + ".Player() end\n";
     s += "\tif who == nil or who.id == nil then return false end\n";
-    s += "\tif " + g + ".stickListener == who.id then return true end\n";
-    s += "\tif ActionMapManager.SetActionListener ~= nil then\n";
-    s += "\t\tpcall(function() ActionMapManager.SetActionListener(" + g + ".stickToggleMap, who.id) end)\n";
+    s += "\tif " + g + ".stickListener ~= who.id and ActionMapManager.SetActionListener ~= nil then\n";
     s += "\t\tpcall(function() ActionMapManager.SetActionListener(" + g + ".stickAimMap, who.id) end)\n";
-    s += "\tend\n";
-    s += "\tif " + g + ".TypingMap(" + g + ".stickToggleMap, true) then\n";
     s += "\t\t" + g + ".stickListener = who.id\n";
-    s += "\t\t" + g + ".TypingMap(" + g + ".stickAimMap, " + g + ".stickMode == true)\n";
-    s += "\t\treturn true\n";
     s += "\tend\n";
-    s += "\treturn false\n";
+    s += "\treturn " + g + ".TypingMap(" + g + ".stickAimMap, " + g + ".stickMode == true)\n";
     s += "end\n";
     s += "\n";
     s += "function " + g + ".StickRemoveEntity(entOrName)\n";
@@ -21292,20 +21849,6 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\n";
     s += "function " + g + ".StickAction(action, activation)\n";
     s += "\tif " + g + ".typing or " + g + ".active or " + g + ".InDialog() then return false end\n";
-    s += "\tlocal me = " + g + ".Player()\n";
-    s += "\tif me == nil then return false end\n";
-    s += "\tif action == \"mstick_toggle\" then\n";
-    s += "\t\tif activation ~= \"press\" then return false end\n";
-    s += "\t\tlocal crouching = false\n";
-    s += "\t\tpcall(function() if me.human ~= nil and me.human.IsCrouching ~= nil then crouching = me.human:IsCrouching() end end)\n";
-    s += "\t\tif crouching and not " + g + ".stickMode then return false end\n";
-    s += "\t\tif " + g + ".stickMode then\n";
-    s += "\t\t\t" + g + ".StickModeExit(\"hotkey\")\n";
-    s += "\t\telse\n";
-    s += "\t\t\t" + g + ".StickModeEnter(\"hotkey\")\n";
-    s += "\t\tend\n";
-    s += "\t\treturn true\n";
-    s += "\tend\n";
     s += "\tif not " + g + ".stickMode then return false end\n";
     s += "\tif action == \"mstick_throw\" then\n";
     s += "\t\tif activation == \"press\" then\n";
@@ -21334,7 +21877,9 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\t" + g + ".StickTakeFromMutt()\n";
     s += "\t\treturn\n";
     s += "\tend\n";
-    s += "\tif not " + g + ".stickMode then\n";
+    s += "\tif " + g + ".stickMode then\n";
+    s += "\t\t" + g + ".StickModeExit(\"mutt_prompt\")\n";
+    s += "\telse\n";
     s += "\t\t" + g + ".StickModeEnter(\"mutt_prompt\")\n";
     s += "\tend\n";
     s += "end\n";
@@ -21347,7 +21892,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tlocal pp = user.GetWorldPos ~= nil and user:GetWorldPos() or nil\n";
     s += "\tif pp ~= nil and " + g + ".Indoors(pp) == true then return end\n";
     s += "\tfor i = 1, #output do\n";
-    s += "\t\tif output[i].action == " + g + ".action or output[i].hint == \"@ui_mn_play_fetch\" or output[i].hint == \"@ui_mn_take_stick\" then\n";
+    s += "\t\tif output[i].action == " + g + ".action or output[i].hint == \"@ui_mn_play_fetch\" or output[i].hint == \"@ui_mn_put_stick_away\" or output[i].hint == \"@ui_mn_take_stick\" then\n";
     s += "\t\t\treturn\n";
     s += "\t\tend\n";
     s += "\tend\n";
@@ -21356,6 +21901,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\thint = \"@ui_mn_take_stick\"\n";
     s += "\telseif not " + g + ".stickMode and " + g + ".stickFetch == nil then\n";
     s += "\t\thint = \"@ui_mn_play_fetch\"\n";
+    s += "\telseif " + g + ".stickMode and " + g + ".stickFetch == nil then\n";
+    s += "\t\thint = \"@ui_mn_put_stick_away\"\n";
     s += "\tend\n";
     s += "\tif hint == nil then return end\n";
     s += "\tif firstFast and #output > 0 then return end\n";
@@ -24961,8 +25508,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif action == \"mray_lb\" or action == \"mray_a\" then\n";
     s += "\t\treturn " + g + ".RayAction(action, activation)\n";
     s += "\tend\n";
-    // Stick-throwing & Mutt fetch mode: G outdoors toggles, LMB/RT draws & throws, RMB/LT cancels, E/A takes, B exits.
-    s += "\tif action == \"mstick_toggle\" or action == \"mstick_throw\" or action == \"mstick_cancel\" or action == \"mstick_exit\" or action == \"mstick_take\" then\n";
+    // Stick-throwing & Mutt fetch mode (entered only via Mutt's Play fetch prompt): LMB/RT draws & throws, RMB/LT cancels, E/A takes, X/B exits.
+    s += "\tif action == \"mstick_throw\" or action == \"mstick_cancel\" or action == \"mstick_exit\" or action == \"mstick_take\" then\n";
     s += "\t\treturn " + g + ".StickAction(action, activation)\n";
     s += "\tend\n";
     s += "\tif action == \"mdance_stop\" or action == \"mdance_stop_tap\" then\n";
@@ -25118,7 +25665,6 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".TypingMap(" + g + ".typingToggleMap, false)\n";
     s += "\t" + g + ".TypingMap(" + g + ".typingKeysMap, false)\n";
     s += "\t" + g + ".TypingMap(" + g + ".rayMap, false)\n";
-    s += "\t" + g + ".TypingMap(" + g + ".stickToggleMap, false)\n";
     s += "\t" + g + ".TypingMap(" + g + ".stickAimMap, false)\n";
     s += "\t" + g + ".Log(\"typing actionmaps loaded from \" .. " + g + ".typingXml)\n";
     s += "end\n";
@@ -25760,6 +26306,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t" + g + ".lipKey = " + g + ".LipKey(who, text)\n";
     s += "\t" + g + ".lipText = text\n";
     s += "\t" + g + ".lipSeq = 1\n";
+    s += "\t" + g + ".lipExpectedUntil = 0\n";
     s += "\t" + g + ".lipWho = who\n";
     s += "\t" + g + ".lipGen = " + g + ".lipGen + 1\n";
     s += "\tlocal gen = " + g + ".lipGen\n";
@@ -25769,11 +26316,14 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tpcall(" + g + ".TalkLine, who, text)\n";
     s += "\tend\n";
     s += "\tlocal polls = 0\n";
+    s += "\tlocal lastSeq = " + g + ".lipSeq\n";
     s += "\tlocal function tick()\n";
     s += "\t\tif gen ~= " + g + ".lipGen then return end\n";
     s += "\t\tif not " + g + ".LipLive() then " + g + ".Log(\"BRIDGE lip \" .. tostring(who) .. \" let go: no session and no voiced talk\") return end\n";
+    s += "\t\tif " + g + ".lipSeq ~= lastSeq then lastSeq = " + g + ".lipSeq; polls = 0 end\n";
     s += "\t\tpolls = polls + 1\n";
-    s += "\t\tif polls > " + g + ".lipPollMax then\n";
+    s += "\t\tlocal stillSpeaking = (" + g + ".lipExpectedUntil or 0) > 0 and " + g + ".Now() < (" + g + ".lipExpectedUntil + 10)\n";
+    s += "\t\tif polls > " + g + ".lipPollMax and not stillSpeaking then\n";
     s += "\t\t\t" + g + ".Log(string.format(\"BRIDGE lip %s gave up: no cue lip_%.0f_%d.txt in %d polls\", tostring(who), " + g + ".lipKey or -1, " + g + ".lipSeq, polls - 1))\n";
     s += "\t\t\t" + g + ".lipKey = nil; " + g + ".LipNext() return\n";
     s += "\t\tend\n";
@@ -25910,6 +26460,8 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\ttotal = total + plan[i].seconds\n";
     s += "\t\tif plan[i].rest then rests = rests + 1 else clips = clips + 1 end\n";
     s += "\tend\n";
+    s += "\tlocal planEnd = (" + g + ".lipT0 or " + g + ".Now()) + from + total\n";
+    s += "\tif planEnd > (" + g + ".lipExpectedUntil or 0) then " + g + ".lipExpectedUntil = planEnd end\n";
     // Each entry in its turn: a clip started on the layer at its speed (blended from
     // whatever the layer held; one already there plays on), a rest the mouth shut -- the
     // face's shut clip blended in, or the layer stopped where the app named none -- the
@@ -25997,6 +26549,10 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\tlocal first = #" + g + ".lipMouth == 0\n";
     s += "\tfor i = 1, #mouth do " + g + ".lipMouth[#" + g + ".lipMouth + 1] = mouth[i] end\n";
+    s += "\tif #mouth > 0 then\n";
+    s += "\t\tlocal mEnd = (" + g + ".lipT0 or " + g + ".Now()) + (mouth[#mouth].at or 0)\n";
+    s += "\t\tif mEnd > (" + g + ".lipExpectedUntil or 0) then " + g + ".lipExpectedUntil = mEnd end\n";
+    s += "\tend\n";
     s += "\tif not first then return end\n";
     s += "\t" + g + ".lipPending = nil\n";
     s += "\tif " + g + ".lipPlan ~= nil then\n";
@@ -27722,6 +28278,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // it the mouth was armed and found no entity (14 Oct 2026).
     s += "\t" + g + ".VoiceScripted(\"" + lua_escape(modid) + "_q_\" .. id .. \"_hail\", q.hailVoice or \"male\", q.hail, q.giver)\n";
     s += "\t" + g + ".HailWave(ge, d)\n";
+    s += "\t" + g + ".HailLookStart(ge, pp, math.max(4.5, #q.hail / 13.5 + 1.5))\n";
     s += "\tif q.hailToken ~= nil then " + g + ".Token(q, q.hailToken) end\n";
     s += "end\n";
     s += "\n";
@@ -27794,6 +28351,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tpcall(" + g + ".BakedWorldLip, best.voice or \"male\", best.soul, key, line)\n";
     s += "\tend\n";
     s += "\t" + g + ".HailWave(bestE, bestD, 1)\n";
+    s += "\t" + g + ".HailLookStart(bestE, pp, math.max(4.2, #line / 13.5 + 1.2))\n";
     s += "\tif tok ~= nil then " + g + ".Token(nil, tok) end\n";
     s += "end\n";
     s += "\n";
@@ -27823,6 +28381,69 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\t\tif times > 1 then\n";
     s += "\t\t\tScript.SetTimer(math.floor(length * 1000), function() " + g + ".HailWave(e, d, times - 1) end)\n";
     s += "\t\tend\n";
+    s += "\tend)\n";
+    s += "end\n";
+    s += "\n";
+    s += g + ".hailLooks = {}\n";
+    s += "function " + g + ".HailCanLook(e, pp, minDot)\n";
+    s += "\tif e == nil or pp == nil then return false end\n";
+    s += "\tlocal ok, res = pcall(function()\n";
+    s += "\t\tlocal ep = e:GetWorldPos()\n";
+    s += "\t\tif ep == nil then return false end\n";
+    s += "\t\tlocal dx, dy, dz = pp.x - ep.x, pp.y - ep.y, (pp.z or ep.z) - ep.z\n";
+    s += "\t\tlocal d2 = math.sqrt(dx * dx + dy * dy)\n";
+    s += "\t\tif d2 < 0.35 or d2 > 16.0 then return false end\n";
+    s += "\t\tif math.abs(dz) / math.max(d2, 1.0) > 0.70 then return false end\n";
+    s += "\t\tif e.GetDirectionVector == nil then return true end\n";
+    s += "\t\tlocal fwd = e:GetDirectionVector(1)\n";
+    s += "\t\tif fwd == nil then return true end\n";
+    s += "\t\tlocal fl = math.sqrt((fwd.x or 0) ^ 2 + (fwd.y or 0) ^ 2)\n";
+    s += "\t\tif fl < 1e-4 then return true end\n";
+    s += "\t\tlocal dot = (dx * fwd.x + dy * fwd.y) / (d2 * fl)\n";
+    s += "\t\treturn dot >= (minDot or -0.25)\n";
+    s += "\tend)\n";
+    s += "\treturn ok and res == true\n";
+    s += "end\n";
+    s += "function " + g + ".HailLookStart(e, pp, durationSec)\n";
+    s += "\tif e == nil or " + g + ".InDialog() then return false end\n";
+    s += "\tlocal me = " + g + ".Player()\n";
+    s += "\tif me == nil or e.this == nil or e.this.id == nil or me.this == nil or me.this.id == nil then return false end\n";
+    s += "\tif pp == nil then pcall(function() pp = me:GetWorldPos() end) end\n";
+    s += "\tif not " + g + ".HailCanLook(e, pp, -0.25) then return false end\n";
+    s += "\tlocal ok = false\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tif XGenAIModule ~= nil and XGenAIModule.AddLink ~= nil then\n";
+    s += "\t\t\tlocal key = XGenAIModule.GetWuidDebugString ~= nil and XGenAIModule.GetWuidDebugString(e.this.id) or tostring(e.this.id)\n";
+    s += "\t\t\t" + g + ".hailLooks[key] = { untilAt = " + g + ".Now() + (durationSec or 4.5) }\n";
+    s += "\t\t\tXGenAIModule.AddLink(e.this.id, me.this.id, \"switch_forceLook\")\n";
+    s += "\t\t\tok = true\n";
+    s += "\t\tend\n";
+    s += "\tend)\n";
+    s += "\treturn ok\n";
+    s += "end\n";
+    s += "function " + g + ".HailLookEnter(entity, data)\n";
+    s += "\tif entity == nil or data == nil or entity.this == nil then return end\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tlocal key = XGenAIModule ~= nil and XGenAIModule.GetWuidDebugString ~= nil and XGenAIModule.GetWuidDebugString(entity.this.id) or tostring(entity.this.id)\n";
+    s += "\t\tlocal rec = (" + g + ".hailLooks or {})[key]\n";
+    s += "\t\tif rec == nil then data.mn_hail = false; data.mn_keep = false; return end\n";
+    s += "\t\tdata.mn_hail = true\n";
+    s += "\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\tlocal pp = me ~= nil and me:GetWorldPos() or nil\n";
+    s += "\t\tdata.mn_keep = (" + g + ".Now() < rec.untilAt) and not " + g + ".InDialog() and " + g + ".HailCanLook(entity, pp, -0.42)\n";
+    s += "\t\tif not data.mn_keep then " + g + ".hailLooks[key] = nil end\n";
+    s += "\tend)\n";
+    s += "end\n";
+    s += "function " + g + ".HailLookTick(entity, data)\n";
+    s += "\tif entity == nil or data == nil or entity.this == nil then if data ~= nil then data.mn_keep = false end; return end\n";
+    s += "\tpcall(function()\n";
+    s += "\t\tlocal key = XGenAIModule ~= nil and XGenAIModule.GetWuidDebugString ~= nil and XGenAIModule.GetWuidDebugString(entity.this.id) or tostring(entity.this.id)\n";
+    s += "\t\tlocal rec = (" + g + ".hailLooks or {})[key]\n";
+    s += "\t\tif rec == nil then data.mn_keep = false; return end\n";
+    s += "\t\tlocal me = " + g + ".Player()\n";
+    s += "\t\tlocal pp = me ~= nil and me:GetWorldPos() or nil\n";
+    s += "\t\tdata.mn_keep = (" + g + ".Now() < rec.untilAt) and not " + g + ".InDialog() and " + g + ".HailCanLook(entity, pp, -0.42)\n";
+    s += "\t\tif not data.mn_keep then " + g + ".hailLooks[key] = nil end\n";
     s += "\tend)\n";
     s += "end\n";
     s += "\n";
@@ -31676,6 +32297,9 @@ std::string emit_conversation_lua(const std::string& modid,
     // Given up: nothing paid, nothing taken back (a letter or a thing stays where it is);
     // the beat alone, which fails the quest in the book with its Abandoned line.
     s += "\tif command == \"abandon\" then " + g + ".Log(\"BRIDGE quest \" .. id .. \" given up; nothing paid\") end\n";
+    // Henry has told the giver about an unyielding holder's refusal (In the Stocks):
+    // StateQuest already set facts.toldRebuffed and refreshed QuestFlags (g_rebuff -> 2).
+    s += "\tif command == \"told_rebuffed\" then return end\n";
     // The giver has named the one who can let Henry in (In the Stocks' Benesh naming
     // Elsbeth; the app's `named` directive): the token for the graph -- the journal's
     // Named line and the optional objective with her marker -- her menu's role, and the
@@ -32891,7 +33515,7 @@ std::string emit_conversation_lua(const std::string& modid,
     // truth, pinned, covered, fibbed, evaded, caught) and nil from a plain hand row; the store keeps
     // it as the handover's how, which the giver's report then completes on (complete_<how>
     // where the journal has the line) and the app reads for the giver's answer.
-    s += "function " + g + ".QuestDelivered(id, how)\n";
+    s += "function " + g + ".QuestDelivered(id, how, chained)\n";
     s += "\tlocal quest = " + g + ".quests[id]\n";
     s += "\tif quest == nil then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE quest unknown id=\" .. tostring(id) .. \" delivered\")\n";
@@ -32910,7 +33534,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tif quest.item == \"\" then\n";
     s += "\t\t" + g + ".Log(\"BRIDGE quest \" .. id .. \" word carried to \" .. quest.target .. \", complete on the spot\")\n";
     s += "\t\t" + g + ".QuestCommand(id, \"complete\", true)\n";
-    s += "\t\t" + g + ".QuestLead(id)\n";
+    s += "\t\tif not chained then " + g + ".QuestLead(id) end\n";
     s += "\t\treturn\n";
     s += "\tend\n";
     // The truth that settles the errand where it is told (npcdb.hpp truth_settles): the
@@ -32933,7 +33557,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tend\n";
     s += "\tif settled then\n";
     s += "\t\t" + g + ".QuestCommand(id, \"complete\", true)\n";
-    s += "\t\t" + g + ".QuestLead(id)\n";
+    s += "\t\tif not chained then " + g + ".QuestLead(id) end\n";
     s += "\tend\n";
     s += "end\n";
     s += "\n";
@@ -34004,7 +34628,6 @@ std::string emit_conversation_lua(const std::string& modid,
     // numbers while it lives.
     s += "\t\t\tpcall(" + g + ".WatchArm, \"OnAction\")\n";
     s += "\t\t\tpcall(" + g + ".RayArm, self)\n";
-    s += "\t\t\tpcall(" + g + ".StickArm, self)\n";
     // Ours stop here; everything else goes on to the shipped handler. An error in ours
     // counts as not ours, so the game is never denied an action by a bug in this file.
     s += "\t\t\tlocal ok, taken = pcall(" + g + ".OnPlayerAction, action, activation, value)\n";
@@ -34155,7 +34778,7 @@ std::string emit_conversation_lua(const std::string& modid,
     s += "\tpcall(" + g + ".ConsoleRegister)\n";
     s += "\tpcall(" + g + ".Install)\n";
     s += "\tpcall(" + g + ".RayArm)\n";
-    s += "\tpcall(" + g + ".StickArm)\n";
+    s += "\tif " + g + ".stickMode then pcall(" + g + ".StickArm) end\n";
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_autopilot.lua\") end)\n";
     s += "\tpcall(function() if " + g + ".AutopilotArmMaps then " + g + ".AutopilotArmMaps() end end)\n";
     s += "\t" + g + ".Log(\"BRIDGE hot lua generation \" .. " + g + ".hotGen .. \" loaded, \" .. " +
@@ -34182,7 +34805,6 @@ std::string emit_typing_actionmaps(const std::string& modid) {
     const std::string toggle = modid + "_typing_toggle";
     const std::string keys = modid + "_typing";
     const std::string ray = modid + "_ray_debug";
-    const std::string stickToggle = modid + "_stick_toggle";
     const std::string stickAim = modid + "_stick_aim";
     const std::string danceMap = modid + "_dance";
 
@@ -34248,13 +34870,10 @@ std::string emit_typing_actionmaps(const std::string& modid) {
     s += "\t\t<action name=\"mray_lb\" onPress=\"1\" onRelease=\"1\" xboxpad=\"xi_shoulderl\" pspad=\"pad_l1\" />\n";
     s += "\t\t<action name=\"mray_a\" onPress=\"1\" onRelease=\"1\" xboxpad=\"xi_a\" pspad=\"pad_cross\" />\n";
     s += "\t</actionmap>\n";
-    s += "\t<actionmap name=\"" + stickToggle + "\" priority=\"cheats\" exclusivity=\"0\">\n";
-    s += "\t\t<action name=\"mstick_toggle\" onPress=\"1\" keyboard=\"g\" />\n";
-    s += "\t</actionmap>\n";
     s += "\t<actionmap name=\"" + stickAim + "\" priority=\"cheats\" exclusivity=\"0\">\n";
     s += "\t\t<action name=\"mstick_throw\" onPress=\"1\" onRelease=\"1\" mouse=\"mouse1\" xboxpad=\"xi_triggerr_btn\" pspad=\"pad_r2\" />\n";
     s += "\t\t<action name=\"mstick_cancel\" onPress=\"1\" mouse=\"mouse2\" xboxpad=\"xi_triggerl_btn\" pspad=\"pad_l2\" />\n";
-    s += "\t\t<action name=\"mstick_exit\" onPress=\"1\" xboxpad=\"xi_b\" pspad=\"pad_circle\" />\n";
+    s += "\t\t<action name=\"mstick_exit\" onPress=\"1\" keyboard=\"x\" xboxpad=\"xi_b\" pspad=\"pad_circle\" />\n";
     s += "\t\t<action name=\"mstick_take\" onPress=\"1\" keyboard=\"e\" xboxpad=\"xi_a\" pspad=\"pad_cross\" />\n";
     s += "\t</actionmap>\n";
     s += "\t<actionmap name=\"" + danceMap + "\" priority=\"cheats\" exclusivity=\"0\">\n";

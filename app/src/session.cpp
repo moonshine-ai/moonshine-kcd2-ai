@@ -553,6 +553,7 @@ void Session::open(std::string_view soul, const Approach& approach,
         if (!coming.no_row.empty()) preset_.push_back({0, "offer_no", coming.no_row});
         if (!coming.more_row.empty()) preset_.push_back({0, "more", coming.more_row});
         if (!coming.more_2_row.empty()) preset_.push_back({0, "more_2", coming.more_2_row});
+        if (!coming.more_3_row.empty()) preset_.push_back({0, "more_3", coming.more_3_row});
         if (!coming.refuse_lie_row.empty()) preset_.push_back({0, "refuse_lie", coming.refuse_lie_row});
         told_.emplace_back("help");
         status("the mod opened this conversation for " + persona_.quest_of.name +
@@ -594,6 +595,7 @@ void Session::open(std::string_view soul, const Approach& approach,
                 if (!coming.no_row.empty()) preset_.push_back({0, "offer_no", coming.no_row});
                 if (!coming.more_row.empty()) preset_.push_back({0, "more", coming.more_row});
                 if (!coming.more_2_row.empty()) preset_.push_back({0, "more_2", coming.more_2_row});
+        if (!coming.more_3_row.empty()) preset_.push_back({0, "more_3", coming.more_3_row});
                 if (!coming.refuse_lie_row.empty()) preset_.push_back({0, "refuse_lie", coming.refuse_lie_row});
                 told_.emplace_back("help");
             } else if (ending.ended) {
@@ -2087,6 +2089,7 @@ std::optional<Session::WrittenAnswer> Session::written_answer(std::string_view i
             // and his refusal to lie for the giver, where one was written.
             if (!written.more_row.empty() && once("more")) out.next.push_back({0, "more", written.more_row});
             if (!written.more_2_row.empty() && once("more_2")) out.next.push_back({0, "more_2", written.more_2_row});
+            if (!written.more_3_row.empty() && once("more_3")) out.next.push_back({0, "more_3", written.more_3_row});
             if (!written.refuse_lie_row.empty() && once("refuse_lie")) out.next.push_back({0, "refuse_lie", written.refuse_lie_row});
             if (!written.pry_row.empty() && once("pry")) out.next.push_back({0, "pry", written.pry_row});
         } else if (!written.help.empty() && once("help")) {
@@ -2182,14 +2185,18 @@ std::optional<Session::WrittenAnswer> Session::written_answer(std::string_view i
                 }
             }
         }
-    } else if (intent == "more" || intent == "more_2" || intent == "refuse_lie") {
+    } else if (intent == "more" || intent == "more_2" || intent == "more_3" || intent == "refuse_lie") {
         // Henry's question under the offer, answered as written -- or his word that he will
         // not lie for the giver (refuse_lie), answered with the giver pressing his fear. It
         // settles nothing: the accepting rows are laid again, so the errand is still there
         // to be taken, and the other questions with them while unasked.
         const bool second = intent == "more_2";
+        const bool third = intent == "more_3";
         const bool refusing = intent == "refuse_lie";
-        const std::string& answer = refusing ? written.refuse_lie_reply : second ? written.more_2_reply : written.more_reply;
+        const std::string& answer = refusing ? written.refuse_lie_reply
+                                             : third ? written.more_3_reply
+                                                     : second ? written.more_2_reply
+                                                              : written.more_reply;
         if (!answer.empty() && !persona_.quest.question.empty() && once(intent)) {
             out.reply = answer;
             out.what = refusing ? "the giver's answer to Henry refusing to lie for him"
@@ -2203,6 +2210,9 @@ std::optional<Session::WrittenAnswer> Session::written_answer(std::string_view i
             }
             if (!second && !written.more_2_row.empty() && once("more_2")) {
                 out.next.push_back({0, "more_2", written.more_2_row});
+            }
+            if (!third && !written.more_3_row.empty() && once("more_3")) {
+                out.next.push_back({0, "more_3", written.more_3_row});
             }
             if (!refusing && !written.refuse_lie_row.empty() && once("refuse_lie")) {
                 out.next.push_back({0, "refuse_lie", written.refuse_lie_row});
@@ -2482,6 +2492,7 @@ bool Session::answer_scripted(std::string_view said, bool remember) {
                 if (!coming.accept_warn_row.empty()) found->next.push_back({0, "accept_warn", coming.accept_warn_row});
                 if (!coming.more_row.empty()) found->next.push_back({0, "more", coming.more_row});
                 if (!coming.more_2_row.empty()) found->next.push_back({0, "more_2", coming.more_2_row});
+                if (!coming.more_3_row.empty()) found->next.push_back({0, "more_3", coming.more_3_row});
                 if (!coming.refuse_lie_row.empty()) found->next.push_back({0, "refuse_lie", coming.refuse_lie_row});
                 told_.emplace_back("help");
             }
@@ -2680,6 +2691,7 @@ std::vector<MenuOption> Session::written_fill(bool first_round, int room) {
         // letter's "what is in it?", and his refusal to lie.
         if (!written.more_row.empty() && !spent("more")) take("more", written.more_row);
         if (!written.more_2_row.empty() && !spent("more_2")) take("more_2", written.more_2_row);
+        if (!written.more_3_row.empty() && !spent("more_3")) take("more_3", written.more_3_row);
         if (!written.refuse_lie_row.empty() && !spent("refuse_lie")) take("refuse_lie", written.refuse_lie_row);
         if (!written.pry_row.empty() && !spent("pry")) take("pry", written.pry_row);
     }
@@ -2996,7 +3008,7 @@ std::string Session::direction_for(std::string_view intent) const {
                "done with the errand. It is over between you from here. Answer as you would, in "
                "a line or two, and ask nothing more of them.]";
     }
-    if (intent == "named_more") {
+    if (intent == "named_more" || intent == "named_more_2" || intent == "named_more_3") {
         return " [They have asked who the girl you named is. Tell them, in a line or two: who she "
                "is to the house, where she is found by day, and that she has her price.]";
     }

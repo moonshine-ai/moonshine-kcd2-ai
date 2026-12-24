@@ -2048,6 +2048,18 @@ QuestPlan plan_kind(const Quest& quest, const QuestFacts& facts, const Approach&
                     plan.rows.push_back(std::move(yes));
                     plan.rows.push_back(std::move(no));
                     plan.rows.push_back(std::move(more));
+                    if (!quest.named_more_2.empty() && !quest.named_more_2_reply.empty()) {
+                        DirectorRow more2{"named_more_2", quest.named_more_2, quest.named_more_2_reply, {}};
+                        more2.after_intent = after;
+                        more2.group = "named_more_2";
+                        plan.rows.push_back(std::move(more2));
+                    }
+                    if (!quest.named_more_3.empty() && !quest.named_more_3_reply.empty()) {
+                        DirectorRow more3{"named_more_3", quest.named_more_3, quest.named_more_3_reply, {}};
+                        more3.after_intent = after;
+                        more3.group = "named_more_3";
+                        plan.rows.push_back(std::move(more3));
+                    }
                 };
                 if (facts.told_rebuffed) {
                     plan.block += " They have been to " + holder + " about it, and told you he took offence "

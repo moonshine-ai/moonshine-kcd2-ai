@@ -113,6 +113,8 @@ def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
             import re as _re
             lua_manifest = z.read("Scripts/mods/moonshine_baked_voice.lua").decode("utf-8")
             manifest_keys = set(_re.findall(r'^t\["([^"]+)"\]=', lua_manifest, flags=_re.M))
+            pak_keys: set[str] = set()
+            pak_stems: set[str] = set()
             missing_keys = []
             for vp in voice_paks:
                 with zipfile.ZipFile(vp, "r") as vz:
@@ -120,7 +122,9 @@ def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
                         if not vname.lower().endswith(".ogg"):
                             continue
                         stem = Path(vname).stem
+                        pak_stems.add(stem)
                         key = stem.split("_", 1)[1] if "_" in stem else stem
+                        pak_keys.add(key)
                         if key not in manifest_keys:
                             missing_keys.append(key)
             if missing_keys:
@@ -129,6 +133,32 @@ def verify_mod(mod_dir: Path, modid: str, require_voice: bool = False) -> None:
                     f"from Scripts/mods/moonshine_baked_voice.lua (e.g. {missing_keys[:5]}). "
                     "Run scripts/bake_voice_pak.py --manifest-only before packaging."
                 )
+            missing_in_pak = sorted(manifest_keys - pak_keys)
+            if missing_in_pak:
+                raise SystemExit(
+                    f"ERROR: {len(missing_in_pak)} key(s) in Scripts/mods/moonshine_baked_voice.lua are missing "
+                    f"from Localization/English*.pak (e.g. {missing_in_pak[:5]}). "
+                    "Repack Localization/English*.pak with scripts/bake_voice_pak.py before packaging."
+                )
+            repo_root = Path(__file__).resolve().parent.parent
+            db_path = Path(os.environ.get("MOONSHINE_DB", str(repo_root / "data" / "kcd2" / "npcs.sqlite")))
+            if db_path.is_file() and (repo_root / "scripts" / "bake_voice_pak.py").is_file():
+                sys.path.insert(0, str(repo_root / "scripts"))
+                import bake_voice_pak as _bvp
+                voice_abbrs = _bvp.load_voice_abbrs(repo_root)
+                soul_meta = _bvp.load_soul_meta(db_path, voice_abbrs)
+                quest_givers = _bvp.load_quest_givers(db_path)
+                lines, _vdirs = _bvp.extract_lines(main_pak, soul_meta, quest_givers)
+                unvoiced = [
+                    f"{abbr}_{sn}"
+                    for sn, abbr, _role, _txt, _soul in lines
+                    if abbr and not sn.endswith("_silent") and f"{abbr}_{sn}" not in pak_stems
+                ]
+                if unvoiced:
+                    raise SystemExit(
+                        f"ERROR: {len(unvoiced)} spoken Skald line(s) in Data/{modid}.pak have no .ogg in "
+                        f"Localization/English*.pak (e.g. {unvoiced[:5]})."
+                    )
         lua_name = f"Scripts/mods/{modid}.lua"
         if lua_name in names:
             lua_src = z.read(lua_name).decode("utf-8", errors="replace")

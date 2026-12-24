@@ -277,6 +277,10 @@ Scripted plan_scripted(std::string_view self_account, const std::vector<Knowledg
             out.more_2_row = quest.more_2;
             out.more_2_reply = quest.more_2_reply;
         }
+        if (!quest.more_3.empty() && !quest.more_3_reply.empty()) {
+            out.more_3_row = quest.more_3;
+            out.more_3_reply = quest.more_3_reply;
+        }
         if (!quest.refuse_lie.empty() && !quest.refuse_lie_reply.empty()) {
             out.refuse_lie_row = quest.refuse_lie;
             out.refuse_lie_reply = quest.refuse_lie_reply;

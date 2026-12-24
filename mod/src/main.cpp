@@ -565,7 +565,7 @@ int main(int argc, char** argv) {
             };
             for (const kcd2::QuestRun& run : kcd2::quest_runs(quests)) {
                 data_pak.add(level_dir_of(*run.legs.front()) + kcd2::quest_node(run.legs.front()->id) + ".xml",
-                             kcd2::emit_quest(o.modid, run));
+                             kcd2::emit_quest(o.modid, run, quests));
             }
             if (!quests.empty()) {
                 loc_extras.emplace_back(kcd2::giver_freeform_prompt_key(o.modid),
@@ -582,9 +582,11 @@ int main(int argc, char** argv) {
                         }
                     }
                 }
+                const kcd2::Quest* next_quest = kcd2::find_same_giver_next(q, quests);
                 data_pak.add(level_dir + kcd2::giver_node(q.id) + ".xml",
-                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats, auto_next_offer));
-                for (auto& row : kcd2::giver_localization(o.modid, q, auto_next_offer)) {
+                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats,
+                                                       auto_next_offer, next_quest));
+                for (auto& row : kcd2::giver_localization(o.modid, q, auto_next_offer, next_quest)) {
                     loc_extras.push_back(std::move(row));
                 }
                 for (auto& row : kcd2::quest_localization(o.modid, q)) {
@@ -653,7 +655,9 @@ int main(int argc, char** argv) {
                 // And the holder's menu beside it, which the quest file lists as its own
                 // definition, with the twelve lines it says. A find has no holder.
                 if (!q.has_holder()) continue;
-                data_pak.add(level_dir + kcd2::holder_node(q.id) + ".xml", kcd2::emit_holder_dialogue(o.modid, q));
+                const kcd2::Quest* holder_next = kcd2::find_holder_lead_next(q, quests);
+                data_pak.add(level_dir + kcd2::holder_node(q.id) + ".xml",
+                             kcd2::emit_holder_dialogue(o.modid, q, holder_next));
                 // And, for a holder who can catch Henry behind him in the street, the forced
                 // dialogue he turns on him with (its two lines are the holder's own rows).
                 if (q.has_follow()) {

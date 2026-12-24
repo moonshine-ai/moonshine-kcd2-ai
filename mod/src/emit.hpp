@@ -92,14 +92,18 @@ std::string giver_role(const std::string& quest_id);
 std::string giver_node(const std::string& quest_id);
 std::string giver_freeform_prompt_key(const std::string& modid);
 std::string giver_freeform_prompt_text();
+const Quest* find_same_giver_next(const Quest& prev, const std::vector<Quest>& quests);
+const Quest* find_holder_lead_next(const Quest& prev, const std::vector<Quest>& quests);
 std::string emit_giver_dialogue(const std::string& modid,
                                 const Quest& quest,
                                 double beat_seconds,
                                 const std::vector<QuestBeat>& all_beats,
-                                const std::string& auto_next_offer = {});
+                                const std::string& auto_next_offer = {},
+                                const Quest* next_quest = nullptr);
 std::vector<std::pair<std::string, std::string>> giver_localization(const std::string& modid,
                                                                     const Quest& quest,
-                                                                    const std::string& auto_next_offer = {});
+                                                                    const std::string& auto_next_offer = {},
+                                                                    const Quest* next_quest = nullptr);
 
 // A pray's token: the item class the Lua makes in the player's pocket for a moment when
 // Henry has knelt, and the graph's ItemDescriptorTrigger fires on. A guid of the mod's own
@@ -165,7 +169,9 @@ std::string counsel_notes_page_key(const std::string& modid, const Quest& quest)
 // at the same tier), money (if Henry has it), and leaving. A won branch fires the
 // dialogue's handover port and runs Moonshine.QuestHolderGave on exit, which is where
 // the item moves. Words come from npc_quest_lines, with plain fallbacks.
-std::string emit_holder_dialogue(const std::string& modid, const Quest& quest);
+std::string emit_holder_dialogue(const std::string& modid,
+                                 const Quest& quest,
+                                 const Quest* next_quest = nullptr);
 
 // The twelve rows that dialogue reads its words from.
 std::vector<std::pair<std::string, std::string>> holder_localization(const std::string& modid,
@@ -730,7 +736,9 @@ struct QuestRun {
 };
 std::vector<QuestRun> quest_runs(const std::vector<Quest>& quests);
 const Quest& run_head(const std::vector<QuestRun>& runs, const std::string& quest_id);
-std::string emit_quest(const std::string& modid, const QuestRun& run);
+std::string emit_quest(const std::string& modid,
+                       const QuestRun& run,
+                       const std::vector<Quest>& all_quests = {});
 
 // The journal rows a quest needs: title, description, objective and its three logs.
 std::vector<std::pair<std::string, std::string>> quest_localization(const std::string& modid,

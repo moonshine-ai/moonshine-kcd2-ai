@@ -1071,13 +1071,13 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
                 "'onward_soul', 'onward_name', 'greet_onward', 'keepsake_name', 'thanks_keepsake', 'thanks_exposed', "
                 "'plea_yes', 'plea_yes_reply', 'plea_no', 'plea_no_reply', 'plea_threat', 'plea_threat_reply', "
                 "'beg', 'spare', 'spare_reply', 'greet_arranged', 'greet_fallen', 'fallen', 'fallen_reply', "
-                "'item_kind', 'give', 'give_exposed', 'lie_have', 'lie_have_reply', 'lie_have_caught', 'more_2', 'more_2_reply', "
+                "'item_kind', 'give', 'give_exposed', 'lie_have', 'lie_have_reply', 'lie_have_caught', 'more_2', 'more_2_reply', 'more_3', 'more_3_reply', "
                 "'told_truth', 'told_pinned', 'told_covered', 'told_fibbed', 'told_evaded', 'told_caught', "
                 "'told_reply_truth', 'told_reply_pinned', 'told_reply_covered', 'told_reply_fibbed', 'told_reply_evaded', "
                 "'told_reply_caught', "
                 "'told_cursed', 'told_mocked', 'told_reply_cursed', 'told_reply_mocked', "
                 "'told_denounced', 'told_reply_denounced', "
-                "'unyielding', 'helper_name', 'greet_rebuffed', 'greet_rebuffed_ask', 'rebuffed_row', 'named_row', 'decline_row', 'decline_reply', 'named_more', 'named_more_reply', "
+                "'unyielding', 'helper_name', 'greet_rebuffed', 'greet_rebuffed_ask', 'rebuffed_row', 'named_row', 'decline_row', 'decline_reply', 'named_more', 'named_more_reply', 'named_more_2', 'named_more_2_reply', 'named_more_3', 'named_more_3_reply', "
                 "'offer_threat', 'offer_threat_reply', 'offer_no', 'offer_no_reply', 'truth_settles', "
                 "'open_on', 'void_if_done', "
                 "'named_reply', 'give_up_reply', "
@@ -1212,6 +1212,8 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
                 {"lie_have_caught", &Quest::lie_have_caught},
                 {"more_2", &Quest::more_2},
                 {"more_2_reply", &Quest::more_2_reply},
+                {"more_3", &Quest::more_3},
+                {"more_3_reply", &Quest::more_3_reply},
                 {"helper_name", &Quest::helper_name},
                 {"seen_with_name", &Quest::seen_with_name},
                 {"item_of", &Quest::item_of},
@@ -1222,6 +1224,10 @@ std::optional<Soul> PersonaDb::find(std::string_view soul) const {
                 {"decline_reply", &Quest::decline_reply},
                 {"named_more", &Quest::named_more},
                 {"named_more_reply", &Quest::named_more_reply},
+                {"named_more_2", &Quest::named_more_2},
+                {"named_more_2_reply", &Quest::named_more_2_reply},
+                {"named_more_3", &Quest::named_more_3},
+                {"named_more_3_reply", &Quest::named_more_3_reply},
                 {"named_row", &Quest::named_row},
                 {"named_reply", &Quest::named_reply},
                 {"give_up_reply", &Quest::give_up_reply},

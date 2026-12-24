@@ -1890,8 +1890,33 @@ def main() -> int:
         return 0
 
     audio_dir: Path = args.audio_dir
-    eff_role = "!HENRY" if args.skip_henry else args.role_filter
-    if args.batch_gemini:
+    # Henry (tmck_) MUST always use local Phonon `spencer` (never Gemini TTS `Sadachbia`).
+    eff_role = "!HENRY" if not args.role_filter else ("__NONE__" if args.role_filter == "HENRY" else args.role_filter)
+    any_gen = args.batch_gemini or args.generate_dual or args.generate_vertex or args.generate_gemini
+    if any_gen and not args.skip_henry and args.role_filter in (None, "HENRY") and not args.accent_filter:
+        missing_henry = [
+            it for it in resolved
+            if it[2] == "HENRY" and it[1] and not it[0].endswith("_silent")
+            and find_existing_audio(audio_dir, it[1], it[0]) is None
+        ]
+        if missing_henry:
+            henry_cmd = [
+                sys.executable, str(repo_root / "scripts" / "bake_henry_phonon.py"),
+                "--mod-dir", str(args.mod_dir),
+                "--db", str(args.db),
+                "--audio-dir", str(audio_dir),
+            ]
+            if args.string_filter:
+                henry_cmd += ["--string-filter", args.string_filter]
+            if args.limit is not None:
+                henry_cmd += ["--limit", str(args.limit)]
+            rc_h = subprocess.call(henry_cmd)
+            if rc_h != 0 and args.no_pack:
+                return rc_h
+    if eff_role == "__NONE__":
+        if args.no_pack:
+            return 0
+    elif args.batch_gemini:
         rc = batch_generate_missing_gemini(
             resolved,
             soul_meta,

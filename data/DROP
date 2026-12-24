@@ -3,5 +3,5 @@
 # made by export_drop.py in moonshine-voice-characters and named for its date and that
 # repository's commit; the manifest's sha256 pins the exact files. Moving to a new drop is
 # an edit here.
-drop=2026-12-02-1f6aa4d
-manifest_sha256=4bbd5e777d84d285bc48833ec6322235f16b001e41be43ae38d82eb6a331b98f
+drop=2026-12-23-784bda0
+manifest_sha256=90f98a29b4bf04220ce208474ecbeb4a3bea958a7d740d59ec71d1af8712bc7f
