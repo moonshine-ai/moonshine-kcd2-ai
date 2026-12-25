@@ -1476,7 +1476,17 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "opinion_3_reply") return &q.giver_opinion_replies[2];
         if (field == "paper_ask") return &q.giver_paper_ask;
         if (field == "paper_reply") return &q.giver_paper_reply;
+        if (field == "told") return &q.giver_told;
         if (field == "told_reply") return &q.giver_told_reply;
+        if (field == "told_cursed") return &q.giver_told_cursed;
+        if (field == "told_reply_cursed") return &q.giver_told_reply_cursed;
+        if (field == "told_mocked") return &q.giver_told_mocked;
+        if (field == "told_reply_mocked") return &q.giver_told_reply_mocked;
+        if (field == "give") return &q.giver_give;
+        if (field == "give_exposed") return &q.giver_give_exposed;
+        if (field == "thanks_exposed") return &q.giver_thanks_exposed;
+        if (field == "told_denounced") return &q.giver_told_denounced;
+        if (field == "told_reply_denounced") return &q.giver_told_reply_denounced;
         if (field == "denounced_reply") return &q.giver_denounced_reply;
         if (field == "fallen") return &q.giver_fallen;
         if (field == "fallen_reply") return &q.giver_fallen_reply;
@@ -1484,9 +1494,13 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "routine_wed_target") return &q.routine_wed_target;
         if (field == "routine_wed_soul") return &q.routine_wed_soul;
         if (field == "dress_wed") return &q.dress_wed;
-        // A dictated letter's lines (npcdb.hpp, dictate): the parts said, the asking rows
-        // (the rest of the giver's side is the app's), the page pieces by outcome, the
-        // receiver's remarks by outcome, his verdicts and the journal's lines.
+        // A dictated letter's lines (npcdb.hpp, dictate): the parts said, the giver's
+        // dictation prompts/replies, the page pieces by outcome, the receiver's remarks by
+        // outcome, his verdicts and the journal's lines.
+        if (field == "dictate_begin") return &q.dictate_begin;
+        if (field == "dictate_done") return &q.dictate_done;
+        if (field == "dictate") return &q.dictate_resume;
+        if (field == "greet_unwritten") return &q.giver_greet_unwritten;
         if (field == "letter_open") return &q.letter_open;
         if (field == "letter_close") return &q.letter_close;
         if (field == "verdict_prayer") return &q.verdict_prayer;
@@ -1498,7 +1512,14 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         for (int k = 0; k < Quest::kDictationParts; ++k) {
             const std::string n = std::to_string(k + 1);
             if (field == "dictate_" + n) return &q.dictate[k];
+            if (field == "write_" + n) return &q.dictate_choice[k][0];
+            if (field == "write_" + n + "_reply") return &q.dictate_choice_reply[k][0];
             if (field == "reconsider_" + n) return &q.reconsider_row[k];
+            if (field == "reconsider_" + n + "_reply") return &q.dictate_choice_reply[k][1];
+            if (field == "soften_" + n) return &q.dictate_choice[k][2];
+            if (field == "soften_" + n + "_reply") return &q.dictate_choice_reply[k][2];
+            if (field == "embellish_" + n) return &q.dictate_choice[k][3];
+            if (field == "embellish_" + n + "_reply") return &q.dictate_choice_reply[k][3];
             if (field == "letter_" + n) return &q.letter_part[k][0];
             if (field == "letter_" + n + "_soft") return &q.letter_part[k][2];
             if (field == "letter_" + n + "_over") return &q.letter_part[k][3];

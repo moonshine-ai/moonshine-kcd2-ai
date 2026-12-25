@@ -108,7 +108,7 @@ fi
 # wherever else the folder goes.
 inputs="$out/inputs.sha256"
 roots=(mod/src mod/vendor mod/CMakeLists.txt mod/assets
-       scripts/build_mod.sh scripts/build_scheduler.py scripts/build_mouthpak.py data/DROP)
+       scripts/build_mod.sh scripts/build_scheduler.py scripts/build_navmesh.py scripts/build_mouthpak.py data/DROP)
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     {
         echo "# scripts/build_mod.sh: the tracked files this mod was built from (sha256  path)."
@@ -366,6 +366,15 @@ if [[ -n "$game" ]]; then
     python3 scripts/build_scheduler.py --db "$db" --game "$game" --out "$out/$override"
 else
     echo "  skipped: no --game; the giver of a quest with a routine keeps her usual day" >&2
+fi
+
+echo "=== level navmesh override ==="
+navmesh=Data/Levels/kutnohorsko/moonshine_navmesh.pak
+rm -f "$out/$navmesh"
+if [[ -n "$game" ]]; then
+    python3 scripts/build_navmesh.py --game "$game" --out "$out/$navmesh"
+else
+    echo "  skipped: no --game; St. Barbara's yard navmesh builds against the target install's recast.pak" >&2
 fi
 
 # The game's word of the mod's own mouth-shape clips (scripts/build_mouthpak.py): the

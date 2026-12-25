@@ -663,6 +663,9 @@ int main(int argc, char** argv) {
                 if (q.has_follow()) {
                     data_pak.add(level_dir + kcd2::followed_node(q.id) + ".xml", kcd2::emit_followed_dialogue(o.modid, q));
                 }
+                if (q.has_bedside()) {
+                    data_pak.add(level_dir + kcd2::bedside_node(q.id) + ".xml", kcd2::emit_bedside_dialogue(o.modid, q));
+                }
                 for (auto& row : kcd2::holder_localization(o.modid, q)) {
                     loc_extras.push_back(std::move(row));
                 }

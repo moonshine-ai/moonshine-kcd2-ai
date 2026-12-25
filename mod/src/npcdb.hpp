@@ -376,6 +376,11 @@ struct Quest {
     static constexpr int kDictationParts = 3;
     std::string dictate[kDictationParts];
     std::string reconsider_row[kDictationParts];   // empty: the part cannot be left out
+    std::string dictate_begin, dictate_done, dictate_resume, giver_greet_unwritten;
+    std::string dictate_choice[kDictationParts][4];        // 0=write, 2=soften, 3=embellish (1 uses reconsider_row)
+    std::string dictate_choice_reply[kDictationParts][4];  // giver reply to each dictation choice
+    std::string giver_told, giver_told_cursed, giver_told_reply_cursed, giver_told_mocked, giver_told_reply_mocked;
+    std::string giver_give, giver_give_exposed, giver_thanks_exposed, giver_told_denounced, giver_told_reply_denounced;
     std::string letter_open, letter_close;
     std::string letter_part[kDictationParts][4];   // by outcome; [k][1] is never read
     std::string read_part[kDictationParts][4];     // the receiver's remark, by outcome; [k][1] unused

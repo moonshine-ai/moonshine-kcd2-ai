@@ -403,7 +403,12 @@ function Engine.soul(name, opts)
     function e:GetDirectionVector() return { x = self.dir.x, y = self.dir.y, z = self.dir.z } end
     function e:SetDirectionVector(d) self.dir = { x = d.x, y = d.y, z = d.z or 0 } end
     -- Turned about z (the mod's FollowFace): zero is north (+y), positive to the west.
-    function e:SetAngles(a) self.dir = { x = -math.sin(a.z), y = math.cos(a.z), z = 0 } end
+    function e:SetAngles(a)
+        self.angles = { x = a.x or 0, y = a.y or 0, z = a.z or 0 }
+        local cp = math.cos(a.x or 0)
+        self.dir = { x = -math.sin(a.z or 0) * cp, y = math.cos(a.z or 0) * cp, z = math.sin(a.x or 0) }
+    end
+    function e:GetAngles() return self.angles or { x = 0, y = 0, z = 0 } end
     function e:Hide(h) self.hidden = (h == 1 or h == true) end
     function e:IsHidden() return self.hidden == true end
     function e:SetMaterial(mat) self.material = mat end
@@ -910,6 +915,7 @@ function Engine.installGlobals()
         Log = function(text) Engine.log(text) end,
         LoadTextFile = function(path) return Engine.loadTextFile(path) end,
         GetCurrAsyncTime = function() return Engine.seconds() end,
+        GetLevelName = function() return Engine.levelName end,
         GetEntityByName = function(name) return Engine.entities[name] end,
         GetEntitiesByClass = function(cls)
             local out = {}
@@ -1003,6 +1009,8 @@ function Engine.installGlobals()
             e.Properties = spec.properties or {}
             e.interactionTrigger = { SetPressed = function() end, SetHeld = function() end }
             function e:SetAvailable(v) self.available = v end
+            function e:OnReset() self.resetCount = (self.resetCount or 0) + 1 end
+            function e:OnPropertyChange() self.propChangeCount = (self.propChangeCount or 0) + 1 end
             return e
         end,
         -- An entity by its id (the game's System.GetEntity), as XGenAIModule.SpawnEntity
@@ -1375,6 +1383,7 @@ function Engine.reset()
     Engine.links = {}
     Engine.interior = nil
     Engine.labels = nil
+    Engine.levelName = nil
     Engine.aiMessages = {}
     player = Engine.makePlayer()
     if Moonshine and Moonshine.StickResetWorld then
@@ -1486,6 +1495,7 @@ function Engine.reset()
     -- carry (/stage, fast_travel) leaves standing against the next case's clock.
     Moonshine.followGraceAt = nil
     if Moonshine.CleanupAllMinstrels then Moonshine.CleanupAllMinstrels("harness reset") end
+    if Moonshine.CleanupWorldLadders then Moonshine.CleanupWorldLadders(true) end
     for _, v in ipairs(Moonshine.danceVenues or {}) do v.paidUntil = nil end
     Moonshine.activeDance = nil
     Moonshine.danceGranted = {}

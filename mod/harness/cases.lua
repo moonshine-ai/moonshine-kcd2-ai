@@ -1795,6 +1795,30 @@ case("QuestCommand wrote_: a dictated letter is the Document of its digits, read
     check(M.quests[id].item == wrote and E.gvar(q.verdictVar) == 2, "re-synced from the store")
 end)
 
+case("QuestDictatePart: native Skald dictation collects parts 1..3, writes the Document, and drives giver globals", function(E, M, check)
+    local id, q = byDictation(M)
+    if id == nil then check(true, "no dictation in this data"); return end
+    local giver = E.soul(q.giver)
+    M.npc = giver
+    M.QuestCommand(id, "accept", true)
+    check(player.inventory:GetCountOfClass(q.letterBase) == 0, "no base letter in pocket at accept")
+    M.QuestDictatePart(id, 1, 0)
+    check(M.state.quests[id].wrote == nil, "part 1 alone does not finalize")
+    M.QuestDictatePart(id, 2, 2)
+    check(M.state.quests[id].wrote == nil, "part 2 alone does not finalize")
+    M.QuestDictatePart(id, 3, 0)
+    local wrote = q.letterPrefix .. "020" .. q.letterSuffix
+    check(M.state.quests[id].wrote == "020", "part 3 records wrote=020, got " .. tostring(M.state.quests[id].wrote))
+    check(E.gvar(q.verdictVar) == 1, "curse part as said -> verdictVar=1 (cursed)")
+    check(player.inventory:GetCountOfClass(wrote) == 1, "020 Document created in Henry's pocket")
+    E.delivered(id, "cursed")
+    M.QuestFlags()
+    check(E.gvar(q.giverTurninVar) == 4, "cursed delivery sets giverTurninVar=4 for turnin_cursed")
+    M.state.quests[id].how = "mocked"
+    M.QuestFlags()
+    check(E.gvar(q.giverTurninVar) == 5, "mocked delivery sets giverTurninVar=5 for turnin_mocked")
+end)
+
 -- A deliver whose receiver asks how Henry came by the thing (the interrogation; In the
 -- Stocks' chalice): the one with a complete_caught beat, in id order.
 local function byInterrogation(M)
@@ -6127,28 +6151,36 @@ local function bedsideReady(E, M, check)
     return id, q, wrote, priest, mark
 end
 
-case("Bedside: the catching says Henry's waking line in his voice and asks for the holder's Talk a moment later", function(E, M, check)
+case("Bedside: the catching skips the slow SelfTalk bark, lets ForcedDialog open, and falls back to RequestDialog after 2.5s", function(E, M, check)
     local id, q, wrote, priest, mark = bedsideReady(E, M, check)
     if id == nil then check(true, "no bedside in this data"); return end
-    check(E.find("BRIDGE voice henry " .. q.wake, mark), "the waking line said in Henry's voice")
-    check(barked(E, id, "wake", mark) == 1 and not henryNarrated(E), "and asked for as his own bark, nothing on the narrative line")
-    -- The door's line is not said in the same breath (Henry is at the bedside before he
-    -- was ever seen at the door): two barks of his asked for together are said end to end.
+    -- The catching fires the seen token immediately for the quest graph's bedside ForcedDialog
+    -- (caught.OnAcquire -> bedsideTalk.EnqueueDialogue), without waiting on an 8s SelfTalk bark.
+    check(barked(E, id, "wake", mark) == 0, "no slow SelfTalk wake bark before the ForcedDialog")
+    -- The door's line is not said in the same breath (Henry is at the bedside already).
     check(barked(E, id, "enters", mark) == 0 and E.find("BRIDGE quest " .. id .. " enters not said, Henry is at the bedside", mark),
           "the door's line left unsaid with Henry at the bedside already")
-    check(not E.find("asks for the holder's Talk", mark), "the Talk not asked for in the same breath")
-    -- Not while his own line is up either: the engine has Henry in a dialogue for the
-    -- length of a bark of his (16 Nov 2026), and here it says so; the mod knows the bark
-    -- for his own, waits the line out, and asks then.
-    local line = math.max(M.selfMinSeconds, #q.wake / M.speakRate)
-    E.dialog.open = true
-    check(M.SelfTalking() and M.InDialog() == false, "his own bark is not a conversation to the mod")
-    E.advance(math.floor(line * 1000) - 2200)
-    check(not E.find("asks for the holder's Talk", mark), "nor while his line is still up, " .. string.format("%.1f", line) .. "s of it")
-    E.dialog.open = false
-    E.advance(2200 + M.selfSlackSeconds * 1000 + 300)
-    check(E.find("BRIDGE quest " .. id .. " asks for the holder's Talk at the bedside", mark), "the Talk asked for after the line")
+    check(not E.find("asks for the holder's Talk", mark), "fallback Talk not asked for in the same breath")
+    -- If ForcedDialog did not open within 2.5s, fall back to RequestDialog on the holder.
+    E.advance(2600)
+    check(E.find("BRIDGE quest " .. id .. " fallback asks for the holder's Talk at the bedside", mark), "fallback Talk asked for after 2.5s")
     check(E.find("RequestDialog ->", mark), "through RequestDialog on the holder")
+end)
+
+case("Bedside: QuestFlags routes exposed (6), exposed_paid (7), and denounced (8) to dedicated giver turn-in branches", function(E, M, check)
+    local id, q, wrote, priest, mark = bedsideReady(E, M, check)
+    if id == nil then check(true, "no bedside in this data"); return end
+    check(q.hasExposedTurnin == true and q.hasDenouncedTurnin == true, "bedside quest has exposed and denounced turn-in flags")
+    M.QuestHolderGave(id, "expose")
+    M.QuestFlags()
+    check(E.globals[q.giverTurninVar] == 6, "exposed routes giverTurninVar to 6 (turnin_exposed)")
+    M.state.quests[id].how = "exposed_paid"
+    M.QuestFlags()
+    check(E.globals[q.giverTurninVar] == 7, "exposed_paid routes giverTurninVar to 7 (turnin_exposed_paid)")
+    M.state.quests[id].how = "denounced"
+    M.state.quests[id].handed = false
+    M.QuestFlags()
+    check(E.globals[q.giverTurninVar] == 8, "denounced routes giverTurninVar to 8 (turnin_denounced)")
 end)
 
 case("Bedside: the blackmail won is the thing and the coin (exposed_paid); lost, the thing alone (exposed)", function(E, M, check)
@@ -9033,6 +9065,11 @@ case("Tier 1 -> Tier 2 freeform handoff: QA NPC opens Tier 1 even with app alive
     M.bakedVoice["test_about_after_voice"] = true
     M.BakedCaptionQueue("male", "I am William Mailer.", qaName, "test_about_after_voice")
     check(M.qaVoiceStanding == false and M.active == false and M.bakedShowing == true, "Tier 1 baked caption and lip-sync play cleanly after standing voice")
+    -- A 2nd line pushed in the same ExitScript frame carries the 350ms inter-line gap
+    -- so it does not start lip-sync prematurely before KCD2 cuts to the second speaker.
+    M.bakedVoice["test_about_after_voice_2"] = true
+    M.BakedCaptionQueue("male", "And a second line.", qaName, "test_about_after_voice_2")
+    check(#M.bakedLineQueue == 1 and M.bakedLineQueue[1].afterGap == 0.35, "same-frame 2nd baked line receives 0.35s inter-line gap")
     M.QaEnd()
     check(M.qaVoiceStanding == false and M.active == false and M.sayHintPushed == false, "QaEnd cleans up standing voice and hint")
 
@@ -9398,6 +9435,75 @@ case("HailLookStart turns NPC heads within natural FOV and QuestDelivered(chaine
               "QuestDelivered(chained) does not open a separate QuestLead session")
         local _ = priest
     end
+end)
+
+case("St. Barbara cathedral access ladders spawn near the SE wall, survive save reloads, and stay gated to kutnohorsko", function(E, M, check)
+    E.arrive()
+    local me = M.Player()
+    E.levelName = "kutnohorsko"
+
+    -- Far away at (0, 0, 0): neither ladder is spawned yet.
+    E.advance(2100)
+    check(System.GetEntityByName("mn_st_barbara_ladder_outside") == nil, "outside ladder absent when far from St. Barbara")
+    check(System.GetEntityByName("mn_st_barbara_ladder_inside") == nil, "inside ladder absent when far from St. Barbara")
+
+    -- Place a nearby vanilla 4m Ladder prototype to verify Properties cloning without self-cloning.
+    local proto = System.SpawnEntity({
+        class = "Ladder",
+        name = "ladder_proto_400",
+        position = { x = 2780.0, y = 700.0, z = 65.0 },
+        properties = {
+            ViewLimits = { fHorizontalLimit = 45 },
+            Movement = { fClimbSpeed = 1.0 },
+            Offsets = { fBottomOffset = 0.2 },
+            height = 4,
+            fileModel = "objects/manmade/common_fixtures/ladders/ladder_rustic_400.cgf",
+            soclass_SmartObjectHelpers = "Ladder_400",
+        },
+    })
+
+    -- Move Henry near the SE enclosure wall: WatchTick spawns both 4m ladders with exact lean & yaw.
+    me:SetWorldPos({ x = 2743.0, y = 710.0, z = 69.25 })
+    E.advance(2100)
+    local outLad = System.GetEntityByName("mn_st_barbara_ladder_outside")
+    local inLad = System.GetEntityByName("mn_st_barbara_ladder_inside")
+    check(outLad ~= nil and outLad.class == "Ladder", "outside St. Barbara ladder spawned")
+    check(inLad ~= nil and inLad.class == "Ladder", "inside St. Barbara ladder spawned")
+    check(outLad.Properties.height == 4 and outLad.Properties.soclass_SmartObjectHelpers == "Ladder_400"
+          and outLad.Properties.ViewLimits ~= nil and outLad.Properties.ViewLimits.fHorizontalLimit == 45,
+          "outside ladder cloned prototype Properties and enforced Ladder_400")
+    check(math.abs(outLad:GetAngles().x - 0.17) < 1e-4 and math.abs(outLad:GetAngles().z - (-2.43)) < 1e-4,
+          "outside ladder set pitch=0.17 and SE yaw=-2.43")
+    check(math.abs(inLad:GetAngles().x - 0.17) < 1e-4 and math.abs(inLad:GetAngles().z - math.atan2(0.66, 0.75)) < 1e-4,
+          "inside ladder set pitch=0.17 and NW yaw=0.72")
+    check((outLad.resetCount or 0) >= 1 and (outLad.propChangeCount or 0) >= 1,
+          "OnReset and OnPropertyChange called on spawned Ladder")
+
+    -- Simulate save reload (Ladder has bSaved_by_game = false so engine drops it on reload):
+    -- OnLoad cleans stale handles and the next WatchTick respawns both ladders cleanly.
+    local saved = E.save()
+    System.RemoveEntity(outLad.id)
+    System.RemoveEntity(inLad.id)
+    check(E.load(saved, { reload = true }) == true, "save reloaded cleanly")
+    me:SetWorldPos({ x = 2741.0, y = 717.0, z = 68.97 })
+    E.advance(2100)
+    check(System.GetEntityByName("mn_st_barbara_ladder_outside") ~= nil
+          and System.GetEntityByName("mn_st_barbara_ladder_inside") ~= nil,
+          "both ladders respawn automatically after save reload")
+
+    -- Never despawn while Henry is actively climbing, even if level/distance changes transiently;
+    -- despawn cleanly once off the ladder on another level (trosecko).
+    E.onLadder = true
+    E.levelName = "trosecko"
+    E.advance(2100)
+    check(System.GetEntityByName("mn_st_barbara_ladder_inside") ~= nil,
+          "ladders are never removed mid-climb while IsOnLadder is active")
+    E.onLadder = false
+    E.advance(2100)
+    check(System.GetEntityByName("mn_st_barbara_ladder_outside") == nil
+          and System.GetEntityByName("mn_st_barbara_ladder_inside") == nil,
+          "ladders despawn cleanly on trosecko once Henry is off the ladder")
+    local _ = proto
 end)
 
 return { cases = cases, order = order }

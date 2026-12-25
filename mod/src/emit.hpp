@@ -193,6 +193,8 @@ std::vector<std::pair<std::string, std::string>> holder_localization(const std::
 // game itself forces a dialogue.
 std::string followed_node(const std::string& quest_id);
 std::string emit_followed_dialogue(const std::string& modid, const Quest& quest);
+std::string bedside_node(const std::string& quest_id);
+std::string emit_bedside_dialogue(const std::string& modid, const Quest& quest);
 // A duel's taunt, the same shape (npcdb.hpp duel_taunt): the man's word as Henry lands,
 // forced on him by the graph off the spring token, its ExitScript handing the Lua the
 // moment to make the men and loose the brawl (DuelTaunted). Spoken through the duel's own
