@@ -1,0 +1,1216 @@
+{
+  "quest_id": "9915deba67a8",
+  "name": "Look Before You Leap",
+  "kind": "travel",
+  "story_id": "feuding-miners",
+  "story_title": "Look Before You Leap",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_124",
+  "giver_name": "Paul",
+  "target_soul": "kkut_additive_man_123",
+  "target_name": "Walter",
+  "report_md": "feuding-miners/9915deba67a8-look-before-you-leap.md",
+  "scorecard": {
+    "quest_id": "9915deba67a8",
+    "overall_score": 37.2,
+    "raw_score": 53.7,
+    "mechanical_subscore": 14.8,
+    "sense_epistemic_subscore": 14.3,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 6.3,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 3,
+      "fun_and_engagement": 2
+    },
+    "axis_rationales": {
+      "narrative_sense": "The quest ends abruptly while giving the player verbal instructions to go confront someone else on the other side of town, offering a quest loop that the mechanics immediately drop, creating a broken player flow.",
+      "epistemic_hygiene": "The `giver_lied` branch contradicts itself between dialogue and journal, claiming Henry told him he was rallying his men vs. glaring at the door.",
+      "voice_fluency": "Paul's dialogue is functional, but the transition from 'Walter is just sitting there' to 'Tuma must be behind this! Go find Tuma!' is whiplash-inducing.",
+      "period_bible_fit": "Contains a 'boarding house' anachronism, the 'Tuma' name slip for a German master, and fails to use landmark directions cleanly without breaking the flow.",
+      "fun_and_engagement": "The spy-from-afar mechanic completely skips the 'digging into their complaints' that made the source story interesting, and the hand-in leaves the player confused and empty-handed."
+    },
+    "executive_summary": "Look Before You Leap fails mechanically at its conclusion by attempting to seamlessly launch a new, untracked objective within the same quest's completion nodes. It also suffers from a missing physical reward and a structural mismatch with its source story, as the 'travel' quest type prevents Henry from actually speaking to the target to uncover the plot.",
+    "player_experience": "The player is asked to spy on a miner from afar. They do so, report back, and the quest abruptly marks itself as completed despite the NPC verbally handing out a new task to track down a foreman in town. The missing inventory reward and the confusing leap of logic regarding the foreman's plot result in an unsatisfying and broken wrap-up.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "BROKEN",
+        "note": "Ends the quest while handing out an orphaned verbal objective to go confront Tuma, leaving the player with no tracker."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "BROKEN",
+        "note": "Same orphaned continuation issue as canonical_full."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Contradiction between spoken lie and journal log."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "MINOR_ISSUES",
+        "note": "Awkwardly withholding info from the person Henry just agreed to scout for, purely to service the edge-case quiet path."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Cleanly abandons."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.log_completed_lied",
+        "line_ref": "npc_quest_lines.log_completed_lied",
+        "current_text": "",
+        "problem": "The `giver_lied` branch journal specifies that 'I told Paul that Walter was indeed rallying his men,' which directly contradicts Henry's spoken lie that 'He hasn't gathered his men, but...'",
+        "proposed_fix": "I told Paul that Walter was glaring at the door and looked ready to start a brawl. He was glad for the warning and gave me the silver ore, but I doubt Walter actually knows anything about it.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "'Boarding house' is a 19th-century term. In 1403 Bohemia, it would be an inn, lodging house, or bathhouse.",
+        "proposed_fix": "Good lad. The tavern is just a few steps from here, right past the lodging house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Empty walk-up `greet_offer` node leaves Paul staring mutely before the player interaction prompt (M01).",
+        "proposed_fix": "They think they can push us around. Ty vole, I'll show them.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — The walk-up `opener` is a generic system fallback (M02), squandering the chance to react to Paul's twitchy bio traits.",
+        "proposed_fix": "You look like you're expecting trouble. What's wrong?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Standard default `accept` string used instead of a custom Henry line for a travel quest (M03).",
+        "proposed_fix": "I'll take a walk down there and see what your old friend is up to.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer (P1.14)",
+        "current_text": "",
+        "problem": "Orphaned Continuation Objective. At the end of the quest, Paul offers a second task ('Find him in the town and ask. Bring me the truth'), and Henry agrees. However, because this is just the end of a single-step `travel` quest, the journal immediately logs `log_completed` and drops the player with zero tracker, marker, or active quest to find Tuma.",
+        "proposed_fix": "",
+        "human_options": [
+          "Move the Tuma confrontation into a separate, chained quest triggered after this one completes.",
+          "Change this quest to `multi_step` so the confrontation with Tuma is an actual tracked objective.",
+          "Remove the offer to find Tuma entirely and just have Paul vow to handle it himself."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "source_fidelity",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.kind",
+        "line_ref": "kind=travel",
+        "current_text": "",
+        "problem": "Missing Core Story Interaction. As a `travel` quest, Henry can only silently observe Walter rather than 'digging into their complaints' as the source story requires. This forces an unnatural leap of logic where Paul just guesses Tuma is setting them up. It also discards the bio backstory about the stolen messenger coin.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change `kind` to `ask` or `debate` so Henry can actually confront Walter to uncover the truth.",
+          "Rewrite Paul to use the Bio's Messenger dispute (Oswald taking the coin) as the hook for the tavern paranoia."
+        ]
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Just sitting there? Kurva, if Walter isn't planning a fight, it has to be Tuma Mason feeding us lies. I'll have it out with him. Here's your silver ore.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'a lump of ore with silver showing in it, the kind the men keep back for luck'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Missing Physical Reward (M04). Paul explicitly hands over 'your silver ore', but `reward_class` is blank and `reward_groschen` is 0, meaning nothing enters Henry's inventory.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Assign a visible ore or lucky stone GUID to `reward_class` and set `reward_kind` to `item`.",
+          "Rewrite Paul's dialogue to offer something off-screen (e.g., 'I owe you a pint' or simply 'You have my thanks')."
+        ]
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "9915deba67a8",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "npc_quest_text.thanks",
+        "current_text": "",
+        "problem": "Paul refers to the German master as 'Tuma Mason.' Tuma is a Czech translation of Thomas, undermining the core narrative premise of German/Czech ethnic tensions.",
+        "proposed_fix": "",
+        "human_options": [
+          "Replace 'Tuma Mason' with 'Master Hans' or 'Master Eichner' across the offer, thanks, and journal logs.",
+          "Refer to him simply as 'the German master' without giving a full name."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The source story hinges on Henry speaking with the miners, 'digging into their complaints,' and discovering the master's manipulation. By adapting this as a `kind=travel` quest where Henry only silently observes Walter from afar, the quest skips the debate entirely, forcing Paul to randomly guess the master's plot via an unearned leap of logic at hand-in.",
+    "historical_grounding_verdict": "MINOR_SLIP",
+    "historical_grounding_note": "The Kutná Hora mining context effectively incorporates the Ius regale montanorum linguistic fault lines between German foremen/shareholders and Czech hewers. However, naming the antagonizing German master 'Tuma' (a distinctly Czech form of Thomas) undermines the ethnic tension premise."
+  },
+  "source_dossier": {
+    "story_id": "feuding-miners",
+    "story_title": "Look Before You Leap",
+    "source_file": "stories.md",
+    "source_story_text": "Two groups of miners are at odds. They sometimes share a tavern, and there's the possibility of a brawl between them, which Henry can help avoid. After digging into their complaints, Henry can discover that the disagreements have been stoked by the man who runs their mines to keep them disorganized. The miners speak Czech and the boss German, so the player may gain some insights into ethnic tensions through the quest.",
+    "companion_story_text": "",
+    "requirements": [
+      "At least five miners in each circle.",
+      "There's a tavern they share already, or can be programmed to share."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "kutna-hora-mining-corporations",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining Corporations: German Těžaři/Kverci vs. Czech Havíři (Ius regale montanorum)",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora",
+        "summary": "Documents the historical linguistic and class fault line in 1400 Kutná Hora between German-speaking patrician mine-shareholders/foremen and Czech-speaking shift miners hired pit-by-pit.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-3718",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1401–1404 (#3718)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. část IV (1401-1404) (1898), p. 35 [Record #3718].",
+        "date_and_place": "1401 · Zderaz (Sderass)",
+        "summary": "1401 Prague consistory injunction ordering rival groups of townsmen/scholars to pass each other in the streets without brawling. (Archival summary: An agreement dictates that the scholars of St. Adalbert and Zderaz must walk the streets peacefully without harassing one another.)",
+        "original_excerpt": "Est eciam ibidem ex-\npressum, quod clerici de scolis s. Adalberti et Sderasiens.\ntranseant concordati pacifice se mutuo non impedientes",
+        "english_translation": "It is also there expressed, that the clerics of the schools of St. Adalbert and Sderaz shall pass by in peaceful agreement, not mutually hindering each other",
+        "url": "https://www.rbmonline.cz/portal/book/448?lpage=35",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/448/49.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "That sly old dog Walter is plotting an ambush at the tavern. If I show my face there, the brawl starts early. Take a quiet look for me and bring back word, and I'll give you a lump of lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think he's planning an ambush?",
+          "ui_prompt": "Why do you think he's planning an ambush?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "The German master gives his crew the best seams and tells them we're lazy. Walter hates my guts and wants to finish this before payday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. The tavern is just a few steps from here, right past the boarding house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Check on Walter at the tavern",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks a rival miner named Walter is planning an ambush at the tavern. I'm to go take a look at what he's doing and report back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Walter (pensive).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Walter sitting alone at the tavern, rubbing his joints. He looked pensive and was not gathering any men for an ambush.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Sakra, what's taking so long? Have you taken a quiet look at Walter down at the tavern yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Walter is just sitting alone at the tavern, rubbing his joints and staring into his ale.",
+          "ui_prompt": "Walter is just sitting alone at the tavern, rubbing his joints and staring into his ale.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Just sitting there? Kurva, if Walter isn't planning a fight, it has to be Tuma Mason feeding us lies. I'll have it out with him. Here's your silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul that Walter was just drinking his ale. He gave me the ore he promised, but now he thinks Tuma the master is behind the trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "That sly old dog Walter is plotting an ambush at the tavern. If I show my face there, the brawl starts early. Take a quiet look for me and bring back word, and I'll give you a lump of lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. The tavern is just a few steps from here, right past the boarding house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Check on Walter at the tavern",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks a rival miner named Walter is planning an ambush at the tavern. I'm to go take a look at what he's doing and report back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Walter (pensive).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Walter sitting alone at the tavern, rubbing his joints. He looked pensive and was not gathering any men for an ambush.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Sakra, what's taking so long? Have you taken a quiet look at Walter down at the tavern yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Walter is just sitting alone at the tavern, rubbing his joints and staring into his ale.",
+          "ui_prompt": "Walter is just sitting alone at the tavern, rubbing his joints and staring into his ale.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Just sitting there? Kurva, if Walter isn't planning a fight, it has to be Tuma Mason feeding us lies. I'll have it out with him. Here's your silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul that Walter was just drinking his ale. He gave me the ore he promised, but now he thinks Tuma the master is behind the trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "That sly old dog Walter is plotting an ambush at the tavern. If I show my face there, the brawl starts early. Take a quiet look for me and bring back word, and I'll give you a lump of lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think he's planning an ambush?",
+          "ui_prompt": "Why do you think he's planning an ambush?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "The German master gives his crew the best seams and tells them we're lazy. Walter hates my guts and wants to finish this before payday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. The tavern is just a few steps from here, right past the boarding house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Check on Walter at the tavern",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks a rival miner named Walter is planning an ambush at the tavern. I'm to go take a look at what he's doing and report back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Sakra, what's taking so long? Have you taken a quiet look at Walter down at the tavern yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He hasn't gathered his men, but he is glaring at the door and looks ready to start a brawl.",
+          "ui_prompt": "He hasn't gathered his men, but he is glaring at the door and looks ready to start a brawl.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I bloody knew it! Thanks for the warning, lad. Here's your silver ore. We'll be ready, and if Tuma Mason has a hand in this, he'll answer too.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul that Walter was indeed rallying his men and cursing his name. He was glad for the warning and gave me the silver ore, but I doubt Walter knows anything about the brawl that's coming his way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "That sly old dog Walter is plotting an ambush at the tavern. If I show my face there, the brawl starts early. Take a quiet look for me and bring back word, and I'll give you a lump of lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think he's planning an ambush?",
+          "ui_prompt": "Why do you think he's planning an ambush?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "The German master gives his crew the best seams and tells them we're lazy. Walter hates my guts and wants to finish this before payday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. The tavern is just a few steps from here, right past the boarding house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Check on Walter at the tavern",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks a rival miner named Walter is planning an ambush at the tavern. I'm to go take a look at what he's doing and report back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Walter (pensive).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Walter sitting alone at the tavern, rubbing his joints. He looked pensive and was not gathering any men for an ambush.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Sakra, what's taking so long? Have you taken a quiet look at Walter down at the tavern yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I went and looked, but what I saw is my own business.",
+          "ui_prompt": "I went and looked, but what I saw is my own business.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "What do you mean, you won't say? You think this is a game? Go to hell, then! You're not getting my lucky ore for a closed mouth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went and looked at Walter, but I decided it was best not to tell Paul anything. He didn't take kindly to that and refused to hand over his lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "That sly old dog Walter is plotting an ambush at the tavern. If I show my face there, the brawl starts early. Take a quiet look for me and bring back word, and I'll give you a lump of lucky silver ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think he's planning an ambush?",
+          "ui_prompt": "Why do you think he's planning an ambush?",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "The German master gives his crew the best seams and tells them we're lazy. Walter hates my guts and wants to finish this before payday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. The tavern is just a few steps from here, right past the boarding house on the corner. You'll find him sitting outside on a bench. Just keep your distance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Check on Walter at the tavern",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks a rival miner named Walter is planning an ambush at the tavern. I'm to go take a look at what he's doing and report back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Sakra, what's taking so long? Have you taken a quiet look at Walter down at the tavern yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_9915deba67a8_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9915deba67a8_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

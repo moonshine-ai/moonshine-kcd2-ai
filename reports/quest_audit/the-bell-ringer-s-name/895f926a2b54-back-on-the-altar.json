@@ -1,0 +1,1786 @@
+{
+  "quest_id": "895f926a2b54",
+  "name": "Back on the Altar",
+  "kind": "deliver",
+  "story_id": "the-bell-ringer-s-name",
+  "story_title": "In the Stocks",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_52",
+  "giver_name": "Benesh",
+  "target_soul": "kkut_additive_man_135",
+  "target_name": "Father Adam",
+  "report_md": "the-bell-ringer-s-name/895f926a2b54-back-on-the-altar.md",
+  "scorecard": {
+    "quest_id": "895f926a2b54",
+    "overall_score": 69.5,
+    "raw_score": 75.0,
+    "mechanical_subscore": 16.2,
+    "sense_epistemic_subscore": 18.6,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Suffers from a major branch bleed/contradiction on the `cover` path where the priest vows to ban Benesh from the tower, yet Benesh celebrates that the priest knows nothing of him.",
+      "epistemic_hygiene": "Conversational stitching with the predecessor scene is stiff; the previous scene ended with the exact same offer instructions that this scene repeats as its `opener`/`offer`, treating the player as if they have amnesia.",
+      "voice_fluency": "Superb character voices. Father Adam's shock and guilt, and Benesh's desperate, pragmatic instructions sound completely natural and class-accurate.",
+      "period_bible_fit": "Flawless integration of 1403 Bohemian texture. Church politics, the stocks, offertory keys, and landmark directions are woven seamlessly into the dialogue.",
+      "fun_and_engagement": "A strong, dialogue-driven bridging quest that organically sets up the climax at the bailiff's office while giving the player meaningful agency in how to handle the priest."
+    },
+    "executive_summary": "A highly authentic, period-accurate bridging quest in the 'In the Stocks' chain that delivers excellent character voices and a compelling moral choice. However, the scene requires human attention to fix a glaring logic contradiction on the 'cover' branch and awkward conversational stitching if played immediately after its predecessor.",
+    "player_experience": "The player enjoys a tense, well-written continuation of the bell-ringer's story, facing a satisfying dilemma over whether to expose the sacristan to the priest. The dialogue is grounded and the period texture is rich. However, players who choose to invent a bandit story but still name Benesh to the priest will be baffled when Benesh celebrates that his name was kept completely secret. Players will also notice jarring dialogue repetition at the very start of the quest if chaining directly from the previous one.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Structurally clever hand-off to the next quest in the chain upon telling the priest the truth."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Functions correctly."
+      },
+      {
+        "path_id": "deliver_cover",
+        "status": "BROKEN",
+        "note": "Henry explicitly names Benesh to Father Adam, but Benesh's hand-in dialogue blindly assumes his name was kept out of it."
+      },
+      {
+        "path_id": "deliver_evade",
+        "status": "PASS",
+        "note": "Evading the priest's questions resolves cleanly."
+      },
+      {
+        "path_id": "giver_kept",
+        "status": "PASS",
+        "note": "The rogue branch is handled well."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "895f926a2b54",
+        "field": "npc_quest_lines.log_completed_fibbed",
+        "line_ref": "M02",
+        "current_text": "I told Father Adam a tale about how I came by the chalice. He didn't believe a word of it, reminded me that lying to a priest is a grave sin, and took the cup. It's back on the altar, but he'll remember my face. Benesh says he owes me and will answer whatever I ask him.",
+        "problem": "Journal entry is long (57 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is too long (57 words) and exceeds the micro-quest target size.",
+        "proposed_fix": "I returned the chalice to Father Adam with a tale about how I found it. He didn't believe me, but he accepted it anyway.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "895f926a2b54",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P3.18 / P3.23",
+        "current_text": "",
+        "problem": "On the `cover` branch, Henry explicitly tells Father Adam that Benesh recognised the cup (P3.18), prompting the priest to vow Benesh will never set foot in the tower again. Yet at hand-in (P3.23), Benesh celebrates: 'It's back on the altar and the priest knows nothing of me. Good.'",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a conditional `thanks_named` node for when Henry names Benesh, where Benesh is furious that Henry ruined his chance at returning to the church.",
+          "Rewrite `tell_named` and `tell_named_reply` so Henry names a generic townsman instead of Benesh, preserving the current `thanks` node logic."
+        ]
+      },
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "major",
+        "category": "reachability",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "895f926a2b54",
+        "field": "quest_lint:emitted",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "`quest_lint.py` [emitted]: holder ExitScript names quest 506fd2dfa88c",
+        "proposed_fix": "",
+        "human_options": [
+          "If intentional cross-quest chaining (e.g. `find_holder_lead_next`), whitelist `next_quest` in `quest_lint.py`.",
+          "Otherwise fix the emitted Skald XML / Lua mismatch."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "895f926a2b54",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01-P1.03",
+        "current_text": "",
+        "problem": "Conversational stitching overlap. The predecessor quest ended with Benesh saying 'One thing more... Carry the cup back...'. This scene starts with Benesh repeating the exact same `offer` text if Henry asks the `opener`, breaking conversational flow.",
+        "proposed_fix": "",
+        "human_options": [
+          "Remove the offer dialogue from the end of the predecessor scene and let this scene handle the transition entirely.",
+          "Change this scene's `opener` and `offer` to acknowledge the immediate hand-off (e.g., Henry: 'I'm ready to take it to the priest now.')."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "895f926a2b54",
+        "field": "npc_quest_lines.ExitScript",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Pre-detected lint: holder ExitScript names quest 506fd2dfa88c instead of the expected target hook.",
+        "proposed_fix": "",
+        "human_options": [
+          "Update the ExitScript to point to the correct subsequent quest ID in the chain."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Expanding the visitation record into a multi-part chain where the stolen chalice must be returned discreetly preserves the emotional core and human stakes of the bell-ringer seeking to clear his name while fearing retaliation.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Perfectly reflects the 1379-1382 Visitation record (#233) regarding a bell-ringer wrongfully imprisoned for missing church ornaments while the sacristan evaded all scrutiny."
+  },
+  "source_dossier": {
+    "story_id": "the-bell-ringer-s-name",
+    "story_title": "In the Stocks",
+    "source_file": "generated-stories.md",
+    "source_story_text": "The silver cup and cross went from a Kuttenberg church at Easter, and the bell-ringer was put in the stocks a day for it and let go for want of proof; nobody has spoken to him since and the priest has stopped paying him. He knows who did it, he says: the sacristan, who has kept the church's keys and the offertory box for eleven years and worn a new coat every winter. He wants his name back more than his wages. The sacristan, a smooth man, denies it and points out that a bell-ringer would say that. The cup and cross are in the sacristan's chest at home. Henry can steal them and hand them to the priest as found (the bell-ringer is cleared and the sacristan knows who did it), hand them to the priest with the sacristan's name (the sacristan hangs, probably), or take them to the sacristan and name a price for his silence.",
+    "companion_story_text": "",
+    "requirements": [
+      "A church in Kuttenberg with a named priest, a sacristan or verger, and a bell-ringer or other low servant in its circle."
+    ],
+    "drawn_from": "the bell-ringer blamed and imprisoned for stolen church ornaments while the sacristan Duchco collected the bell-ringer's income for years without accounting for it (#233); a former parson who alienated a pearl amice and a monstrance and came to the archdeacon's house to deny it (#346).",
+    "feasibility_note": "a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself.",
+    "intentional_adaptations": [
+      "Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.",
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself."
+    ],
+    "landing_page_file": "in-the-stocks.html",
+    "citations": [
+      {
+        "citation_id": "hap-233",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#233)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 54 [Record #233].",
+        "date_and_place": "1379 · Praha (ecclesia sancti Egidii)",
+        "summary": "Procopius Wasserman reports that after church ornaments were stolen, the bell-ringer was blamed and imprisoned, while the sacristan Duchco collected the bell-ringer's income for years without accounting for it.",
+        "original_excerpt": "Item dicit, quod clenodia et que- dam ornamentabb) quamplura, que non enumerat, erant a dicta ecclesia per furtum ablata, videlicet monstrancie, homiralia, calices et alia, de quibus anima campanatoris inculpabatur et incarceratus fuitcc), pro quibus domi- nus Duchco sacristanus pluribus annis fructus dicte campanarie percepit et de eisdem nondum reddidit racionem.",
+        "english_translation": "Also he says, that jewels and very many certain ornaments, which he does not enumerate, were taken from the said church by theft, namely monstrances, corporals, chalices and others, for which the soul of the bell-ringer was blamed and he was imprisoned, for which the lord Duchco the sacristan for many years collected the fruits of the said bell-ringer's office and has not yet returned an account of them.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=54",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/56.jpg"
+      },
+      {
+        "citation_id": "hap-346",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#346)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 98 [Record #346].",
+        "date_and_place": "1380 · Praha (Ecclesia sancti Benedicti)",
+        "summary": "The parson Michael deposes that his predecessor, brother Nicolaus, alienated two amices from the church, one often pledged for 5 shock and one with pearls. Another deponent, Peregrinus, heard the same about one amice, and says Nicolaus also took or lost a monstrance.",
+        "original_excerpt": "erat unum humerale, quod sepius obligabatur in V sexagenis, aliena- tum est ab ecclesia per precessorem suum fratrem Nicolaum, nunc plebanum et commendatorem in Broda Teotonicali, qui eciam unum aliud humerale alienavit de margaritis, prout retulit sibi frater Lucas",
+        "english_translation": "there was an amice, which was often pledged for 5 shock, alienated from the church by his predecessor brother Nicolaus, now parson and commendator in German Brod, who also alienated another amice with pearls, as brother Lucas reported to him",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=98",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/100.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you return it yourself?",
+          "ui_prompt": "Why can't you return it yourself?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Me, walk up to the presbytery with the stolen chalice under my arm? Father Adam would clap me back in the stocks before I got two words out, and Paul's friends would swear they caught me with it. It has to come from a stranger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why shouldn't I tell him it came from Paul's chest?",
+          "ui_prompt": "Why shouldn't I tell him it came from Paul's chest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Paul swore he'd see me hang if the priest heard about his chest, and his friends drink with the bailiff's men. Until someone stops him, naming Paul gets me killed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You want me to lie to a priest?",
+          "ui_prompt": "You want me to lie to a priest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3",
+          "provenance": "npc_quest_lines.more_3",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Not lie, just don't say. Tell him a bandit dropped it or you found it by the road. He'll be too glad to have the cup back to ask twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3_reply",
+          "provenance": "npc_quest_lines.more_3_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father, I have something that belongs to your church. The silver chalice.",
+          "ui_prompt": "Father, I have something that belongs to your church. The silver chalice.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "The chalice! Mother of God, it is, it's the parish cup. Where? How did you come by this?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh.",
+          "ui_prompt": "Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_truth",
+          "provenance": "npc_quest_lines.tell_truth",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Paul? Paul Schmidt, who keeps the keys to the offertory? ... And I put Benesh in the stocks for it. God forgive me. The bailiff's men will hear of this today, and Paul will answer for it. No, wait. Don't go yet. There is something I must ask of you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_truth_reply",
+          "provenance": "npc_quest_lines.tell_truth_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the silver chalice to Father Adam. Benesh will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put the chalice back in Father Adam's hands and told him the whole of it: Benesh's errand and Paul Schmidt's chest. The priest went white, asked God's forgiveness for the stocks, and kept me a moment longer: there was something he would ask of me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "more_3"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "holder",
+          "hand"
+        ],
+        [
+          "holder",
+          "next_accept"
+        ],
+        [
+          "holder",
+          "truth"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father, I have something that belongs to your church. The silver chalice.",
+          "ui_prompt": "Father, I have something that belongs to your church. The silver chalice.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "The chalice! Mother of God, it is, it's the parish cup. Where? How did you come by this?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh.",
+          "ui_prompt": "Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_truth",
+          "provenance": "npc_quest_lines.tell_truth",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Paul? Paul Schmidt, who keeps the keys to the offertory? ... And I put Benesh in the stocks for it. God forgive me. The bailiff's men will hear of this today, and Paul will answer for it. No, wait. Don't go yet. There is something I must ask of you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_truth_reply",
+          "provenance": "npc_quest_lines.tell_truth_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the silver chalice to Father Adam. Benesh will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put the chalice back in Father Adam's hands and told him the whole of it: Benesh's errand and Paul Schmidt's chest. The priest went white, asked God's forgiveness for the stocks, and kept me a moment longer: there was something he would ask of me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "holder",
+          "hand"
+        ],
+        [
+          "holder",
+          "next_accept"
+        ],
+        [
+          "holder",
+          "truth"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "deliver_cover",
+      "title": "Interrogation Branch (`cover`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you return it yourself?",
+          "ui_prompt": "Why can't you return it yourself?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Me, walk up to the presbytery with the stolen chalice under my arm? Father Adam would clap me back in the stocks before I got two words out, and Paul's friends would swear they caught me with it. It has to come from a stranger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why shouldn't I tell him it came from Paul's chest?",
+          "ui_prompt": "Why shouldn't I tell him it came from Paul's chest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Paul swore he'd see me hang if the priest heard about his chest, and his friends drink with the bailiff's men. Until someone stops him, naming Paul gets me killed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You want me to lie to a priest?",
+          "ui_prompt": "You want me to lie to a priest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3",
+          "provenance": "npc_quest_lines.more_3",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Not lie, just don't say. Tell him a bandit dropped it or you found it by the road. He'll be too glad to have the cup back to ask twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3_reply",
+          "provenance": "npc_quest_lines.more_3_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father, I have something that belongs to your church. The silver chalice.",
+          "ui_prompt": "Father, I have something that belongs to your church. The silver chalice.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "The chalice! Mother of God, it is, it's the parish cup. Where? How did you come by this?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took it off a bandit on the road, with the rest of his belongings. I didn't know whose it was till I asked around.",
+          "ui_prompt": "I took it off a bandit on the road, with the rest of his belongings. I didn't know whose it was till I asked around.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_cover",
+          "provenance": "npc_quest_lines.tell_cover",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "cover"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "A bandit? Then God moved his hand, and I thank Him. But tell me, how did you know to bring it to this particular church?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_cover_reply",
+          "provenance": "npc_quest_lines.tell_cover_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "cover"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Benesh the bell-ringer recognised it. He told me where it belonged.",
+          "ui_prompt": "Benesh the bell-ringer recognised it. He told me where it belonged.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_named",
+          "provenance": "npc_quest_lines.tell_named",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "named"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Benesh? He knows this cup well, having had it long enough. I'll take it and thank you, but that thief won't set foot in my tower again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_named_reply",
+          "provenance": "npc_quest_lines.tell_named_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "named"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the silver chalice to Father Adam. Benesh will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Well? Is it on the altar? Did he take it without asking too many questions?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The chalice is back with Father Adam.",
+          "ui_prompt": "The chalice is back with Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.23]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "It's back on the altar and the priest knows nothing of me. Good. I owe you, so ask whatever you want about this town and I'll answer it straight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I returned the chalice to Father Adam and claimed I took it off a bandit. Benesh thanked me and promised to answer whatever I ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_completed_covered",
+          "provenance": "npc_quest_lines.log_completed_covered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "more_3"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "cover"
+        ],
+        [
+          "holder",
+          "hand"
+        ],
+        [
+          "holder",
+          "named"
+        ]
+      ],
+      "ending_how": "covered"
+    },
+    {
+      "path_id": "deliver_evade",
+      "title": "Interrogation Branch (`evade`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you return it yourself?",
+          "ui_prompt": "Why can't you return it yourself?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Me, walk up to the presbytery with the stolen chalice under my arm? Father Adam would clap me back in the stocks before I got two words out, and Paul's friends would swear they caught me with it. It has to come from a stranger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why shouldn't I tell him it came from Paul's chest?",
+          "ui_prompt": "Why shouldn't I tell him it came from Paul's chest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Paul swore he'd see me hang if the priest heard about his chest, and his friends drink with the bailiff's men. Until someone stops him, naming Paul gets me killed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You want me to lie to a priest?",
+          "ui_prompt": "You want me to lie to a priest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3",
+          "provenance": "npc_quest_lines.more_3",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Not lie, just don't say. Tell him a bandit dropped it or you found it by the road. He'll be too glad to have the cup back to ask twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3_reply",
+          "provenance": "npc_quest_lines.more_3_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father, I have something that belongs to your church. The silver chalice.",
+          "ui_prompt": "Father, I have something that belongs to your church. The silver chalice.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "The chalice! Mother of God, it is, it's the parish cup. Where? How did you come by this?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father, does it matter how? It's back. Be glad of it and ask me nothing more.",
+          "ui_prompt": "Father, does it matter how? It's back. Be glad of it and ask me nothing more.",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_evade",
+          "provenance": "npc_quest_lines.tell_evade",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "evade"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "... No. No, you're right. A priest should know when to stop asking and start thanking. Go with God, though I'll remember your face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_holder_tell_evade_yes",
+          "provenance": "npc_quest_lines.tell_evade_yes",
+          "dialog_file": "q_895f926a2b54_holder.xml",
+          "sequence_name": "evade"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the silver chalice to Father Adam. Benesh will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Well? Is it on the altar? Did he take it without asking too many questions?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The chalice is back with Father Adam.",
+          "ui_prompt": "The chalice is back with Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.21]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "It's back on the altar and the priest knows nothing of me. Good. I owe you, so ask whatever you want about this town and I'll answer it straight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I returned the chalice to Father Adam but refused to say where I found it. Benesh was glad it was over and promised to answer any questions I had.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_completed_evaded",
+          "provenance": "npc_quest_lines.log_completed_evaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "more_3"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "evade"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "evaded"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you return it yourself?",
+          "ui_prompt": "Why can't you return it yourself?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Me, walk up to the presbytery with the stolen chalice under my arm? Father Adam would clap me back in the stocks before I got two words out, and Paul's friends would swear they caught me with it. It has to come from a stranger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why shouldn't I tell him it came from Paul's chest?",
+          "ui_prompt": "Why shouldn't I tell him it came from Paul's chest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Paul swore he'd see me hang if the priest heard about his chest, and his friends drink with the bailiff's men. Until someone stops him, naming Paul gets me killed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You want me to lie to a priest?",
+          "ui_prompt": "You want me to lie to a priest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3",
+          "provenance": "npc_quest_lines.more_3",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Not lie, just don't say. Tell him a bandit dropped it or you found it by the road. He'll be too glad to have the cup back to ask twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3_reply",
+          "provenance": "npc_quest_lines.more_3_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Well? Is it on the altar? Did he take it without asking too many questions?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I haven't taken it to him. I'm keeping it.",
+          "ui_prompt": "I haven't taken it to him. I'm keeping it.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_keep",
+          "provenance": "npc_quest_lines.keep",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Keeping it? You'd steal from the church twice over and leave me to hang for it? Get out. Get out before I call the watch on you myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_kept_reply",
+          "provenance": "npc_quest_lines.kept_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Benesh I was keeping the silver chalice, and he cursed me for a thief and sent me packing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_completed_kept",
+          "provenance": "npc_quest_lines.log_completed_kept",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "keep"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "more_3"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "kept"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Have you thought better of it, lad? That chalice can't stay under my coat, and I daren't keep it under my roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did you want me to do with the chalice?",
+          "ui_prompt": "What did you want me to do with the chalice?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you return it yourself?",
+          "ui_prompt": "Why can't you return it yourself?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Me, walk up to the presbytery with the stolen chalice under my arm? Father Adam would clap me back in the stocks before I got two words out, and Paul's friends would swear they caught me with it. It has to come from a stranger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why shouldn't I tell him it came from Paul's chest?",
+          "ui_prompt": "Why shouldn't I tell him it came from Paul's chest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Paul swore he'd see me hang if the priest heard about his chest, and his friends drink with the bailiff's men. Until someone stops him, naming Paul gets me killed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You want me to lie to a priest?",
+          "ui_prompt": "You want me to lie to a priest?",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3",
+          "provenance": "npc_quest_lines.more_3",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Not lie, just don't say. Tell him a bandit dropped it or you found it by the road. He'll be too glad to have the cup back to ask twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_more_3_reply",
+          "provenance": "npc_quest_lines.more_3_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the silver chalice to Father Adam.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh asked me to return the silver chalice to Father Adam and invent a story about where I found it. The priest is usually pacing by his house behind the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh",
+          "text": "Well? Is it on the altar? Did he take it without asking too many questions?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_895f926a2b54_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Benesh I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_895f926a2b54_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "more_3"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

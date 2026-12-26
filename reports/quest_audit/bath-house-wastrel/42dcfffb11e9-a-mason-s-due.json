@@ -1,0 +1,1688 @@
+{
+  "quest_id": "42dcfffb11e9",
+  "name": "A Mason's Due",
+  "kind": "beat",
+  "story_id": "bath-house-wastrel",
+  "story_title": "Dirty Linen",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_51",
+  "giver_name": "Andreas Oswald",
+  "target_soul": "kkut_man_104",
+  "target_name": "Henslin Binder",
+  "report_md": "bath-house-wastrel/42dcfffb11e9-a-mason-s-due.md",
+  "scorecard": {
+    "quest_id": "42dcfffb11e9",
+    "overall_score": 71.5,
+    "raw_score": 83.5,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 23.9,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Stakes are clear, but the 'pay' branch logic is economically baffling (paying the boss to pay the worker), and the lack of a post-fight yield dialogue means the resolution of the combat path happens offscreen.",
+      "epistemic_hygiene": "Flawless. The minimal-exposition path works perfectly since Henry only speaks of facts established in the initial offer, with no knowledge bleed.",
+      "voice_fluency": "NPC voices are excellent ('stubborn old mule', 'That clumsy fool breaks more brooms than he uses!'). Some of Henry's journal logs are slightly dry and lack his typical wry shrug, but the dialogue flows naturally.",
+      "period_bible_fit": "Fits the 1403 Bohemia setting beautifully. The mundane reality of sweeping floors at the bathhouse, the drunken miners, and the wage theft all align with the grounded, earthy tone required.",
+      "fun_and_engagement": "Resolving a wage dispute for a desperate worker is a compelling, human-scale hook. The options to persuade, threaten, or pay are standard and provide good player agency."
+    },
+    "executive_summary": "This quest is a sympathetic, well-grounded adaptation of the 'Dirty Linen' source story. It correctly follows the writer brief by focusing on the wage dispute and omitting the messy 3-NPC fistfight, keeping the core tension of the worker's exploitation intact. The dialogue voice is strong, and the bathhouse setting is authentic to 1403 Kuttenberg. However, it suffers from a few mechanical mismatches: the 'pay' branch requires Henry to nonsensically subsidize the exploitative employer, the 'threaten' combat flow lacks a post-fight surrender dialogue (leaving the 'he agreed' journal log unearned if Henry just beats him up), and the promised mining boots are not actually granted to the player's inventory due to an empty reward class.",
+    "player_experience": "Players will enjoy the grounded, working-class stakes and the satisfying continuation of Andreas's story from the predecessor scene. The dialogue for Henslin and Andreas is characterful and authentic. However, players who fail the intimidation check and get into a fistfight will find the transition jarring when Henslin never explicitly surrenders but the quest acts as if he agreed. Furthermore, players will feel cheated when they are promised grandfather's iron-toed boots but receive nothing in their inventory at the end.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Smooth, logical, and well-voiced."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Clean epistemic execution; Henry doesn't leak facts he skipped."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "Missing a 'won_fight' surrender dialogue, making the jump from combat to 'he agreed' jarring."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Works well as a straightforward intimidation check."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "The narrative logic of Henry giving 20 groschen to the boss so the boss will pay the worker his back wages is confusing."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Andreas immediately accuses Henry of murder even if the target died of natural causes offscreen."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Works as intended."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.dead_reply",
+        "line_ref": "npc_quest_lines.dead_reply",
+        "current_text": "",
+        "problem": "Andreas immediately accuses Henry of murder ('I'm not giving you anything for murder!') even though Henslin could have died of natural causes or by someone else's hand offscreen.",
+        "proposed_fix": "Dead? Jesus Christ, lad, I only wanted my wages, not for him to turn up a corpse! Just keep away from me, I don't want any part of this.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.log_completed_persuaded",
+        "line_ref": "npc_quest_lines.log_completed_persuaded",
+        "current_text": "",
+        "problem": "The journal log for persuading Henslin is slightly clunky and literal.",
+        "proposed_fix": "I reminded Henslin that without Andreas around to throw out the drunks, the miners would smash his bathhouse to splinters. He saw sense and agreed to pay up.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.log_abandoned",
+        "line_ref": "npc_quest_lines.log_abandoned",
+        "current_text": "",
+        "problem": "The abandoned journal log is a bit stiff and lacks Henry's typical wry shrug.",
+        "proposed_fix": "I promised to help Andreas get his wages out of the bathhouse keeper, but I changed my mind. He'll have to settle his own disputes. What can you do.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, leaving the giver silent before the choice menu.",
+        "proposed_fix": "Ay, lad! You helped my Christina see sense, didn't you? Come here, I need to ask you a favour.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic opener does not hook into the giver's situation.",
+        "proposed_fix": "You look like you've got something on your mind.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "reward_class",
+        "current_text": "",
+        "problem": "Andreas promises and hands over 'iron-toed mining boots', but `reward_class` is empty, meaning the player receives no actual item in their inventory.",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a specific boot item GUID to `reward_class` (e.g., `mining_boots_heavy`).",
+          "Change the reward to `money` and have him pay groschen instead."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "npc_quest_lines.threaten_no",
+        "current_text": "",
+        "problem": "Failing the threaten check leads to a fight, but there is no `won_fight`/`yield` dialogue node. If Henry beats Henslin unconscious, Henslin never explicitly agrees to pay, yet Henry's journal claims he 'agreed to pay'.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `won_fight` dialog node where Henslin surrenders and verbally agrees to pay the wages.",
+          "Rewrite the `log_completed_threatened` and Henry's `report` to acknowledge that Henry had to beat the promise out of him."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "42dcfffb11e9",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "npc_quest_lines.pay",
+        "current_text": "",
+        "problem": "In the `pay` branch, Henry pays 20 groschen to Henslin so that Henslin will pay Andreas his back wages. It is economically nonsensical for Henry to subsidize the exploitative employer.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite the `pay` branch so Henry bribes Henslin to permanently raise Andreas's wage ('Here is some silver to cover the difference for the season').",
+          "Change the `pay` branch so Henry just lies to Andreas and gives him the 20 groschen directly."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest correctly follows the writer brief by cutting the 3-NPC fistfight from the source story and focusing entirely on the realistic wage dispute, preserving the core theme of the worker's exploitation and pride.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects the dynamic of Kutná Hora wage-miners (havíři) working shifts and visiting urban bathhouses that doubled as rowdy evening taverns."
+  },
+  "source_dossier": {
+    "story_id": "bath-house-wastrel",
+    "story_title": "Dirty Linen",
+    "source_file": "stories.md",
+    "source_story_text": "A miner's wife in Kuttenberg is concerned because after her husband finishes work he spends his evenings at a bath-house, coming home tired, in a bad mood, and once with a black eye. She fears he has found another, and is also angry because money for rent is tight and her husband's spending on drink and bath houses seems so wasteful. It's very out of character for him too, he's always been kind, sober, and faithful. As a respectable married woman, she can't visit the bath house, but Henry can. She asks Henry to find her husband there one evening and report back on who he's seeing.\n\nOn entering the bath house and asking around, Henry is directed to a man standing and sweeping. The husband explains that his mining wages have been cut by the mine owner, so to keep a roof over his family's head he has had to moonlight as a cleaner (and occasional bouncer) despite his already-long hours at the mine. He's too ashamed to tell his wife, and if his colleagues her about it they will mock him, so his pride means he'd rather she think he is dissolute than a poor provider. After the conversation Henry and the husband are attacked in a fist fight by a customer he threw out, along with two of his friends.\n\nIf Henry is knocked out, he's revived by the bath house staff. Afterwards the husband asks Henry to speak to the owner for him, as he's being underpaid since the boss knows he can't afford to let word slip out. Henry can then return to the wife with the news that her husband is faithful, and only his foolish pride caused him to conceal the truth. If he persuaded the boss to give the husband a raise, he can share that too. The wife will offer Henry mining boots that were passed down from her grandfather. They're too small for her husband, but their clever metal-toed construction means they reduce fall damage by 20%, as well as being high quality and charisma.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "kutna-hora-miners-bathhouses",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Wage-Miners (Havíři) & Bohemian Lazebníci (Bathhouse Guilds), c. 1400",
+        "bibliographic_citation": "J. Bílek, Kutnohorské dolování 9 (Czech Museum of Silver); Sociální studia: 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University).",
+        "date_and_place": "Late 14th c. · Kutná Hora",
+        "summary": "Wage miners (havíři) worked shift-by-shift without guild protection under German mine-shareholders (těžaři/kverci), while urban bathhouses (lázně) served simultaneously as respectable wash-houses, surgical/cupping parlours, and rowdy evening taverns.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-492",
+        "relation": "period_archival_parallel",
+        "short_title": "Visitation 1379–82 (#492)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 146 [Record #492].",
+        "date_and_place": "late 14th–early 15th c. · Hostomice (Hostomicz)",
+        "summary": "1379–82 Prague archidiaconal visitation record of a heated bathhouse confrontation nearly coming to blows. (Archival summary: The vicar of Jince and two other priests played dice with a bathhouse keeper in Hostomice. They ended up cursing at each other with the worst words and nearly got into a physical fight.)",
+        "original_excerpt": "in crastino Omnium sanctorum [2. XI.] dominus Gilko, vicarius in Jinecz et alii duo presbyteri in Hostomicz circa Martinum luserunt taxillos cum balneatore quodam et ibidem dicto teste presente increpuerunt se mutuo pessimis verbis volentes se percutere.",
+        "english_translation": "on the morrow of All Saints lord Gilko, vicar in Jinecz, and two other priests in Hostomicz around Martin played dice with a certain bath-keeper and there, with the said witness present, they rebuked each other with the worst words, wanting to strike each other.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=146",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/148.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he pay you short in the first place?",
+          "ui_prompt": "Why did he pay you short in the first place?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "The plain fact is he knew I was desperate. He saw I was hiding the work from my wife and the guild, and squeezed me for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "ui_prompt": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "That clumsy fool breaks more brooms than he uses! He gets a fair wage for the little he does, and I won't give him a penny more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "ui_prompt": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "Sakra. Fine, tell the whoreson he'll get his coin. I'm not dealing with the drunks myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin agreed to pay you what you're owed.",
+          "ui_prompt": "Henslin agreed to pay you what you're owed.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Lord above, I didn't think you'd actually manage it! He's a stubborn old mule. Here, take the boots, just like I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I reasoned with Henslin, pointing out that his tubs would be smashed by drunken miners if Andreas stopped coming, and he agreed to pay him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "ui_prompt": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "That clumsy fool breaks more brooms than he uses! He gets a fair wage for the little he does, and I won't give him a penny more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "ui_prompt": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "Sakra. Fine, tell the whoreson he'll get his coin. I'm not dealing with the drunks myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin agreed to pay you what you're owed.",
+          "ui_prompt": "Henslin agreed to pay you what you're owed.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Lord above, I didn't think you'd actually manage it! He's a stubborn old mule. Here, take the boots, just like I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I reasoned with Henslin, pointing out that his tubs would be smashed by drunken miners if Andreas stopped coming, and he agreed to pay him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he pay you short in the first place?",
+          "ui_prompt": "Why did he pay you short in the first place?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "The plain fact is he knew I was desperate. He saw I was hiding the work from my wife and the guild, and squeezed me for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "ui_prompt": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "That clumsy fool breaks more brooms than he uses! He gets a fair wage for the little he does, and I won't give him a penny more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "ui_prompt": "If Andreas quits, who will throw out the drunken miners? They'll smash your tubs to splinters and cost you twice as much.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "My boys are useless, but I was a marksman! I can handle a few drunks without that weeping mason.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You'll pay him what you owe, or I'll drag you out into the street and show you what a real beating feels like.",
+          "ui_prompt": "You'll pay him what you owe, or I'll drag you out into the street and show you what a real beating feels like.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "You think you can threaten me in my own bathhouse? Try it, you vagrant, I've faced worse!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin agreed to pay you what you're owed.",
+          "ui_prompt": "Henslin agreed to pay you what you're owed.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Lord above, I didn't think you'd actually manage it! He's a stubborn old mule. Here, take the boots, just like I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Henslin and he agreed to pay Andreas the back wages he was owed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he pay you short in the first place?",
+          "ui_prompt": "Why did he pay you short in the first place?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "The plain fact is he knew I was desperate. He saw I was hiding the work from my wife and the guild, and squeezed me for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "ui_prompt": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "That clumsy fool breaks more brooms than he uses! He gets a fair wage for the little he does, and I won't give him a penny more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You'll pay him what you owe, or I'll drag you out into the street and show you what a real beating feels like.",
+          "ui_prompt": "You'll pay him what you owe, or I'll drag you out into the street and show you what a real beating feels like.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "Alright, alright, there's no need for that! Tell him he'll get his coin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin agreed to pay you what you're owed.",
+          "ui_prompt": "Henslin agreed to pay you what you're owed.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Lord above, I didn't think you'd actually manage it! He's a stubborn old mule. Here, take the boots, just like I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Henslin and he agreed to pay Andreas the back wages he was owed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he pay you short in the first place?",
+          "ui_prompt": "Why did he pay you short in the first place?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "The plain fact is he knew I was desperate. He saw I was hiding the work from my wife and the guild, and squeezed me for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "ui_prompt": "Andreas Oswald sent me. He says you've been shorting his wages for sweeping, and he wants his rightful pay.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "That clumsy fool breaks more brooms than he uses! He gets a fair wage for the little he does, and I won't give him a penny more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's some silver. Give it to Andreas and tell him it's his back wages.",
+          "ui_prompt": "Here's some silver. Give it to Andreas and tell him it's his back wages.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henslin Binder",
+          "text": "You're paying his wages? Ha! You're a bigger fool than he is, but I'll take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_42dcfffb11e9_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin agreed to pay you what you're owed.",
+          "ui_prompt": "Henslin agreed to pay you what you're owed.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Lord above, I didn't think you'd actually manage it! He's a stubborn old mule. Here, take the boots, just like I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I gave Henslin some groschen of my own to cover the difference. I returned to Andreas with the news, and he gave me a pair of heavy mining boots.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Henslin Binder dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Henslin Binder died before I could speak to him about the mason's wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Henslin Binder is dead.",
+          "ui_prompt": "Henslin Binder is dead.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Dead? Jesus Christ, lad, I just wanted my wages, not a corpse! Keep away from me, I'm not giving you anything for murder!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Henslin Binder is dead, so Andreas won't be seeing any of his back wages now. I had to go back and break the news.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "That skinflint Henslin at the Hradecka bathhouse owes me for sweeping his floors. He paid me a pittance because I kept the work secret. Go make him pay what's owed. I'll give you my wife's grandfather's iron-toed mining boots for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he pay you short in the first place?",
+          "ui_prompt": "Why did he pay you short in the first place?",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "The plain fact is he knew I was desperate. He saw I was hiding the work from my wife and the guild, and squeezed me for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "I reckon that's a weight off my mind. You'll find his bathhouse on the edge of town, right by the Hradecka smithy. Just walk a fair stretch to the east from this tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Henslin to pay the back wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Andreas Oswald asked me to pay a visit to Henslin Binder at his bathhouse in Hradecka. Henslin has been paying the mason a pittance for his evening work, and Andreas wants his rightful wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas Oswald",
+          "text": "God's nails, tell me you've settled my score with Henslin Binder at the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_42dcfffb11e9_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Andreas Oswald I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42dcfffb11e9_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

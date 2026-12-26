@@ -89,9 +89,13 @@ namespace MoonshineQuestTest {
         [DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow();
         [DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);
         [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+        [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+        [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr hWnd);
         [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
         [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
+
+        private static IntPtr _cachedGameHwnd = IntPtr.Zero;
 
         [StructLayout(LayoutKind.Sequential)]
         public struct KEYBDINPUT {
@@ -166,12 +170,20 @@ namespace MoonshineQuestTest {
         }
 
         public static void EnsureGameForeground() {
+            IntPtr fg = GetForegroundWindow();
+            if (_cachedGameHwnd != IntPtr.Zero && fg == _cachedGameHwnd && IsWindow(_cachedGameHwnd)) {
+                return;
+            }
             foreach (Process p in Process.GetProcessesByName("KingdomCome")) {
                 if (p.MainWindowHandle != IntPtr.Zero) {
-                    if (GetForegroundWindow() != p.MainWindowHandle) {
-                        ShowWindow(p.MainWindowHandle, 9);
+                    _cachedGameHwnd = p.MainWindowHandle;
+                    if (fg != p.MainWindowHandle) {
+                        // Never call ShowWindow(SW_RESTORE=9) unless minimized -- SW_RESTORE on a fullscreen borderless window pauses FMOD audio!
+                        if (IsIconic(p.MainWindowHandle)) {
+                            ShowWindow(p.MainWindowHandle, 9);
+                        }
                         SetForegroundWindow(p.MainWindowHandle);
-                        Thread.Sleep(100);
+                        Thread.Sleep(60);
                     }
                     break;
                 }
@@ -702,6 +714,13 @@ namespace MoonshineQuestTest {
             return GroupMenuOptions(raw, bmp.Width * 0.98);
         }
 
+        private static ImageCodecInfo GetJpegCodec() {
+            foreach (var c in ImageCodecInfo.GetImageEncoders()) {
+                if (c.FormatID == ImageFormat.Jpeg.Guid) return c;
+            }
+            return null;
+        }
+
         private void StartVideoCapture() {
             _videoAudioStartSample = _audio.CurrentSampleIndex;
             _burstDir = Path.Combine(_outDir, "video_frames");
@@ -710,33 +729,42 @@ namespace MoonshineQuestTest {
             if (File.Exists(tsPath)) File.Delete(tsPath);
             _burstVideoActive = true;
             _burstThread = new Thread(() => {
-                var sw = Stopwatch.StartNew();
-                int idx = 0;
-                while (_burstVideoActive) {
-                    long due = idx * 200L; // 5 fps lightweight fallback alongside ShadowPlay
-                    if (sw.ElapsedMilliseconds < due) {
-                        Thread.Sleep((int)Math.Min(50, due - sw.ElapsedMilliseconds));
-                        continue;
-                    }
-                    try {
-                        Rectangle b = SystemInformation.VirtualScreen;
-                        int tw = Math.Max(640, b.Width / 2);
-                        int th = Math.Max(360, b.Height / 2);
-                        using (var full = CaptureDesktop())
-                        using (var half = new Bitmap(tw, th, PixelFormat.Format24bppRgb))
-                        using (var g = Graphics.FromImage(half)) {
-                            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.Bilinear;
-                            g.DrawImage(full, 0, 0, tw, th);
-                            string jpg = Path.Combine(_burstDir, string.Format("f_{0:D5}.jpg", idx));
-                            half.Save(jpg, ImageFormat.Jpeg);
+                Rectangle b = SystemInformation.VirtualScreen;
+                int tw = 1280;
+                int th = Math.Max(360, ((int)Math.Round(1280.0 * b.Height / Math.Max(1, b.Width)) / 2) * 2);
+                ImageCodecInfo jpgCodec = GetJpegCodec();
+                var encParams = new EncoderParameters(1);
+                encParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 88L);
+
+                using (var full = new Bitmap(b.Width, b.Height, PixelFormat.Format24bppRgb))
+                using (var gFull = Graphics.FromImage(full))
+                using (var half = new Bitmap(tw, th, PixelFormat.Format24bppRgb))
+                using (var gHalf = Graphics.FromImage(half)) {
+                    gHalf.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.Bilinear;
+                    var sw = Stopwatch.StartNew();
+                    int idx = 0;
+                    while (_burstVideoActive) {
+                        long due = idx * 100L; // 10 fps direct DWM tone-mapped SDR capture (zero HDR10 PQ wash-out!)
+                        long nowMs = sw.ElapsedMilliseconds;
+                        if (nowMs < due) {
+                            Thread.Sleep((int)Math.Min(35, due - nowMs));
+                            continue;
                         }
-                        File.AppendAllText(tsPath, string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\n", idx, sw.ElapsedMilliseconds), Utf8NoBom);
-                        idx++;
-                    } catch { Thread.Sleep(100); }
+                        try {
+                            long capMs = sw.ElapsedMilliseconds;
+                            gFull.CopyFromScreen(b.Left, b.Top, 0, 0, b.Size);
+                            gHalf.DrawImage(full, 0, 0, tw, th);
+                            string jpg = Path.Combine(_burstDir, string.Format("f_{0:D5}.jpg", idx));
+                            if (jpgCodec != null) half.Save(jpg, jpgCodec, encParams);
+                            else half.Save(jpg, ImageFormat.Jpeg);
+                            File.AppendAllText(tsPath, string.Format(CultureInfo.InvariantCulture, "{0}\t{1}\n", idx, capMs), Utf8NoBom);
+                            idx++;
+                        } catch { Thread.Sleep(100); }
+                    }
                 }
             }) { IsBackground = true };
             _burstThread.Start();
-            Log("Video capture started (ShadowPlay + 5fps fallback frames + full WASAPI audio)");
+            Log("Video capture started (10fps 1280p DWM SDR frames + uninterrupted WASAPI audio)");
         }
 
         private void StopVideoCapture() {
@@ -903,13 +931,19 @@ namespace MoonshineQuestTest {
                     for (int i = 0; i < activeOptions.Count; i++) {
                         if (activeOptions[i].IsGoldHighlighted) { goldIdx = i; break; }
                     }
-                    if (goldIdx == bestIdx) break;
-                    if (goldIdx < 0) break;
+                    if (goldIdx == bestIdx || goldIdx < 0) break;
                     Tap(goldIdx < bestIdx ? "down" : "up", 65);
                     Thread.Sleep(260);
                     using (var bmpNav = CaptureDesktop()) {
                         var navOpts = DetectMenuOnBitmap(bmpNav);
-                        if (navOpts.Count == activeOptions.Count) activeOptions = navOpts;
+                        if (navOpts.Count > 0) {
+                            activeOptions = navOpts;
+                            double navBest = -1.0;
+                            for (int i = 0; i < activeOptions.Count; i++) {
+                                double sc = WordOverlapScore(wantPrompt, activeOptions[i].Text);
+                                if (sc > navBest) { navBest = sc; bestIdx = i; }
+                            }
+                        }
                     }
                 }
 
@@ -969,6 +1003,7 @@ namespace MoonshineQuestTest {
             long logPos = 0;
             var closedDialogSteps = new HashSet<int>();
             DateTime gameGoneSince = DateTime.MinValue;
+            DateTime lastHousekeep = DateTime.Now;
             int activeAsideStep = -1;
             int asideSampleStart = 0;
             var asideSubs = new List<string>();
@@ -977,6 +1012,12 @@ namespace MoonshineQuestTest {
                 if (File.Exists(Path.Combine(_outDir, "stop"))) {
                     Log("Stop marker found; shutting down.");
                     break;
+                }
+                if ((DateTime.Now - lastHousekeep).TotalSeconds >= 15.0) {
+                    lastHousekeep = DateTime.Now;
+                    foreach (Process lc in Process.GetProcessesByName("LiveCaptions")) {
+                        try { lc.Kill(); } catch { }
+                    }
                 }
                 if (Process.GetProcessesByName("KingdomCome").Length > 0) {
                     gameGoneSince = DateTime.MinValue;
@@ -1091,7 +1132,7 @@ namespace MoonshineQuestTest {
                         _mapStepIdx = int.Parse(p[1], ic);
                         _mapDestX = double.Parse(p[2], ic);
                         _mapDestY = double.Parse(p[3], ic);
-                        _mapDeadline = DateTime.Now.AddSeconds(45);
+                        _mapDeadline = DateTime.Now.AddSeconds(28);
                         _mapSpiralIdx = 0;
                         _mapFtActive = true;
                         ReleaseMoveKeys();
@@ -1100,11 +1141,12 @@ namespace MoonshineQuestTest {
                         Point mapCenter = new Point(vs.Left + (int)(vs.Width * 0.38), vs.Top + (int)(vs.Height * 0.50));
                         Cursor.Position = mapCenter;
                         Tap("m", 80);
-                        // Wait 2.3s for ApseMap's initial zoom-in animation (`OnUpdatingChanged`) to settle before zooming out!
+                        // Wait 2.3s for ApseMap's initial zoom-in animation (`OnUpdatingChanged`) to settle,
+                        // then zoom out 16 clicks so even Kuttenberg's city detail submap transitions out to the regional map!
                         Thread.Sleep(2300);
-                        for (int zw = 0; zw < 8; zw++) {
+                        for (int zw = 0; zw < 16; zw++) {
                             Native.MouseWheel(-120);
-                            Thread.Sleep(65);
+                            Thread.Sleep(55);
                         }
                         Native.MouseMoveRel(8, -8);
                         _lastMapMove = DateTime.Now;

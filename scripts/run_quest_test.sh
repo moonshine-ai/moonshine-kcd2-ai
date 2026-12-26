@@ -52,6 +52,21 @@ else
     paths=("$path_name")
 fi
 
+# Verify $host uses direct local LAN/Wi-Fi (never Tailscale 100.64.0.0/10 or utun*)
+resolved_host="$(ssh -G "$host" 2>/dev/null | awk '$1 == "hostname" { print $2; exit }')"
+if [[ "$resolved_host" =~ ^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\. ]] || [[ "$resolved_host" == *.ts.net ]]; then
+    echo "ERROR: $host resolves to Tailscale address ($resolved_host); expected local LAN/Wi-Fi IP." >&2
+    exit 2
+fi
+if command -v route >/dev/null 2>&1 && [[ "$resolved_host" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    route_if="$(route -n get "$resolved_host" 2>/dev/null | awk '/interface:/ { print $2; exit }')"
+    if [[ "$route_if" == utun* ]]; then
+        echo "ERROR: Route to $host ($resolved_host) goes over VPN/Tailscale ($route_if); expected local LAN/Wi-Fi." >&2
+        exit 2
+    fi
+    echo "Verified local LAN route to $host ($resolved_host via ${route_if:-lan})"
+fi
+
 # Source host_env.sh in a subshell to read MN_AUTOPILOT & MN_GAME for $host
 eval "$(MN_HOST="$host" bash -c "source '$mvc/scripts/host_env.sh' && printf 'remote_auto=%q\nremote_game=%q\n' \"\$MN_AUTOPILOT\" \"\$MN_GAME\"")"
 
@@ -166,15 +181,50 @@ PS
     echo "=== [3/4] Running quest test in KCD2 on $host (timeout=${timeout_sec}s) ==="
     baseline_win="$remote_auto/saves_backup/baseline_quest.whs"
     report_txt="$run_dir/runner_report.txt"
+    # Stage a quest-test wrapper of wl1_autopilot.ps1 that disables the 20s MoonshineFocus scheduled-task
+    # spawn once $settled is true (spawning powershell.exe/conhost.exe every 20s steals focus & ducks FMOD audio;
+    # persistent MoonshineTestDriver already keeps KingdomCome.exe foregrounded in-process!).
+    ap_ps1_patched="$run_dir/wl1_autopilot_qtest.ps1"
+    ap_sh_patched="$run_dir/wl1_autopilot_qtest.sh"
+    python3 - "$mvc/scripts/wl1_autopilot.ps1" "$ap_ps1_patched" "$mvc/scripts/wl1_autopilot.sh" "$ap_sh_patched" "$mvc" <<'PY'
+import sys
+from pathlib import Path
+
+ps_src = Path(sys.argv[1]).read_text(encoding="utf-8")
+old_focus = "if (($now - $lastFocus).TotalSeconds -gt 20) {"
+new_focus = "if (-not $settled -and ($now - $lastFocus).TotalSeconds -gt 20) {"
+assert old_focus in ps_src, "Expected 20s MoonshineFocus check in wl1_autopilot.ps1"
+Path(sys.argv[2]).write_text(ps_src.replace(old_focus, new_focus, 1), encoding="utf-8")
+
+sh_src = Path(sys.argv[3]).read_text(encoding="utf-8")
+mvc_dir = sys.argv[5]
+sh_src = sh_src.replace(
+    'here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"',
+    f'here="{mvc_dir}"',
+    1,
+).replace(
+    'scp -q "$here/scripts/wl1_autopilot.ps1" "$host:$remote_dir/wl1_autopilot.ps1"',
+    f'scp -q "{Path(sys.argv[2]).resolve()}" "$host:$remote_dir/wl1_autopilot.ps1"',
+    1,
+)
+out_sh = Path(sys.argv[4])
+out_sh.write_text(sh_src, encoding="utf-8")
+out_sh.chmod(0o755)
+PY
+
     MN_HOST="$host" GAME_ARGS='-devmode' BASELINE="$baseline_win" CFG="s_NoFocusVolume = 1" \
-        "$mvc/scripts/wl1_autopilot.sh" "$steps_lua" "$timeout_sec" | tee "$report_txt" \
+        "$ap_sh_patched" "$steps_lua" "$timeout_sec" | tee "$report_txt" \
         | rg --line-buffered 'BRIDGE (probe qtest|auto loaded|auto quitting)|game exited|LOAD FAILED|TIMEOUT|IDLE' || true
 
     echo "=== [4/4] Collecting artifacts & running OCR/ASR judge ==="
     "$here/scripts/ps_stdin.sh" "$host" <<PS
-Stop-ScheduledTask -TaskName 'MoonshineTestDriver' -ErrorAction SilentlyContinue
-Start-Sleep -Milliseconds 600
 \$outDir = "$remote_auto/qtest_out" -replace '/', '\'
+if (Test-Path \$outDir) {
+    Set-Content -Path "\$outDir\stop" -Value 'stop' -NoNewline -ErrorAction SilentlyContinue
+    Start-Sleep -Milliseconds 1600
+}
+Stop-ScheduledTask -TaskName 'MoonshineTestDriver' -ErrorAction SilentlyContinue
+Start-Sleep -Milliseconds 500
 \$zipPath = "$remote_auto/qtest_out.zip" -replace '/', '\'
 if (Test-Path \$zipPath) { Remove-Item \$zipPath -Force -ErrorAction SilentlyContinue }
 if (Test-Path \$outDir) {
@@ -188,26 +238,10 @@ PS
     fi
     scp -q "$host:$remote_game/kcd.log" "$run_dir/kcd.log" 2>/dev/null || true
 
-    sp_arg=()
-    if [[ "$record_video" -eq 1 ]]; then
-        sp_remote="$("$here/scripts/ps_stdin.sh" "$host" <<'PS' | tr -d '\r' | tail -n 1
-$v = Get-ChildItem "$env:USERPROFILE\Videos" -Recurse -Filter *.mp4 -ErrorAction SilentlyContinue |
-    Where-Object { ((Get-Date) - $_.LastWriteTime).TotalMinutes -lt 20 } |
-    Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if ($v) { Write-Output $v.FullName }
-PS
-)"
-        if [[ -n "$sp_remote" ]]; then
-            scp -q "$host:$(echo "$sp_remote" | tr '\\' '/')" "$run_dir/shadowplay_raw.mp4" 2>/dev/null && \
-                sp_arg=(--shadowplay-mp4 "$run_dir/shadowplay_raw.mp4")
-        fi
-    fi
-
     if python3 "$here/tools/quest_test/judge.py" \
         --plan "$plan_json" \
         --report "$report_txt" \
-        --run-dir "$run_dir" \
-        ${sp_arg[@]+"${sp_arg[@]}"}; then
+        --run-dir "$run_dir"; then
         pass_count=$((pass_count + 1))
     fi
 done

@@ -1,0 +1,1858 @@
+{
+  "quest_id": "264c9b0cae91",
+  "name": "A Gentleman's Word",
+  "kind": "retrieve",
+  "story_id": "a-knave-by-birth",
+  "story_title": "A Gentleman's Word",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_218",
+  "giver_name": "Geoffrey of Danemark",
+  "target_soul": "kkut_additive_man_7",
+  "target_name": "Erhard Dietrich",
+  "report_md": "a-knave-by-birth/264c9b0cae91-a-gentleman-s-word.md",
+  "scorecard": {
+    "quest_id": "264c9b0cae91",
+    "overall_score": 76.9,
+    "raw_score": 78.9,
+    "mechanical_subscore": 15.5,
+    "sense_epistemic_subscore": 25.2,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot causality is sound and the dispute is well-constructed. However, the empty `reward_class` completely undermines the narrative climax where Geoffrey explicitly hands over a hat and gloves.",
+      "epistemic_hygiene": "Generally excellent. Even on the minimal exposition path, the scribe cleanly provides the missing context (the unpaid wages) before Henry acts. However, the broker path forces Henry and Erhard to repeat their initial greeting and refusal verbatim, breaking conversational continuity.",
+      "voice_fluency": "Superb character voices. Erhard's clipped, practical dialogue ('Coin is coin', 'A seal is a man's blood') contrasts perfectly with Geoffrey's aristocratic entitlement ('suffer these indignities', 'insolent scribe'). The gallows humor in the giver-dead log is flawless.",
+      "period_bible_fit": "The tone, moral latitude, and local flavor (Italian Court) are excellent. A minor deduction for using a pure compass bearing ('north-east of my door') in the directions, which violates the landmark-only navigation rule.",
+      "fun_and_engagement": "The 'hear both sides' structure is highly engaging, as neither character is entirely in the right. The player has genuine agency in how to resolve the dispute, though the mechanical reward failure dampens the final payoff."
+    },
+    "executive_summary": "The quest 'A Gentleman's Word' is a strong, historically grounded adaptation of its source material, successfully capturing the tension between noble pride and tradesman pragmatism. The characters have distinct voices, and the dilemma of a noble refusing to pay for labor while needing his lineage proof works beautifully within the KCD2 framework. However, a major issue exists with a promised physical reward (hat and gloves) failing to transfer due to an empty `reward_class`, and there are minor conversational stitching bugs on the mediation (broker) path.",
+    "player_experience": "Players will enjoy dealing with Geoffrey's haughty but impoverished demands and Erhard's stubborn insistence on being paid. The dialogue is snappy and well-characterized. The multiple resolution paths (pay, persuade, threaten, or mediate an apology) offer excellent player agency. The experience is slightly marred if they notice that Geoffrey's promised hat and gloves don't actually appear in their inventory, and the conversational loop when returning to Erhard during the mediation path feels a bit robotic.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Smooth flow, solid persuasion logic."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Epistemic hygiene holds up because Erhard volunteers the missing context."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Natural fallback to threats."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Threats fit Henry's available repertoire."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Clean resolution. Dialogue avoids specifying the exact groschen amount, masking the 30 vs 20 lore/mechanic discrepancy."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Conversational stitching error: Henry and Erhard repeat the `open` and `refuse` lines exactly when Henry returns from Geoffrey with the apology."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard abandon flow."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "264c9b0cae91",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "Directions use a compass bearing ('just a short walk north-east of my door here'), which violates the 'never compass bearings alone' guideline.",
+        "proposed_fix": "Excellent. You'll find that insolent scribe near Town Hall Street, by the Italian Court. Bring my seal back swiftly, lad.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "264c9b0cae91",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence has an empty string, meaning the giver stares silently before the choice menu appears.",
+        "proposed_fix": "<sigh> To be treated like a commoner by these grubbing burghers...",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "264c9b0cae91",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener ('Is there anything I can help you with?') instead of responding to the giver's noble status or visible annoyance.",
+        "proposed_fix": "You look like a man with a grievance, My Lord. Is there something I can do?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "264c9b0cae91",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: 'a fine hat and a pair of gloves he no longer wears, the sort a man is noticed in'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Geoffrey explicitly promises and says he is handing over 'a fine hat and gloves', but `reward_class` is empty and `reward_groschen=0`, meaning the player receives absolutely nothing in their inventory.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Assign an appropriate clothing item GUID (e.g., a noble's hat/chausses) to `reward_class`.",
+          "Change `reward_groschen` to 40 and rewrite the `offer` and `thanks` dialogue to offer silver instead of old clothes."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "264c9b0cae91",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "npc_quest_lines.brokered",
+        "current_text": "",
+        "problem": "Conversational stitching loop: In the `broker` path, when Henry returns to Erhard with Geoffrey's apology, the graph forces them to repeat `open` ('I've come for Geoffrey's sealed letter') and `refuse` ('He brought empty hands...') exactly as if they had never spoken.",
+        "proposed_fix": "",
+        "human_options": [
+          "Create a dedicated `return_brokered` entry point in Erhard's root dialogue that bypasses `open` -> `refuse` if Henry has secured the apology.",
+          "Add a condition to `open`/`refuse` that triggers alternate 'Welcome back' dialogue when the quest is in the brokering state."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest perfectly preserves the core character dynamics and historical honor stakes (the insult of being called a knave). While the engine adaptation drops the option to deliver the letter to the insulter, this is an acceptable, documented scope compression that maintains the emotional heart of the dispute.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The dispute over a sealed letter of lineage to counter defamation (as seen in the 1405 Kuneš/Vaník record) is historically accurate. References to Michaelmas, the Italian Court, and the value of a physical wax seal ('a man's blood poured in wax') firmly anchor the quest in 1403 Kuttenberg."
+  },
+  "source_dossier": {
+    "story_id": "a-knave-by-birth",
+    "story_title": "A Gentleman's Word",
+    "source_file": "generated-stories.md",
+    "source_story_text": "Two noblemen who both keep rooms in Kuttenberg have fallen out, and one has said in the Italian Court, in front of men who repeat things, that the other is no squire but a common knave whose grandfather bought his name. The insulted man cannot fight him in the town and will not, he says, sue over words; but he has a letter under his family's seal that settles the matter, and it is in the hands of a scribe who drafted a copy last year and has kept the original against an unpaid fee of thirty groschen. He wants the letter back and does not want to pay a scrivener to prove he is gently born. The scribe wants his thirty groschen and says the letter is a good deal newer than the seal. Henry can pay, persuade, threaten, or lift it from the scribe's chest; then he can carry it to the insulted man, or, if he has read it and agrees with the scribe, to the man who did the insulting.",
+    "companion_story_text": "",
+    "requirements": [
+      "Two noblemen in Kuttenberg.",
+      "A scribe in Kuttenberg."
+    ],
+    "drawn_from": "Kuneš of Olbramovice publicly defaming Vaník, calling him a knave and denying his noble birth (#7056); the land-court honour suit over words, \"that the lord lied\" (`plan.md` tier 3, book 86); a Hradec burgher dropping his land-table lawsuits against the mayor \"of his own free will\" (#5851).",
+    "feasibility_note": "a `retrieve` of a custom letter from the scribe with all four paths, then a `deliver` whose destination Henry chooses. The letter can carry a few lines of real text and a forged look if the scribe is right; that fact is fixed at generation and only the completed logs know it. No duel.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a custom letter from the scribe with all four paths, then a `deliver` whose destination Henry chooses. The letter can carry a few lines of real text and a forged look if the scribe is right; that fact is fixed at generation and only the completed logs know it. No duel."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-7056",
+        "relation": "direct_archival_record",
+        "short_title": "Royal registers 1361–1480 (#7056)",
+        "bibliographic_citation": "Sedláček, August, Zbytky register králů římských a českých z let 1361-1480 (1914), p. 73 [Record #7056].",
+        "date_and_place": "1405 · Bohemia / Moravia",
+        "summary": "Kuneš of Olbramovice publicly defames Vaník, calling him a knave and claiming he is not of noble birth.",
+        "original_excerpt": "protože jej Kuneš z Olbramovic veřejně nařekl z chlapství a že prý nepochází z rodu vladyckého",
+        "english_translation": "because Kuneš z Olbramovic publicly accused him of knavery and that he supposedly does not come from a squirely family",
+        "url": "https://www.rbmonline.cz/portal/book/215?lpage=73",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/215/73.jpg"
+      },
+      {
+        "citation_id": "hap-5851",
+        "relation": "direct_archival_record",
+        "short_title": "Jičín town court 1362–1407 (#5851)",
+        "bibliographic_citation": "Menčík, Ferdinand, Soudní kniha města Jičína : od roku 1362 do roku 1407 / Liber iudicii civitatis Jičínensis : ab anno 1362 usque ad annum 1407 (1898), p. 267 [Record #5851].",
+        "date_and_place": "1396 · Hradec Králové (Grecz Regine)",
+        "summary": "Adamecz, a citizen of Hradec Králové, formally declares a final, uncoerced settlement of his disputes with the mayor and other townsmen, dropping all lawsuits he had initiated in the district's land tables.",
+        "original_excerpt": "Ego Adamecz, civis in Grecz Regine, pre-\nsenti libro protestor, quia omnem concordiam tota-\nlem et finalem feci rationaliter, benivole, non coacte,\nper Johannem Dubrawecz, purgravium tunc in\nŠkala, arbitrum generalem inter me et meos amicos\naut propinquos, quoscunque consanguineos, parte ex\nuna, et Stephanum, magistrum civium tunc et Mi-\nkess Brziezinsky ac Hanusskonem Logik parte ex\naltera, nil relinquendo in causis, quas movi citatio-\nnibus et obtentis in tabulis terrestribus Greczensis\ndistrictus",
+        "english_translation": "I, Adamecz, citizen in Grecz Regine, protest in the present book, that I have made a complete and final concord reasonably, benevolently, not coerced, through Johannes Dubrawecz, then burgrave in Škala, general arbiter between me and my friends or relations, whatever blood-relatives, on the one part, and Stephanus, then master of citizens and Mikess Brziezinsky and Hanusskoni Logik on the other part, leaving nothing in the cases which I moved by citations and obtained in the land tables of the Grecz district",
+        "url": "https://www.rbmonline.cz/portal/book/868?lpage=267",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/868/275.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "ui_prompt": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "Fine, take it. The parchment isn't worth the ache in my head from arguing about it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk the stubborn scribe into handing over the sealed letter. I brought it back to Geoffrey, who gave me a fine hat and gloves.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "ui_prompt": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "Fine, take it. The parchment isn't worth the ache in my head from arguing about it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk the stubborn scribe into handing over the sealed letter. I brought it back to Geoffrey, who gave me a fine hat and gloves.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "ui_prompt": "You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "A seal is a man's blood poured in wax! I wrote the copy with my own hands, and the ink cost me good coin. The original stays locked up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Open the chest and give me the letter, or I'll show you what a real beating feels like.",
+          "ui_prompt": "Open the chest and give me the letter, or I'll show you what a real beating feels like.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "You think I fear a vagrant's fists more than starvation? Get out before I call the watch!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened the scribe into giving me the letter. I brought it back to Geoffrey, who handed over his old hat and gloves as a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Open the chest and give me the letter, or I'll show you what a real beating feels like.",
+          "ui_prompt": "Open the chest and give me the letter, or I'll show you what a real beating feels like.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "Have it your way! Take the cursed thing, but the magistrate will hear of this!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened the scribe into giving me the letter. I brought it back to Geoffrey, who handed over his old hat and gloves as a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have some silver here. Will this cover his debt?",
+          "ui_prompt": "I have some silver here. Will this cover his debt?",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "Coin is coin. It settles the ledger, no matter whose purse it comes from. Here is the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid the scribe some silver from my own purse, and he finally opened his chest and handed over the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if Geoffrey admits he was wrong to withhold your wages?",
+          "ui_prompt": "What if Geoffrey admits he was wrong to withhold your wages?",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "If he swallows his pride and admits he tried to cheat me, I'll give you the seal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Erhard says you must admit you tried to cheat a working man out of his wages before he opens his chest.",
+          "ui_prompt": "Erhard says you must admit you tried to cheat a working man out of his wages before he opens his chest.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Cheat him? Preposterous! But if saying it satisfies the stubborn fool and returns my seal, tell him whatever he wishes to hear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Geoffrey's sealed letter.",
+          "ui_prompt": "I've come for Geoffrey's sealed letter.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey admits he tried to cheat you out of your honest wages.",
+          "ui_prompt": "Geoffrey admits he tried to cheat you out of your honest wages.",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Erhard Dietrich",
+          "text": "Ha! The high-born beggar finally bends. Very well, work done is work paid for. Here is his precious seal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_264c9b0cae91_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Erhard what he wanted to hear from Geoffrey, and he handed over the sealed letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the scribe lock your letter away?",
+          "ui_prompt": "Why did the scribe lock your letter away?",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the sealed letter from Erhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey of Danemark",
+          "text": "Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey of Danemark",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_264c9b0cae91_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Geoffrey of Danemark I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_264c9b0cae91_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

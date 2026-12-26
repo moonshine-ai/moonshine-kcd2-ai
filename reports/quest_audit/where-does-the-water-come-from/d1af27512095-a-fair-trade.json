@@ -1,0 +1,2170 @@
+{
+  "quest_id": "d1af27512095",
+  "name": "A Fair Trade",
+  "kind": "ask",
+  "story_id": "where-does-the-water-come-from",
+  "story_title": "Water From a Stone",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_84",
+  "giver_name": "Hannes Fuchs",
+  "target_soul": "kbyl_man_11",
+  "target_name": "Robert",
+  "report_md": "where-does-the-water-come-from/d1af27512095-a-fair-trade.md",
+  "scorecard": {
+    "quest_id": "d1af27512095",
+    "overall_score": 80.0,
+    "raw_score": 81.3,
+    "mechanical_subscore": 13.2,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Logical causality, clear stakes (firewood vs. summer water), and consistent alignment across all resolution branches.",
+      "epistemic_hygiene": "Minimal epistemic bleed. Henry's lie about the pipes 'rotting' in the damp earth coincidentally matches Robert's initial alibi, but it's the most natural excuse to invent for wooden pipes and doesn't require unearned knowledge.",
+      "voice_fluency": "NPCs sound grounded and pragmatic. Requires minor polish to replace generic Henry openers and add the traditional shrug to the abandoned log.",
+      "period_bible_fit": "Excellent use of mundane truth and authentic period grievances. Fits perfectly within the constraints of street-level disputes outlined in the narrative bible.",
+      "fun_and_engagement": "A highly engaging diplomatic resolution that shows the reality of town versus village resources, requiring the player to navigate a realistic socio-economic conflict."
+    },
+    "executive_summary": "This is a strong, historically grounded quest scene that successfully resolves the 'Water From a Stone' chain. The central conflict—village water rights versus the town's resource extraction—is excellent and provides a compelling 'hear both sides' dilemma. The dialogue and branching logic are solid. Required fixes are minimal: replacing untranslated internal location names, polishing generic opener/accept strings, and removing one modern idiom ('poor maintenance').",
+    "player_experience": "The player confronts the Bylany farmer and discovers that the 'vandalism' is actually a desperate retaliation against the town taking their summer water. The player can use persuasion, intimidation, or bribery to secure a truce, or just lie to the Pipe Master. The resolution feels earned and fits perfectly into the street-level politics of 1403 Bohemia.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows logically; reveals the true motive effectively."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Exposition skip works perfectly."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Fallback to threaten maps well in conversation."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Calling the farmer's bluff with the bailiff is valid and satisfying."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "Paying Robert costs 10 groschen, which is the same as the final quest reward, resulting in zero net profit for the player."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "The lie is plausible and accepted."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Keeping quiet logically angers the giver."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Handled cleanly."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Properly registered, though the journal text is slightly dry."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+        "problem": "Untranslated internal Czech house name `Zelinarkin dum` spoken in English dialogue. — Contains the untranslated internal Czech string 'Zelinarkin dum'.",
+        "proposed_fix": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Bylany to ask a farmer named Robert what happened.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M05",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+        "problem": "Untranslated internal Czech house name `Zelinarkin dum` spoken in English dialogue. — Contains the untranslated internal Czech string 'Zelinarkin dum'.",
+        "proposed_fix": "Thank Christ! You'll find him at his house by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M06",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "npc_quest_lines.refuse",
+        "current_text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+        "problem": "Matched `poor maintenance`: Modern idiom, legalism, or post-1403 anachronism. — The phrase 'poor maintenance' is a modern, slightly bureaucratic idiom that clashes with 1403 commoner speech.",
+        "proposed_fix": "Tell Hannes Fuchs his timber is rotting in the ground because it's old, and it's Kuttenberg's own fault for not replacing it.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_text.log_abandoned",
+        "line_ref": "npc_quest_text.log_abandoned",
+        "current_text": "",
+        "problem": "The abandoned log is dry and lacks Henry's typical journaling shrug.",
+        "proposed_fix": "I wanted to help Hannes Fuchs with his broken pipes, but nothing came of it. What can you do.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence has an empty string, meaning the giver stays silent before the choice menu opens.",
+        "proposed_fix": "Sakra, the plan shows where the pipes run, but my troubles aren't over!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener ('Is there anything I can help you with?') ignores the context of a continuing quest chain.",
+        "proposed_fix": "What's wrong with the pipes now?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic accept line (`SKILL.md` §10.A violation).",
+        "proposed_fix": "I'll go and have a word with this Robert.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d1af27512095",
+        "field": "npc_quest_lines.reward_groschen",
+        "line_ref": "reward_groschen",
+        "current_text": "",
+        "problem": "The quest rewards Henry 10 groschen. However, the `pay` branch requires Henry to bribe Robert with 10 groschen, leaving Henry with zero net profit if he chooses to pay.",
+        "proposed_fix": "",
+        "human_options": [
+          "Increase `reward_groschen` to 20 or 25 so Henry still makes a profit after bribing Robert.",
+          "Keep the reward at 10 to financially punish the player for taking the lazy bribery route."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest slightly compresses the source story by skipping the player's solo investigation in the woods, having Hannes send Henry directly to Robert based on the plan. This is a smart pacing cut that keeps the emotional core—the dispute over summer water—fully intact.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately represents the historical reality of Kutná Hora's bored wooden water conduits (roury) crossing village and monastery lands, and the resulting friction over water rights and timber pilfering."
+  },
+  "source_dossier": {
+    "story_id": "where-does-the-water-come-from",
+    "story_title": "Water From a Stone",
+    "source_file": "stories.md",
+    "source_story_text": "The council has hired Václav, a new Pipe Master from Prague after the old one was killed by bandits during an inspection tour. The Master's apprentice has run off with all of the notes and plans of the workings after a disagreement, and without them he doesn't even know where the water source for the town square's fountain is. This is a problem because the nearby reservoir is no longer being filled and the fountain could run dry any day. He can't admit this to the council when he's just started his new job, and he daren't investigate outside the walls since it's so dangerous, so he asks Henry for help. He can be found weeping on a stool by the fountain.\n\nThe first step is to ask one of the miners who drinks in a nearby tavern. The miner refused to share knowledge with Václav because he resents seeing an outsider be taken on by the council when miners know more about moving water around the city than anyone. Henry will need to persuade the miner, and if the miner catches on to what he's doing he'll face a tavern brawl. Henry will eventually be told that the water is piped in from Bylany. Given that information Václav will next ask Henry to visit a monk (ideally in the Sedletz Abbey grounds if that's technically possible) to ask for a map, since Bylany is owned by the monastery.\n\nWhen Henry approaches the monk, he is arguing with another about the Golden Legend. One monk claims that St Anne's three marriages are scandalous and based on apochryphal sources, the other that it might not be Scripture but it was old and pious, and endorsed by Charles IV himself (see golden-legend.md). Henry is asked to adjudicate (\"Any fool off the street can tell you that a aged widow remarrying twice is scandalous!\") and he can either choose a position, or with a sufficiently-skillful scholarship roll, give an equivocal answer that avoids offending either man. The keeper of the documents turns out to be the other monk, and depending on how Henry answered he'll either offer to lend him a copy of the map for free, or charge up-front to make a copy and make him wait two days to receive it.\n\nOnce Henry returns with the map to Václav, the Master will ask him to venture into the woods along the route and locate the leak. When he gets to the location, he'll see evidence that someone has stolen sections of the wooden piping. Investigating in Bylany will eventually reveal that the farmers are angry at the town stealing \"their\" water and frequently steal the pipes for firewood. If Henry promises that the new Pipe Master will respect their seasonal needs, they will promise to stop, and Henry can return to complete the quest.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "golden-legend-pasional-gelasian",
+        "relation": "primary_historical_work",
+        "short_title": "Jacobus de Voragine, Legenda Aurea (c. 1260), Old Czech Pasionál (c. 1357), & Gratian, Decretum D. 15 c. 3 (Gelasian Decree)",
+        "bibliographic_citation": "Jacobus de Voragine, Legenda Aurea, cap. 131 ('De nativitate beatae Mariae virginis' — St. Anne's trinubium); Old Czech Pasionál commissioned under Charles IV (c. 1357); Gratian, Decretum, Prima Pars, Dist. 15, c. 3 ('Sancta Romana').",
+        "date_and_place": "c. 1260–1400 · Charles IV's Prague court & Sedlec Abbey",
+        "summary": "Captures a real, live debate among educated Bohemian clergy around 1400: a canon-law purist armed with Gratian's Gelasian list and Aquinas could reject St. Anne's three marriages as apocryphal, while his colleague could point out that Charles IV's own Czech Pasionál and half the side-altars in the diocese honoured it.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Golden_Legend",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "kutna-hora-wooden-water-conduits",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Wooden Water Conduits (Roury) & the Stone Fountain System, 14th–15th c.",
+        "bibliographic_citation": "J. Bílek, Kutnohorské dolování 9 (Czech Museum of Silver); historical accounts of Kutná Hora's bored timber water-pipes carrying spring water from the Bylany/Střekov hills into town cisterns (later monumentalized in Rejsek's 1495 Kamenná kašna).",
+        "date_and_place": "14th–15th c. · Bylany & Kutná Hora",
+        "summary": "Because intense silver mining drained Kutná Hora's local water table, the town depended on miles of bored wooden pipes (roury) laid across monastery and village lands west of the walls — vulnerable to leaks, disputes, and pilfering.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.cms-kh.cz/sites/default/files/books/bilek-kutnohorske_dolovani_9Hst.pdf",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-103",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#103)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 37 [Record #103].",
+        "date_and_place": "1398 · Strkov, Sezimovo Ústí (u Strkova, v Ústí)",
+        "summary": "1398 Rožmberk execution confession: Trs and two accomplices confess to digging up wooden water pipes from a pond conduit — direct 1398 Bohemian evidence for 'Water From a Stone'. (Archival summary: Under torture, Trs confesses to digging out the pipes of the pond at Strkov with two accomplices, and stealing a wagon of hay with another man which they sold in Ústí.)",
+        "original_excerpt": "Trs na mukách pravil jest,61 že Kubec z Jektanovic a Stra-\nšík z Planý u Strkova pod rybníkem podtrubie s ním jsú pod-\nkopali, a že jest s ním Buzko z Plané jeden vuoz sena ukradl\na prodala jsta to seno v Ústí.",
+        "english_translation": "Trs under torture said, that Kubec from Jektanovice and Strašík from Planá dug under the piping under the pond with him at Strkov, and that with him Buzko from Planá stole one wagon of hay and the two sold that hay in Ústí.",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=37",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/37.jpg"
+      },
+      {
+        "citation_id": "hap-1625",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1625)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 67 [Record #1625].",
+        "date_and_place": "1392 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "1392 Kutná Hora consistory act: preacher Johannes Kosselhuch is examined for preaching apocryphal Nativity of Mary stories from the Protevangelium/Golden Legend tradition in Kutná Hora. (Archival summary: Johannes Kosselhuch admits to preaching an apocryphal story about two midwives at the birth of the Virgin Mary, doing so in front of a large crowd three years ago.)",
+        "original_excerpt": "Interrogatus super primo articulo de pre- dicacione quadam appogriffa de vita et partu b. Virginis de duabus obstetricibus, resp. quod predicavit. Interrogatus, quando predicavit, resp. quod ipso die nativitatis Christi proxime affuturo sunt lapsi tres anni in presencia magni populi predicavit.",
+        "english_translation": "Interrogated on the first article concerning a certain apocryphal preaching about the life and birth of the blessed Virgin concerning two midwives, he answered that he preached it. Interrogated when he preached, he answered that on the very day of the nativity of Christ three years having lapsed next coming, he preached in the presence of a great people.",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=67",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/85.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "ui_prompt": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Sakra. We pull them for firewood because Kuttenberg takes our water in the dry months. Tell the master to promise us our summer share, and we'll leave the timber be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "ui_prompt": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So they pull them for the hearth? Sakra, I'll have to speak with the council about this summer water. Here is what I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the farmers burn his conduits because the town takes their summer water. He paid me the groschen, dreading what the council will say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "ui_prompt": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Sakra. We pull them for firewood because Kuttenberg takes our water in the dry months. Tell the master to promise us our summer share, and we'll leave the timber be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "ui_prompt": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So they pull them for the hearth? Sakra, I'll have to speak with the council about this summer water. Here is what I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the farmers burn his conduits because the town takes their summer water. He paid me the groschen, dreading what the council will say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "ui_prompt": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Let him send all the guards he likes. The pipes are rotting, and that's the end of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can tell me, or I can tell the bailiff you're the one smashing town property.",
+          "ui_prompt": "You can tell me, or I can tell the bailiff you're the one smashing town property.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Go ahead and tell him. I'd like to see a Kuttenberg bailiff try to prove it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "ui_prompt": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So they pull them for the hearth? Sakra, I'll have to speak with the council about this summer water. Here is what I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the farmers burn his conduits because the town takes their summer water. He paid me the groschen, dreading what the council will say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can tell me, or I can tell the bailiff you're the one smashing town property.",
+          "ui_prompt": "You can tell me, or I can tell the bailiff you're the one smashing town property.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Christ, fine! We take them for the hearth because the town drains our brook in the summer. Give us our water and we'll stop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "ui_prompt": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So they pull them for the hearth? Sakra, I'll have to speak with the council about this summer water. Here is what I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the farmers burn his conduits because the town takes their summer water. He paid me the groschen, dreading what the council will say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll give you a nice purse of groschen if you tell me what's really happening to the conduits.",
+          "ui_prompt": "I'll give you a nice purse of groschen if you tell me what's really happening to the conduits.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "A fair trade. We chop them up because the town steals our summer water. Swear we'll get our share, and the pipes stay in the ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "ui_prompt": "The village burns your timber because the town drinks their brook dry. Promise their summer share and they'll stop.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So they pull them for the hearth? Sakra, I'll have to speak with the council about this summer water. Here is what I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the farmers burn his conduits because the town takes their summer water. He paid me the groschen, dreading what the council will say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Nobody is stealing the timber. The pipes are just old and rotting in the damp earth.",
+          "ui_prompt": "Nobody is stealing the timber. The pipes are just old and rotting in the damp earth.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Rotting in the ground? Oh, thank the Lord no one is smashing them. I'll just have to order new timber. Here, take your coin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes that the pipes were just rotting in the damp soil and nobody was stealing them. He believed me and handed over the coin without a fuss.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "ui_prompt": "Hannes Fuchs sent me. He wants to know who is digging up the town's wooden pipes in the woods.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Tell Hannes Fuchs his timber is rotting in the ground from poor maintenance, and it's Kuttenberg's own fault for not mending them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "ui_prompt": "If the master doesn't know why they're breaking, he'll just send guards to watch the line. Better to come to an arrangement.",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Robert",
+          "text": "Sakra. We pull them for firewood because Kuttenberg takes our water in the dry months. Tell the master to promise us our summer share, and we'll leave the timber be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d1af27512095_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert finally admitted the village takes the pipes for firewood because the town drains their brook dry. He promised they will stop if the new master leaves them their summer share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know what happened to the pipes, but I'm keeping it to myself.",
+          "ui_prompt": "I know what happened to the pipes, but I'm keeping it to myself.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "You know who took them and you won't say? Then you get nothing from me! Go to hell!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I decided not to tell Hannes that the farmers were burning his pipes, and he angrily refused to pay me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Robert dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert is in the ground, so asking him about the broken pipes is impossible. I will have to bring the bad news back to the Pipe Master.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Robert is dead. I couldn't get anything out of him.",
+          "ui_prompt": "Robert is dead. I couldn't get anything out of him.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Dead? Christ almighty, now I will never know who smashed the conduits! I'm ruined, absolutely ruined!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Robert died before he could tell me anything about the broken pipes, leaving Hannes Fuchs to find the thieves himself and me without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you so sure it's them?",
+          "ui_prompt": "What makes you so sure it's them?",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "The pipes follow the brook right past their fields. Who else would have the malice to drag heavy, wet timber out of the mud?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Robert about the missing wooden pipes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hannes Fuchs found the wooden conduits broken in the woods, but he is too terrified to face the Bylany farmers himself. He sent me to Zelinarkin dum to ask Robert what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "Please tell me you've spoken with Robert. If those Bylany farmers keep taking the timber, I'll be answering to the council by the end of the week!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_d1af27512095_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hannes Fuchs I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

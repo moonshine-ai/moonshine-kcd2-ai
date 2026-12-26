@@ -1,0 +1,1655 @@
+{
+  "quest_id": "0ef0965edb4e",
+  "name": "Charity Begins at Home",
+  "kind": "retrieve",
+  "story_id": "kept-out-of-charity",
+  "story_title": "Charity Begins at Home",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_woman_26",
+  "giver_name": "Constance",
+  "target_soul": "kkut_additive_man_134",
+  "target_name": "Father Vincent",
+  "report_md": "kept-out-of-charity/0ef0965edb4e-charity-begins-at-home.md",
+  "scorecard": {
+    "quest_id": "0ef0965edb4e",
+    "overall_score": 66.8,
+    "raw_score": 73.3,
+    "mechanical_subscore": 19.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "The central conflict is well-structured and logical, but the plot sets up a major blackmail hook (the Kolin mistress) that is entirely dropped in the resolution.",
+      "epistemic_hygiene": "Henry magically refers to Constance's 'life savings' in the persuade branch even if the player skipped the 'more' question. Furthermore, the 'brokered' return path awkwardly forces Henry and the priest to repeat their opening lines without acknowledging the return trip.",
+      "voice_fluency": "Constance and Father Vincent have distinct, well-realized voices. The giver-dead log is perfectly dry. However, Henry threatening to 'break your nose' to a priest is unusually coarse for his culturally pious baseline.",
+      "period_bible_fit": "Strong 1403 texture overall, capturing the tone of archidiaconal visitation disputes perfectly, though it contains a minor 'minutes' walk' anachronism.",
+      "fun_and_engagement": "The 'law vs. conscience' mediation where Constance must swallow her pride is excellent, but the complete lack of mechanical payoff for uncovering the Kolin mistress severely flattens the investigative reward."
+    },
+    "executive_summary": "The quest accurately captures the 1379 visitation record's dispute between a priest and his housekeeper, presenting a believable 'hear both sides' scenario where both parties feel justified. The dialogue generally reads well, but the quest suffers from orphaned narrative setup: the player uncovers a juicy clue about the priest's mistress in Kolin, but can never use it against him. Additionally, there are minor epistemic slips (Henry magically knowing about 'life savings' if optional questions are skipped), an awkward dialogue repetition on the brokered path, and an anachronistic use of 'minutes'.",
+    "player_experience": "Players will appreciate the grounded, domestic stake of retrieving an old servant's purse and the opportunity to resolve it through a face-saving compromise. The situation feels authentically period-appropriate. However, players who take the time to investigate and learn about the priest's mistress will be frustrated that the game offers no dialogue option to actually blackmail or confront him with this information, leaving the twist feeling incomplete.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "The Kolin clue is revealed but completely unused in the resolution."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak: Henry uses the phrase 'life savings' in persuade despite Constance never saying it in the offer."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "Henry threatening a priest's nose is slightly out of voice."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "MINOR_ISSUES",
+        "note": "Henry threatening a priest's nose is slightly out of voice."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Conversational stitching forces an awkward repetition of 'open' and 'refuse' lines before Henry can deliver the compromise."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "npc_quest_lines.persuade",
+        "current_text": "",
+        "problem": "Henry calls the purse her 'life savings', but in `canonical_minimal_expo`, Constance never used that phrase (only 'I need that coin before I freeze').",
+        "proposed_fix": "She's an old woman, Father. You took all the coin she has left to survive the winter.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "npc_quest_lines.brokered",
+        "current_text": "",
+        "problem": "On the return trip to Father Vincent, the dialogue tree forces Henry to repeat his opening, and Vincent repeats his exact demand. Henry's reply needs to acknowledge the repetition to stitch the conversation smoothly.",
+        "proposed_fix": "She already has. Constance admits you kept her out of pure Christian charity.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.threaten",
+        "line_ref": "npc_quest_lines.threaten",
+        "current_text": "",
+        "problem": "Henry threatening to 'break your nose' to a priest is unusually thuggish for his baseline character, who is culturally reflex-Christian and generally respects the cloth even when angry.",
+        "proposed_fix": "Give it here, Father, before I forget you're a man of God and take it by force.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+        "problem": "Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minutes' used, which violates the bible constraints on distance and time.",
+        "proposed_fix": "About time someone helped. You'll find him over by the church, just a short walk to the north-west. Don't let his holy words fool you.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, causing the giver to stare silently before the dialogue menu opens.",
+        "proposed_fix": "Sakra, my back is killing me. And the Father won't even look my way.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener instead of reacting to the giver's obvious discomfort.",
+        "proposed_fix": "You look like you're in pain. Is there something wrong?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "engagement",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "0ef0965edb4e",
+        "field": "npc_quest_lines.N/A",
+        "line_ref": "npc_quest_lines.more_reply",
+        "current_text": "",
+        "problem": "The source story's twist (blackmailing the priest about his Kolin mistress) is set up in `more_reply` but completely orphaned. Henry never brings it up to Father Vincent, making the clue useless.",
+        "proposed_fix": "",
+        "human_options": [
+          "Make `more` mandatory so `persuade` can safely mention the Kolin mistress without epistemic breaches.",
+          "Add a second conditional `persuade` branch that only unlocks if Henry heard the Kolin clue, allowing him to blackmail Father Vincent.",
+          "Move the Kolin accusation into the base `offer` so Henry always knows about it and can use it in his baseline persuade."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Compressing the sacristan witness's Kolin clue into Constance's own dialogue and dropping the complex split between unpaid wages and lent savings is a valid, sympathetic pacing adaptation for a small retrieve quest.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The core dispute—a housekeeper demanding back pay/savings while the priest insists he kept her purely 'in grace' (out of charity) because she was too weak to work—is a direct and faithful adaptation of the 1379 visitation records from Rousínov and Vrané."
+  },
+  "source_dossier": {
+    "story_id": "kept-out-of-charity",
+    "story_title": "Charity Begins at Home",
+    "source_file": "generated-stories.md",
+    "source_story_text": "An old housekeeper at a parsonage says the priest has paid her nothing for five years, forty groschen a year owed, and that she lent him her savings on top — two hundred and thirty groschen all told — and she wants it before she dies. The priest, asked, says the opposite: for four years she has been too weak to work and he has kept her out of charity; the wages stopped because the work did; the savings went on new horses when the glebe's were stolen, and she offered them. Both believe what they say. Henry can press the priest for the money, press her to accept what she has, or learn from the sacristan that the horses' money went on a woman in Kolin, at which point the priest pays quickly. What she does with the groschen is left to her.",
+    "companion_story_text": "",
+    "requirements": [
+      "A parish priest in Kuttenberg or a large village, with an older female servant in his household.",
+      "Optional: a sacristan, bell-ringer or vicar in the same circle."
+    ],
+    "drawn_from": "Voyka, unpaid for five and a half years and owed \"four threescore minus ten groschen\" by her priest (#1088); Prziba, nine years in service, kept \"in grace\" for four because she could no longer work (#1251); a priest whose new church had lost its horses to robbers from Meissen (#4105).",
+    "feasibility_note": "a `retrieve` of money via the holder menu, with a third soul as an optional witness who opens a second persuasion line. The servant is paid or not; her routine is the same either way, so the consequence is entirely in her card and Henry's log.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of money via the holder menu, with a third soul as an optional witness who opens a second persuasion line. The servant is paid or not; her routine is the same either way, so the consequence is entirely in her card and Henry's log."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-1088",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#1088)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 310 [Record #1088].",
+        "date_and_place": "1379 · Vrané nad Vltavou (Wrany)",
+        "summary": "Voyka complains that the priest hasn't paid her yearly wage of 40 groschen for five and a half years, and that she has also lent him money, bringing his total debt to her to 230 groschen.",
+        "original_excerpt": "a sexto medio anno nunquam plebanush) eidem ali- \nquid solvit pro mercede, cum tamen anno quolibet debeat sibi solvere XLa \ngrossos et eidem eciam pecuniam mutuavit, que pecuniee) se extendit ad \nIIII’r sexagenas minus X grossos.",
+        "english_translation": "for five and a half years the parish priest never paid her anything for wages, though in any year he ought to pay her 40 groschen and she also lent him money, which money extends to 4 threescore minus 10 groschen.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=310",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/312.jpg"
+      },
+      {
+        "citation_id": "hap-1251",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#1251)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 350 [Record #1251].",
+        "date_and_place": "1379 · Rousínov (Russinow)",
+        "summary": "The priest explains that his housekeeper Prziba has been with him for nine years; he used to pay her 40 groschen a year, but for the last four years he has kept her out of charity because she is too weak to work.",
+        "original_excerpt": "Item dicit, quod Przibam a novem annis tenet,d) cui a quatuor annis pro\nmercede sua per XL grossos solvit singulis annis, sed iam a quatuor annis\npropterea, quod debilitate) et laborare non potest, tenet in gracia.",
+        "english_translation": "Also he says, that he keeps Prziba for nine years, to whom for four years for her wage he paid 40 groschen each year, but now for four years because she is weakened and cannot work, he keeps her in grace.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=350",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/352.jpg"
+      },
+      {
+        "citation_id": "hap-4105",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1401–1404 (#4105)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. část IV (1401-1404) (1898), p. 294 [Record #4105].",
+        "date_and_place": "1403 · Hořetice (Horzieticz)",
+        "summary": "Johannes, the parish priest of Hořetice, claims he suffered financial damage because robbers from Meissen stole his horses.",
+        "original_excerpt": "deperdicione equorum sibi per Misnenses predones, ut asseruit",
+        "english_translation": "loss of horses taken from him by Meissen robbers, as he asserted",
+        "url": "https://www.rbmonline.cz/portal/book/448?lpage=294",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/448/308.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Where did the rest of the money go?",
+          "ui_prompt": "Where did the rest of the money go?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's an old woman. It's her life savings and she needs it to survive.",
+          "ui_prompt": "She's an old woman. It's her life savings and she needs it to survive.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "Lord have mercy. Take the wretched thing and leave me in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Vincent. I should take it back to Constance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "It's lighter than it was, but at least I have something left. Here is for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Vincent into handing over Constance's heavy leather purse. I returned it to her and she gave me my reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's an old woman. It's her life savings and she needs it to survive.",
+          "ui_prompt": "She's an old woman. It's her life savings and she needs it to survive.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "Lord have mercy. Take the wretched thing and leave me in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Vincent. I should take it back to Constance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "It's lighter than it was, but at least I have something left. Here is for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Vincent into handing over Constance's heavy leather purse. I returned it to her and she gave me my reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Where did the rest of the money go?",
+          "ui_prompt": "Where did the rest of the money go?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's an old woman. It's her life savings and she needs it to survive.",
+          "ui_prompt": "She's an old woman. It's her life savings and she needs it to survive.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "Absolutely not. The church needed the coin more than a servant did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over that purse right now or I'll break your nose.",
+          "ui_prompt": "Hand over that purse right now or I'll break your nose.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "You wouldn't dare strike a man of the cloth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Vincent. I should take it back to Constance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "It's lighter than it was, but at least I have something left. Here is for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened Father Vincent into giving back the purse he took. I brought it to Constance and she paid me for my trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Where did the rest of the money go?",
+          "ui_prompt": "Where did the rest of the money go?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over that purse right now or I'll break your nose.",
+          "ui_prompt": "Hand over that purse right now or I'll break your nose.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "Saints preserve us! There's no need for violence, just take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Vincent. I should take it back to Constance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "It's lighter than it was, but at least I have something left. Here is for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened Father Vincent into giving back the purse he took. I brought it to Constance and she paid me for my trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Where did the rest of the money go?",
+          "ui_prompt": "Where did the rest of the money go?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if Constance admits you kept her out of charity?",
+          "ui_prompt": "What if Constance admits you kept her out of charity?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "If she admits that, I'll return the purse to her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Vincent wants you to admit he kept you out of pure Christian charity.",
+          "ui_prompt": "Father Vincent wants you to admit he kept you out of pure Christian charity.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Fine. If saying that gets my savings back, I was kept out of charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Constance's leather purse.",
+          "ui_prompt": "I've come for Constance's leather purse.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Constance admits you kept her out of pure Christian charity.",
+          "ui_prompt": "Constance admits you kept her out of pure Christian charity.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Vincent",
+          "text": "Finally, some humility. Very well, here is the purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_0ef0965edb4e_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Vincent. I should take it back to Constance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.23]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "It's lighter than it was, but at least I have something left. Here is for your trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Vincent returned the purse after I told him Constance agreed she was kept out of charity. I gave it back to her and she paid me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Where did the rest of the money go?",
+          "ui_prompt": "Where did the rest of the money go?",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Constance's leather purse from Father Vincent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Constance",
+          "text": "Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Constance",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_0ef0965edb4e_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Constance I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0ef0965edb4e_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

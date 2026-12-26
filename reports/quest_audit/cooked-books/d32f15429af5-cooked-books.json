@@ -1,0 +1,1623 @@
+{
+  "quest_id": "d32f15429af5",
+  "name": "Cooked Books",
+  "kind": "retrieve",
+  "story_id": "cooked-books",
+  "story_title": "Cooked Books",
+  "is_enabled": false,
+  "level": "trosecko",
+  "giver_soul": "tvez_kobera",
+  "giver_name": "Sparrow",
+  "target_soul": "tzel_woman_4",
+  "target_name": "Emma",
+  "report_md": "cooked-books/d32f15429af5-cooked-books.md",
+  "scorecard": {
+    "quest_id": "d32f15429af5",
+    "overall_score": 77.2,
+    "raw_score": 81.5,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 23.9,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The core plot is logical, but the resolution is strained: Emma demands her 'widow's portion' and Henry brokering an admission that Sparrow 'owes her silver' results in her surrendering the ledger without actually receiving any silver.",
+      "epistemic_hygiene": "Excellent. No knowledge bleed across branches. The minimal exposition path perfectly relies only on the information Sparrow provides in his initial offer.",
+      "voice_fluency": "Largely authentic, but held back by a few modernisms ('gutless'), an awkward contraction ('who you\\'re'), and a placid abandon reaction that betrays the giver's desperation.",
+      "period_bible_fit": "Fits the world well. The Hungarian levy and offscreen clerk mechanics are solid. 'Morning sun' is a slightly poetic disguised compass bearing, but acceptable given the landmark ('by the well').",
+      "fun_and_engagement": "The stakes are clear and human, and the hear-both-sides dilemma is engaging, even if the final economic payoff is undercooked."
+    },
+    "executive_summary": "The quest successfully establishes a grounded street-level dispute over a literate highwayman's ledger, drawing well on the Rožmberk execution records. However, it struggles to reconcile the source story's high economic stakes (a 200-groschen widow's portion) with the mechanical constraints of a 10-groschen `pay` branch and a purely verbal `broker` resolution, resulting in a somewhat anticlimactic payoff.",
+    "player_experience": "The player encounters a panicking ruffian desperate to avoid a levy, leading to a tense confrontation with his dead friend's bitter widow. The dialogue is generally strong and the epistemic flow is flawless, but the widow surrendering her financial demands for a mere verbal apology or 10 groschen feels slightly unearned.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Smooth flow, but features an awkward contraction in the thanks line."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Perfect epistemic handling; Henry uses the bribe context logically."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "Emma's excuse to accept 10 groschen ('need the apothecary\\'s remedy') is a smart write-around, but still clashes with her 200-groschen bio stakes."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "Functions mechanically, but paying 10 groschen undercuts the high stakes established in the premise."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Emma accepts Sparrow's admission that he owes her silver, but never actually gets paid, making the resolution feel hollow."
+      },
+      {
+        "path_id": "abandon",
+        "status": "MINOR_ISSUES",
+        "note": "Sparrow's reaction is too calm for a man facing a military levy."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing a walk-up hook. The NPC stays silent before the menu opens.",
+        "proposed_fix": "Kurva, this is a disaster! You there, you look like you know how to talk to people.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's distress.",
+        "proposed_fix": "You look like a man with troubles. What's wrong?",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P6.11",
+        "current_text": "",
+        "problem": "Sparrow's reaction to Henry backing out is far too calm ('So be it. I'll manage on my own') for a loudmouthed ruffian panicking about being marched off to war.",
+        "proposed_fix": "Kurva! Fine, walk away! I'll just have to break into her house myself before the bailiff finds me!",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_lines.brokered_yes",
+        "line_ref": "P5.19",
+        "current_text": "",
+        "problem": "The phrase 'gutless coward' uses 'gutless', which leans modern. 'Coward' is sufficient.",
+        "proposed_fix": "Then he's finally admitted he's a coward. Here is the ledger.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P1.16",
+        "current_text": "",
+        "problem": "The contraction 'who you\\'re' is grammatically awkward at the end of a clause.",
+        "proposed_fix": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you are or what you've done.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d32f15429af5",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "npc_quest_lines.brokered",
+        "current_text": "",
+        "problem": "The source story and bio establish the stakes as a 200-groschen widow's portion. The quest tries to bypass this mechanically by having Emma demand an apology (`broker`), but the dialogue says Sparrow must admit 'he owes her silver.' Sparrow agrees he owes it, but pays nothing, and Emma hands over the ledger anyway. This undercuts the economic tension.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change Emma's motivation entirely in the bio and dialogue to focus solely on the apology and a small sum for medicine, dropping the 'widow's portion' angle.",
+          "Implement a custom nested sequence or helper price to facilitate a real transfer of silver between Sparrow and Emma."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The emotional core of the widow's resentment over her husband's hanging is preserved, but the central tension of the source story—a hard economic negotiation over the 200-groschen widow's portion—is flattened into a simple apology or a 10-groschen payout.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects the Rožmberk execution records of literate scribes working with highway bands to track silver, and plausibly integrates the threat of the Hungarian levy."
+  },
+  "source_dossier": {
+    "story_id": "cooked-books",
+    "story_title": "Cooked Books",
+    "source_file": "stories.md",
+    "source_story_text": "The quest giver is a member of a band of thieves. One of the gang could read, write, and figure, and he kept records so the loot could be split fairly. That member was recently captured on a job and hanged, while protecting the rest of the gang. The book-keeper's widow has the records but is refusing to hand them over, and the thieves are afraid she'll turn them in if they visit. Accepting the task and visiting the widow will reveal that she is bitter about her treatment by the gang. She believes her husband was caught because the other members abandoned him, and that they've failed to honor their oath that if any of them were killed, the others would support their family. She demands 200 Groschen for the books, but the thieves are only willing to offer 50. Henry can bargain both to agree on 100 now, and 100 by a Saint's Day in the future.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-185",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#185)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 42 [Record #185].",
+        "date_and_place": "1401 · Soběslav, Písek, Krč (v Soběslavě, z Moravy do Čech, ku Piesku, mezi Krčí a Pieskem)",
+        "summary": "1401 Rožmberk execution-book confession detailing organized Bohemian highway bands splitting silver loot and relying on receivers and tallies. (Archival summary: Under torture before being hanged, Motyčka confesses that his gang rode from Moravia to Bohemia specifically to rob, ambushing merchants near Písek, stealing a fortune in silver and rosaries, and taking the merchants captive back to Moravia.)",
+        "original_excerpt": "Motyčka - v Soběslavě jsa mučen a tu oběšen - pravil jest,\nže on a Francús a některý Petr písař, řčený Hladihlávek, jenž\nse praví z Zálužie, Košík střelec Motyčkóv a Jan Palček88\npravým úmyslem jeli jsú z Moravy do Čech, aby na silnicích\nlúpili i jeli ku Piesku; tu mezi Krčí a Pieskem potkali se s kupci\ni vzeli těm kupcóm za osmdesát hřiven grošóv litého střiebra\na kopu grošóv a pět zlatých a mnoho páteřóv akštianových\na vzali jim tři koně, čtyři samostřiely a ty kupce zejímali89\ni nesli je s sebú do Moravy;",
+        "english_translation": "Motyčka - being tortured in Soběslav and hanged there - said that he and Francús and a certain Petr the scribe, called Hladihlávek, who says he is from Záluží, Košík the shooter of Motyčka and Jan Palček with true intent rode from Moravia to Bohemia to rob on the highways and rode toward Písek; there between Krč and Písek they met merchants and took from those merchants poured silver worth eighty marks of groschen and a kopa of groschen and five gold coins and many agate rosaries and took from them three horses, four crossbows and captured those merchants and carried them with them to Moravia;",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=42",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/42.jpg"
+      },
+      {
+        "citation_id": "hap-1460",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#1460)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 75 [Record #1460].",
+        "date_and_place": "1423 · České Budějovice, Boršov nad Vltavou (Budějovici, Boršov)",
+        "summary": "Rožmberk execution record of a mixed band of townsmen, ploughmen, and literate clerks dividing stolen goods. (Archival summary: A confessant admits under torture that while camped before Budějovice, he and eleven others—including a plowman named Vítek and some Poles—broke into the church in Boršov and stole books and altar cloths.)",
+        "original_excerpt": "It. vyznal, jako ležali před Budějovici, kostel vybili v Boršově, pobrali kniehy, ubrusy etc; najprv on sám, Vítek ratajóv a Jakub a Poláci někací a bylo všech 12.",
+        "english_translation": "Item he confessed how they lay before Budějovice, they broke into the church in Boršov, took books, tablecloths etc; first he himself, Vítek the plowman and Jakub and some Poles, and there were 12 in total.",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=75",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/75.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't she just give it to you?",
+          "ui_prompt": "Why won't she just give it to you?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Because she's a bitter witch who blames us for Christopher swinging. She thinks I owe her silver, but a man makes his own luck in the woods.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "ui_prompt": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "I suppose if they march him off to fight Hungarians, he's as good as dead anyway. Take the blasted thing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the ledger from Emma. I should take it back to Sparrow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you're or what you've done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Emma into handing over the little calfskin book.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "ui_prompt": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "I suppose if they march him off to fight Hungarians, he's as good as dead anyway. Take the blasted thing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the ledger from Emma. I should take it back to Sparrow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you're or what you've done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Emma into handing over the little calfskin book.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't she just give it to you?",
+          "ui_prompt": "Why won't she just give it to you?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Because she's a bitter witch who blames us for Christopher swinging. She thinks I owe her silver, but a man makes his own luck in the woods.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "ui_prompt": "If he doesn't pay the bribe, they'll march him off to fight the Hungarians. Isn't that punishment enough?",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "He can rot in the mud for all I care! My back is broken and I'm scrubbing floors while he drinks. Let him face the swords.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can pay you some silver for your trouble.",
+          "ui_prompt": "I can pay you some silver for your trouble.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "It's not what he owes me, but I need the apothecary's remedy more than I need revenge. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the ledger from Emma. I should take it back to Sparrow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you're or what you've done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid Emma to let the ledger go. It cost me a few groschen, but she finally handed it over.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't she just give it to you?",
+          "ui_prompt": "Why won't she just give it to you?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Because she's a bitter witch who blames us for Christopher swinging. She thinks I owe her silver, but a man makes his own luck in the woods.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can pay you some silver for your trouble.",
+          "ui_prompt": "I can pay you some silver for your trouble.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "It's not what he owes me, but I need the apothecary's remedy more than I need revenge. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the ledger from Emma. I should take it back to Sparrow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you're or what you've done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid Emma to let the ledger go. It cost me a few groschen, but she finally handed it over.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't she just give it to you?",
+          "ui_prompt": "Why won't she just give it to you?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Because she's a bitter witch who blames us for Christopher swinging. She thinks I owe her silver, but a man makes his own luck in the woods.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What exactly do you want him to admit?",
+          "ui_prompt": "What exactly do you want him to admit?",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "If he says the words, that he left Christopher to the rope and owes me, I'll give it to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Emma wants you to admit you left Christopher to the rope, and that you owe her silver.",
+          "ui_prompt": "Emma wants you to admit you left Christopher to the rope, and that you owe her silver.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva! Fine! I left him to the rope, and I owe her this silver. Happy now? Just get me the book!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Christopher's ledger.",
+          "ui_prompt": "I've come for Christopher's ledger.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "That ledger is my rightful widow's portion. Sparrow swore to provide for me when they hanged my husband. I won't give it up until he admits what he did.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Sparrow confessed. He said he left Christopher to the rope and owes you.",
+          "ui_prompt": "Sparrow confessed. He said he left Christopher to the rope and owes you.",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.19]",
+          "beat_kind": "spoken",
+          "speaker": "Emma",
+          "text": "Then he's finally admitted he's a gutless coward. Here is the ledger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_d32f15429af5_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the ledger from Emma. I should take it back to Sparrow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.23]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Bloody hell, you actually got it! Give it here. Like I promised, the master at the mill doesn't care who you're or what you've done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow admitted he left Christopher to the rope, and Emma handed over the ledger.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Geoffrey put me on the muster roll. I have silver for a bribe, but I need Christopher's ledger to find the buried markers. Emma has it in Zhelejov. Fetch it, and I'll tell you which master takes on strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't she just give it to you?",
+          "ui_prompt": "Why won't she just give it to you?",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Because she's a bitter witch who blames us for Christopher swinging. She thinks I owe her silver, but a man makes his own luck in the woods.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "Kurva, good! It's a little calfskin book. She works at the third house in Zhelejov. Just walk a short way down the path towards the morning sun and look by the well. Get it back before she ruins us all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Christopher's ledger from Emma.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Sparrow's name is on the new muster roll, and he needs Christopher's old ledger to find the coin to bribe his way out. Emma has it at the third house in Zhelejov.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Sparrow",
+          "text": "Well? Have you prized my ledger from Emma's grip yet, or are you just here to waste my time?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Sparrow",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_d32f15429af5_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Sparrow I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d32f15429af5_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

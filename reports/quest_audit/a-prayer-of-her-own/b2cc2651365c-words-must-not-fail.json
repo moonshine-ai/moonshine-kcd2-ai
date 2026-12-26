@@ -1,0 +1,2444 @@
+{
+  "quest_id": "b2cc2651365c",
+  "name": "Words Must Not Fail",
+  "kind": "deliver",
+  "story_id": "a-prayer-of-her-own",
+  "story_title": "Words Must Not Fail",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_woman_223",
+  "giver_name": "Christine",
+  "target_soul": "kkut_additive_man_138",
+  "target_name": "Father Ernest",
+  "report_md": "a-prayer-of-her-own/b2cc2651365c-words-must-not-fail.md",
+  "scorecard": {
+    "quest_id": "b2cc2651365c",
+    "overall_score": 48.7,
+    "raw_score": 74.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 10.5,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 16.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The branching logic is fundamentally scrambled. Henry's exact dictation choices trigger the priest reading an embellished version, while his violently embellished choices trigger the priest reading a softened version.",
+      "epistemic_hygiene": "Massive epistemic bleeding at hand-in. Henry's dialogue reports a successful delivery ('He said he'll say it at the altar') across all branches, even when the priest burned the letter or kept it as proof of blasphemy. The journals then falsely claim Henry told Christine the truth.",
+      "voice_fluency": "Exceptional period voice. Christine's icy, restrained hatred is vivid, Father Ernest's exasperation is palpable, and Henry's dictation cadence is spot-on. The giver-dead log is perfect gallows humor.",
+      "period_bible_fit": "Adheres strictly to the bible. Excellent use of a mundane item (ink and seal) for a real human stake. No modernisms, no moralizing, and the stakes remain grounded and personal.",
+      "fun_and_engagement": "The premise is highly compelling and the dictation minigame is a great mechanic, but the broken logic heavily detracts from the agency the player thinks they are exercising."
+    },
+    "executive_summary": "The dialogue is exquisitely written and perfectly captures the dry, grounded KCD tone, but the Skald branch wiring is profoundly broken. The dictation minigame choices and Father Ernest's reading responses are completely mismatched, and the hand-in dialogue forces Henry to report success to Christine even when the priest burns or confiscates the letter, leading to massive epistemic contradictions.",
+    "player_experience": "The player is drawn in by a fantastic hook and an engaging, high-stakes dictation minigame. However, they will be hopelessly confused when their violent embellishments cause the priest to read a peaceful prayer out loud, or when Henry inexplicably tells Christine the priest 'loved the prayer' immediately after the player watched him burn it in disgust.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Ernest accepting the exact, faithful prayer contradicts his bio and the quest premise that he intends to use her faithful words as proof of blasphemy."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Clean epistemically (Henry learns of the brother during dictation), but suffers the same narrative contradiction as canonical_full."
+      },
+      {
+        "path_id": "dictate_embellish",
+        "status": "BROKEN",
+        "note": "Henry proposes hyper-violent additions, but Ernest reads a soft, peaceful prayer. Henry then tells Christine the priest accepted it, while the journal says he told her it was burned."
+      },
+      {
+        "path_id": "dictate_curse",
+        "status": "BROKEN",
+        "note": "Henry chooses to write the exact words, but Ernest reads the hyper-violent version. The same broken hand-in logic applies."
+      },
+      {
+        "path_id": "giver_kept",
+        "status": "PASS",
+        "note": "Works perfectly. Henry's refusal and Christine's anger are well-stitched."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean abandon state."
+      }
+    ],
+    "auto_fixable_issues": [],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "b2cc2651365c",
+        "field": "npc_quest_lines.Skald Branch Logic",
+        "line_ref": "npc_quest_lines.embellish_1",
+        "current_text": "",
+        "problem": "The dictation minigame choices and Father Ernest's reading responses are fundamentally miswired. In Path 3, Henry proposes wildly violent embellishments ('worms take Captain Michael'), but Ernest reads a softened, pious version and burns it. In Path 4, Henry writes the exact dictation, but Ernest reads the hyper-violent embellished version.",
+        "proposed_fix": "",
+        "human_options": [
+          "Correct the Skald graph so Henry's `embellish` choices route to Ernest's `read_over` lines, and Henry's exact `write` choices route to Ernest's exact reading.",
+          "Write new `soften` dialogue choices for Henry to replace `embellish`, which would logically route to Ernest's `read_soft` lines."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "b2cc2651365c",
+        "field": "npc_quest_lines.Skald Branch Logic",
+        "line_ref": "npc_quest_lines.told",
+        "current_text": "",
+        "problem": "The hand-in dialogue is statically reused across all delivery paths, causing massive epistemic bleeding. In Paths 3 and 4, Ernest either burns the prayer or confiscates it as blasphemy, but Henry inexplicably reports 'He said he'll say it at the altar, and that he's surprised at you.' The journals then contradict this dialogue, claiming Henry told Christine the truth.",
+        "proposed_fix": "",
+        "human_options": [
+          "Create distinct hand-in branches (`told_mocked`, `told_cursed`) so Henry accurately reports Ernest burning or confiscating the letter, with matching reactions from Christine.",
+          "Rewrite the mocked/cursed journal logs to reflect that Henry lied to Christine to spare her feelings or get his reward, deliberately reusing the canonical `told` node as a lie."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "source_fidelity",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "b2cc2651365c",
+        "field": "npc_quest_lines.verdict_prayer",
+        "line_ref": "npc_quest_lines.verdict_prayer",
+        "current_text": "",
+        "problem": "In Path 1, Ernest reads the exact faithful dictation ('dies screaming in Prague') and accepts it, saying 'she has kept the rest within what God will hear.' This contradicts his bio (he thinks it is blasphemy) and the source adaptation note (the faithful prayer should be confiscated as blasphemy to unlock Part II).",
+        "proposed_fix": "",
+        "human_options": [
+          "Swap the outcomes so the canonical faithful dictation results in Ernest confiscating the letter (`verdict_cursed`), fulfilling his goal to trap her.",
+          "Rewrite Ernest's exact reading lines and `verdict_prayer` so his acceptance makes narrative sense, and wire the confiscation trap to a different player choice."
+        ]
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "b2cc2651365c",
+        "field": "npc_quest_lines.read_3_over",
+        "line_ref": "npc_quest_lines.verdict_cursed",
+        "current_text": "",
+        "problem": "When Ernest reads the embellished prayer (`read_over`), he explicitly recognizes it as a scribe's forgery ('Somebody has been enjoying himself', 'This is a scribe making sport'). Yet in his very next line (`verdict_cursed`), he declares he will keep it as proof against Christine to show the archdeacon. If he knows it is forged, it is entirely useless as proof.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite `read_1/2/3_over` so Ernest genuinely believes Christine dictated these horrors, justifying his use of the letter as proof.",
+          "Rewrite `verdict_cursed` so Ernest acknowledges he is deliberately using a forged exaggeration to finally get rid of her, adding a corrupt dimension to his character."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The interactive dictation perfectly adapts the consistory act of a woman inventing a prayer into an engaging gameplay mechanic. It captures the emotional core of the historical record while adapting the scope seamlessly for the engine.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Flawless historical integration. The references to Nicopolis (7 years prior), archidiaconal visitations, the mechanics of quill and wax, and period-accurate anti-Ottoman sentiment are all executed perfectly."
+  },
+  "source_dossier": {
+    "story_id": "a-prayer-of-her-own",
+    "story_title": "Words Must Not Fail",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A housemaid in a Kuttenberg burgher's house has been saying a prayer of her own making every night for the brother she lost at Nicopolis, and told her confessor so. He has demanded a written copy to see whether it is Christian, and she can neither write nor say it the same twice. She asks Henry, who can, to sit with her while she says it and write it down, then carry it to the priest. The prayer, when Henry hears it, asks God to send the Turks a plague and her brother's captain a slow death, in among the Our Fathers. Henry can write it as she says it and hand it in (the priest is gentle or not according to his card), write a tidier prayer and give her the credit, or hand her the paper and tell her to burn it and say she forgot.",
+    "companion_story_text": "",
+    "requirements": [
+      "A housemaid in a burgher household in Kuttenberg.",
+      "A priest or confessor in the same parish."
+    ],
+    "drawn_from": "Kaczka, interrogated \"whether she had made any prayers from her own head\", who confessed to one and promised the vicars a written copy (#3060); the Kutná Hora preacher sworn to stop telling fables and neither laugh nor cry in the pulpit (#1684); Nicopolis as fresh trauma with Bohemian dead (`inspiration.md`).",
+    "feasibility_note": "a `deliver` of a custom document created on accept in one of two versions, the choice made in dialogue before it exists; the priest's reception is in his card. Henry's literacy does the work, which the bible says is unusual and true of him. No shrine or church interaction is needed.",
+    "intentional_adaptations": [
+      "Expanded into a two-part arc ('Words Must Not Fail' -> 'Proof Against Her'): Part I lets Henry shape three passages of Christine's prayer for her brother lost at Nicopolis; when written faithfully, Father Ernest confiscates it as 'blasphemy', unlocking Part II's dusk tailing to catch Ernest in housekeeper Matilda's bed.",
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom document created on accept in one of two versions, the choice made in dialogue before it exists; the priest's reception is in his card. Henry's literacy does the work, which the bible says is unusual and true of him. No shrine or church interaction is needed."
+    ],
+    "landing_page_file": "words-must-not-fail.html",
+    "citations": [
+      {
+        "citation_id": "hap-3060",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#3060)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 311 [Record #3060].",
+        "date_and_place": "1378 · Bohemia / Moravia",
+        "summary": "When asked if she composed her own prayers, Kaczka confesses she made one up and promises to give a written copy of it to the vicars.",
+        "original_excerpt": "Interrogata, utrum fecerit ali- quas oraciones de proprio capite, resp., quod fecit unam oracionem, cuius copiam dominis vicariis transmittere promisit.",
+        "english_translation": "Interrogated whether she had made any prayers from her own head, she answered that she made one prayer, a copy of which she promised to transmit to the lord vicars.",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=311",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/327.jpg"
+      },
+      {
+        "citation_id": "hap-1684",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1684)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].",
+        "date_and_place": "1393 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.",
+        "original_excerpt": "promisit, quod ipse amodo non predicabit ad populum fabulas (?) vel alias scripturas appogrifas, sed tantummodo ewangelium et sacram scripturam a ss. patribus approbatam, sicut predicatores catholici solent predicare, et promisit in sermonibus neque ridere neque flere sub pena carceris unius anni",
+        "english_translation": "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty of one year's prison",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=109",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/127.jpg"
+      },
+      {
+        "citation_id": "nicopolis-1396-froissart-schiltberger",
+        "relation": "primary_historical_work",
+        "short_title": "Battle of Nicopolis (25 September 1396) — Froissart & Johann Schiltberger",
+        "bibliographic_citation": "Jean Froissart, Chronicles, Book IV (c. 1400); Johann Schiltberger, Reisebuch / Bondage and Travels (eyewitness crusader captured at Nicopolis in 1396 under King Sigismund), Hakluyt Society (1879).",
+        "date_and_place": "25 September 1396 · Nicopolis on the Danube",
+        "summary": "King Sigismund's crusading army — including Bohemian and Hungarian contingents — was routed by Sultan Bayezid I at Nicopolis seven years before KCD2's 1403 setting, leaving Bohemian families mourning brothers and sons whose fate was never recorded.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Nicopolis",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-817",
+        "relation": "period_archival_parallel",
+        "short_title": "Visitation 1379–82 (#817)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 252 [Record #817].",
+        "date_and_place": "late 14th–early 15th c. · Střížkov (Strziezkow)",
+        "summary": "Archdeacon Pavel of Janovice's visitation protocol (1379–82): a parish bell-ringer testifies that his priest never lets his concubine sleep in the parsonage bed, slipping out instead to visit her in town — the exact real-world pattern behind Part II (*Proof Against Her*). (Archival summary: Wenceslaus the bell-ringer says his priest's concubine, Kunka, was at the parish house yesterday where she bathed and drank before leaving. She often comes to mass on feast days and stays with the priest for lunch, though she has never stayed the night in Wenceslaus's presence, and the priest visits her in Střížkov.)",
+        "original_excerpt": "Item dicit, quod plebanus ipsius habuit concubinam Kunkam no-\nmine, de qua dicit, ut vicarius, supra proximus testis, et dicit, quod heri\nfuit in domo dotis et balniabatur ibidem in dote et bibens recessit, et dicit,\nquod sepe venit ad missam diebus festivis, et tunc manet ibidem circa ple-\nbanum in prandio, sed nunquam ibidem in presencia sui pernoctavit; et\nipse plebanus visitat ibidem in Strziezkow et conspiciendo bona recedit.",
+        "english_translation": "Also he says, that his priest had a concubine Kunka by name, of whom he says, as the vicar, the previous witness above, and says, that yesterday she was in the parish house and was bathing there in the parish house and drinking she left, and he says, that she often comes to mass on feast days, and then remains there near the priest at lunch, but never spent the night there in his presence; and the priest himself visits there in Strziezkow and inspecting goods leaves.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=252",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/254.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "hail",
+          "speaker": "Christine",
+          "text": "You. You there, with the sword. Do you know your letters?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_b2cc2651365c_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does the priest want it in writing?",
+          "ui_prompt": "Why does the priest want it in writing?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "He thinks I'll give up rather than find someone to write it. He wants to shame me into silence about my brother, but I won't be silenced.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll write it as you say it.",
+          "ui_prompt": "I'll write it as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1",
+          "provenance": "npc_quest_lines.write_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Every word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1_reply",
+          "provenance": "npc_quest_lines.write_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on. I'm putting it down as you give it.",
+          "ui_prompt": "Go on. I'm putting it down as you give it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2",
+          "provenance": "npc_quest_lines.write_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Let him read that and tell me it isn't Christian.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2_reply",
+          "provenance": "npc_quest_lines.write_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Every word, as you say it.",
+          "ui_prompt": "Every word, as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3",
+          "provenance": "npc_quest_lines.write_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Every word. Let the priest choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3_reply",
+          "provenance": "npc_quest_lines.write_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "ui_prompt": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.23]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "From that woman? Hand it here. Let us see if she has finally put her blasphemies where the archdeacon can read them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.24]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "For the soul of her brother Matthew, abandoned at Nicopolis. Abandoned. She cannot pray for the dead without accusing the living. But a prayer for a soul is a prayer, and I will say it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_1",
+          "provenance": "npc_quest_lines.read_1",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.25]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "A black sickness on the Turks. The heathen she may leave to God's anger. Better Christians than her have asked worse of Him against the Turk, and I will not quarrel over that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_2",
+          "provenance": "npc_quest_lines.read_2",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.26]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "And here it is. She asks God to rot a man's limbs and kill him screaming. A Christian man, by name.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_3",
+          "provenance": "npc_quest_lines.read_3",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.27]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "She prays for her brother's soul, and she has kept the rest within what God will hear. That I can carry to the altar. Tell her it will be said. And tell her I am surprised. Three times I have preached against her tongue, and this gives me nothing to show for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_verdict_prayer",
+          "provenance": "npc_quest_lines.verdict_prayer",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Father Ernest. Christine will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.29]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.30]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "ui_prompt": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.31]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Surprised, was he? My brother is prayed for in God's own house at last. I owe you my thanks, and a straight answer to whatever you want to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.32]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put Christine's prayer in Father Ernest's hand. He read it and will say it at the altar. Now I should return to Christine and tell her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_write_1"
+        ],
+        [
+          "giver",
+          "dict_write_2"
+        ],
+        [
+          "giver",
+          "dict_write_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll write it as you say it.",
+          "ui_prompt": "I'll write it as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1",
+          "provenance": "npc_quest_lines.write_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Every word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1_reply",
+          "provenance": "npc_quest_lines.write_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on. I'm putting it down as you give it.",
+          "ui_prompt": "Go on. I'm putting it down as you give it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2",
+          "provenance": "npc_quest_lines.write_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Let him read that and tell me it isn't Christian.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2_reply",
+          "provenance": "npc_quest_lines.write_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Every word, as you say it.",
+          "ui_prompt": "Every word, as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3",
+          "provenance": "npc_quest_lines.write_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Every word. Let the priest choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3_reply",
+          "provenance": "npc_quest_lines.write_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "ui_prompt": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "From that woman? Hand it here. Let us see if she has finally put her blasphemies where the archdeacon can read them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.21]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "For the soul of her brother Matthew, abandoned at Nicopolis. Abandoned. She cannot pray for the dead without accusing the living. But a prayer for a soul is a prayer, and I will say it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_1",
+          "provenance": "npc_quest_lines.read_1",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.22]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "A black sickness on the Turks. The heathen she may leave to God's anger. Better Christians than her have asked worse of Him against the Turk, and I will not quarrel over that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_2",
+          "provenance": "npc_quest_lines.read_2",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.23]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "And here it is. She asks God to rot a man's limbs and kill him screaming. A Christian man, by name.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_3",
+          "provenance": "npc_quest_lines.read_3",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.24]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "She prays for her brother's soul, and she has kept the rest within what God will hear. That I can carry to the altar. Tell her it will be said. And tell her I am surprised. Three times I have preached against her tongue, and this gives me nothing to show for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_verdict_prayer",
+          "provenance": "npc_quest_lines.verdict_prayer",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.25]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Father Ernest. Christine will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.26]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.27]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "ui_prompt": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.28]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Surprised, was he? My brother is prayed for in God's own house at last. I owe you my thanks, and a straight answer to whatever you want to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.29]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put Christine's prayer in Father Ernest's hand. He read it and will say it at the altar. Now I should return to Christine and tell her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_write_1"
+        ],
+        [
+          "giver",
+          "dict_write_2"
+        ],
+        [
+          "giver",
+          "dict_write_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "dictate_embellish",
+      "title": "Dictation Embellished (Burned as Scribe's Sport)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "hail",
+          "speaker": "Christine",
+          "text": "You. You there, with the sword. Do you know your letters?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_b2cc2651365c_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does the priest want it in writing?",
+          "ui_prompt": "Why does the priest want it in writing?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "He thinks I'll give up rather than find someone to write it. He wants to shame me into silence about my brother, but I won't be silenced.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Let me give it weight. Matthew, the bravest man who ever bore a sword, left to the Turks by cowards who still breathe.",
+          "ui_prompt": "Let me give it weight. Matthew, the bravest man who ever bore a sword, left to the Turks by cowards who still breathe.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_1",
+          "provenance": "npc_quest_lines.embellish_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_1"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Yes. Yes, that's him. Write that, every word of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_1_reply",
+          "provenance": "npc_quest_lines.embellish_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_1"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_1"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I could make it stronger. That God open the earth under the Turks and swallow their cities, children and all.",
+          "ui_prompt": "I could make it stronger. That God open the earth under the Turks and swallow their cities, children and all.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_2",
+          "provenance": "npc_quest_lines.embellish_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_2"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Into ash. Yes. Write that, and write it large.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_2_reply",
+          "provenance": "npc_quest_lines.embellish_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_2"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_2"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you want him to feel it: the worms take Captain Michael living, and his own mother spits on his grave.",
+          "ui_prompt": "If you want him to feel it: the worms take Captain Michael living, and his own mother spits on his grave.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_3",
+          "provenance": "npc_quest_lines.embellish_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_3"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "His own mother. Yes. Write it, write all of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_embellish_3_reply",
+          "provenance": "npc_quest_lines.embellish_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_3"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_3"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_embellish_3"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "ui_prompt": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.23]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "From that woman? Hand it here. Let us see if she has finally put her blasphemies where the archdeacon can read them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.24]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "For the soul of her brother Matthew, who fell at Nicopolis. Well. That is a prayer, plainly put. I will say it with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_1_soft",
+          "provenance": "npc_quest_lines.read_1_soft",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.25]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "That God turn the Turks from their cruelty and bring home the men they hold. That is well asked. I did not think she had it in her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_2_soft",
+          "provenance": "npc_quest_lines.read_2_soft",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "And the captain she leaves to God's judgment. Good. That is where he belongs, and it is the first wise thing she has said of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_3_soft",
+          "provenance": "npc_quest_lines.read_3_soft",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.27]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "I know her tongue, and this is not it. Either she found a scribe who made sport of her grief, or you did. The archdeacon would see a scribe's hand in it before I finished reading, so it is no use to me. I will pray for Matthew's soul, since that much is hers. The rest goes in the fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_verdict_mocked",
+          "provenance": "npc_quest_lines.verdict_mocked",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Father Ernest. Christine will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.29]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.30]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "ui_prompt": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.31]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Surprised, was he? My brother is prayed for in God's own house at last. I owe you my thanks, and a straight answer to whatever you want to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.32]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Ernest burned the prayer, claiming someone had made sport of Christine's grief. He will only pray for Matthew. I told Christine, but she shrugged and thanked me anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_completed_mocked",
+          "provenance": "npc_quest_lines.log_completed_mocked",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_embellish_1"
+        ],
+        [
+          "giver",
+          "dict_embellish_2"
+        ],
+        [
+          "giver",
+          "dict_embellish_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "mocked"
+    },
+    {
+      "path_id": "dictate_curse",
+      "title": "Dictation Cursed (Refused as Blasphemy)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "hail",
+          "speaker": "Christine",
+          "text": "You. You there, with the sword. Do you know your letters?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_b2cc2651365c_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does the priest want it in writing?",
+          "ui_prompt": "Why does the priest want it in writing?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "He thinks I'll give up rather than find someone to write it. He wants to shame me into silence about my brother, but I won't be silenced.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll write it as you say it.",
+          "ui_prompt": "I'll write it as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1",
+          "provenance": "npc_quest_lines.write_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Every word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1_reply",
+          "provenance": "npc_quest_lines.write_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on. I'm putting it down as you give it.",
+          "ui_prompt": "Go on. I'm putting it down as you give it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2",
+          "provenance": "npc_quest_lines.write_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Let him read that and tell me it isn't Christian.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2_reply",
+          "provenance": "npc_quest_lines.write_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Every word, as you say it.",
+          "ui_prompt": "Every word, as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3",
+          "provenance": "npc_quest_lines.write_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Every word. Let the priest choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3_reply",
+          "provenance": "npc_quest_lines.write_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "ui_prompt": "I have a letter for you. From Christine, the housekeeper at Platnerska.",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.23]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "From that woman? Hand it here. Let us see if she has finally put her blasphemies where the archdeacon can read them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.24]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "The bravest man who ever bore a sword. Cowards who still draw breath. Did she say that, or did the hand that wrote this get carried away?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_1_over",
+          "provenance": "npc_quest_lines.read_1_over",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.25]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "The earth to open and swallow their cities. Children born into ash. This is not a prayer, it is a tavern tale. Somebody has been enjoying himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_2_over",
+          "provenance": "npc_quest_lines.read_2_over",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.26]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "The worms to take him living. His own mother to spit on his grave. No housekeeper talks so. This is a scribe making sport.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_read_3_over",
+          "provenance": "npc_quest_lines.read_3_over",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.27]",
+          "beat_kind": "spoken",
+          "speaker": "Father Ernest",
+          "text": "That is a curse, not a prayer, and a curse put in God's mouth is blasphemy. I will not carry it to the altar. This I keep. The archdeacon comes at the next visitation, and he has heard me on Christine from the pulpit three times and done nothing. He cannot do nothing with this in his hand. Tell her so.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_holder_verdict_cursed",
+          "provenance": "npc_quest_lines.verdict_cursed",
+          "dialog_file": "q_b2cc2651365c_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Father Ernest. Christine will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.29]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.30]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "ui_prompt": "He read it. He said he'll say it at the altar, and that he's surprised at you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.31]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Surprised, was he? My brother is prayed for in God's own house at last. I owe you my thanks, and a straight answer to whatever you want to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.32]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Ernest kept Christine's prayer as proof of blasphemy. I told Christine, who counted it a victory anyway, and she gave me her thanks as promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_completed_cursed",
+          "provenance": "npc_quest_lines.log_completed_cursed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_write_1"
+        ],
+        [
+          "giver",
+          "dict_write_2"
+        ],
+        [
+          "giver",
+          "dict_write_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "cursed"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "hail",
+          "speaker": "Christine",
+          "text": "You. You there, with the sword. Do you know your letters?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_b2cc2651365c_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does the priest want it in writing?",
+          "ui_prompt": "Why does the priest want it in writing?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "He thinks I'll give up rather than find someone to write it. He wants to shame me into silence about my brother, but I won't be silenced.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll write it as you say it.",
+          "ui_prompt": "I'll write it as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1",
+          "provenance": "npc_quest_lines.write_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Every word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1_reply",
+          "provenance": "npc_quest_lines.write_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on. I'm putting it down as you give it.",
+          "ui_prompt": "Go on. I'm putting it down as you give it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2",
+          "provenance": "npc_quest_lines.write_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Let him read that and tell me it isn't Christian.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2_reply",
+          "provenance": "npc_quest_lines.write_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Every word, as you say it.",
+          "ui_prompt": "Every word, as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3",
+          "provenance": "npc_quest_lines.write_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Every word. Let the priest choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3_reply",
+          "provenance": "npc_quest_lines.write_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P5.19]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P5.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.23]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm not carrying that to the priest. I'm done with it.",
+          "ui_prompt": "I'm not carrying that to the priest. I'm done with it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_keep",
+          "provenance": "npc_quest_lines.keep",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P5.24]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You useless coward! You're as bad as the rest of them. Give it back to me, I'll find a real man to do it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_kept_reply",
+          "provenance": "npc_quest_lines.kept_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P5.25]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I decided not to deliver the prayer and told Christine as much. She was furious, but I refuse to get caught between a bitter housekeeper and a priest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_completed_kept",
+          "provenance": "npc_quest_lines.log_completed_kept",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_write_1"
+        ],
+        [
+          "giver",
+          "dict_write_2"
+        ],
+        [
+          "giver",
+          "dict_write_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "keep"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "kept"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "hail",
+          "speaker": "Christine",
+          "text": "You. You there, with the sword. Do you know your letters?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_b2cc2651365c_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Stop there. I asked if you know your letters, and I will have an answer. There is a thing I need written, and nobody under this roof can do it, nor anybody in this street I would trust with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can read and write. What is it you need written?",
+          "ui_prompt": "I can read and write. What is it you need written?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "My master won't have me seen at the church, and I can't leave this house. Take my written prayer to Father Ernest by the parish church. Put it in his hand, and you'll have my thanks and a straight answer to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does the priest want it in writing?",
+          "ui_prompt": "Why does the priest want it in writing?",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "He thinks I'll give up rather than find someone to write it. He wants to shame me into silence about my brother, but I won't be silenced.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "The ink's in the horn and the quill's cut. Write what I say and nothing else, and don't you dare pretty it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_begin",
+          "provenance": "npc_quest_lines.dictate_begin",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Write this. Father Ernest, you demanded my words in ink, and here they are. I pray every night for the soul of my brother Matthew, who was abandoned at Nicopolis by the men who should have stood with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_1",
+          "provenance": "npc_quest_lines.dictate_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll write it as you say it.",
+          "ui_prompt": "I'll write it as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1",
+          "provenance": "npc_quest_lines.write_1",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Every word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_1_reply",
+          "provenance": "npc_quest_lines.write_1_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "And I pray that God strikes down the Turks with a black sickness, every one of them, for what they did to the men they took.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_2",
+          "provenance": "npc_quest_lines.dictate_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_1"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on. I'm putting it down as you give it.",
+          "ui_prompt": "Go on. I'm putting it down as you give it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2",
+          "provenance": "npc_quest_lines.write_2",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Good. Let him read that and tell me it isn't Christian.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_2_reply",
+          "provenance": "npc_quest_lines.write_2_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Furthermore, I pray that Captain Michael, who fled the field and left his men to the slaughter, is visited by a slow and agonizing rot upon his limbs, that he suffers exactly as Matthew suffered, and that he dies screaming in Prague.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_3",
+          "provenance": "npc_quest_lines.dictate_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_2"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Every word, as you say it.",
+          "ui_prompt": "Every word, as you say it.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3",
+          "provenance": "npc_quest_lines.write_3",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "Every word. Let the priest choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_write_3_reply",
+          "provenance": "npc_quest_lines.write_3_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "There. These are my words, and I will not take them back. Sign it Christine of Platnerska, fold it, and put the wax to it. My thumb goes in the seal. Now take it to him, and don't let him send you off with it unread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_dictate_done",
+          "provenance": "npc_quest_lines.dictate_done",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "You'll find Ernest by the parish church during the day. Out this door and towards the market, it's only a short stroll.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "dict_write_3"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Christine's letter to Father Ernest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Christine gave me a written prayer for her dead brother and wants it delivered to Father Ernest. He is usually found by the parish church during the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Well? Have you seen Father Ernest yet? My prayer is heavy to bear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "spoken",
+          "speaker": "Christine",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_b2cc2651365c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.25]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Christine I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2cc2651365c_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "dict_write_1"
+        ],
+        [
+          "giver",
+          "dict_write_2"
+        ],
+        [
+          "giver",
+          "dict_write_3"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

@@ -1,0 +1,1887 @@
+{
+  "quest_id": "ab368bb03875",
+  "name": "One Cheese by St. Gall's",
+  "kind": "retrieve",
+  "story_id": "one-cheese-by-st-gall-s",
+  "story_title": "One Cheese by St. Gall's",
+  "is_enabled": false,
+  "level": "trosecko",
+  "giver_soul": "tsem_man_22",
+  "giver_name": "Thomas",
+  "target_soul": "tsem_man_20",
+  "target_name": "Hugh",
+  "report_md": "one-cheese-by-st-gall-s/ab368bb03875-one-cheese-by-st-gall-s.md",
+  "scorecard": {
+    "quest_id": "ab368bb03875",
+    "overall_score": 68.7,
+    "raw_score": 73.7,
+    "mechanical_subscore": 15.5,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Strong foundational story of a petty village grievance, hindered only by location instructions that misdirect the player away from the NPC's actual schedule, and an empty reward promise.",
+      "epistemic_hygiene": "No unearned knowledge is assumed, but the `holder_broker` path fails conversational stitching severely by forcing Henry and Hugh to repeat their initial `open` and `refuse` lines before accepting the apology.",
+      "voice_fluency": "Voice is appropriately stubborn and profane ('Sakra!'), though the scene suffers from a missing walk-up bark, a generic player opener, and slightly truncated completion logs.",
+      "period_bible_fit": "Captures the mundane nature of 1403 disputes beautifully, but totally misses deploying the 'St. Gall's' phrasing from its own title to flavor the deadline.",
+      "fun_and_engagement": "Hearing both sides of a small neighborhood feud is a KCD2 staple. Bribing, threatening, or brokering an apology gives the player satisfying levers to pull."
+    },
+    "executive_summary": "The quest successfully adapts a medieval consistory record of a 'one cheese' penalty into a grounded, petty neighbour squabble that perfectly fits KCD2's tone. The core dilemma between bruised ego and a bailiff's legal ruling yields excellent player agency with multiple resolution paths. However, the scene requires intervention for a major mechanical reward disconnect (promising physical goods but delivering empty inventory) and broken conversational stitching on the peace-brokering return path.",
+    "player_experience": "The player encounters a highly relatable village dispute over a broken fence, a wandering calf, and a bruised ego. Negotiating between the two stubborn farmers feels authentic to the period, and the option to bribe, threaten, or broker peace respects player freedom. However, immersion breaks if the player chooses to mediate, as returning to Hugh causes jarringly repeated opening dialogue. At hand-in, being promised bacon and grain but receiving nothing in inventory deflates the conclusion.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Clean persuasion path, though the reward disconnect at hand-in disrupts the ending."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Safely assumes Hugh volunteers the 'insult' context when refusing."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Clean branch transition from failed persuasion to successful threat."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Hugh's defiance collapsing under intimidation plays out naturally."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Bribing a stubborn neighbor to drop his pride is highly appropriate."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Major stitching flaw: P6.16 & P6.17 repeat the exact introduction lines despite Henry returning contextually to deliver an apology."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean and functional."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "",
+        "problem": "Thomas tells Henry to find Hugh 'working the meadow... down towards the lower mill', but Hugh's daily schedule has him loitering at his own farm parcel (`peasants parcel04`). This will misdirect the player.",
+        "proposed_fix": "Good. Don't let him talk you in circles. You'll find him sulking around his yard, just across the lane from my door.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.log_completed_persuaded",
+        "line_ref": "P1.17",
+        "current_text": "",
+        "problem": "The completion logs omit the hand-in and the giver's reaction, missing the standard KCD2 journal format (e.g. 'I brought the item to X. He was glad.').",
+        "proposed_fix": "I convinced Hugh to hand over the cheese and brought it back to Thomas. He was finally satisfied.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "P1.01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence is empty, making the giver stare silently until the player opens dialogue.",
+        "proposed_fix": "Sakra! The nerve of that man...",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting to Thomas's evident anger and gesticulation.",
+        "proposed_fix": "You look like you're ready to hit someone. What's wrong?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.dialogue_graph",
+        "line_ref": "P6.16-P6.17",
+        "current_text": "",
+        "problem": "When Henry returns to Hugh to deliver Thomas's apology, he repeats his exact `open` line ('Thomas sent me...') and Hugh repeats his `refuse` line verbatim before advancing to the new `brokered` line.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add an entry condition on the `open` node so it only triggers if Henry hasn't spoken to Hugh yet.",
+          "Route the return path directly to a return hub where Henry says 'I'm back about the cheese.'"
+        ]
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'a sack of good grain and a side of bacon at the killing'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Quest explicitly promises physical goods ('a sack of good grain and a side of bacon'), and hand-in text confirms it, but `reward_class` is empty and `reward_groschen=0`. The player gets nothing.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Populate `reward_class` with a grain sack and bacon GUID to match the text.",
+          "Change `reward_groschen` to 15, and rewrite `offer` and `thanks` to promise and deliver 'a few groschen'."
+        ]
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ab368bb03875",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.02",
+        "current_text": "",
+        "problem": "The quest is titled 'One Cheese by St. Gall's', referring to the historical deadline format from the primary source, but St. Gall's is never mentioned in the text.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add 'by St. Gall's day' to the `offer` deadline explanation while fixing the reward mention in M03."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Translates the historical dispute into a highly fitting peasant quarrel over a fence and a calf. The friction over crossing the lane perfectly captures the petty domestic stakes prized by the KCD2 bible.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects the historical consistory record (#4142) of imposing a single cheese as a formal penalty to settle minor disputes."
+  },
+  "source_dossier": {
+    "story_id": "one-cheese-by-st-gall-s",
+    "story_title": "One Cheese by St. Gall's",
+    "source_file": "generated-stories.md",
+    "source_story_text": "Two neighbours in Semine took their quarrel about a fence to the bailiff, who ruled that one owes the other a cheese, to be handed over by St. Gall's day, and considered the matter closed. It is not closed. The loser will not carry a cheese across the lane to a man who called him a thief in front of the village, and asks Henry to deliver it; he'll give Henry a cheese and a few groschen for his legs. The winner refuses to accept a cheese from Henry: the ruling was that the neighbour give it, and he means to see him do it. Henry can bring either man round (persuading one is enough), give the winner a different cheese and tell the loser it's done, or eat the cheese and tell each man the other refused.",
+    "companion_story_text": "",
+    "requirements": [
+      "Two villagers or farmers in adjacent households in the same settlement."
+    ],
+    "drawn_from": "the dean of Hradec ordered by an arbitrator to give the notary Peter \"one cheese\" by the feast of the showing of relics, under pain of excommunication (#4142); an arbiter commanding a cleric and a knight \"to be good friends and to stop badmouthing one another\" (#2672).",
+    "feasibility_note": "a `deliver` of the existing cheese item, with the recipient's refusal handled in the holder menu on either man. The lie branches are journal and dialogue only. Small enough to be a village's first quest.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of the existing cheese item, with the recipient's refusal handled in the holder menu on either man. The lie branches are journal and dialogue only. Small enough to be a village's first quest."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-4142",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1401–1404 (#4142)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. část IV (1401-1404) (1898), p. 320 [Record #4142].",
+        "date_and_place": "1404 · Probluz",
+        "summary": "Nicolaus, dean of Hradec and priest in Probluz, is ordered by an arbitrator to give a cheese to the notary Peter by the feast of the showing of relics, under pain of excommunication.",
+        "original_excerpt": "Nicolaus dictus Dubanek decanus Gradicensis plebanus\nin Probluz promisit stare et obedire arbitrio d. Hassconis, qui\neidem mandavit, hinc et f. ostensionis reliquiarum unum caseum\nPetro notario dare sub excom. pena.",
+        "english_translation": "Nicolaus called Dubanek, dean of Hradec [and] pleban in Probluz, promised to stand and obey the arbitration of dominus Hassek, who ordered the same to give one cheese to Peter the notary between now and the feast of the showing of relics under penalty of excommunication.",
+        "url": "https://www.rbmonline.cz/portal/book/448?lpage=320",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/448/334.jpg"
+      },
+      {
+        "citation_id": "hap-2672",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#2672)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 67 [Record #2672].",
+        "date_and_place": "1373 · Bohemia / Moravia",
+        "summary": "An arbiter resolving a legal dispute between a cleric and a knight formally commands them to be good friends and to stop badmouthing one another.",
+        "original_excerpt": "Item pronuncciavit, quod sint amici boni et unus alteri non detrahant.",
+        "english_translation": "Also he pronounced that they should be good friends and one should not disparage the other.",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=67",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/83.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "ui_prompt": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Christ! Fine, take it. I don't want the bailiff's men trampling my yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I spoke with Hugh and convinced him to hand the cheese over to me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "ui_prompt": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Christ! Fine, take it. I don't want the bailiff's men trampling my yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I spoke with Hugh and convinced him to hand the cheese over to me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "ui_prompt": "The bailiff ruled on it. If you don't pay, he'll just send his men.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Let him send them. You don't call a man a thief over a wandering calf unless you mean to draw blood. My honour comes first.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the cheese before I lose my temper and take it from you.",
+          "ui_prompt": "Give me the cheese before I lose my temper and take it from you.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I've worked this hard dirt all my life. You think I scare that easily?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I had to threaten Hugh, but he eventually gave the cheese to me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the cheese before I lose my temper and take it from you.",
+          "ui_prompt": "Give me the cheese before I lose my temper and take it from you.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "You're as bad as him. Take the cursed thing and get off my land.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I had to threaten Hugh, but he eventually gave the cheese to me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if I pay you for your trouble? Would you let it go then?",
+          "ui_prompt": "What if I pay you for your trouble? Would you let it go then?",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Silver is silver. I suppose it covers the insult. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I gave Hugh some of my own coin so he would part with the cheese.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if Thomas takes back his insult?",
+          "ui_prompt": "What if Thomas takes back his insult?",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "If he admits I'm no thief, he can have his cheese.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hugh won't hand it over unless you take back your insult and admit he's no thief.",
+          "ui_prompt": "Hugh won't hand it over unless you take back your insult and admit he's no thief.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Fine. I take it back. He's a clumsy fool, not a thief. Just get me that cheese.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "ui_prompt": "Thomas sent me for the cheese the bailiff ordered you to pay.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas takes it back. He says you're no thief.",
+          "ui_prompt": "Thomas takes it back. He says you're no thief.",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Then my name is clear. Here, give him his cheese.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_ab368bb03875_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the cheese from Hugh. I should take it back to Thomas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Finally. About time he learned some respect. Here's your grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hugh that Thomas took back his insult. He surrendered the cheese to me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just bring it over himself?",
+          "ui_prompt": "Why won't he just bring it over himself?",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the cheese from Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas",
+          "text": "Bloody hell, don't tell me Hugh is still clinging to my cheese?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_ab368bb03875_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Thomas I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ab368bb03875_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

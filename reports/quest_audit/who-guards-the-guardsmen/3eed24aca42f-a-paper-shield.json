@@ -1,0 +1,1562 @@
+{
+  "quest_id": "3eed24aca42f",
+  "name": "A Paper Shield",
+  "kind": "retrieve",
+  "story_id": "who-guards-the-guardsmen",
+  "story_title": "A Blind Eye",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_286",
+  "giver_name": "Jezhek",
+  "target_soul": "kkut_man_326",
+  "target_name": "Hermann",
+  "report_md": "who-guards-the-guardsmen/3eed24aca42f-a-paper-shield.md",
+  "scorecard": {
+    "quest_id": "3eed24aca42f",
+    "overall_score": 75.7,
+    "raw_score": 80.4,
+    "mechanical_subscore": 14.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot causality is rock solid and the stakes are human and clear. The only flaw is a journal entry that claims Henry committed physical violence when he only used verbal intimidation.",
+      "epistemic_hygiene": "Information flows perfectly. The minimal exposition path is fully supported by the initial offer, and there are no magical leaps in logic on alternate paths.",
+      "voice_fluency": "NPCs and Henry mostly sound authentic to their class, though a few lines lean on modern idioms ('Wait a minute', 'shiny badge') or generic fallback openers.",
+      "period_bible_fit": "Overall strong, but slips slightly with the use of 'minutes' for distance and 'magistrate' rather than Captain or Bailiff for local authority.",
+      "fun_and_engagement": "The non-monetary heavy weapons training reward is a fantastic motivator, and the conflict between the two men is compelling and grounded."
+    },
+    "executive_summary": "A structurally tight, rewarding retrieval quest that smartly adapts the 'A Blind Eye' source story. By placing the insurance letter in the hands of a camp soldier rather than requiring a full bandit-camp raid, the scene maintains the source's moral tension (keeping the letter as leverage vs. reporting) while fitting neatly into the urban guard ecology. The primary issues are minor anachronisms ('minutes', 'magistrate', 'shiny badge') and a journal bleed on the threaten path that incorrectly assumes a physical fight occurred.",
+    "player_experience": "The player follows up on the previous quest's revelation, stepping into a tense standoff between a terrified informant and a cynical soldier. The dialogue is snappy, and rewarding the player with mace/axe training rather than groschen creates a memorable and highly valuable payoff. The branches accommodate multiple playstyles smoothly.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows cleanly; narrative stakes are clearly communicated."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "The offer gives enough context for Henry to proceed without asking 'more'."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Mechanically correct; the threat fails, leading to implied offscreen gameplay/theft to acquire the item."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "MINOR_ISSUES",
+        "note": "Journal log bleed: states Henry slapped Hermann around, but the dialogue shows a peaceful (if tense) surrender without blows."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Trading 10 groschen for heavy weapons training is an excellent bargain for the player."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit with appropriate shrug journal."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_text.log_completed_threatened",
+        "line_ref": "P4.17",
+        "current_text": "",
+        "problem": "Journal text 'I slapped Hermann around a little' claims Henry committed physical violence, which contradicts the `threaten_yes` path where Hermann verbally surrenders the letter without a fight.",
+        "proposed_fix": "I threatened Hermann until he handed over the sealed letter, and brought it back to Jezhek. He had his proof, and taught me how to use a mace.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.more",
+        "line_ref": "P1.03",
+        "current_text": "",
+        "problem": "Henry suggests going to the 'magistrate'. In 1403 Kuttenberg, the local authority would be the Captain or the Bailiff.",
+        "proposed_fix": "<Response Role=\"HENRY\"><Text>Why don't you just tell the Captain of the guards?</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+        "problem": "Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern time unit 'few minutes' walk', prohibited by bible.md.",
+        "proposed_fix": "<Response Role=\"JEZHEK\"><Text>Praise be! You'll find him in the meadow, right by Pach. It's just a short walk south-west from here. Look for the muddy tents.</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.greet_settle_unasked",
+        "line_ref": "M04",
+        "current_text": "Wait a minute, is that my sealed letter? How in God's name did you get that back from Hermann?",
+        "problem": "Matched `Wait a minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern idiom 'Wait a minute', prohibited by bible.md.",
+        "proposed_fix": "<Response Role=\"JEZHEK\"><Text>Hold on, is that my sealed letter? How in God's name did you get that back from Hermann?</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "M05",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "P1.11",
+        "current_text": "You don't need a fight with the town watch over one piece of parchment.",
+        "problem": "Matched `town watch`: Wrong civic institution; 1403 Kuttenberg/Trosky law is enforced by the `bailiff`, `catchpoles`, or `guards` (`SKILL.md` §10.B). — Refers to the 'town watch'. The more appropriate KCD2 localized terminology is 'town guards'.",
+        "proposed_fix": "<Response Role=\"HENRY\"><Text>You don't need a fight with the town guards over one piece of parchment.</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "P1.10",
+        "current_text": "",
+        "problem": "Hermann calls Jezhek a 'boy with a shiny badge', which evokes a modern police trope. A tabard or livery fits 1403 better.",
+        "proposed_fix": "<Response Role=\"HERMANN\"><Text>That paper is my insurance against the guards. You think I'll just give it away to some boy in his new tabard? Not a chance.</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "P1.01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, leaving the giver silently staring before the dialogue menu opens.",
+        "proposed_fix": "<Response Role=\"JEZHEK\"><Text>Over here, Henry. Keep your voice down.</Text></Response>",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3eed24aca42f",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback `opener` rather than reacting to Jezhek's nervous, shoulder-glancing demeanour established in his bio.",
+        "proposed_fix": "<Response Role=\"HENRY\"><Text>You're looking jumpy. Is everything alright?</Text></Response>",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Compressing the trip to an active bandit camp into confronting a corrupt royal camp soldier (Hermann) is an excellent editorial choice that preserves the 'insurance' dilemma, the target's fear of reprisal, and the skill-training reward while keeping the scope grounded.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Aligns perfectly with the 1399 Rožmberk and 1419 Jihlava execution records detailing systemic collusion between local officials, innkeepers, and highwaymen."
+  },
+  "source_dossier": {
+    "story_id": "who-guards-the-guardsmen",
+    "story_title": "A Blind Eye",
+    "source_file": "stories.md",
+    "source_story_text": "A guard is complaining to another guard about a new colleague who's causing problems by being too keen and reporting other guards for minor infractions like nipping into a tavern on their rounds. They want to embarass him and teach him to be loyal to those on his team. The quest-giver wants Henry to befriend him by claiming Henry's from the same home town, and then get him so drunk that he's a mess at inspection the next morning and gets discharged.\n\nIf Henry does befriend the target, eventually he'll confide that he's discovered other guards are conspiring with thieves for a share of their loot, including passing information about traders' caravans so bandits can ambush them. They're spreading rumors that he's getting other guard in trouble to discredit him. He doesn't know who is in on it so he doesn't dare report the conspiracy, and is afraid for his life. If Henry is sympathetic he'll ask him to go to a bandit camp to find evidence of the notes they've been passing. There Henry can either sneak to recover a letter from a chest, or attack the bandits.\n\nIf Henry recovers the note, the target will reveal that he'll demand the gang stop aiding criminals, but not tell the authorities and use the letter as insurance, since he wants to stay in the guard and he couldn't if he's known as an informer. He will offer skill teacher training in heavy weapons as a reward.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-191",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#191)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 48 [Record #191].",
+        "date_and_place": "1399 · Dubá",
+        "summary": "1399 Rožmberk execution confession revealing armed retainers and local officials colluding with highwaymen to ambush merchants' caravans. (Archival summary: Jakeš from Zhoř confesses under torture that he and other servants captured a merchant from Lübeck and his four companions, delivering them and their goods to Lord Vaněk and his burgrave at Dubá.)",
+        "original_excerpt": "Jakeš ze Zhoře na mučení jest pravil, že on a Šiška a Mi- kuláš a Petr, služebníci páně Vaňkovi z Dubé, Petra Kupce z Lubik a čtyři jeho tovariše kupce se vším jich kupectvím je zjímavše i vedli je ku panu Vaňkovi na Dubu a Vaník pur- krabie, ten jest je přijal na Dubu, ty kupce i jich zbožie.",
+        "english_translation": "Jakeš from Zhoř confessed on torture that he and Šiška and Mikuláš and Petr, servants of Lord Vaněk of Dubá, having captured Petr the Merchant of Lübeck and his four merchant companions with all their merchandise, led them to Lord Vaněk at Dubá, and Vaník the burgrave, he received them at Dubá, those merchants and their goods.",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=48",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/48.jpg"
+      },
+      {
+        "citation_id": "hap-4758",
+        "relation": "period_archival_parallel",
+        "short_title": "Jihlava execution records (#4758)",
+        "bibliographic_citation": "Hoffmann, František, Archiv český, čili, Staré písemné památky české i moravské sebrané z archivů domácích i cizích. Díl XXXVIII. Popravčí a psanecké zápisy jihlavské z let 1405-1457 (2000), p. 75 [Record #4758].",
+        "date_and_place": "1419 · Sswybie",
+        "summary": "Jihlava execution record of insiders tipping off highway robbers about merchant wagons leaving town. (Archival summary: Under torture, a captured thief reports that an innkeeper named Smil is in league with all the thieves. He provides them a hideout and tips them off whenever a merchant's cart passes.)",
+        "original_excerpt": "W Sswybie\" krzmarz Smyl. O72 tohot magy staw wssychny zlodyegye a ma s nymy\nspolek. Kdiss ktery wnozl73 gede neb kupecz, tehdy ge ynhedm zrady na Byetow\" neb na\nDrozdowycze75 anebo na Karlstayn\" w Podoly.",
+        "english_translation": "In Sswyba innkeeper Smyl. With him all thieves have a hideout and he has a league with them. When some cart goes or a merchant, then he immediately betrays them to Bítov or to Drozdovice or to Karlštejn in Podolí.",
+        "url": "https://www.rbmonline.cz/portal/book/1326?lpage=75",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1326/113.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why don't you just tell the magistrate?",
+          "ui_prompt": "Why don't you just tell the magistrate?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Jezhek's sealed letter.",
+          "ui_prompt": "I've come for Jezhek's sealed letter.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't need a fight with the town watch over one piece of parchment.",
+          "ui_prompt": "You don't need a fight with the town watch over one piece of parchment.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "Sakra. Fine, take it. I've got enough trouble waiting for my wages without looking over my shoulder for guards.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Hermann. I should take it back to Jezhek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Hermann into handing over the sealed letter and gave it to Jezhek. He had his proof against the guards, and taught me how to use a mace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Jezhek's sealed letter.",
+          "ui_prompt": "I've come for Jezhek's sealed letter.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't need a fight with the town watch over one piece of parchment.",
+          "ui_prompt": "You don't need a fight with the town watch over one piece of parchment.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "Sakra. Fine, take it. I've got enough trouble waiting for my wages without looking over my shoulder for guards.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Hermann. I should take it back to Jezhek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Hermann into handing over the sealed letter and gave it to Jezhek. He had his proof against the guards, and taught me how to use a mace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why don't you just tell the magistrate?",
+          "ui_prompt": "Why don't you just tell the magistrate?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Jezhek's sealed letter.",
+          "ui_prompt": "I've come for Jezhek's sealed letter.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't need a fight with the town watch over one piece of parchment.",
+          "ui_prompt": "You don't need a fight with the town watch over one piece of parchment.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "The watchmen are soft. Let them come. I'm keeping it until the magistrate pays me to forget it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand it over now, or I'll beat you until you can't hold a sword.",
+          "ui_prompt": "Hand it over now, or I'll beat you until you can't hold a sword.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "You and what army, lad? Get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Hermann. I should take it back to Jezhek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I slapped Hermann around a little to get the sealed letter and brought it back to Jezhek. He had his proof, and taught me how to use a mace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why don't you just tell the magistrate?",
+          "ui_prompt": "Why don't you just tell the magistrate?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Jezhek's sealed letter.",
+          "ui_prompt": "I've come for Jezhek's sealed letter.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand it over now, or I'll beat you until you can't hold a sword.",
+          "ui_prompt": "Hand it over now, or I'll beat you until you can't hold a sword.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "Christ almighty, alright! Take the bloody paper. It's not worth my teeth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Hermann. I should take it back to Jezhek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I slapped Hermann around a little to get the sealed letter and brought it back to Jezhek. He had his proof, and taught me how to use a mace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why don't you just tell the magistrate?",
+          "ui_prompt": "Why don't you just tell the magistrate?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Jezhek's sealed letter.",
+          "ui_prompt": "I've come for Jezhek's sealed letter.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll pay a bit of silver for your trouble.",
+          "ui_prompt": "I'll pay a bit of silver for your trouble.",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hermann",
+          "text": "Now you're talking sense. Here's the letter. A pleasure doing business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_3eed24aca42f_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the sealed letter from Hermann. I should take it back to Jezhek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid Hermann for the sealed letter and brought it back to Jezhek. He finally had his proof against the guards, and taught me how to use a mace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why don't you just tell the magistrate?",
+          "ui_prompt": "Why don't you just tell the magistrate?",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Retrieve the sealed letter from Hermann.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jezhek",
+          "text": "Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_3eed24aca42f_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jezhek I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3eed24aca42f_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

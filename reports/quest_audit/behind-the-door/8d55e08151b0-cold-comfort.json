@@ -1,0 +1,1897 @@
+{
+  "quest_id": "8d55e08151b0",
+  "name": "Cold Comfort",
+  "kind": "retrieve",
+  "story_id": "behind-the-door",
+  "story_title": "Cold Comfort",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_woman_247",
+  "giver_name": "Lene",
+  "target_soul": "kkut_additive_man_139",
+  "target_name": "Father Nicholas",
+  "report_md": "behind-the-door/8d55e08151b0-cold-comfort.md",
+  "scorecard": {
+    "quest_id": "8d55e08151b0",
+    "overall_score": 49.2,
+    "raw_score": 73.7,
+    "mechanical_subscore": 19.0,
+    "sense_epistemic_subscore": 18.6,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Strong core logic and motivations, but severely undermined by mechanical text bugs: the threaten_no branch acts as a success despite clear refusal, and broker_reply has the priest surrender the hood before Henry fetches the apology.",
+      "epistemic_hygiene": "Father Nicholas's paranoid blurting of the confession door secret on the minimal exposition path is great, but Henry magically knows Lene bought her cloth herself during the persuade branch, which she never told him.",
+      "voice_fluency": "Journals are crisp, concise, and in the correct 1st-person past-tense. The dialogue flows well, though a priest swearing 'Sakra' reads as too common.",
+      "period_bible_fit": "Excellent historical grounding with visitation records. The only flaw is placing the quest giver in a private trespass zone all day, which breaks the offscreen world limits for normal interaction.",
+      "fun_and_engagement": "Low-stakes local drama with genuine human stakes (she is literally freezing). Multiple avenues of resolution make for strong player agency."
+    },
+    "executive_summary": "Cold Comfort adapts a real 1408 clerical record into a highly grounded, sympathetic local dispute over a dismissed maid's winter hood. The dialogue accurately captures the stakes and earthy tone. However, the quest logic suffers from two critical flow breaks: the 'broker' path dialogue gives Henry the hood prematurely, and a failed 'threaten' check proceeds as if Henry won the item despite a hard refusal.",
+    "player_experience": "The premise of an ousted maid freezing without her winter clothes after uncovering a church secret provides an excellent, relatable hook. Players who skip the optional 'more' exposition are treated to a brilliantly paranoid reaction from Father Nicholas, who blurts out the secret he assumes Lene already shared. Unfortunately, the mechanical disconnects—where the priest hands over the hood before Henry completes the brokered apology, and where a failed intimidation miraculously yields the hood anyway—thoroughly break immersion on those paths.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Smooth path, but features an epistemic leap where Henry claims Lene bought the cloth herself."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Henry also makes the epistemic leap here, though the paranoid priest's unprompted defense of the vicar is wonderfully handled."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "When the threaten check fails and the priest yells 'Get out!', the journal still logs success and Henry magically acquires the item."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Works as intended, aside from the priest using peasant profanity."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Clean, logical flow matching the bible's standards for pay resolution."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "BROKEN",
+        "note": "Father Nicholas tells Henry to 'Take the wretched hood' in the transition reply, abandoning the entire structural point of the broker sequence before it begins."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Proper shrug closer used for abandonment."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.broker_reply",
+        "line_ref": "npc_quest_lines.broker_reply",
+        "current_text": "",
+        "problem": "Father Nicholas tells Henry 'Take the wretched hood and go' during the transition to the broker stage. The priest shouldn't hand over the hood until Henry actually returns with the apology.",
+        "proposed_fix": "See that you do. Tell the wretched girl that until she admits her wickedness and begs my forgiveness, the chest stays locked.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "npc_quest_lines.persuade",
+        "current_text": "",
+        "problem": "Henry says 'You know she bought that cloth herself.' Lene never told Henry she bought the cloth herself, so this is unearned knowledge.",
+        "proposed_fix": "She's a poor girl and you're leaving her freezing without her hood. You're a priest, not a highwayman.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.threaten_yes",
+        "line_ref": "npc_quest_lines.threaten_yes",
+        "current_text": "",
+        "problem": "Father Nicholas exclaims 'Sakra!' which is commoner profanity. As a formal clergy member, he should use religious oaths even when flustered.",
+        "proposed_fix": "God Almighty, keep your hands off me! Take the wretched thing and begone!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M02",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up greet sequence has an empty string, meaning the giver stares silently before opening the UI.",
+        "proposed_fix": "Praise God you're here. Are you looking for work? I've been robbed!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M03",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback opener instead of verbally reading the room or reacting to the setup hook.",
+        "proposed_fix": "You look half-frozen. Who robbed you?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "npc_quest_lines.threaten_no",
+        "current_text": "",
+        "problem": "When the threaten check fails, Nicholas says 'Get out!' but the journal immediately updates as if he handed the hood over (log_handed). A failed threaten check must either lead to a failure/steal state, or the dialogue should reflect a grudging surrender if the node is hardcoded to succeed.",
+        "proposed_fix": "",
+        "human_options": [
+          "Fix the Skald graph so threaten_no exits without giving Henry the item, requiring him to steal it or pay substitution.",
+          "Rewrite threaten_no dialogue so the priest capitulates out of fear despite the failed check (defeats the purpose of the stat check, but aligns with graph)."
+        ]
+      },
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "8d55e08151b0",
+        "field": "npc_quest_lines.routine_day",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_247 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Quest giver Lene spends her entire day working inside a private trespass zone, making it a crime for the player to reach her and hiding her quest marker from normal street visibility.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
+          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
+          "Move her daytime sweeping and animal care animations to the public yard outside the butchery.",
+          "Change her schedule to loiter in the street or sit at a public tavern for part of the day."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest faithfully adapts the 1408 Corrector of the Clergy record of Katherine being dismissed for finding the vicar behind the door, smoothly compressing it into a retrieve errand while keeping the scandal and genuine human stakes intact.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The church politics, referencing the absentee vicar and the mundane reality of a maid left freezing without her rightful winter garments, are perfectly grounded in the period records."
+  },
+  "source_dossier": {
+    "story_id": "behind-the-door",
+    "story_title": "Cold Comfort",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A housemaid was turned out of a Kuttenberg parsonage last week without her bundle: her second shift, her good hood, her mother's pewter spoon, all still in the chest by the door. The priest says they were his gifts and stay in his house. She says she was dismissed because, coming in with the wood, she found the vicar standing behind the door of the room where the priest hears confession, and that the whole street has been confessing into that room for two years. She wants her things; she has told nobody else and doesn't intend to. Henry can persuade or threaten the priest, pay him off, or take the bundle from the chest. The vicar, if Henry speaks to him, will offer a few groschen for Henry to forget the word \"door\".",
+    "companion_story_text": "",
+    "requirements": [
+      "A parish priest in Kuttenberg with a vicar, chaplain or sacristan in his household.",
+      "A young woman among the town's poor or servants out of place."
+    ],
+    "drawn_from": "Katherine, dismissed by her priest \"because she found lord Symon, his vicar, standing behind the door\" (#3377); Petra, the parson's maid, coming back to ask for her job \"or her clothes back\" and refused (#1091); a priest admitting the rumour that he broke the seal of confession and betrayed the sins of a venison seller's wife (#3101).",
+    "feasibility_note": "`retrieve` of a hood (or a custom bundle) from the priest, all four approaches; the vicar's offer is a third-soul pay branch. Nothing about the confession room is shown or verified; it lives in three cards that agree on the facts.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): `retrieve` of a hood (or a custom bundle) from the priest, all four approaches; the vicar's offer is a third-soul pay branch. Nothing about the confession room is shown or verified; it lives in three cards that agree on the facts."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-3377",
+        "relation": "direct_archival_record",
+        "short_title": "Corrector of the clergy 1407–10 (#3377)",
+        "bibliographic_citation": "Adámek, Jan, Archiv český XLIII. Acta correctoris cleri civitatis et diocesis Pragensis annis 1407-1410 comparata (2018), p. 124 [Record #3377].",
+        "date_and_place": "1408 · Paštiky (Pastik)",
+        "summary": "Katherine testifies that she was fired by her parish priest because she discovered his vicar, Symon, standing behind the door.",
+        "original_excerpt": "licenciata est per plebanum ex eo, quia invenit dominum Symonem, vicarium suum, ante comodam retro hostium stantem.",
+        "english_translation": "she was licensed [dismissed] by the parish priest for this, because she found lord Symon, his vicar, standing before the commode behind the door.",
+        "url": "https://www.rbmonline.cz/portal/book/1323?lpage=124",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1323/164.jpg"
+      },
+      {
+        "citation_id": "hap-1091",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#1091)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 311 [Record #1091].",
+        "date_and_place": "1379 · Zlatníky (Zlatnik)",
+        "summary": "Parishioners report that the parson's maid Petra, whom he called his sister, left three days ago but returned yesterday asking for her job or her clothes back. The parson refused to give her clothes back, and the village rumor is that she was his concubine.",
+        "original_excerpt": "Item dicunt, quod plebanus ipsorum habuit quandam Petrame) mu- lierem in dote pro ancilla a tempore, quo est plebanus dicte ecclesie, quam sororem appellavit, que ante tres dies recessit et eri fuit in dote plebani volens, ut eam reasumeret vel vestes sibi restitueret\"), qui ipsam noluit reasumere neque vestes sibi restituere; et dicunt, quod fama volavit, quod fuisset plebani concubina.",
+        "english_translation": "Also they say, that their parson had a certain woman Petra in his parsonage as a maid from the time he has been parson of the said church, whom he called sister, who three days ago left and yesterday was at the parsonage wanting that he take her back or restore her clothes to her, who refused to take her back nor restore her clothes to her; and they say, that the rumor flew, that she was the parson's concubine.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=311",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/313.jpg"
+      },
+      {
+        "citation_id": "hap-3101",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#3101)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 342 [Record #3101].",
+        "date_and_place": "1379 · Praha (Praga)",
+        "summary": "A priest admits there is a rumor that he broke the seal of confession and betrayed the sins of a venison seller's wife.",
+        "original_excerpt": "d. Lucas vicarius et sacrista ecclesie s. Leonardi in Praga iuratus interrogatus per m. Cunssonem, utrum ipse sit confessor Elizabeth conthoralis Mikonis venditoris ferinarum in Praga, respondit, quod est binavice sibi confessa. Interrogatus, utrum esset fama de hoc, quod ipse confessionem huiusmodi prodidisset, resp. quod sic.",
+        "english_translation": "Lord Lucas, vicar and sacristan of the church of St Leonard in Prague, sworn and interrogated by Master Cuno whether he is the confessor of Elizabeth, wife of Mikeš the seller of venison in Prague, responded that she has confessed to him twice. Interrogated whether there was a rumor about this, that he had betrayed such a confession, he responded yes.",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=342",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/358.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "ui_prompt": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "Have it, then! Just keep that wretched girl away from my church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Nicholas into handing over Lene's hood. I brought it back to her and accepted her thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "ui_prompt": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "Have it, then! Just keep that wretched girl away from my church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Nicholas into handing over Lene's hood. I brought it back to her and accepted her thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "ui_prompt": "You know she bought that cloth herself. A priest shouldn't be stealing a poor girl's only warm clothes.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "I am a priest, not a thief! The hood stays here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the hood before I beat the holy spirit out of you.",
+          "ui_prompt": "Give me the hood before I beat the holy spirit out of you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "You dare threaten a priest in his own parish? Get out!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Nicholas with a beating until he handed over Lene's hood and brought it back to her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the hood before I beat the holy spirit out of you.",
+          "ui_prompt": "Give me the hood before I beat the holy spirit out of you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "Sakra, keep your hands off me! Take the wretched thing and begone!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Nicholas with a beating until he handed over Lene's hood and brought it back to her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if I offer a few groschen for the parsonage's poor box for your trouble?",
+          "ui_prompt": "What if I offer a few groschen for the parsonage's poor box for your trouble?",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "Well. Since you put it that way, the church can always use a generous donation. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid Father Nicholas some silver for the hood and brought it back to Lene. She rewarded me with her thanks and a promise to pray for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go and tell her what your terms are.",
+          "ui_prompt": "I'll go and tell her what your terms are.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "Is that so? Well, the Lord teaches us to forgive the repentant. Take the wretched hood and go.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Nicholas says you have to admit you're a wicked, lying girl and ask his forgiveness.",
+          "ui_prompt": "Father Nicholas says you have to admit you're a wicked, lying girl and ask his forgiveness.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Fine. Tell that proud peacock I am a wicked liar and I beg his holy forgiveness, if it gets my hood back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "ui_prompt": "I've come for Lene's bundle. You have her hood locked away in the parsonage's chest.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "That chest is church property. If she admits she's a wicked, lying girl who imagined the vicar behind the door, and asks my forgiveness, maybe I'll relent.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I told her your terms. She begs your forgiveness and admits she lied.",
+          "ui_prompt": "I told her your terms. She begs your forgiveness and admits she lied.",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Nicholas",
+          "text": "The Lord teaches us to forgive. Here is the hood, but tell her to stay away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_8d55e08151b0_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the hood from Father Nicholas. I should take it back to Lene.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God, you brought it! I have nothing else to give, but I'll say a prayer for you every night I have a roof over my head.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I passed Lene's apology to the priest and brought her the hood. She gave me her thanks and a promise of prayers, just as we agreed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Father Nicholas threw me out and kept my bundle in his chest. I'm freezing without my good hood! Get my things back, and I'll pray for you every night I have a roof over my head. I have nothing else to give.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he throw you out in the first place?",
+          "ui_prompt": "Why did he throw you out in the first place?",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "I went in for the firewood early and saw the vicar hiding behind the door where Nicholas hears confessions. He slapped me to keep me quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "Thank God! You'll find him around the church during the day, just a short walk west from here. Don't let him talk down to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Lene's hood back from Father Nicholas.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lene's hood is locked in Father Nicholas's chest at the Kuttenberg parsonage. I should go there and see if I can get it back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Lene",
+          "text": "Have you been to see Father Nicholas yet? I'm freezing to the bone without that hood, I truly am.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Lene",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_8d55e08151b0_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Lene I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8d55e08151b0_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

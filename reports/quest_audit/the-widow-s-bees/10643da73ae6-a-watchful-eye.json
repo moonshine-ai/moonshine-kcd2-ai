@@ -1,0 +1,1182 @@
+{
+  "quest_id": "10643da73ae6",
+  "name": "A Watchful Eye",
+  "kind": "mind",
+  "story_id": "the-widow-s-bees",
+  "story_title": "A Watchful Eye",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kpri_bailiff",
+  "giver_name": "Joseph of Rabstein",
+  "target_soul": "kmal_woman_14",
+  "target_name": "Bozhena",
+  "report_md": "the-widow-s-bees/10643da73ae6-a-watchful-eye.md",
+  "scorecard": {
+    "quest_id": "10643da73ae6",
+    "overall_score": 68.8,
+    "raw_score": 74.6,
+    "mechanical_subscore": 20.8,
+    "sense_epistemic_subscore": 21.7,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "The narrative logic holds, but the mechanical structure of talking to an NPC three times sequentially using the exact same prompt to progress through three distinct states of a single conversation is extremely artificial.",
+      "epistemic_hygiene": "Information is strictly gated. The minimal exposition path is logically sound, and Henry never anticipates information. The conversational stitching is only marred by the repetitive 'check' prompt.",
+      "voice_fluency": "Bozhena's voice is excellent (flat, weary, firm). The journals perfectly match Henry's tight, 1st-person past-tense style. Joseph's hook ('tell you a secret') sounds a bit too game-y.",
+      "period_bible_fit": "Excellent use of domestic agricultural stakes (skeps, honey, escheat). The reference to a formal town 'watch' in a tiny village like Maleshov is a slight period slip.",
+      "fun_and_engagement": "A straightforward delivery/check-in quest. The intrigue regarding the honey thief provides a decent hook for the chain, but repeating the same dialogue option three times isn't engaging gameplay."
+    },
+    "executive_summary": "The quest successfully adapts the historical source material concerning escheat and taxable beehives into the first link of a sequential chain. The core premise is grounded and Bozhena's resentment over the 'busybodies' feels authentic. However, executing a 3-count 'mind' objective via repeating the exact same conversational prompt ('Joseph of Rabstein sent me...') back-to-back is highly unnatural in gameplay. Joseph's dialogue also suffers from a few MMO-like hooks ('I'll tell you a secret') and anachronisms ('the watch' in a tiny village). Minor line polish will make this a strong opener.",
+    "player_experience": "The player is sent by a bureaucratic bailiff to check on a grieving housemaid, only to find her perfectly lucid but angry about honey thieves. The revelation flows logically back to the bailiff to kick off the next stage. The main friction point is the mechanical repetition of having to talk to Bozhena three times using the exact same dialogue prompt, which breaks the illusion of a natural conversation.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Marred by the 3x repetition of the 'check' line and generic opener/accepts."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemically sound, but suffers from the same mechanical dialogue repetition."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Bailiff's reaction to the death is properly administrative and callous."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Works as intended, though the abandon log could use a bit more of Henry's voice."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Joseph's promise ('I'll tell you a secret about a certain hired hand') sounds like an MMO quest hook rather than how a medieval bailiff would speak.",
+        "proposed_fix": "That housemaid Bozhena is half-mad with grief and drink, wandering around her beehives at night. Look in on her for me a few times to ensure she hasn't taken a fall. Bring me word, and I'll let you in on something I need a quiet man for.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "npc_quest_text.thanks",
+        "current_text": "",
+        "problem": "Joseph says 'The watch saw him creeping'. Villages as small as Pschitoky and Malesov would not have a formal town 'watch' like Kuttenberg.",
+        "proposed_fix": "So she's unharmed. Good. Now, about that hired hand William. One of the herdsmen saw him creeping around the farm by night.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_lines.log_abandoned",
+        "line_ref": "npc_quest_lines.log_abandoned",
+        "current_text": "",
+        "problem": "The abandon log is a bit too flat and lacks Henry's characteristic 'shrug' or practical reasoning.",
+        "proposed_fix": "I told Joseph of Rabstein I wouldn't be spying on his housemaid after all. Let him check on her himself.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up sequence has an empty string, causing the giver to remain silent before the choice menu.",
+        "proposed_fix": "You there. You look like a man who knows how to keep his mouth shut and his eyes open.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback ('Is there anything I can help you with?') instead of reacting to the hook.",
+        "proposed_fix": "Are you looking for someone to keep watch?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`mind` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses a generic fallback ('I'll help you.') instead of a contextual response.",
+        "proposed_fix": "I can take a walk down to Maleshov for you.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "10643da73ae6",
+        "field": "npc_quest_lines.check",
+        "line_ref": "npc_quest_lines.check",
+        "current_text": "",
+        "problem": "Henry uses the exact same dialogue line ('Joseph of Rabstein sent me to see how you are.') three times in a row. If the player does all three checks consecutively without a delay, repeating himself verbatim to get 3 escalating replies from Bozhena breaks immersion entirely.",
+        "proposed_fix": "",
+        "human_options": [
+          "Collapse the three interactions into a single conversation with standard branching where Henry uncovers the theft.",
+          "Add a time-gating/cooldown requirement between the three checks so they occur on different days.",
+          "Change the objective to a silent observation (`kind=travel`) so Henry doesn't actually speak to her until hand-in."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The mod adapts the source story by splitting the narrative across a chain to fit engine limits. Having the bailiff dispense the clue about William rather than Bozhena keeps the mechanical progression clean while maintaining the spirit and stakes of the original record.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest accurately grounds its conflict in the realities of 15th-century estate administration, specifically the collection of escheat after a death and the taxation of valuable commodities like beeswax/honey, directly reflecting the Nové Hrady accounts."
+  },
+  "source_dossier": {
+    "story_id": "the-widow-s-bees",
+    "story_title": "A Watchful Eye",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A miller's widow below Trosky lost her son to a knife in a quarrel at the mill, and the lord's steward has done what the law lets him: taken three threescore from her as escheat, since the boy died without heir. The village thinks it hard. The steward, who does not, has a different worry: the widow keeps bees, the hives are the only wealth left on the place, and someone has been at them by night. He wants Henry to look in on the mill three times and see the hives are where they were. On the second visit the widow says who is taking the honey: the dead boy's friend, who says the boy owed him, and who is also the man the widow believes did the killing, though the steward held the inquest and found it was a stranger. Henry can report the theft and let the steward deal with the friend, confront the friend himself, or tell the widow to keep her mouth shut and her bees, since the steward's inquest is closed and reopening it costs her more than honey.",
+    "companion_story_text": "",
+    "requirements": [
+      "A miller's household or a lone villager near Trosky who can be a widow; a steward, bailiff or burgrave in the castle circle; a young villager to be the friend."
+    ],
+    "drawn_from": "the burgrave paying Repl and two companions for four weeks guarding the bees at the mill of a woman whose son had been killed (#5597); three threescore taken in escheat from the miller-woman below Třebče whose son was killed (#5594); the burgrave riding to Krumlov to speak with the lord about the murder of a miller (#5602); a widow's separate ownership of the household's bees (#6992).",
+    "feasibility_note": "a `mind` (look in on the widow N times) with a staged conversation on one visit and an optional `beat` of the friend through the staged-brawl path. Hives are not an item and cannot be placed: they are spoken of, and the theft is a card. Nobody hurts a bee.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `mind` (look in on the widow N times) with a staged conversation on one visit and an optional `beat` of the friend through the staged-brawl path. Hives are not an item and cannot be placed: they are spoken of, and the theft is a card. Nobody hurts a bee."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-5597",
+        "relation": "direct_archival_record",
+        "short_title": "Nové Hrady castle accounts 1390–91 (#5597)",
+        "bibliographic_citation": "Šusta, Josef, Purkrabské účty panství Novohradského z let 1390-1391 (1909), p. 36 [Record #5597].",
+        "date_and_place": "1390 · molendino",
+        "summary": "Repl and two companions are paid for spending four weeks guarding the bees at the mill of a woman whose son had been killed.",
+        "original_excerpt": "Item Repl met tercius cum fuit in custodia in molendino unius mulieris, cuius filius est interfectus, propter apes fuerunt in custodia in quatuor ebdomadis inclusis expensis 44 g; fer. VI. post b. Lucie.",
+        "english_translation": "Item, Repl with two others when he was on guard in the mill of a certain woman, whose son was killed, on account of the bees they were on guard for four weeks including expenses 44 g; Friday after St. Lucy.",
+        "url": "https://www.rbmonline.cz/portal/book/185?lpage=36",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/185/36.jpg"
+      },
+      {
+        "citation_id": "hap-5594",
+        "relation": "direct_archival_record",
+        "short_title": "Nové Hrady castle accounts 1390–91 (#5594)",
+        "bibliographic_citation": "Šusta, Josef, Purkrabské účty panství Novohradského z let 1390-1391 (1909), p. 30 [Record #5594].",
+        "date_and_place": "1390 · Třebeč (Trzebcze)",
+        "summary": "The estate receives a payment of three threescore groschen in escheat from a miller-woman whose son was killed.",
+        "original_excerpt": "Percepit de molendinatrice sub villa Trzebcze, cuius filius interfectus\nest, in devolutione\n3 B",
+        "english_translation": "Received from the miller-woman below the village of Trzebcze, whose son was killed, in escheat 3 threescore.",
+        "url": "https://www.rbmonline.cz/portal/book/185?lpage=30",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/185/30.jpg"
+      },
+      {
+        "citation_id": "hap-5602",
+        "relation": "direct_archival_record",
+        "short_title": "Nové Hrady castle accounts 1390–91 (#5602)",
+        "bibliographic_citation": "Šusta, Josef, Purkrabské účty panství Novohradského z let 1390-1391 (1909), p. 41 [Record #5602].",
+        "date_and_place": "1390 · Český Krumlov, Horní Stropnice (Chrumpnaw, opido Strobnicz)",
+        "summary": "The burgrave travels to Český Krumlov to consult with the lord regarding murders in the town of Horní Stropnice and the murder of a miller.",
+        "original_excerpt": "Item sabbato et die dominica et fer. II. ante b. Lucie, cum fuit in Chrumpnaw circa dominum pro diversis causis et specialiter pro- homicidiis in opido Strobnicz et pro homicidio molendinatoris ex- pendit 10 g",
+        "english_translation": "Item on Saturday and Sunday and the second feria before St. Lucy, when he was in Krumlov around the lord for various causes and especially for the homicides in the town of Stropnice and for the homicide of the miller, he spent 10 g",
+        "url": "https://www.rbmonline.cz/portal/book/185?lpage=41",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/185/41.jpg"
+      },
+      {
+        "citation_id": "hap-6992",
+        "relation": "direct_archival_record",
+        "short_title": "Nový Bydžov book of conscience (#6992)",
+        "bibliographic_citation": "Kapras, Jan, Kniha svědomí města Nového Bydžova z l. 1311-1470; s výsadami a akty o výkupu svobody (1907), p. 250 [Record #6992].",
+        "date_and_place": "1451 · Bohemia / Moravia",
+        "summary": "A man's sons are ordered to provide his widow with money and a cow of her choice, and his unmarried daughter with her trousseau, while acknowledging that his wife separately owns the household's bees.",
+        "original_excerpt": "predicti filii tenebuntur et debebunt dare ex predictis bonis conthorali predicti Martini, vulgariter Bietcze, VIII sexag. gros. cum una vacca, que sibi placebit, et filie innupte, vulgariter Swatie, VI sexag. gros. (p. 415.) et apparamenta eam concernencia, vulgariter wyprawu, exceptis apibus, quas habet pre- dicta conthoralis Martini proprias",
+        "english_translation": "the aforesaid sons will be bound and must give from the aforesaid goods to the wife of the aforesaid Martin, commonly Bietcze, 8 sexagenas of groschen with one cow, which shall please her, and to the unmarried daughter, commonly Swatie, 6 sexagenas of groschen (p. 415.) and the apparel concerning her, commonly wyprawu, excepting the bees, which the aforesaid wife of Martin has as her own",
+        "url": "https://www.rbmonline.cz/portal/book/677?lpage=250",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/677/316.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "That housemaid Bozhena is half-mad with grief and drink, wandering around her beehives at night. Look in on her for me a few times to ensure she hasn't taken a fall. Do that, and I'll tell you a secret about a certain hired hand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much?",
+          "ui_prompt": "Why do you care so much?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Her son died recently. She keeps the only taxable beehives on the estate, and I can't have them neglected.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Good. She is down at Maleshov, just a short walk south-west from here, past the tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Bozhena.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The bailiff Joseph asked me to look in on Bozhena three times down at the farm in Malesov, because he fears she is sick with grief and drink.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "Did he now? You can tell him I'm perfectly sober and need no busybodies around my yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_1",
+          "provenance": "npc_quest_lines.check_reply_1",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena at the farm, where she complained about busybodies in her yard and told me she needed no help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_1",
+          "provenance": "npc_quest_lines.log_check_1",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "You again. I'm fine, though someone is robbing my skeps by night and the bailiff does nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_2",
+          "provenance": "npc_quest_lines.check_reply_2",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena again. She still resents the intrusion but mentioned someone has been taking her honey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_2",
+          "provenance": "npc_quest_lines.log_check_2",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "Still here? Go back and tell the bailiff my honey is still mine, no thanks to him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_3",
+          "provenance": "npc_quest_lines.check_reply_3",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena a final time and can now return to the bailiff to tell him she is unharmed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_3",
+          "provenance": "npc_quest_lines.log_check_3",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "Have you been keeping a close watch on Bozhena like we agreed? I need to be certain she isn't wandering into trouble among those hives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's perfectly fine, just angry about her bees.",
+          "ui_prompt": "She's perfectly fine, just angry about her bees.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "So she's unharmed. Good. Now, about that hired hand William. The watch saw him creeping around the farm by night.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.23]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went back to Joseph and told him Bozhena was well, and he gave me the secret he promised in return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "check1"
+        ],
+        [
+          "holder",
+          "check2"
+        ],
+        [
+          "holder",
+          "check3"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "That housemaid Bozhena is half-mad with grief and drink, wandering around her beehives at night. Look in on her for me a few times to ensure she hasn't taken a fall. Do that, and I'll tell you a secret about a certain hired hand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Good. She is down at Maleshov, just a short walk south-west from here, past the tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Bozhena.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The bailiff Joseph asked me to look in on Bozhena three times down at the farm in Malesov, because he fears she is sick with grief and drink.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "Did he now? You can tell him I'm perfectly sober and need no busybodies around my yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_1",
+          "provenance": "npc_quest_lines.check_reply_1",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena at the farm, where she complained about busybodies in her yard and told me she needed no help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_1",
+          "provenance": "npc_quest_lines.log_check_1",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "You again. I'm fine, though someone is robbing my skeps by night and the bailiff does nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_2",
+          "provenance": "npc_quest_lines.check_reply_2",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena again. She still resents the intrusion but mentioned someone has been taking her honey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_2",
+          "provenance": "npc_quest_lines.log_check_2",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph of Rabstein sent me to see how you are.",
+          "ui_prompt": "Joseph of Rabstein sent me to see how you are.",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Bozhena",
+          "text": "Still here? Go back and tell the bailiff my honey is still mine, no thanks to him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_holder_check_reply_3",
+          "provenance": "npc_quest_lines.check_reply_3",
+          "dialog_file": "q_10643da73ae6_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I looked in on Bozhena a final time and can now return to the bailiff to tell him she is unharmed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_check_3",
+          "provenance": "npc_quest_lines.log_check_3",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "Have you been keeping a close watch on Bozhena like we agreed? I need to be certain she isn't wandering into trouble among those hives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's perfectly fine, just angry about her bees.",
+          "ui_prompt": "She's perfectly fine, just angry about her bees.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "So she's unharmed. Good. Now, about that hired hand William. The watch saw him creeping around the farm by night.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.19]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.21]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went back to Joseph and told him Bozhena was well, and he gave me the secret he promised in return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "check1"
+        ],
+        [
+          "holder",
+          "check2"
+        ],
+        [
+          "holder",
+          "check3"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "That housemaid Bozhena is half-mad with grief and drink, wandering around her beehives at night. Look in on her for me a few times to ensure she hasn't taken a fall. Do that, and I'll tell you a secret about a certain hired hand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Good. She is down at Maleshov, just a short walk south-west from here, past the tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Bozhena.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The bailiff Joseph asked me to look in on Bozhena three times down at the farm in Malesov, because he fears she is sick with grief and drink.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Bozhena dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Bozhena died, so I won't be checking on her anymore. I should let the bailiff know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "Have you been keeping a close watch on Bozhena like we agreed? I need to be certain she isn't wandering into trouble among those hives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Bozhena is dead.",
+          "ui_prompt": "Bozhena is dead.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Dead? Damn it. More questions from Kuttenberg. I have no time for this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Bozhena died before I could finish the task, and the bailiff gave me nothing when I brought him the news.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "That housemaid Bozhena is half-mad with grief and drink, wandering around her beehives at night. Look in on her for me a few times to ensure she hasn't taken a fall. Do that, and I'll tell you a secret about a certain hired hand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much?",
+          "ui_prompt": "Why do you care so much?",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Her son died recently. She keeps the only taxable beehives on the estate, and I can't have them neglected.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Good. She is down at Maleshov, just a short walk south-west from here, past the tavern.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Bozhena.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The bailiff Joseph asked me to look in on Bozhena three times down at the farm in Malesov, because he fears she is sick with grief and drink.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "Have you been keeping a close watch on Bozhena like we agreed? I need to be certain she isn't wandering into trouble among those hives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_10643da73ae6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Joseph of Rabstein I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_10643da73ae6_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

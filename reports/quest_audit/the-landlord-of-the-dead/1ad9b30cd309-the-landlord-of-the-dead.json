@@ -1,0 +1,1658 @@
+{
+  "quest_id": "1ad9b30cd309",
+  "name": "The Landlord of the Dead",
+  "kind": "beat",
+  "story_id": "the-landlord-of-the-dead",
+  "story_title": "The Landlord of the Dead",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_woman_229",
+  "giver_name": "Berchta",
+  "target_soul": "kkut_additive_man_141",
+  "target_name": "Father Sebastian",
+  "report_md": "the-landlord-of-the-dead/1ad9b30cd309-the-landlord-of-the-dead.md",
+  "scorecard": {
+    "quest_id": "1ad9b30cd309",
+    "overall_score": 80.8,
+    "raw_score": 84.5,
+    "mechanical_subscore": 19.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Clear motives and logical cause-and-effect across all branches. It only loses a point due to the narrative-mechanic disconnect where Henry pays 10 groschen mechanically to cover what the story establishes as a 6-groschen shortfall.",
+      "epistemic_hygiene": "Flawless epistemic gating. The minimal-exposition path skips the contextual dialogue about Sedletz monks squeezing the priest, but Henry's opening line to the priest does not assume this skipped knowledge. The white lie on the pay branch is perfectly handled.",
+      "voice_fluency": "Berchta's sharp, transactional tone fits her bio well, and Father Sebastian's defensiveness is believable. The 'target dead' reply is slightly clunky and repeats words, and Henry relies on a generic opener, but overall the register is very solid.",
+      "period_bible_fit": "A prime example of a 1403 Bohemia small quest. The stakes are fiercely domestic, the religious bureaucracy is depicted mundanely, and the reward of 'bread and bacon in the morning' perfectly executes the offscreen hospitality guideline.",
+      "fun_and_engagement": "The premise is compelling and the 'law vs. conscience' theme is strong. It's a quick, satisfying interaction that enriches the world, though lacking a major twist."
+    },
+    "executive_summary": "A highly authentic, historically grounded micro-quest revolving around a mundane but poignant issue: a widow unable to afford her husband's burial fee due to the local Cistercian abbey's demands. The narrative structure, dialogue, and off-screen hospitality reward align perfectly with the KCD2 storytelling bible. However, the quest currently suffers from a blocker-level technical issue (the giver is placed in a trespass zone all day) and a noticeable mismatch between the lore's stated monetary deficit and the mechanical groschen paid.",
+    "player_experience": "Players will appreciate the grounded stakes and the very human dilemma of paying for a loved one's burial. The various resolution paths (threaten, persuade, pay) provide satisfying agency, and the 'pay' branch nicely incorporates a white lie to spare the widow's pride. However, players will find it frustrating to acquire the quest if they have to trespass to speak to Berchta, and paying 10 groschen when the dialogue implies a 6-groschen gap feels mechanically inconsistent.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Clean, logical flow with appropriate persuasion."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Epistemically sound; Henry does not magically cite the monks' ledgers if he didn't ask about them."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Fits Henry's character perfectly and resolves logically."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "Narrative works beautifully, but the mechanical cost (10) contradicts the lore's established gap (6)."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Berchta assumes Henry murdered the priest even if he died to outside causes, and her dialogue repeats the word 'here' awkwardly."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard, believable shrug-off."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1ad9b30cd309",
+        "field": "npc_quest_lines.dead_reply",
+        "line_ref": "npc_quest_lines.dead_reply",
+        "current_text": "",
+        "problem": "Berchta immediately assumes Henry murdered the priest (even if he died naturally or by guards) and repeats the word 'here' awkwardly ('find you were here!').",
+        "proposed_fix": "You killed him? Christ Almighty, I wanted a burial, not a hanging! If you had a hand in it, get out of here before the guards come!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1ad9b30cd309",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, meaning Berchta stares silently until Henry initiates the dialogue.",
+        "proposed_fix": "Are you looking for work, lad? Or just wandering?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1ad9b30cd309",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting naturally to Berchta's sharp demeanor or distress.",
+        "proposed_fix": "You look like you're carrying a heavy burden. Is there something I can help with?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "1ad9b30cd309",
+        "field": "npc_quest_lines.pay_groschen",
+        "line_ref": "npc_quest_lines.pay",
+        "current_text": "",
+        "problem": "The source story and lore imply the widow needs 6 groschen (the fee is 12, she has 6), but the mechanical 'pay_groschen' value is set to 10. Henry ends up paying 10 groschen to cover a 6-groschen debt.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the engine parameter 'pay_groschen' to 6 to match the existing lore.",
+          "Update the lore so she only has 2 groschen and needs 10."
+        ]
+      },
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "1ad9b30cd309",
+        "field": "npc_quest_lines.routine_day",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_229 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Giver Berchta is scheduled in a private trespass zone (Platnerska parcel05) all day, meaning the player will be committing a crime just to approach her and accept the quest.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
+          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
+          "Move Berchta's daytime loitering and animal_care routine to a public area (public_by_day=1) like the street outside her house.",
+          "Change the Platnerska parcel05 zone setting to be public during the day so Henry can walk up to her freely."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest successfully preserves the core emotional tension between the desperate widow and the unyielding priest. While the original story's alternate choice to bury the body in unblessed ground via a gravedigger was cut, this is a reasonable engine-scope compression that keeps the focus firmly on the primary dispute.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent use of the real 1379–82 visitation records regarding corpses left unburied over offertory fees, accurately reflecting the historical tension between Kuttenberg's populace and Sedlec Abbey's burial monopoly."
+  },
+  "source_dossier": {
+    "story_id": "the-landlord-of-the-dead",
+    "story_title": "The Landlord of the Dead",
+    "source_file": "generated-stories.md",
+    "source_story_text": "An old miner died in his bed in Kuttenberg on Tuesday. The priest who collects for Sedletz says the burial fee is twelve groschen and the offertory besides, and the body waits in the house until it is paid; the widow has six groschen and a shelf of nothing. She wants Henry to make the priest see reason. The priest says the fee is the abbey's, not his, that he has waived it twice this month and been rebuked, and that if Henry can find six more groschen he will hear nothing about where they came from. The gravedigger at St. Barbara's, if Henry asks around, will put the old man in the ground quietly for four groschen and a jug, in the corner where the abbey doesn't count. Henry can pay the abbey's price, persuade or threaten the priest into waiving it, or take the gravedigger's offer and let the widow decide whether an unblessed corner is a sin worth six groschen.",
+    "companion_story_text": "",
+    "requirements": [
+      "An older woman without a husband in a miner's household in Kuttenberg.",
+      "A priest or monk of the Sedletz house, or the parish priest who collects for it.",
+      "A gravedigger or sexton at a Kuttenberg church."
+    ],
+    "drawn_from": "the priest who left Pesko's dead boy \"an entire day unburied\" until something was given for the offertory (#435); Franciscans seizing parishioners' bodies to bury in their own cemetery against the rector's protests (#5317); the Sedletz Cistercians' burial dues and the miners' brotherhood building St. Barbara to escape them (`inspiration.md`, Guilds).",
+    "feasibility_note": "three talkable souls; the abbey branch is a `pay` in the holder menu, the waiver a persuade / threaten, the gravedigger's an alternative `pay` to a third soul with its own completed log. No grave is dug and no body is shown; the death happened offscreen on Tuesday and stays there. The widow's routine is unchanged and her card carries it.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): three talkable souls; the abbey branch is a `pay` in the holder menu, the waiver a persuade / threaten, the gravedigger's an alternative `pay` to a third soul with its own completed log. No grave is dug and no body is shown; the death happened offscreen on Tuesday and stays there. The widow's routine is unchanged and her card carries it."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-435",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#435)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 133 [Record #435].",
+        "date_and_place": "late 14th–early 15th c. · Krč (Krcz)",
+        "summary": "Nicolaus de Krcz reports that the priest refused to bury his neighbor Pesko's deceased son for a whole day until the family paid an offertory fee.",
+        "original_excerpt": "Item dicit Nicolaus de Krez, quod puer vicini sui Peskonis erat mor- tus [!] et stetit integra die non sepultus, nam plebanus ipsum noluit mit- tere sepelire, nisi prius aliquid pro offertorio sibi dedisse[n]t.",
+        "english_translation": "Also Nicolaus de Krez says that the boy of his neighbor Pesko was dead [!] and stood an entire day unburied, for the priest did not want to allow him to be buried, unless they first had given him something for the offertory.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=133",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/135.jpg"
+      },
+      {
+        "citation_id": "hap-5317",
+        "relation": "direct_archival_record",
+        "short_title": "Papal letters 1378–1404 (#5317)",
+        "bibliographic_citation": "Krofta, Kamil, Monumenta Vaticana res gestas Bohemica illustrantia. V. Acta Urbani VI. et Bonifatii IX. 1378-1404. (1903–⁠1904), p. 302 [Record #5317].",
+        "date_and_place": "1391 · Görlitz (Gorlicz)",
+        "summary": "A petition from the parish rector claims that local Franciscan friars forcibly seized the bodies of recently deceased parishioners and buried them in their own cemetery against his protests.",
+        "original_excerpt": "ipso rectore invito et reclamante ac quandoque per vim et violenciam rapuerunt et apud ecclesiam seu cimiterium eorum prefata corpora sepelierunt aut sepeliri fecerunt",
+        "english_translation": "the rector himself being unwilling and protesting, and sometimes by force and violence they seized and at their church or cemetery buried the aforementioned bodies or caused them to be buried",
+        "url": "https://www.rbmonline.cz/portal/book/235?lpage=302",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/235/328.jpg"
+      },
+      {
+        "citation_id": "kutna-hora-corporations-mint",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining, Minting & Parish Institutions in the Long 14th Century",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora & Sedlec Abbey",
+        "summary": "Documents the historical tensions around Wenceslaus IV's weakening Prague groschen, Italian Court coiners, Czech hewers vs. German foremen, and Sedlec Abbey's parish/burial monopoly.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just take what you have?",
+          "ui_prompt": "Why won't he just take what you have?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "ui_prompt": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "ui_prompt": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Lord forgive me, very well. Tell her I'll look the other way this once.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's settled. He's agreed to take what you have and waive the rest.",
+          "ui_prompt": "It's settled. He's agreed to take what you have and waive the rest.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Sebastian into waiving the rest of the fee by questioning his Christian charity. I told Berchta, and she gave me what she promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "ui_prompt": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "ui_prompt": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Lord forgive me, very well. Tell her I'll look the other way this once.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's settled. He's agreed to take what you have and waive the rest.",
+          "ui_prompt": "It's settled. He's agreed to take what you have and waive the rest.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Sebastian into waiving the rest of the fee by questioning his Christian charity. I told Berchta, and she gave me what she promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just take what you have?",
+          "ui_prompt": "Why won't he just take what you have?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "ui_prompt": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "ui_prompt": "You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Don't lecture me on charity, lad. The abbey's ledgers don't care for my pity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Waive the fee, or I'll make sure you need a priest yourself.",
+          "ui_prompt": "Waive the fee, or I'll make sure you need a priest yourself.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Are you threatening a man of the cloth? Strike me and see what the bailiff has to say.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's settled. He's agreed to take what you have and waive the rest.",
+          "ui_prompt": "It's settled. He's agreed to take what you have and waive the rest.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Sebastian until he agreed to waive the fee. I told Berchta, and she gave me what she promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just take what you have?",
+          "ui_prompt": "Why won't he just take what you have?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "ui_prompt": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Waive the fee, or I'll make sure you need a priest yourself.",
+          "ui_prompt": "Waive the fee, or I'll make sure you need a priest yourself.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Have you no fear of God? Very well! Tell her to bring the body. Just leave me be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's settled. He's agreed to take what you have and waive the rest.",
+          "ui_prompt": "It's settled. He's agreed to take what you have and waive the rest.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Sebastian until he agreed to waive the fee. I told Berchta, and she gave me what she promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just take what you have?",
+          "ui_prompt": "Why won't he just take what you have?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "ui_prompt": "Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here, take this silver. It covers the rest of the fee for Karl's burial.",
+          "ui_prompt": "Here, take this silver. It covers the rest of the fee for Karl's burial.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Sebastian",
+          "text": "Well... I suppose if the fee is paid, the abbey will ask no questions. May God bless your generosity.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_1ad9b30cd309_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's settled. He's agreed to take what you have and waive the rest.",
+          "ui_prompt": "It's settled. He's agreed to take what you have and waive the rest.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid the rest of the fee myself, but told Berchta the priest had agreed to waive it. She offered me a dry bed in the stable loft as thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Father Sebastian dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Sebastian is dead, so the abbey will just have to send someone else to collect their burial fees.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Sebastian is dead.",
+          "ui_prompt": "Father Sebastian is dead.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "You killed him? Christ Almighty, I wanted a burial, not a hanging! Get out of here before they find you were here!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Sebastian died before he could bury anyone. Berchta wanted the fee waived, not a dead priest, and I got nothing for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't he just take what you have?",
+          "ui_prompt": "Why won't he just take what you have?",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Father Sebastian waive Karl's burial fee.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Berchta",
+          "text": "Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Berchta",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_1ad9b30cd309_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Berchta I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1ad9b30cd309_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

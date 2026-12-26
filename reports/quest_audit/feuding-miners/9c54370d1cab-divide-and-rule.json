@@ -1,0 +1,2117 @@
+{
+  "quest_id": "9c54370d1cab",
+  "name": "Divide and Rule",
+  "kind": "ask",
+  "story_id": "feuding-miners",
+  "story_title": "Look Before You Leap",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_124",
+  "giver_name": "Paul",
+  "target_soul": "kkut_additive_man_27",
+  "target_name": "Tuma Mason",
+  "report_md": "feuding-miners/9c54370d1cab-divide-and-rule.md",
+  "scorecard": {
+    "quest_id": "9c54370d1cab",
+    "overall_score": 84.2,
+    "raw_score": 91.5,
+    "mechanical_subscore": 20.8,
+    "sense_epistemic_subscore": 27.8,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "Logical plot causality. Tuma’s motivation for dividing his workforce makes economic sense, and all endings align well with the overall arc of the story.",
+      "epistemic_hygiene": "Mostly clean, but contains a minor leak in the `persuade` check (assumes knowledge of 'short wages' hidden behind an optional `more` question) and a wild bluff in the `threaten` check that pulls an unearned mint-theft accusation out of thin air.",
+      "voice_fluency": "Paul's and Tuma's voices are excellently differentiated by class and ethnicity. The death logs and reactions have the perfect dry, sardonic tone required of KCD2.",
+      "period_bible_fit": "A flawless fit for 1403. Uses authentic landmarks for directions, accurately reflects the German/Czech tension without dragging in global politics, and respects all constraints regarding what happens on- and off-screen.",
+      "fun_and_engagement": "Offers good agency to the player, allowing them to pursue the truth, take a bribe, threaten the master, or even lie to the giver to maliciously fuel the feud."
+    },
+    "executive_summary": "The quest functions perfectly as the narrative capstone to the 'feuding-miners' storyline. It clearly lays out the real historical and linguistic fissures in 1403 Kutná Hora and lands on a satisfying conclusion where the master's divide-and-conquer strategy is exposed. The dialogue flows well, the voice captures the grittiness of the miners, and the offscreen resolution relies smartly on character dynamics. A few minor epistemic leaks in the coercion branches and missing custom hook strings require quick auto-fixes to meet the gold standard.",
+    "player_experience": "Players who enjoyed the suspense of checking the tavern for an ambush in the first part will find this a satisfying payoff. They get to confront the arrogant German master and either squeeze the truth out of him or collude in the lies to keep the miners fighting. The gallows humour shines when Tuma dies mid-quest, and the dialogue gives the player a real sense of the working-class tensions of the era.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "A clean, straightforward resolution."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "The `persuade` check improperly references 'short wages', a detail only revealed if Henry asks the optional `more` question."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "The `threaten` option bluffs about stealing from the mint, an accusation that is too specific, high-level, and completely ungrounded from the preceding dialogue."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "MINOR_ISSUES",
+        "note": "Same unearned bluff regarding 'the mint's silver'."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Works as intended."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "Excellent implementation of the rogue branch. It weaponizes Paul's existing paranoia."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "A totally appropriate way to anger the giver and lose the reward."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Gallows humour is on point."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Routine exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "P2.09",
+        "current_text": "",
+        "problem": "Epistemic leak. Henry mentions that Paul is looking for someone to blame for his 'short wages'. If Henry skipped the optional 'more' question, he never learned about the short back pay, making this line unearned.",
+        "proposed_fix": "Paul is looking for blood. If you don't tell me the truth, he's going to come down here and beat it out of you himself.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.threaten",
+        "line_ref": "P3.13",
+        "current_text": "",
+        "problem": "Henry attempts to bluff Tuma by accusing him of 'keeping the mint's silver for yourself'. This leaps straight to treason/high-level crime without any grounding, which breaks the low-stakes domestic rule. Threatening to expose him to the rival crew is much more grounded.",
+        "proposed_fix": "You can either tell me the truth quietly, or I can go tell Walter's crew that you've been playing them for fools too.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up sequence is missing a voiced string. Given Henry is in the middle of a continuous errand for Paul, an impatient bark works well here.",
+        "proposed_fix": "Are you going to find that German or just stand there?",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.log_abandoned",
+        "line_ref": "P9.12",
+        "current_text": "",
+        "problem": "The default abandoned journal is a bit robotic and lacks Henry's personality.",
+        "proposed_fix": "I told Paul I wasn't going to play messenger for him after all. He can sort out his own wages.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener 'Is there anything I can help you with?' breaks continuity. Henry should be prompting Paul for the next step of the current problem.",
+        "proposed_fix": "I'm ready to talk to Tuma.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9c54370d1cab",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "M03",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses generic 'I'll help you' instead of a custom tailored acceptance.",
+        "proposed_fix": "I'll track down the master and see what he has to say.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest fulfills its brief beautifully, pivoting the tension away from physical violence and onto the socio-economic manipulation by the German master, keeping the underlying human stakes grounded.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately represents the class and ethnic divide inside Bohemian mining corporations of the period (German Těžaři shareholders vs. Czech Havíři labour), consistent with the 'Ius regale montanorum' framework."
+  },
+  "source_dossier": {
+    "story_id": "feuding-miners",
+    "story_title": "Look Before You Leap",
+    "source_file": "stories.md",
+    "source_story_text": "Two groups of miners are at odds. They sometimes share a tavern, and there's the possibility of a brawl between them, which Henry can help avoid. After digging into their complaints, Henry can discover that the disagreements have been stoked by the man who runs their mines to keep them disorganized. The miners speak Czech and the boss German, so the player may gain some insights into ethnic tensions through the quest.",
+    "companion_story_text": "",
+    "requirements": [
+      "At least five miners in each circle.",
+      "There's a tavern they share already, or can be programmed to share."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "kutna-hora-mining-corporations",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining Corporations: German Těžaři/Kverci vs. Czech Havíři (Ius regale montanorum)",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora",
+        "summary": "Documents the historical linguistic and class fault line in 1400 Kutná Hora between German-speaking patrician mine-shareholders/foremen and Czech-speaking shift miners hired pit-by-pit.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-3718",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1401–1404 (#3718)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. část IV (1401-1404) (1898), p. 35 [Record #3718].",
+        "date_and_place": "1401 · Zderaz (Sderass)",
+        "summary": "1401 Prague consistory injunction ordering rival groups of townsmen/scholars to pass each other in the streets without brawling. (Archival summary: An agreement dictates that the scholars of St. Adalbert and Zderaz must walk the streets peacefully without harassing one another.)",
+        "original_excerpt": "Est eciam ibidem ex-\npressum, quod clerici de scolis s. Adalberti et Sderasiens.\ntranseant concordati pacifice se mutuo non impedientes",
+        "english_translation": "It is also there expressed, that the clerics of the schools of St. Adalbert and Sderaz shall pass by in peaceful agreement, not mutually hindering each other",
+        "url": "https://www.rbmonline.cz/portal/book/448?lpage=35",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/448/49.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "ui_prompt": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Mein Gott, fine! I lie to them both. If they don't hate each other, they'll turn on me and demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "ui_prompt": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Sakra, I knew it! The German bastard is playing us all for fools. Thanks for the truth, mate. Anything you want to know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul the truth about the master's lies, and he promised to help me however he can. Now he knows exactly who to blame for his empty purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "ui_prompt": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Mein Gott, fine! I lie to them both. If they don't hate each other, they'll turn on me and demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "ui_prompt": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Sakra, I knew it! The German bastard is playing us all for fools. Thanks for the truth, mate. Anything you want to know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul the truth about the master's lies, and he promised to help me however he can. Now he knows exactly who to blame for his empty purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "ui_prompt": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Let him come! I'm the master here. He's just a lazy thief like the rest of them. I have nothing to hide.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can either tell me the truth quietly, or I can start telling the whole town you're keeping the mint's silver for yourself.",
+          "ui_prompt": "You can either tell me the truth quietly, or I can start telling the whole town you're keeping the mint's silver for yourself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Do you know who I am? Tell whoever you want, no one listens to a vagrant over a master. Get out!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "ui_prompt": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Sakra, I knew it! The German bastard is playing us all for fools. Thanks for the truth, mate. Anything you want to know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul the truth about the master's lies, and he promised to help me however he can. Now he knows exactly who to blame for his empty purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can either tell me the truth quietly, or I can start telling the whole town you're keeping the mint's silver for yourself.",
+          "ui_prompt": "You can either tell me the truth quietly, or I can start telling the whole town you're keeping the mint's silver for yourself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Sakra, keep your voice down! It's true. I keep them at each other's throats with lies so they don't realise how little I pay them. Happy now?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "ui_prompt": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Sakra, I knew it! The German bastard is playing us all for fools. Thanks for the truth, mate. Anything you want to know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul the truth about the master's lies, and he promised to help me however he can. Now he knows exactly who to blame for his empty purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Maybe some silver will loosen your tongue. Just tell me what you're really doing.",
+          "ui_prompt": "Maybe some silver will loosen your tongue. Just tell me what you're really doing.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Silver is silver. I lie to both crews to keep them fighting. That way they never unite to ask for a fair wage. Simple.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "ui_prompt": "Tuma admits he lies to both crews to keep you fighting, so you won't unite and ask for a fair wage.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Sakra, I knew it! The German bastard is playing us all for fools. Thanks for the truth, mate. Anything you want to know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul the truth about the master's lies, and he promised to help me however he can. Now he knows exactly who to blame for his empty purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma is just paying Walter's crew extra because he says they work harder.",
+          "ui_prompt": "Tuma is just paying Walter's crew extra because he says they work harder.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Christ! So Walter's crew really is taking my silver. I knew I couldn't trust them. Thanks for looking into it, lad. Ask me anything you need, and I'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I lied and told Paul that Tuma was paying Walter's men extra to work his seams. He believed me and promised to answer my questions, which is all I need.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "ui_prompt": "Paul sent me. He wants to know what you've been telling Walter's crew about his shift.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "I tell them the truth! That Paul is a clumsy brute who ruins his tools and slows the whole pit down. Now leave me to my business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "ui_prompt": "Paul is looking for someone to blame for his short wages. If you don't give me the truth, he's going to come for you himself.",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Tuma Mason",
+          "text": "Mein Gott, fine! I lie to them both. If they don't hate each other, they'll turn on me and demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_9c54370d1cab_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason eventually admitted to spinning lies to both crews so they stay divided and never demand a fair wage.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I spoke to the master, but I'm not going to tell you what he said.",
+          "ui_prompt": "I spoke to the master, but I'm not going to tell you what he said.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "You went all that way and you won't spit it out? Kurva, you're as bad as the master! Get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I knew Tuma's secret but said nothing to Paul, leaving him furious and me without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Tuma Mason dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason is dead, so I won't be getting any answers out of him. I'll have to go back and tell Paul the bad news.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tuma Mason is dead. Whatever he was doing, he's taken it to the grave.",
+          "ui_prompt": "Tuma Mason is dead. Whatever he was doing, he's taken it to the grave.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Dead? Christ almighty... I suppose that's one way to settle the wages. But it doesn't help me now, does it?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Tuma Mason is dead, so I couldn't ask him anything. I told Paul the bad news, and my hope for a reward died with the master.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "I wanted to confront Tuma myself, but he'll sack me. He must be paying Walter's men extra to work my seams. Find him in the town and ask. Bring me the truth, and I'll answer anything you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What makes you think the master is behind this?",
+          "ui_prompt": "What makes you think the master is behind this?",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "He still owes me back pay from Easter. He always gives Walter's shift the better seams, and just spits German curses at me when I ask why.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "Good lad. You'll find the German down by Leflirska Street. Just head east from the tavern door, it's barely a stone's throw to where he stands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Tuma Mason about the crews.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul thinks the German master, Tuma Mason, is lying to the crews to cause trouble. I need to find Tuma around the town and ask him what he's playing at.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul",
+          "text": "Have you spoken to Master Tuma yet, mate? I need to know what that German bastard is telling the men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Paul",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_9c54370d1cab_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Paul I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9c54370d1cab_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

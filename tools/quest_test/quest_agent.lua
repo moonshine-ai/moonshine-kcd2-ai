@@ -10,6 +10,7 @@ M.qtest = {
 	mapHooked = false,
 	scoutSeq = 0,
 	doorFirstSeen = {},
+	npcTrack = {},
 }
 
 local function qtLog(s) M.Log("BRIDGE probe qtest " .. tostring(s)) end
@@ -34,13 +35,28 @@ local function qtDist2d(a, b)
 	return math.sqrt(dx * dx + dy * dy)
 end
 
+local function qtOutdoorGroundZ(x, y, hintZ)
+	local terZ = nil
+	if System ~= nil and System.GetTerrainElevation ~= nil then
+		pcall(function() terZ = System.GetTerrainElevation({ x = x, y = y, z = 100.0 }) end)
+	end
+	local probeTop = (type(terZ) == "number" and terZ > 0) and (terZ + 2.5)
+		or ((hintZ and hintZ > 0) and (hintZ + 4.0) or 120.0)
+	local gz = (M.Ground ~= nil) and M.Ground(x, y, probeTop) or (terZ or hintZ or 60.0)
+	if type(terZ) == "number" and terZ > 0 and gz < terZ - 2.0 then
+		-- Never drop into underground Kuttenberg mine shafts beneath uphill streets!
+		gz = terZ + 0.15
+	end
+	return gz
+end
+
 local function qtVec(p)
 	if p == nil then return nil end
 	local x = tonumber(p.x or p[1])
 	local y = tonumber(p.y or p[2])
 	local z = tonumber(p.z or p[3]) or 0
 	if x == nil or y == nil then return nil end
-	if z == 0 and M.Ground ~= nil then z = M.Ground(x, y, 60.0) end
+	if z == 0 then z = qtOutdoorGroundZ(x, y, 0) end
 	return { x = x, y = y, z = z }
 end
 
@@ -211,7 +227,8 @@ local function qtCheckClosedDoorAhead(me, pp, camDir)
 	return 0
 end
 
-local function qtFineAimAtPoint(targetPtOrFn, triesLeft, onDone)
+local function qtFineAimAtPoint(targetPtOrFn, triesLeft, onDone, stepMs)
+	local settleMs = stepMs or 180
 	local targetPt = type(targetPtOrFn) == "function" and targetPtOrFn() or targetPtOrFn
 	if targetPt == nil then onDone(); return end
 	local cd = System.GetViewCameraDir()
@@ -232,7 +249,7 @@ local function qtFineAimAtPoint(targetPtOrFn, triesLeft, onDone)
 		local dx = math.floor(-yawErr * M.qtest.countsYaw * 0.88 + 0.5)
 		local dy = math.floor(-pitchErr * M.qtest.countsPitch * 0.88 + 0.5)
 		qtCmd(string.format("aim_delta %d %d", dx, dy))
-		qtTimer(220, function() qtFineAimAtPoint(targetPtOrFn, triesLeft - 1, onDone) end)
+		qtTimer(settleMs, function() qtFineAimAtPoint(targetPtOrFn, triesLeft - 1, onDone, settleMs) end)
 		return
 	end
 	onDone()
@@ -247,17 +264,51 @@ local function qtEnsureStanding()
 	end)
 end
 
--- Compute a clear face-to-face standing spot ~1.45m in front of an NPC, biased AWAY from any adjacent bench/street neighbors!
-local function qtFrontOfNpcPos(npc, mePos)
+-- Track live horizontal velocity of an NPC so Henry intercepts walking NPCs from ahead instead of walking into their backs!
+local function qtTrackNpcVel(npc)
+	if npc == nil or npc.GetWorldPos == nil then return 0, 0, 0 end
+	local np = npc:GetWorldPos()
+	if np == nil then return 0, 0, 0 end
+	local key = tostring(npc.id or (npc.GetName and npc:GetName()) or "npc")
+	local now = M.Now()
+	local tr = M.qtest.npcTrack[key]
+	if tr == nil then
+		M.qtest.npcTrack[key] = { x = np.x, y = np.y, t = now, vx = 0, vy = 0, spd = 0 }
+		return 0, 0, 0
+	end
+	local dt = now - tr.t
+	if dt >= 0.18 then
+		local rvx = (np.x - tr.x) / dt
+		local rvy = (np.y - tr.y) / dt
+		tr.vx = tr.vx * 0.45 + rvx * 0.55
+		tr.vy = tr.vy * 0.45 + rvy * 0.55
+		tr.spd = math.sqrt(tr.vx * tr.vx + tr.vy * tr.vy)
+		tr.x, tr.y, tr.t = np.x, np.y, now
+	end
+	return tr.vx, tr.vy, tr.spd
+end
+
+-- Compute a clear face-to-face standing spot in front of an NPC (leading ahead when the NPC is walking!).
+local function qtFrontOfNpcPos(npc, mePos, baseDist)
 	if npc == nil or npc.GetWorldPos == nil then return nil end
 	local np = npc:GetWorldPos()
 	if np == nil then return nil end
-	local dir = nil
-	pcall(function() if npc.GetDirectionVector then dir = npc:GetDirectionVector() end end)
-	if dir == nil then return np end
-	local dl = math.sqrt((dir.x or 0) * (dir.x or 0) + (dir.y or 0) * (dir.y or 0))
-	if dl < 1e-4 then return np end
-	local fx, fy = dir.x / dl, dir.y / dl
+	local vx, vy, spd = qtTrackNpcVel(npc)
+	local fx, fy = 1.0, 0.0
+	if spd > 0.28 then
+		fx, fy = vx / spd, vy / spd
+	else
+		local dir = nil
+		pcall(function() if npc.GetDirectionVector then dir = npc:GetDirectionVector() end end)
+		if dir ~= nil then
+			local dl = math.sqrt((dir.x or 0) * (dir.x or 0) + (dir.y or 0) * (dir.y or 0))
+			if dl > 1e-4 then fx, fy = dir.x / dl, dir.y / dl end
+		end
+	end
+	local leadM = baseDist or 1.45
+	if spd > 0.28 then
+		leadM = math.max(leadM, math.min(2.45, 1.45 + spd * 0.65))
+	end
 
 	-- Collect nearby bystander positions so we pick the front angle farthest from bench/street neighbors
 	local neighbors = {}
@@ -277,7 +328,14 @@ local function qtFrontOfNpcPos(npc, mePos)
 		end
 	end
 
-	local angles = { 0.0, 0.52, -0.52, 0.88, -0.88 }
+	local meUx, meUy = fx, fy
+	if mePos ~= nil then
+		local mdx, mdy = mePos.x - np.x, mePos.y - np.y
+		local ml = math.sqrt(mdx * mdx + mdy * mdy)
+		if ml > 0.2 then meUx, meUy = mdx / ml, mdy / ml end
+	end
+
+	local angles = { 0.0, 0.50, -0.50, 0.85, -0.85 }
 	local mask = (ent_static or 1) + (ent_terrain or 2) + (ent_sleeping_rigid or 16)
 	local bestPt = nil
 	local bestScore = -1e9
@@ -285,14 +343,14 @@ local function qtFrontOfNpcPos(npc, mePos)
 		local ca, sa = math.cos(ang), math.sin(ang)
 		local rx = fx * ca - fy * sa
 		local ry = fx * sa + fy * ca
-		local cx = np.x + rx * 1.42
-		local cy = np.y + ry * 1.42
+		local cx = np.x + rx * leadM
+		local cy = np.y + ry * leadM
 		local clear = true
 		pcall(function()
 			local hits = {}
 			local n = Physics.RayWorldIntersection(
 				{ x = np.x, y = np.y, z = np.z + 0.95 },
-				{ x = rx * 1.52, y = ry * 1.52, z = 0 },
+				{ x = rx * (leadM + 0.12), y = ry * (leadM + 0.12), z = 0 },
 				1, mask, npc.id, nil, hits
 			)
 			if type(n) == "number" and n > 0 then clear = false end
@@ -305,8 +363,9 @@ local function qtFrontOfNpcPos(npc, mePos)
 					local dn = math.sqrt((cx - nb.x) * (cx - nb.x) + (cy - nb.y) * (cy - nb.y))
 					if dn < minNeighborD then minNeighborD = dn end
 				end
-				-- Prefer dead-front slightly when no neighbor is nearby, otherwise strongly prefer neighbor-clear side!
-				local score = minNeighborD * 2.0 - math.abs(ang) * 0.35
+				-- Prefer neighbor-clear front side with mild hysteresis toward Henry's current side (never flip-flopping!)
+				local sideCont = (rx * meUx + ry * meUy) * 0.30
+				local score = minNeighborD * 2.0 - math.abs(ang) * 0.40 + sideCont
 				if score > bestScore then
 					bestScore = score
 					bestPt = { x = cx, y = cy, z = gz }
@@ -315,6 +374,22 @@ local function qtFrontOfNpcPos(npc, mePos)
 		end
 	end
 	return bestPt or np
+end
+
+-- Only ignore collision-avoidance with the target NPC when Henry is ALREADY in front of them (never walk into their back!)
+local function qtShouldIgnoreTargetNpc(mePos, npc)
+	if npc == nil or mePos == nil or npc.GetWorldPos == nil then return nil end
+	local np = npc:GetWorldPos()
+	if np == nil then return npc.id end
+	local vx, vy, spd = qtTrackNpcVel(npc)
+	if spd < 0.25 then return npc.id end
+	local fx, fy = vx / spd, vy / spd
+	local mx, my = mePos.x - np.x, mePos.y - np.y
+	if (mx * fx + my * fy) >= -0.15 then
+		return npc.id
+	end
+	-- Henry is behind a walking NPC: keep pedestrian avoidance ON so Henry arcs cleanly around their shoulder!
+	return nil
 end
 
 -- Wall-whisker + pedestrian avoidance steering adjustment so Henry glides smoothly around stair walls & NPCs
@@ -371,7 +446,7 @@ local function qtSteerAvoidance(me, pMe, ux, uy, ignoreNpcId)
 						local proj = ox * ux + oy * uy
 						local lat = ox * (-uy) + oy * ux
 						if proj > -0.10 and proj < 3.0 and math.abs(lat) < 1.05 then
-							nearPedestrian = true
+							if proj < 1.65 and math.abs(lat) < 0.65 then nearPedestrian = true end
 							local closeness = (3.0 - proj) / 3.0
 							local sideSign
 							if math.abs(lat) > 0.22 then
@@ -569,7 +644,7 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 			end
 
 			local pruneRadius = (onStairs or sharpCorner) and 0.82 or 1.55
-			while #crumbs > 1 do
+			while #crumbs >= 1 do
 				local d1 = qtDist2d(pMe, crumbs[1])
 				local dz1 = math.abs((crumbs[1].z or pMe.z) - pMe.z)
 				if d1 <= pruneRadius and dz1 <= 1.2 then
@@ -577,7 +652,16 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 				elseif not onStairs and not sharpCorner and #crumbs >= 2 then
 					local v1x, v1y = crumbs[1].x - pMe.x, crumbs[1].y - pMe.y
 					local v2x, v2y = crumbs[2].x - crumbs[1].x, crumbs[2].y - crumbs[1].y
-					if (v1x * v2x + v1y * v2y) < -0.15 and qtDist2d(pMe, crumbs[2]) < d1 + 1.4 then
+					if (v1x * v2x + v1y * v2y) < -0.10 and qtDist2d(pMe, crumbs[2]) < d1 + 1.5 then
+						table.remove(crumbs, 1)
+					else
+						break
+					end
+				elseif not onStairs and #crumbs == 1 and effDist < 12.0 then
+					-- Never turn 180 deg backward to chase a passed final breadcrumb!
+					local c1x, c1y = crumbs[1].x - pMe.x, crumbs[1].y - pMe.y
+					local gx, gy = pGoal.x - pMe.x, pGoal.y - pMe.y
+					if (c1x * gx + c1y * gy) <= 0.15 then
 						table.remove(crumbs, 1)
 					else
 						break
@@ -620,7 +704,8 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 			local nearPed = false
 			if rawLen > 0.08 then
 				local ux, uy = rawDx / rawLen, rawDy / rawLen
-				ux, uy, nearPed = qtSteerAvoidance(me, pMe, ux, uy, effDist < 2.5 and ignoreNpcId or nil)
+				local resolvedIgnoreId = type(ignoreNpcId) == "function" and ignoreNpcId(pMe) or ignoreNpcId
+				ux, uy, nearPed = qtSteerAvoidance(me, pMe, ux, uy, effDist < 2.3 and resolvedIgnoreId or nil)
 				if prevUx ~= nil and (prevUx * ux + prevUy * uy) > 0.25 then
 					ux = prevUx * 0.50 + ux * 0.50
 					uy = prevUy * 0.50 + uy * 0.50
@@ -714,9 +799,13 @@ local function qtTravelStep(stepIdx, step, nextFn)
 
 	local function localLeg()
 		local walkCap = (step.target_soul ~= nil and step.target_soul ~= "") and 160.0 or nil
+		local ignoreFn = function(pMe)
+			if step.target_soul == nil or step.target_soul == "" then return targetEntId end
+			return qtShouldIgnoreTargetNpc(pMe, qtResolveEntity(step.target_soul))
+		end
 		qtPilotWalkLocal(getGoal, stopDist, true, walkCap, function(_ok)
 			nextFn()
-		end, targetEntId)
+		end, ignoreFn)
 	end
 
 	if d0 > 600.0 then
@@ -809,13 +898,13 @@ local function qtTravelStep(stepIdx, step, nextFn)
 				end
 				if ack ~= nil then
 					local isOk = (string.sub(tostring(ack), 1, 3) == "ok:")
-					if not mapVis or waited > (isOk and 105.0 or 52.0) then
+					if not mapVis or waited > (isOk and 105.0 or 32.0) then
 						if mapVis then qtCmd("tap escape 70") end
 						finishAfterMapClose(ack)
 						return
 					end
 				end
-				if waited > 110.0 then
+				if waited > 36.0 and ack == nil then
 					qtLog("WARN step " .. stepIdx .. " map_ft ack timed out; closing map")
 					if mapVis then qtCmd("tap escape 70") end
 					finishAfterMapClose("timeout")
@@ -1096,14 +1185,21 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 				end
 			end
 
+			local _, _, npcSpd = qtTrackNpcVel(npc)
+			if tryNum >= 2 and npcSpd > 0.30 and npNow ~= nil and M.NpcOrder ~= nil then
+				-- Walking NPC slipped past try 1: ask them to pause & face Henry cleanly instead of chasing down the street!
+				pcall(function() M.NpcOrder(npc, { pos = npNow, lookAt = me, speed = "Walk", stopDist = 0.6 }) end)
+			end
 			pcall(M.QuestFlags)
 			pcall(function() M.GrantHolder(npc) end)
 			pcall(function()
 				if M.HailLookStart then M.HailLookStart(npc, me:GetWorldPos(), 5.0) end
 			end)
-			qtFineAimAtPoint(headFn, 5, function()
+			local aimTries = (npcSpd > 0.25) and 2 or 4
+			local aimStepMs = (npcSpd > 0.25) and 110 or 180
+			qtFineAimAtPoint(headFn, aimTries, function()
 				local dAfterAim = qtDist2d(me:GetWorldPos(), npc:GetWorldPos())
-				if dAfterAim > 2.35 and tryNum < 6 then
+				if dAfterAim > 2.85 and tryNum < 6 then
 					qtLog(string.format("WARN step %d %s walked out to %.1fm during aim; re-approaching", stepIdx, tostring(soul), dAfterAim))
 					engageAndOpen(tryNum + 1, clearTries)
 					return
@@ -1143,6 +1239,7 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 							twinChecks = twinChecks + 1
 							local kind, twEnt = findAnyDialogTwin()
 							if kind == "right" or (kind == "none" and twinChecks >= 10 and M.InDialog()) then
+								pcall(function() if M.NpcStop then M.NpcStop(npc) end end)
 								qtLog(string.format("step %d dialog opened with %s on try %d (%.2fs, twin=%s)",
 									stepIdx, tostring(soul), tryNum, polls * 0.15, kind))
 								launchDialogDriver()
@@ -1192,16 +1289,16 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 
 		local np = npc:GetWorldPos()
 		local pp = me:GetWorldPos()
-		local wantDist = (tryNum >= 2) and 1.35 or 1.75
+		local wantDist = (tryNum >= 2) and 1.45 or 1.75
 		if np ~= nil and pp ~= nil and qtDist2d(pp, np) > (wantDist + 0.15) then
-			local stepStopDist = (tryNum >= 2) and 1.25 or 0.85
+			local stepStopDist = (tryNum >= 2) and 0.85 or 0.90
+			local leadM = (tryNum >= 2) and 1.32 or 1.48
 			qtPilotWalkLocal(function()
 				local cur = qtResolveEntity(soul) or npc
-				if tryNum >= 2 then
-					return (cur and cur:GetWorldPos()) or np
-				end
-				return (cur and qtFrontOfNpcPos(cur, me:GetWorldPos())) or np
-			end, stepStopDist, true, nil, function() aimAndPressE() end, npc.id)
+				return (cur and qtFrontOfNpcPos(cur, me:GetWorldPos(), leadM)) or np
+			end, stepStopDist, true, 40.0, function() aimAndPressE() end, function(pMe)
+				return qtShouldIgnoreTargetNpc(pMe, qtResolveEntity(soul) or npc)
+			end)
 		else
 			aimAndPressE()
 		end
@@ -1478,7 +1575,6 @@ local function qtSetupStep(stepIdx, step, nextFn)
 						qtLog(string.format("setup complete sens=(%.1f, %.1f) after %d readiness check(s)",
 							M.qtest.countsYaw, M.qtest.countsPitch, tryN))
 						if M.qtestRecordVideo then
-							pcall(function() Game.ShadowplayStartStop(true) end)
 							qtCmd("video_start")
 						end
 						qtTimer(500, nextFn)
@@ -1513,78 +1609,111 @@ local function qtSetupStep(stepIdx, step, nextFn)
 				pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", anchor.x, anchor.y, anchor.z)) end)
 				pcall(function() me:SetWorldPos(anchor) end)
 				qtTimer(4500, function()
+					local firstQid = (type(step.quest_ids) == "table" and step.quest_ids[1]) or nil
+					local qObj = (firstQid and M.quests and M.quests[firstQid]) or nil
 					local liveE = qtResolveEntity(nearSoul)
 					local lp = (liveE and liveE:GetWorldPos()) or anchor
-					if qtDist2d(lp, anchor) > 8.0 then
-						pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", lp.x, lp.y, lp.z)) end)
-						pcall(function() me:SetWorldPos(lp) end)
-					end
-					local cands = pickStreetCandidates(lp, offsetM)
-					local donor = (liveE and liveE.soul and liveE.soul:GetId()) or (M.AutopilotFindDonorGuid and M.AutopilotFindDonorGuid(me)) or nil
-					local setupScout = nil
-					if donor ~= nil and M.NpcOrder ~= nil and #cands > 0 then
-						local okSc, sc = pcall(System.SpawnEntity, {
-							class = "NPC",
-							name = "mn_qtest_setup_scout",
-							position = { x = lp.x, y = lp.y, z = lp.z },
-							orientation = { x = 1, y = 0, z = 0 },
-							properties = { guidSharedSoulId = donor, PerceptibleObjectAI = false },
-						})
-						if okSc and sc ~= nil then
-							setupScout = sc
-							sc.GetActions = function() return {} end
-							pcall(function() sc:HideAttachmentMaster(0, true); sc:HideAllAttachments(0, true, true); sc:SetViewDistRatio(0); sc:SetMaterial("materials/special/nodraw") end)
-						end
-					end
 
-					local function finalizeStage(bestPt)
-						if setupScout ~= nil then
-							pcall(function() if M.NpcStop then M.NpcStop(setupScout) end; System.RemoveEntity(setupScout.id) end)
-							setupScout = nil
+					-- If this quest requires its giver at a routine_day spot (e.g. Benesh Bell in the churchyard),
+					-- first verify that QuestOfferable is gated OFF if he woke up away from giverSpot, then seat him
+					-- at his routine_day spot before video recording starts so the scene takes place in the churchyard!
+					local function proceedWithStage(lpNow)
+						if step.giver_spot == nil and qtDist2d(lpNow, anchor) > 8.0 then
+							pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", lpNow.x, lpNow.y, lpNow.z)) end)
+							pcall(function() me:SetWorldPos(lpNow) end)
 						end
-						if bestPt == nil then
-							-- Guaranteed same-navmesh fallback 4.2m in front of NPC (never an unverified roof/courtyard!)
-							local fp = liveE and qtFrontOfNpcPos(liveE, { x = lp.x + 4.0, y = lp.y, z = lp.z }) or nil
-							if fp ~= nil then
-								local vx, vy = fp.x - lp.x, fp.y - lp.y
-								local vl = math.sqrt(vx * vx + vy * vy)
-								if vl > 0.1 then
-									local sx, sy = lp.x + (vx / vl) * 4.2, lp.y + (vy / vl) * 4.2
-									bestPt = { x = sx, y = sy, z = M.Ground and M.Ground(sx, sy, lp.z + 1.2) or lp.z }
+						local cands = pickStreetCandidates(lpNow, offsetM)
+						local donor = (liveE and liveE.soul and liveE.soul:GetId()) or (M.AutopilotFindDonorGuid and M.AutopilotFindDonorGuid(me)) or nil
+						local setupScout = nil
+						if donor ~= nil and M.NpcOrder ~= nil and #cands > 0 then
+							local okSc, sc = pcall(System.SpawnEntity, {
+								class = "NPC",
+								name = "mn_qtest_setup_scout",
+								position = { x = lpNow.x, y = lpNow.y, z = lpNow.z },
+								orientation = { x = 1, y = 0, z = 0 },
+								properties = { guidSharedSoulId = donor, PerceptibleObjectAI = false },
+							})
+							if okSc and sc ~= nil then
+								setupScout = sc
+								sc.GetActions = function() return {} end
+								pcall(function() sc:HideAttachmentMaster(0, true); sc:HideAllAttachments(0, true, true); sc:SetViewDistRatio(0); sc:SetMaterial("materials/special/nodraw") end)
+							end
+						end
+
+						local function finalizeStage(bestPt)
+							if setupScout ~= nil then
+								pcall(function() if M.NpcStop then M.NpcStop(setupScout) end; System.RemoveEntity(setupScout.id) end)
+								setupScout = nil
+							end
+							if bestPt == nil then
+								-- Guaranteed same-navmesh fallback 4.2m in front of NPC (never an unverified roof/courtyard!)
+								local fp = liveE and qtFrontOfNpcPos(liveE, { x = lpNow.x + 4.0, y = lpNow.y, z = lpNow.z }) or nil
+								if fp ~= nil then
+									local vx, vy = fp.x - lpNow.x, fp.y - lpNow.y
+									local vl = math.sqrt(vx * vx + vy * vy)
+									if vl > 0.1 then
+										local sx, sy = lpNow.x + (vx / vl) * 4.2, lpNow.y + (vy / vl) * 4.2
+										bestPt = { x = sx, y = sy, z = M.Ground and M.Ground(sx, sy, lpNow.z + 1.2) or lpNow.z }
+									else
+										bestPt = fp
+									end
 								else
-									bestPt = fp
+									bestPt = { x = lpNow.x + 3.5, y = lpNow.y, z = M.Ground and M.Ground(lpNow.x + 3.5, lpNow.y, lpNow.z + 1.2) or lpNow.z }
 								end
-							else
-								bestPt = { x = lp.x + 3.5, y = lp.y, z = M.Ground and M.Ground(lp.x + 3.5, lp.y, lp.z + 1.2) or lp.z }
 							end
+							qtLog(string.format("staged Henry at (%.2f, %.2f, %.2f), %.1fm from %s",
+								bestPt.x, bestPt.y, bestPt.z, qtDist2d(bestPt, lpNow), tostring(nearSoul)))
+							pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", bestPt.x, bestPt.y, bestPt.z)) end)
+							pcall(function() me:SetWorldPos(bestPt) end)
+							pcall(function() me:SetAngles({ x = 0, y = 0, z = 0.5 }) end)
+							pcall(function() if liveE ~= nil and M.HailLookStart ~= nil then M.HailLookStart(liveE, bestPt, 14.0) end end)
+							qtTimer(2500, function() calibrateAndBegin(1) end)
 						end
-						qtLog(string.format("staged Henry at (%.2f, %.2f, %.2f), %.1fm from %s",
-							bestPt.x, bestPt.y, bestPt.z, qtDist2d(bestPt, lp), tostring(nearSoul)))
-						pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", bestPt.x, bestPt.y, bestPt.z)) end)
-						pcall(function() me:SetWorldPos(bestPt) end)
-						pcall(function() me:SetAngles({ x = 0, y = 0, z = 0.5 }) end)
-						pcall(function() if liveE ~= nil and M.HailLookStart ~= nil then M.HailLookStart(liveE, bestPt, 14.0) end end)
-						qtTimer(2500, function() calibrateAndBegin(1) end)
+
+						local function tryCandIdx(cIdx)
+							if setupScout == nil or cIdx > math.min(#cands, 6) then
+								finalizeStage(nil)
+								return
+							end
+							pcall(function() setupScout:SetWorldPos(lpNow) end)
+							M.NpcOrder(setupScout, { pos = cands[cIdx], speed = "Sprint", stopDist = 1.0, ground = true })
+							qtTimer(2200, function()
+								local sp = setupScout and setupScout:GetWorldPos() or nil
+								if sp ~= nil and qtDist2d(sp, lpNow) >= 5.5 then
+									finalizeStage({ x = sp.x, y = sp.y, z = M.Ground and M.Ground(sp.x, sp.y, sp.z + 0.8) or sp.z })
+								else
+									tryCandIdx(cIdx + 1)
+								end
+							end)
+						end
+
+						tryCandIdx(1)
 					end
 
-					local function tryCandIdx(cIdx)
-						if setupScout == nil or cIdx > math.min(#cands, 6) then
-							finalizeStage(nil)
-							return
+					if qObj ~= nil and qObj.giverSpot ~= nil and liveE ~= nil and M.GiverOutOfSpot ~= nil and M.GiverOutOfSpot(qObj, lp) then
+						pcall(M.QuestFlags)
+						local offWhileAway = (M.QuestOfferable ~= nil and M.QuestOfferable(firstQid) == true)
+						qtLog(string.format("assert %s step=0 quest=%s giver_gated_out_of_spot=true dist=%.1fm offerable=%s",
+							(not offWhileAway) and "PASS" or "FAIL", tostring(firstQid), qtDist2d(lp, qObj.giverSpot), tostring(offWhileAway)))
+						local sx, sy = qObj.giverSpot[1], qObj.giverSpot[2]
+						local spotZ = qtOutdoorGroundZ(sx, sy, anchor.z)
+						local spotPt = { x = sx, y = sy, z = spotZ }
+						pcall(function() liveE:SetWorldPos(spotPt) end)
+						if M.NpcOrder ~= nil then
+							pcall(function() M.NpcOrder(liveE, { pos = spotPt, speed = "Walk", stopDist = 0.5, ground = true }) end)
 						end
-						pcall(function() setupScout:SetWorldPos(lp) end)
-						M.NpcOrder(setupScout, { pos = cands[cIdx], speed = "Sprint", stopDist = 1.0, ground = true })
-						qtTimer(2200, function()
-							local sp = setupScout and setupScout:GetWorldPos() or nil
-							if sp ~= nil and qtDist2d(sp, lp) >= 5.5 then
-								finalizeStage({ x = sp.x, y = sp.y, z = M.Ground and M.Ground(sp.x, sp.y, sp.z + 0.8) or sp.z })
-							else
-								tryCandIdx(cIdx + 1)
-							end
+						qtTimer(3500, function()
+							pcall(function() if M.NpcStop ~= nil then M.NpcStop(liveE) end end)
+							pcall(M.QuestFlags)
+							local lpAfter = (liveE and liveE:GetWorldPos()) or spotPt
+							local onInSpot = (M.QuestOfferable ~= nil and M.QuestOfferable(firstQid) == true)
+							qtLog(string.format("assert %s step=0 quest=%s giver_in_spot=true dist=%.1fm offerable=%s",
+								onInSpot and "PASS" or "FAIL", tostring(firstQid), qtDist2d(lpAfter, qObj.giverSpot), tostring(onInSpot)))
+							proceedWithStage(lpAfter)
 						end)
+					else
+						proceedWithStage(lp)
 					end
-
-					tryCandIdx(1)
 				end)
 			else
 				calibrateAndBegin(1)
@@ -1592,9 +1721,9 @@ local function qtSetupStep(stepIdx, step, nextFn)
 		end
 
 		if needWind and curH ~= nil then
-			-- Move outside the quest neighborhood's 3D AI bubble BEFORE SetWorldTime so KCD2's offline
-			-- scheduler places quest NPCs directly at their target routine spots instead of marching across town!
-			local farPt = { x = 2250.0, y = 1250.0, z = M.Ground and M.Ground(2250.0, 1250.0, 80.0) or 80.0 }
+			-- Move 3km outside Kuttenberg's 3D AI bubble BEFORE SetWorldTime so KCD2's offline
+			-- scheduler places quest NPCs at their daytime routine spots instead of marching across town!
+			local farPt = { x = 698.0, y = 3287.0, z = M.Ground and M.Ground(698.0, 3287.0, 120.0) or 120.0 }
 			pcall(function() System.ExecuteCommand(string.format("goto %.1f %.1f %.1f", farPt.x, farPt.y, farPt.z)) end)
 			pcall(function() me:SetWorldPos(farPt) end)
 			qtTimer(1800, function()
@@ -1634,7 +1763,6 @@ function M.RunQuestTestPlan()
 			qtLog("COMPLETE all " .. tostring(#plan.steps) .. " steps finished")
 			if M.qtestRecordVideo then
 				qtCmd("video_stop")
-				pcall(function() Game.ShadowplayStartStop(false) end)
 			end
 			qtTimer(1500, function()
 				qtCmd("quit_driver")

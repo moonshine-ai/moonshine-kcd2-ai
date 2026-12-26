@@ -1,0 +1,1590 @@
+{
+  "quest_id": "b2e598e6c245",
+  "name": "Blind Pride",
+  "kind": "beat",
+  "story_id": "what-does-the-mouse-eat",
+  "story_title": "Holy Jest",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_136",
+  "giver_name": "Father Dominic",
+  "target_soul": "kkut_additive_man_17",
+  "target_name": "Benesh Bell",
+  "report_md": "what-does-the-mouse-eat/b2e598e6c245-blind-pride.md",
+  "scorecard": {
+    "quest_id": "b2e598e6c245",
+    "overall_score": 88.2,
+    "raw_score": 89.4,
+    "mechanical_subscore": 17.8,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 18.7,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P4_SHIP_READY",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot causality is airtight. The progression from seeking counsel to structured debate naturally leads to Benesh's emotional breakthrough.",
+      "epistemic_hygiene": "Information is strictly gated. Henry only knows the theological arguments after speaking with Brother Thomas, and the skip-optional-exposition paths correctly maintain context.",
+      "voice_fluency": "Dialogue is phenomenal and highly character-specific. The score is held back only by overly long UI prompts and journal entries that exceed the 13-33 word micro-quest limit, plus one minor typo referring to Benesh as a priest.",
+      "period_bible_fit": "Perfectly captures the deeply Christian, scholastic worldview of 15th-century Bohemia. The resolution emphasizes forgiveness and the sanctity of everyday life without feeling modern.",
+      "fun_and_engagement": "A highly rewarding intellectual 'boss fight' that resolves a long-running character arc with emotional resonance rather than violence."
+    },
+    "executive_summary": "An exceptional adaptation of the 'Holy Jest'/'A Beggar's Heart' storyline. The scene brilliantly overrides the standard `beat` quest mechanics to deliver a 3-round theological disputation, using the `counsel` system to arm Henry with actual patristic citations. The character voices are spot-on, and the resolution is deeply satisfying. A few minor polish issues with journal length and UI prompt text, but otherwise gold-standard.",
+    "player_experience": "Players will feel deeply engaged by the intellectual and emotional payoff. Instead of a standard fistfight, they use medieval theology to dismantle a rigid clerk's trauma-induced worldview, leading to a touching reconciliation. The integration of real scholastic arguments makes the world feel incredibly authentic.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows perfectly from counsel to debate to resolution."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Maintains necessary directions to Sedletz even when optional exposition is skipped."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Journal log incorrectly refers to the clerk Benesh as a 'young priest'."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard abandonment logic handles cleanly."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.log_target_dead",
+        "line_ref": "P3.08",
+        "current_text": "",
+        "problem": "Log incorrectly refers to Benesh as a 'young priest', but he is only a clerk/assistant.",
+        "proposed_fix": "Benesh died before I could speak to him. Father Dominic will have to accept that his clerk's pride died with him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L09",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.greet_owed",
+        "line_ref": "P1.36",
+        "current_text": "",
+        "problem": "Dominic asks if Henry confronted him 'in the vestry', contradicting the 'churchyard' instructions from agreed.",
+        "proposed_fix": "Bless yourself, my son. Have you confronted Benesh about his mother's untruths yet?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, missing a chance to hook the player.",
+        "proposed_fix": "Ah, Henry. Come here a moment. I need a word with you, quietly.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's hook.",
+        "proposed_fix": "You look worried, Father. How is Benesh?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "Father Dominic can't out-argue Benesh, who has his mother's texts by heart. He wants me to persuade the young clerk that Klara lied about Ellen and that marriage is a holy estate. Brother Thomas, who keeps the Abbot's door at Sedletz, can give me the chapter and verse; Benesh is about the church.",
+        "problem": "Journal entry is long (53 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is long (53 words) and violates the 13-33 word micro-quest target.",
+        "proposed_fix": "Father Dominic wants me to persuade his clerk Benesh that his mother lied about Bald Ellen. Brother Thomas at Sedletz can give me the scriptural arguments I need.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.log_completed_persuaded",
+        "line_ref": "npc_quest_lines.log_completed_persuaded",
+        "current_text": "Benesh heard me out, three objections and three answers, and owned that his mother was wrong about Ellen and that marriage is a holy estate. Then he got up off his knees and set off for Bylany to beg her to come home. I brought the news to Father Dominic, and he promised to pray for my parents until Easter.",
+        "problem": "Journal entry is long (60 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is long (60 words) and violates the 13-33 word target.",
+        "proposed_fix": "I answered Benesh's objections with scripture. He admitted his mother was wrong about Ellen and went to Bylany to bring her home. Father Dominic promised to pray for my parents.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M05",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "npc_quest_lines.log_counselled",
+        "line_ref": "npc_quest_lines.log_counselled",
+        "current_text": "Brother Thomas laughed at a monk being asked to speak for marriage, then gave me chapter and verse: Genesis before the Fall, Christ at Cana and in Matthew, Paul to the Ephesians and the Hebrews, Augustine's three goods, Lombard's Sentences, and Paul's warning to Timothy against those who forbid it. His vows are one road to God, he says, and they make Benesh's no lesser. He wrote the chapters down for me. Now to put it to Benesh.",
+        "problem": "Journal entry is long (78 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is long (78 words) and violates the 13-33 word target.",
+        "proposed_fix": "Brother Thomas gave me chapter and verse to prove marriage is a holy estate. Now I just need to put them to Benesh.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M06",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "audio_loc",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound",
+        "line_ref": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound",
+        "current_text": "Adam and Eve were wed before any fruit was eaten. God made her and brought her to him Himself. Marriage was made in Paradise, Benesh, not after it. If the estate were the devil's gate, God built the gate.",
+        "problem": "Dialogue choice prompt is very long (204 chars; concise literal prompts read cleaner in Skald menus). — Dialogue choice prompt is very long (204 chars). Literal prompts read cleaner in Skald menus.",
+        "proposed_fix": "Marriage was made in Paradise, not after the Fall.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M07",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "audio_loc",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b2e598e6c245",
+        "field": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound",
+        "line_ref": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound",
+        "current_text": "A licence, no. A remedy, and a sacrament, and the Church's own word for it. The same Apostle you quote says better to marry than to burn, and he doesn't say it to the weak. He says it to Corinth.",
+        "problem": "Dialogue choice prompt is very long (195 chars; concise literal prompts read cleaner in Skald menus). — Dialogue choice prompt is very long (195 chars).",
+        "proposed_fix": "The Apostle calls it a sacrament and a remedy.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest wisely condenses the source story, skipping the mouse/host debate to focus on the emotional core: Benesh's heartbreak and reconciliation with Ellen. Translating the physical `beat` requirement into a structured theological debate is an inspired, sympathetic adaptation of the mechanics.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Flawless integration of primary historical sources. Brother Thomas's citations of Augustine, Peter Lombard, and scriptural verses accurately reflect the 1403 curriculum, and Benesh's initial Tertullian-inspired misogyny perfectly captures period ascetic extremism."
+  },
+  "source_dossier": {
+    "story_id": "what-does-the-mouse-eat",
+    "story_title": "A Beggar's Heart",
+    "source_file": "stories.md",
+    "source_story_text": "Next in the chain from Merry Salvation. The assistant is scandalized that mice were able to enter a cupboard and gnaw at the host, and even more so when the priest sets a cat to catch them and then throws the remains onto the dung heap. Is this any way to treat the Body of Christ? The assistant asks Henry to kill the remaining mice in the barn and then place their bodies in sanctified ground. The gravedigger catches Henry, and demands he talk to the priest or he'll turn him in to the guards.\n\nThe priest admits he was careless storing the host, but that it stops being a sacrament the moment it leaves the order of human eating, so the substance of bread returns and the mouse eats bread. The assistant then brings up the time a wasp flew into the wine, and the priest fished it out and continued instead of drinking the cup whole himself. The priest dismisses the assistant but when alone with Henry admits that these accusations could cause him trouble. He sees the assistant's unhappiness and loneliness as the underlying cause and asks Henry to help. The assistant was once in love, before his mother drove the girl away. The priest has recently heard that the girl is begging in a nearby village and destitute, but still devoted and virtuous. He wants Henry to visit her and persuade her to return, and gives him a book of theology to give her.\n\nThe girl will take some persuading, because the assistant's mother told her that he was the one who ordered her driven away, while telling the assistant that the girl was sent by the devil. If Henry persuades her, she will return. Then Henry must persuade the assistant that his mother was mistaken, and give examples of her virtue. If this works then the two immediately start discussing St Anne's three husbands and other theological questions, lost in the discussion, and the priest is satisfied.",
+    "companion_story_text": "Companion Opening (`Holy Jest` in `stories.md`): A priest is popular in Kuttenberg because he makes jokes and laughs in the pulpit, and his immediate superior indulges him, but his young assistant is dour and thinks it sacreligious, since Christ never laughed. The assistant wants him forced to be serious in sermons, and will also note that he spends some evenings in the tavern with his parishioners, which he also believes is scandalous. He's tried speaking to the archdeacon, but he's \"friends with the priest\" and ignores the complaints. He can't leave but wants to see a letter delivered into the hands of the Abbot of Sedletz, since he believes monastic orders forbid laughter. Nobody he knows will do this because \"they are on the priest's side\" so he asks Henry to help. If Henry talks to the priest, he'll explain that his assistant was brought up by an excessively-devout widowed mother who sheltered him, but forced him into living by strict rules. The priest has a lot of sympathy for the assistant, since he knew his mother before she died and saw how she mistreated him as a boy. He suggests Henry fetch the \"Quaestiunculae\" book of rules for parish priests from another priest and give it to the assistant to show that laughter isn't covered.\n\nIf Henry does track down the abbot of Sedletz, he'll laugh himself when asked the question, query whether these are indecent jokes, and when reassured tell Henry that if the most pressing issue in the parish is that, then the parishioners are very lucky. Besides which, this is a matter for the priestly hierarchy, not monks. He refuses to waste time on a letter, but instructs Henry to tell the assistant that Thomas Aquinas says that a man who never says anything to make others laugh and is a burden to their recreation sins by defect and is \"boorish\".",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "Intentional stage skip for pacing: the sacristy mice eating the consecrated host (Aquinas ST III q. 80 a. 3) and the wasp-in-the-chalice beat from `stories.md` were deliberately omitted because the four-part 'Holy Jest' arc was already substantial; jumping directly from 'Letter of the Law' into Father Dominic's concern for Benesh's lonely heart and Bald Ellen in Bylany preserves the spirit and emotional core of the story.",
+      "In 'Blind Pride', the `beat` quest kind is intentionally overridden with a three-round theological disputation on the goodness of marriage (armed with chapter-and-verse notes from Brother Thomas at Sedletz) rather than a literal fistfight, culminating in Benesh and Ellen's reconciliation rather than debating St. Anne's three husbands (which is carried by 'Water From a Stone')."
+    ],
+    "landing_page_file": "holy-jest.html",
+    "citations": [
+      {
+        "citation_id": "augustine-lombard-good-of-marriage",
+        "relation": "primary_historical_work",
+        "short_title": "Augustine, De bono coniugali & Peter Lombard, Sententiae IV, dist. 26",
+        "bibliographic_citation": "Augustine of Hippo, De bono coniugali (401 CE), §§3–24 (proles, fides, sacramentum); Peter Lombard, Libri IV Sententiarum (c. 1155), Lib. IV, dist. 26, c. 1–2 ('officium ante peccatum, remedium post peccatum').",
+        "date_and_place": "401 & c. 1155 · Core curriculum of Charles University & Cistercian studia",
+        "summary": "The exact patristic and scholastic texts Brother Thomas writes down for Henry in 'Blind Pride' to refute Benesh's misreadings of 1 Corinthians 7 and Tertullian: marriage was instituted by God in Paradise as a duty before the Fall and blessed as a sacrament and remedy after it, while forbidding marriage is condemned in 1 Timothy 4:1–3.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.newadvent.org/fathers/1309.htm",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "aquinas-summa-iii-q80-a3-mouse",
+        "relation": "primary_historical_work",
+        "short_title": "Thomas Aquinas, Summa Theologiae III, q. 80, a. 3 ad 3 ('Whether a mouse or brute animal eating the consecrated host receives the Body of Christ')",
+        "bibliographic_citation": "Thomas Aquinas, Summa Theologiae, Tertia Pars, Quaestio 80, Articulus 3, ad 3 (c. 1273); cf. Peter Lombard, Sententiae IV, dist. 13 ('Quid sumit mus?').",
+        "date_and_place": "c. 1273 · Famous medieval scholastic quaestio ('Quid sumit mus?')",
+        "summary": "Inspired the authored `stories.md` stage (deliberately skipped in-game to keep the four-part questline concise while preserving its spirit) in which a mouse nibbles a church wafer and theologians debate how the sacramental species behaves outside human reception.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.newadvent.org/summa/4080.htm#article3",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-1684",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1684)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].",
+        "date_and_place": "1393 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "1393 Kutná Hora consistory act binding a local preacher neither to laugh nor tell fables in the pulpit — anchoring the parish quarrel that opens the four-part 'Holy Jest' storyline. (Archival summary: A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.)",
+        "original_excerpt": "promisit, quod ipse amodo non predicabit ad populum fabulas (?) vel alias scripturas appogrifas, sed tantummodo ewangelium et sacram scripturam a ss. patribus approbatam, sicut predicatores catholici solent predicare, et promisit in sermonibus neque ridere neque flere sub pena carceris unius anni",
+        "english_translation": "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty of one year's prison",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=109",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/127.jpg"
+      },
+      {
+        "citation_id": "hap-8729",
+        "relation": "period_archival_parallel",
+        "short_title": "Štítný on the estates (chess book) (#8729)",
+        "bibliographic_citation": "Šimek, František, Knížky o hře šachové a jiné (Tomáš ze Štítného) (1956), p. 62 [Record #8729].",
+        "date_and_place": "c. 1376–1400 · Bohemia / Moravia",
+        "summary": "Tomáš Štítný's Old Czech *Knížky o hře šachové a jiné* (c. 1376–1400) explaining the thirty-fold, sixty-fold, and hundred-fold spiritual fruit of marriage, widowhood, and virginity in Bohemian lay households — the exact hierarchy Klara twisted against marriage. (Archival summary: The word of God yields thirty-fold in the hearts of the married, sixty-fold in the widowed, and a hundred-fold in the hearts of virgins.)",
+        "original_excerpt": "slovo Božie, když padne v dobrá srdce lidem stavu manželského, přinese úžitka třidceti, a když v srdce dobrá lidem (ze) stavu vdovského, tehdy v těch šestdesát, ale v panenských srdcích dobrých sto úžitka móž přinésti slovo Božie.",
+        "english_translation": "the word of God, when it falls into good hearts of people of the married estate, brings thirty of yield, and when into good hearts of people (of) the widowed estate, then in those sixty, but in good virgin hearts the word of God can bring a hundred of yield.",
+        "url": "https://www.rbmonline.cz/portal/book/808?lpage=62",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/808/62.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How am I to out-argue a clerk with Latin? And what has Brother Thomas to do with it?",
+          "ui_prompt": "How am I to out-argue a clerk with Latin? And what has Brother Thomas to do with it?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You're not to out-argue him. You're to out-read him, and you can't, so borrow somebody who can. Brother Thomas keeps the Abbot's door at Sedletz; he turned Benesh once with a line of Aquinas, and he knows what Scripture and the Fathers say of marriage, that it is holy and not merely suffered. Go to him. Ask him for it chapter and verse, and carry it to Benesh. The lad will not take it from me, but he will take it from a page, and Thomas has the pages. Sedletz is east along the road, past the vineyard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh that his mother was wrong about Ellen.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic can't out-argue Benesh, who has his mother's texts by heart. He wants me to persuade the young clerk that Klara lied about Ellen and that marriage is a holy estate. Brother Thomas, who keeps the Abbot's door at Sedletz, can give me the chapter and verse; Benesh is about the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Brother Thomas. Your line of Aquinas did its work on Benesh Bell. I've come for more of the same, on a harder matter.",
+          "ui_prompt": "Brother Thomas. Your line of Aquinas did its work on Benesh Bell. I've come for more of the same, on a harder matter.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_open",
+          "provenance": "npc_quest_lines.counsel_open",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Did it, now. God be thanked for small victories. And you've come to a monk for more of the same on... what, exactly? Tell me what the clerk has set his face against this time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_open_reply",
+          "provenance": "npc_quest_lines.counsel_open_reply",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Marriage. He holds it a lesser thing, a snare for the weak, and his mother a saint for saying so. What do Scripture and the Fathers say?",
+          "ui_prompt": "Marriage. He holds it a lesser thing, a snare for the weak, and his mother a saint for saying so. What do Scripture and the Fathers say?",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_ask",
+          "provenance": "npc_quest_lines.counsel_ask",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "ask"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Marriage. You've walked to Sedletz to ask a man in a cowl to speak up for marriage. Forgive me, Henry, but God has a sense of humour, and tell Benesh I said so. All right. It's a long answer, so I'll set the heads of it down on paper for you to carry; but hear it first, so you can say it as your own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_1",
+          "provenance": "npc_quest_lines.counsel_part_1",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "ask"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "He has read half his books and shut the other half. Start at the beginning. In the beginning God made them male and female, and said it is not good for man to be alone: Genesis, the second chapter, before any sin was in the world. Marriage was instituted in Paradise, not in the Fall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_2",
+          "provenance": "npc_quest_lines.counsel_part_2",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Then Our Lord. What God hath joined together, let no man put asunder: Matthew, the nineteenth. And He worked His first miracle at a wedding, at Cana. The Apostle calls it a great sacrament, in Christ and the Church: Ephesians, the fifth. And the Hebrews, the thirteenth: marriage is honourable in all, and the bed undefiled.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_3",
+          "provenance": "npc_quest_lines.counsel_part_3",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_4"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "If he wants a Father, give him Augustine, On the Good of Marriage: three goods, faith, children and the sacrament. If he wants a Master, Peter Lombard, the fourth book of the Sentences: a duty before the Fall and a remedy after it. And if his mother taught him to forbid it, tell him Paul wrote to Timothy that forbidding marriage is a doctrine of devils.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_4",
+          "provenance": "npc_quest_lines.counsel_part_4",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_4"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_5"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "I took vows, and I don't regret them; they are one road to God. They do not make his a lesser road. And say it yourself, not as my messenger. He'll hear it better from a man on the same road as him than from one who turned off it at the gate. Here, the notes; the chapters are on them, so you needn't trust your memory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_5",
+          "provenance": "npc_quest_lines.counsel_part_5",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_5"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. We need to talk about Bald Ellen, and the lies your mother told about her.",
+          "ui_prompt": "Father Dominic sent me. We need to talk about Bald Ellen, and the lies your mother told about her.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "How dare you speak of my mother! She was a saint, and that woman was a temptation sent to ruin me. I won't hear another word of this!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.23]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Leave Ellen out of it a moment. Let's talk about marriage itself, Benesh. You hold it a lesser thing. I say God made it good, and I'll stand here and argue it.",
+          "ui_prompt": "Leave Ellen out of it a moment. Let's talk about marriage itself, Benesh. You hold it a lesser thing. I say God made it good, and I'll stand here and argue it.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_open",
+          "provenance": "npc_quest_lines.debate_open",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate"
+        },
+        {
+          "line_id": "[P1.24]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Lesser is the Apostle's own word, not mine. He that giveth his virgin in marriage doeth well, but he that giveth her not doeth better. Virginity is the most holy estate in God's eyes; everything else is a falling short of it. My mother lived so after my father died, and she was right to.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_objection",
+          "provenance": "npc_quest_lines.debate_1_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate"
+        },
+        {
+          "line_id": "[P1.25]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Better and well are not holy and sinful. The same Apostle says the man who marries does well. A higher road doesn't make the lower one a ditch.",
+          "ui_prompt": "Better and well are not holy and sinful. The same Apostle says the man who marries does well. A higher road doesn't make the lower one a ditch.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound",
+          "provenance": "npc_quest_lines.debate_1_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P1.26]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "First Corinthians, the seventh chapter: if thou take a wife, thou hast not sinned. And the Hebrews, the thirteenth: marriage is honourable in all, and the bed undefiled. Honourable, Benesh. In all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound_cite",
+          "provenance": "npc_quest_lines.debate_1_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P1.27]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "...Honourable in all. I know the verse. I have read past it a hundred times. Very well: the estate is honourable. That does not make Ellen's coming to my door the work of God rather than the other one.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound_reply",
+          "provenance": "npc_quest_lines.debate_1_sound_reply",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P1.28]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Then take the first marriage of all. Eve was made for Adam and led him straight to the fruit. Woman is the gate by which the devil came in; my mother had that from Tertullian, and she was not wrong. Ellen was that gate, for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_objection",
+          "provenance": "npc_quest_lines.debate_2_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P1.29]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adam and Eve were wed before any fruit was eaten. God made her and brought her to him Himself. Marriage was made in Paradise, Benesh, not after it. If the estate were the devil's gate, God built the gate.",
+          "ui_prompt": "Adam and Eve were wed before any fruit was eaten. God made her and brought her to him Himself. Marriage was made in Paradise, Benesh, not after it. If the estate were the devil's gate, God built the gate.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound",
+          "provenance": "npc_quest_lines.debate_2_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P1.30]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Genesis, the second chapter: it is not good for man to be alone; I will make him a help like unto himself. And the Lord brought her to the man. Before the serpent, before the Fall. Lombard says it in the fourth book of the Sentences: a duty before sin, a remedy after. You've read Lombard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound_cite",
+          "provenance": "npc_quest_lines.debate_2_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P1.31]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I have read Lombard. ...Officium ante peccatum. Before sin. Yes. I had that page by heart at twelve, and she told me what it meant, and what she told me is not what it says. Go on. You've one more wall to climb.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound_reply",
+          "provenance": "npc_quest_lines.debate_2_sound_reply",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P1.32]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Then here is the last of it, and it's the one she would put to you. Carnal thoughts are sin. Marriage is a licence to think them. The Apostle says it is good for a man not to touch a woman, and I have not, and I will not, and no page of yours will make my body holy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_objection",
+          "provenance": "npc_quest_lines.debate_3_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P1.33]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A licence, no. A remedy, and a sacrament, and the Church's own word for it. The same Apostle you quote says better to marry than to burn, and he doesn't say it to the weak. He says it to Corinth.",
+          "ui_prompt": "A licence, no. A remedy, and a sacrament, and the Church's own word for it. The same Apostle you quote says better to marry than to burn, and he doesn't say it to the weak. He says it to Corinth.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound",
+          "provenance": "npc_quest_lines.debate_3_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P1.34]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "First Corinthians seven again: it is better to marry than to burn. Augustine, On the Good of Marriage: three goods, faith, children, the sacrament. The Apostle to the Ephesians: a great sacrament, in Christ and the Church. And Paul to Timothy, the fourth chapter: in the last times some shall depart from the faith, forbidding to marry. He calls it a doctrine of devils, Benesh. Your mother forbade it. Which of them was wrong, the Apostle or Klara?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound_cite",
+          "provenance": "npc_quest_lines.debate_3_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P1.35]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Genesis before the Fall. Hebrews thirteen. I know those pages; I have known them since I was a boy, and I read past them every time because she told me to. A doctrine of devils. God forgive me. God forgive her. She was afraid, and she made me afraid, and she called it holiness. Ellen was not a temptation but a blessing, and I sent her into the mud for it. No more waiting on God to do my walking for me. She is at Bylany, you said. Then I am going to Bylany, now, as I stand, and I will beg her on my knees to come home. Tell Father Dominic he was right, and that I shall say so to his face when I am back, with her, God willing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_learned_yes",
+          "provenance": "npc_quest_lines.learned_yes",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P1.36]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Bless yourself, my son. Have you confronted Benesh in the vestry about his mother's untruths yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.37]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He admitted his mother was wrong about Ellen, and he's gone to Bylany himself to bring her home.",
+          "ui_prompt": "It's done. He admitted his mother was wrong about Ellen, and he's gone to Bylany himself to bring her home.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.38]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be! If he has finally spoken the truth aloud, there's hope for his soul yet. As I promised, my prayers are yours until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.39]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh heard me out, three objections and three answers, and owned that his mother was wrong about Ellen and that marriage is a holy estate. Then he got up off his knees and set off for Bylany to beg her to come home. I brought the news to Father Dominic, and he promised to pray for my parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "counsel",
+          "ask"
+        ],
+        [
+          "counsel",
+          "more_2"
+        ],
+        [
+          "counsel",
+          "more_3"
+        ],
+        [
+          "counsel",
+          "more_4"
+        ],
+        [
+          "counsel",
+          "more_5"
+        ],
+        [
+          "counsel",
+          "open"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "debate"
+        ],
+        [
+          "holder",
+          "debate_1_sound"
+        ],
+        [
+          "holder",
+          "debate_2_sound"
+        ],
+        [
+          "holder",
+          "debate_3_sound"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh that his mother was wrong about Ellen.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic can't out-argue Benesh, who has his mother's texts by heart. He wants me to persuade the young clerk that Klara lied about Ellen and that marriage is a holy estate. Brother Thomas, who keeps the Abbot's door at Sedletz, can give me the chapter and verse; Benesh is about the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Brother Thomas. Your line of Aquinas did its work on Benesh Bell. I've come for more of the same, on a harder matter.",
+          "ui_prompt": "Brother Thomas. Your line of Aquinas did its work on Benesh Bell. I've come for more of the same, on a harder matter.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_open",
+          "provenance": "npc_quest_lines.counsel_open",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Did it, now. God be thanked for small victories. And you've come to a monk for more of the same on... what, exactly? Tell me what the clerk has set his face against this time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_open_reply",
+          "provenance": "npc_quest_lines.counsel_open_reply",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Marriage. He holds it a lesser thing, a snare for the weak, and his mother a saint for saying so. What do Scripture and the Fathers say?",
+          "ui_prompt": "Marriage. He holds it a lesser thing, a snare for the weak, and his mother a saint for saying so. What do Scripture and the Fathers say?",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_ask",
+          "provenance": "npc_quest_lines.counsel_ask",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "ask"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Marriage. You've walked to Sedletz to ask a man in a cowl to speak up for marriage. Forgive me, Henry, but God has a sense of humour, and tell Benesh I said so. All right. It's a long answer, so I'll set the heads of it down on paper for you to carry; but hear it first, so you can say it as your own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_1",
+          "provenance": "npc_quest_lines.counsel_part_1",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "ask"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "He has read half his books and shut the other half. Start at the beginning. In the beginning God made them male and female, and said it is not good for man to be alone: Genesis, the second chapter, before any sin was in the world. Marriage was instituted in Paradise, not in the Fall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_2",
+          "provenance": "npc_quest_lines.counsel_part_2",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Then Our Lord. What God hath joined together, let no man put asunder: Matthew, the nineteenth. And He worked His first miracle at a wedding, at Cana. The Apostle calls it a great sacrament, in Christ and the Church: Ephesians, the fifth. And the Hebrews, the thirteenth: marriage is honourable in all, and the bed undefiled.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_3",
+          "provenance": "npc_quest_lines.counsel_part_3",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_3"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_4"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "If he wants a Father, give him Augustine, On the Good of Marriage: three goods, faith, children and the sacrament. If he wants a Master, Peter Lombard, the fourth book of the Sentences: a duty before the Fall and a remedy after it. And if his mother taught him to forbid it, tell him Paul wrote to Timothy that forbidding marriage is a doctrine of devils.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_4",
+          "provenance": "npc_quest_lines.counsel_part_4",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_4"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Go on, Brother.",
+          "ui_prompt": "Go on, Brother.",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_more",
+          "provenance": "npc_quest_lines.counsel_more",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_5"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "I took vows, and I don't regret them; they are one road to God. They do not make his a lesser road. And say it yourself, not as my messenger. He'll hear it better from a man on the same road as him than from one who turned off it at the gate. Here, the notes; the chapters are on them, so you needn't trust your memory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_counsel_part_5",
+          "provenance": "npc_quest_lines.counsel_part_5",
+          "dialog_file": "q_b2e598e6c245_counsel.xml",
+          "sequence_name": "more_5"
+        },
+        {
+          "line_id": "[P2.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. We need to talk about Bald Ellen, and the lies your mother told about her.",
+          "ui_prompt": "Father Dominic sent me. We need to talk about Bald Ellen, and the lies your mother told about her.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "How dare you speak of my mother! She was a saint, and that woman was a temptation sent to ruin me. I won't hear another word of this!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Leave Ellen out of it a moment. Let's talk about marriage itself, Benesh. You hold it a lesser thing. I say God made it good, and I'll stand here and argue it.",
+          "ui_prompt": "Leave Ellen out of it a moment. Let's talk about marriage itself, Benesh. You hold it a lesser thing. I say God made it good, and I'll stand here and argue it.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_open",
+          "provenance": "npc_quest_lines.debate_open",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate"
+        },
+        {
+          "line_id": "[P2.22]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Lesser is the Apostle's own word, not mine. He that giveth his virgin in marriage doeth well, but he that giveth her not doeth better. Virginity is the most holy estate in God's eyes; everything else is a falling short of it. My mother lived so after my father died, and she was right to.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_objection",
+          "provenance": "npc_quest_lines.debate_1_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate"
+        },
+        {
+          "line_id": "[P2.23]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Better and well are not holy and sinful. The same Apostle says the man who marries does well. A higher road doesn't make the lower one a ditch.",
+          "ui_prompt": "Better and well are not holy and sinful. The same Apostle says the man who marries does well. A higher road doesn't make the lower one a ditch.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound",
+          "provenance": "npc_quest_lines.debate_1_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P2.24]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "First Corinthians, the seventh chapter: if thou take a wife, thou hast not sinned. And the Hebrews, the thirteenth: marriage is honourable in all, and the bed undefiled. Honourable, Benesh. In all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound_cite",
+          "provenance": "npc_quest_lines.debate_1_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P2.25]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "...Honourable in all. I know the verse. I have read past it a hundred times. Very well: the estate is honourable. That does not make Ellen's coming to my door the work of God rather than the other one.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_1_sound_reply",
+          "provenance": "npc_quest_lines.debate_1_sound_reply",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P2.26]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Then take the first marriage of all. Eve was made for Adam and led him straight to the fruit. Woman is the gate by which the devil came in; my mother had that from Tertullian, and she was not wrong. Ellen was that gate, for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_objection",
+          "provenance": "npc_quest_lines.debate_2_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_1_sound"
+        },
+        {
+          "line_id": "[P2.27]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adam and Eve were wed before any fruit was eaten. God made her and brought her to him Himself. Marriage was made in Paradise, Benesh, not after it. If the estate were the devil's gate, God built the gate.",
+          "ui_prompt": "Adam and Eve were wed before any fruit was eaten. God made her and brought her to him Himself. Marriage was made in Paradise, Benesh, not after it. If the estate were the devil's gate, God built the gate.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound",
+          "provenance": "npc_quest_lines.debate_2_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P2.28]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Genesis, the second chapter: it is not good for man to be alone; I will make him a help like unto himself. And the Lord brought her to the man. Before the serpent, before the Fall. Lombard says it in the fourth book of the Sentences: a duty before sin, a remedy after. You've read Lombard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound_cite",
+          "provenance": "npc_quest_lines.debate_2_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P2.29]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I have read Lombard. ...Officium ante peccatum. Before sin. Yes. I had that page by heart at twelve, and she told me what it meant, and what she told me is not what it says. Go on. You've one more wall to climb.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_2_sound_reply",
+          "provenance": "npc_quest_lines.debate_2_sound_reply",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P2.30]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Then here is the last of it, and it's the one she would put to you. Carnal thoughts are sin. Marriage is a licence to think them. The Apostle says it is good for a man not to touch a woman, and I have not, and I will not, and no page of yours will make my body holy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_objection",
+          "provenance": "npc_quest_lines.debate_3_objection",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_2_sound"
+        },
+        {
+          "line_id": "[P2.31]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A licence, no. A remedy, and a sacrament, and the Church's own word for it. The same Apostle you quote says better to marry than to burn, and he doesn't say it to the weak. He says it to Corinth.",
+          "ui_prompt": "A licence, no. A remedy, and a sacrament, and the Church's own word for it. The same Apostle you quote says better to marry than to burn, and he doesn't say it to the weak. He says it to Corinth.",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound",
+          "provenance": "npc_quest_lines.debate_3_sound",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P2.32]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "First Corinthians seven again: it is better to marry than to burn. Augustine, On the Good of Marriage: three goods, faith, children, the sacrament. The Apostle to the Ephesians: a great sacrament, in Christ and the Church. And Paul to Timothy, the fourth chapter: in the last times some shall depart from the faith, forbidding to marry. He calls it a doctrine of devils, Benesh. Your mother forbade it. Which of them was wrong, the Apostle or Klara?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_debate_3_sound_cite",
+          "provenance": "npc_quest_lines.debate_3_sound_cite",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P2.33]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Genesis before the Fall. Hebrews thirteen. I know those pages; I have known them since I was a boy, and I read past them every time because she told me to. A doctrine of devils. God forgive me. God forgive her. She was afraid, and she made me afraid, and she called it holiness. Ellen was not a temptation but a blessing, and I sent her into the mud for it. No more waiting on God to do my walking for me. She is at Bylany, you said. Then I am going to Bylany, now, as I stand, and I will beg her on my knees to come home. Tell Father Dominic he was right, and that I shall say so to his face when I am back, with her, God willing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_holder_learned_yes",
+          "provenance": "npc_quest_lines.learned_yes",
+          "dialog_file": "q_b2e598e6c245_holder.xml",
+          "sequence_name": "debate_3_sound"
+        },
+        {
+          "line_id": "[P2.34]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Bless yourself, my son. Have you confronted Benesh in the vestry about his mother's untruths yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.35]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He admitted his mother was wrong about Ellen, and he's gone to Bylany himself to bring her home.",
+          "ui_prompt": "It's done. He admitted his mother was wrong about Ellen, and he's gone to Bylany himself to bring her home.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.36]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be! If he has finally spoken the truth aloud, there's hope for his soul yet. As I promised, my prayers are yours until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.37]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh heard me out, three objections and three answers, and owned that his mother was wrong about Ellen and that marriage is a holy estate. Then he got up off his knees and set off for Bylany to beg her to come home. I brought the news to Father Dominic, and he promised to pray for my parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "counsel",
+          "ask"
+        ],
+        [
+          "counsel",
+          "more_2"
+        ],
+        [
+          "counsel",
+          "more_3"
+        ],
+        [
+          "counsel",
+          "more_4"
+        ],
+        [
+          "counsel",
+          "more_5"
+        ],
+        [
+          "counsel",
+          "open"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "debate"
+        ],
+        [
+          "holder",
+          "debate_1_sound"
+        ],
+        [
+          "holder",
+          "debate_2_sound"
+        ],
+        [
+          "holder",
+          "debate_3_sound"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh that his mother was wrong about Ellen.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic can't out-argue Benesh, who has his mother's texts by heart. He wants me to persuade the young clerk that Klara lied about Ellen and that marriage is a holy estate. Brother Thomas, who keeps the Abbot's door at Sedletz, can give me the chapter and verse; Benesh is about the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Benesh Bell dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh died before I could speak to him. Father Dominic will have to accept that the young priest's pride died with him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Bless yourself, my son. Have you confronted Benesh in the vestry about his mother's untruths yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm sorry, Father, but Benesh is dead.",
+          "ui_prompt": "I'm sorry, Father, but Benesh is dead.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Mother of God, what have you done? I asked you to open his eyes, not send him to the grave! Get out of my sight before I call the watch!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh died before I could make him admit his mother's lie. I brought the news to Father Dominic and left without those prayers for my parents.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How am I to out-argue a clerk with Latin? And what has Brother Thomas to do with it?",
+          "ui_prompt": "How am I to out-argue a clerk with Latin? And what has Brother Thomas to do with it?",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You're not to out-argue him. You're to out-read him, and you can't, so borrow somebody who can. Brother Thomas keeps the Abbot's door at Sedletz; he turned Benesh once with a line of Aquinas, and he knows what Scripture and the Fathers say of marriage, that it is holy and not merely suffered. Go to him. Ask him for it chapter and verse, and carry it to Benesh. The lad will not take it from me, but he will take it from a page, and Thomas has the pages. Sedletz is east along the road, past the vineyard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh that his mother was wrong about Ellen.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic can't out-argue Benesh, who has his mother's texts by heart. He wants me to persuade the young clerk that Klara lied about Ellen and that marriage is a holy estate. Brother Thomas, who keeps the Abbot's door at Sedletz, can give me the chapter and verse; Benesh is about the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Bless yourself, my son. Have you confronted Benesh in the vestry about his mother's untruths yet?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_b2e598e6c245_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

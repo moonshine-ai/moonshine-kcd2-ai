@@ -462,6 +462,10 @@ struct Quest {
     // so nobody weeping on a bench says "At your service, sir" or "What a good doggy".
     // Empty for every other quest.
     std::string routine;
+    std::string routine_day;
+    double routine_day_x = 0.0;
+    double routine_day_y = 0.0;
+    bool has_routine_day_spot = false;
     // Where the holder goes for good once he has given in (bugs.txt 19 Nov 2026: Blind
     // Pride's Benesh, up from his prayers and off to Ellen's camp at Bylany): a point
     // `<x>,<y>`, the scheduler script's spec (build_scheduler.py routine_gone_target: a
@@ -1096,6 +1100,10 @@ struct Quest {
     std::string giver_paper_ask;
     std::string giver_paper_reply;
     std::string giver_told_reply;
+    std::string giver_lie_soft;
+    std::string giver_lie_soft_reply;
+    std::string giver_lie_big;
+    std::string giver_lie_big_reply;
     std::string giver_denounced_reply;
     std::string giver_fallen;
     std::string giver_fallen_reply;

@@ -1,0 +1,1645 @@
+{
+  "quest_id": "a2af1037ed1a",
+  "name": "God's Provision",
+  "kind": "retrieve",
+  "story_id": "found-behind-the-altar",
+  "story_title": "God's Provision",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_woman_1",
+  "giver_name": "Kunigunde",
+  "target_soul": "kkut_additive_man_137",
+  "target_name": "Father Clement",
+  "report_md": "found-behind-the-altar/a2af1037ed1a-god-s-provision.md",
+  "scorecard": {
+    "quest_id": "a2af1037ed1a",
+    "overall_score": 67.0,
+    "raw_score": 81.2,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 21.7,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The premise is rock-solid, but the broken fallback on `threaten_no` (handing Henry the purse after a flat rejection) is a major mechanical-narrative contradiction. The conversational loop in the broker path also drags the score down.",
+      "epistemic_hygiene": "Information is relayed well, particularly in the broker path where Henry learns terms from the priest and conveys them to the widow. The score is only nicked by the forced dialogue repetition of `open` in the broker return.",
+      "voice_fluency": "Dialogue voices are authentic to KCD's class lines (the priest's sternness vs. the widow's weariness). Journals are mostly written correctly, but missing `greet_offer` hooks and generic openers require minor polish.",
+      "period_bible_fit": "Flawless adherence to 1403 Bohemia's everyday religious life. Grounded, mundane stakes with zero magical elements, keeping the scale to street-level interactions.",
+      "fun_and_engagement": "A compelling 'hear both sides' dilemma that gives the player real agency to act purely on charity, law, intimidation, or mediation."
+    },
+    "executive_summary": "The quest is a highly sympathetic and grounded adaptation of historical 1370s ecclesiastical disputes over church funds. The moral dilemma (a starving widow's survival versus a decaying parish roof) is excellent and feels distinctly like KCD. However, it currently suffers from a critical broken branch logic in the `threaten_no` fallback path, which magically grants Henry the purse even after the priest refuses him.",
+    "player_experience": "Players will appreciate the grounded stakes and the option to broker a mutually beneficial compromise. The writing is solid and captures the voices of the respective classes well. However, the missing walk-up hook makes the start feel slightly sterile, and players will be deeply confused if they fail the threaten speech check yet the priest suddenly hands over the item anyway.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Clean exposition and persuasion."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Clean minimal branch."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "Failing the threaten check (`threaten_no`) results in Clement telling Henry to leave, but the quest immediately gives Henry the purse."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Successful threaten works logically."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Returning to Clement to finalize the deal forces Henry to repeat the opening question and get the refusal again before brokering."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Abandons cleanly."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "P1.10",
+        "current_text": "",
+        "problem": "The phrasing 'and besides her tithe arrears, this church desperately needs a new roof' is slightly mechanical.",
+        "proposed_fix": "That silver was abandoned on holy ground. It belongs to God and the parish. Besides, she owes tithe arrears, and this church desperately needs a new roof.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.log_completed_threatened",
+        "line_ref": "P4.17",
+        "current_text": "",
+        "problem": "The completion log for threatening Clement omits the fact that Henry returned the purse to Kunigunde, even though it triggers at hand-in.",
+        "proposed_fix": "I threatened Father Clement into handing over the purse, and brought it back to Kunigunde for my reward.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.log_completed_brokered",
+        "line_ref": "P5.24",
+        "current_text": "",
+        "problem": "The completion log for brokering omits the fact that Henry returned the purse to Kunigunde, ending abruptly on getting it from Clement.",
+        "proposed_fix": "Father Clement gave me the purse after I told him Kunigunde agreed to his terms. I took it back to her and got my reward.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` hook is empty, so Kunigunde stares silently before Henry initiates conversation.",
+        "proposed_fix": "Ay, lad! You look capable. Could you help a poor widow who's been robbed by the church?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic 'Is there anything I can help you with?' instead of naturally reacting to Kunigunde's hook.",
+        "proposed_fix": "Robbed by the church? What do you mean?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "P3.14 - P3.15",
+        "current_text": "",
+        "problem": "When Henry fails the threaten check (`threaten_no`), Father Clement tells him to 'Be gone, vagrant!', but the very next step magically grants Henry the purse and logs that Clement handed it over out of fear.",
+        "proposed_fix": "",
+        "human_options": [
+          "Route `threaten_no` to a failed dialogue state so Henry must find another way (like stealing the purse from a chest).",
+          "Change `threaten_no` to a partial capitulation where Clement gives it up but reports Henry, causing a reputation drop."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "a2af1037ed1a",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "P5.16 - P5.17",
+        "current_text": "",
+        "problem": "When Henry returns to Father Clement to finalize the broker deal, the dialogue forces him to repeat his `open` line and listen to Clement's initial `refuse` again before the `brokered` option appears.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a condition to `open` so it hides when the broker return objective is active, and attach `brokered` directly to the root menu.",
+          "Add a distinct transitional line from Clement acknowledging Henry's return before jumping to `brokered`."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest excellently combines two historical visitation records (a priest keeping 19 kopy found at the church, and a family's missing 20-kopy donation) into a single grounded, human dilemma without flattening the tension. The adaptation of the sums and the setting to a Kuttenberg housemaid is seamless.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The stakes directly mirror the 1377 Kostomlaty and 1379 St. Benedict visitation records. Tithe arrears and the parish roof are highly period-accurate, authentic concerns for a local priest."
+  },
+  "source_dossier": {
+    "story_id": "found-behind-the-altar",
+    "story_title": "God's Provision",
+    "source_file": "generated-stories.md",
+    "source_story_text": "The new priest of a village church has \"found\" nineteen kopy of groschen under a loose board by the altar and says it belongs to the church, which needs a roof. A charcoal-burner's widow says it was her husband's: he hid it there a few groschen at a time over twenty years, because the church was the one place in the village nobody would rob, and told her on his deathbed, but died before he could say which board. The priest doesn't disbelieve her. He says treasure found in a church is the church's, that a roof is God's work, and that he'll say a mass for her husband. Henry can persuade or threaten the priest into handing over a share, steal the whole sum from the parsonage chest, or tell the widow the priest is right and take the mass as consolation. There is a case for each, and the widow makes hers with her children standing behind her.",
+    "companion_story_text": "",
+    "requirements": [
+      "A village with a resident priest.",
+      "An older woman without a husband in a poor household in the same village."
+    ],
+    "drawn_from": "the priest of Kostomlaty, who confessed to holding nineteen kopy \"which he found at his church, acquired by another\" (#2934); a family's twenty sexagenas donated to a church that the former parson took, \"and its current whereabouts are unknown\" (#353).",
+    "feasibility_note": "`retrieve` of a purse from the priest; persuade / threaten / steal, with pay off (nobody buys back their own money). The hiding place is spoken about, not searchable, since the board cannot be added to the church. The widow's grief is dialogue, not a bench animation.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): `retrieve` of a purse from the priest; persuade / threaten / steal, with pay off (nobody buys back their own money). The hiding place is spoken about, not searchable, since the board cannot be added to the church. The widow's grief is dialogue, not a bench animation."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-2934",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#2934)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 230 [Record #2934].",
+        "date_and_place": "1377 · Kostomlaty (Kostomlat)",
+        "summary": "A priest confesses he has 19 kopy of groschen belonging to his church, claiming he simply found the money hidden there by someone else.",
+        "original_excerpt": "D. Mathias plebanus ecclesie in Kostomlat citatus ... confessus est,\nhabere XIX sexag. gross. ecclesie sue, pro quibus census\ndicte sue ecclesie emi debet, quas eciam pecunias dicit se invenisse\napud eandem suam ecclesiam per alium acquisitam (sic), quas pecu-\nnias reponere promisit",
+        "english_translation": "Dominus Mathias, parish priest of the church in Kostomlaty, cited ... confessed to having 19 sexagenae of groschen of his church, for which the rent of his said church must be bought, which monies he also says he found at his same church acquired by another, which monies he promised to deposit",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=230",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/246.jpg"
+      },
+      {
+        "citation_id": "hap-353",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#353)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 99 [Record #353].",
+        "date_and_place": "1379 · Ecclesia sancti Benedicti",
+        "summary": "Nicolaus Kytansky says his family donated twenty sexagenas to the church from his mother's house sale, but the former parson Lucas took the money and its current whereabouts are unknown.",
+        "original_excerpt": "Itemm) dicit Nicolaus dictus Kytansky, quod ipse dedit pro dicta ec-\nclesia\") X sexagenas grossorum et mater sua Margaretha dicta Kacinerin\")\net Mara, soror\") dicti Nicolai, X sexagenas\") ex testamento Margarete pre-\ndicte, matris ipsorum, quas ipse deponens dedit de domo, quam tenebat\nipsa, vendita et dominus Lucas, tercius precessor moderni plebani, nunc\n   \nCivitas Pragensis\ncapellanus domini episcopi Olomucensis, recepit et nescit, quo eandem\npecuniam convertit.",
+        "english_translation": "Also Nicolaus called Kytansky says that he himself gave for the said church 10 sexagenas of groschen, and his mother Margaretha called Kacinerin and Mara, sister of the said Nicolaus, 10 sexagenas from the testament of the aforesaid Margaretha, their mother, which he the deponent gave from the sold house which she held, and Sir Lucas, third predecessor of the modern parson, now chaplain of the lord bishop of Olomouc, received it and he does not know to what he converted the same money.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=99",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/101.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How did the priest find the purse in the first place?",
+          "ui_prompt": "How did the priest find the purse in the first place?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "He was poking around the rotten floorboards by the altar. Jarda hid it there coin by coin for twenty years, and now that thief claims it's his.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "ui_prompt": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "Perhaps you're right. A shepherd must care for his flock first. Take it to her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Clement. I should take it back to Kunigunde.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "You actually got it. God bless you, lad, here's a little something from the pouch for your time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Clement into handing over the widow's purse. I brought it back to Kunigunde and she paid me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "ui_prompt": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "Perhaps you're right. A shepherd must care for his flock first. Take it to her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Clement. I should take it back to Kunigunde.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "You actually got it. God bless you, lad, here's a little something from the pouch for your time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Father Clement into handing over the widow's purse. I brought it back to Kunigunde and she paid me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How did the priest find the purse in the first place?",
+          "ui_prompt": "How did the priest find the purse in the first place?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "He was poking around the rotten floorboards by the altar. Jarda hid it there coin by coin for twenty years, and now that thief claims it's his.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "ui_prompt": "Kunigunde is a starving widow, Father. Surely charity comes before a new roof.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "The roof will cave in on the entire congregation if I don't act. The parish comes first.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the widow's silver before I lose my temper and break something you can't mend.",
+          "ui_prompt": "Hand over the widow's silver before I lose my temper and break something you can't mend.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "You dare threaten a priest in his own church? Be gone, vagrant!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Clement. I should take it back to Kunigunde.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "You actually got it. God bless you, lad, here's a little something from the pouch for your time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Clement and he handed over the widow's purse out of fear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How did the priest find the purse in the first place?",
+          "ui_prompt": "How did the priest find the purse in the first place?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "He was poking around the rotten floorboards by the altar. Jarda hid it there coin by coin for twenty years, and now that thief claims it's his.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the widow's silver before I lose my temper and break something you can't mend.",
+          "ui_prompt": "Hand over the widow's silver before I lose my temper and break something you can't mend.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "God have mercy! Take the wretched silver and get out of my sight before I call the guards.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Clement. I should take it back to Kunigunde.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "You actually got it. God bless you, lad, here's a little something from the pouch for your time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened Father Clement and he handed over the widow's purse out of fear.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How did the priest find the purse in the first place?",
+          "ui_prompt": "How did the priest find the purse in the first place?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "He was poking around the rotten floorboards by the altar. Jarda hid it there coin by coin for twenty years, and now that thief claims it's his.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if Kunigunde pays her tithe arrears out of the sum and vows the roof is her duty too?",
+          "ui_prompt": "What if Kunigunde pays her tithe arrears out of the sum and vows the roof is her duty too?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "If you swear she'll make that vow and pay her arrears, I'll entrust the purse to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Clement wants you to vow that the roof is your duty too, and pay your tithe arrears out of the sum.",
+          "ui_prompt": "Father Clement wants you to vow that the roof is your duty too, and pay your tithe arrears out of the sum.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "The roof? Fine. If it gets my Jarda's sweat back in my hands, I'll vow whatever he wants.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come about the purse you found under the altar.",
+          "ui_prompt": "I've come about the purse you found under the altar.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "That silver was abandoned on holy ground. It belongs to God and the parish, and besides her tithe arrears, this church desperately needs a new roof.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunigunde agrees to your terms about the tithes and the roof.",
+          "ui_prompt": "Kunigunde agrees to your terms about the tithes and the roof.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Clement",
+          "text": "I'll take your word that she agreed. Here is the purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_a2af1037ed1a_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P5.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Father Clement. I should take it back to Kunigunde.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.23]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "You actually got it. God bless you, lad, here's a little something from the pouch for your time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Clement gave me the purse after I told him Kunigunde agreed to his terms.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "My Jarda hid his savings under the altar boards, but Father Clement found the heavy soot-stained purse and kept it. I'll starve this winter without it. Get it back from him, and I'll pay you well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How did the priest find the purse in the first place?",
+          "ui_prompt": "How did the priest find the purse in the first place?",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "He was poking around the rotten floorboards by the altar. Jarda hid it there coin by coin for twenty years, and now that thief claims it's his.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "Finally, a bit of luck. You'll find him during the day out in the meadow north-west of here, just past the well in Old Kutna.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Kunigunde's purse back from Father Clement.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunigunde the housemaid asked me to retrieve her late husband's purse from Father Clement. The priest found the old charcoal-burner's silver hidden under the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunigunde",
+          "text": "Ay, did you speak to Father Clement? Please tell me you got my Jarda's savings back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Kunigunde",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_a2af1037ed1a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunigunde I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a2af1037ed1a_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

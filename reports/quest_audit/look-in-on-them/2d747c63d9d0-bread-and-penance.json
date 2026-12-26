@@ -1,0 +1,1218 @@
+{
+  "quest_id": "2d747c63d9d0",
+  "name": "Bread and Penance",
+  "kind": "mind",
+  "story_id": "look-in-on-them",
+  "story_title": "Bread and Penance",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_extras_man_126",
+  "giver_name": "Vitek Mercer",
+  "target_soul": "kkut_woman_249",
+  "target_name": "Joan Mercer",
+  "report_md": "look-in-on-them/2d747c63d9d0-bread-and-penance.md",
+  "scorecard": {
+    "quest_id": "2d747c63d9d0",
+    "overall_score": 18.0,
+    "raw_score": 44.0,
+    "mechanical_subscore": 22.8,
+    "sense_epistemic_subscore": 6.8,
+    "voice_period_subscore": 12.3,
+    "engagement_subscore": 2.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 1,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 3,
+      "period_bible_fit": 2,
+      "fun_and_engagement": 1
+    },
+    "axis_rationales": {
+      "narrative_sense": "Geographic absurdity (treating local Sedletz as a perilous long-term absence) and timeline contradiction (Vitek waiting in town for Henry to report on his wife while he is supposedly 'away').",
+      "epistemic_hygiene": "Joan hallucinates that Henry saw Julian loitering, and Henry repeats the exact same check-in line three times in a row.",
+      "voice_fluency": "Individual lines are okay, but the stitched conversation feels repetitive and Henry's generic accept/opener lines lack character.",
+      "period_bible_fit": "The scale of pilgrimage is entirely wrong for a 1403 Bohemian setting, and the promised 'hot meal' reward is mechanically empty.",
+      "fun_and_engagement": "The quest drops the compelling legal dispute from the source material, reducing the experience to clicking on a static NPC three times with zero player agency."
+    },
+    "executive_summary": "The quest completely misses the heart and stakes of its historical source material, flattening a complex legal and moral dispute about guardianship into a repetitive 3-step 'look in on my wife' clicking chore. The geographic stakes are broken, treating a local walk to Sedletz as a perilous, 'might not return' pilgrimage. The premise also contradicts the in-game mechanics: Vitek asks Henry to watch his wife 'while he is away,' but Vitek remains standing in town waiting for Henry's final report. Finally, the narrative makes an epistemic error by having Joan assume Henry saw a character (Julian) who doesn't exist in the scene.",
+    "player_experience": "The player talks to Vitek, who asks them to look in on his wife. The player walks to the bakery and clicks on Joan three times. She yells at them each time and mentions a brother-in-law the player never sees. The player returns to Vitek, tells him she is fine, and receives a promised 'hot meal' that grants zero actual items or groschen. The lack of an actual dispute or choices makes the quest feel like an unfinished placeholder.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "BROKEN",
+        "note": "Geographic absurdity, timeline logic break, and epistemic hallucination of Julian."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "BROKEN",
+        "note": "Same core structural and epistemic issues."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Functions correctly mechanically if Joan dies, but is built on the same broken premise."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Escapes the broken logic safely."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.check_reply_2",
+        "line_ref": "npc_quest_lines.check_reply_2",
+        "current_text": "",
+        "problem": "Joan claims Henry saw Julian Horner loitering, but Julian is an unmeetable absentee character whom Henry never encounters.",
+        "proposed_fix": "My wretched brother-in-law Julian was just loitering outside, eyeing my bakery! My head is spinning from the heat, but I won't hand him my kitchen. Go away.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.check",
+        "line_ref": "npc_quest_lines.check",
+        "current_text": "",
+        "problem": "Henry repeats the exact same line ('Your husband Vitek asked me to see how you were doing') on all three sequential visits, which feels robotic.",
+        "proposed_fix": "I'm just checking in on you again for Vitek.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L10",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.log_check_2",
+        "line_ref": "npc_quest_lines.log_check_2",
+        "current_text": "",
+        "problem": "The journal log for the second visit fails to mention Joan's complaint about her brother-in-law Julian, which is the main point of her dialogue.",
+        "proposed_fix": "I checked on Joan again. She was dizzy from the heat, but stubbornly refused to stop baking, muttering about her brother-in-law eyeing the property.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing greet_offer. Walk-up sequence has an empty response.",
+        "proposed_fix": "Praise God you've come along, lad! Could you do a Christian a kindness before I depart?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback opener instead of reacting to the giver's hook.",
+        "proposed_fix": "You look worried. Where are you departing to?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`mind` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses generic 'I'll help you.'",
+        "proposed_fix": "Go make your pilgrimage. I'll make sure your wife is alright.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "bible_period",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Vitek treats a trip to Sedletz (a suburb of Kuttenberg, a few minutes' walk) as a perilous, long-term pilgrimage where he might not return and needs someone to watch his wife. This is geographically absurd.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the destination to Rome (or Santiago/Aachen) to justify the severe stakes and fear of not returning.",
+          "If the destination must be local, rewrite the premise so he is leaving to join the King's army or a dangerous mercenary band rather than a pilgrimage."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_lines.greet_owed",
+        "line_ref": "npc_quest_lines.greet_owed",
+        "current_text": "",
+        "problem": "Vitek asks Henry to watch Joan 'while I am away,' but Vitek remains in Kuttenberg waiting for Henry's final report. The timeline of him being 'away' contradicts the gameplay loop where he is still there.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite Vitek's offer so he asks Henry to check if Joan can handle the bakery alone *before* he commits to leaving.",
+          "Have Henry report to someone else (like a local priest) who is acting as Vitek's agent after Vitek has departed."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "source_fidelity",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_text.description",
+        "line_ref": "npc_quest_text.description",
+        "current_text": "",
+        "problem": "The core of the historical source (the brother-in-law challenging for the property/guardianship) has been flattened. Julian is relegated to an offscreen mention, removing the law-vs-conscience choice.",
+        "proposed_fix": "",
+        "human_options": [
+          "Promote Julian Horner to an on-screen NPC whom Henry meets during the visits, allowing Henry to mediate or choose sides.",
+          "Add a branch where Henry can investigate Julian's claims at the town hall or with the Bailiff to decide who gets the bakery."
+        ]
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "2d747c63d9d0",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "npc_quest_text.thanks",
+        "current_text": "",
+        "problem": "Vitek promises and 'delivers' a hot meal, but `reward_class` is empty and `reward_groschen` is 0. Henry receives literally nothing.",
+        "proposed_fix": "",
+        "human_options": [
+          "Populate `reward_class` with concrete food items (e.g., bread, roast duck, beer).",
+          "Change the reward to a small sum of groschen (e.g., 15) as 'alms for your time'."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "UNSYMPATHETIC",
+    "source_sympathy_note": "The core of the source story is a legal challenge by the brother over the wife/orphans, forcing a law-vs-conscience choice. The quest drops the brother entirely, removing all player agency and stakes.",
+    "historical_grounding_verdict": "CONTRADICTS_SOURCE",
+    "historical_grounding_note": "Sedletz is treated as a long, dangerous journey where a man must settle his affairs. The real record explicitly cites Rome and the jubilee year, which justifies the long absence and the guardianship challenge."
+  },
+  "source_dossier": {
+    "story_id": "look-in-on-them",
+    "story_title": "Bread and Penance",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Kuttenberg burgher is going to Rome for the jubilee and does not expect to come back; men his age mostly don't. He has been before the council to ask them to look after his wife and two boys, and the council said yes in the way councils do. He wants a promise from someone who will actually knock on the door: Henry is to look in on the house three times while he is away, and if his brother comes round, to see that the brother leaves. The brother, met on the second visit, says he is the nearest kin and the boys' natural guardian and the wife is a girl from nowhere who will remarry inside a year and take the house with her; he has a point, and the law is on his side. The wife says the brother turned down the guardianship in front of the council the day her husband left, saying he did not know how to run a house, and has only come back now that there is a house to run. Henry can keep his word to the traveller, decide the brother is right and step aside, or do nothing and let the third visit find the door barred.",
+    "companion_story_text": "",
+    "requirements": [
+      "A burgher in Kuttenberg with a household (wife and children in his circle, or a wife who can be named) and a brother in the town."
+    ],
+    "drawn_from": "Nycolaus Rzemdich telling the council he was going to Rome for the jubilee and asking them to look after his wife and two boys (#6318); his brother stepping forward after his death to contest the widow's sister's guardianship as closer kin (#6322); the same man refusing to manage the house for the orphans because he did not know how (#6325); the court selling the orphans' house on condition the buyer kept them fed (#6327); the uncle returning years later for the orphans and their money and leaving when asked for sureties (#6328); the many Jičín and Nový Bydžov men settling their goods before a pilgrimage \"if I do not return\" (#5755, #5683, #5633, #6845).",
+    "feasibility_note": "a `mind` (look in on a soul N times) with a staged conversation on one of the visits. The pilgrim leaves the map in his card only; his routine does not change, so the quest is told from the wife's door and he is \"away\" in the journal. Whether he returns is decided at generation and lives in the completed log.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `mind` (look in on a soul N times) with a staged conversation on one of the visits. The pilgrim leaves the map in his card only; his routine does not change, so the quest is told from the wife's door and he is \"away\" in the journal. Whether he returns is decided at generation and lives in the completed log."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-6318",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6318)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 222 [Record #6318].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "Nycolaus Rzemdich goes before the town council to tell them he is travelling to Rome for the jubilee year, and asks them to look after his wife and two boys.",
+        "original_excerpt": "Nycolaus dictus Rzemdich tempore anni iubelei, quod nunc anno octauo iam elapso fuit in curia romana, veniens coram nobis dixit: domini karissimi, ego domino concedente intendo transire Romam, et scitis, quod ego habeo duos pueros et vxorem meam, illam uxorem meam cum ipsis pueris gracie vestre conmendo",
+        "english_translation": "Nycolaus called Rzemdich, at the time of the jubilee year, which was now already eight years past in the Roman curia, coming before us said: dearest lords, I, God permitting, intend to cross to Rome, and you know that I have two boys and my wife; that wife of mine with those boys I commend to your grace",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=222",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/230.jpg"
+      },
+      {
+        "citation_id": "hap-6322",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6322)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 223 [Record #6322].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "The brother of the late Nicolas Rzemdich steps forward to challenge Byetha's guardianship, arguing he is the closer relative to the orphans.",
+        "original_excerpt": "Tunc interim post hoc frater germanus dicti Nicolai Rzemdih, qui est mortuus in via romana, ille venit et cepit monere dicens, vtrum ego sum proximior ad illos orphanos an ipsa mulier.",
+        "english_translation": "Then meanwhile after this the full brother of the said Nicolas Rzemdih, who died on the Roman road, he came and began to warn saying, whether I am closer to those orphans or that woman.",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=223",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/231.jpg"
+      },
+      {
+        "citation_id": "hap-6325",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6325)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 223 [Record #6325].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "A man is offered the chance to manage a house and estate for two deaf and mute orphans because he is the closest relative, but he refuses, saying he does not know how.",
+        "original_excerpt": "tu es propinquior ad hoc, ita si vis in illa\ndomo sedere et ipsis orphanis non perdere nec dissipare illa bona wlgariter\n„acz gym thyem syrotkom nechczes rozmrhati.“ Scis tu bene, quia illi or-\nphani plaga dei plagati quia sunt muti et surdi. Tunc ille homo consilium\ncapiens wlgariter \"potazow sye“ et dixit: domini, ego in illa domo nolo\nsedere nec scio me regere in eadem wlgariter \"newyem syem obierati\nnancz.“",
+        "english_translation": "you are closer to this, so if you wish to sit in that house and not lose nor dissipate those goods for those orphans, in the vernacular \"if you do not want to dissipate it for those orphans.\" You know well, because those orphans are plagued by the plague of God, because they are deaf and mute. Then that man taking counsel, in the vernacular \"consulting,\" said: lords, I do not want to sit in that house nor do I know how to manage myself in it, in the vernacular \"I do not know how to deal with it.\"",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=223",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/231.jpg"
+      },
+      {
+        "citation_id": "hap-6327",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6327)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 224 [Record #6327].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "After six weeks with no relatives coming forward, the court appraises and sells the orphans' house to a man for 23 marks of groschen, on the condition that he cares for the orphans while paying off the price.",
+        "original_excerpt": "tunc iudex et consules transierunt ad dictam domum\net taxauerunt dictam domum cum omnibus et singulis rebus magnis et paruis\nnolentes, quod dicta domus desolaretur, et eciam quod illis orphanis non\ndeperiret, et pendiderunt ipsam domum cuidam bono homini pro viginti et\ntribus marcis grossorum, et ille homo, cui domus illa per nos est vendita,\nille promisit, quod ipsos orphanos curaliter et bene seruare uoluerit tam diu,\ndonec ipsis pecunias nunc dictas expleret.",
+        "english_translation": "then the judge and consuls crossed to the said house and appraised the said house with all and singular things great and small, not willing that the said house should be desolated, and also that it should not perish for those orphans, and they sold that house itself to a certain good man for twenty and three marks of groschen, and that man, to whom that house was sold by us, he promised that he would keep those orphans carefully and well as long as he paid them the now said monies.",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=224",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/232.jpg"
+      },
+      {
+        "citation_id": "hap-6328",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6328)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 224 [Record #6328].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "Years later, the uncle of the orphans tries to claim them and their money, but the court demands sureties because the orphans are deaf and mute and the heir will inherit their money when they die. The uncle cannot provide sureties and leaves.",
+        "original_excerpt": "Tunc iterum post aliquos annos\nille homo frater dicti Nicolai Rzemdich venit et cepit monere pro illis orpha-\nuis et illis pecunijs. Tunc consules dixerunt sibi : ad hoc si potes habere\nfideiussores, nos tibi fauemus, quia scis, ex quo orphani sunt plagati plaga\ndei et sunt muti et surdi, heres trahit se super ipsas pecunias post mortem\npredictorum orphanorum. Tunc ille homo iterum dixit: ego ipsos fideiusso-\nres habere non possum, et iterum recessit sine fine.",
+        "english_translation": "Then again after some years that man, brother of the said Nicolaus Rzemdich, came and began to warn for those orphans and those monies. Then the consuls said to him: to this if you can have sureties, we favour you, because you know, since the orphans are plagued by the plague of God and are mute and deaf, the heir draws himself upon those monies after the death of the aforesaid orphans. Then that man again said: I cannot have those sureties, and again withdrew without end.",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=224",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/232.jpg"
+      },
+      {
+        "citation_id": "hap-5755",
+        "relation": "direct_archival_record",
+        "short_title": "Jičín town court 1362–1407 (#5755)",
+        "bibliographic_citation": "Menčík, Ferdinand, Soudní kniha města Jičína : od roku 1362 do roku 1407 / Liber iudicii civitatis Jičínensis : ab anno 1362 usque ad annum 1407 (1898), p. 146 [Record #5755].",
+        "date_and_place": "1378 · Bohemia / Moravia",
+        "summary": "Kuczka is departing on a pilgrimage to the shrines of Saints Peter and Paul in Rome. He assigns ten sexagenae on his fields to his brother George, a cleric, with the condition that George gets the money if Kuczka dies on the journey, but Kuczka retains the fields if he returns safely.",
+        "original_excerpt": "Kuczka procedens ad lymina sanctorum Petri et Pauli asignat 10 sex. gr. super agros suos Georgio clerico, fratri suo, et hoc si ipsum Kuczkam in eadem peregrinatione mori contingat, si vero sanus reveniret, tunc debet agros suprascriptos li- bere possidere.",
+        "english_translation": "Kuczka, proceeding to the thresholds of Saints Peter and Paul, assigns 10 sexagenae of groschen upon his fields to George the cleric, his brother, and this if it happens that the same Kuczka dies in the same pilgrimage, but if he should return healthy, then he ought to possess the above-written fields freely.",
+        "url": "https://www.rbmonline.cz/portal/book/868?lpage=146",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/868/154.jpg"
+      },
+      {
+        "citation_id": "hap-5683",
+        "relation": "direct_archival_record",
+        "short_title": "Jičín town court 1362–1407 (#5683)",
+        "bibliographic_citation": "Menčík, Ferdinand, Soudní kniha města Jičína : od roku 1362 do roku 1407 / Liber iudicii civitatis Jičínensis : ab anno 1362 usque ad annum 1407 (1898), p. 83 [Record #5683].",
+        "date_and_place": "1372 · Bohemia / Moravia",
+        "summary": "Johannes the merchant settled a dower on his wife and pledged money to the church of St James on the condition that he dies while on pilgrimage; if he returns healthy, the pledge is void.",
+        "original_excerpt": "Item Johannes idem institor jam dictus asignat eidem uxori Katerine 4 sex. gr. in domo sua et hoc causa veri dotalicii et unam sex. super ecclesiam sancti Jacobi assignat in domo jam dicta, et hoc si ipsum Johannem jam dictum mori contingerit in peregrinatione, si vero veniet sanus, tunc in ista sex. non obligatur domus jam dicta",
+        "english_translation": "Item the same Johannes the merchant already mentioned assigns to the same wife Katerina 4 sexagene of groschen on his house and this by reason of true dower, and assigns one sexagena to the church of Saint James on the house already mentioned, and this if it happens that the already mentioned Johannes dies on pilgrimage; if however he comes back healthy, then the already mentioned house is not obligated in that sexagena",
+        "url": "https://www.rbmonline.cz/portal/book/868?lpage=83",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/868/91.jpg"
+      },
+      {
+        "citation_id": "hap-5633",
+        "relation": "direct_archival_record",
+        "short_title": "Jičín town court 1362–1407 (#5633)",
+        "bibliographic_citation": "Menčík, Ferdinand, Soudní kniha města Jičína : od roku 1362 do roku 1407 / Liber iudicii civitatis Jičínensis : ab anno 1362 usque ad annum 1407 (1898), p. 28 [Record #5633].",
+        "date_and_place": "1364 · Bohemia / Moravia",
+        "summary": "Hanusius conditionally resigns his property to his children before going on a pilgrimage, reserving the right to reclaim full control of all his goods if he returns safely.",
+        "original_excerpt": "Insuper si idem Hanusius predictus reveniet sanus de peregrinatione, tunc ex omnibus bonis predictis faciet, quid sibi placebit, vel dimittet. Actum est anno D. MCCCLXIIII. in die sancte Brigide Virginis (1. Febr.).",
+        "english_translation": "Moreover, if the same aforesaid Hanusius returns healthy from pilgrimage, then out of all the aforesaid goods he will do what will please him, or let them go. Done in the year of the Lord 1364 on the day of St. Brigid the Virgin (1 Feb.).",
+        "url": "https://www.rbmonline.cz/portal/book/868?lpage=28",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/868/36.jpg"
+      },
+      {
+        "citation_id": "hap-6845",
+        "relation": "direct_archival_record",
+        "short_title": "Nový Bydžov book of conscience (#6845)",
+        "bibliographic_citation": "Kapras, Jan, Kniha svědomí města Nového Bydžova z l. 1311-1470; s výsadami a akty o výkupu svobody (1907), p. 111 [Record #6845].",
+        "date_and_place": "1375 · Bohemia / Moravia",
+        "summary": "Jessek makes a bequest of two kopas of groschen to his brother Niczko, in case he dies while traveling on a pilgrimage to the shrines of Peter and Paul in Rome and does not return alive.",
+        "original_excerpt": "ipse Jessko, volens eodem tempore visitare et transire lumina\nbeatorum Petri et Pauli apostolorum, ex illis bonis omnibus fratri\nsuo Niczkoni legavit duas sexag. gross. in casu, si esset preventus\nmortalitate in eadem via et vivus non rediret",
+        "english_translation": "the same Jessko, wishing at the same time to visit and pass to the lights of the blessed apostles Peter and Paul, bequeathed from all those goods to his brother Niczko two sexagenas of groschen in the case if he should be prevented by mortality on the same journey and not return alive",
+        "url": "https://www.rbmonline.cz/portal/book/677?lpage=111",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/677/177.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I must walk to Sedletz for a holy vow. My wife Joan suffers fainting spells from arguing with our daughter. Look in on her by the ovens a few times, God willing? I'll offer a hot meal and a place by the fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you leaving during her busiest season?",
+          "ui_prompt": "Why are you leaving during her busiest season?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I swore a holy vow during the sweating sickness to save my family. A visiting preacher reminded me of the curse that falls on broken oaths.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Joan Mercer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vitek Mercer is preparing to leave for Sedletz and wants his wife Joan checked on a few times at the bakery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "That coward sent a stranger to watch me instead of working the ovens himself? I have bread to bake, so get out of my way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_1",
+          "provenance": "npc_quest_lines.check_reply_1",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan was at the ovens and made it clear what she thought of her husband leaving her alone with the baking.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_1",
+          "provenance": "npc_quest_lines.log_check_1",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "You saw Julian Horner loitering at my door just now, didn't you? My head is spinning from the heat, but I won't hand him my kitchen. Go away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_2",
+          "provenance": "npc_quest_lines.check_reply_2",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Joan still working the dough by the hot ovens. She complained of a dizzy spell, but stubbornly refused to stop baking.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_2",
+          "provenance": "npc_quest_lines.log_check_2",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "I'm still standing, no thanks to Vitek. Go tell him his wife hasn't collapsed yet, and mind you don't track flour out the door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_3",
+          "provenance": "npc_quest_lines.check_reply_3",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan told me to leave her alone and go tell Vitek she hasn't dropped dead yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_3",
+          "provenance": "npc_quest_lines.log_check_3",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vitek Mercer",
+          "text": "Have you been to the bakery to check on Joan? I won't have a moment's peace on this pilgrimage until I know she's alright.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I looked in on Joan, and she's still on her feet by the ovens.",
+          "ui_prompt": "I looked in on Joan, and she's still on her feet by the ovens.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God be praised she is standing. Thank you for this mercy, lad, you may sit by the hearth and eat your fill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Vitek word that Joan was still on her feet by the ovens, and he let me eat by the hearth as we agreed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "check1"
+        ],
+        [
+          "holder",
+          "check2"
+        ],
+        [
+          "holder",
+          "check3"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I must walk to Sedletz for a holy vow. My wife Joan suffers fainting spells from arguing with our daughter. Look in on her by the ovens a few times, God willing? I'll offer a hot meal and a place by the fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Joan Mercer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vitek Mercer is preparing to leave for Sedletz and wants his wife Joan checked on a few times at the bakery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "That coward sent a stranger to watch me instead of working the ovens himself? I have bread to bake, so get out of my way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_1",
+          "provenance": "npc_quest_lines.check_reply_1",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check1"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan was at the ovens and made it clear what she thought of her husband leaving her alone with the baking.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_1",
+          "provenance": "npc_quest_lines.log_check_1",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "You saw Julian Horner loitering at my door just now, didn't you? My head is spinning from the heat, but I won't hand him my kitchen. Go away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_2",
+          "provenance": "npc_quest_lines.check_reply_2",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check2"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Joan still working the dough by the hot ovens. She complained of a dizzy spell, but stubbornly refused to stop baking.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_2",
+          "provenance": "npc_quest_lines.log_check_2",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your husband Vitek asked me to see how you were doing.",
+          "ui_prompt": "Your husband Vitek asked me to see how you were doing.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check",
+          "provenance": "npc_quest_lines.check",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "I'm still standing, no thanks to Vitek. Go tell him his wife hasn't collapsed yet, and mind you don't track flour out the door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_holder_check_reply_3",
+          "provenance": "npc_quest_lines.check_reply_3",
+          "dialog_file": "q_2d747c63d9d0_holder.xml",
+          "sequence_name": "check3"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan told me to leave her alone and go tell Vitek she hasn't dropped dead yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_check_3",
+          "provenance": "npc_quest_lines.log_check_3",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vitek Mercer",
+          "text": "Have you been to the bakery to check on Joan? I won't have a moment's peace on this pilgrimage until I know she's alright.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I looked in on Joan, and she's still on her feet by the ovens.",
+          "ui_prompt": "I looked in on Joan, and she's still on her feet by the ovens.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God be praised she is standing. Thank you for this mercy, lad, you may sit by the hearth and eat your fill.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Vitek word that Joan was still on her feet by the ovens, and he let me eat by the hearth as we agreed.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "check1"
+        ],
+        [
+          "holder",
+          "check2"
+        ],
+        [
+          "holder",
+          "check3"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I must walk to Sedletz for a holy vow. My wife Joan suffers fainting spells from arguing with our daughter. Look in on her by the ovens a few times, God willing? I'll offer a hot meal and a place by the fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Joan Mercer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vitek Mercer is preparing to leave for Sedletz and wants his wife Joan checked on a few times at the bakery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Joan Mercer dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan Mercer died at the bakery before I finished my visits. There is nobody left to look in on now, so I'll have to go tell Vitek.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vitek Mercer",
+          "text": "Have you been to the bakery to check on Joan? I won't have a moment's peace on this pilgrimage until I know she's alright.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joan is dead, Vitek.",
+          "ui_prompt": "Joan is dead, Vitek.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "Lord Almighty, this is a curse upon my house for delaying my penance! I have nothing for you now, leave me to my ruin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan Mercer passed away before my task was done, so I went and told Vitek the bad news.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I must walk to Sedletz for a holy vow. My wife Joan suffers fainting spells from arguing with our daughter. Look in on her by the ovens a few times, God willing? I'll offer a hot meal and a place by the fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you leaving during her busiest season?",
+          "ui_prompt": "Why are you leaving during her busiest season?",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "I swore a holy vow during the sweating sickness to save my family. A visiting preacher reminded me of the curse that falls on broken oaths.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Look in on Joan Mercer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vitek Mercer is preparing to leave for Sedletz and wants his wife Joan checked on a few times at the bakery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vitek Mercer",
+          "text": "Have you been to the bakery to check on Joan? I won't have a moment's peace on this pilgrimage until I know she's alright.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Vitek Mercer",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_2d747c63d9d0_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Vitek Mercer I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d747c63d9d0_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

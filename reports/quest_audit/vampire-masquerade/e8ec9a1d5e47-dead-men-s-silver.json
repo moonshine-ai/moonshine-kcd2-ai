@@ -1,0 +1,1069 @@
+{
+  "quest_id": "e8ec9a1d5e47",
+  "name": "Dead Men's Silver",
+  "kind": "return",
+  "story_id": "vampire-masquerade",
+  "story_title": "Dead Men's Silver",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_73",
+  "giver_name": "Ginger",
+  "target_soul": "",
+  "target_name": "",
+  "report_md": "vampire-masquerade/e8ec9a1d5e47-dead-men-s-silver.md",
+  "scorecard": {
+    "quest_id": "e8ec9a1d5e47",
+    "overall_score": 78.5,
+    "raw_score": 83.2,
+    "mechanical_subscore": 23.5,
+    "sense_epistemic_subscore": 21.7,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Generally solid, but the 'lie' branch contains a continuity error where Henry refers to the stolen trinkets (ring, pin, coin) as a 'rag'. Additionally, Ginger's reaction in the 'abandon' branch contradicts his established terror.",
+      "epistemic_hygiene": "Good structural hygiene. Minimal exposition paths work flawlessly, as the location of the coffin is provided in the initial offer. The only slip is Henry citing a 'rag' that was never mentioned.",
+      "voice_fluency": "Ginger's voice is well-written with appropriate profanity, panic, and class markers ('Praise Saint Jude', 'lad'). Henry's lines are mostly practical, but the generic fallback opener and missing greet_offer slightly diminish the natural conversational flow.",
+      "period_bible_fit": "Perfect adherence to KCD2 standards. Directions use local landmarks ('Tarmark', 'wooden gallery past the crossroads'), the superstition is grounded in the reality of mine gas, and the stakes are distinctly low-level and human.",
+      "fun_and_engagement": "A compelling, eerie micro-quest. The stakes are real to the giver, and the player gets to explore a creepy subterranean location with the choice to do the right thing or selfishly keep the silver."
+    },
+    "executive_summary": "The quest successfully adapts a spooky premise (looting a 'vampire' corpse) into a grounded 1403 narrative by attributing the supernatural curse to the very real danger of 'bad air' (mine damp) in the Kuttenberg tunnels. The dialogue captures the ruffian voice well, and the landmark directions are excellent. However, there are a few noticeable dialogue slips: Henry inexplicably refers to the stolen grave goods as a 'rag' during the lie branch, Ginger's reaction to Henry abandoning the quest contradicts his terror of the tunnels, and the opening sequence lacks a proper hook.",
+    "player_experience": "Players will enjoy the creepy atmosphere of descending into the dark tunnels to return stolen grave goods. The stakes are clear—Ginger is terrified and sweating from fever—and the mundane explanation of 'bad air' killing his partner provides a great period-accurate deflation of the supernatural. The quest flows well overall, though players might be confused when Henry suddenly mentions returning a 'rag' if they choose to lie, and the opening interaction feels slightly abrupt due to a missing greet hook.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows well; the explanation of Nickel's death establishes the real danger of the tunnels."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Works perfectly; the core objective and location are given upfront."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Henry refers to the stolen items as a 'rag', which contradicts the 'trinkets' (ring, pin, coin) established in the bio and dialogue."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "A bit abrupt, but functional for a player refusing to disclose their actions."
+      },
+      {
+        "path_id": "abandon",
+        "status": "MINOR_ISSUES",
+        "note": "Ginger says 'I'll manage on my own', which directly contradicts his feverish refusal to ever go back down."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "npc_quest_lines.lie",
+        "current_text": "",
+        "problem": "Henry says 'I put the rag back in the coffin.' Ginger never mentioned a rag; the items are 'trinkets' (a ring, a pin, and a coin).",
+        "proposed_fix": "I put the trinkets back by the coffin. Your bad luck should be over.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "npc_quest_lines.give_up_reply",
+        "current_text": "",
+        "problem": "Ginger responds to Henry abandoning the quest by saying 'I'll manage on my own.' This contradicts his extreme terror and refusal to ever go back to the tunnels.",
+        "proposed_fix": "Then I'm a dead man. I'll never go back down there... Christ have mercy on me.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "Ginger asks Henry to return the items but never verbally hands them over. Adding a handover phrase makes the physical exchange clear.",
+        "proposed_fix": "Praise Saint Jude! Here, take the bloody things. Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing `greet_offer` leaves the NPC standing silently in a menu state instead of hooking the player with his panic.",
+        "proposed_fix": "Christ... you don't look like you're afraid of the dark, lad. I need help.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener 'Is there anything I can help you with?' fails to react to Ginger's obvious distress and sweating fever.",
+        "proposed_fix": "You look like you're about to drop dead. What's wrong?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "A smart adaptation. The original story's mechanical complexity (Henry catching a disease if he keeps the items) is streamlined into a standard 'return' quest driven by Ginger's terror and fever, preserving the emotional core and moral choice (returning them vs. lying and keeping them) without over-burdening the engine.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent use of the 'bad air' (miasma/mine damp) detail. It perfectly aligns with the KCD rule of 'superstition offered straight, deflated by events' by grounding 14th-century Bohemian revenant/curse fears in the mundane, deadly reality of sealed Kutná Hora vaults."
+  },
+  "source_dossier": {
+    "story_id": "vampire-masquerade",
+    "story_title": "Dead Men's Silver",
+    "source_file": "stories.md",
+    "source_story_text": "A thief in the Hole in the Wall has had a string of bad luck ever since he stole treasure from near a strangely-preserved corpse in the tunnels under the city. He asks you to return the items to lift the curse, since he's too terrified to go back down after his partner was found dead nearby. If you agree he'll give you a crude map and directions to find the coffin. When you arrive, looking at the \"vampire\" will trigger the option to drop the treasure. If you choose not to, you can lie to the giver and say you did, but keeping his treasure or looting other nearby treasure will give you a disease for two days, similar to the one you can catch in the Monastery DLC. When near to the corpse, Henry should cough if possible, and be concerned about the air if we have audio available for those.",
+    "companion_story_text": "",
+    "requirements": [
+      "A Kuttenberg man of the thieving sort (bandit trade), no partner needed since he's spoken of as dead.",
+      "The game's own preserved corpse and loot in the tunnels under Kuttenberg (the coffin at 3032, 778)."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "neplach-chronicle-bohemian-revenants",
+        "relation": "primary_historical_work",
+        "short_title": "Abbot Jan Neplach of Opatovice, Summula chronicae tam Romanae quam Bohemicae (c. 1360s) — Bohemian Revenant Accounts (1336 & 1344)",
+        "bibliographic_citation": "Jan Neplach, Summula chronicae tam Romanae quam Bohemicae, in Fontes rerum Bohemicarum, Tom. III, ed. Josef Emler (Prague, 1882), entries for 1336 (Myslata of Blov near Kadaň) and 1344 (woman of Lewin).",
+        "date_and_place": "1336–1360s · Kingdom of Bohemia",
+        "summary": "Famous 14th-century Bohemian monastic chronicle recording panics over uncorrupted corpses (revenants/vampires) in Bohemia, here paired with the mundane medieval hazard of foul miasma ('damp') in sealed Kutná Hora vaults.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Jan_Neplach",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-1127",
+        "relation": "period_archival_parallel",
+        "short_title": "Visitation 1379–82 (#1127)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 319 [Record #1127].",
+        "date_and_place": "1379 · Radotín (Radotin)",
+        "summary": "1379 Radotín visitation record of illicit grave-opening and theft of burial goods from a church tomb. (Archival summary: Consuls report that last year, when his mother died, the priest buried her in the grave of a former priest named Clement, exhuming Clement's body and stealing the vestments he was buried in.)",
+        "original_excerpt": "Item dicunt, quod ipse plebanus ipsorum anno proxime preterito ante festum sancti Mathie apostoli [24. II.], mortua matre sua, ipsam sepelivit in sepulcro domini Clementis, tercii predecessoris sui, et ipsum dominum Clementem extumulavit et de eodem sepulcro recepit adhuc vestimenta, videlicet ornatum et alia, in quibus fuit sepultus.",
+        "english_translation": "Also they say, that their plebanus himself in the year recently past before the feast of Saint Matthias the apostle, his mother being dead, buried her in the grave of dominus Clement, his third predecessor, and exhumed dominus Clement himself and from the same grave took yet vestments, namely the chasuble and other things, in which he was buried.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=319",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/321.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What exactly killed your partner down there?",
+          "ui_prompt": "What exactly killed your partner down there?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the grave goods to the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the things right by the coffin.",
+          "ui_prompt": "I left the things right by the coffin.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the grave goods to the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the things right by the coffin.",
+          "ui_prompt": "I left the things right by the coffin.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What exactly killed your partner down there?",
+          "ui_prompt": "What exactly killed your partner down there?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the grave goods to the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I put the rag back in the coffin. Your bad luck should be over.",
+          "ui_prompt": "I put the rag back in the coffin. Your bad luck should be over.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "You're a brave one, lad. My luck should turn now. Whatever you'd know from me, ask and I'll tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Ginger I returned the stolen trinkets to the gallery, and he gave me his word to help me however he can. I kept the things for myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What exactly killed your partner down there?",
+          "ui_prompt": "What exactly killed your partner down there?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the grave goods to the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I went down, but what I did there's my business.",
+          "ui_prompt": "I went down, but what I did there's my business.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "You won't say? Then you get nothing from me, you bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I refused to tell Ginger what I did down there in the dark. He got angry and said he'd give me no help of any kind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What exactly killed your partner down there?",
+          "ui_prompt": "What exactly killed your partner down there?",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Return the grave goods to the coffin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Ginger",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Ginger I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

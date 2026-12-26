@@ -1,0 +1,2146 @@
+{
+  "quest_id": "0d0389c3a063",
+  "name": "Idle Hands",
+  "kind": "ask",
+  "story_id": "spirit-voices",
+  "story_title": "Liquid Silver",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kmis_man_31",
+  "giver_name": "Jan",
+  "target_soul": "kmis_man_29",
+  "target_name": "Thomas",
+  "report_md": "spirit-voices/0d0389c3a063-idle-hands.md",
+  "scorecard": {
+    "quest_id": "0d0389c3a063",
+    "overall_score": 53.5,
+    "raw_score": 71.7,
+    "mechanical_subscore": 20.8,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot follows logically from the predecessor scene, but the economy of the 'pay' branch is flawed (costing 10g to earn 8g), and Henry brings up unconnected details during threats.",
+      "epistemic_hygiene": "Major epistemic breaches on the threaten path: Henry magically threatens Thomas with 'the butcher's farm' which is never mentioned by anyone, and Thomas mentions 'Prokop' out of nowhere.",
+      "voice_fluency": "Good overall pacing and class-appropriate vocabulary ('Sakra', 'daub'), but relies on generic stubs for the opener and accept lines, and is missing a walk-up greeting.",
+      "period_bible_fit": "Real superstitions are treated mundanely and the tone is grounded. However, the directions use a compass bearing ('north-west') instead of pure landmarks.",
+      "fun_and_engagement": "The prankster setup is solid, highly period-accurate, and provides a satisfying resolution to the herdsman's torment."
+    },
+    "executive_summary": "A straightforward and period-authentic conclusion to the 'Liquid Silver' arc, where Henry uncovers the mundane truth behind the 'spirit prophecies'. However, the scene suffers from an economic blocker on the bribe path (costing more than it rewards) and several jarring epistemic leaks where Henry and Thomas mention offscreen employers ('the butcher's farm', 'Prokop') that were never introduced in dialogue.",
+    "player_experience": "Catching the village pranksters is satisfying and fits the grounded 1403 tone perfectly. Unfortunately, if you try to bribe the prankster, you end up out of pocket, and if you threaten him, Henry starts citing facts about a butcher's farm he shouldn't know. A few fixes to the dialogue and reward math will make this a seamless micro-quest.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Thomas drops 'Prokop' without context in persuade_yes."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Same epistemic drop of 'Prokop' as canonical_full."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "Epistemic breach on threaten and threaten_no regarding the butcher's farm."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "BROKEN",
+        "note": "Epistemic breach on threaten regarding the butcher's farm."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "BROKEN",
+        "note": "Economy blocker: Henry pays 10 groschen but is only rewarded 8 groschen."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "Clean lie path."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Clean quiet path."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Clean target dead path."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean abandon path."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.threaten",
+        "line_ref": "P3.13 / P4.11",
+        "current_text": "",
+        "problem": "Henry threatens to tell 'the butcher's farm', but no one has mentioned a butcher's farm in the dialog. Henry magically knows Jan works for a butcher or that Thomas fears them.",
+        "proposed_fix": "Tell me what you know, or I'll go to the master of your shaft and tell him what his miners do instead of sleeping.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "P3.14",
+        "current_text": "",
+        "problem": "Thomas mentions 'Prokop's hand is useless', which relies on the unearned 'butcher's farm' context from the threaten line.",
+        "proposed_fix": "Go on then! He barely pays us enough to eat, let alone care what we do in the dark. I'm not afraid of him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.persuade_yes",
+        "line_ref": "P1.12 / P2.10",
+        "current_text": "",
+        "problem": "Thomas drops 'Prokop will kill us' without Henry knowing who Prokop is, and Henry doesn't react.",
+        "proposed_fix": "Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. We'll be flogged if the bailiff finds out.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "",
+        "problem": "Uses 'north-west' as a map direction, which violates the rule against using compass bearings alone.",
+        "proposed_fix": "Praise the saints. You'll find him right by the tavern in the village. Just look for the loudest drunk.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, so the giver stares silently.",
+        "proposed_fix": "Ay, lad! Have you had a moment to think about Thomas?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` ('Is there anything I can help you with?') instead of reacting to the pre-established context.",
+        "proposed_fix": "You wanted me to speak with this Thomas about the voices?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "M03",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — `ask` quest has no custom Henry `accept` line.",
+        "proposed_fix": "I'll ask him what he knows, but I won't promise he'll answer.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "0d0389c3a063",
+        "field": "npc_quest_lines.pay_groschen",
+        "line_ref": "pay_groschen vs reward_groschen",
+        "current_text": "",
+        "problem": "Henry pays 10 groschen on the `pay` path but is only rewarded 8 groschen at the end, meaning the player loses money for completing the quest via bribery.",
+        "proposed_fix": "",
+        "human_options": [
+          "Reduce `pay_groschen` to 4 so the player still profits.",
+          "Increase `reward_groschen` to 15 to cover the bribe and leave a profit."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The scene successfully adapts the final confrontation of the 'Liquid Silver' source story. While it compresses the scope by omitting the stakeout and Mutt tracking, this is a sympathetic engine adaptation that preserves the core narrative beat: forcing the pranksters to confess to faking the prophecies.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The premise of pranksters counterfeiting nocturnal spirit voices perfectly aligns with the cited 14th-century fabliau tradition (e.g., Kaufringer) and Old Czech satires on credulity. The execution treats the superstition mundanely, exactly as required."
+  },
+  "source_dossier": {
+    "story_id": "spirit-voices",
+    "story_title": "Liquid Silver",
+    "source_file": "stories.md",
+    "source_story_text": "A shepherd is despondent because he's hearing spirit voices giving prophecies when he's in his bed at night, but everyone in the nearby village is mocking him, despite some of them proving to be true around his hut. He asks Henry to investigate some of the predictions he's heard about individual villagers, some of which involve very personal or bizarre questions, like a man sleeping with an apparition of the Virgin Mary, an innkeeper whose barrels can pour liquid silver, and a gate to hell in a back yard. Investigating these will find nothing to these stories, but there are clues that some local young men are fooling the shepherd by sneaking outside his hut late at night and crouching below his window to speak these \"prophecies\". Clues will include the table of men laughing when he asks questions in the inn, a cloth hat left by the hut as one of the prophecy proofs that Mutt can follow to one of them, and villagers mentioning past bad blood between the shepherd and the men. If Henry has evidence, like Mutt leading him to them, he can confront the men and force them to confess through persuasion or threats. If not, he can stake out the shepherd's hut one night and catch the men in the act.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "boccaccio-kaufringer-fake-angel-voice",
+        "relation": "primary_historical_work",
+        "short_title": "Heinrich Kaufringer, Gedichte (c. 1400) & Medieval Fabliau Tradition of Counterfeited Nocturnal Voices",
+        "bibliographic_citation": "Heinrich Kaufringer, Gedichte, ed. Karl Euling (1888; composed c. 1400 in neighboring Bavaria/Swabia); cf. Giovanni Boccaccio, Decameron IV.2 & VIII.9.",
+        "date_and_place": "c. 1350–1400 · Central European & Italian vernacular tales",
+        "summary": "Late-14th-century comic tales repeatedly feature pranksters crouching outside a gullible neighbour's shutter or bedroom at night to intone 'heavenly' or 'spirit' revelations.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://archive.org/details/bub_gb_M7ALAAAAIAAJ",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-7123",
+        "relation": "period_archival_parallel",
+        "short_title": "Old Czech satires (Hradec ms.) (#7123)",
+        "bibliographic_citation": "Hrabák, Josef, Staročeské satiry Hradeckého rukopisu a Smilovy školy (1962), p. 56 [Record #7123].",
+        "date_and_place": "c. 1340–1400 · Bohemia / Moravia",
+        "summary": "Old Czech *Desatero kázanie božie* (Hradec Manuscript, p. 56) on credulous belief in nocturnal signs and prophecies. (Archival summary: People break the first commandment by consulting old women for magical charms.)",
+        "original_excerpt": "ti boha za bóh nejmají, když na babě kúzla ptají.",
+        "english_translation": "they do not hold God as God, when they seek magic from an old woman.",
+        "url": "https://www.rbmonline.cz/portal/book/1409?lpage=56",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1409/60.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "ui_prompt": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. Prokop will kill us if he finds out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "ui_prompt": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "ui_prompt": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. Prokop will kill us if he finds out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "ui_prompt": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "ui_prompt": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Let him go to the bailiff! I'll just tell them the fool is hearing things.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me what you know, or I'll go to the butcher's farm and tell them you're the one tormenting their herdsman.",
+          "ui_prompt": "Tell me what you know, or I'll go to the butcher's farm and tell them you're the one tormenting their herdsman.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Go on then! Prokop's hand is useless, he can't even hold a cleaver. I'm not afraid.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "ui_prompt": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me what you know, or I'll go to the butcher's farm and tell them you're the one tormenting their herdsman.",
+          "ui_prompt": "Tell me what you know, or I'll go to the butcher's farm and tell them you're the one tormenting their herdsman.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Fine, curse you. Me and my mates whisper the prophecies to frighten him. It's just a jest, don't tell the butcher!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "ui_prompt": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's a purse for your trouble. Just tell me what you know about the voices.",
+          "ui_prompt": "Here's a purse for your trouble. Just tell me what you know about the voices.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Good silver. Alright, it's me and the boys whispering outside his hut. A bit of fun, nothing more.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "ui_prompt": "Thomas and his friends are sneaking under your window to whisper those prophecies.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas swears he has nothing to do with it. He thinks you're just going mad.",
+          "ui_prompt": "Thomas swears he has nothing to do with it. He thinks you're just going mad.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "He knows nothing? Lord above, then it really is demons coming for me. Take the coin, I have to pray.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Thomas genuinely knew nothing about any spirits. He paid me and went back to wringing his hands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "ui_prompt": "Jan sent me. I want to know the truth about the spirits whispering outside his hut.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "ui_prompt": "Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas",
+          "text": "Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. Prokop will kill us if he finds out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_0d0389c3a063_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found out, but I'm keeping it to myself.",
+          "ui_prompt": "I found out, but I'm keeping it to myself.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Why won't you tell me? You're as bad as the rest of them, mocking a poor man. Get away from me!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned Thomas was behind the voices but I left Jan in the dark without a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Thomas dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas the miner perished before I could get any truth out of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas is dead.",
+          "ui_prompt": "Thomas is dead.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Thomas is dead? Christ almighty. Then who's whispering to me? I can't give you anything right now, leave me be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas died, leaving Jan without any answers about the nightly prophecies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would this Thomas want to torment you?",
+          "ui_prompt": "Why would this Thomas want to torment you?",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out what Thomas knows about the voices.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_0d0389c3a063_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

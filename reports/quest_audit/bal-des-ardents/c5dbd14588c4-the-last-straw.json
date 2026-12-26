@@ -1,0 +1,1529 @@
+{
+  "quest_id": "c5dbd14588c4",
+  "name": "The Last Straw",
+  "kind": "retrieve",
+  "story_id": "bal-des-ardents",
+  "story_title": "By the Horns",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_extras_man_150",
+  "giver_name": "Thomas of Bohunowitz",
+  "target_soul": "klor_man_23",
+  "target_name": "Godfrey",
+  "report_md": "bal-des-ardents/c5dbd14588c4-the-last-straw.md",
+  "scorecard": {
+    "quest_id": "c5dbd14588c4",
+    "overall_score": 71.0,
+    "raw_score": 75.7,
+    "mechanical_subscore": 15.5,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Motive and economic plausibility are solid, but the `pay_groschen` mechanic contradicts the giver's claim of having already paid. The missing physical reward drops the score.",
+      "epistemic_hygiene": "Skipping the optional `more` question leaves a gap where Henry magically knows to ask for 'straw' (as Thomas only mentions 'winter flax' in the offer). Thomas claiming 'I paid for a bundle' while handing Henry the money creates a logic flaw.",
+      "voice_fluency": "NPC voices are strong, particularly Godfrey's resentment and Thomas's oblivious entitlement. The empty walk-up greet and generic opener pull the score down slightly.",
+      "period_bible_fit": "Excellent domestic stakes (thatch for a roof vs. a nobleman's jest) and a flawless gallows-humour death log. Completely compliant with world constraints.",
+      "fun_and_engagement": "A strong capstone to the gathering chain. The friction with the stubborn farmer offers good agency and multiple resolution paths before the explosive payoff."
+    },
+    "executive_summary": "A structurally sound and highly anticipated final fetch errand that directly sets up the 'Bal des Ardents' wildman set-piece. The class tension between the resentful farmer and the oblivious nobleman is excellent. However, the scene suffers from a major blocker where the promised costume is not physically delivered via `reward_class`, and an epistemic/mechanical clash where Thomas claims he 'already paid' for the straw despite the system handing Henry ten groschen to purchase it.",
+    "player_experience": "Players will feel the momentum building toward the rehearsal in the woods. The interaction with Godfrey provides a grounding moment of peasant reality (roof thatch and winter) contrasting with Thomas's frivolous masquerade. The paths are straightforward, but the unawarded costume at the end will cause player confusion if not fixed.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Thomas claims he 'paid for a bundle', yet Henry must negotiate for it."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic slip: Thomas only mentions 'winter flax' in the offer, but the log and objective assume Henry knows he also needs 'straw'."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "Inherits the same offer/mechanic contradiction."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Threat escalations read well and fit the characters."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "Henry pays 10 groschen for something Thomas explicitly claimed he already paid for."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Thomas claims 'I paid for a bundle', which contradicts the mechanic where the system gives Henry 10 groschen to buy it. It also omits 'straw', causing an epistemic jump if the player skips the optional `more` question.",
+        "proposed_fix": "You have the feathers! Now I need winter flax and straw from Godfrey at Lorec to weave our masks. I have ten groschen here for his best bundle. Fetch it before he uses it, and you'll get your own costume and a place at our rehearsal.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_lines.open",
+        "line_ref": "npc_quest_lines.open",
+        "current_text": "",
+        "problem": "Henry says Thomas sent him for 'his bundle', which implies Thomas already owns it rather than Henry coming to negotiate/buy it.",
+        "proposed_fix": "Thomas of Bohunowitz sent me to get a bundle of flax and straw from you.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "npc_quest_lines.persuade",
+        "current_text": "",
+        "problem": "Henry's persuasion ('tear up your vineyard') is a threat of property violence. Speech checks in KCD2 typically appeal to social pressure, while Dread checks (Intimidate) handle direct threats.",
+        "proposed_fix": "Thomas is a nobleman, and he's not used to being told no. Do you really want to make an enemy of him and his friends over some straw?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence is completely empty, resulting in a silent transition to the dialogue menu.",
+        "proposed_fix": "Henry! Over here. We are almost ready.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — The opener uses the generic fallback instead of a context-aware hook.",
+        "proposed_fix": "Do you have everything you need for the masquerade now?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "c5dbd14588c4",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here is your ` — slate: \"a wildman's costume of his own, pitch and tow, to wear at the rehearsal\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Thomas says 'Here is your wildman suit', but `reward_class` is empty and `reward_groschen=0`, meaning the player receives absolutely nothing in their inventory upon completion.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Assign the Wildman Costume and Pitch/Tow item GUIDs to `reward_class` so the player physically receives them here.",
+          "If the costume is only meant to be automatically equipped by the engine during the subsequent rehearsal scene, rewrite `thanks` to say: 'By Saint Wenceslas, we have everything! We will have your wildman suit ready at the rehearsal. Keep it away from open flames, mind you. Meet us in the woods...'"
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "A brilliant and completely faithful buildup to the wildman masquerade fire, seamlessly mapping the elements of the 1393 Bal des Ardents (pitch, tow/flax, costumes) onto Kuttenberg nobles.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Perfectly grounded. Charles VI's 'hommes sauvages' disaster is one of the most famous court tragedies of the era, and moving it to drunken Bohemian nobles in the woods is a superb 1403 adaptation. Godfrey's reference to standing in the shield wall against the Cumans fits the local military backdrop perfectly."
+  },
+  "source_dossier": {
+    "story_id": "bal-des-ardents",
+    "story_title": "By the Horns",
+    "source_file": "stories.md",
+    "source_story_text": "Henry meets three drunk noblemen at a Kuttenberg tavern and they reveal they have a plan to frighten their friends and relatives at an upcoming ball. They're going to dress up as \"wildmen\" and leap out from behind a screen, since one of their cousins told them it was the latest fashion in Paris, and terrifying the maidens will ensure they'll be smitten once the masks are off. If Henry pushes, he might learn that the cousin is a scholar who the gang cheerfully bully. The cousin suggested it should be a total surprise and they should avoid telling anyone else about it. That means they can't use their own servants to help, since they'll gossip, but their new friend Henry seems like the perfect person to assist. They ask him to gather pitch, flax, feathers, straw, and two ram's horns for the costume. They don't know where to get these items but suggest he ask a trader for advice. Once Henry is told where he can purchase these (they require trips to nearby villages, a shepherd for the horns, a carpenter for the pitch, a huntsman for the feathers, a farmer for the flax and straw) and returns all the items to the quest giver, he'll be invited to an evening rehearsal in nearby woods.\n\nAt the event he'll see the others already in their costumes, and Henry will be invited to wear one they've made for him and join in with their festivities. Either way they start dancing and end up catching on fire. If Henry has learned about the historical fire in Paris through his enquiries, he can ask them to avoid any open flames, but this won't change the outcome. Ignition can happen if Henry has a torch equipped (and he will catch on fire himself if he has the costume on) or when one of their noble friends shows up drunk and holding a torch. Luckily there are lots of wine jugs Henry can extinguish himself and others using a wine jug. If he picks up the schnapps instead though he will increase the flames. The nobleman (and Henry) suffer comparatively slow damage when on fire to give plenty of time for Henry to help, but the NPCs will be in various \"I feel ill\" or rolling on the ground animation states while aflame. If any of the noblemen survive, they will give him gold to back their story that they were attacked by bandits and heroically fought them off, instead of having to admit they were idiots. He can also keep his costume if he wants, but it will catch on fire if it's ever near a flame.\n\nCostume and fire: see `wildman-costume.md` for the build plan (XML reskin first, new mesh for the mask second) and `behaviors.md` §6.1d for the proven burning-character effect. When Henry wears any part of the costume he will suffer from the \"Flammable\" buff, which causes any nearby fires or torches to set him on fire.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "froissart-bal-des-ardents-1393",
+        "relation": "primary_historical_work",
+        "short_title": "Jean Froissart, Chronicles Book IV & Michel Pintoin, Chronique du Religieux de Saint-Denis — The Bal des Ardents (28 January 1393)",
+        "bibliographic_citation": "Jean Froissart, Chroniques, Livre IV (c. 1400), ch. on the Hôtel Saint-Pol charivari; Michel Pintoin, Chronique du Religieux de Saint-Denis, Tome II (1392–1401), Book XIII, ch. 27.",
+        "date_and_place": "28 January 1393 · Hôtel Saint-Pol, Paris",
+        "summary": "Direct historical source: King Charles VI of France and five noblemen danced disguised as 'wild men' (hommes sauvages) in linen suits coated with pitch and frayed flax/tow; despite orders banning torches, Duke Louis of Orléans brought a lighted torch too close, burning four nobles to death while one survived by leaping into a wine vat.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Bal_des_Ardents",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you need his straw in particular?",
+          "ui_prompt": "Why do you need his straw in particular?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Because it's the longest and driest flax in Lorec. Any other would snap when we weave it, and a balding wildman won't frighten the maidens.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "ui_prompt": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Every strand of that flax was meant for my own roof. I'll not freeze this winter for some young lord's drunken jest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "ui_prompt": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Sakra. Fine. Take it. I don't need any more trouble from you lot.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the bundle of flax and straw from Godfrey. I should take it back to Thomas of Bohunowitz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Godfrey into handing over the bundle of flax and straw, even though he wasn't happy about it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "ui_prompt": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Every strand of that flax was meant for my own roof. I'll not freeze this winter for some young lord's drunken jest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "ui_prompt": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Sakra. Fine. Take it. I don't need any more trouble from you lot.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the bundle of flax and straw from Godfrey. I should take it back to Thomas of Bohunowitz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Godfrey into handing over the bundle of flax and straw, even though he wasn't happy about it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you need his straw in particular?",
+          "ui_prompt": "Why do you need his straw in particular?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Because it's the longest and driest flax in Lorec. Any other would snap when we weave it, and a balding wildman won't frighten the maidens.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "ui_prompt": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Every strand of that flax was meant for my own roof. I'll not freeze this winter for some young lord's drunken jest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "ui_prompt": "You don't want Thomas sending his friends down here to tear up your vineyard.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Let them come! I stood in the shield wall against Cumans, you think I'm scared of a few drunk boys? I need this thatch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the straw, or I'll break that pitchfork over your head.",
+          "ui_prompt": "Hand over the straw, or I'll break that pitchfork over your head.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Try it, lad, and I'll chase you all the way to Kuttenberg with this rake!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the bundle of flax and straw from Godfrey. I should take it back to Thomas of Bohunowitz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Godfrey wasn't keen on giving up his thatch, but a few threats changed his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you need his straw in particular?",
+          "ui_prompt": "Why do you need his straw in particular?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Because it's the longest and driest flax in Lorec. Any other would snap when we weave it, and a balding wildman won't frighten the maidens.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "ui_prompt": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Every strand of that flax was meant for my own roof. I'll not freeze this winter for some young lord's drunken jest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the straw, or I'll break that pitchfork over your head.",
+          "ui_prompt": "Hand over the straw, or I'll break that pitchfork over your head.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Christ almighty! Alright, take it and go. You lords and your hired hands just take whatever you please!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the bundle of flax and straw from Godfrey. I should take it back to Thomas of Bohunowitz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Godfrey wasn't keen on giving up his thatch, but a few threats changed his mind.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you need his straw in particular?",
+          "ui_prompt": "Why do you need his straw in particular?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Because it's the longest and driest flax in Lorec. Any other would snap when we weave it, and a balding wildman won't frighten the maidens.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "ui_prompt": "Thomas of Bohunowitz sent me for his bundle of flax and straw.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "Every strand of that flax was meant for my own roof. I'll not freeze this winter for some young lord's drunken jest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll pay for your trouble. Will this silver cover it?",
+          "ui_prompt": "I'll pay for your trouble. Will this silver cover it?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Godfrey",
+          "text": "It's a fool's errand to buy dry straw at this price, but I'll not turn away good silver. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_c5dbd14588c4_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the bundle of flax and straw from Godfrey. I should take it back to Thomas of Bohunowitz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "By Saint Wenceslas, we have everything! Here is your wildman suit, lad. Keep it away from open flames, mind you. Meet us in the woods for the rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Godfrey wouldn't let the straw go for nothing, seeing as he needed it to mend his roof. I had to pay him ten groschen for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you need his straw in particular?",
+          "ui_prompt": "Why do you need his straw in particular?",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Because it's the longest and driest flax in Lorec. Any other would snap when we weave it, and a balding wildman won't frighten the maidens.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the flax and straw from Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas wants to weave flax and straw into his wildman masks to finish them. I need to go down to the Lorec vineyards and get a bundle off a farmer named Godfrey.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Do you have the flax from Godfrey? The rehearsal draws near and I can't wait much longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_c5dbd14588c4_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Thomas of Bohunowitz I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

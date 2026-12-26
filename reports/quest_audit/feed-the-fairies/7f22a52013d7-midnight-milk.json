@@ -1,0 +1,1102 @@
+{
+  "quest_id": "7f22a52013d7",
+  "name": "Midnight Milk",
+  "kind": "leave",
+  "story_id": "feed-the-fairies",
+  "story_title": "Midnight Milk",
+  "is_enabled": false,
+  "level": "trosecko",
+  "giver_soul": "tsem_woman_13",
+  "giver_name": "Vendula",
+  "target_soul": "",
+  "target_name": "",
+  "report_md": "feed-the-fairies/7f22a52013d7-midnight-milk.md",
+  "scorecard": {
+    "quest_id": "7f22a52013d7",
+    "overall_score": 78.0,
+    "raw_score": 80.7,
+    "mechanical_subscore": 17.5,
+    "sense_epistemic_subscore": 25.2,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
+    "cap_applied": "Capped at 78 (Promised physical item has empty `reward_class`)",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Solid, domestic stakes with a clear cause-and-effect. The 'quiet' hand-in path feels slightly unmotivated as written, but the core premise is robust.",
+      "epistemic_hygiene": "Generally clean, but the journal for the 'lied' path exaggerates what Henry actually says to Vendula.",
+      "voice_fluency": "Vendula's panic is well-written, but the scene relies on a generic opener and lacks a walk-up hook.",
+      "period_bible_fit": "Perfect application of 'belief is sincere, explanation is mundane'. The use of old idols and midnight offerings is spot-on for 1403 Bohemia.",
+      "fun_and_engagement": "A simple fetch quest elevated by strong atmosphere (midnight woods) and a satisfying, character-driven reward (cheese and eggs)."
+    },
+    "executive_summary": "A highly authentic, well-grounded micro-quest about rural superstition that effectively captures the tension between Christian vows and pagan folk remedies. The primary issues are mechanical (missing reward items and generic openers) and a slight epistemic exaggeration in the 'lied' journal log. With these polished, it will seamlessly integrate into the base game.",
+    "player_experience": "The player encounters a terrified farmwife whose livelihood is failing. She asks Henry to perform a secretive midnight ritual. The ambient animal cry at the idols grounds her superstition in a mundane but atmospheric event. The ability to lie or withhold the truth adds nice roleplaying texture to a simple delivery quest.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Plays out smoothly, though reward items are missing mechanically."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Hygiene holds up perfectly when skipping the lore."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Journal log exaggerates Henry's lie ('cried out in thanks' vs 'heard something moving')."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Henry's refusal to speak works, though adding a superstitious tinge would sell the delivery better."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.log_completed_lied",
+        "line_ref": "npc_quest_lines.log_completed_lied",
+        "current_text": "",
+        "problem": "Journal bleed: The log claims Henry told Vendula the fairies 'cried out in thanks', but Henry's spoken lie only states he 'heard something moving in the dark'.",
+        "proposed_fix": "I told Vendula I left the offering and heard something moving in the dark. She took it as a sign the fairies were appeased and gave me the cheese and eggs anyway.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "Uses a compass bearing ('south-east') rather than purely relying on landmarks.",
+        "proposed_fix": "Thank you, lad! Just follow the path past the lower mill. The idols sit right out in the open.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.quiet",
+        "line_ref": "npc_quest_lines.quiet",
+        "current_text": "",
+        "problem": "Henry's refusal to tell her what he heard feels unmotivated. Making it sound like he's spooked fits the atmosphere better.",
+        "proposed_fix": "I left the jug where you asked, but I'm not speaking of what I heard in those woods. It's bad luck.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up hook. The giver stands silently before the dialogue menu opens.",
+        "proposed_fix": "You look like a capable lad. Come here a moment, I need a quiet word.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic opener instead of reacting to Vendula's anxious demeanor.",
+        "proposed_fix": "You look worried. Is something wrong?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "7f22a52013d7",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here's the ` — slate: 'a round of cheese and a basket of eggs, and a word of thanks nobody else is to hear'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Vendula promises and explicitly hands over cheese and eggs, but `reward_class` is empty, so Henry receives nothing in his inventory.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Add standard cheese and egg items to `reward_class`.",
+          "Rewrite `thanks` to offer a few groschen instead, setting `reward_groschen` to a small amount."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Faithfully reproduces the original story's premise of a desperate wife seeking to placate the 'old gods' for her dry cows, complete with the ambiguous animal noise resolution.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent reflection of the Synodal Statutes of Prague and Hradec Manuscript, showcasing the persistent rural reliance on folk charms and offerings despite ecclesiastical bans."
+  },
+  "source_dossier": {
+    "story_id": "feed-the-fairies",
+    "story_title": "Midnight Milk",
+    "source_file": "stories.md",
+    "source_story_text": "A farmer's dairy cows have stopped producing milk, so his wife needs someone to secretly take milk up to the \"old gods\" area in Trosky and leave some there at midnight, to placate the fairies she believes are causing this. If Henry does this, Henry will hear an unusual animal noise shortly after, which if he reports to the farmer's wife will reassure her that her offering has been accepted. Checking in on her later will reveal that the cows are healthy again.",
+    "companion_story_text": "",
+    "requirements": [
+      "A married couple in a farming household.",
+      "In the Trosky region near the \"Old Gods\" point of interest."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "prague-synodal-statutes-1349",
+        "relation": "primary_historical_work",
+        "short_title": "Synodal Statutes of Prague (Statuta synodalia Arnesti, 1349 & 1360s)",
+        "bibliographic_citation": "Jaroslav Polc & Zdeňka Hledíková (eds.), Pražské synody a koncily předhusitské doby (Prague: Karolinum, 2002), statutes of Archbishop Arnošt of Pardubice condemning rural offerings, charms over livestock, and nocturnal folk rites.",
+        "date_and_place": "1349–1390s · Archdiocese of Prague",
+        "summary": "Ecclesiastical prohibitions from pre-Hussite Bohemia provide primary evidence that rural households continued leaving nocturnal offerings at stones, springs, and woods to protect dairy cattle.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Arno%C5%A1t_of_Pardubice",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-7123",
+        "relation": "period_archival_parallel",
+        "short_title": "Old Czech satires (Hradec ms.) (#7123)",
+        "bibliographic_citation": "Hrabák, Josef, Staročeské satiry Hradeckého rukopisu a Smilovy školy (1962), p. 56 [Record #7123].",
+        "date_and_place": "c. 1340–1400 · Bohemia / Moravia",
+        "summary": "Old Czech *Desatero kázanie božie* (Hradec Manuscript, p. 56) rebuking laypeople who turn to folk charms and offerings when misfortune strikes. (Archival summary: People break the first commandment by consulting old women for magical charms.)",
+        "original_excerpt": "ti boha za bóh nejmají, když na babě kúzla ptají.",
+        "english_translation": "they do not hold God as God, when they seek magic from an old woman.",
+        "url": "https://www.rbmonline.cz/portal/book/1409?lpage=56",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1409/60.jpg"
+      },
+      {
+        "citation_id": "hap-8257",
+        "relation": "period_archival_parallel",
+        "short_title": "Herbal with health rules (c. 1410) (#8257)",
+        "bibliographic_citation": "oddělení vývoje jazyka ÚJČ AV ČR (Vokabulář webový), [herbář se zdravovědou] (2021), p. 276v [Record #8257].",
+        "date_and_place": "c. 1410 · Bohemia / Moravia",
+        "summary": "Old Czech *Herbář se zdravovědou* (c. 1410, fol. 276v) prescribing boiled wild mallow in water and butter when cows lose their milk. (Archival summary: Wild mallow boiled with water and butter softens a stopped belly, and when boiled as a drink it increases the milk of wet nurses and cows.)",
+        "original_excerpt": "Také ktož jej vaří s vodú a másla přičiní a bez chleba jie, břicho velmi měkčí a což sě v člověka stavilo, lehce vyžene. Také jest spomocen dojkám, kteráž jej vaří a pie. Také ktož jej vaří a dává kravám, přibude jim mléka.",
+        "english_translation": "Also whoever boils it with water and adds butter and eats without bread, softens belly very much and what stopped in a person, lightly drives out. Also is helpful to wet nurses, who boils and drinks it. Also whoever boils it and gives to cows, their milk will increase.",
+        "url": "https://vokabular.ujc.cas.cz/moduly/edicni/edice/1c50e040-5397-4ee0-bb45-31970e9f5f35/plny-text/s-aparatem/folio/276v",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think the fairies did this?",
+          "ui_prompt": "Why do you think the fairies did this?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Leave the jug of milk at the old idols at midnight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Place jug of milk at the old idols in the wood below Semin.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put the jug of milk down by the old idols in the woods. Soon after, something cried out from the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vendula",
+          "text": "Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the jug where you asked. Soon after I put it down, something cried out from the dark.",
+          "ui_prompt": "I left the jug where you asked. Soon after I put it down, something cried out from the dark.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Vendula about the strange cry I heard in the woods. She took it as proof the fairies were appeased and handed over the cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Leave the jug of milk at the old idols at midnight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Place jug of milk at the old idols in the wood below Semin.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put the jug of milk down by the old idols in the woods. Soon after, something cried out from the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vendula",
+          "text": "Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the jug where you asked. Soon after I put it down, something cried out from the dark.",
+          "ui_prompt": "I left the jug where you asked. Soon after I put it down, something cried out from the dark.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Vendula about the strange cry I heard in the woods. She took it as proof the fairies were appeased and handed over the cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think the fairies did this?",
+          "ui_prompt": "Why do you think the fairies did this?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Leave the jug of milk at the old idols at midnight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vendula",
+          "text": "Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the milk where you asked, and heard something moving in the dark right after.",
+          "ui_prompt": "I left the milk where you asked, and heard something moving in the dark right after.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Praise be! I knew they just wanted their due. Here, take the food. Let's hope that is the end of this nightmare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Vendula the fairies took her offering and cried out in thanks. She believed it and gave me the cheese and eggs anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think the fairies did this?",
+          "ui_prompt": "Why do you think the fairies did this?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Leave the jug of milk at the old idols at midnight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Place jug of milk at the old idols in the wood below Semin.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I put the jug of milk down by the old idols in the woods. Soon after, something cried out from the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_left",
+          "provenance": "npc_quest_lines.log_left",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vendula",
+          "text": "Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I left the jug where you asked, but what I heard in the woods is my own business.",
+          "ui_prompt": "I left the jug where you asked, but what I heard in the woods is my own business.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Won't say? Then you'll get nothing from me! How am I supposed to know if the curse is lifted if you hold your tongue?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I left the milk but refused to tell Vendula what I heard in the dark, so she paid me nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you think the fairies did this?",
+          "ui_prompt": "Why do you think the fairies did this?",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Leave the jug of milk at the old idols at midnight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Vendula",
+          "text": "Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Vendula",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_7f22a52013d7_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Vendula I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f22a52013d7_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

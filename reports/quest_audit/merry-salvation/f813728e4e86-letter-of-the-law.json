@@ -1,0 +1,1500 @@
+{
+  "quest_id": "f813728e4e86",
+  "name": "Letter of the Law",
+  "kind": "retrieve",
+  "story_id": "merry-salvation",
+  "story_title": "Holy Jest",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_136",
+  "giver_name": "Father Dominic",
+  "target_soul": "kkut_additive_man_172",
+  "target_name": "Heinz Torwart",
+  "report_md": "merry-salvation/f813728e4e86-letter-of-the-law.md",
+  "scorecard": {
+    "quest_id": "f813728e4e86",
+    "overall_score": 74.8,
+    "raw_score": 84.8,
+    "mechanical_subscore": 19.8,
+    "sense_epistemic_subscore": 23.9,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "Plot causality and character motives are superb, but the score is pulled down heavily by a severe logic routing error where a failed 'threaten' check still instantly awards the quest item to the player.",
+      "epistemic_hygiene": "Flawless. The modular exposition handles skipped backstory questions perfectly, and Henry's `opener` accurately bridges the knowledge gained from the predecessor scene without leaps in logic.",
+      "voice_fluency": "Outstanding dialogue. Heinz's lines ('A book on a shelf makes a room a scholar's study. Take it away and it's just a drunkard's corner.') and Father Dominic's compassionate but exasperated tone feel indistinguishable from the shipped game.",
+      "period_bible_fit": "World texture and locations are excellent, but hit a minor snag with the use of the anachronistic modern time unit 'by the minute' in the priest's greeting.",
+      "fun_and_engagement": "The stakes are deeply human, and the minor dispute over whether the book was lost via a 'wager' or granted as a 'gift' is exactly the kind of pedestrian, everyday friction that makes KCD2 quests so engaging."
+    },
+    "executive_summary": "This quest is a highly successful and charming continuation of the 'Holy Jest' arc, masterfully adapting the source story by splitting it to add a localized retrieval objective with excellent character writing. The historical integration of Aquinas's ruling on mirth is seamless. However, there is one severe dialogue logic blocker: if the player fails the Intimidation check, the holder refuses to hand over the book, but the quest graph incorrectly treats this as a success and gives the player the item anyway.",
+    "player_experience": "Players will enjoy the witty, grounded interaction with Heinz Torwart, whose defense of keeping a parish theology book to 'improve his mind' at the tavern is a perfect example of KCD2's wry tone. The transition from the previous quest via the `opener` is smooth. The only disruption occurs on the failed intimidation path, where the game magically grants the item despite Heinz explicitly refusing.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Smooth, well-stitched dialogue with excellent exposition delivery."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Safely avoids referencing Klara/the mother's backstory if the player chooses to skip asking about it."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "When 'threaten_no' triggers (failed intimidation check), the NPC refuses verbally, but the dialogue immediately advances to 'log_handed', granting Henry the item regardless."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Successful intimidation resolves logically with appropriate dialogue."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Henry sacrifices his own 20 groschen to help the penniless priest; perfectly aligned with the initial warning that Dominic had no coin to reward him."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean, logical abandonment state."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f813728e4e86",
+        "field": "npc_quest_lines.greet_owed",
+        "line_ref": "M02",
+        "current_text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+        "problem": "Matched `minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — The phrase 'by the minute' uses a modern time unit, prohibited by `bible.md` §5.3 & §8.",
+        "proposed_fix": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is sourer every time I look at him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f813728e4e86",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence has an empty string, meaning the giver stays awkwardly silent before the dialogue menu opens.",
+        "proposed_fix": "Walk steadfast, lad. If you've come from the churchyard, I hope Benesh hasn't soured your mood.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "f813728e4e86",
+        "field": "npc_quest_lines.dialogue_graph",
+        "line_ref": "npc_quest_lines.threaten_no",
+        "current_text": "",
+        "problem": "If Henry fails the Intimidation check (`threaten_no`), Heinz explicitly refuses ('You wouldn't dare strike a lettered man.'), but the plot incorrectly proceeds directly to `log_handed`, giving Henry the item anyway as if he had succeeded.",
+        "proposed_fix": "",
+        "human_options": [
+          "Re-route the dialogue so `threaten_no` exits the conversation without giving the item, leaving Henry to carefully steal it or return to try paying.",
+          "Add a follow-up node where Henry forcibly beats or snatches the book from him anyway, triggering a custom 'I took it by force' journal log and a local reputation hit."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The decision to split the 'Holy Jest' storyline to create a dedicated retrieval task for the Quaestiunculae is an excellent adaptation. It gives the player an active role with multiple approaches (pay, persuade, threaten) while preserving Father Dominic's heartfelt sympathy for his dour assistant.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest accurately and organically deploys Thomas Aquinas's ruling from Summa Theologiae II-II, q. 168, a. 4 (that those who are burdensome to others' recreation by lacking mirth 'sin by defect'), authentically grounding the theological dispute."
+  },
+  "source_dossier": {
+    "story_id": "merry-salvation",
+    "story_title": "Holy Jest",
+    "source_file": "stories.md",
+    "source_story_text": "A priest is popular in Kuttenberg because he makes jokes and laughs in the pulpit, and his immediate superior indulges him, but his young assistant is dour and thinks it sacreligious, since Christ never laughed. The assistant wants him forced to be serious in sermons, and will also note that he spends some evenings in the tavern with his parishioners, which he also believes is scandalous. He's tried speaking to the archdeacon, but he's \"friends with the priest\" and ignores the complaints. He can't leave but wants to see a letter delivered into the hands of the Abbot of Sedletz, since he believes monastic orders forbid laughter. Nobody he knows will do this because \"they are on the priest's side\" so he asks Henry to help. If Henry talks to the priest, he'll explain that his assistant was brought up by an excessively-devout widowed mother who sheltered him, but forced him into living by strict rules. The priest has a lot of sympathy for the assistant, since he knew his mother before she died and saw how she mistreated him as a boy. He suggests Henry fetch the \"Quaestiunculae\" book of rules for parish priests from another priest and give it to the assistant to show that laughter isn't covered.\n\nIf Henry does track down the abbot of Sedletz, he'll laugh himself when asked the question, query whether these are indecent jokes, and when reassured tell Henry that if the most pressing issue in the parish is that, then the parishioners are very lucky. Besides which, this is a matter for the priestly hierarchy, not monks. He refuses to waste time on a letter, but instructs Henry to tell the assistant that Thomas Aquinas says that a man who never says anything to make others laugh and is a burden to their recreation sins by defect and is \"boorish\".",
+    "companion_story_text": "Companion Continuation (`A Beggar's Heart` in `stories.md`): Next in the chain from Merry Salvation. The assistant is scandalized that mice were able to enter a cupboard and gnaw at the host, and even more so when the priest sets a cat to catch them and then throws the remains onto the dung heap. Is this any way to treat the Body of Christ? The assistant asks Henry to kill the remaining mice in the barn and then place their bodies in sanctified ground. The gravedigger catches Henry, and demands he talk to the priest or he'll turn him in to the guards.\n\nThe priest admits he was careless storing the host, but that it stops being a sacrament the moment it leaves the order of human eating, so the substance of bread returns and the mouse eats bread. The assistant then brings up the time a wasp flew into the wine, and the priest fished it out and continued instead of drinking the cup whole himself. The priest dismisses the assistant but when alone with Henry admits that these accusations could cause him trouble. He sees the assistant's unhappiness and loneliness as the underlying cause and asks Henry to help. The assistant was once in love, before his mother drove the girl away. The priest has recently heard that the girl is begging in a nearby village and destitute, but still devoted and virtuous. He wants Henry to visit her and persuade her to return, and gives him a book of theology to give her.\n\nThe girl will take some persuading, because the assistant's mother told her that he was the one who ordered her driven away, while telling the assistant that the girl was sent by the devil. If Henry persuades her, she will return. Then Henry must persuade the assistant that his mother was mistaken, and give examples of her virtue. If this works then the two immediately start discussing St Anne's three husbands and other theological questions, lost in the discussion, and the priest is satisfied.",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "Split across two scenes ('Holy Jest' -> 'Letter of the Law') leading into 'A Beggar's Heart' and 'Blind Pride' as a four-part Kuttenberg–Sedletz–Bylany arc.",
+      "Brother Thomas at the Sedletz gate answers Benesh's inquiry in place of the Abbot indoors so the encounter occurs in accessible exterior Abbey grounds, delivering the exact Thomas Aquinas ruling on boorishness (ST II-II q. 168 a. 4).",
+      "In 'Letter of the Law', Father Dominic's red-leather Quaestiunculae is recovered from Heinz Torwart near Havel's Tavern (lent on a wager) to give the player persuasion/intimidation/payment/stealth agency."
+    ],
+    "landing_page_file": "holy-jest.html",
+    "citations": [
+      {
+        "citation_id": "aquinas-summa-ii-ii-q168",
+        "relation": "primary_historical_work",
+        "short_title": "Thomas Aquinas, Summa Theologiae II-II, q. 168, a. 2–4 ('Whether there can be a virtue about games, and whether there is a sin in lack of mirth')",
+        "bibliographic_citation": "Thomas Aquinas, Summa Theologiae, Secunda Secundae, Quaestio 168, Articuli 2–4 (c. 1271–72), citing Aristotle's Nicomachean Ethics IV.8 on eutrapelia vs. the boorish agrestis.",
+        "date_and_place": "c. 1271–72 · Standard theological authority at Prague & Sedlec c. 1400",
+        "summary": "Brother Thomas's exact reply to Benesh Bell: Aquinas rules that moderate mirth and playful speech restore the soul, whereas a man who never says anything playful and is burdensome to others' recreation is 'boorish and rude' (agrestis et durus) and sins by defect.",
+        "original_excerpt": "Ad tertium dicendum quod in rebus humanis illud quod est contra rationem, est peccatum. Est autem contra rationem ut aliquis se aliis onerosum exhibeat, puta dum nihil delectabile exhibet, et etiam delectationes aliorum impedit... Et ideo tales sunt vitiosi, et dicuntur duri et agrestes, ut Philosophus dicit, in IV Ethic.",
+        "english_translation": "Whatever is against reason in human affairs is sinful. Now it is against reason for a man to be burdensome to others, by offering no pleasure himself and hindering the enjoyment of others... Wherefore such men are vicious, and are called boorish and rude, as the Philosopher states (Ethics IV, 8).",
+        "url": "https://www.newadvent.org/summa/3168.htm#article4",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-1684",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1684)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].",
+        "date_and_place": "1393 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "Direct 1393 Kutná Hora consistory record: a Kutná Hora preacher was forced to swear under pain of a year's imprisonment neither to tell fables nor to laugh or weep during sermons — the historical spark for Benesh Bell's complaint against Father Dominic. (Archival summary: A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.)",
+        "original_excerpt": "promisit, quod ipse amodo non predicabit ad populum fabulas (?) vel alias scripturas appogrifas, sed tantummodo ewangelium et sacram scripturam a ss. patribus approbatam, sicut predicatores catholici solent predicare, et promisit in sermonibus neque ridere neque flere sub pena carceris unius anni",
+        "english_translation": "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty of one year's prison",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=109",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/127.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is Benesh so set against you?",
+          "ui_prompt": "Why is Benesh so set against you?",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic wants his book of rules back.",
+          "ui_prompt": "Father Dominic wants his book of rules back.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "ui_prompt": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "Alright, alright, take the blasted thing. A man can't even keep a gift these days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the book of rules from Heinz Torwart. I should take it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Heinz into handing over the book. Father Dominic thanked me and promised his prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic wants his book of rules back.",
+          "ui_prompt": "Father Dominic wants his book of rules back.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "ui_prompt": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "Alright, alright, take the blasted thing. A man can't even keep a gift these days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the book of rules from Heinz Torwart. I should take it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Heinz into handing over the book. Father Dominic thanked me and promised his prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is Benesh so set against you?",
+          "ui_prompt": "Why is Benesh so set against you?",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic wants his book of rules back.",
+          "ui_prompt": "Father Dominic wants his book of rules back.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "ui_prompt": "You know it belongs to the parish. Don't make me fetch the bailiff.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "A book on a shelf makes a room a scholar's study. Take it away and it's just a drunkard's corner. I'm keeping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the book before I knock some sense into your educated head.",
+          "ui_prompt": "Hand over the book before I knock some sense into your educated head.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "You wouldn't dare strike a lettered man.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the book of rules from Heinz Torwart. I should take it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I scared Heinz into handing over the book of rules and took it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is Benesh so set against you?",
+          "ui_prompt": "Why is Benesh so set against you?",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic wants his book of rules back.",
+          "ui_prompt": "Father Dominic wants his book of rules back.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the book before I knock some sense into your educated head.",
+          "ui_prompt": "Hand over the book before I knock some sense into your educated head.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "Sakra, there's no need for that! Take it and leave me be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the book of rules from Heinz Torwart. I should take it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I scared Heinz into handing over the book of rules and took it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is Benesh so set against you?",
+          "ui_prompt": "Why is Benesh so set against you?",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic wants his book of rules back.",
+          "ui_prompt": "Father Dominic wants his book of rules back.",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How about I give you some silver for your trouble instead?",
+          "ui_prompt": "How about I give you some silver for your trouble instead?",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Torwart",
+          "text": "Well, if you're offering coin, I suppose I can part with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_f813728e4e86_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the book of rules from Heinz Torwart. I should take it back to Father Dominic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz wouldn't part with the book unless I paid him for it, so I gave him some silver. Father Dominic got his book and promised his prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is Benesh so set against you?",
+          "ui_prompt": "Why is Benesh so set against you?",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Father Dominic's book of rules from Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_f813728e4e86_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f813728e4e86_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

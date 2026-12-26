@@ -446,8 +446,11 @@ class QuestRepository:
                     xy = spec.rsplit("@", 1)[-1]
                     v = parse_vec3(xy)
                     if v:
-                        old_z = self.npc_default_pos.get(soul, [0.0, 0.0, 55.0])[2]
-                        self.npc_default_pos[soul] = [v[0], v[1], old_z]
+                        # A 2D `@x,y` routine_day coordinate has no Z; store 0.0 so Lua resolves live terrain elevation
+                        # at (x, y) instead of reusing an indoor/downhill Z that could sit below uphill terrain!
+                        has_explicit_z = len([p for p in xy.split(",") if p.strip()]) >= 3
+                        new_z = v[2] if has_explicit_z else 0.0
+                        self.npc_default_pos[soul] = [v[0], v[1], new_z]
 
     def soul_fallback_pos(self, soul: str) -> list[float] | None:
         return self.npc_default_pos.get(soul)
@@ -647,20 +650,28 @@ class QuestRepository:
             except ValueError:
                 pass
 
-        steps.append(
-            {
-                "op": "setup",
-                "quest_ids": qids,
-                "level": self.level_for_quest(qids[0]),
-                "hour": start_hour,
-                "start_near_soul": first_q["giver_soul"],
-                "anchor_pos": self.soul_fallback_pos(first_q["giver_soul"]),
-                "start_offset_m": 24.0,
-                "player_speech": 28,
-                "player_rch": 1.0,
-                "player_groschen": 250,
-            }
-        )
+        giver_spot = None
+        rday = first_q["lines"].get("routine_day", "")
+        if "@" in rday:
+            sp_v = parse_vec3(rday.rsplit("@", 1)[-1])
+            if sp_v:
+                giver_spot = [sp_v[0], sp_v[1]]
+
+        setup_step: dict[str, Any] = {
+            "op": "setup",
+            "quest_ids": qids,
+            "level": self.level_for_quest(qids[0]),
+            "hour": start_hour,
+            "start_near_soul": first_q["giver_soul"],
+            "anchor_pos": self.soul_fallback_pos(first_q["giver_soul"]),
+            "start_offset_m": 24.0,
+            "player_speech": 28,
+            "player_rch": 1.0,
+            "player_groschen": 250,
+        }
+        if giver_spot:
+            setup_step["giver_spot"] = giver_spot
+        steps.append(setup_step)
 
         already_accepted: set[str] = set()
         for idx, cur_qid in enumerate(qids):
@@ -1449,7 +1460,13 @@ class QuestRepository:
                     else:
                         turnin_choices.append("next_decline")
 
-            traced_turnin = giver_dlg.trace_plan(turnin_choices, auto_pick_sequence="greet_owed")
+            root_g_dec = giver_dlg.decisions.get(giver_dlg.root_decision)
+            greet_seq = (
+                "greet_handed"
+                if (root_g_dec and any(s.name == "greet_handed" for s in root_g_dec.sequences))
+                else "greet_owed"
+            )
+            traced_turnin = giver_dlg.trace_plan(turnin_choices, auto_pick_sequence=greet_seq)
             steps.append(
                 {
                     "op": "talk_skald",
@@ -1561,7 +1578,14 @@ def main() -> None:
     default_db = here.parent / "moonshine-voice-characters" / "data" / "kcd2" / "npcs.sqlite"
     if not default_db.is_file():
         default_db = here / "data" / "kcd2" / "npcs.sqlite"
-    default_mod = here / "release" / "mod" / "moonshine_names"
+    rel_mod = here / "release" / "mod" / "moonshine_names"
+    tmp_mod = Path("/tmp/moonshine_names_out")
+    rel_pak = rel_mod / "Data" / "moonshine_names.pak"
+    tmp_pak = tmp_mod / "Data" / "moonshine_names.pak"
+    if tmp_pak.is_file() and (not rel_pak.is_file() or tmp_pak.stat().st_mtime >= rel_pak.stat().st_mtime):
+        default_mod = tmp_mod
+    else:
+        default_mod = rel_mod
 
     ap = argparse.ArgumentParser(description="Compile static quest definitions into in-game test plans.")
     ap.add_argument("--db", type=Path, default=default_db)

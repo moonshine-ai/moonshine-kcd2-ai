@@ -9070,6 +9070,17 @@ case("Tier 1 -> Tier 2 freeform handoff: QA NPC opens Tier 1 even with app alive
     M.bakedVoice["test_about_after_voice_2"] = true
     M.BakedCaptionQueue("male", "And a second line.", qaName, "test_about_after_voice_2")
     check(#M.bakedLineQueue == 1 and M.bakedLineQueue[1].afterGap == 0.35, "same-frame 2nd baked line receives 0.35s inter-line gap")
+    -- Stale BakedCaptionNext(oldGen) timer firing after a new sequence preempts must NOT
+    -- clear bakedShowing or call BakedLipStop on the new line's lip-sync!
+    local staleGen = M.bakedLineGen
+    E.advance(200)
+    M.bakedVoice["test_preempt_line"] = true
+    M.bakedVoiceDur["test_preempt_line"] = 8.0
+    M.BakedCaptionQueue("male", "Preempting next sequence.", qaName, "test_preempt_line")
+    local liveGen = M.bakedLipGen
+    check(M.bakedLineGen > staleGen and M.bakedShowing == true and M.bakedLipEnt ~= nil, "new sequence started with fresh bakedLineGen and active lip entity")
+    M.BakedCaptionNext(staleGen)
+    check(M.bakedShowing == true and M.bakedLipGen == liveGen and M.bakedLipEnt ~= nil, "stale BakedCaptionNext(oldGen) does not kill new line's lip-sync")
     M.QaEnd()
     check(M.qaVoiceStanding == false and M.active == false and M.sayHintPushed == false, "QaEnd cleans up standing voice and hint")
 

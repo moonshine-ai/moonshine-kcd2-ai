@@ -1,0 +1,693 @@
+{
+  "quest_id": "69e323aa6e55",
+  "name": "Forget Me Not",
+  "kind": "find",
+  "story_id": "widow-s-view",
+  "story_title": "Forget Me Not",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "khor_woman_3",
+  "giver_name": "Joan",
+  "target_soul": "",
+  "target_name": "",
+  "report_md": "widow-s-view/69e323aa6e55-forget-me-not.md",
+  "scorecard": {
+    "quest_id": "69e323aa6e55",
+    "overall_score": 87.2,
+    "raw_score": 90.9,
+    "mechanical_subscore": 24.2,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 16.3,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The core causality and stakes are extremely strong and believable. However, the lack of a hand-in branch for the optional keepsake leaves the story's climax unresolved.",
+      "epistemic_hygiene": "Flawless. No unearned knowledge is assumed, and the paths cleanly separate essential instructions from optional lore.",
+      "voice_fluency": "Joan's voice carries appropriate grief and class markers. Henry's dialogue is solid, though his abandoned journal log lacks his characteristic shrug.",
+      "period_bible_fit": "A perfect fit for the world's tone. The stakes are domestic, death is treated with grounded realism, and directions use landmarks.",
+      "fun_and_engagement": "The emotional hook is deeply compelling. Resolving the missing keepsake payoff will elevate this to a 5/5, rewarding players who explore and pay attention."
+    },
+    "executive_summary": "The quest 'Forget Me Not' provides a beautifully authentic, grounded slice-of-life that perfectly matches KCD2's tone of domestic struggles and mourning. The premise, dialogue, and historical grounding are excellent. However, a major structural omission holds it back: the player can optionally find the carved wooden songbird keepsake, but there is no dialogue branch or journal entry for returning it, completely missing the intended emotional climax. Once the keepsake hand-in is added and a few minor text polishing updates are made, this will be a gold-standard quest.",
+    "player_experience": "Players encounter a grieving widow who gives a touching, mundane task grounded in a real human want. Searching the meadow for flowers is straightforward, but the discovery of the hidden wooden songbird rewards thorough exploration with a poignant narrative detail. Currently, returning to the widow falls flat because she does not react to the songbird. Fixing this will create a memorable, bittersweet conclusion.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Plays well for the marigolds, but lacks the necessary dialogue branch and emotional payoff for handing in the optional songbird keepsake."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Clean, logical branch that works perfectly without the extra exposition."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Works structurally, though the journal log is a little dry and could use a classic Henry shrug."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "69e323aa6e55",
+        "field": "npc_quest_text.log_abandoned",
+        "line_ref": "P3.12",
+        "current_text": "",
+        "problem": "The abandoned journal log is functional but lacks Henry's signature wry shrug or closing thought.",
+        "proposed_fix": "I told Joan I wouldn't be fetching any flowers after all. She'll have to manage on her own. What can you do.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "69e323aa6e55",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu).",
+        "proposed_fix": "Oh, Humphrey... <sniffles> What am I to do without you?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "69e323aa6e55",
+        "field": "npc_quest_lines.thanks_keepsake",
+        "line_ref": "P1.12",
+        "current_text": "",
+        "problem": "The player can find an optional 'carved wooden songbird' keepsake, but there is no dialogue branch for handing it over or Joan reacting to it, depriving the quest of its emotional payoff.",
+        "proposed_fix": "",
+        "human_options": [
+          "Create a `has_keepsake` dialogue branch where Henry hands over the bird and Joan reacts emotionally to her husband's whittling.",
+          "Add a `log_completed_keepsake` journal state to record that Henry returned the special memento.",
+          "Pace the resulting dialogue across two nodes if she needs a beat to react, as suggested by the writer's brief."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest gracefully preserves the emotional core of the source story. Changing the 'wooden heart' to a 'carved wooden songbird' is an excellent, sympathetic adaptation that uses an authentic in-game physical prop without losing the narrative beat.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The themes of faithful widowhood, grave visitation, and tender remembrance align perfectly with late 14th-century Bohemian custom and the cited primary sources (e.g., Johannes von Tepl's Der Ackermann aus Böhmen and the Sedlec consistory records)."
+  },
+  "source_dossier": {
+    "story_id": "widow-s-view",
+    "story_title": "Forget Me Not",
+    "source_file": "stories.md",
+    "source_story_text": "An old lady can no longer make it to the meadow where she used to be courted by the man whom she eventually married. He died a year ago, and she wants some marigolds from the meadow to place on his grave. Behavior-wise, she will be crying on a bench in the village most afternoons, but she'll revert to a normal routine if you help her.\n\nThe quest marker is actually on an old wooden heart that is in the grass to be found. If you pick it up and return it with the flowers, the widow will be very affected, because it's one of the small gifts her husband would wittle for her every summer.",
+    "companion_story_text": "",
+    "requirements": [
+      "An older woman with no husband in the circle.",
+      "An area that's been identified to have Marigolds growing (or can have some seeded).",
+      "A bench for crying."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "The whittled wooden keepsake in the wild meadow grass is a carved wooden songbird (Humphrey teased Joan she sang as sweet as a nightingale) rather than a wooden heart, using an authentic in-game physical prop while keeping the exact emotional beat."
+    ],
+    "landing_page_file": "forget-me-not.html",
+    "citations": [
+      {
+        "citation_id": "ackermann-aus-boehmen-1401",
+        "relation": "primary_historical_work",
+        "short_title": "Johannes von Tepl (Jan ze Žatce), Der Ackermann aus Böhmen (c. 1401)",
+        "bibliographic_citation": "Johannes von Tepl, Der Ackermann aus Böhmen / Oráč z Čech (composed in Bohemia c. 1401 following his wife Margaretha's death in 1400).",
+        "date_and_place": "c. 1401 · Žatec & Prague, Kingdom of Bohemia",
+        "summary": "Bohemia's most celebrated work of personal spousal grief written almost to the year of KCD2's 1403 setting, testifying to the tender domestic remembrance of a late spouse in turn-of-the-century Bohemia.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Der_Ackermann_aus_B%C3%B6hmen",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-8773",
+        "relation": "period_archival_parallel",
+        "short_title": "Štítný on the estates (chess book) (#8773)",
+        "bibliographic_citation": "Šimek, František, Knížky o hře šachové a jiné (Tomáš ze Štítného) (1956), p. 76 [Record #8773].",
+        "date_and_place": "c. 1376–1400 · Bohemia / Moravia",
+        "summary": "Tomáš Štítný's Old Czech treatise (*Knížky o hře šachové a jiné*, c. 1376–1400) on the devotion and spiritual estate of faithful widows in late-14th-century Bohemia. (Archival summary: A widow does not sin if she remarries properly, but if she remains single without explicitly resolving to do so for God's sake, she will not receive the heavenly reward given to those who intentionally dedicate their widowhood to God.)",
+        "original_excerpt": "Avšak jakož i panna, takéž vdova, vdá-liť se pořádně, tiemť neshřeší; a téžť řku m(u)žóm jako ženám. Ale umře -li, ač i vdovú jsúc, neumysl(ivši) všie věci pro Buoh ostati vdovú, nebudeť mieti odplaty z svého vdovstvie s těmi vdo- so vami, ješto jsú beze lsti se Bohu v svém vdovství zalíbily.",
+        "english_translation": "However, just as a virgin, so also a widow, if she marries properly, by this she does not sin; and the same I say to men as to women. But if she dies, even being a widow, not having resolved above all things to remain a widow for God, she will not have the reward from her widowhood with those widows who have without guile pleased God in their widowhood.",
+        "url": "https://www.rbmonline.cz/portal/book/808?lpage=76",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/808/76.jpg"
+      },
+      {
+        "citation_id": "hap-1565",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1565)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 32 [Record #1565].",
+        "date_and_place": "1392 · Sedlec (Sedlecz)",
+        "summary": "1392 Sedlec & Kutná Hora consistory record establishing annual anniversary vigils and remembrance rites (*anniversarium*) for departed spouses and kin. (Archival summary: In exchange for the donation, the priest of Sedlec must perform annual vigils and masses for the dead, specifically for the donors' parents and for Jesco Chomerda and Dorothea.)",
+        "original_excerpt": "quod prefatus d. plebanus et sui successores racione donacionis prescripte quater per circulum anni temporibus per-petuis de vespere vigilias trium leccionum et in crastino unam missam pro defunctis cantare et quatuor missas in dicta ecclesia in Sedlecz legere pro animabus parentum dictorum donancium et signanter pro animabus Jesconis Chomerda et Dorothee sororis dicti Przibiconis ... tenebitur et tenebuntur",
+        "english_translation": "that the aforesaid lord pleban and his successors, by reason of the prescribed donation, four times through the circle of the year in perpetual times in the evening shall be bound to sing vigils of three lessons and on the morrow one mass for the dead and read four masses in the said church in Sedlecz for the souls of the parents of the said donors and signally for the souls of Jesco Chomerda and Dorothea, sister of the said Przibico",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=32",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/50.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look troubled. Is something bothering you?",
+          "ui_prompt": "You look troubled. Is something bothering you?",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "It's my Humphrey. A year gone, and I want marigolds for his grave from the meadow past the chapel where we courted. My swollen legs won't carry me. Bring me a handful, and I'll offer you what help I can, whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why that specific meadow?",
+          "ui_prompt": "Why that specific meadow?",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "It's where Humphrey courted me before we wed. Bringing a piece of that place to his grave means more to me than you know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "Thank you, friend. My door is here by the chapel. Follow the path past it towards the trees, and you will find the meadow thick with them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Joan 5 marigolds, fresh from the meadow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan wants 5 marigolds to put on her husband's grave for the anniversary of his death, fresh from the wild meadow past the chapel where they courted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "This looks like the place. Marigolds, as far as you can see. No wonder they courted here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_self_arrived",
+          "provenance": "npc_quest_lines.arrived",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 5x marigolds (plus optional carved wooden songbird)",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan",
+          "text": "Have you been to the meadow for my Humphrey's marigolds yet? It breaks my heart to see his resting place looking so terribly bare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "Ah, you brought them. God bless you, friend. I'll set them by his cross. You have my word: whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Joan the marigolds for Humphrey's grave. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look troubled. Is something bothering you?",
+          "ui_prompt": "You look troubled. Is something bothering you?",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "It's my Humphrey. A year gone, and I want marigolds for his grave from the meadow past the chapel where we courted. My swollen legs won't carry me. Bring me a handful, and I'll offer you what help I can, whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "Thank you, friend. My door is here by the chapel. Follow the path past it towards the trees, and you will find the meadow thick with them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Joan 5 marigolds, fresh from the meadow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan wants 5 marigolds to put on her husband's grave for the anniversary of his death, fresh from the wild meadow past the chapel where they courted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "This looks like the place. Marigolds, as far as you can see. No wonder they courted here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_self_arrived",
+          "provenance": "npc_quest_lines.arrived",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 5x marigolds",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan",
+          "text": "Have you been to the meadow for my Humphrey's marigolds yet? It breaks my heart to see his resting place looking so terribly bare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "Ah, you brought them. God bless you, friend. I'll set them by his cross. You have my word: whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Joan the marigolds for Humphrey's grave. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look troubled. Is something bothering you?",
+          "ui_prompt": "You look troubled. Is something bothering you?",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "It's my Humphrey. A year gone, and I want marigolds for his grave from the meadow past the chapel where we courted. My swollen legs won't carry me. Bring me a handful, and I'll offer you what help I can, whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why that specific meadow?",
+          "ui_prompt": "Why that specific meadow?",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "It's where Humphrey courted me before we wed. Bringing a piece of that place to his grave means more to me than you know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "Thank you, friend. My door is here by the chapel. Follow the path past it towards the trees, and you will find the meadow thick with them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Joan 5 marigolds, fresh from the meadow.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan wants 5 marigolds to put on her husband's grave for the anniversary of his death, fresh from the wild meadow past the chapel where they courted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan",
+          "text": "Have you been to the meadow for my Humphrey's marigolds yet? It breaks my heart to see his resting place looking so terribly bare.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Joan",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_69e323aa6e55_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Joan I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_69e323aa6e55_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

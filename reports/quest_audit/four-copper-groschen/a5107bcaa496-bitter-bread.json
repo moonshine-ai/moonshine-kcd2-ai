@@ -1,0 +1,1895 @@
+{
+  "quest_id": "a5107bcaa496",
+  "name": "Bitter Bread",
+  "kind": "retrieve",
+  "story_id": "four-copper-groschen",
+  "story_title": "Bitter Bread",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_17",
+  "giver_name": "Heinz Seiler",
+  "target_soul": "kkut_additive_man_317",
+  "target_name": "Jan the Hare",
+  "report_md": "four-copper-groschen/a5107bcaa496-bitter-bread.md",
+  "scorecard": {
+    "quest_id": "a5107bcaa496",
+    "overall_score": 40.5,
+    "raw_score": 60.2,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 14.3,
+    "voice_period_subscore": 18.1,
+    "engagement_subscore": 6.3,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 3,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 2
+    },
+    "axis_rationales": {
+      "narrative_sense": "The stakes are confusing: why would the guild take Heinz's ovens over an empty green leather purse? If the purse contains his savings, why does Jan give it up for a mere 10 groschen on the `pay` branch? The core conflict is muddy.",
+      "epistemic_hygiene": "Jan drops the name 'Kvyetoslav' without introducing him, and the journal slightly jumps the gun by claiming Heinz called Jan a 'coiner' before Henry actually hears that specific insult from Jan.",
+      "voice_fluency": "The dialogue is functional but marred by a missing walk-up greeting, a generic opener, and awkward mechanical repetition on the `broker` return path.",
+      "period_bible_fit": "Good referencing of the Kuttenberg minting context, the gallows for false coin, and the guild masters, though it misses the deeper historical tension present in the source story.",
+      "fun_and_engagement": "The quest strips out the moral dilemma and the counterfeit coin mechanics, turning a compelling story about Kuttenberg's illicit economy into a basic fetch quest."
+    },
+    "executive_summary": "The quest 'Bitter Bread' suffers from a severe flattening of its source story. The original narrative presented a compelling economic and moral dilemma about counterfeit coin, bribes, and reporting to the mint. The implemented quest reduces this to a generic `retrieve` of a snatched purse over a street insult, completely ignoring the author's `Feasibility` design notes. Furthermore, the stakes surrounding the purse are confusing, and the `pay` branch makes little economic sense.",
+    "player_experience": "The player encounters a panicked baker, but Henry's generic opener undercuts the urgency. The confrontation with Jan the Hare feels like a petty playground dispute rather than a matter of life and death (the gallows for counterfeiting). The `broker` path is functional but suffers from repetitive dialogue looping, and the `pay` option feels economically disjointed. Ultimately, the quest feels like a missed opportunity to explore Kuttenberg's minting politics.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Generic opener and empty greet_offer detract from the hook."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Minor epistemic jump in the log_started journal."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak of the unintroduced character 'Kvyetoslav'."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Functions correctly."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "BROKEN",
+        "note": "Economic mismatch: paying 10 groschen for a purse that supposedly holds Heinz's livelihood makes no sense."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Awkward conversational loop where open and refuse repeat verbatim."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Functions correctly."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.persuade_no",
+        "line_ref": "npc_quest_lines.persuade_no",
+        "current_text": "",
+        "problem": "In `persuade_no`, Jan says 'coins Kvyetoslav gave me', but Kvyetoslav has never been mentioned to Henry.",
+        "proposed_fix": "No. He insulted me in the street over coins the foreman gave me in plain sight. I have my pride.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "npc_quest_lines.brokered",
+        "current_text": "",
+        "problem": "When Henry returns to Jan after getting Heinz's apology, the dialogue engine forces Henry to repeat `open` and Jan to repeat `refuse` verbatim. `brokered` needs to acknowledge this flow.",
+        "proposed_fix": "Hold your horses. I spoke to Heinz, and he admits you didn't strike the coin yourself.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "",
+        "problem": "The journal claims Heinz called Jan a coiner, but Heinz only says he threw the coin back. Henry doesn't definitively learn about the 'coiner' insult until he speaks to Jan.",
+        "proposed_fix": "Heinz Seiler threw false copper coin back at Jan the Hare, and Jan snatched the baker's purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` is empty, leaving Heinz standing silently before the prompt.",
+        "proposed_fix": "Christ almighty, I'm ruined! You there, lad, you look like you can handle yourself!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of reacting to Heinz's panic.",
+        "proposed_fix": "You look like you've seen a ghost. What's happened?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "source_fidelity",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.kind",
+        "line_ref": "Core Quest Design",
+        "current_text": "",
+        "problem": "The quest abandons the source story's counterfeit dilemma (who eats the loss, the coiner's bribe, reporting to the mint). Instead, it is a generic retrieve of a snatched purse over an insult. The stakes are also confusing: why would the guild take Heinz's ovens over a purse?",
+        "proposed_fix": "",
+        "human_options": [
+          "Rework the quest to match the Feasibility note: Henry delivers the 4 bad groschen to Jan, and either retrieves 4 good ones, takes a bribe from the coiner's man, or reports it.",
+          "If keeping the purse dispute, clarify the stakes: Jan snatched the purse containing Heinz's entire week's earnings, not just an empty purse, and Jan is holding it hostage until Heinz apologizes."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "a5107bcaa496",
+        "field": "npc_quest_lines.pay_groschen",
+        "line_ref": "npc_quest_lines.pay",
+        "current_text": "",
+        "problem": "On the `pay` branch, Henry pays Jan 10 groschen to get the purse back. If the purse contains Heinz's money (which is why the guild would take his ovens), Jan giving up a purse full of silver for 10 groschen makes no sense. If the purse is empty, Henry paying 10 groschen for it is absurd.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the `pay` branch to Henry paying Jan the 40 groschen Jan feels he is owed (since Heinz rejected his payment).",
+          "Remove the `pay` branch entirely, relying solely on `persuade`, `threaten`, and `broker`."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "UNSYMPATHETIC",
+    "source_sympathy_note": "The quest completely abandons the source story's core dilemma about who eats the loss of the counterfeit coin, the coiner's bribe, and reporting to the mint. It flattens the narrative into a generic retrieve quest over a snatched purse and a petty insult, ignoring the author's intended adaptation in the Feasibility notes.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The dialogue accurately reflects the severe penalties (the rope/gallows) for striking false coin in Kuttenberg, and the tension between miners and tradesmen is plausible."
+  },
+  "source_dossier": {
+    "story_id": "four-copper-groschen",
+    "story_title": "Bitter Bread",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Kuttenberg baker finally got paid a debt of forty groschen by a miner, and four of the coins bit soft: copper with a wash of silver. In the town where the King's groschen are struck that is a rope, and the baker wants no part of it, but he wants his four silver ones. He gives Henry the four coppers and sends him to the miner. The miner swears he had them in change from a coiner's man at the Hole in the Wall, and can name him. The coiner's man, if Henry goes on, denies everything, then offers twenty good groschen for the four bad ones and Henry's silence. Henry can take the miner's four honest groschen (he has them; he was hoping nobody would bite), take the coiner's twenty, or carry the coppers to the mint-master's men (spoken of, never met) and watch his standing in the Hole in the Wall fall.",
+    "companion_story_text": "",
+    "requirements": [
+      "A baker or other tradesman in Kuttenberg and a miner who owed him.",
+      "A man connected to the Italian Court or its quarter who drinks in the Hole in the Wall."
+    ],
+    "drawn_from": "a debtor who \"paid the whole, but four groschen were of copper\" (#2964); Blasius of Brod confessing to counterfeiting groschen for a year and a half (#3517); everyone suspecting the coiners of debasement when the groschen weakened under Wenceslaus (`inspiration.md`, Guilds).",
+    "feasibility_note": "a `deliver` of a custom \"copper groschen\" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom \"copper groschen\" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-2964",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#2964)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 252 [Record #2964].",
+        "date_and_place": "1379 · Bohemia / Moravia",
+        "summary": "A debtor pays off his debt, but four of the groschen he hands over turn out to be copper.",
+        "original_excerpt": "(Anno LXXIX. die ultima m. Junii solvit totum, sed quatuor gr. cuprei fuerunt.)",
+        "english_translation": "(In the year 79, on the last day of the month of June he paid the whole, but four groschen were of copper.)",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=252",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/268.jpg"
+      },
+      {
+        "citation_id": "hap-3517",
+        "relation": "direct_archival_record",
+        "short_title": "Corrector of the clergy 1407–10 (#3517)",
+        "bibliographic_citation": "Adámek, Jan, Archiv český XLIII. Acta correctoris cleri civitatis et diocesis Pragensis annis 1407-1410 comparata (2018), p. 180 [Record #3517].",
+        "date_and_place": "1408 · Německý Brod / Uherský Brod (Broda Theotincali / Ungaricali)",
+        "summary": "Blasius de Broda Theotunicali confessed to counterfeiting groschen coins, stating he began six years ago but only worked at it for about a year and a half or less.",
+        "original_excerpt": "quem' interrogavit eundem, a quot annis incepit laborare monetam grossorum. Respondit, quod a sex annis, sed solum per medium alterum annum vel minus eandem laboravit.",
+        "english_translation": "whom he interrogated the same, from how many years he began to work the money of groschen. He responded, that from six years, but only for a middle other year or less he worked the same.",
+        "url": "https://www.rbmonline.cz/portal/book/1323?lpage=180",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1323/220.jpg"
+      },
+      {
+        "citation_id": "kutna-hora-corporations-mint",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining, Minting & Parish Institutions in the Long 14th Century",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora & Sedlec Abbey",
+        "summary": "Documents the historical tensions around Wenceslaus IV's weakening Prague groschen, Italian Court coiners, Czech hewers vs. German foremen, and Sedlec Abbey's parish/burial monopoly.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can't buy bread if you keep it.",
+          "ui_prompt": "You can't buy bread if you keep it.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Aye, you're right. I'm too tired to fight over this anymore. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Jan out of the purse and took it back to Heinz. He told me what he knew about the masters.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can't buy bread if you keep it.",
+          "ui_prompt": "You can't buy bread if you keep it.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Aye, you're right. I'm too tired to fight over this anymore. Take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Jan out of the purse and took it back to Heinz. He told me what he knew about the masters.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can't buy bread if you keep it.",
+          "ui_prompt": "You can't buy bread if you keep it.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "No. He insulted me in the street over coins Kvyetoslav gave me in plain sight. I have my pride.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand it over before I thrash you.",
+          "ui_prompt": "Hand it over before I thrash you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "I've swung a pick for fifteen years, lad. You don't scare me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I had to threaten Jan a little to get the purse, but he handed it over. I brought it back to Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand it over before I thrash you.",
+          "ui_prompt": "Hand it over before I thrash you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Alright, alright! Don't hit me. Take the blasted thing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I had to threaten Jan a little to get the purse, but he handed it over. I brought it back to Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll pay you some silver for the trouble.",
+          "ui_prompt": "I'll pay you some silver for the trouble.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Honest silver? Fine, take the purse. It's nothing but trouble anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I paid Jan to let the purse go and brought it to Heinz. The miner was stubborn, but he took the silver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go tell Heinz to take his words back.",
+          "ui_prompt": "I'll go tell Heinz to take his words back.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "You do that. Then we'll talk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan says he won't give it back until you admit he didn't strike the false coin himself.",
+          "ui_prompt": "Jan says he won't give it back until you admit he didn't strike the false coin himself.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Sakra! Fine. Tell him I know he's too stupid to strike his own coin. Just get the purse back!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the baker's purse.",
+          "ui_prompt": "I've come for the baker's purse.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz admits you didn't strike the coin yourself.",
+          "ui_prompt": "Heinz admits you didn't strike the coin yourself.",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Finally. A bit of sense. Here's the purse, take it to him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_a5107bcaa496_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Jan the Hare. I should take it back to Heinz Seiler.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan that Heinz admitted he wasn't a coiner, and he handed the purse over. I brought it back to Heinz.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How could you tell it was false coin?",
+          "ui_prompt": "How could you tell it was false coin?",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the purse back from Jan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Seiler",
+          "text": "Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Seiler",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_a5107bcaa496_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Heinz Seiler I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a5107bcaa496_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

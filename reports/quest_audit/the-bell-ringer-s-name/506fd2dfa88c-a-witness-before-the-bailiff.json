@@ -1,0 +1,1421 @@
+{
+  "quest_id": "506fd2dfa88c",
+  "name": "A Witness Before the Bailiff",
+  "kind": "ask",
+  "story_id": "the-bell-ringer-s-name",
+  "story_title": "In the Stocks",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_135",
+  "giver_name": "Father Adam",
+  "target_soul": "kkut_additive_man_52",
+  "target_name": "Benesh",
+  "report_md": "the-bell-ringer-s-name/506fd2dfa88c-a-witness-before-the-bailiff.md",
+  "scorecard": {
+    "quest_id": "506fd2dfa88c",
+    "overall_score": 90.0,
+    "raw_score": 94.5,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "Causality from the predecessor quest is flawless. Benesh's demand for Henry to stand as his bodyguard makes perfect sense given his fear of the watch.",
+      "epistemic_hygiene": "Zero epistemic leaks. Henry correctly carries over knowledge of Paul's drinking with the watch from the predecessor scene.",
+      "voice_fluency": "Stellar dialogue all around. Benesh's grudging 'One time. I'll say it once...' and Father Adam's guilt are perfectly voiced.",
+      "period_bible_fit": "Deeply embedded in the period reality of parish life, offertory coins, and the real social power of a sacristan versus a stonemason.",
+      "fun_and_engagement": "High emotional stakes, multiple satisfying failure/rogue states (like lying to the priest), and an intense setup for the chain's finale."
+    },
+    "executive_summary": "A superb, highly authentic continuation of the 'In the Stocks' chain. The dialogue is tense, grounded, and flawlessly captures the paranoia of a wrongly convicted man and the shame of a priest who made an unjust accusation. The scene perfectly sets up the climax of the chain. Minor polish is needed for journal lengths and a generic opener, plus a missing `pay` branch.",
+    "player_experience": "The player feels the weight of the parish politics and Benesh's genuine fear of retaliation. The option to lie and pocket the coin, or stay out of it entirely, gives great moral latitude. The promise of a morning rendezvous at the church builds excellent anticipation for the next part of the chain.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Excellent flow and characterization."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Works perfectly; relies on knowledge validly gained in the previous quest."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "A perfectly wry and plausible rogue resolution."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "A great 'not my problem' exit."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Father Adam's response to Benesh's death is brilliant."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Functionally sound."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "506fd2dfa88c",
+        "field": "npc_quest_text.log_completed",
+        "line_ref": "npc_quest_text.log_completed",
+        "current_text": "",
+        "problem": "The completed log implies Henry's involvement is entirely over, which contradicts both Benesh's explicit demand ('with the priest on one side of me and you on the other') and Father Adam's instruction ('First light... the three of us'). The journal needs to reflect the planned rendezvous.",
+        "proposed_fix": "Benesh agreed to stand witness, as long as I stand with him. I told Father Adam and got my coin. Now I just need to meet them at first light.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "506fd2dfa88c",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener ('Is there anything I can help you with?') ignores the specific hook about the bailiff and the chest.",
+        "proposed_fix": "You need a witness?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "506fd2dfa88c",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+        "problem": "Journal entry is long (64 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is 64 words, well over the 13-33 word micro-quest target, and contains slightly redundant phrasing.",
+        "proposed_fix": "Father Adam wants me to bring Benesh to the bailiff tomorrow to testify against Paul Schmidt. Benesh is terrified of Paul's friends, and has no reason to love the priest either.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "506fd2dfa88c",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "mechanics vs dialogue",
+        "current_text": "",
+        "problem": "Mechanics define `pay_groschen=10`, and Benesh's metadata notes he is in deep debt from pawning his friend's gear, but no `pay` dialogue branch is available for Henry to bribe him to testify.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `pay` branch where Henry offers 10 groschen to help with Benesh's debts in exchange for his testimony.",
+          "Remove `pay_groschen=10` from the quest mechanics if persuasion is intended to be the only path."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Brilliantly adapts the 1379 Visitation record into a living parish drama, expanding the bare fact of the bell-ringer's imprisonment into a tense standoff involving the bailiff and the watch.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Perfectly accurate to the civic and ecclesiastical justice system of 1403, where a sacristan's social standing with the watch outweighs a disgraced bell-ringer without the priest's backing."
+  },
+  "source_dossier": {
+    "story_id": "the-bell-ringer-s-name",
+    "story_title": "In the Stocks",
+    "source_file": "generated-stories.md",
+    "source_story_text": "The silver cup and cross went from a Kuttenberg church at Easter, and the bell-ringer was put in the stocks a day for it and let go for want of proof; nobody has spoken to him since and the priest has stopped paying him. He knows who did it, he says: the sacristan, who has kept the church's keys and the offertory box for eleven years and worn a new coat every winter. He wants his name back more than his wages. The sacristan, a smooth man, denies it and points out that a bell-ringer would say that. The cup and cross are in the sacristan's chest at home. Henry can steal them and hand them to the priest as found (the bell-ringer is cleared and the sacristan knows who did it), hand them to the priest with the sacristan's name (the sacristan hangs, probably), or take them to the sacristan and name a price for his silence.",
+    "companion_story_text": "",
+    "requirements": [
+      "A church in Kuttenberg with a named priest, a sacristan or verger, and a bell-ringer or other low servant in its circle."
+    ],
+    "drawn_from": "the bell-ringer blamed and imprisoned for stolen church ornaments while the sacristan Duchco collected the bell-ringer's income for years without accounting for it (#233); a former parson who alienated a pearl amice and a monstrance and came to the archdeacon's house to deny it (#346).",
+    "feasibility_note": "a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself.",
+    "intentional_adaptations": [
+      "Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.",
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself."
+    ],
+    "landing_page_file": "in-the-stocks.html",
+    "citations": [
+      {
+        "citation_id": "hap-233",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#233)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 54 [Record #233].",
+        "date_and_place": "1379 · Praha (ecclesia sancti Egidii)",
+        "summary": "Procopius Wasserman reports that after church ornaments were stolen, the bell-ringer was blamed and imprisoned, while the sacristan Duchco collected the bell-ringer's income for years without accounting for it.",
+        "original_excerpt": "Item dicit, quod clenodia et que- dam ornamentabb) quamplura, que non enumerat, erant a dicta ecclesia per furtum ablata, videlicet monstrancie, homiralia, calices et alia, de quibus anima campanatoris inculpabatur et incarceratus fuitcc), pro quibus domi- nus Duchco sacristanus pluribus annis fructus dicte campanarie percepit et de eisdem nondum reddidit racionem.",
+        "english_translation": "Also he says, that jewels and very many certain ornaments, which he does not enumerate, were taken from the said church by theft, namely monstrances, corporals, chalices and others, for which the soul of the bell-ringer was blamed and he was imprisoned, for which the lord Duchco the sacristan for many years collected the fruits of the said bell-ringer's office and has not yet returned an account of them.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=54",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/56.jpg"
+      },
+      {
+        "citation_id": "hap-346",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#346)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 98 [Record #346].",
+        "date_and_place": "1380 · Praha (Ecclesia sancti Benedicti)",
+        "summary": "The parson Michael deposes that his predecessor, brother Nicolaus, alienated two amices from the church, one often pledged for 5 shock and one with pearls. Another deponent, Peregrinus, heard the same about one amice, and says Nicolaus also took or lost a monstrance.",
+        "original_excerpt": "erat unum humerale, quod sepius obligabatur in V sexagenis, aliena- tum est ab ecclesia per precessorem suum fratrem Nicolaum, nunc plebanum et commendatorem in Broda Teotonicali, qui eciam unum aliud humerale alienavit de margaritis, prout retulit sibi frater Lucas",
+        "english_translation": "there was an amice, which was often pledged for 5 shock, alienated from the church by his predecessor brother Nicolaus, now parson and commendator in German Brod, who also alienated another amice with pearls, as brother Lucas reported to him",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=98",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/100.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't the bailiff take your word?",
+          "ui_prompt": "Why won't the bailiff take your word?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Because Paul Schmidt is sacristan and drinks with half the watch, and because I am the priest who put the wrong man in the stocks. My word is worth less in this town than it was at Easter. Benesh saw where the cup came from; the bailiff will hear him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "ui_prompt": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Does he. He wanted me in the stocks last Easter and got that too. Paul Schmidt swore he'd see me hang, and he drinks with the watch. I'm not standing up in front of anybody.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "ui_prompt": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "... One time. I'll say it once, before the bailiff, with the priest on one side of me and you on the other. You. Not just him. That's my price, and then I want my bells back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh agreed to stand witness against Paul Schmidt before the bailiff, on condition that I walk there beside him. Tomorrow, once it's light, I'm to go with him and Father Adam from the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done.",
+          "ui_prompt": "It's done.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "He will? God be praised, and God forgive me for what I did to him. Here, the coin I promised, and my blessing with it. Paul Schmidt will answer for it before the week is out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh agreed to stand witness, and I told Father Adam so. The priest will have his bells rung by an honest man again, and Paul Schmidt will answer before the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "ui_prompt": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Does he. He wanted me in the stocks last Easter and got that too. Paul Schmidt swore he'd see me hang, and he drinks with the watch. I'm not standing up in front of anybody.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "ui_prompt": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "... One time. I'll say it once, before the bailiff, with the priest on one side of me and you on the other. You. Not just him. That's my price, and then I want my bells back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh agreed to stand witness against Paul Schmidt before the bailiff, on condition that I walk there beside him. Tomorrow, once it's light, I'm to go with him and Father Adam from the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done.",
+          "ui_prompt": "It's done.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "He will? God be praised, and God forgive me for what I did to him. Here, the coin I promised, and my blessing with it. Paul Schmidt will answer for it before the week is out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh agreed to stand witness, and I told Father Adam so. The priest will have his bells rung by an honest man again, and Paul Schmidt will answer before the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't the bailiff take your word?",
+          "ui_prompt": "Why won't the bailiff take your word?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Because Paul Schmidt is sacristan and drinks with half the watch, and because I am the priest who put the wrong man in the stocks. My word is worth less in this town than it was at Easter. Benesh saw where the cup came from; the bailiff will hear him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He'll do it.",
+          "ui_prompt": "He'll do it.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "God be thanked. Here, the coin from the offertory, as I said. I'll send to the bailiff tonight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Adam that Benesh would stand witness, though Benesh never agreed to anything. The priest paid me and sent for the bailiff. That will go badly for somebody.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't the bailiff take your word?",
+          "ui_prompt": "Why won't the bailiff take your word?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Because Paul Schmidt is sacristan and drinks with half the watch, and because I am the priest who put the wrong man in the stocks. My word is worth less in this town than it was at Easter. Benesh saw where the cup came from; the bailiff will hear him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "ui_prompt": "Father Adam wants you to stand before the bailiff and say where the cup was found.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "Does he. He wanted me in the stocks last Easter and got that too. Paul Schmidt swore he'd see me hang, and he drinks with the watch. I'm not standing up in front of anybody.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "ui_prompt": "Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh",
+          "text": "... One time. I'll say it once, before the bailiff, with the priest on one side of me and you on the other. You. Not just him. That's my price, and then I want my bells back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_506fd2dfa88c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh agreed to stand witness against Paul Schmidt before the bailiff, on condition that I walk there beside him. Tomorrow, once it's light, I'm to go with him and Father Adam from the church.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I spoke to him. What he decides is his business, not mine.",
+          "ui_prompt": "I spoke to him. What he decides is his business, not mine.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Then you've done nothing, and I owe you nothing. Go.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Adam what Benesh decides is Benesh's business. The priest kept his groschen and his opinion of me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Benesh dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh is dead. Nobody is left to say where the cup was found.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Benesh is dead.",
+          "ui_prompt": "Benesh is dead.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Dead? Then God has judged us both, and Paul walks free. Go.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh is dead, and I told Father Adam so. Paul Schmidt walks free.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't the bailiff take your word?",
+          "ui_prompt": "Why won't the bailiff take your word?",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Because Paul Schmidt is sacristan and drinks with half the watch, and because I am the priest who put the wrong man in the stocks. My word is worth less in this town than it was at Easter. Benesh saw where the cup came from; the bailiff will hear him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Persuade Benesh to stand witness against Paul Schmidt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Adam",
+          "text": "Have you spoken to Benesh? Will he stand before the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Adam",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_506fd2dfa88c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I've let it go. Benesh won't stand before the bailiff and I'll not drag him there, and I'll not go after Paul Schmidt either. The sacristan keeps his keys and his friends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_506fd2dfa88c_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

@@ -1,0 +1,1129 @@
+{
+  "quest_id": "7f2cec070864",
+  "name": "Reap What You Sow",
+  "kind": "travel",
+  "story_id": "two-strips-of-barley",
+  "story_title": "Reap What You Sow",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "klor_man_21",
+  "giver_name": "Walter",
+  "target_soul": "klor_man_19",
+  "target_name": "Paul",
+  "report_md": "two-strips-of-barley/7f2cec070864-reap-what-you-sow.md",
+  "scorecard": {
+    "quest_id": "7f2cec070864",
+    "overall_score": 49.0,
+    "raw_score": 66.5,
+    "mechanical_subscore": 22.8,
+    "sense_epistemic_subscore": 14.3,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 3,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "The premise is solid, but the quest's mechanical dependencies (time-restricted field observation) clash fatally with the NPC routines. The script demands an action that the world's ground truth does not support.",
+      "epistemic_hygiene": "Mostly clean, but the canonical_minimal_expo path forces an epistemic bleed right at the start: Henry's journal knows he is looking for 'barley' even if the player skips the optional question where Walter mentions it.",
+      "voice_fluency": "Journals are concise, dry, and wryly observant ('having clearly planted much more than his fair share'). Minor deductions for the use of the overly legalistic word 'leasehold' in Henry's internal logs, and the generic placeholder walk-ups.",
+      "period_bible_fit": "High marks for the core usury and land stakes. Major deduction because directions lack the required time-of-day landmarking (e.g., 'in the morning').",
+      "fun_and_engagement": "The stakes are mundane but real. The inability to actually speak to the target makes it a passive experience, though the option to lie to Walter and walk away with the reward maintains good player agency."
+    },
+    "executive_summary": "Reap What You Sow is a grounded, slice-of-life peasant dispute drawn directly from primary historical records of usurious barley-sowing arrangements. The engine adaptation to condense the 'hear both sides' structure into a silent observation errand is a well-considered sympathetic concession to world limits. However, the scene mechanically breaks in execution: the feasibility notes require Henry to observe Paul during his 'hoeing window,' but Paul's daily routine contains no field work, and Walter's directions fail to tell the player what time of day to go. Additionally, the minimal exposition path suffers from a minor epistemic bleed.",
+    "player_experience": "The player is drawn into a believable, petty neighborly grudge with real economic stakes. The setup and dialogue feel highly authentic to the period. However, without knowing *when* to check the field, players will be forced to guess or camp at the marker. If they do find Paul, they are rewarded with a lore-friendly rumor about the local economy rather than generic coin, which is a nice immersive touch. Unfortunately, the underlying schedule error makes the actual stakeout impossible without human intervention.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "BROKEN",
+        "note": "Fails mechanically because Paul's daily routine ('milling', 'cooking', 'eating') entirely lacks the field/hoeing behavior required for the travel observation script to fire. Path also lacks the time-of-day clue in dialogue."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "BROKEN",
+        "note": "Same mechanical failure as canonical_full, plus an epistemic bleed where Henry's journal knows about 'barley' despite Walter never mentioning it on this branch."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "Does not require traveling to the broken target schedule, making it fully playable."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "BROKEN",
+        "note": "Requires completing the unmeetable observation condition on Paul."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Resolves properly without engaging the broken mechanics."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06 / P2.04 / P3.06",
+        "current_text": "",
+        "problem": "The Feasibility note dictates the quest relies on 'Calendar.GetWorldHourOfDay' during the target's hoeing window. However, Walter's directions fail to tell the player *when* to go check the field.",
+        "proposed_fix": "Good lad. He's out in the meadow every morning. From my door, just walk past the well and keep going a short way down the slope.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P2.02 / P2.06",
+        "current_text": "",
+        "problem": "On the minimal exposition path, Walter never mentions barley (only 'rotted seed' and 'stealing my land'), but Henry's journal magically logs that he is looking for 'sown with barley'.",
+        "proposed_fix": "By Christ's wounds, Paul is stealing my land! I won't face him in the meadow just to watch him hoe my rotted seed into his barley strips. Go see how much he's planted. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_text.log_giver_dead",
+        "line_ref": "DESC / DEAD.01",
+        "current_text": "",
+        "problem": "The term 'leasehold' sounds slightly formal/legalistic for Henry's journal. A peasant would just say 'land' or 'field'.",
+        "proposed_fix": "Walter died, which means I won't be finding out which foreman pays on the day. I suppose his land is the Lord's problem now.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "P1.08 / P2.06 / P3.08",
+        "current_text": "",
+        "problem": "Use of 'leasehold' in Henry's initial journal log; recommend swapping to 'field'.",
+        "proposed_fix": "Walter the farmer wants me to see how much of his field Paul has sown with barley, since he refuses to go himself.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Empty walk-up string leaves the NPC staring silently before the interaction menu opens.",
+        "proposed_fix": "Over here, lad! You look like a man with eyes in his head.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic default opener fails to acknowledge Walter's frustrated demeanor.",
+        "proposed_fix": "You seem angry about something.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "M03",
+        "current_text": "I'll help you.",
+        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic default accept instead of contextually agreeing to 'travel/look'.",
+        "proposed_fix": "I'll go and take a look for you.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "7f2cec070864",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "Cast & Daily Routines",
+        "current_text": "",
+        "problem": "The Feasibility note relies on Paul being in his 'hoeing window' for the objective script to fire. However, Paul's routine ONLY lists sleeping, eating, cooking, loitering, and milling. He has no field or hoeing schedule, making the travel/look condition unmeetable.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a morning field/hoeing behavior to Paul's daily schedule array (e.g., 07:00-11:00 field@location).",
+          "Change the quest script to trigger merely on proximity to Paul wherever he is, removing the time restriction."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The original source story allows Henry to speak with the neighbor (Paul) and hear his side or deliver the priest's threat. The quest omits this entirely in favor of a silent 'travel/look' mechanic. Given the explicit Feasibility notes outlining this engine/world-limit adaptation, this is treated as a sympathetic editorial judgment to keep the quest scoped properly.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately represents late 14th/early 15th-century Bohemian debt practices (lending in exchange for sown land strips instead of pure monetary interest) and the subsequent parish accusations of usury, perfectly matching the provided 1379-1382 citation from the Prague archdeaconry."
+  },
+  "source_dossier": {
+    "story_id": "two-strips-of-barley",
+    "story_title": "Reap What You Sow",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Zhelejov farmer borrowed a kopa from his neighbour last winter and agreed, instead of interest, that the neighbour could sow two strips of his field with barley in spring and take the crop. Now he says the neighbour has sown four strips, not two, and is out there every morning hoeing them as if he owned the place. The neighbour says two strips was the loan and two more were for the sack of seed corn he threw in when the farmer's own had rotted. The priest, if asked, calls the whole thing usury and won't hear either of them. Henry is asked to go and look at the field in the morning, when the neighbour is working it, and say how many strips are barley. He can report what he sees, report what the farmer wants to hear, or tell the neighbour the priest's word and watch him think about it.",
+    "companion_story_text": "",
+    "requirements": [
+      "Two farmers in the same settlement whose routines include field work, at least one hoeing a real field in the morning.",
+      "Optional: a priest in the same village."
+    ],
+    "drawn_from": "Marziko of Saky, who lent money \"on the condition that they allow him to sow two or three measures of grain in their fields\" (#728); the priest of Krtely rebuked by the Prague official for calling exactly this usury (#1176); Benessius who had the disputed meadows mowed before arbitration finished (#4918).",
+    "feasibility_note": "the `travel`/look errand as emitted: the marker sits on the neighbour, the `look` completes only in his hoeing window (`Calendar.GetWorldHourOfDay` against `npc_routine`), and the return is tell / lie. The field is whichever one his routine puts him in, and the offer must name the real hours. The number of strips is dialogue, not something the player counts.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): the `travel`/look errand as emitted: the marker sits on the neighbour, the `look` completes only in his hoeing window (`Calendar.GetWorldHourOfDay` against `npc_routine`), and the return is tell / lie. The field is whichever one his routine puts him in, and the offer must name the real hours. The number of strips is dialogue, not something the player counts."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-728",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#728)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 230 [Record #728].",
+        "date_and_place": "late 14th–early 15th c. · Pchery (Pcher)",
+        "summary": "The parish priest testifies that Marziko of Saky lends money to people on the condition that they allow him to sow two or three measures of grain in their fields as a form of usury. The vicar also reports him for usury.",
+        "original_excerpt": "Dominus Johannes, plebanus ibidem in XX° anno, interrogatus dicit,\nquod predictus mutuat pecunias hominibus, ut darent sibi in agris suis se-\nminare duos vel tres strichones alicuius grani nomine usurarum.",
+        "english_translation": "Sir Johannes, priest there in the 20th year, questioned says, that the aforesaid lends money to men, so that they give to him in their fields to sow two or three strichs of some grain in the name of usury.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=230",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/232.jpg"
+      },
+      {
+        "citation_id": "hap-1176",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#1176)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 327 [Record #1176].",
+        "date_and_place": "late 14th–early 15th c. · Krtely (Krtna)",
+        "summary": "The priest Peter reports that locals lend money on the condition that the debtor sows a measure of barley for them as interest. When he cited some parishioners to the Prague official for this illicit contract, the official rebuked the priest for harassing people and declared it was not usury.",
+        "original_excerpt": "aliqui sunt in plebe sua,\nqui mutuant unam sexagenam grossorum tali sub condicione, ut debitor\nseminaret mutuatim unum strichonem ordei nomine usurarum; et dicit,\nquod citaverat aliquos ex dictis laicis propter tales contractus illicitos\ncoram officiali Pragensi, qui habuit deponentem cor[rligere propter tales\nfatigas hominum et dixit, quod ista non essent usure.",
+        "english_translation": "there are some in his parish who lend one sexagena of groschen under such a condition that the debtor sows a mutually agreed measure (strych) of barley in the name of usury; and he says that he had cited some of the said laymen on account of such illicit contracts before the official in Prague, who had the deponent corrected for such harassing of men and said that those things were not usury.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=327",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/329.jpg"
+      },
+      {
+        "citation_id": "hap-4918",
+        "relation": "direct_archival_record",
+        "short_title": "Moravian summonses 1374–1411 (#4918)",
+        "bibliographic_citation": "Brandl, Vincencz, Libri citationum et sententiarum, seu, Knihy půhonné a nálezové. Tomus I (1872), p. 92 [Record #4918].",
+        "date_and_place": "1398 · Chudobín, Měrotín (Chudobin, Mezicz)",
+        "summary": "Before arbitration finished, Benessius de Chudobin had the disputed meadows mowed, so the commissioner Wilhelmus arrested Vlricus's man, his cart, horses, and scythe.",
+        "original_excerpt": "Benessius de Chudobin non expectando arbitra- cionem proborum, ad quos deuenerant ex vtraque parte, gramina in eisdem pratis, pro quibus materia inter eos convertitur, procurauit falcastrari et ibi Wilhelmus verus commissarius hominem Vlrici arestauit, currum cum duobus equis et falcastrum",
+        "english_translation": "Benessius de Chudobin not waiting for the arbitration of good men, to whom they had come from both sides, procured to mow the grasses in the same meadows, about which the matter between them is turned, and there Wilhelmus the true commissioner arrested the man of Vlricus, the cart with two horses and the scythe",
+        "url": "https://www.rbmonline.cz/portal/book/803?lpage=92",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/803/101.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is he planting your field in the first place?",
+          "ui_prompt": "Why is he planting your field in the first place?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "I needed coin for my hearth tax, so I let him sow two strips. Now Father Maresh calls it usury and has barred us both from confession.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "See how much barley Paul planted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Paul (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went to the field and saw Paul hoeing away with a smug look, having clearly planted much more than his fair share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Walter",
+          "text": "Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's out there hoeing the whole field, looking mighty pleased with himself.",
+          "ui_prompt": "He's out there hoeing the whole field, looking mighty pleased with himself.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Bloody hell, I knew it! The greedy bastard. Well, as promised: the cooper pays on the day, but avoid the smith.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Walter that Paul planted nearly the whole field, and he told me which tradesman pays on the day as promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "See how much barley Paul planted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Paul (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went to the field and saw Paul hoeing away with a smug look, having clearly planted much more than his fair share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Walter",
+          "text": "Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's out there hoeing the whole field, looking mighty pleased with himself.",
+          "ui_prompt": "He's out there hoeing the whole field, looking mighty pleased with himself.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Bloody hell, I knew it! The greedy bastard. Well, as promised: the cooper pays on the day, but avoid the smith.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Walter that Paul planted nearly the whole field, and he told me which tradesman pays on the day as promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is he planting your field in the first place?",
+          "ui_prompt": "Why is he planting your field in the first place?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "I needed coin for my hearth tax, so I let him sow two strips. Now Father Maresh calls it usury and has barred us both from confession.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "See how much barley Paul planted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Walter",
+          "text": "Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He only sowed a small patch. The rest of the field is bare.",
+          "ui_prompt": "He only sowed a small patch. The rest of the field is bare.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Thank the Lord! I thought he was robbing me blind. You've eased my mind, lad. The cooper pays on the day, but avoid the master smith.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I lied and told Walter that Paul only planted a small patch. It calmed him down enough to tell me where to find work.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is he planting your field in the first place?",
+          "ui_prompt": "Why is he planting your field in the first place?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "I needed coin for my hearth tax, so I let him sow two strips. Now Father Maresh calls it usury and has barred us both from confession.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "See how much barley Paul planted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Paul (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went to the field and saw Paul hoeing away with a smug look, having clearly planted much more than his fair share.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Walter",
+          "text": "Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I saw him, but what he's doing is his own business.",
+          "ui_prompt": "I saw him, but what he's doing is his own business.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Nothing? Then you get nothing from me, lad. Sakra, you're completely useless.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I decided not to tell Walter what Paul was doing, so I didn't learn which foreman pays on the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is he planting your field in the first place?",
+          "ui_prompt": "Why is he planting your field in the first place?",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "I needed coin for my hearth tax, so I let him sow two strips. Now Father Maresh calls it usury and has barred us both from confession.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "See how much barley Paul planted.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Walter",
+          "text": "Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_7f2cec070864_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Walter I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f2cec070864_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

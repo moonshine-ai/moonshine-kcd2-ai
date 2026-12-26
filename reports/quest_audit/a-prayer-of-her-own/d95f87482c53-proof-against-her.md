@@ -1,0 +1,231 @@
+# Proof Against Her (`d95f87482c53`) — Score: **75.5 / 100** (`BLOCKED`)
+
+[← Back to Master Audit Leaderboard](../INDEX.md)
+
+- **Story**: *Words Must Not Fail* (`a-prayer-of-her-own`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `4` (`17/40` scripted sequences covered)
+- **Follows**: `b2cc2651365c` (on `cursed`)
+
+## 1. Executive Summary & Scorecard
+
+**Summary:** The quest 'Proof Against Her' wraps the story of the blasphemous written prayer into an excellent stealth-tailing framework, perfectly leveraging the historical visitation records of priests visiting concubines in town. The voice work is stellar ('bleed a priest in his shirt' is a highlight), and the branching resolution between blackmail and denunciation feels earned. The only significant flaws are a mechanical blocker (the giver spends the entire day in private trespassing zones) and a minor epistemic leak in the blackmail journal where Henry magically knows the unintroduced housekeeper's name.
+
+**Player Experience:** Players are drawn into a high-stakes, low-level domestic drama. Tailing the priest through Kuttenberg at night to catch him in a compromising position is a classic KCD trope, and the payoff—extorting him for the prayer, a free mass, and his purse—feels incredibly satisfying. The offscreen hospitality reward (bread at the back door) is a beautiful touch that grounds the world.
+
+| Subscore Component | Score | Max |
+|---|---:|---:|
+| Mechanical, Graph & Parity Health | **17.5** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.7** | 20.0 |
+| **Overall Quality Score** | **75.5** | **100.0** |
+
+### Subjective LLM Rubric Breakdown (`1–5`)
+
+| Dimension | Score | Rationale |
+|---|---:|---|
+| **Narrative Sense & Causality** | **5 / 5** | The plot causality is airtight. The priest's refusal to hand over the evidence forces the tailing sequence, and the blackmail/denounce options resolve the conflict cleanly. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally excellent, with the minimal-exposition path flowing naturally. However, Henry's journal magically records Matilda's name and street despite him never learning them during the tailing sequence. |
+| **Voice & Journal Fluency** | **5 / 5** | Father Ernest's dialogue is superb ('You would bleed a priest in his shirt'), and Christine's quiet, desperate determination is captured perfectly. Henry's blackmail demands are appropriately blunt. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless execution of KCD2's offscreen limits. The reward is pure narrative/hospitality (bread at the back door), and the stakes revolve entirely around parish reputation and archidiaconal visitations. |
+| **Fun, Stakes & Agency** | **5 / 5** | Tailing a hypocritical priest at night to steal back a cursed prayer is incredibly engaging. The player is given satisfying agency in how to punish him. |
+
+### Source-Story Sympathy & Primary Historical Grounding
+
+| Cross-Check | Verdict | Assessment |
+|---|---|---|
+| **Source Story Adaptation** (`generated-stories.md`: *Words Must Not Fail*) | **`SYMPATHETIC`** | Splitting the original 'Words Must Not Fail' into a two-part arc allows the confiscation of the prayer to breathe as a genuine threat. The pivot to catching the priest in a hypocritical sin perfectly mirrors the stakes of the consistory acts without requiring complex courtroom mechanics. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Masterful integration of the 1379-82 Archdeacon Pavel visitation protocol (Record #817), where a bell-ringer testified his priest never slept in the parsonage but visited his concubine in town. The threat of the archdeacon's visitation is used with perfect period accuracy. |
+
+**Documented Scope / Pacing Adaptations:**
+- Expanded into a two-part arc ('Words Must Not Fail' -> 'Proof Against Her'): Part I lets Henry shape three passages of Christine's prayer for her brother lost at Nicopolis; when written faithfully, Father Ernest confiscates it as 'blasphemy', unlocking Part II's dusk tailing to catch Ernest in housekeeper Matilda's bed.
+- Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom document created on accept in one of two versions, the choice made in dialogue before it exists; the priest's reception is in his card. Henry's literacy does the work, which the bible says is unusual and true of him. No shrine or church interaction is needed.
+
+**Primary Historical Sources & Citations** *(Live on `kcd2.moonshine.ai/quests/words-must-not-fail.html`)*:
+- **Consistory acts 1373–1379 (#3060)** (*Direct Bohemian Archival Record*, 1378 · Bohemia / Moravia): When asked if she composed her own prayers, Kaczka confesses she made one up and promises to give a written copy of it to the vicars.
+  - *Citation:* Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 311 [Record #3060]. — [Primary Edition](https://www.rbmonline.cz/portal/book/1102?lpage=311) · [Page Scan](https://www.rbmonline.cz/portal/book_by_id/1102/327.jpg)
+  - *Primary Excerpt (trans.):* "Interrogated whether she had made any prayers from her own head, she answered that she made one prayer, a copy of which she promised to transmit to the lord vicars."
+- **Consistory acts 1392–1393 and 1396–1398 (#1684)** (*Direct Bohemian Archival Record*, 1393 · Kutná Hora (Montibus Chuttnis)): A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.
+  - *Citation:* Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684]. — [Primary Edition](https://www.rbmonline.cz/portal/book/461?lpage=109) · [Page Scan](https://www.rbmonline.cz/portal/book_by_id/461/127.jpg)
+  - *Primary Excerpt (trans.):* "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor..."
+- **Battle of Nicopolis (25 September 1396) — Froissart & Johann Schiltberger** (*Primary Period Work / Event*, 25 September 1396 · Nicopolis on the Danube): King Sigismund's crusading army — including Bohemian and Hungarian contingents — was routed by Sultan Bayezid I at Nicopolis seven years before KCD2's 1403 setting, leaving Bohemian families mourning brothers and sons whose fate was never recorded.
+  - *Citation:* Jean Froissart, Chronicles, Book IV (c. 1400); Johann Schiltberger, Reisebuch / Bondage and Travels (eyewitness crusader captured at Nicopolis in 1396 under King Sigismund), Hakluyt Society (1879). — [Primary Edition](https://en.wikipedia.org/wiki/Battle_of_Nicopolis)
+- **Visitation 1379–82 (#817)** (*14th-c. Bohemian Archival Parallel*, late 14th–early 15th c. · Střížkov (Strziezkow)): Archdeacon Pavel of Janovice's visitation protocol (1379–82): a parish bell-ringer testifies that his priest never lets his concubine sleep in the parsonage bed, slipping out instead to visit her in town — the exact real-world pattern behind Part II (*Proof Against Her*). (Archival summary: Wenceslaus the bell-ringer says his priest's concubine, Kunka, was at the parish house yesterday where she bathed and drank before leaving. She often comes to mass on feast days and stays with the priest for lunch, though she has never stayed the night in Wenceslaus's presence, and the priest visits her in Střížkov.)
+  - *Citation:* Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 252 [Record #817]. — [Primary Edition](https://www.rbmonline.cz/portal/book/1211?lpage=252) · [Page Scan](https://www.rbmonline.cz/portal/book_by_id/1211/254.jpg)
+  - *Primary Excerpt (trans.):* "Also he says, that his priest had a concubine Kunka by name, of whom he says, as the vicar, the previous witness above, and says, that yesterday she was in the parish house and was bathing there in the parish house and drinking she left, and he says, that s..."
+
+<details>
+<summary>Ready-to-Use Landing Page Citation HTML (<code>kcd2.moonshine.ai</code>)</summary>
+
+```html
+  <section class="quest-section" id="historical-sources">
+    <div class="wrap">
+      <h2>Historical sources &amp; period inspiration</h2>
+      <p class="lede">Every story in Talk to Anyone is rooted in surviving fourteenth- and early fifteenth-century Bohemian court books, visitation protocols, theological disputes, or period literature.</p>
+      <div class="source-list">
+        <article class="source-card">
+          <div class="source-card-top">
+            <h3>Consistory acts 1373–1379 (#3060)</h3>
+            <span class="quest-badge">Bohemian Archival Record</span>
+          </div>
+          <p class="source-meta">1378 · Bohemia / Moravia</p>
+          <p>When asked if she composed her own prayers, Kaczka confesses she made one up and promises to give a written copy of it to the vicars.</p>
+          <blockquote class="source-quote">&ldquo;Interrogated whether she had made any prayers from her own head, she answered that she made one prayer, a copy of which she promised to transmit to the lord vicars.&rdquo;</blockquote>
+          <div class="source-cite-foot">
+            <span class="source-bib">Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 311 [Record #3060].</span>
+            <span class="source-links"><a href="https://www.rbmonline.cz/portal/book/1102?lpage=311" rel="noopener" target="_blank">Read primary edition &rarr;</a> &middot; <a href="https://www.rbmonline.cz/portal/book_by_id/1102/327.jpg" rel="noopener" target="_blank">View page scan &rarr;</a></span>
+          </div>
+        </article>
+        <article class="source-card">
+          <div class="source-card-top">
+            <h3>Consistory acts 1392–1393 and 1396–1398 (#1684)</h3>
+            <span class="quest-badge">Bohemian Archival Record</span>
+          </div>
+          <p class="source-meta">1393 · Kutná Hora (Montibus Chuttnis)</p>
+          <p>A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.</p>
+          <blockquote class="source-quote">&ldquo;promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty...&rdquo;</blockquote>
+          <div class="source-cite-foot">
+            <span class="source-bib">Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].</span>
+            <span class="source-links"><a href="https://www.rbmonline.cz/portal/book/461?lpage=109" rel="noopener" target="_blank">Read primary edition &rarr;</a> &middot; <a href="https://www.rbmonline.cz/portal/book_by_id/461/127.jpg" rel="noopener" target="_blank">View page scan &rarr;</a></span>
+          </div>
+        </article>
+        <article class="source-card">
+          <div class="source-card-top">
+            <h3>Battle of Nicopolis (25 September 1396) — Froissart &amp; Johann Schiltberger</h3>
+            <span class="quest-badge">Primary Period Source</span>
+          </div>
+          <p class="source-meta">25 September 1396 · Nicopolis on the Danube</p>
+          <p>King Sigismund&#x27;s crusading army — including Bohemian and Hungarian contingents — was routed by Sultan Bayezid I at Nicopolis seven years before KCD2&#x27;s 1403 setting, leaving Bohemian families mourning brothers and sons whose fate was never recorded.</p>
+          <div class="source-cite-foot">
+            <span class="source-bib">Jean Froissart, Chronicles, Book IV (c. 1400); Johann Schiltberger, Reisebuch / Bondage and Travels (eyewitness crusader captured at Nicopolis in 1396 under King Sigismund), Hakluyt Society (1879).</span>
+            <span class="source-links"><a href="https://en.wikipedia.org/wiki/Battle_of_Nicopolis" rel="noopener" target="_blank">Read primary edition &rarr;</a></span>
+          </div>
+        </article>
+        <article class="source-card">
+          <div class="source-card-top">
+            <h3>Visitation 1379–82 (#817)</h3>
+            <span class="quest-badge">14th-c. Bohemian Parallel</span>
+          </div>
+          <p class="source-meta">late 14th–early 15th c. · Střížkov (Strziezkow)</p>
+          <p>Archdeacon Pavel of Janovice&#x27;s visitation protocol (1379–82): a parish bell-ringer testifies that his priest never lets his concubine sleep in the parsonage bed, slipping out instead to visit her in town — the exact real-world pattern behind Part II (*Proof Against Her*). (Archival summary: Wenceslaus the bell-ringer says his priest&#x27;s concubine, Kunka, was at the parish house yesterday where she bathed and drank before leaving. She often comes to mass on feast days and stays with the priest for lunch, though she has never stayed the night in Wenceslaus&#x27;s presence, and the priest visits her in Střížkov.)</p>
+          <blockquote class="source-quote">&ldquo;Also he says, that his priest had a concubine Kunka by name, of whom he says, as the vicar, the previous witness above, and says, that yesterday she was in the parish house and was bathing there in the parish house and drinking she left, and he says, that she often comes to ma...&rdquo;</blockquote>
+          <div class="source-cite-foot">
+            <span class="source-bib">Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 252 [Record #817].</span>
+            <span class="source-links"><a href="https://www.rbmonline.cz/portal/book/1211?lpage=252" rel="noopener" target="_blank">Read primary edition &rarr;</a> &middot; <a href="https://www.rbmonline.cz/portal/book_by_id/1211/254.jpg" rel="noopener" target="_blank">View page scan &rarr;</a></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+```
+</details>
+
+## 2. Actionable Issues
+
+### A. Requires Human Input (`2` issues)
+
+- **[BLOCKER] L01** (engagement) at `npc_quest_lines.daily_routine` (M01): Christine spends her entire daytime schedule (08:00-20:00) cooking and housekeeping inside Shop3, which is flagged as a private trespass zone. The player will incur a crime trying to speak to her to start or hand in the quest.
+  - **Option 1:** Add a 2-hour public market shopping trip to her daily schedule.
+  - **Option 2:** Move her 'housekeeping' node to sweeping the public stoop or courtyard outside the private zone.
+  - **Option 3:** Change the shop's daytime access flags so the front room where she works is public.
+- **[MINOR] M01** (reward_world) at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_223 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker.
+  - **Option 1:** Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.
+  - **Option 2:** Add an outdoor `hail` bark + `welcome=1` household trespass exemption.
+
+### B. Auto-Fixable by Model Pass (`5` issues)
+
+- **[MAJOR] L02** (epistemic) at `npc_quest_lines.log_completed_exposed_paid` (P1.30): Henry's journal magically knows the housekeeper's name is Matilda and the street is Radnicni, despite him only tailing the priest to an unknown house in the dark and never speaking to the sleeping woman.
+  - *Proposed Rewrite:* "I found Father Ernest in a woman's bed in town and made him pay for my silence: Christine's prayer, a free mass for Matthew, and a heavy purse. Nothing goes before the archdeacon."
+- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.greet_offer` (M02): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is empty, meaning Christine stares silently before the dialogue menu opens.
+  - *Proposed Rewrite:* "Please, you must help me. It's about that prayer you wrote."
+- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.log_completed_denounced` (M03): Journal entry is long (53 words; `bible.md` §3.2 micro-quest target is 13–33 words). — The journal entry is 53 words long, exceeding the 13-33 word target for micro-quests.
+  - *Current:* "I told Christine the priest still has her prayer, and that I have made sure the town knows where he spends his nights. Nobody will take Father Ernest's word to the archdeacon now, so the paper is no danger to her, but she never got it back and I took nothing for it."
+  - *Proposed Rewrite:* "I told Christine the priest still has her prayer, but the whole town now knows where he spends his nights. Nobody will believe him, so the paper is no danger."
+- **[POLISH] M04** (voice_fluency) at `npc_quest_lines.log_completed_exposed`: Journal entry is long (63 words; `bible.md` §3.2 micro-quest target is 13–33 words).
+  - *Current:* "I found Father Ernest where no priest should be at night, in the housekeeper Matilda's bed at the merchant's house on Radnicni, and told him so to his face. He gave Christine's prayer back to buy my silence, and promised a proper mass for her brother Matthew on Sunday, at no charge. I took the paper to her. Nothing goes before the archdeacon."
+  - *Proposed Rewrite:* "Tighten to 1–3 crisp sentences in Henry's diary voice."
+- **[POLISH] M05** (audio_loc) at `moonshine_names_q_d95f87482c53_holder_expose` (UI_Prompt): Dialogue choice prompt is very long (200 chars; concise literal prompts read cleaner in Skald menus). — The dialogue choice prompt for blackmailing the priest is 200 characters long, which will clutter the UI and violates the literal/concise prompt rule.
+  - *Current:* "I know where you sleep, Father. My price is this. The prayer back, and a mass for Christine's brother Matthew, said properly and with respect, and not a groschen asked for it. Or the archdeacon hears."
+  - *Proposed Rewrite:* "The prayer, a free mass, and your purse."
+
+## 3. Conversation Tree & Walked Paths
+
+```mermaid
+flowchart LR
+    Start(["Walk up to Christine"]) --> Offer["Offer (retrieve)"]
+    Offer -. "optional more Q&A" .-> Offer
+    Offer -- "decline" --> Declined(["Not Accepted"])
+    Offer -- "accept" --> Active["Quest Active"]
+    Active --> Rebuff["Father Ernest Refuses"]
+    Rebuff --> NightFollow["Night Follow & Bedside"] --> TurnIn["Return to Giver"]
+    TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
+    Active -- "abandon" --> EndAbandon(["Canceled (Abandoned)"])
+```
+
+| Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
+|---|---|---|---|---|---|
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in the final journal entry where Henry knows Matilda's name. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same epistemic leak in the final journal. |
+| `bedside_denounce` | Denounce Holder Instead of Blackmailing (`denounce`) | `denounced` | — | **PASS** | Clean resolution. The journal correctly avoids naming the woman. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment. |
+
+## 4. In-Game Quest Testing & Walkthrough Guide
+
+### Cast, Coordinates & Dev-Mode Teleport Commands
+
+| Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
+|---|---|---|---|---|---|
+| **giver** | Christine | `kkut_woman_223` | Kuttenberg | `(3218.0, 805.0, 0.0)` | `#player:SetWorldPos({x=3218.0, y=805.0, z=0.0})` |
+| **target** | Father Ernest | `kkut_additive_man_138` | Kuttenberg | `(3102.4, 961.1, 63.3)` | `#player:SetWorldPos({x=3102.4, y=961.1, z=63.3})` |
+| **witness** | Matilda | `kkut_woman_218` | Kuttenberg | — | — |
+
+### Canonical Successful Walkthrough (`canonical_full`)
+
+1. **Pick Choice:** `"Has Father Ernest done anything with that paper?"` → **Henry:** *"Has Father Ernest done anything with that paper?"*
+2. **Christine:** *"He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?"*
+3. **Pick Choice:** `"Why would he give it up to me?"` → **Henry:** *"Why would he give it up to me?"*
+4. **Christine:** *"He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him."*
+5. **Pick Choice:** `"What if I can't get it back?"` → **Henry:** *"What if I can't get it back?"*
+6. **Christine:** *"Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please."*
+7. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+8. **Christine:** *"He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it."*
+9. **Pick Choice:** `"Show me the way back to the church, then. I'll wait for him there till dark."` → **Henry:** *"Show me the way back to the church, then. I'll wait for him there till dark."*
+10. **Christine:** *"I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do."*
+11. **HUD Objective:** `Get Christine's written prayer back from Father Ernest`
+12. **Journal Entry:** *"Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights."*
+13. **Pick Choice:** `"I've come about Christine's prayer. The one I wrote for her. She wants it back."` → **Henry:** *"I've come about Christine's prayer. The one I wrote for her. She wants it back."*
+14. **Father Ernest:** *"Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want."*
+15. **Pick Choice:** `"She's a grieving woman, not a heretic. Give it back and let it end there."` → **Henry:** *"She's a grieving woman, not a heretic. Give it back and let it end there."*
+16. **Father Ernest:** *"Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day."*
+17. **Pick Choice:** `"Never mind. I'll leave it."` → **Henry:** *"Never mind. I'll leave it."*
+18. **Father Ernest:** *"Do. And tell her to look to her soul."*
+19. **Journal Entry:** *"Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made."*
+20. **Henry Self-Talk (`SayAside`):** *"There he goes, off home. I had better keep my distance and stay out of his sight."*
+21. **Henry Self-Talk (`SayAside`):** *"That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to."*
+22. **Henry Self-Talk (`SayAside`):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
+23. **Opening Greeting (Henry):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
+24. **Opening Greeting (Father Ernest):** *"Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go."*
+25. **Pick Choice:** `"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."` → **Henry:** *"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."*
+26. **Father Ernest:** *"You would bleed a priest in his shirt. Very well. The paper is in my coat, there, and the purse under it. Take both and get out. The mass she shall have, on Sunday, and God judge between us."*
+27. **Opening Greeting (Christine):** *"Have you got it? Is it back? Tell me he hasn't sent it on already."*
+28. **Pick Choice:** `"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."` → **Henry:** *"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."*
+29. **Christine:** *"Give it here. God forgive me, I'll burn it tonight. And a mass for Matthew, from him, and not a groschen for it? I never thought to hear that. I'll be there Sunday in my good shawl. You've done more for me than anyone in this town. There's bread and a bowl in this kitchen for you whenever you come to the back door."*
+30. **Journal Entry:** *"I found Father Ernest in the housekeeper Matilda's bed on Radnicni and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a hundred and twenty groschen besides. I took the paper to her. Nothing goes before the archdeacon."*
+
+### Alternate Branch Playtest Matrix
+
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Has Father Ernest done anything with that paper?"` → `"I'll help you."` → `"Show me the way back to the church, then. I'll w…"` → `"I've come about Christine's prayer. The one I wr…"` → `"She's a grieving woman, not a heretic. Give it b…"` → `"Never mind. I'll leave it."` → `"The prayer, a proper mass for Matthew for nothin…"` → `"He'll say a proper mass for Matthew on Sunday, a…"`
+- **`bedside_denounce`** (Denounce Holder Instead of Blackmailing (`denounce`)): `"Has Father Ernest done anything with that paper?"` → `"Why would he give it up to me?"` → `"What if I can't get it back?"` → `"I'll help you."` → `"Show me the way back to the church, then. I'll w…"` → `"I've come about Christine's prayer. The one I wr…"` → `"She's a grieving woman, not a heretic. Give it b…"` → `"Never mind. I'll leave it."` → `"Keep the paper, Father. I am not here to bargain…"` → `"He still has it. I found him in a woman's bed an…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Has Father Ernest done anything with that paper?"` → `"Why would he give it up to me?"` → `"What if I can't get it back?"` → `"I'll help you."` → `"Show me the way back to the church, then. I'll w…"` → `"I can't help you with this after all."`
+
+### Automated E2E Quest Runner Commands (`wl2`)
+
+```sh
+# Compile & inspect deterministic JSON test plan locally:
+python3 tools/quest_test/plan_compiler.py --quest d95f87482c53
+# Run canonical simulated-input playthrough + OCR/ASR verification on wl2:
+scripts/run_quest_test.sh --host wl2 --quest d95f87482c53 --single-scene --record-video
+# Run all enumerated branches on wl2:
+scripts/run_quest_test.sh --host wl2 --quest d95f87482c53 --all-paths
+```
+

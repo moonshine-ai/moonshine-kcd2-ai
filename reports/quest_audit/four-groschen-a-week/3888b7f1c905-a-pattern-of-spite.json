@@ -1,0 +1,1911 @@
+{
+  "quest_id": "3888b7f1c905",
+  "name": "A Pattern of Spite",
+  "kind": "retrieve",
+  "story_id": "four-groschen-a-week",
+  "story_title": "A Pattern of Spite",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_384",
+  "giver_name": "Heinz Fair",
+  "target_soul": "kkut_man_351",
+  "target_name": "Thomas Cooper",
+  "report_md": "four-groschen-a-week/3888b7f1c905-a-pattern-of-spite.md",
+  "scorecard": {
+    "quest_id": "3888b7f1c905",
+    "overall_score": 39.9,
+    "raw_score": 57.9,
+    "mechanical_subscore": 9.5,
+    "sense_epistemic_subscore": 14.3,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "Severely impacted by a logic flaw where failing the threaten check still triggers the item-handed state, creating a broken plot sequence.",
+      "epistemic_hygiene": "No unearned knowledge, but poor conversational stitching on the broker path forces Henry and Thomas to repeat their initial dialogue verbatim.",
+      "voice_fluency": "NPC voices are appropriately wry and stubborn. Henry's terminal journal logs read like mid-quest updates, requiring polish.",
+      "period_bible_fit": "Excellent use of 1403 Bohemia's guild economics, pillory landmarks, and petty civic grudges without touching high politics.",
+      "fun_and_engagement": "The 'hear all sides' pillar is undercut because Thomas's excellent justification for withholding the wages (the ruined wood and drinking) is only visible if the player fails their persuasion check."
+    },
+    "executive_summary": "The quest successfully adapts a real 1461 Prague guild dispute into a believable Kuttenberg errand. However, a critical mechanical mismatch in the 'threaten' fallback path rewards the player for a failed intimidation check, acting as a blocker. Furthermore, the quest hides its best moral ambiguity (the master's counter-argument about the ruined saddle-tree) behind a persuasion failure state, and the dispute-broker path suffers from looping robotic dialogue.",
+    "player_experience": "Players will appreciate the grounded, petty nature of the guild rivalry. If they successfully persuade the target, the interaction is brief but functional. If they fail the persuasion and attempt to threaten, the target will angrily reject the threat—yet the game will bizarrely behave as if the threat succeeded, awkwardly handing over the items. Players attempting to mediate the dispute will also notice Henry and Thomas repeating their initial greetings verbatim before discussing the elder's apology.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Terminal log behaves like an update; moral ambiguity is hidden from successful players."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Works as intended."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "Thomas rejects the threat, but Henry magically receives the purse and the journal marks the retrieval as successful."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Works as intended."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "MINOR_ISSUES",
+        "note": "Henry paying the master to release the boy's wages is functional but the dialogue could clarify it's a separate bribe."
+      },
+      {
+        "path_id": "holder_broker",
+        "status": "MINOR_ISSUES",
+        "note": "Looping root dialogue before delivering the brokered message."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.log_completed_persuaded",
+        "line_ref": "Terminal Logs",
+        "current_text": "I managed to talk Thomas Cooper into handing over the purse and the wages for the journeyman. Now I just need to return them.",
+        "problem": "Terminal `log_completed_persuaded` journal log reads like a mid-quest `Updated` log (tells the player they still need to return/hand in after the quest already closed!). — The terminal log reads like a mid-quest 'Updated' log, telling the player they still need to return the purse after the quest has already concluded.",
+        "proposed_fix": "I managed to talk Thomas Cooper into handing over the purse and the wages for the journeyman, and returned them to Heinz Fair.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.log_completed_threatened",
+        "line_ref": "Terminal Logs",
+        "current_text": "I threatened to beat Thomas Cooper if he didn't hand over the purse and the coin. Now I need to take them back to the elder.",
+        "problem": "Terminal `log_completed_threatened` journal log reads like a mid-quest `Updated` log (tells the player they still need to return/hand in after the quest already closed!). — The terminal log reads like a mid-quest 'Updated' log, telling the player they still need to return the purse after the quest has already concluded.",
+        "proposed_fix": "I threatened to beat Thomas Cooper if he didn't hand over the purse and the coin, and brought them back to the elder.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "P5.11",
+        "current_text": "",
+        "problem": "Henry's bribe line 'give you some silver... if you let the purse and the coin go' is functionally fine, but could be clearer that he is paying a convenience bribe rather than settling the debt.",
+        "proposed_fix": "Take a few groschen for yourself, and let the purse and the boy's coin go. It's not worth the headache.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "Walk-up Event",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is empty, leaving the giver silent before opening the menu.",
+        "proposed_fix": "You look like a lad who knows how to handle stubborn fools. Are you looking for work?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "Opening Hook",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting to the giver's hook.",
+        "proposed_fix": "You look like you're out of patience with someone. What kind of work is it?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "P3.14 - P3.15",
+        "current_text": "",
+        "problem": "If the player fails the threaten check, Thomas tells Henry to 'Get out before I call the watch!' yet the quest immediately progresses to log_handed and Henry magically obtains the purse and coin. A failed intimidation check should not reward the item.",
+        "proposed_fix": "",
+        "human_options": [
+          "Branch the 'threaten_no' node to a genuine failure state (e.g., locking out the dialogue and forcing the player to steal or pay).",
+          "Rewrite 'threaten_no' dialogue to represent a grudging success where Thomas is cowed but angry, aligning with the mechanical item delivery."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "voice_fluency",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.brokered",
+        "line_ref": "P6.16 - P6.17",
+        "current_text": "",
+        "problem": "When returning to Thomas on the broker path, Henry and Thomas repeat their exact introductory open and refuse lines before Henry delivers the elder's apology, destroying conversational immersion.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a direct entry node for the brokered return so Henry can say 'I spoke to the elder...' without passing through the initial open loop.",
+          "If the engine requires passing through the root, swap the open line to conditional logic so Thomas says 'Back again? Did he admit it?' when the broker flag is active."
+        ]
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "engagement",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "3888b7f1c905",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "P1.11 - P1.12 vs P3.12",
+        "current_text": "",
+        "problem": "The entire moral tension of the source story—Thomas claiming the journeyman ruined a saddle-tree and drank his time away—is hidden behind the 'persuade_no' line. A player who successfully persuades Thomas never hears his side of the story.",
+        "proposed_fix": "",
+        "human_options": [
+          "Move Thomas's counter-argument about the ruined wood into his initial 'refuse' line so the player hears both sides before making a choice.",
+          "Add an optional 'more' question on Thomas's root dialogue allowing Henry to ask 'Why won't you pay him?' to hear the justification."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Condenses the extensive source story (where the master offered a fustian jacket instead of coin) into a streamlined 'retrieve' quest by having Henry collect the coin and a physical purse. The core dynamic of the embarrassed elder and the spiteful, counter-accusing master remains intact.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Appropriately uses terms like 'half a threescore' (kopa), 'pattern purse', 'saddle-tree', and accurate guild wage limits."
+  },
+  "source_dossier": {
+    "story_id": "four-groschen-a-week",
+    "story_title": "A Pattern of Spite",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A journeyman saddler in Kuttenberg worked sixteen weeks for a master who has paid him nothing, and when he complained to the guild the master would not come to the meeting, so the case went to the master's lords and came back at half: half a threescore for four months, where any master pays four groschen a week. The guild's elder is embarrassed and wants the rest paid quietly before it becomes a habit. He sends Henry to the master with the sum written down. The master, who limps and knows what the journeymen call him, says the boy ruined a saddle-tree and drank two weeks of the sixteen, and that the elder is only stirring because the master once took a job under the elder's price. He offers a fustian jacket and shoes instead of coin, which is what an apprentice gets, not a journeyman. Henry can get the money by persuasion or threat, make up the difference himself and let the master think he has won, take the jacket and explain it to the journeyman, or tell the elder the master has a case.",
+    "companion_story_text": "",
+    "requirements": [
+      "A saddler, tailor or other craft workshop in Kuttenberg with a master and an apprentice or journeyman; a second master of the same craft to be the elder."
+    ],
+    "drawn_from": "the journeyman Urban suing lame Nicholas for sixteen weeks' wages, the master refusing to face the guild so that the case went to his lords and Urban got half a kopa instead of four groschen a week (#5575); a master shut down by the guild for paying an apprentice extra against the rules (#5559); Master Ssycha owing his boy a white fustian jacket, shoes and drink-money for a year's service (#5567); the rule against undercutting a fellow's agreed job (`plan.md` tier 3, book 669).",
+    "feasibility_note": "a `retrieve` of money from the master through the holder menu, with the elder as giver and the journeyman as a third soul who reacts to which ending Henry brings. The jacket branch hands a hood- or tunic-class item to the journeyman instead of coin. Guild meetings happen offscreen.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of money from the master through the holder menu, with the elder as giver and the journeyman as a third soul who reacts to which ending Henry brings. The jacket branch hands a hood- or tunic-class item to the journeyman instead of coin. Guild meetings happen offscreen."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-5575",
+        "relation": "direct_archival_record",
+        "short_title": "Prague painters' guild book (#5575)",
+        "bibliographic_citation": "Patera, Adolf; Tadra, Ferdinand, Das Buch der Prager Malerzeche (Kniha bratrstva malířského v Praze) 1348-1527 ; vollständiger Text nebst einem kritischen Commentar (1878), p. 80 [Record #5575].",
+        "date_and_place": "1461 · Bohemia / Moravia",
+        "summary": "A journeyman named Urban sued his master, Lame Nicholas, for unpaid wages after working for him for sixteen weeks. Because Nicholas refused to face the guild and the case went to his lords, Urban lost half of what he was owed, receiving only half a kopa of groschen instead of the standard four groschen a week.",
+        "original_excerpt": "Urbanovi tovařiši svému, kterýž u něho XVI nedělí dělal, učinil, že Urban, chtě mzdě své na Mikulášovi, jinak na něm nemohl žádnú měrú mieti, než musil sě před pány jeho s ním súditi a před námi o to nechtěl v cechu státi. A tak skrze ten súd musil Urban své mzdy polovici škodovati, neb nic viec jemu nenie přisúzeno než puol kopy grošuov za XVI nedělí, ješto sú jemu jiní na týden dávali po IIII grošiech.",
+        "english_translation": "to Urban his journeyman, who worked for him for 16 weeks, he did [it] such that Urban, wanting his wages from Nicholas, could not have them in any way other than he had to sue him before his lords, and he did not want to stand before us about it in the guild. And so through that court Urban had to lose half his wages, for nothing more was judged to him than half a kopa of groschen for 16 weeks, whereas others were giving him 4 groschen a week.",
+        "url": "https://www.rbmonline.cz/portal/book/669?lpage=80",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/669/81.jpg"
+      },
+      {
+        "citation_id": "hap-5559",
+        "relation": "direct_archival_record",
+        "short_title": "Prague painters' guild book (#5559)",
+        "bibliographic_citation": "Patera, Adolf; Tadra, Ferdinand, Das Buch der Prager Malerzeche (Kniha bratrstva malířského v Praze) 1348-1527 ; vollständiger Text nebst einem kritischen Commentar (1878), p. 73 [Record #5559].",
+        "date_and_place": "1452 · Staré Město pražské",
+        "summary": "Brožek, a painter and burgher, confesses to hiring an apprentice and paying him extra, against the rules of the masters, for which he was previously punished and had promised to stop but ignored his promise. As a result, the masters shut down his trade.",
+        "original_excerpt": "Já Brožek maléř, měštěnín Starého města pražského, ne z při-\nnucenie ale dobrovolně vyznávám tiemto zápisem před každým ži-\nvým člověkem, jakož mistři moji viny mně byli položili hodné, pro\nněž sú mi byli i řemeslo složili. A to sú tyto viny: Prvnie, že\njsem robence neboli svého učedlníka sjednal k učení, a k tomu že\nsem jemu měl připlacovati a to k hanbě všech mistruov a k potupě\ni k záhubě všeho řemesla, a pro tu příčinu byl sem prvé tresktán\na slíbil sem toho sě uchovati i nedbal sem.",
+        "english_translation": "I Brožek the painter, burgher of the Old Town of Prague, not of compulsion but voluntarily confess by this record before every living man, that my masters laid worthy faults on me, for which they had also closed my trade. And these are the faults: First, that I hired a youth or my apprentice to learn, and moreover that I was to pay him extra, and that to the shame of all masters and to the disgrace and ruin of all the trade, and for that cause I was punished earlier and promised to keep from it and I did not heed it.",
+        "url": "https://www.rbmonline.cz/portal/book/669?lpage=73",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/669/74.jpg"
+      },
+      {
+        "citation_id": "hap-5567",
+        "relation": "direct_archival_record",
+        "short_title": "Prague painters' guild book (#5567)",
+        "bibliographic_citation": "Patera, Adolf; Tadra, Ferdinand, Das Buch der Prager Malerzeche (Kniha bratrstva malířského v Praze) 1348-1527 ; vollständiger Text nebst einem kritischen Commentar (1878), p. 72 [Record #5567].",
+        "date_and_place": "1445 · Bohemia / Moravia",
+        "summary": "Master Ssycha agrees to provide Johannes, son of master Sczepanko, with a white fustian jacket, shoes, and drink-money in exchange for one year of service and training in the painter's art.",
+        "original_excerpt": "magister Ssycha praedicto Johanni filio Sczepankonis tenetur emere iopulam de barchano albo, et per annum integrum calciamenta et etiam bibales, qui ad eum spectant, omnino ei tribuere. Et supra dictus Johannes tenetur ei servire per unum annum integrum",
+        "english_translation": "master Ssycha is bound to buy for the aforesaid Johannes son of Sczepanko a jacket of white fustian, and for a whole year to entirely provide the footwear and also drink-money which pertain to him. And the above mentioned Johannes is bound to serve him for one whole year",
+        "url": "https://www.rbmonline.cz/portal/book/669?lpage=72",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/669/73.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "ui_prompt": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "Fine, take the blasted purse and the coin. I have better things to do than argue with the elder's lackeys.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Thomas Cooper into handing over the purse and the wages for the journeyman. Now I just need to return them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "ui_prompt": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "Fine, take the blasted purse and the coin. I have better things to do than argue with the elder's lackeys.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk Thomas Cooper into handing over the purse and the wages for the journeyman. Now I just need to return them.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "ui_prompt": "The guild already ruled you owe the boy his wages. Give me the purse and the coin.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "He ruined costly wood and drank his time away. A journeyman who breaks my saddle-trees gets an apprentice's jacket, not silver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the purse and the boy's coin before I drag you to the bailiff myself.",
+          "ui_prompt": "Hand over the purse and the boy's coin before I drag you to the bailiff myself.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "You think you can come into a master's shop and threaten him? Get out before I call the watch!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened to beat Thomas Cooper if he didn't hand over the purse and the coin. Now I need to take them back to the elder.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the purse and the boy's coin before I drag you to the bailiff myself.",
+          "ui_prompt": "Hand over the purse and the boy's coin before I drag you to the bailiff myself.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "Alright, hold your horses! Take the purse and the coin, just leave my shop alone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I threatened to beat Thomas Cooper if he didn't hand over the purse and the coin. Now I need to take them back to the elder.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll give you some silver for your trouble if you let the purse and the coin go.",
+          "ui_prompt": "I'll give you some silver for your trouble if you let the purse and the coin go.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I won't say no to good coin to make up for the trouble. Take the old man's pattern purse and the wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I gave Thomas Cooper some silver so he would let the pattern purse and the coin go. Now I have everything the elder asked for.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Dispute mediation"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll tell the elder what you said about the garrison contract.",
+          "ui_prompt": "I'll tell the elder what you said about the garrison contract.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_broker",
+          "provenance": "npc_quest_lines.broker",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "Good. See that he admits it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "broker"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Thomas won't pay unless you admit you're squeezing him because he took that garrison contract from you.",
+          "ui_prompt": "Thomas won't pay unless you admit you're squeezing him because he took that garrison contract from you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_apologise",
+          "provenance": "npc_quest_lines.apologise",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "The arrogant fool. Fine. Tell him I'm still angry about the contract, if it gets the boy his wages.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_apologise_yes",
+          "provenance": "npc_quest_lines.apologise_yes",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "apologise"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "ui_prompt": "Heinz Fair sent me for his pattern purse and the journeyman's wages.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I'm not giving that pompous old fool anything until he admits he's only squeezing me because I took that garrison contract out from under him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The elder admits he's still angry about the garrison contract.",
+          "ui_prompt": "The elder admits he's still angry about the garrison contract.",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_brokered",
+          "provenance": "npc_quest_lines.brokered",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas Cooper",
+          "text": "I knew it! Well, he can have his purse and the boy's coin now that the truth is out.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_holder_brokered_yes",
+          "provenance": "npc_quest_lines.brokered_yes",
+          "dialog_file": "q_3888b7f1c905_holder.xml",
+          "sequence_name": "brokered"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the purse from Thomas Cooper. I should take it back to Heinz Fair.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "You've done the guild a service, lad. I don't have coin to spare, but you have my thanks. Whatever you want to know, you've only to ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Thomas Cooper handed over the purse and the coin once the elder admitted to holding an old grudge. It's all behind me now.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_completed_brokered",
+          "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "apologise"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "broker"
+        ],
+        [
+          "holder",
+          "brokered"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "broker"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Thomas Cooper owes a crippled journeyman his winter wages. He barricades his shop and holds onto the red leather pattern purse I lent him, mocking my authority. Get them back, and you'll have my thanks and answers to whatever you ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What does this pattern purse look like?",
+          "ui_prompt": "What does this pattern purse look like?",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "It has my father's stamp pressed into the leather. A man who holds onto another master's pattern is spitting in the eye of the whole fellowship.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "Good. You'll find Thomas by day in the marketplace, right by the pillory. It's only a short walk to the east from this door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Collect the purse and coin from Thomas Cooper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The saddler Heinz Fair sent me to collect a pattern purse and a journeyman's wages from Thomas Cooper. I should find him at his shop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz Fair",
+          "text": "Has Thomas Cooper handed over my pattern purse and the boy's wages yet? That barricaded shop of his is a stain on the guild's honour!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz Fair",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_3888b7f1c905_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Heinz Fair I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3888b7f1c905_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

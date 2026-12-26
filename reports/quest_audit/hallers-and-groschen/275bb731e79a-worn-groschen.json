@@ -1,0 +1,1679 @@
+{
+  "quest_id": "275bb731e79a",
+  "name": "Worn Groschen",
+  "kind": "beat",
+  "story_id": "hallers-and-groschen",
+  "story_title": "Worn Groschen",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_12",
+  "giver_name": "Geoffrey Chandler",
+  "target_soul": "kkut_man_249",
+  "target_name": "Kunz Engel",
+  "report_md": "hallers-and-groschen/275bb731e79a-worn-groschen.md",
+  "scorecard": {
+    "quest_id": "275bb731e79a",
+    "overall_score": 90.7,
+    "raw_score": 92.4,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "Plot logic is sound. Using the `beat` structure (persuade/threaten/pay constraints) for forcing acceptance of a sub-par payment is an excellent, inventive reuse of standard mechanics.",
+      "epistemic_hygiene": "Flawless. In the minimal exposition path, Kunz brings up the mint naturally, and Henry leverages the councillor status he already knows. No journal bleed.",
+      "voice_fluency": "Generally strong, but with slight modernisms in the legal threats ('find a legal reason to close your shop') and some generic coercive barks.",
+      "period_bible_fit": "Superb historical texture, bringing the realities of guild politics, weakening currency, and civic term limits directly into the dialogue.",
+      "fun_and_engagement": "A compelling 'law vs. conscience' setup. The councillor is legally untouchable but morally passing bad coin; the merchant is sympathetic but aggressively stubborn."
+    },
+    "executive_summary": "The quest is a strong, highly authentic adaptation of historical Jihlava Oberhof rulings concerning a sworn councillor trying to force payment with worn coin. Epistemic hygiene is completely clean across all paths, with information revealed organically without journal leaks. The mechanical mapping of a `beat` errand to a debt dispute works flawlessly. Minor polish is needed on dialogue to replace some slightly modern bureaucratic phrasing ('legal reason to close your shop') with more earthy, period-accurate idioms.",
+    "player_experience": "Players encounter an angry Kuttenberg councillor whose pride was wounded at a tavern, and are tasked with enforcing his debt repayment in dubious coin. Confronting the merchant reveals the councillor's brother works at the mint, giving Henry a choice to bully the merchant on behalf of the corrupt official, or pay the difference out of pocket to resolve the feud quietly. It is a nicely grounded, low-stakes urban dispute that perfectly captures the socio-legal flavor of 1403 Bohemia.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows logically with full context."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Clean. Kunz raises the mint issue organically, and Henry negotiates relying only on the 'councillor' status he already knows without breaking continuity."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Threat escalation from a failed persuasion works naturally."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "A blunt, direct resolution appropriate for a mercenary playthrough."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Paying out of pocket to smooth over the exchange loss makes perfect sense and provides a clean mechanical bypass."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Chandler's panicked reaction sharply reflects his fear of public scandal."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard refusal and closure."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "P1.11",
+        "current_text": "",
+        "problem": "The phrase 'find a legal reason to close your shop' sounds like modern bureaucracy; a medieval town official would just find an excuse to shut the stall.",
+        "proposed_fix": "He's a sworn councillor. If you keep insulting his family, he'll find a way to shut your stall for good.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.02",
+        "current_text": "",
+        "problem": "Lacks the visceral anger of the tavern incident and sounds more like a reported summary than a man airing a fresh grievance.",
+        "proposed_fix": "I owe Kunz Engel silver, but the bastard threw my purse back at me in the tavern! Called my coin scrap and insulted my brother for the whole room to hear. Take this purse to his shop outside the upper market. Make him take it, and I'll put in a good word for you with the bailiff.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_lines.more_reply",
+        "line_ref": "P1.04",
+        "current_text": "",
+        "problem": "The threat from the primary source specifically hinged on the councillor becoming a 'common man' again; exposing this phrase enhances the strict period legality at play.",
+        "proposed_fix": "He accused Hugh of lightening the small groschen at the mint! A bloody lie. Then he swore he'd corner me in an alley when my term on the council ends and I'm a common man again.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "P5.11",
+        "current_text": "",
+        "problem": "The phrase 'throw in a purse of good silver' awkwardly implies Henry is giving Kunz an entire second full purse of silver, rather than just covering the loss of exchange value.",
+        "proposed_fix": "What if I make up the difference with my own good silver?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, depriving the scene of a hook where Chandler should be noticeably fuming.",
+        "proposed_fix": "Sakra, the nerve of the man! Throws my money back at me...",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "275bb731e79a",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of Henry reacting functionally to Chandler's obvious foul mood.",
+        "proposed_fix": "You look like you're ready to break someone's neck.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Accurately and cleanly adapts the `hallers-and-groschen` brief into the `beat` structural template. The core confrontation over worn small groschen and the threat to confront the official once his term expires are seamlessly integrated.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Perfectly maps to the Jihlava Oberhof rulings (#6044, #6045, #6041) regarding sworn men, worn coin, and the socio-legal shield of civic office."
+  },
+  "source_dossier": {
+    "story_id": "hallers-and-groschen",
+    "story_title": "Worn Groschen",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Kuttenberg councillor owes a merchant eleven threescore and has counted it out on the tavern table in a heap of small groschen and worn coin, offering to make good any loss on exchange. The merchant shoved the heap back at him with words the whole room heard, and added that the day the councillor's year of office ends and he is a common man again, the merchant will dun him in an alley until he dies of shame. The councillor, who cannot fine a man for what he says to a private debtor, wants Henry to carry the same purse to the merchant's house and get it accepted. The merchant says the coin is not the point: the councillor's brother sits on the mint's assay and the small groschen have been getting lighter, and he will take silver by weight or nothing. Henry can talk him round, change the purse at the moneylender at his own cost and hand over clean coin, frighten him with what a councillor can do in the eleven months he has left, or take the purse back and let the two of them meet in the alley.",
+    "companion_story_text": "",
+    "requirements": [
+      "A burgher in Kuttenberg who sits on the council, or a townsman whose card can say so.",
+      "A merchant in Kuttenberg."
+    ],
+    "drawn_from": "a sworn man pouring out mixed coins on a table to pay a debt, offering to cover the exchange loss, and the creditor pushing the money away with curses (#6044); the threat that once he steps down and is a commoner again the creditor will demand his money so hard he is shamed for life (#6045); Rudel pushing away payment in pennies and promising to confront the sworn man in an alley when his term ends (#6041); the weakening groschen (`inspiration.md`, Guilds).",
+    "feasibility_note": "a `deliver` of a custom \"purse of mixed coin\" item with the holder menu's persuade / threaten / pay; the pay branch is Henry's own groschen making up the difference. The alley is offscreen. The mint gossip is the merchant's card, not a fact the quest asserts.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom \"purse of mixed coin\" item with the holder menu's persuade / threaten / pay; the pay branch is Henry's own groschen making up the difference. The alley is offscreen. The mint gossip is the merchant's card, not a fact the quest asserts."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-6044",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6044)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 167 [Record #6044].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "A sworn man poured out mixed coins on a table to pay a debt, offering to cover any exchange loss, but the creditor insolently pushed the money away while cursing.",
+        "original_excerpt": "das man dem selben maner hette gelt vorgeschut awf eynen tysch vnd wolde yn beczalen haller vnd grosse pfenninge vnd auch platen, vnd der scheppe sprach : was dir doran abget an dem wechsel, das wil ich dir wider keren. Das selbe gelt styes her vrefelich von ym mit vorpoten worten",
+        "english_translation": "that one had poured out money for the same demander on a table and wanted to pay him hallers and large pfennigs and also platen, and the sworn man said: whatever you lose on the exchange, I will return to you. That same money he pushed insolently away from himself with forbidden words",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=167",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/175.jpg"
+      },
+      {
+        "citation_id": "hap-6045",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6045)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 167 [Record #6045].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "The man threatened a sworn man that once he steps down and becomes a commoner, he will demand his money so aggressively that the man will be shamed for the rest of his life.",
+        "original_excerpt": "wist, ir habet mir gelubet vnd habet mir nicht gehalden, geleb ich den tag, das ir eyn gemeyner wert, als ich iczunt pin, ich wil euch also manen, das yr euch des must schamen, dyweyl yr eynen tak ymmer gelebt",
+        "english_translation": "know that you have promised me and have not kept it for me; if I live to see the day that you become a commoner as I am now, I will demand payment from you in such a way that you must be ashamed of it as long as you ever live a day",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=167",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/175.jpg"
+      },
+      {
+        "citation_id": "hap-6041",
+        "relation": "direct_archival_record",
+        "short_title": "Jihlava Oberhof rulings (#6041)",
+        "bibliographic_citation": "Tomaschek, Johann Adolf, Der Oberhof Iglau in Mähren und seine Schöffensprüche aus dem 13. bis 16. Jahrhundert (1868), p. 168 [Record #6041].",
+        "date_and_place": "late 14th–early 15th c. · Bohemia / Moravia",
+        "summary": "Offered payment in pennies, Rudel angrily pushes the money away and threatens the sworn man, saying that once the man is out of office, he will confront him in an alley.",
+        "original_excerpt": "her Rudel nempt dye pfenning vnd dy schol her haben freuelichen von ym gestossen vnd schal gesprochen haben , her hab ym nicht gehalden vnd hab ym gedrewt vor eynem scheppen vnd scholle haben gesprochen: gebt yr mir meynes geltes nicht, wenne ir eyn gemeyner man wert, so wil ich mit euch reden an eyner gassen, das yr ungern horen wert",
+        "english_translation": "Mr. Rudel, take the pennies, and he is said to have violently pushed them away from him and is said to have spoken that he had not kept his word to him and threatened him before a sworn man and is said to have spoken: if you do not give me my money, when you are a common man, I will speak with you in an alley, which you will gladly not hear.",
+        "url": "https://www.rbmonline.cz/portal/book/984?lpage=168",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/984/176.jpg"
+      },
+      {
+        "citation_id": "kutna-hora-corporations-mint",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining, Minting & Parish Institutions in the Long 14th Century",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora & Sedlec Abbey",
+        "summary": "Documents the historical tensions around Wenceslaus IV's weakening Prague groschen, Italian Court coiners, Czech hewers vs. German foremen, and Sedlec Abbey's parish/burial monopoly.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did he say about your brother?",
+          "ui_prompt": "What did he say about your brother?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "ui_prompt": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "ui_prompt": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "Fine. Give me the scrap. But tell him I'll be watching his every move.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He took the purse and the debt is cleared.",
+          "ui_prompt": "It's done. He took the purse and the debt is cleared.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I convinced Kunz Engel that refusing a councillor's coin would only bring him trouble, so he accepted the purse. Chandler was pleased and promised his help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "ui_prompt": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "ui_prompt": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "Fine. Give me the scrap. But tell him I'll be watching his every move.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He took the purse and the debt is cleared.",
+          "ui_prompt": "It's done. He took the purse and the debt is cleared.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I convinced Kunz Engel that refusing a councillor's coin would only bring him trouble, so he accepted the purse. Chandler was pleased and promised his help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did he say about your brother?",
+          "ui_prompt": "What did he say about your brother?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "ui_prompt": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "ui_prompt": "He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "Let him try. My scales are honest, which is more than anyone can say for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Take the purse, or I'll beat you until you can't stand.",
+          "ui_prompt": "Take the purse, or I'll beat you until you can't stand.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "You think you scare me? Try it, and the guards will have you in irons.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He took the purse and the debt is cleared.",
+          "ui_prompt": "It's done. He took the purse and the debt is cleared.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened Kunz Engel into taking Chandler's worn coin. Chandler was pleased with the result and promised to put in a good word for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did he say about your brother?",
+          "ui_prompt": "What did he say about your brother?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "ui_prompt": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Take the purse, or I'll beat you until you can't stand.",
+          "ui_prompt": "Take the purse, or I'll beat you until you can't stand.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "Alright, keep your hands to yourself! Leave the cursed purse and go.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He took the purse and the debt is cleared.",
+          "ui_prompt": "It's done. He took the purse and the debt is cleared.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened Kunz Engel into taking Chandler's worn coin. Chandler was pleased with the result and promised to put in a good word for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did he say about your brother?",
+          "ui_prompt": "What did he say about your brother?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "ui_prompt": "Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear.",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if I throw in a purse of good silver for your trouble?",
+          "ui_prompt": "What if I throw in a purse of good silver for your trouble?",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Engel",
+          "text": "Now that's proper coin. I'll take it, and Chandler's debt is cleared.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_275bb731e79a_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's done. He took the purse and the debt is cleared.",
+          "ui_prompt": "It's done. He took the purse and the debt is cleared.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I gave Kunz Engel some of my own silver to make up the difference. Chandler was glad the debt was settled and promised me his help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Kunz Engel dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Engel is dead. I will have to tell Chandler there is nobody left to take his coin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Engel is dead.",
+          "ui_prompt": "Kunz Engel is dead.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He's dead? Are you mad? I wanted a debt paid, not a corpse! Get out of here before the guards see us together!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Engel is dead so the debt will never be paid.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What did he say about your brother?",
+          "ui_prompt": "What did he say about your brother?",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Kunz Engel accept the purse",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Geoffrey Chandler",
+          "text": "Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Geoffrey Chandler",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_275bb731e79a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Geoffrey Chandler I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_275bb731e79a_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

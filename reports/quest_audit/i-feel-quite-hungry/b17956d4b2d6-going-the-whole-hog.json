@@ -1,0 +1,770 @@
+{
+  "quest_id": "b17956d4b2d6",
+  "name": "Going the Whole Hog",
+  "kind": "find",
+  "story_id": "i-feel-quite-hungry",
+  "story_title": "Fit for a Lord",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kmis_woman_21",
+  "giver_name": "Matilda Cross",
+  "target_soul": "",
+  "target_name": "",
+  "report_md": "i-feel-quite-hungry/b17956d4b2d6-going-the-whole-hog.md",
+  "scorecard": {
+    "quest_id": "b17956d4b2d6",
+    "overall_score": 81.8,
+    "raw_score": 82.6,
+    "mechanical_subscore": 19.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "SHIP_READY",
+    "priority_queue": "P4_SHIP_READY",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Plot causality is strong and the off-screen reward handling is a perfect application of Bible rules. The only drawback is the mechanical mismatch of the giver spending her day in a private trespass zone.",
+      "epistemic_hygiene": "Perfect. The 'log_started' references the butcher, which is safely established in the unskippable 'offer' line ('I won't serve the butcher's old sows'), bypassing the typical minimal_expo trap where skipped optional questions break journal continuity.",
+      "voice_fluency": "Matilda's voice is excellent, utilizing strong period oaths ('Saint Lawrence be praised') and vivid complaints ('taste of mud and boots'). However, Henry's default opener and the abandon log feel generic and robotic.",
+      "period_bible_fit": "Mostly strong, but slightly relies on a compass bearing ('to the north-west') rather than pure landmark navigation. The handling of commoner life and kitchen duties is authentic.",
+      "fun_and_engagement": "A straightforward fetch task elevated by highly entertaining character work. The seamless, almost breathless transition into the next quest (mushrooms) at the hand-in keeps momentum high."
+    },
+    "executive_summary": "The third part of the 'Fit for a Lord' chain successfully escalates the demands of the high-strung Miskowitz cook. Matilda's frantic, earthy voice carries the simple gather mechanic well, and the quest handles off-screen hospitality rewards perfectly within Bible constraints. However, it requires a routine fix to ensure the quest giver is accessible without trespassing, and minor line polish to replace generic openers and robotic abandon logs.",
+    "player_experience": "The player experiences a seamless continuation from the previous hare-hunting objective. Matilda's growing panic about the housemaids ruining the bread provides amusing narrative urgency. The promise of hot meals 'whenever you visit' feels like a satisfying, immersive reward that doesn't rely on generic inventory hand-outs.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Plays well, but needs a walk-up hook and a better opener to match the frantic pacing."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemically sound, avoiding knowledge gaps when 'more' is skipped."
+      },
+      {
+        "path_id": "abandon",
+        "status": "MINOR_ISSUES",
+        "note": "Matilda's reaction is far too calm for her character, and Henry's log is stiff."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "",
+        "problem": "Uses a compass bearing ('to the north-west') which, even with a landmark, is less authentic than pure landmark navigation.",
+        "proposed_fix": "Good. Head past the old mill and into the deep woods behind it. It's a fair walk, but you'll find a boar rooting around in the thickets there.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P3.11",
+        "current_text": "",
+        "problem": "Matilda's reaction to Henry abandoning the hunt ('So be it. I'll manage on my own.') is entirely too serene for a stressed cook whose bread is burning.",
+        "proposed_fix": "Saint Lawrence preserve me from useless men! Get out of my sight before I take a cleaver to you!",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_text.log_abandoned",
+        "line_ref": "P3.12",
+        "current_text": "",
+        "problem": "The abandon log ('I told Matilda Cross I would not be doing it after all.') is robotic and modern.",
+        "proposed_fix": "I agreed to hunt a boar for Matilda, but I changed my mind. The master will just have to eat something else.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M02",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up sequence is silent. A frantic cook should immediately bark at Henry before he initiates dialogue.",
+        "proposed_fix": "By Saint Lawrence, what now? If you're not bringing me meat, get out of my kitchen!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener, which ignores the momentum of the chain and Matilda's established panic.",
+        "proposed_fix": "You still need more for this feast?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "b17956d4b2d6",
+        "field": "npc_quest_lines.routine_day",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kmis_woman_21 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Matilda spends her daytime schedule inside a private/trespass zone, making it a crime for Henry to approach her for the quest or hand-in.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
+          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
+          "Adjust Matilda's daytime routine to include time in the public bailey or yard.",
+          "Change the trespass zone of the keep's kitchen/hearth area to be public during the day."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The adaptation successfully captures the spirit of the demanding cook and her need for extremely fresh ingredients, elegantly abstracting the mechanical '90% freshness' requirement into characterful dialogue and complaints about 'the butcher's old sows'.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects the necessity of high game (boar, venison) for a lord's feast, and the period dynamic where a commoner might be tasked with illicitly poaching the lord's own prerogative to provision the noble's table."
+  },
+  "source_dossier": {
+    "story_id": "i-feel-quite-hungry",
+    "story_title": "Fit for a Lord",
+    "source_file": "stories.md",
+    "source_story_text": "A high-strung cook needs extremely-fresh ingredients for an upcoming feast and doesn't care where they come from. She will demand that Henry hunt deer, rabbits, and boars, even though that's poaching, along with wild mushrooms and herbs, and that they have 90% or more freshness when handed over. She can't trust the market traders produce, it's too stale.\n\nAs a reward, she will give Henry several slices of pie that will hold off hunger for a lot longer than normal.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "dacziczky-kucharka-ondrej-z-dube",
+        "relation": "primary_historical_work",
+        "short_title": "Bohemian Forest/Hunting Prerogative (Ondřej z Dubé, Práva zemská česká, c. 1400) & Medieval Central European Feast Cookery",
+        "bibliographic_citation": "Ondřej z Dubé, Práva zemská česká (c. 1400), ed. F. Čáda (1930, rbmonline book 541); cf. Daz buoch von guoter spise (c. 1350) & 15th-century Old Czech culinary receipts (Kuchařství).",
+        "date_and_place": "c. 1350–1400 · Bohemia & Central Europe",
+        "summary": "High game (red deer, wild boar) belonged to the lord's forest prerogative, making illicit procurement poaching, while noble banquets demanded fresh venison, hare, wild mushrooms, and spiced meat pies.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.rbmonline.cz/portal/book/541",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-8405",
+        "relation": "period_archival_parallel",
+        "short_title": "Pseudo-Bernard on running a household (#8405)",
+        "bibliographic_citation": "oddělení vývoje jazyka ÚJČ AV ČR (Vokabulář webový), Řeč Bernarda doktora k velebnému a statečnému rytieři Rejmundovi o řádném hospodářství (2021), p. 174r [Record #8405].",
+        "date_and_place": "13th c. (Czech ms. of 1447) · Bohemia / Moravia",
+        "summary": "Old Czech *Řeč Bernarda doktora* on lavish lordly feasts and household provisioning. (Archival summary: Spending money on knighthood or helping friends is wise and honorable, but costly feasts bring ruin without honor, and money given to squanderers is entirely wasted.)",
+        "original_excerpt": "Svatby neb hody nákladné škodu beze cti činie. Náklad na rytieřstvie rozumný a poctivý jest. Náklad přáteluom ku pomoci hodný a rozumný jest. Ale náklad ku pomoci mrhačóm ztracený jest a daremný.",
+        "english_translation": "Expensive weddings or feasts cause damage without honor. Expense on knighthood is reasonable and honorable. Expense to help friends is worthy and reasonable. But expense to help squanderers is lost and vain.",
+        "url": "https://vokabular.ujc.cas.cz/moduly/edicni/edice/106bea81-ac2c-4aee-b699-c9e5700b4a8b/plny-text/s-aparatem/folio/174r",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The hares will do, but the master needs a wild boar. I won't serve the butcher's old sows, and if I leave, the housemaids will burn the bread! Hunt one, and you'll get a hot meal and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't you just buy from the butcher?",
+          "ui_prompt": "Why won't you just buy from the butcher?",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "He sells old sows that taste of mud and boots! I won't have the master choking on his feast just because that cheat is a lazy bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the old mill and into the deep woods to the north-west. It's a fair walk, but you'll find a boar rooting around in the thickets there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 1 boar meat.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda wants 1 piece of wild boar meat for the master's table. She refuses to buy from the butcher, so I'll have to hunt one down myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 1x boar meat",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Have you got that wild boar yet? I can't keep stalling the master's table forever!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence be praised, fine meat! Give it here before the housemaids ruin it. You've earned your hot meals and the good end of the joint whenever you visit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Matilda the boar meat for the master's table. She took it and promised me a hot meal from the kitchen whenever I pass by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The hares will do, but the master needs a wild boar. I won't serve the butcher's old sows, and if I leave, the housemaids will burn the bread! Hunt one, and you'll get a hot meal and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the old mill and into the deep woods to the north-west. It's a fair walk, but you'll find a boar rooting around in the thickets there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 1 boar meat.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda wants 1 piece of wild boar meat for the master's table. She refuses to buy from the butcher, so I'll have to hunt one down myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 1x boar meat",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Have you got that wild boar yet? I can't keep stalling the master's table forever!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence be praised, fine meat! Give it here before the housemaids ruin it. You've earned your hot meals and the good end of the joint whenever you visit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought Matilda the boar meat for the master's table. She took it and promised me a hot meal from the kitchen whenever I pass by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The hares will do, but the master needs a wild boar. I won't serve the butcher's old sows, and if I leave, the housemaids will burn the bread! Hunt one, and you'll get a hot meal and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't you just buy from the butcher?",
+          "ui_prompt": "Why won't you just buy from the butcher?",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "He sells old sows that taste of mud and boots! I won't have the master choking on his feast just because that cheat is a lazy bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the old mill and into the deep woods to the north-west. It's a fair walk, but you'll find a boar rooting around in the thickets there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 1 boar meat.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda wants 1 piece of wild boar meat for the master's table. She refuses to buy from the butcher, so I'll have to hunt one down myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Have you got that wild boar yet? I can't keep stalling the master's table forever!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_b17956d4b2d6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Matilda Cross I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b17956d4b2d6_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

@@ -1467,7 +1467,7 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "pry_no") return &q.giver_pry_no;
         if (field == "pry_press") return &q.giver_pry_press;
         if (field == "pry_press_no") return &q.giver_pry_press_no;
-        if (field == "opinion_ask") return &q.giver_opinion_ask;
+        if (field == "opinion_ask" || field == "opinion") return &q.giver_opinion_ask;
         if (field == "opinion_1") return &q.giver_opinion_rows[0];
         if (field == "opinion_2") return &q.giver_opinion_rows[1];
         if (field == "opinion_3") return &q.giver_opinion_rows[2];
@@ -1478,6 +1478,10 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "paper_reply") return &q.giver_paper_reply;
         if (field == "told") return &q.giver_told;
         if (field == "told_reply") return &q.giver_told_reply;
+        if (field == "lie_soft") return &q.giver_lie_soft;
+        if (field == "lie_soft_reply") return &q.giver_lie_soft_reply;
+        if (field == "lie_big") return &q.giver_lie_big;
+        if (field == "lie_big_reply") return &q.giver_lie_big_reply;
         if (field == "told_cursed") return &q.giver_told_cursed;
         if (field == "told_reply_cursed") return &q.giver_told_reply_cursed;
         if (field == "told_mocked") return &q.giver_told_mocked;
@@ -1678,6 +1682,17 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
                     } else {
                         name += c;
                     }
+                }
+            } else if (field == "routine_day") {
+                q.routine_day = words;
+                const std::size_t first_at = words.find('@');
+                const std::size_t last_at = words.rfind('@');
+                double rx = 0.0, ry = 0.0;
+                if (first_at != std::string::npos && last_at != first_at &&
+                    std::sscanf(words.c_str() + last_at + 1, "%lf,%lf", &rx, &ry) == 2) {
+                    q.routine_day_x = rx;
+                    q.routine_day_y = ry;
+                    q.has_routine_day_spot = true;
                 }
             } else if (std::string* where = slot(q, field)) {
                 *where = words;

@@ -1,0 +1,816 @@
+{
+  "quest_id": "8a3cbc4e2af6",
+  "name": "Fit for a Lord",
+  "kind": "find",
+  "story_id": "i-feel-quite-hungry",
+  "story_title": "Fit for a Lord",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kmis_woman_21",
+  "giver_name": "Matilda Cross",
+  "target_soul": "",
+  "target_name": "",
+  "report_md": "i-feel-quite-hungry/8a3cbc4e2af6-fit-for-a-lord.md",
+  "scorecard": {
+    "quest_id": "8a3cbc4e2af6",
+    "overall_score": 19.4,
+    "raw_score": 39.9,
+    "mechanical_subscore": 4.0,
+    "sense_epistemic_subscore": 17.4,
+    "voice_period_subscore": 12.3,
+    "engagement_subscore": 6.3,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 3,
+      "period_bible_fit": 2,
+      "fun_and_engagement": 2
+    },
+    "axis_rationales": {
+      "narrative_sense": "The premise collapses under its own context: the cook of a noble keep hiring a stranger to commit a capital crime (poaching) against her own lord to provide meat for that same lord's table.",
+      "epistemic_hygiene": "Generally clean, though the starting journal claims she 'threw out her trader', a fact the player only knows if they read the out-of-character quest description.",
+      "voice_fluency": "Matilda's voice is excellent ('Saint Lawrence be praised'), but Henry suffers from a missing greet_offer hook, a generic opener, and a highly robotic abandon log.",
+      "period_bible_fit": "Beyond the glaring forest prerogative contradiction, the quest centers around an 'Eastertide' feast, which contradicts the game's summer 1403 timeframe.",
+      "fun_and_engagement": "Mechanically frustrating since the giver spends her entire daytime routine in a private trespass zone, forcing the player to commit a crime just to accept and turn in the quest."
+    },
+    "executive_summary": "The quest faithfully captures the tone of a high-strung medieval cook demanding fresh ingredients, but suffers from a major narrative and historical contradiction by making her the cook for the master of the keep. A lord's cook would requisition game from the lord's huntsmen; hiring a stranger to poach the lord's own deer to serve back to him is absurd and a capital crime. Furthermore, the giver spends her day in a private zone, forcing the player to trespass to interact with her, and references 'Eastertide' despite the game taking place in summer.",
+    "player_experience": "The player arrives in Miskowitz, realizes they must illegally trespass into the keep's private areas to speak to Matilda, and is then bafflingly asked to poach the local lord's deer to feed the lord himself. The dialogue is otherwise snappy and well-characterized, but the foundational logic of the errand and its location are broken.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in the starting log regarding throwing the trader out; seasonal anachronism with 'Eastertide'."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Shares the same epistemic and seasonal issues as the full path."
+      },
+      {
+        "path_id": "abandon",
+        "status": "MINOR_ISSUES",
+        "note": "Features a very robotic abandon log that does not sound like Henry's natural voice."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "blocker",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.offer_2",
+        "line_ref": "npc_quest_lines.offer_2",
+        "current_text": "The lord wants a proper roast for Eastertide. Slip into the woods and get it fresh. I'd go myself, but if I turn my back for a single moment, the wenches will burn the bread.",
+        "problem": "Zero-tolerance Narrative Bible prohibited word `wenches` (`bible.md` §5.3, §8). — Pre-detected finding flags the use of the prohibited word 'wenches'.",
+        "proposed_fix": "The lord wants a proper roast for the feast. Slip into the woods and get it fresh. I'd go myself, but if I turn my back the housemaids will ruin the bread!",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Mentions an 'Eastertide' feast. KCD2 takes place in summer/autumn 1403, long after Easter. Since Matilda swears by St. Lawrence, an August 10th St. Lawrence's Day feast fits the season perfectly.",
+        "proposed_fix": "The larder is bare for the St. Lawrence's Day feast because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "",
+        "problem": "Journal claims she 'threw out her trader', a fact Henry only knows if he reads the meta-description. Also fixes the 'Eastertide' anachronism.",
+        "proposed_fix": "Matilda at the Miskowitz keep needs 2 cuts of venison for a St. Lawrence's Day feast. Her trader tried selling her rotting meat, so it looks like I'll be doing some poaching for her instead.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.log_abandoned",
+        "line_ref": "npc_quest_lines.log_abandoned",
+        "current_text": "",
+        "problem": "Robotic phrasing that doesn't sound like Henry's natural journal voice.",
+        "proposed_fix": "I agreed to fetch some meat for Matilda, but I changed my mind. I'm not risking the bailiff's wrath just to stock her larder.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing greet_offer. Matilda just stares silently before the UI pops up.",
+        "proposed_fix": "Wipe your boots if you're coming near my hearth! What do you want?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener ignores the giver's stressed and panicked demeanor.",
+        "proposed_fix": "You look like you're in a bit of a panic. Do you need a hand?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.narrative_context",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Matilda is the cook for the master of the keep, yet asks a stranger to illegally poach venison for the master's feast. The lord employs his own huntsmen; a stranger poaching the lord's deer to feed the lord makes no logical or historical sense.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change Matilda's employer to a wealthy burgher or the local tavern keeper, where hiring a poacher makes sense.",
+          "Rewrite the premise so the lord's huntsman is injured, and she officially deputizes Henry to hunt, removing the 'poaching' angle entirely."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "engagement",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.routine",
+        "line_ref": "npc_quest_lines.routine_day",
+        "current_text": "",
+        "problem": "Quest giver kmis_woman_21 spends the day in a private trespass zone, making it a crime for the player to accept or hand in the quest.",
+        "proposed_fix": "",
+        "human_options": [
+          "Move her daytime routine to the public bailey or an outdoor kitchen.",
+          "Relocate her to a tavern or public house where she is fully accessible."
+        ]
+      },
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "8a3cbc4e2af6",
+        "field": "npc_quest_lines.routine_day",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kmis_woman_21 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
+          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The core premise of a demanding cook refusing stale market meat and requiring fresh, poached game is successfully adapted from the source story.",
+    "historical_grounding_verdict": "CONTRADICTS_SOURCE",
+    "historical_grounding_note": "The quest cites the Bohemian forest prerogative, establishing that high game belongs to the lord. By making Matilda the cook for the Miskowitz keep, it contradicts this reality: a lord's cook has legal access to game via the lord's huntsman and would never hire a wandering stranger to illegally poach her own master's deer."
+  },
+  "source_dossier": {
+    "story_id": "i-feel-quite-hungry",
+    "story_title": "Fit for a Lord",
+    "source_file": "stories.md",
+    "source_story_text": "A high-strung cook needs extremely-fresh ingredients for an upcoming feast and doesn't care where they come from. She will demand that Henry hunt deer, rabbits, and boars, even though that's poaching, along with wild mushrooms and herbs, and that they have 90% or more freshness when handed over. She can't trust the market traders produce, it's too stale.\n\nAs a reward, she will give Henry several slices of pie that will hold off hunger for a lot longer than normal.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "dacziczky-kucharka-ondrej-z-dube",
+        "relation": "primary_historical_work",
+        "short_title": "Bohemian Forest/Hunting Prerogative (Ondřej z Dubé, Práva zemská česká, c. 1400) & Medieval Central European Feast Cookery",
+        "bibliographic_citation": "Ondřej z Dubé, Práva zemská česká (c. 1400), ed. F. Čáda (1930, rbmonline book 541); cf. Daz buoch von guoter spise (c. 1350) & 15th-century Old Czech culinary receipts (Kuchařství).",
+        "date_and_place": "c. 1350–1400 · Bohemia & Central Europe",
+        "summary": "High game (red deer, wild boar) belonged to the lord's forest prerogative, making illicit procurement poaching, while noble banquets demanded fresh venison, hare, wild mushrooms, and spiced meat pies.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.rbmonline.cz/portal/book/541",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-8405",
+        "relation": "period_archival_parallel",
+        "short_title": "Pseudo-Bernard on running a household (#8405)",
+        "bibliographic_citation": "oddělení vývoje jazyka ÚJČ AV ČR (Vokabulář webový), Řeč Bernarda doktora k velebnému a statečnému rytieři Rejmundovi o řádném hospodářství (2021), p. 174r [Record #8405].",
+        "date_and_place": "13th c. (Czech ms. of 1447) · Bohemia / Moravia",
+        "summary": "Old Czech *Řeč Bernarda doktora* on lavish lordly feasts and household provisioning. (Archival summary: Spending money on knighthood or helping friends is wise and honorable, but costly feasts bring ruin without honor, and money given to squanderers is entirely wasted.)",
+        "original_excerpt": "Svatby neb hody nákladné škodu beze cti činie. Náklad na rytieřstvie rozumný a poctivý jest. Náklad přáteluom ku pomoci hodný a rozumný jest. Ale náklad ku pomoci mrhačóm ztracený jest a daremný.",
+        "english_translation": "Expensive weddings or feasts cause damage without honor. Expense on knighthood is reasonable and honorable. Expense to help friends is worthy and reasonable. But expense to help squanderers is lost and vain.",
+        "url": "https://vokabular.ujc.cas.cz/moduly/edicni/edice/106bea81-ac2c-4aee-b699-c9e5700b4a8b/plny-text/s-aparatem/folio/174r",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The Eastertide larder is bare because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did you throw the trader out?",
+          "ui_prompt": "Why did you throw the trader out?",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Margery tried to sell me grey pork that smelled of a graveyard. I refuse to serve poison to the master of this keep.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the mill and into the deep woods behind the keep. A short walk that way and you'll find plenty of game, just mind the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 2 cuts of venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She threw out her trader and won't serve stale meat, so it looks like I'll be poaching.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 2x deer meat",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Bloody hell, have you found me a decent cut of venison yet? I still have an empty larder and a feast to prepare for the master.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence be praised, it doesn't smell of the grave. Put it by the block. Go see the master builder in the bailey; he takes strangers without questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Venison serves the high table, but lesser guests need hares. If I leave this hearth, Alice will burn the bread! By Saint Lawrence, find a few fresh ones. I will pay from my own purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. If you know how to lay a snare, head past the keep's palisade and check the scrub near the edge of the woods. It's just a short walk down the hill from here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought the deer meat to Matilda at the keep. She took it without asking any questions and told me about a master who hires strangers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The Eastertide larder is bare because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the mill and into the deep woods behind the keep. A short walk that way and you'll find plenty of game, just mind the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 2 cuts of venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She threw out her trader and won't serve stale meat, so it looks like I'll be poaching.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Gather 2x deer meat",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Bloody hell, have you found me a decent cut of venison yet? I still have an empty larder and a feast to prepare for the master.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Saint Lawrence be praised, it doesn't smell of the grave. Put it by the block. Go see the master builder in the bailey; he takes strangers without questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Venison serves the high table, but lesser guests need hares. If I leave this hearth, Alice will burn the bread! By Saint Lawrence, find a few fresh ones. I will pay from my own purse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. If you know how to lay a snare, head past the keep's palisade and check the scrub near the edge of the woods. It's just a short walk down the hill from here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e02914b2b5ac_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought the deer meat to Matilda at the keep. She took it without asking any questions and told me about a master who hires strangers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "The Eastertide larder is bare because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did you throw the trader out?",
+          "ui_prompt": "Why did you throw the trader out?",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Margery tried to sell me grey pork that smelled of a graveyard. I refuse to serve poison to the master of this keep.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "Good. Head past the mill and into the deep woods behind the keep. A short walk that way and you'll find plenty of game, just mind the bailiff.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Bring Matilda 2 cuts of venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She threw out her trader and won't serve stale meat, so it looks like I'll be poaching.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Bloody hell, have you found me a decent cut of venison yet? I still have an empty larder and a feast to prepare for the master.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Matilda Cross",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_8a3cbc4e2af6_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Matilda Cross I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8a3cbc4e2af6_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

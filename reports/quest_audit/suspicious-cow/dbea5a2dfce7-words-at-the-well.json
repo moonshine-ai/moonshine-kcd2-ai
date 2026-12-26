@@ -1,0 +1,1178 @@
+{
+  "quest_id": "dbea5a2dfce7",
+  "name": "Words at the Well",
+  "kind": "travel",
+  "story_id": "suspicious-cow",
+  "story_title": "Words at the Well",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "ksta_additive_man_16",
+  "giver_name": "Father Gregory",
+  "target_soul": "ksta_additive_woman_4",
+  "target_name": "Christine",
+  "report_md": "suspicious-cow/dbea5a2dfce7-words-at-the-well.md",
+  "scorecard": {
+    "quest_id": "dbea5a2dfce7",
+    "overall_score": 68.2,
+    "raw_score": 73.0,
+    "mechanical_subscore": 14.8,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Logical flow and excellent use of sequential chaining. The missing physical reward transfer holds it back from a perfect score.",
+      "epistemic_hygiene": "Major epistemic leak: Henry learns about the threat of the bailiff in the started journal log even if he skips the optional 'more' question. Also, Henry's blind lie happens to match the target's hidden biography too perfectly.",
+      "voice_fluency": "Authentic character voices and well-written, dry journal logs (including a great 'giver dead' log). We need to replace the generic fallback openers and accepts to tie it completely to the scene.",
+      "period_bible_fit": "Excellent treatment of witchcraft and period law. A minor slip occurs in giving directions using exact paces and compass bearings.",
+      "fun_and_engagement": "Great everyday stakes for a priest trying to protect his parish's peace before rumours escalate into legal intervention."
+    },
+    "executive_summary": "The quest effectively adapts the source story by splitting it into sequential parts, starting with eavesdropping on village gossip before confronting the farmer in the next link. The stakes are delightfully grounded, treating witchcraft appropriately as a legal threat rather than a real phenomenon. To reach ship quality, the quest needs corrections for a missing inventory reward, a major epistemic leak in the starting journal, and a period violation involving distance measurements.",
+    "player_experience": "Players will appreciate the grounded, domestic framing of this quest. The use of the 'travel' observing mechanic makes sense for eavesdropping, and the seamless dialogue continuation into the next step of the sequential chain feels just like a built-in KCD2 micro-quest.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in log_started, missing item transfer in reward_class, and bad compass directions in dialogue."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Exposes the epistemic leak clearly (Henry knows about the bailiff without asking); missing reward transfer."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in log_started. The lie told fits perfectly but feels slightly metagamed given the target's actual hidden bio."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "MINOR_ISSUES",
+        "note": "Avoids the reward bug by keeping silent, but still suffers from the log_started epistemic leak shared by all paths."
+      },
+      {
+        "path_id": "abandon",
+        "status": "MINOR_ISSUES",
+        "note": "Operates cleanly as an abandon branch, but still triggers the flawed log_started."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "",
+        "problem": "If the player skips the optional 'more' question, they never hear Father Gregory mention the bailiff. Yet the log_started explicitly states: 'Father Gregory fears Christine's gossip... will bring the bailiff down'.",
+        "proposed_fix": "Father Gregory fears Christine's gossip about Andrew's new cow will get out of hand. He wants me to stand by the well and hear what she's saying.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "Father Gregory gives directions using exact distance units and compass bearings ('a hundred paces south-east'), violating the narrative bible's rule on 1403 navigation.",
+        "proposed_fix": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head past the market stalls from my door, you can't miss him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "npc_quest_lines.lie",
+        "current_text": "",
+        "problem": "Henry's blind lie matches Christine's hidden biography perfectly (complaining about her chores/knife). While plausible as a lucky guess, changing it prevents bleed from the writer's notes.",
+        "proposed_fix": "She wasn't talking about Andrew at all. Just gossiping about the tanner's boy.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up expected sequence has an empty string, meaning Father Gregory stands silently before Henry opens the conversation.",
+        "proposed_fix": "You look like a man who knows how to walk unnoticed. Might I have a word?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback opener instead of responding to the priest organically.",
+        "proposed_fix": "Is something troubling you, Father?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry uses the generic 'I'll help you' line. The accept should literally state what he is about to do for this context.",
+        "proposed_fix": "I can stand by the well and listen for you.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "dbea5a2dfce7",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Bandits? Oh, merciful heavens. That's bad, but at least it isn't witchcraft. Thank you, friend. Here is the wine I promised.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: \"a bottle of the abbey's own wine, better than anything an inn pours\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The giver's dialogue and the slate text promise 'a bottle of the abbey's own wine', but reward_groschen is 0 and reward_class is empty, so no item is actually transferred to Henry.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Assign a valid wine item GUID (e.g., 'item_wine_quality') to reward_class.",
+          "Change the dialogue and slate text to offer a non-material reward (like a blessing or mass)."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "A prime example of a sympathetic multi-scene split. By isolating the 'eavesdrop on village rumours' phase into its own compact sequence before chaining into the direct confrontation, the pacing and suspense of the authored story are perfectly preserved.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest perfectly captures the 14th-century view of witchcraft: not a real supernatural threat, but a dangerous social hysteria that brings the bailiff and the harshness of the law. This accurately reflects period anxieties around illicit wealth and village cohesion."
+  },
+  "source_dossier": {
+    "story_id": "suspicious-cow",
+    "story_title": "Words at the Well",
+    "source_file": "stories.md",
+    "source_story_text": "Villagers are suspicious of the new cow that has recently arrived at one of the local farmsteads. The farmer involved is notoriously bad-tempered and short on money, but claims he bought it. The village priest is concerned that the villagers are muttering about deals with bandits, or worse, dark magic. These rumors are only fueled by the farmer's lack af attendance at church, he claims he confesses and takes communion elsewhere. The priest wants Henry to figure out what's actually going on, to prevent further unrest, and the possibility of villagers complaining to a higher authority and starting a literal witch hunt. By asking around, Henry can discover that the previous priest drove the farmer's sister out of the village, with support from the locals, after she became pregnant before wedlock and refused to name the father. She fled, but had to present herself as a refugee widow to avoid the stigma in her new village, The farmer then spent every spare Groschen he had supporting his sister and her nephew, while harboring a deep against the church and the other villagers. His nephew is now grown up and managed to lease a farm for himself. Out of gratitude for the old man's help over the years, the nephew gifted him a cow from his herd, but they had to keep it secret to preserve his mother's reputation.",
+    "companion_story_text": "",
+    "requirements": [
+      "A village with a resident priest.",
+      "A farming household with a single older man as its head, no wife or children."
+    ],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-31",
+        "relation": "period_archival_parallel",
+        "short_title": "Visitation 1379–82 (#31)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 171 [Record #31].",
+        "date_and_place": "1379 · Božkovice (Bozkowicz)",
+        "summary": "1379 Prague archidiaconal visitation of Božkovice: a parishioner refuses to attend, confess, or take communion at his local parish church for years, claiming when pressed that he confesses elsewhere — the exact canonical detail in 'Words at the Well'. (Archival summary: The parson reports that Adam and his brother Arnestus have not confessed or taken communion at the parish church in eight years, and claim they confess elsewhere when confronted.)",
+        "original_excerpt": "quod Adam, cliens de Bozkowicz, et Arnestus, frater germanus ipsius Adam, octo annis nunquam sunt confessi neque communicaverunt circa dictam ecclesiam suam neque ipsam aliquando intrant pro audiendis divinis et dicit, quod cum correcti fuerint, tunc non curaverunt correcciones et dixerunt, quod circa aliam ecclesiam sunt confessi.",
+        "english_translation": "that Adam, a retainer of Bozkowicz, and Arnestus, the full brother of the same Adam, in eight years have never confessed nor communicated at his said church, nor do they ever enter it to hear divine services, and he says that when they were corrected, then they did not care for the corrections and said that they have confessed at another church.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=171",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/173.jpg"
+      },
+      {
+        "citation_id": "hap-499",
+        "relation": "period_archival_parallel",
+        "short_title": "Visitation 1379–82 (#499)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 148 [Record #499].",
+        "date_and_place": "1379 · Hostomice (Hostomicz)",
+        "summary": "1379 visitation record of an unwed village pregnancy driving a young woman into social stigma and displacement. (Archival summary: A vicar reports that Jacobus of Radowess impregnated Tomane Marzca of Hostomice but refuses to stay with or marry her despite repeated warnings.)",
+        "original_excerpt": "Jacobus, laicus de Radowess, Tomane Marzce, mulieri in Hostomicz, quam inpregnavit, et sepius monitus, non wlt cum eadem mane[re] neque se copulare.",
+        "english_translation": "Jacobus, layman of Radowess, impregnated Tomane Marzca, a woman in Hostomicz, and often warned, does not want to stay with her nor marry her.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=148",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/150.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God willing, you can help me. Christine whispers at the well about Andrew's new cow. I fear she'll cry witchcraft. Could you listen to her? I can't be seen prying, but I'd give you a bottle of abbey wine for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what one maidservant says?",
+          "ui_prompt": "Why do you care so much about what one maidservant says?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "She has the loudest voice in the parish. If she cries witchcraft, the bailiff will come, and the law is rarely merciful.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. Just walk toward the Horse Market. You will find the well there, and Christine with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Listen to Christine at the well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Gregory fears Christine's gossip about Andrew's new cow will bring the bailiff down on the parish. He wants me to stand by the well and hear what she's saying.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Christine (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I stood by the well and heard Christine holding court. She's telling anyone who will listen that Andrew must be dealing with bandits to afford such a beast.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "Walk steadfast, my son. Have you lingered by the well to hear what Christine says of Andrew's cow?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's telling everyone Andrew bought the cow from bandits in the woods.",
+          "ui_prompt": "She's telling everyone Andrew bought the cow from bandits in the woods.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Bandits? Oh, merciful heavens. That's bad, but at least it isn't witchcraft. Thank you, friend. Here is the wine I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went back to Father Gregory and told him what Christine was saying. He gave me a bottle of the abbey's wine for my trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God willing, you can help me. Christine whispers at the well about Andrew's new cow. I fear she'll cry witchcraft. Could you listen to her? I can't be seen prying, but I'd give you a bottle of abbey wine for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. Just walk toward the Horse Market. You will find the well there, and Christine with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Listen to Christine at the well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Gregory fears Christine's gossip about Andrew's new cow will bring the bailiff down on the parish. He wants me to stand by the well and hear what she's saying.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Christine (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I stood by the well and heard Christine holding court. She's telling anyone who will listen that Andrew must be dealing with bandits to afford such a beast.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "Walk steadfast, my son. Have you lingered by the well to hear what Christine says of Andrew's cow?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She's telling everyone Andrew bought the cow from bandits in the woods.",
+          "ui_prompt": "She's telling everyone Andrew bought the cow from bandits in the woods.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Bandits? Oh, merciful heavens. That's bad, but at least it isn't witchcraft. Thank you, friend. Here is the wine I promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went back to Father Gregory and told him what Christine was saying. He gave me a bottle of the abbey's wine for my trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God willing, you can help me. Christine whispers at the well about Andrew's new cow. I fear she'll cry witchcraft. Could you listen to her? I can't be seen prying, but I'd give you a bottle of abbey wine for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what one maidservant says?",
+          "ui_prompt": "Why do you care so much about what one maidservant says?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "She has the loudest voice in the parish. If she cries witchcraft, the bailiff will come, and the law is rarely merciful.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. Just walk toward the Horse Market. You will find the well there, and Christine with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Listen to Christine at the well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Gregory fears Christine's gossip about Andrew's new cow will bring the bailiff down on the parish. He wants me to stand by the well and hear what she's saying.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "Walk steadfast, my son. Have you lingered by the well to hear what Christine says of Andrew's cow?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She wasn't talking about Andrew at all. Just complaining about how hard she works.",
+          "ui_prompt": "She wasn't talking about Andrew at all. Just complaining about how hard she works.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Praise be to God. Let us hope her mind stays on her chores and not on her neighbours. Here, take this wine.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Gregory that Christine was just complaining about how hard her work was and not talking about the cow at all. He believed me and handed over the wine.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God willing, you can help me. Christine whispers at the well about Andrew's new cow. I fear she'll cry witchcraft. Could you listen to her? I can't be seen prying, but I'd give you a bottle of abbey wine for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what one maidservant says?",
+          "ui_prompt": "Why do you care so much about what one maidservant says?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "She has the loudest voice in the parish. If she cries witchcraft, the bailiff will come, and the law is rarely merciful.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. Just walk toward the Horse Market. You will find the well there, and Christine with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Listen to Christine at the well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Gregory fears Christine's gossip about Andrew's new cow will bring the bailiff down on the parish. He wants me to stand by the well and hear what she's saying.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Walk within sight of Christine (arrogant).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I stood by the well and heard Christine holding court. She's telling anyone who will listen that Andrew must be dealing with bandits to afford such a beast.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_seen",
+          "provenance": "npc_quest_lines.log_seen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "Walk steadfast, my son. Have you lingered by the well to hear what Christine says of Andrew's cow?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I heard her, but what she said is her own business.",
+          "ui_prompt": "I heard her, but what she said is her own business.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "If you won't speak, then keep your silence. But you'll get no wine from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I didn't feel like telling Father Gregory what I heard at the well. He wasn't very happy about it and kept his wine.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God willing, you can help me. Christine whispers at the well about Andrew's new cow. I fear she'll cry witchcraft. Could you listen to her? I can't be seen prying, but I'd give you a bottle of abbey wine for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what one maidservant says?",
+          "ui_prompt": "Why do you care so much about what one maidservant says?",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "She has the loudest voice in the parish. If she cries witchcraft, the bailiff will come, and the law is rarely merciful.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "God bless you, friend. Just walk toward the Horse Market. You will find the well there, and Christine with it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Listen to Christine at the well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Gregory fears Christine's gossip about Andrew's new cow will bring the bailiff down on the parish. He wants me to stand by the well and hear what she's saying.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "Walk steadfast, my son. Have you lingered by the well to hear what Christine says of Andrew's cow?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_dbea5a2dfce7_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Gregory I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_dbea5a2dfce7_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

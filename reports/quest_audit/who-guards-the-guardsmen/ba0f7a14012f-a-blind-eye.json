@@ -1,0 +1,2140 @@
+{
+  "quest_id": "ba0f7a14012f",
+  "name": "A Blind Eye",
+  "kind": "ask",
+  "story_id": "who-guards-the-guardsmen",
+  "story_title": "A Blind Eye",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_202",
+  "giver_name": "Richard",
+  "target_soul": "kkut_man_286",
+  "target_name": "Jezhek",
+  "report_md": "who-guards-the-guardsmen/ba0f7a14012f-a-blind-eye.md",
+  "scorecard": {
+    "quest_id": "ba0f7a14012f",
+    "overall_score": 60.5,
+    "raw_score": 74.2,
+    "mechanical_subscore": 18.2,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot causality and stakes are excellent, but the reward structure is broken. Promising to dynamically 'open the gate after curfew' is a gameplay mechanic the engine does not support for side quests, and pairing it with an empty 'goods' reward class breaks the quest's mechanical closure.",
+      "epistemic_hygiene": "Severely compromised by one specific path: if Henry fails the `threaten` check, Jezhek explicitly refuses to confess ('Go ahead and try'), yet the quest immediately falls through to `log_told` and grants Henry the truth anyway.",
+      "voice_fluency": "Excellent use of class voices. Richard's cynical justification for corruption ('an old guard with bad knees... starves quickly') and Jezhek's panicked breathlessness are perfectly captured. Henry's dialogue options are suitably practical.",
+      "period_bible_fit": "Very strong period texture and moral latitude (allowing Henry to lie, walk away, or side with the corrupt guards). Docked slightly because the quest giver's daytime routine is placed entirely within a private trespass zone.",
+      "fun_and_engagement": "A highly compelling 'hear both sides' scenario with real stakes for both men. The branching resolutions allow for great player agency and moral ambiguity."
+    },
+    "executive_summary": "A Blind Eye sets up a highly authentic, street-level conflict between a cynical, self-preserving veteran watchman and an overly rigid new recruit. The dialogue is snappy, earthy, and excellent at presenting a 'lesser evil' moral landscape. However, the quest currently suffers from two blocker/major issues: the promised reward is a false gameplay mechanic (dynamically opening the town gate at night) paired with a broken empty inventory reward class, and a skill-check failure path magically grants Henry the target's secret without him speaking it.",
+    "player_experience": "Henry is hailed by Richard, an aging watchman who wants Henry to lean on a new recruit, Jezhek, to find out why he is spying on the veterans. Henry confronts Jezhek and can use persuasion, intimidation, or bribery to learn the truth: veterans are tipping off highwaymen about brewers' carts. Henry can then report back to Richard, lie to protect the boy, or withhold the information entirely. The narrative choices are highly engaging and firmly grounded in the setting.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "MINOR_ISSUES",
+        "note": "Clean epistemic flow, but the reward promise at the end is unfulfillable."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Skipping optional exposition works perfectly; no assumed knowledge."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "Major epistemic leak. Jezhek refuses to speak after a failed threaten check, but Henry immediately logs the truth anyway."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Successful coercion works cleanly."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Economic logic holds up well; Jezhek takes the bribe because he fears for his life."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "PASS",
+        "note": "Henry invents a plausible lie that fits Richard's worldview without relying on unearned secrets."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Excellent withheld-truth resolution."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Works logically, but the journal log lacks the required KCD gallows humor."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard clean exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.log_target_dead",
+        "line_ref": "npc_quest_lines.log_target_dead",
+        "current_text": "",
+        "problem": "The target dead log ('Jezhek is dead, and his secrets died with him...') is a bit dry and lacks the required KCD gallows humor constraint.",
+        "proposed_fix": "Jezhek died before I could ask him anything. Whatever rules the older guards were breaking, it won't be bothering him in the graveyard.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is completely empty, causing Richard to stand silently before Henry enters dialogue.",
+        "proposed_fix": "You there, youngster. Come here a moment.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of responding to the watchman's hook.",
+        "proposed_fix": "You wanted a word with me, watchman?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses a generic fallback accept line.",
+        "proposed_fix": "I'll talk to the lad and see what he's playing at.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "reward_class / npc_quest_text.thanks",
+        "current_text": "",
+        "problem": "Richard promises 'the gate will open for you one night', and the quest sets reward_kind=goods with an empty reward_class. The game engine cannot dynamically unlock town gates for the player as a bespoke side-quest favor, making this a false mechanical promise. Furthermore, an empty 'goods' class will fail to trigger correctly.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the narrative promise and reward to a purse of groschen.",
+          "Change the reward to a tangible confiscated item (e.g. a seized dagger or dice) and populate reward_class with its GUID."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.threaten_no",
+        "line_ref": "npc_quest_lines.threaten_no",
+        "current_text": "",
+        "problem": "In the `persuade_fail_fallback` path, if Henry fails the `threaten` check, Jezhek explicitly refuses to speak ('Go ahead and try'). However, the quest graph incorrectly routes this failure straight to `log_told`, magically granting Henry the secret about the brewers' carts.",
+        "proposed_fix": "",
+        "human_options": [
+          "Route `threaten_no` to a failed/blocked state so Henry cannot report the truth without finding another way.",
+          "Add a fallback branch where Jezhek accidentally blurts out the truth in his panic even during the failure node."
+        ]
+      },
+      {
+        "issue_id": "M01",
+        "source": "quest_lint",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "ba0f7a14012f",
+        "field": "npc_quest_lines.routine_day",
+        "line_ref": "",
+        "current_text": "",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kkut_man_202 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Giver Richard's daytime routine (kkut_homeAreaRadnicni16Hub_1) is located in a private trespass zone, meaning the player will be committing a crime to receive or hand in the quest during the day.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
+          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
+          "Relocate Richard's daytime `guard_post` schedule to a public street or bench in Kuttenberg.",
+          "Change Richard's routine area flag to public_by_day=1 if the area is supposed to be accessible."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The generated scene heavily compresses the source story (dropping the bandit camp investigation and blackmail elements), but as noted in the writer's brief, this is an intentional split where this scene functions as the first act. The emotional core—the corrupt guards vs. the scared, honest recruit—remains intact.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The central premise of guards/innkeepers tracking merchant carts leaving town and tipping off highwaymen for a share of the loot perfectly matches the cited 14th/15th-century execution records from Dubá and Jihlava."
+  },
+  "source_dossier": {
+    "story_id": "who-guards-the-guardsmen",
+    "story_title": "A Blind Eye",
+    "source_file": "stories.md",
+    "source_story_text": "A guard is complaining to another guard about a new colleague who's causing problems by being too keen and reporting other guards for minor infractions like nipping into a tavern on their rounds. They want to embarass him and teach him to be loyal to those on his team. The quest-giver wants Henry to befriend him by claiming Henry's from the same home town, and then get him so drunk that he's a mess at inspection the next morning and gets discharged.\n\nIf Henry does befriend the target, eventually he'll confide that he's discovered other guards are conspiring with thieves for a share of their loot, including passing information about traders' caravans so bandits can ambush them. They're spreading rumors that he's getting other guard in trouble to discredit him. He doesn't know who is in on it so he doesn't dare report the conspiracy, and is afraid for his life. If Henry is sympathetic he'll ask him to go to a bandit camp to find evidence of the notes they've been passing. There Henry can either sneak to recover a letter from a chest, or attack the bandits.\n\nIf Henry recovers the note, the target will reveal that he'll demand the gang stop aiding criminals, but not tell the authorities and use the letter as insurance, since he wants to stay in the guard and he couldn't if he's known as an informer. He will offer skill teacher training in heavy weapons as a reward.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-191",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#191)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 48 [Record #191].",
+        "date_and_place": "1399 · Dubá",
+        "summary": "1399 Rožmberk execution confession revealing armed retainers and local officials colluding with highwaymen to ambush merchants' caravans. (Archival summary: Jakeš from Zhoř confesses under torture that he and other servants captured a merchant from Lübeck and his four companions, delivering them and their goods to Lord Vaněk and his burgrave at Dubá.)",
+        "original_excerpt": "Jakeš ze Zhoře na mučení jest pravil, že on a Šiška a Mi- kuláš a Petr, služebníci páně Vaňkovi z Dubé, Petra Kupce z Lubik a čtyři jeho tovariše kupce se vším jich kupectvím je zjímavše i vedli je ku panu Vaňkovi na Dubu a Vaník pur- krabie, ten jest je přijal na Dubu, ty kupce i jich zbožie.",
+        "english_translation": "Jakeš from Zhoř confessed on torture that he and Šiška and Mikuláš and Petr, servants of Lord Vaněk of Dubá, having captured Petr the Merchant of Lübeck and his four merchant companions with all their merchandise, led them to Lord Vaněk at Dubá, and Vaník the burgrave, he received them at Dubá, those merchants and their goods.",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=48",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/48.jpg"
+      },
+      {
+        "citation_id": "hap-4758",
+        "relation": "period_archival_parallel",
+        "short_title": "Jihlava execution records (#4758)",
+        "bibliographic_citation": "Hoffmann, František, Archiv český, čili, Staré písemné památky české i moravské sebrané z archivů domácích i cizích. Díl XXXVIII. Popravčí a psanecké zápisy jihlavské z let 1405-1457 (2000), p. 75 [Record #4758].",
+        "date_and_place": "1419 · Sswybie",
+        "summary": "Jihlava execution record of insiders tipping off highway robbers about merchant wagons leaving town. (Archival summary: Under torture, a captured thief reports that an innkeeper named Smil is in league with all the thieves. He provides them a hideout and tips them off whenever a merchant's cart passes.)",
+        "original_excerpt": "W Sswybie\" krzmarz Smyl. O72 tohot magy staw wssychny zlodyegye a ma s nymy\nspolek. Kdiss ktery wnozl73 gede neb kupecz, tehdy ge ynhedm zrady na Byetow\" neb na\nDrozdowycze75 anebo na Karlstayn\" w Podoly.",
+        "english_translation": "In Sswyba innkeeper Smyl. With him all thieves have a hideout and he has a league with them. When some cart goes or a merchant, then he immediately betrays them to Bítov or to Drozdovice or to Karlštejn in Podolí.",
+        "url": "https://www.rbmonline.cz/portal/book/1326?lpage=75",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1326/113.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "ui_prompt": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Jesus Christ, fine! I saw guards telling the soldiers when the brewers' carts leave town. I don't know who, and if they find out I know, they'll kill me!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "ui_prompt": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Christ almighty. Passing word to the camp? I knew this would bring trouble. A deal's a deal, lad. The gate will open for you one night, without a word said.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard the truth about the brewers' carts. He wasn't exactly thrilled, but he gave me his word about a time the gate would open after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "ui_prompt": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Jesus Christ, fine! I saw guards telling the soldiers when the brewers' carts leave town. I don't know who, and if they find out I know, they'll kill me!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "ui_prompt": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Christ almighty. Passing word to the camp? I knew this would bring trouble. A deal's a deal, lad. The gate will open for you one night, without a word said.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard the truth about the brewers' carts. He wasn't exactly thrilled, but he gave me his word about a time the gate would open after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "ui_prompt": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Let him assume what he wants. I'm just doing my duty.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You'd better tell me the truth, boy, or I'll drag you over to Richard myself and let him beat it out of you.",
+          "ui_prompt": "You'd better tell me the truth, boy, or I'll drag you over to Richard myself and let him beat it out of you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Go ahead and try. The captain will have your head for striking a guard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "ui_prompt": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Christ almighty. Passing word to the camp? I knew this would bring trouble. A deal's a deal, lad. The gate will open for you one night, without a word said.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard the truth about the brewers' carts. He wasn't exactly thrilled, but he gave me his word about a time the gate would open after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You'd better tell me the truth, boy, or I'll drag you over to Richard myself and let him beat it out of you.",
+          "ui_prompt": "You'd better tell me the truth, boy, or I'll drag you over to Richard myself and let him beat it out of you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Don't touch me! Sakra... they're passing word of the brewers' carts to the soldiers. The soldiers rob them and share the coin. That's all I know!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "ui_prompt": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Christ almighty. Passing word to the camp? I knew this would bring trouble. A deal's a deal, lad. The gate will open for you one night, without a word said.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard the truth about the brewers' carts. He wasn't exactly thrilled, but he gave me his word about a time the gate would open after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How about a nice purse of coin for your trouble? Just tell me what you're really looking for.",
+          "ui_prompt": "How about a nice purse of coin for your trouble? Just tell me what you're really looking for.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Keep your voice down. Guards are telling the soldiers when the brewers' carts leave. I don't know who, and they'll kill me if I speak! I need this coin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "ui_prompt": "He saw guards telling the camp soldiers about the brewers' carts, but he doesn't know who.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Christ almighty. Passing word to the camp? I knew this would bring trouble. A deal's a deal, lad. The gate will open for you one night, without a word said.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard the truth about the brewers' carts. He wasn't exactly thrilled, but he gave me his word about a time the gate would open after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's just taking names to impress the captain and get a promotion.",
+          "ui_prompt": "He's just taking names to impress the captain and get a promotion.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Ha! So he's just an ambitious little rat trying to climb over us. I knew it. Good work, lad. The gate's yours when you need it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard that Jezhek just wanted to impress the captain to get a better post. The old guard believed me and promised to open the gate for me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "ui_prompt": "Richard from the town hall sent me. He wants to know why you're really watching the older guards.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Tell Richard I watch them because they break the rules! A guard's oath means something, even if he's forgotten it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "ui_prompt": "If you don't tell me, Richard is going to assume the worst and have you thrown out, or worse.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Jezhek",
+          "text": "Jesus Christ, fine! I saw guards telling the soldiers when the brewers' carts leave town. I don't know who, and if they find out I know, they'll kill me!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_ba0f7a14012f_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek finally admitted he saw guards passing word of brewers' carts to the soldiers, but he's too scared to report it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know what he's doing, but I'm not going to tell you.",
+          "ui_prompt": "I know what he's doing, but I'm not going to tell you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "What good is that to me? If you won't spit it out, you can forget about the gate. Go on, get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned what Jezhek knew but kept it to myself, leaving Richard furious and me without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Jezhek dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek is dead, and his secrets died with him. I'll have to tell Richard he'll never know what the boy was writing down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I couldn't ask Jezhek. He's dead.",
+          "ui_prompt": "I couldn't ask Jezhek. He's dead.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Dead? Sakra. Well, whatever he was plotting, he won't be telling the captain now. But you didn't learn anything, so you get nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jezhek died before he could tell me anything and I was left without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "That boy Jezhek at the Kolin gate is taking the older guards' names to the captain, but if I ask him, he just quotes rules. Pry his real game out of him, and I'll see the gate opened for you after curfew.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why do you care so much about what he's writing down?",
+          "ui_prompt": "Why do you care so much about what he's writing down?",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Because an old guard with bad knees and no trade starves quickly if the captain throws him out. We need to know if he's trying to ruin us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "Good lad. He's at the Kolin gate guardhouse. Just walk west from here, past the stalls. You can't miss his shiny badge.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out Jezhek's true game.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard the town watchman wants to know why Jezhek is spying on the older guards, but won't ask him himself. I should find Jezhek at the Kolin gate and ask him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard",
+          "text": "Have you managed to pry the truth out of young Jezhek yet? I don't like being kept in the dark.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Richard",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_ba0f7a14012f_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Richard I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_ba0f7a14012f_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

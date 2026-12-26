@@ -1,0 +1,1420 @@
+{
+  "quest_id": "7f9b10570ff1",
+  "name": "Pearls Before Swine",
+  "kind": "retrieve",
+  "story_id": "thieving-from-thieves",
+  "story_title": "Silver Linings",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_59",
+  "giver_name": "Eberhard the Hook",
+  "target_soul": "kkut_additive_man_60",
+  "target_name": "John Goathead",
+  "report_md": "thieving-from-thieves/7f9b10570ff1-pearls-before-swine.md",
+  "scorecard": {
+    "quest_id": "7f9b10570ff1",
+    "overall_score": 80.4,
+    "raw_score": 84.9,
+    "mechanical_subscore": 21.5,
+    "sense_epistemic_subscore": 25.2,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Clear plot and causality. The only narrative hiccup is the chained offer for the next quest, where a cellar-dwelling fence claims he's going to use a single stolen brooch to buy into a Kuttenberg guild and offers hospitality from a 'table' he doesn't own.",
+      "epistemic_hygiene": "Zero unearned knowledge in dialogue, but the fallback journal logic causes a bleed: if the player fails to threaten John and steals the necklace instead, the journal logs `log_completed_threatened`, claiming Henry 'scared it out of him'.",
+      "voice_fluency": "Excellent voice work. John Goathead's 'Sakra, a man tries to make a little silver and gets robbed in broad daylight!' is perfect KCD2 flavor. Henry's pushback and Eberhard's dry transactional tone are spot-on.",
+      "period_bible_fit": "Very strong adherence to the 1403 setting and tone. The minor deduction is for Eberhard's guild ambitions and 'my table' hospitality, which clash with his ruffian class and daily routine.",
+      "fun_and_engagement": "A straightforward but fun retrieve quest. The multiple dialogue approaches (persuade, threaten) offer good roleplaying flavor, though a dedicated 'pay/buy' branch would have elevated the 'pose as a buyer' premise."
+    },
+    "executive_summary": "A solid, well-voiced second link in the 'Silver Linings' chain. Henry posing as a buyer to con a thief out of stolen goods works well, and John Goathead's dialogue is suitably indignant. The main issues are a missing `log_completed_stolen` (causing the journal to claim Henry 'scared it out of him' when stealing after a failed threaten) and an out-of-character reward promise in the chained offer for the next quest.",
+    "player_experience": "The player enjoys a smooth continuation of the chain. Confronting John Goathead is satisfying, especially if threatening him, which yields a great KCD-style complaint. However, if the player fails the checks and pickpockets the necklace, the journal lies about how they got it. The transition to the third quest is seamless, though Eberhard's sudden ambition to join a guild feels odd for a cellar-dwelling fence.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows smoothly with good voice and logical turn-ins."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "No epistemic leaks; Eberhard explains just enough for the quest to make sense."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "MINOR_ISSUES",
+        "note": "When both checks fail and the player steals the item, the quest logs 'log_completed_threatened' instead of a stolen log, creating a journal contradiction."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Great character reaction from John Goathead when threatened."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard and functional."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f9b10570ff1",
+        "field": "npc_quest_text.log_completed_stolen",
+        "line_ref": "P3.22",
+        "current_text": "",
+        "problem": "When the player fails both persuasion and threatening (Path 3) and steals the necklace via gameplay, the quest falls back to `log_completed_threatened` ('I scared it out of him'), contradicting the failed threaten attempt.",
+        "proposed_fix": "John Goathead wouldn't hand over the pearl necklace, so I had to lighten his pockets myself. I took it back to Eberhard.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f9b10570ff1",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, leaving the giver silent before the choice menu if the player walks away and returns.",
+        "proposed_fix": "We're not done yet, lad. We've got more silver to recover if I'm not to be ruined.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7f9b10570ff1",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` ('Is there anything I can help you with?') instead of acknowledging that this is a continuation of the previous retrieve.",
+        "proposed_fix": "Tell me about John Goathead and the necklace.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "7f9b10570ff1",
+        "field": "npc_quest_text.offer_next",
+        "line_ref": "P1.17",
+        "current_text": "",
+        "problem": "In the chained offer for the next quest, Eberhard claims he needs the brooch to buy into the guild and offers bread from his table. Eberhard is a ruffian renting a damp cellar; he lacks a 'table' for hospitality and cannot buy into Kuttenberg's strict guilds with a stolen brooch.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite the chained offer in Quest 3 to: 'Denis took my chest and kept the silver hunting horn brooch. He's the last of them. Get it back, and I'll owe you a proper favour.'",
+          "Change the reward promise to standard silver/groschen, fitting a street-level fence."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Breaking the source story's complex group ambush into three individual, sequential retrieves (where Henry poses as a buyer to flush out the stolen goods) perfectly preserves the 'thieving from thieves' theme while adapting it into a highly playable, engine-friendly quest chain.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest's portrayal of fences, stolen silver, and internal gang disputes aligns well with the Rožmberk execution book parallels. The dialogue is authentic to the period with no anachronisms."
+  },
+  "source_dossier": {
+    "story_id": "thieving-from-thieves",
+    "story_title": "Silver Linings",
+    "source_file": "stories.md",
+    "source_story_text": "A sketchy character has been robbed of goods he stole himself, and he suspects an inside job. He guesses one of the three other members in his gang was behind the theft, and wants Henry to pose as a new fence in town to see if any of them will try to sell his goods. They wouldn't approach one of their regular fences because word would get back to the quest giver, but they might take a chance on an outsider if he's convincing enough. If Henry can persuade them, each will try to sell one item of the stolen loot. If persuasion fails, then Henry can try to pick pocket each of them to confirm they have the items. Returning to the giver, Henry explains that the giver's suspicions were right, but it's all three against him. The giver is now afraid that they plan to murder him, since they are all in on the theft, and says either they must leave town, or he will have to flee. He asks Henry to persuade them to go. The only peaceful resolution possible is if Henry passes a very hard threaten check, in which case the other members do run away. Otherwise all three will attack Henry in a confined space, using weapons, and fight to the death. When Henry returns to the giver he'll be offered the key to the gang's shared loot chest, free to take everything in there.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-78",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#78)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 23 [Record #78].",
+        "date_and_place": "1389 · Netolice (Jezvin, Netolic)",
+        "summary": "1389 Rožmberk execution confession showing Bohemian thieves stashing stolen bolts and goods with receivers who sometimes double-crossed the gang. (Archival summary: Under torture, Diviš says that Viduna stored cloth with Hlávka from Jezviny, which he had stolen near Netolice.)",
+        "original_excerpt": "Ten Diviš pravil jest, že Viduna jměl jest sukno u Hlávky z Jezvin, jakož jest byl u Netolic pobral.",
+        "english_translation": "That Diviš said that Viduna had cloth at Hlávka's from Jezviny, which he had taken at Netolice.",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=23",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/23.jpg"
+      },
+      {
+        "citation_id": "hap-185",
+        "relation": "period_archival_parallel",
+        "short_title": "Rožmberk execution book (#185)",
+        "bibliographic_citation": "Kalný, Adolf, Popravčí kniha pánů z Rožmberka (1993), p. 42 [Record #185].",
+        "date_and_place": "1401 · Soběslav, Písek, Krč (v Soběslavě, z Moravy do Čech, ku Piesku, mezi Krčí a Pieskem)",
+        "summary": "1401 Rožmberk execution record of an organized gang splitting silver and fenced plunder. (Archival summary: Under torture before being hanged, Motyčka confesses that his gang rode from Moravia to Bohemia specifically to rob, ambushing merchants near Písek, stealing a fortune in silver and rosaries, and taking the merchants captive back to Moravia.)",
+        "original_excerpt": "Motyčka - v Soběslavě jsa mučen a tu oběšen - pravil jest,\nže on a Francús a některý Petr písař, řčený Hladihlávek, jenž\nse praví z Zálužie, Košík střelec Motyčkóv a Jan Palček88\npravým úmyslem jeli jsú z Moravy do Čech, aby na silnicích\nlúpili i jeli ku Piesku; tu mezi Krčí a Pieskem potkali se s kupci\ni vzeli těm kupcóm za osmdesát hřiven grošóv litého střiebra\na kopu grošóv a pět zlatých a mnoho páteřóv akštianových\na vzali jim tři koně, čtyři samostřiely a ty kupce zejímali89\ni nesli je s sebú do Moravy;",
+        "english_translation": "Motyčka - being tortured in Soběslav and hanged there - said that he and Francús and a certain Petr the scribe, called Hladihlávek, who says he is from Záluží, Košík the shooter of Motyčka and Jan Palček with true intent rode from Moravia to Bohemia to rob on the highways and rode toward Písek; there between Krč and Písek they met merchants and took from those merchants poured silver worth eighty marks of groschen and a kopa of groschen and five gold coins and many agate rosaries and took from them three horses, four crossbows and captured those merchants and carried them with them to Moravia;",
+        "url": "https://www.rbmonline.cz/portal/book/1378?lpage=42",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1378/42.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he was in on it?",
+          "ui_prompt": "Why are you so sure he was in on it?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Eberhard's pearl necklace from John Goathead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I hear you have a pearl necklace you're looking to sell.",
+          "ui_prompt": "I hear you have a pearl necklace you're looking to sell.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "ui_prompt": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Fine, take the cursed thing. Better to be rid of it than risk the guards asking after it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk John Goathead into handing over the pearl necklace, and I gave it back to Eberhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Eberhard's pearl necklace from John Goathead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I hear you have a pearl necklace you're looking to sell.",
+          "ui_prompt": "I hear you have a pearl necklace you're looking to sell.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "ui_prompt": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Fine, take the cursed thing. Better to be rid of it than risk the guards asking after it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to talk John Goathead into handing over the pearl necklace, and I gave it back to Eberhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he was in on it?",
+          "ui_prompt": "Why are you so sure he was in on it?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Eberhard's pearl necklace from John Goathead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I hear you have a pearl necklace you're looking to sell.",
+          "ui_prompt": "I hear you have a pearl necklace you're looking to sell.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "ui_prompt": "You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "No chance. We sleep in a freezing cellar while others hoard their coin in locked boxes. I'm keeping it until I get my price.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the necklace before I thrash you and take it anyway.",
+          "ui_prompt": "Give me the necklace before I thrash you and take it anyway.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "You're not the first to try and scare me, lad. Shove off.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "John didn't want to part with the pearl necklace, so I scared it out of him. I returned it to Eberhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he was in on it?",
+          "ui_prompt": "Why are you so sure he was in on it?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Eberhard's pearl necklace from John Goathead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I hear you have a pearl necklace you're looking to sell.",
+          "ui_prompt": "I hear you have a pearl necklace you're looking to sell.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the necklace before I thrash you and take it anyway.",
+          "ui_prompt": "Give me the necklace before I thrash you and take it anyway.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "John Goathead",
+          "text": "Alright, alright! Have it! Sakra, a man tries to make a little silver and gets robbed in broad daylight!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_7f9b10570ff1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have what you asked for.",
+          "ui_prompt": "I have what you asked for.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "John didn't want to part with the pearl necklace, so I scared it out of him. I returned it to Eberhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he was in on it?",
+          "ui_prompt": "Why are you so sure he was in on it?",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get Eberhard's pearl necklace from John Goathead.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_7f9b10570ff1_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Eberhard the Hook I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

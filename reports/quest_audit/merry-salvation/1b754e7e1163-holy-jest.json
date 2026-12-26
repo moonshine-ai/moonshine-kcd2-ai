@@ -1,0 +1,1285 @@
+{
+  "quest_id": "1b754e7e1163",
+  "name": "Holy Jest",
+  "kind": "deliver",
+  "story_id": "merry-salvation",
+  "story_title": "Holy Jest",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_17",
+  "giver_name": "Benesh Bell",
+  "target_soul": "ksed_man_1",
+  "target_name": "Brother Thomas",
+  "report_md": "merry-salvation/1b754e7e1163-holy-jest.md",
+  "scorecard": {
+    "quest_id": "1b754e7e1163",
+    "overall_score": 91.5,
+    "raw_score": 93.2,
+    "mechanical_subscore": 22.2,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 18.5,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "Excellent overall, but the lack of consequence or even a single line of acknowledgment when Henry breaks the specifically-warned-about wax seal creates a minor narrative dead-end on the 'opened' path.",
+      "epistemic_hygiene": "Flawless. Henry only knows what he is told, relays information perfectly, and the custom kneeling routine matches the dialogue hook precisely.",
+      "voice_fluency": "Benesh's priggish, formal tone contrasts wonderfully with Henry's practical, earthy worldview. Journals are concise and spot-on, especially the dry gallows humor of the dead log.",
+      "period_bible_fit": "Exceptional. The theological dispute, accurate exonyms, correct address of church hierarchy, and use of landmark directions firmly anchor it in 1403 Bohemia.",
+      "fun_and_engagement": "A mundane fetch quest elevated by brilliant character writing and a genuinely engaging philosophical hook."
+    },
+    "executive_summary": "The quest 'Holy Jest' is an excellent, highly authentic adaptation of the source story that deeply understands KCD2's theological and historical grounding. The dialogue perfectly captures Benesh Bell's dour piety and Brother Thomas's weary pragmatism, complete with a historically accurate citation of Thomas Aquinas on the sin of boorishness. Mechanical execution is very strong, utilizing a custom kneeling routine for Benesh that ties directly into Henry's contextual opener. Only a few minor polish issues and a missing reaction to a broken wax seal hold it back from absolute perfection.",
+    "player_experience": "Players will appreciate the rich, grounded historical flavor of this quest. The tension between a joyful priest and a sour clerk feels authentically medieval, and the resolution—where a monk cites Aquinas to defend laughter—is both surprising and deeply satisfying. The pathing offers standard delivery and refusal options, and the dialogue seamlessly sets up the sequel quest without feeling heavy-handed.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Perfect pacing, accurate relays, and strong setup for the companion arc."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Smooth skip of optional details with no logic gaps."
+      },
+      {
+        "path_id": "deliver_opened",
+        "status": "MINOR_ISSUES",
+        "note": "The letter is read properly, but Brother Thomas does not react to the broken seal despite Benesh's earlier explicit warning."
+      },
+      {
+        "path_id": "giver_kept",
+        "status": "PASS",
+        "note": "A bit rigid in the log description, but functionally works as Henry refusing to hand the letter back."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Mechanically sound, though the dialogue and logs are slightly generic."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1b754e7e1163",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, meaning Benesh stares silently before Henry's prompt instead of vocalizing his frustration.",
+        "proposed_fix": "Lord, grant me patience... Treating the holy mass like a tavern comedy... It is a scandal...",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1b754e7e1163",
+        "field": "npc_quest_text.log_abandoned",
+        "line_ref": "P5.12",
+        "current_text": "",
+        "problem": "The abandon log is a bit generic ('I told Benesh Bell I would not be doing it after all.') and lacks Henry's usual wry voice.",
+        "proposed_fix": "I agreed to carry Benesh's inquiry to Sedletz, but I changed my mind. I'm not walking all that way just to ruin a priest's jokes.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1b754e7e1163",
+        "field": "npc_quest_text.log_completed_kept",
+        "line_ref": "P4.12",
+        "current_text": "",
+        "problem": "The log says 'I told Benesh I wouldn't deliver his letter', which sounds like an abandon log. In a `keep` path, Henry effectively steals/refuses to return the letter, which should be explicitly reflected.",
+        "proposed_fix": "I decided not to deliver Benesh's letter, and I didn't give it back to him either. He was furious, but the Abbot of Sedletz probably has better things to do anyway.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "1b754e7e1163",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P5.11",
+        "current_text": "",
+        "problem": "Benesh's response to Henry abandoning the quest is too generic ('So be it. I'll manage on my own.') and drops his sour, pious character voice.",
+        "proposed_fix": "Then I will wait for a courier who keeps his word. May God forgive your idleness.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "1b754e7e1163",
+        "field": "npc_quest_lines.hand_reply",
+        "line_ref": "P3.12",
+        "current_text": "",
+        "problem": "Benesh explicitly warns Henry that the letter must reach Brother Thomas with its wax seal unbroken, or it is 'worth nothing.' However, if Henry breaks the seal (Path 3), Brother Thomas has no branch to notice or comment on the broken seal, making the `opened` state mechanically and narratively invisible.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a `hand_opened` node for Brother Thomas to chide Henry for breaking the seal before dismissing it ('The seal is broken. Do you make a habit of reading other men's inquiries? No matter, I open them anyway...').",
+          "Remove Benesh's strict warning about the unbroken seal in `agreed` so the player isn't waiting for a consequence that doesn't exist."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The adaptation intelligently compresses the sequence by having Brother Thomas act as the Abbot's gatekeeper, retaining the exact theological punchline and character dynamics of the original story while keeping the pathing outdoors and accessible.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest flawlessly quotes Aquinas (Summa Theologiae II-II q. 168) on the sin of defect in mirth, and accurately reflects the distinction between secular priests (parish clergy) and regular clergy (monks)."
+  },
+  "source_dossier": {
+    "story_id": "merry-salvation",
+    "story_title": "Holy Jest",
+    "source_file": "stories.md",
+    "source_story_text": "A priest is popular in Kuttenberg because he makes jokes and laughs in the pulpit, and his immediate superior indulges him, but his young assistant is dour and thinks it sacreligious, since Christ never laughed. The assistant wants him forced to be serious in sermons, and will also note that he spends some evenings in the tavern with his parishioners, which he also believes is scandalous. He's tried speaking to the archdeacon, but he's \"friends with the priest\" and ignores the complaints. He can't leave but wants to see a letter delivered into the hands of the Abbot of Sedletz, since he believes monastic orders forbid laughter. Nobody he knows will do this because \"they are on the priest's side\" so he asks Henry to help. If Henry talks to the priest, he'll explain that his assistant was brought up by an excessively-devout widowed mother who sheltered him, but forced him into living by strict rules. The priest has a lot of sympathy for the assistant, since he knew his mother before she died and saw how she mistreated him as a boy. He suggests Henry fetch the \"Quaestiunculae\" book of rules for parish priests from another priest and give it to the assistant to show that laughter isn't covered.\n\nIf Henry does track down the abbot of Sedletz, he'll laugh himself when asked the question, query whether these are indecent jokes, and when reassured tell Henry that if the most pressing issue in the parish is that, then the parishioners are very lucky. Besides which, this is a matter for the priestly hierarchy, not monks. He refuses to waste time on a letter, but instructs Henry to tell the assistant that Thomas Aquinas says that a man who never says anything to make others laugh and is a burden to their recreation sins by defect and is \"boorish\".",
+    "companion_story_text": "Companion Continuation (`A Beggar's Heart` in `stories.md`): Next in the chain from Merry Salvation. The assistant is scandalized that mice were able to enter a cupboard and gnaw at the host, and even more so when the priest sets a cat to catch them and then throws the remains onto the dung heap. Is this any way to treat the Body of Christ? The assistant asks Henry to kill the remaining mice in the barn and then place their bodies in sanctified ground. The gravedigger catches Henry, and demands he talk to the priest or he'll turn him in to the guards.\n\nThe priest admits he was careless storing the host, but that it stops being a sacrament the moment it leaves the order of human eating, so the substance of bread returns and the mouse eats bread. The assistant then brings up the time a wasp flew into the wine, and the priest fished it out and continued instead of drinking the cup whole himself. The priest dismisses the assistant but when alone with Henry admits that these accusations could cause him trouble. He sees the assistant's unhappiness and loneliness as the underlying cause and asks Henry to help. The assistant was once in love, before his mother drove the girl away. The priest has recently heard that the girl is begging in a nearby village and destitute, but still devoted and virtuous. He wants Henry to visit her and persuade her to return, and gives him a book of theology to give her.\n\nThe girl will take some persuading, because the assistant's mother told her that he was the one who ordered her driven away, while telling the assistant that the girl was sent by the devil. If Henry persuades her, she will return. Then Henry must persuade the assistant that his mother was mistaken, and give examples of her virtue. If this works then the two immediately start discussing St Anne's three husbands and other theological questions, lost in the discussion, and the priest is satisfied.",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "Split across two scenes ('Holy Jest' -> 'Letter of the Law') leading into 'A Beggar's Heart' and 'Blind Pride' as a four-part Kuttenberg–Sedletz–Bylany arc.",
+      "Brother Thomas at the Sedletz gate answers Benesh's inquiry in place of the Abbot indoors so the encounter occurs in accessible exterior Abbey grounds, delivering the exact Thomas Aquinas ruling on boorishness (ST II-II q. 168 a. 4).",
+      "In 'Letter of the Law', Father Dominic's red-leather Quaestiunculae is recovered from Heinz Torwart near Havel's Tavern (lent on a wager) to give the player persuasion/intimidation/payment/stealth agency."
+    ],
+    "landing_page_file": "holy-jest.html",
+    "citations": [
+      {
+        "citation_id": "aquinas-summa-ii-ii-q168",
+        "relation": "primary_historical_work",
+        "short_title": "Thomas Aquinas, Summa Theologiae II-II, q. 168, a. 2–4 ('Whether there can be a virtue about games, and whether there is a sin in lack of mirth')",
+        "bibliographic_citation": "Thomas Aquinas, Summa Theologiae, Secunda Secundae, Quaestio 168, Articuli 2–4 (c. 1271–72), citing Aristotle's Nicomachean Ethics IV.8 on eutrapelia vs. the boorish agrestis.",
+        "date_and_place": "c. 1271–72 · Standard theological authority at Prague & Sedlec c. 1400",
+        "summary": "Brother Thomas's exact reply to Benesh Bell: Aquinas rules that moderate mirth and playful speech restore the soul, whereas a man who never says anything playful and is burdensome to others' recreation is 'boorish and rude' (agrestis et durus) and sins by defect.",
+        "original_excerpt": "Ad tertium dicendum quod in rebus humanis illud quod est contra rationem, est peccatum. Est autem contra rationem ut aliquis se aliis onerosum exhibeat, puta dum nihil delectabile exhibet, et etiam delectationes aliorum impedit... Et ideo tales sunt vitiosi, et dicuntur duri et agrestes, ut Philosophus dicit, in IV Ethic.",
+        "english_translation": "Whatever is against reason in human affairs is sinful. Now it is against reason for a man to be burdensome to others, by offering no pleasure himself and hindering the enjoyment of others... Wherefore such men are vicious, and are called boorish and rude, as the Philosopher states (Ethics IV, 8).",
+        "url": "https://www.newadvent.org/summa/3168.htm#article4",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-1684",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1684)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].",
+        "date_and_place": "1393 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "Direct 1393 Kutná Hora consistory record: a Kutná Hora preacher was forced to swear under pain of a year's imprisonment neither to tell fables nor to laugh or weep during sermons — the historical spark for Benesh Bell's complaint against Father Dominic. (Archival summary: A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.)",
+        "original_excerpt": "promisit, quod ipse amodo non predicabit ad populum fabulas (?) vel alias scripturas appogrifas, sed tantummodo ewangelium et sacram scripturam a ss. patribus approbatam, sicut predicatores catholici solent predicare, et promisit in sermonibus neque ridere neque flere sub pena carceris unius anni",
+        "english_translation": "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty of one year's prison",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=109",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/127.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you out here praying in the churchyard, and not in the church?",
+          "ui_prompt": "Why are you out here praying in the churchyard, and not in the church?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you go to Sedletz yourself?",
+          "ui_prompt": "Why can't you go to Sedletz yourself?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Benesh Bell's letter to the Sedletz monastery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for the Abbot, from Benesh Bell.",
+          "ui_prompt": "I have a letter for the Abbot, from Benesh Bell.",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Another parish grievance? Hand it here. I read everything before it wastes the Abbot's time. Let's see...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Hah! Unless the jokes are indecent, your flock is lucky. This is for secular priests. Tell him Aquinas says a man who never makes others laugh sins by defect.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_read",
+          "provenance": "npc_quest_lines.hand_read",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Brother Thomas. Benesh Bell will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh Bell",
+          "text": "Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Sins by defect? Aquinas said no such thing. Well. Perhaps he did. Here is your coin. I shall have to pray on this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "And you, Henry? You've walked to Sedletz and back on this. What do you make of it? Has a priest any business making his flock laugh?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_ask",
+          "provenance": "npc_quest_lines.opinion_ask",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I think God likes laughter. He made us able to, didn't He?",
+          "ui_prompt": "I think God likes laughter. He made us able to, didn't He?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1",
+          "provenance": "npc_quest_lines.opinion_1",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "He made us able to sin, too, and I don't hear anyone calling that a blessing. But... Aquinas. Hm. Go and tell Father Dominic what the monk said, if you like; he'll enjoy it more than I do, and he may have a use for a man who's walked to Sedletz and back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1_reply",
+          "provenance": "npc_quest_lines.opinion_1_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered Benesh's letter, but the monk at the door just laughed. He sent back word that a man who never jokes is the one committing a sin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "opinion_1"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you out here praying in the churchyard, and not in the church?",
+          "ui_prompt": "Why are you out here praying in the churchyard, and not in the church?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Benesh Bell's letter to the Sedletz monastery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for the Abbot, from Benesh Bell.",
+          "ui_prompt": "I have a letter for the Abbot, from Benesh Bell.",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Another parish grievance? Hand it here. I read everything before it wastes the Abbot's time. Let's see...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Hah! Unless the jokes are indecent, your flock is lucky. This is for secular priests. Tell him Aquinas says a man who never makes others laugh sins by defect.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_read",
+          "provenance": "npc_quest_lines.hand_read",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Brother Thomas. Benesh Bell will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh Bell",
+          "text": "Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Sins by defect? Aquinas said no such thing. Well. Perhaps he did. Here is your coin. I shall have to pray on this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "And you, Henry? You've walked to Sedletz and back on this. What do you make of it? Has a priest any business making his flock laugh?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_ask",
+          "provenance": "npc_quest_lines.opinion_ask",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I think God likes laughter. He made us able to, didn't He?",
+          "ui_prompt": "I think God likes laughter. He made us able to, didn't He?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1",
+          "provenance": "npc_quest_lines.opinion_1",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "He made us able to sin, too, and I don't hear anyone calling that a blessing. But... Aquinas. Hm. Go and tell Father Dominic what the monk said, if you like; he'll enjoy it more than I do, and he may have a use for a man who's walked to Sedletz and back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1_reply",
+          "provenance": "npc_quest_lines.opinion_1_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered Benesh's letter, but the monk at the door just laughed. He sent back word that a man who never jokes is the one committing a sin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "opinion_1"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "deliver_opened",
+      "title": "Break Seal & Read Letter En Route (`opened`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you out here praying in the churchyard, and not in the church?",
+          "ui_prompt": "Why are you out here praying in the churchyard, and not in the church?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you go to Sedletz yourself?",
+          "ui_prompt": "Why can't you go to Sedletz yourself?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Benesh Bell's letter to the Sedletz monastery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "world_action",
+          "speaker": "World (Letter Read)",
+          "text": "Brother Thomas,\\n\\nI entrust this sealed inquiry to your hands, that you might bring it before the Abbot of Sedletz. I write to seek his learned judgment on a matter of parish discipline. Is it permitted by theological law for a priest to make jests and provoke laughter from the pulpit during the holy mass? My superior treats the sacred rites as a tavern comedy, to the great scandal of the devout. I pray you secure a ruling to correct this mockery of our vows, that I might show it to him and restore true reverence to our flock.\\n\\nYours in strict obedience,\\nBenesh Bell, Parish Clerk",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "npc_quest_lines.letter",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I broke the wax seal and read Benesh's letter. It's a stiff complaint asking if theological law allows a priest to make people laugh during mass.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_opened",
+          "provenance": "npc_quest_lines.log_opened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for the Abbot, from Benesh Bell.",
+          "ui_prompt": "I have a letter for the Abbot, from Benesh Bell.",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Another parish grievance? Hand it here. I read everything before it wastes the Abbot's time. Let's see...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Thomas",
+          "text": "Hah! Unless the jokes are indecent, your flock is lucky. This is for secular priests. Tell him Aquinas says a man who never makes others laugh sins by defect.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_holder_hand_read",
+          "provenance": "npc_quest_lines.hand_read",
+          "dialog_file": "q_1b754e7e1163_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Brother Thomas. Benesh Bell will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh Bell",
+          "text": "Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "ui_prompt": "He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told",
+          "provenance": "npc_quest_lines.told",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Sins by defect? Aquinas said no such thing. Well. Perhaps he did. Here is your coin. I shall have to pray on this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "And you, Henry? You've walked to Sedletz and back on this. What do you make of it? Has a priest any business making his flock laugh?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_ask",
+          "provenance": "npc_quest_lines.opinion_ask",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I think God likes laughter. He made us able to, didn't He?",
+          "ui_prompt": "I think God likes laughter. He made us able to, didn't He?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1",
+          "provenance": "npc_quest_lines.opinion_1",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "He made us able to sin, too, and I don't hear anyone calling that a blessing. But... Aquinas. Hm. Go and tell Father Dominic what the monk said, if you like; he'll enjoy it more than I do, and he may have a use for a man who's walked to Sedletz and back.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opinion_1_reply",
+          "provenance": "npc_quest_lines.opinion_1_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "opinion_1"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered Benesh's letter, but the monk at the door just laughed. He sent back word that a man who never jokes is the one committing a sin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "opinion_1"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you out here praying in the churchyard, and not in the church?",
+          "ui_prompt": "Why are you out here praying in the churchyard, and not in the church?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you go to Sedletz yourself?",
+          "ui_prompt": "Why can't you go to Sedletz yourself?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Benesh Bell's letter to the Sedletz monastery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh Bell",
+          "text": "Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm not carrying your letter to Sedletz.",
+          "ui_prompt": "I'm not carrying your letter to Sedletz.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_keep",
+          "provenance": "npc_quest_lines.keep",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "You swore to carry it! Lord preserve us, I'm surrounded by idle fools. Give it back to me at once.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_kept_reply",
+          "provenance": "npc_quest_lines.kept_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Benesh I wouldn't deliver his letter. He was furious, but the Abbot of Sedletz probably has better things to do anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_completed_kept",
+          "provenance": "npc_quest_lines.log_completed_kept",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "keep"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "kept"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you out here praying in the churchyard, and not in the church?",
+          "ui_prompt": "Why are you out here praying in the churchyard, and not in the church?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why can't you go to Sedletz yourself?",
+          "ui_prompt": "Why can't you go to Sedletz yourself?",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Benesh Bell's letter to the Sedletz monastery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Benesh Bell",
+          "text": "Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Benesh Bell",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_1b754e7e1163_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Benesh Bell I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_1b754e7e1163_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

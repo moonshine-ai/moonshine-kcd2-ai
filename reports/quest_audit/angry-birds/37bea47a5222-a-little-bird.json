@@ -1,0 +1,1119 @@
+{
+  "quest_id": "37bea47a5222",
+  "name": "A Little Bird",
+  "kind": "deliver",
+  "story_id": "angry-birds",
+  "story_title": "The Cursed Coat",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "ksuc_man_63",
+  "giver_name": "William",
+  "target_soul": "krab_man_30",
+  "target_name": "John",
+  "report_md": "angry-birds/37bea47a5222-a-little-bird.md",
+  "scorecard": {
+    "quest_id": "37bea47a5222",
+    "overall_score": 88.2,
+    "raw_score": 91.9,
+    "mechanical_subscore": 23.5,
+    "sense_epistemic_subscore": 27.8,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 15.6,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "Logical follow-up to the predecessor quest. The motivations for writing a letter (stiff knees, pride) are perfectly grounded.",
+      "epistemic_hygiene": "Generally clean, but John explicitly references the letter's intact seal even on the path where Henry has already broken it.",
+      "voice_fluency": "Strong, authentic voices for both William and John. The letter itself reads exactly like a gruff but caring older tradesman offering advice.",
+      "period_bible_fit": "Excellent use of the off-screen hospitality rule for the reward. No anachronisms; perfectly captures the tone of the world.",
+      "fun_and_engagement": "A simple A-to-B delivery, but carries strong emotional weight and character continuity from the previous quest."
+    },
+    "executive_summary": "The quest serves as a lovely, grounded follow-up to 'The Cursed Coat', fulfilling the source material's resolution perfectly. The letter mechanic handles the off-screen resolution well without requiring bespoke engine routines. A minor epistemic bleed occurs if Henry breaks the seal on the letter, as John's dialogue currently assumes it is still intact. Otherwise, it is a structurally solid delivery quest with excellent period flavor.",
+    "player_experience": "Players who resolved the first quest peacefully will appreciate this epilogue. The intangible reward (a hot meal and a seat by the fire) is a great use of the off-screen hospitality allowance, making the world feel warm and lived-in without demanding custom inventory rewards.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Plays out smoothly with good characterization."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Cleanly skips the optional questions."
+      },
+      {
+        "path_id": "deliver_opened",
+        "status": "MINOR_ISSUES",
+        "note": "John calls the letter 'sap-sealed' even after Henry's journal notes he broke the seal."
+      },
+      {
+        "path_id": "giver_kept",
+        "status": "PASS",
+        "note": "Appropriately harsh dismissal from William."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard shrug resolution."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "37bea47a5222",
+        "field": "npc_quest_lines.hand_reply",
+        "line_ref": "P3.12",
+        "current_text": "",
+        "problem": "John explicitly calls the letter 'sap-sealed', which contradicts the 'deliver_opened' path where Henry has already broken the seal to read it. Removing the reference avoids needing a dedicated dialogue branch.",
+        "proposed_fix": "From the old man? Let's see what this says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "37bea47a5222",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "",
+        "problem": "Minor repetition: William says 'Kuttenberg' in the offer, and then repeats it immediately in the 'agreed' node.",
+        "proposed_fix": "Good lad. You'll find him at his meat stall, just past the tavern. He spends all day there haggling over venison.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "37bea47a5222",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "P1.01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up hook (Pre-Detected M01). William should actively hail Henry to trigger the quest.",
+        "proposed_fix": "Ay, lad! Come here a moment, I have a favour to ask.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "37bea47a5222",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic opener (Pre-Detected M02). Should be contextualized to William's hail and their previous interaction.",
+        "proposed_fix": "What do you need? Another message to deliver?",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Captures the mentor/mentee dynamic and the practical hunting advice from the original story perfectly through the letter mechanic.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Reflects accurate late-14th-century hunting craft (e.g., Gaston Phoebus) regarding the reading of corvid and songbird alarm calls to locate deer."
+  },
+  "source_dossier": {
+    "story_id": "angry-birds",
+    "story_title": "The Cursed Coat",
+    "source_file": "stories.md",
+    "source_story_text": "A huntsman is frustrated because every time he tries to quietly stalk game he is given away by noisy birds that seem to follow him everywhere and asks Henry for help. Quizzing the huntsman and his colleagues will reveal that he inherited his clothing and equipment from an older hunter who retired. Visiting the old hunter will reveal that he loves feeding birds and they must still recognize his gear and clothing. If the huntsman will scatter some grain when he's trying to hide, the birds will quiet down. The old huntsman also explains that the birds helped him find game, he learned their patterns when they were near a deer or boar. He's happy to teach the new huntsman if he comes to visit.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "gaston-phoebus-livre-de-chasse",
+        "relation": "primary_historical_work",
+        "short_title": "Gaston III Phoebus, Livre de chasse (1387–89) & Central European Beizbücher",
+        "bibliographic_citation": "Gaston Phoebus, Livre de chasse (1387–89); cf. Emperor Frederick II, De arte venandi cum avibus (1240s), on foresters reading warning calls of jays, magpies, and crows around deer and boar.",
+        "date_and_place": "1387–89 · Late-14th-century European hunting craft",
+        "summary": "Medieval huntsmen relied on corvid and songbird alarm calls to locate hidden boar and deer — and knew that tame or grain-fed birds following a forester's familiar coat would give a stalker away.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://en.wikipedia.org/wiki/Livre_de_chasse",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-8406",
+        "relation": "period_archival_parallel",
+        "short_title": "Pseudo-Bernard on running a household (#8406)",
+        "bibliographic_citation": "oddělení vývoje jazyka ÚJČ AV ČR (Vokabulář webový), Řeč Bernarda doktora k velebnému a statečnému rytieři Rejmundovi o řádném hospodářství (2021), p. 174r [Record #8406].",
+        "date_and_place": "13th c. (Czech ms. of 1447) · Bohemia / Moravia",
+        "summary": "Old Czech household husbandry rules on scattering grain and managing yard fowl and game. (Archival summary: Working servants should be fed coarse, plain food, and abundantly on feast days, but never luxuriously, because a spoiled and greedy servant will never change his bad habits until death.)",
+        "original_excerpt": "Čeled svú dělnú hrubým a nerozkošným pokrmem krm a svátečnie dni hojně, ale vždy nerozkošně čeled krm. Neb který sě člověk roztrhne a lakotný učiní, těžce jinak leč smrtí obyčeje promění.",
+        "english_translation": "Feed your working servants with coarse and unluxurious food, and on feast days abundantly, but always unluxuriously feed the servants. For a person who tears loose and makes himself greedy, will hardly change his habits otherwise than by death.",
+        "url": "https://vokabular.ujc.cas.cz/moduly/edicni/edice/106bea81-ac2c-4aee-b699-c9e5700b4a8b/plny-text/s-aparatem/folio/174r",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why write a letter instead of telling him?",
+          "ui_prompt": "Why write a letter instead of telling him?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver William's letter to John.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've a letter for you from William in Suchdol.",
+          "ui_prompt": "I've a letter for you from William in Suchdol.",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "John",
+          "text": "From the old man? Let's see what this sap-sealed thing says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to John. William will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I gave John your letter.",
+          "ui_prompt": "I gave John your letter.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Sit yourself down, lad, the stew is hot and there's room by the hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered William's letter to John at the market. The old huntsman gave me a hot meal and a spot by his hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver William's letter to John.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've a letter for you from William in Suchdol.",
+          "ui_prompt": "I've a letter for you from William in Suchdol.",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "John",
+          "text": "From the old man? Let's see what this sap-sealed thing says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to John. William will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I gave John your letter.",
+          "ui_prompt": "I gave John your letter.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Sit yourself down, lad, the stew is hot and there's room by the hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered William's letter to John at the market. The old huntsman gave me a hot meal and a spot by his hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "deliver_opened",
+      "title": "Break Seal & Read Letter En Route (`opened`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why write a letter instead of telling him?",
+          "ui_prompt": "Why write a letter instead of telling him?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver William's letter to John.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "world_action",
+          "speaker": "World (Letter Read)",
+          "text": "John,\n\nStop thrashing about the woods like a frightened boar. The birds only flock to you because I kept grain in those coat pockets for ten winters. They think you are a walking larder. Scatter a handful of seed when you reach your blind and they will quiet down and feed.\n\nMore than that, they will tell you where the deer are hiding if you know how to watch them. Come to Suchdol before Saint Wenceslas's day. I will show you how to use them, provided you bring a haunch of something edible. Your father need not know.\n\nWilliam",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "npc_quest_lines.letter",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I broke the seal on William's letter. He told the boy to scatter grain to quiet the birds, and offered to teach him how to spot deer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_opened",
+          "provenance": "npc_quest_lines.log_opened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've a letter for you from William in Suchdol.",
+          "ui_prompt": "I've a letter for you from William in Suchdol.",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "John",
+          "text": "From the old man? Let's see what this sap-sealed thing says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_37bea47a5222_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to John. William will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I gave John your letter.",
+          "ui_prompt": "I gave John your letter.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Sit yourself down, lad, the stew is hot and there's room by the hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I delivered William's letter to John at the market. The old huntsman gave me a hot meal and a spot by his hearth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why write a letter instead of telling him?",
+          "ui_prompt": "Why write a letter instead of telling him?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver William's letter to John.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I don't have the letter. It's lost.",
+          "ui_prompt": "I don't have the letter. It's lost.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_keep",
+          "provenance": "npc_quest_lines.keep",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lost it? Or just couldn't be bothered? Bloody hell, lad, you're as useless as a wet bowstring. Get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_kept_reply",
+          "provenance": "npc_quest_lines.kept_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "keep"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told William I lost the letter to John, and he told me to get out of his sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_completed_kept",
+          "provenance": "npc_quest_lines.log_completed_kept",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "keep"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "kept"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why write a letter instead of telling him?",
+          "ui_prompt": "Why write a letter instead of telling him?",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver William's letter to John.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_37bea47a5222_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told William I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_37bea47a5222_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

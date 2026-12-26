@@ -1,0 +1,761 @@
+{
+  "quest_id": "40b49f90c3fc",
+  "name": "Under the Light of the Moon",
+  "kind": "duel",
+  "story_id": "the-bell-ringer-s-name",
+  "story_title": "In the Stocks",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_51",
+  "giver_name": "Paul Schmidt",
+  "target_soul": "kkut_man_51",
+  "target_name": "Paul Schmidt",
+  "report_md": "the-bell-ringer-s-name/40b49f90c3fc-under-the-light-of-the-moon.md",
+  "scorecard": {
+    "quest_id": "40b49f90c3fc",
+    "overall_score": 65.1,
+    "raw_score": 86.6,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 23.9,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 18.7,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "The core plot is fantastic and the stakeout/ambush logic is sound, but the extortion economics are mathematically inverted in the engine, and the abandon logic relies on completely inappropriate generic helper templates.",
+      "epistemic_hygiene": "Perfect. Henry uses knowledge logically acquired in the predecessor scene to pressure Paul, and the note found on the body works flawlessly with the corpse-looting mechanics.",
+      "voice_fluency": "The dialogue during the confrontation and resolution is exceptionally strong, matching KCD2's dry, unsentimental tone perfectly (especially Henry's kill dialogue). Dragged down only by the generic abandon placeholders and a slight redundancy in the accept stitching.",
+      "period_bible_fit": "Excellent period texture and believable stakes, but violates the strict offscreen technical limits by promising the player can meet Paul at the tavern in the evening, directly contradicting his coded 08:00-20:00 schedule at the gravedigger's parcel.",
+      "fun_and_engagement": "The ambush twist structurally fulfills the promise of a showdown with the sinister sacristan. The spare/kill choice feels appropriately weighty, and looting a mysterious note of initials ties the local dispute into a compelling larger narrative."
+    },
+    "executive_summary": "A moody, incredibly well-written, and dramatically satisfying climax to the 'In the Stocks' quest chain. The ambush twist and the subsequent spare/kill moral choice are beautifully executed with top-tier KCD2 dialogue. However, the scene suffers from a critical mechanical inversion where Henry accidentally pays the sacristan textually extorts him, a technical schedule mismatch, and placeholders in the abandon path.",
+    "player_experience": "Players will be highly engaged by the sudden escalation from parish blackmail to a moonlight ambush. Henry's lines during the spare and kill resolutions are punchy, grounded, and perfectly in character. The immersion is broken mechanically if they spare Paul (losing 20 groschen instead of gaining his purse) or if they try to abandon the duel (which bizarrely triggers generic fetch-quest refusal dialogue).",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "BROKEN",
+        "note": "Textually brilliant, but mechanically broken: sparing Paul to rob him will deduct 20 groschen from Henry's inventory due to the inverted pay_groschen variable."
+      },
+      {
+        "path_id": "duel_kill",
+        "status": "PASS",
+        "note": "The kill sequence and the subsequent discovery of the note on his corpse work flawlessly."
+      },
+      {
+        "path_id": "abandon",
+        "status": "BROKEN",
+        "note": "Backing down from a lethal duel using generic 'I can't help you with this errand' dialogue completely shatters the narrative context."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "40b49f90c3fc",
+        "field": "npc_quest_lines.abandon",
+        "line_ref": "P3.11",
+        "current_text": "",
+        "problem": "Henry uses generic fetch-quest refusal dialogue ('I can't help you with this after all') to back down from a deadly ambush/duel.",
+        "proposed_fix": "I've changed my mind. I'm not going to any yard.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "40b49f90c3fc",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P3.12",
+        "current_text": "",
+        "problem": "Paul responds to Henry backing out of a duel with generic fetch-quest acceptance dialogue ('So be it. I'll manage on my own.').",
+        "proposed_fix": "Found your sense, did you? Good. Now stay out of my way.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "40b49f90c3fc",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "P1.04",
+        "current_text": "",
+        "problem": "Henry asks Paul to 'Name your yard, then' immediately after Paul explicitly stated 'an empty yard behind the gravedigger's' in the preceding line, causing an awkward conversational repetition.",
+        "proposed_fix": "You're on. I'll be there.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "40b49f90c3fc",
+        "field": "npc_quest_lines.pay_groschen",
+        "line_ref": "Mechanics",
+        "current_text": "",
+        "problem": "The quest slate has `pay_groschen=20` and `reward_groschen=0`. This means Henry will pay Paul 20 groschen when sparing him, directly contradicting the narrative where Henry extorts Paul for 'his purse, every groschen in it, for his life'.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change `pay_groschen` to 0 and set `reward_groschen` to a substantial payout (e.g., 150-300 groschen) to reflect Henry taking Paul's savings.",
+          "Remove `pay_groschen` entirely and add a physical coin purse item to `reward_class`."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "bible_period",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "40b49f90c3fc",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.03",
+        "current_text": "",
+        "problem": "Paul tells Henry to meet him at the tavern in the evening to trigger the fast travel, but Paul's daily schedule strictly keeps him at the gravedigger's house (`ceska parcel02`) all day. The player will never find him at the tavern.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite Paul's `offer` and `agreed` dialogue to tell Henry to find him at his lodgings/yard in the evening instead of the tavern.",
+          "Override Paul's schedule metadata to ensure he actually visits Havel's tavern in the evening."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Expanding the historical visitation report of a corrupt sacristan into a multi-part parish noir that culminates in a back-alley ambush and a spare/kill choice is an excellent, highly sympathetic adaptation of the source premise.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects 1403 Bohemia's parish politics, the threat of the bailiff, and minor clergy skimming parish funds, maintaining the earthy, mundane tone of the historical 1379 Visitation record."
+  },
+  "source_dossier": {
+    "story_id": "the-bell-ringer-s-name",
+    "story_title": "In the Stocks",
+    "source_file": "generated-stories.md",
+    "source_story_text": "The silver cup and cross went from a Kuttenberg church at Easter, and the bell-ringer was put in the stocks a day for it and let go for want of proof; nobody has spoken to him since and the priest has stopped paying him. He knows who did it, he says: the sacristan, who has kept the church's keys and the offertory box for eleven years and worn a new coat every winter. He wants his name back more than his wages. The sacristan, a smooth man, denies it and points out that a bell-ringer would say that. The cup and cross are in the sacristan's chest at home. Henry can steal them and hand them to the priest as found (the bell-ringer is cleared and the sacristan knows who did it), hand them to the priest with the sacristan's name (the sacristan hangs, probably), or take them to the sacristan and name a price for his silence.",
+    "companion_story_text": "",
+    "requirements": [
+      "A church in Kuttenberg with a named priest, a sacristan or verger, and a bell-ringer or other low servant in its circle."
+    ],
+    "drawn_from": "the bell-ringer blamed and imprisoned for stolen church ornaments while the sacristan Duchco collected the bell-ringer's income for years without accounting for it (#233); a former parson who alienated a pearl amice and a monstrance and came to the archdeacon's house to deny it (#346).",
+    "feasibility_note": "a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself.",
+    "intentional_adaptations": [
+      "Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.",
+      "Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a chalice and pewter cross (existing classes) placed in the sacristan's inventory, where steal is the natural path and persuade / threaten the loud ones; the three endings are three completed logs and three reputation changes, one of them a faction one for the church. The stocks are spoken about. \"Putting them back\" is a hand-in to the priest, since nothing can be placed in the church itself."
+    ],
+    "landing_page_file": "in-the-stocks.html",
+    "citations": [
+      {
+        "citation_id": "hap-233",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#233)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 54 [Record #233].",
+        "date_and_place": "1379 · Praha (ecclesia sancti Egidii)",
+        "summary": "Procopius Wasserman reports that after church ornaments were stolen, the bell-ringer was blamed and imprisoned, while the sacristan Duchco collected the bell-ringer's income for years without accounting for it.",
+        "original_excerpt": "Item dicit, quod clenodia et que- dam ornamentabb) quamplura, que non enumerat, erant a dicta ecclesia per furtum ablata, videlicet monstrancie, homiralia, calices et alia, de quibus anima campanatoris inculpabatur et incarceratus fuitcc), pro quibus domi- nus Duchco sacristanus pluribus annis fructus dicte campanarie percepit et de eisdem nondum reddidit racionem.",
+        "english_translation": "Also he says, that jewels and very many certain ornaments, which he does not enumerate, were taken from the said church by theft, namely monstrances, corporals, chalices and others, for which the soul of the bell-ringer was blamed and he was imprisoned, for which the lord Duchco the sacristan for many years collected the fruits of the said bell-ringer's office and has not yet returned an account of them.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=54",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/56.jpg"
+      },
+      {
+        "citation_id": "hap-346",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#346)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 98 [Record #346].",
+        "date_and_place": "1380 · Praha (Ecclesia sancti Benedicti)",
+        "summary": "The parson Michael deposes that his predecessor, brother Nicolaus, alienated two amices from the church, one often pledged for 5 shock and one with pearls. Another deponent, Peregrinus, heard the same about one amice, and says Nicolaus also took or lost a monstrance.",
+        "original_excerpt": "erat unum humerale, quod sepius obligabatur in V sexagenis, aliena- tum est ab ecclesia per precessorem suum fratrem Nicolaum, nunc plebanum et commendatorem in Broda Teotonicali, qui eciam unum aliud humerale alienavit de margaritis, prout retulit sibi frater Lucas",
+        "english_translation": "there was an amice, which was often pledged for 5 shock, alienated from the church by his predecessor brother Nicolaus, now parson and commendator in German Brod, who also alienated another amice with pearls, as brother Lucas reported to him",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=98",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/100.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "You again. Benesh's errand-boy. Lost, brother, or come to buy a grave? I've one dug and nobody in it yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "ui_prompt": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Do you now. A vagrant and a thief's friend, come to frighten the sacristan in his own town. Listen to me, brother. You want this settled? Then we settle it like men, not like gossips running to the bailiff. There's an empty yard behind the gravedigger's. Meet me there under the light of the moon, you and I, and whichever of us walks out of it has the right of it. Any evening you've the stomach for it, you'll find me in the tavern. I'll walk you there myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Name your yard, then. I'll be there.",
+          "ui_prompt": "Name your yard, then. I'll be there.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "The yard behind the gravedigger's, south-east of the church, where nothing grows. Come to the tavern of an evening, when it's dark enough that the watch won't trouble us, and we'll go together. Don't keep me waiting too many nights.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's dark enough. Let's go to your yard now.",
+          "ui_prompt": "It's dark enough. Let's go to your yard now.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel",
+          "provenance": "npc_quest_lines.fast_travel",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Now? Good. After you, brother. I know the way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel_reply",
+          "provenance": "npc_quest_lines.fast_travel_reply",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find Paul Schmidt in the evening and go with him to the yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul Schmidt laughed at my threat and offered me a duel instead: the empty yard behind the gravedigger's, south-east of the church, under the light of the moon. Any evening I'm ready I'm to find him in the tavern, and he'll walk me there himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The moment we reached the yard Paul called me a trusting idiot and laughed. Two armed men came at me from behind on his word, and he drew on me too. So much for a duel between men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_ambushed",
+          "provenance": "npc_quest_lines.log_ambushed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul's two hired men are down and Paul is on his knees, begging for his life and offering me every groschen he has if I let him run.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_cowed",
+          "provenance": "npc_quest_lines.log_cowed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "Enough! Enough, for the love of God! I yield! Don't ... listen to me. I've money, more than you'd think, and it's yours, all of it. I'll leave Kuttenberg tonight and you'll never see my face again, I swear it on the altar. Only let me live!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_beg",
+          "provenance": "npc_quest_lines.beg",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "dec1"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your purse. All of it. Then run, and if I ever see you in this town again I'll finish what your friends started.",
+          "ui_prompt": "Your purse. All of it. Then run, and if I ever see you in this town again I'll finish what your friends started.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_spare",
+          "provenance": "npc_quest_lines.spare",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "spare"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Here, take it, every groschen, it's all there. You'll not see me again. God keep you, brother. God keep you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_spare_reply",
+          "provenance": "npc_quest_lines.spare",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "spare"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I let Paul Schmidt live. He gave me his purse, every groschen, and ran for the gate, swearing I'd never see him in Kuttenberg again. I believe him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "beg",
+          "spare"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "accept_ft_go"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "duel_kill",
+      "title": "Refuse Surrender & Kill Opponent (`kill`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "You again. Benesh's errand-boy. Lost, brother, or come to buy a grave? I've one dug and nobody in it yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "ui_prompt": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Do you now. A vagrant and a thief's friend, come to frighten the sacristan in his own town. Listen to me, brother. You want this settled? Then we settle it like men, not like gossips running to the bailiff. There's an empty yard behind the gravedigger's. Meet me there under the light of the moon, you and I, and whichever of us walks out of it has the right of it. Any evening you've the stomach for it, you'll find me in the tavern. I'll walk you there myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Name your yard, then. I'll be there.",
+          "ui_prompt": "Name your yard, then. I'll be there.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "The yard behind the gravedigger's, south-east of the church, where nothing grows. Come to the tavern of an evening, when it's dark enough that the watch won't trouble us, and we'll go together. Don't keep me waiting too many nights.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's dark enough. Let's go to your yard now.",
+          "ui_prompt": "It's dark enough. Let's go to your yard now.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel",
+          "provenance": "npc_quest_lines.fast_travel",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Now? Good. After you, brother. I know the way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel_reply",
+          "provenance": "npc_quest_lines.fast_travel_reply",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find Paul Schmidt in the evening and go with him to the yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul Schmidt laughed at my threat and offered me a duel instead: the empty yard behind the gravedigger's, south-east of the church, under the light of the moon. Any evening I'm ready I'm to find him in the tavern, and he'll walk me there himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The moment we reached the yard Paul called me a trusting idiot and laughed. Two armed men came at me from behind on his word, and he drew on me too. So much for a duel between men.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_ambushed",
+          "provenance": "npc_quest_lines.log_ambushed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul's two hired men are down and Paul is on his knees, begging for his life and offering me every groschen he has if I let him run.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_cowed",
+          "provenance": "npc_quest_lines.log_cowed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "Enough! Enough, for the love of God! I yield! Don't ... listen to me. I've money, more than you'd think, and it's yours, all of it. I'll leave Kuttenberg tonight and you'll never see my face again, I swear it on the altar. Only let me live!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_beg",
+          "provenance": "npc_quest_lines.beg",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "dec1"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You'd have had me cut down from behind in the dark and gone back to your jug. There's nothing in that purse worth your life, Schmidt, and nothing in you worth sparing.",
+          "ui_prompt": "You'd have had me cut down from behind in the dark and gone back to your jug. There's nothing in that purse worth your life, Schmidt, and nothing in you worth sparing.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_kill",
+          "provenance": "npc_quest_lines.kill",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "kill"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "No ... no, wait, I can give you names, I can give you the whole ... Mother of God, not like this, not in the dirt ...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_kill_reply",
+          "provenance": "npc_quest_lines.kill",
+          "dialog_file": "q_40b49f90c3fc_beg.xml",
+          "sequence_name": "kill"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul Schmidt is dead in the yard where he meant to have me killed. There was a note on his body: a column of initials with what look like sums of money against each. Whatever Paul was, he wasn't thieving for himself alone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "beg",
+          "kill"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "accept_ft_go"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "You again. Benesh's errand-boy. Lost, brother, or come to buy a grave? I've one dug and nobody in it yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "ui_prompt": "I know whose chest the chalice came out of, Schmidt. Leave Benesh be, or the bailiff hears it from me.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Do you now. A vagrant and a thief's friend, come to frighten the sacristan in his own town. Listen to me, brother. You want this settled? Then we settle it like men, not like gossips running to the bailiff. There's an empty yard behind the gravedigger's. Meet me there under the light of the moon, you and I, and whichever of us walks out of it has the right of it. Any evening you've the stomach for it, you'll find me in the tavern. I'll walk you there myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Name your yard, then. I'll be there.",
+          "ui_prompt": "Name your yard, then. I'll be there.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "The yard behind the gravedigger's, south-east of the church, where nothing grows. Come to the tavern of an evening, when it's dark enough that the watch won't trouble us, and we'll go together. Don't keep me waiting too many nights.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It's dark enough. Let's go to your yard now.",
+          "ui_prompt": "It's dark enough. Let's go to your yard now.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel",
+          "provenance": "npc_quest_lines.fast_travel",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "Now? Good. After you, brother. I know the way.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_fast_travel_reply",
+          "provenance": "npc_quest_lines.fast_travel_reply",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "accept_ft_go"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find Paul Schmidt in the evening and go with him to the yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Paul Schmidt laughed at my threat and offered me a duel instead: the empty yard behind the gravedigger's, south-east of the church, under the light of the moon. Any evening I'm ready I'm to find him in the tavern, and he'll walk me there himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Paul Schmidt",
+          "text": "Still breathing, brother? Found your stomach yet, or is it another night of errands?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Paul Schmidt",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_40b49f90c3fc_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I've let Paul Schmidt's challenge go. Let the bailiff deal with him, if he ever does.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_40b49f90c3fc_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "accept_ft_go"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

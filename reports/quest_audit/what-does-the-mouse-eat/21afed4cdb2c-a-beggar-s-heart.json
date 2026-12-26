@@ -1,0 +1,2215 @@
+{
+  "quest_id": "21afed4cdb2c",
+  "name": "A Beggar's Heart",
+  "kind": "ask",
+  "story_id": "what-does-the-mouse-eat",
+  "story_title": "Holy Jest",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_136",
+  "giver_name": "Father Dominic",
+  "target_soul": "kbyl_woman_17",
+  "target_name": "Bald Ellen",
+  "report_md": "what-does-the-mouse-eat/21afed4cdb2c-a-beggar-s-heart.md",
+  "scorecard": {
+    "quest_id": "21afed4cdb2c",
+    "overall_score": 70.3,
+    "raw_score": 75.8,
+    "mechanical_subscore": 15.5,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The causality is clear and the character motivations are thoroughly believable. Deducting slightly because a beggar being bribed to reveal her deepest romantic secret is mechanically functional but mildly abrupt.",
+      "epistemic_hygiene": "There is a major epistemic leak: the `log_started` journal entry explicitly mentions the mother's lies, which Henry only learns if he selects the optional `more_2` dialogue path. If the player skips straight to `accept`, Henry magically knows this backstory in his journal. Furthermore, Henry's lie option is overly prescient.",
+      "voice_fluency": "Excellent character voices. Father Dominic's compassionate but exasperated tone and Ellen's dignified sorrow both shine. The dialogue avoids modern phrasing completely.",
+      "period_bible_fit": "Overall world texture is great, but includes a minor slip against the Bible rules by using 'an hour or two's walk' to describe travel distance.",
+      "fun_and_engagement": "It is a simple fetch-information quest, but it is elevated by having real human stakes. The player feels invested in the outcome because the characters' grief feels genuine."
+    },
+    "executive_summary": "The quest provides a strong, emotionally grounded bridge in the 'Holy Jest' arc, capturing the mundane yet deeply human stakes of a priest trying to mend his stubborn clerk's broken heart. The dialogue voices are excellent and the transition to the theological marriage debate is set up well. The primary issues are a major epistemic leak in the starting journal (revealing information hidden behind an optional dialogue node), a missing inventory item for the promised relic reward, and a minor anachronism regarding travel time.",
+    "player_experience": "Players will appreciate the quiet shift from the comedic tone of the previous quest into a poignant, character-driven errand. The interactions feel genuinely sympathetic, and the ability to lie or withhold the truth from the priest offers satisfying moral latitude.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows beautifully with all exposition acquired."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Henry's starting journal entry documents Benesh's mother's lies, which Henry was never told in this path."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Fallback to paying works mechanically and narratively."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Provides a clean alternative for non-persuasive players."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Henry guesses Ellen's exact phrasing ('freeze in a ditch') before ever visiting her."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Correctly penalizes the player for withholding the truth, with excellent dialogue from the priest."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Appropriately grim ending that fits the world's tone."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard abandonment handler."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "[P2.06] npc_quest_text.log_started",
+        "current_text": "",
+        "problem": "The starting log mentions that Ellen was 'driven off by his mother's lies', but Henry only learns this if he asks the optional 'And what is she to you?' question.",
+        "proposed_fix": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is his clerk Benesh's old love, and the archdeacon is not to hear of it.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "[P1.08] npc_quest_lines.agreed",
+        "current_text": "",
+        "problem": "The priest says 'an hour or two's walk', which violates the Bible rule against using hours to measure distance or time.",
+        "proposed_fix": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to if you keep a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "[P5.12] npc_quest_lines.lie",
+        "current_text": "",
+        "problem": "Henry's lie magically predicts Ellen's exact sentiment ('rather freeze in a ditch') without Henry having ever spoken to her.",
+        "proposed_fix": "She told me she has no love left for him, and that he should leave her be.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is empty, so the giver stays silently staring before opening the dialogue menu.",
+        "proposed_fix": "Psst! A word with you, youngster, if you've a moment.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener rather than reacting to the priest's secretive demeanor.",
+        "proposed_fix": "What is it, Father? You look like you're hiding something.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "21afed4cdb2c",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: \"a splinter of bone in a tin case, which he holds to be a saint's and will not say which\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The dialogue explicitly promises and hands over a physical 'saint's bone' relic, but `reward_class` is empty and no item is transferred to the player's inventory.)",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
+          "Assign an existing miscellaneous item GUID (like a bone splinter or unlabelled relic box) to `reward_class` so the player actually receives it.",
+          "Change the dialogue to offer a monetary reward instead (`reward_groschen=15`).",
+          "Change the dialogue so the priest simply offers a blessing, removing the material promise."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Skipping the complex 'mouse eating the host' theological debate to focus directly on Father Dominic's intervention in Benesh and Ellen's tragic romance is an excellent structural adaptation. It keeps the pacing tight while fully preserving the emotional heart and spirit of the original storyline.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The quest beautifully sets up the impending theological debate over the estates of marriage versus virginity (rooted directly in Augustine and Peter Lombard), treating the scholastic context with authenticity and respect."
+  },
+  "source_dossier": {
+    "story_id": "what-does-the-mouse-eat",
+    "story_title": "A Beggar's Heart",
+    "source_file": "stories.md",
+    "source_story_text": "Next in the chain from Merry Salvation. The assistant is scandalized that mice were able to enter a cupboard and gnaw at the host, and even more so when the priest sets a cat to catch them and then throws the remains onto the dung heap. Is this any way to treat the Body of Christ? The assistant asks Henry to kill the remaining mice in the barn and then place their bodies in sanctified ground. The gravedigger catches Henry, and demands he talk to the priest or he'll turn him in to the guards.\n\nThe priest admits he was careless storing the host, but that it stops being a sacrament the moment it leaves the order of human eating, so the substance of bread returns and the mouse eats bread. The assistant then brings up the time a wasp flew into the wine, and the priest fished it out and continued instead of drinking the cup whole himself. The priest dismisses the assistant but when alone with Henry admits that these accusations could cause him trouble. He sees the assistant's unhappiness and loneliness as the underlying cause and asks Henry to help. The assistant was once in love, before his mother drove the girl away. The priest has recently heard that the girl is begging in a nearby village and destitute, but still devoted and virtuous. He wants Henry to visit her and persuade her to return, and gives him a book of theology to give her.\n\nThe girl will take some persuading, because the assistant's mother told her that he was the one who ordered her driven away, while telling the assistant that the girl was sent by the devil. If Henry persuades her, she will return. Then Henry must persuade the assistant that his mother was mistaken, and give examples of her virtue. If this works then the two immediately start discussing St Anne's three husbands and other theological questions, lost in the discussion, and the priest is satisfied.",
+    "companion_story_text": "Companion Opening (`Holy Jest` in `stories.md`): A priest is popular in Kuttenberg because he makes jokes and laughs in the pulpit, and his immediate superior indulges him, but his young assistant is dour and thinks it sacreligious, since Christ never laughed. The assistant wants him forced to be serious in sermons, and will also note that he spends some evenings in the tavern with his parishioners, which he also believes is scandalous. He's tried speaking to the archdeacon, but he's \"friends with the priest\" and ignores the complaints. He can't leave but wants to see a letter delivered into the hands of the Abbot of Sedletz, since he believes monastic orders forbid laughter. Nobody he knows will do this because \"they are on the priest's side\" so he asks Henry to help. If Henry talks to the priest, he'll explain that his assistant was brought up by an excessively-devout widowed mother who sheltered him, but forced him into living by strict rules. The priest has a lot of sympathy for the assistant, since he knew his mother before she died and saw how she mistreated him as a boy. He suggests Henry fetch the \"Quaestiunculae\" book of rules for parish priests from another priest and give it to the assistant to show that laughter isn't covered.\n\nIf Henry does track down the abbot of Sedletz, he'll laugh himself when asked the question, query whether these are indecent jokes, and when reassured tell Henry that if the most pressing issue in the parish is that, then the parishioners are very lucky. Besides which, this is a matter for the priestly hierarchy, not monks. He refuses to waste time on a letter, but instructs Henry to tell the assistant that Thomas Aquinas says that a man who never says anything to make others laugh and is a burden to their recreation sins by defect and is \"boorish\".",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "Intentional stage skip for pacing: the sacristy mice eating the consecrated host (Aquinas ST III q. 80 a. 3) and the wasp-in-the-chalice beat from `stories.md` were deliberately omitted because the four-part 'Holy Jest' arc was already substantial; jumping directly from 'Letter of the Law' into Father Dominic's concern for Benesh's lonely heart and Bald Ellen in Bylany preserves the spirit and emotional core of the story.",
+      "In 'Blind Pride', the `beat` quest kind is intentionally overridden with a three-round theological disputation on the goodness of marriage (armed with chapter-and-verse notes from Brother Thomas at Sedletz) rather than a literal fistfight, culminating in Benesh and Ellen's reconciliation rather than debating St. Anne's three husbands (which is carried by 'Water From a Stone')."
+    ],
+    "landing_page_file": "holy-jest.html",
+    "citations": [
+      {
+        "citation_id": "augustine-lombard-good-of-marriage",
+        "relation": "primary_historical_work",
+        "short_title": "Augustine, De bono coniugali & Peter Lombard, Sententiae IV, dist. 26",
+        "bibliographic_citation": "Augustine of Hippo, De bono coniugali (401 CE), §§3–24 (proles, fides, sacramentum); Peter Lombard, Libri IV Sententiarum (c. 1155), Lib. IV, dist. 26, c. 1–2 ('officium ante peccatum, remedium post peccatum').",
+        "date_and_place": "401 & c. 1155 · Core curriculum of Charles University & Cistercian studia",
+        "summary": "The exact patristic and scholastic texts Brother Thomas writes down for Henry in 'Blind Pride' to refute Benesh's misreadings of 1 Corinthians 7 and Tertullian: marriage was instituted by God in Paradise as a duty before the Fall and blessed as a sacrament and remedy after it, while forbidding marriage is condemned in 1 Timothy 4:1–3.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.newadvent.org/fathers/1309.htm",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "aquinas-summa-iii-q80-a3-mouse",
+        "relation": "primary_historical_work",
+        "short_title": "Thomas Aquinas, Summa Theologiae III, q. 80, a. 3 ad 3 ('Whether a mouse or brute animal eating the consecrated host receives the Body of Christ')",
+        "bibliographic_citation": "Thomas Aquinas, Summa Theologiae, Tertia Pars, Quaestio 80, Articulus 3, ad 3 (c. 1273); cf. Peter Lombard, Sententiae IV, dist. 13 ('Quid sumit mus?').",
+        "date_and_place": "c. 1273 · Famous medieval scholastic quaestio ('Quid sumit mus?')",
+        "summary": "Inspired the authored `stories.md` stage (deliberately skipped in-game to keep the four-part questline concise while preserving its spirit) in which a mouse nibbles a church wafer and theologians debate how the sacramental species behaves outside human reception.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.newadvent.org/summa/4080.htm#article3",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-1684",
+        "relation": "period_archival_parallel",
+        "short_title": "Consistory acts 1392–1393 and 1396–1398 (#1684)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část III (1392-1393, 1396-1398) (1896), p. 109 [Record #1684].",
+        "date_and_place": "1393 · Kutná Hora (Montibus Chuttnis)",
+        "summary": "1393 Kutná Hora consistory act binding a local preacher neither to laugh nor tell fables in the pulpit — anchoring the parish quarrel that opens the four-part 'Holy Jest' storyline. (Archival summary: A preacher from Kutná Hora is made to swear under threat of imprisonment that he will stop telling fables and apocryphal stories to the people, and that he will neither laugh nor cry during his sermons.)",
+        "original_excerpt": "promisit, quod ipse amodo non predicabit ad populum fabulas (?) vel alias scripturas appogrifas, sed tantummodo ewangelium et sacram scripturam a ss. patribus approbatam, sicut predicatores catholici solent predicare, et promisit in sermonibus neque ridere neque flere sub pena carceris unius anni",
+        "english_translation": "promised that he henceforth will not preach fables (?) or other apocryphal writings to the people, but only the gospel and holy scripture approved by holy fathers, as catholic preachers are accustomed to preach, and promised in sermons neither to laugh nor to cry under penalty of one year's prison",
+        "url": "https://www.rbmonline.cz/portal/book/461?lpage=109",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/461/127.jpg"
+      },
+      {
+        "citation_id": "hap-8729",
+        "relation": "period_archival_parallel",
+        "short_title": "Štítný on the estates (chess book) (#8729)",
+        "bibliographic_citation": "Šimek, František, Knížky o hře šachové a jiné (Tomáš ze Štítného) (1956), p. 62 [Record #8729].",
+        "date_and_place": "c. 1376–1400 · Bohemia / Moravia",
+        "summary": "Tomáš Štítný's Old Czech *Knížky o hře šachové a jiné* (c. 1376–1400) explaining the thirty-fold, sixty-fold, and hundred-fold spiritual fruit of marriage, widowhood, and virginity in Bohemian lay households — the exact hierarchy Klara twisted against marriage. (Archival summary: The word of God yields thirty-fold in the hearts of the married, sixty-fold in the widowed, and a hundred-fold in the hearts of virgins.)",
+        "original_excerpt": "slovo Božie, když padne v dobrá srdce lidem stavu manželského, přinese úžitka třidceti, a když v srdce dobrá lidem (ze) stavu vdovského, tehdy v těch šestdesát, ale v panenských srdcích dobrých sto úžitka móž přinésti slovo Božie.",
+        "english_translation": "the word of God, when it falls into good hearts of people of the married estate, brings thirty of yield, and when into good hearts of people (of) the widowed estate, then in those sixty, but in good virgin hearts the word of God can bring a hundred of yield.",
+        "url": "https://www.rbmonline.cz/portal/book/808?lpage=62",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/808/62.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "ui_prompt": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "ui_prompt": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "God help me, I still love him. If I knew it was his mother's doing and not his, I'd return to him in an instant.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She still loves him and would return if she knew he didn't banish her.",
+          "ui_prompt": "She still loves him and would return if she knew he didn't banish her.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic the truth about Ellen and he gave me a bone splinter in a tin case as thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "ui_prompt": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "ui_prompt": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "God help me, I still love him. If I knew it was his mother's doing and not his, I'd return to him in an instant.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She still loves him and would return if she knew he didn't banish her.",
+          "ui_prompt": "She still loves him and would return if she knew he didn't banish her.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic the truth about Ellen and he gave me a bone splinter in a tin case as thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "ui_prompt": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "ui_prompt": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I have no pride left, only my dignity. I won't be made a fool of twice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's a few groschen. Now tell me the truth.",
+          "ui_prompt": "Here's a few groschen. Now tell me the truth.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "Bless you, sir. The truth is I'd go back to Benesh instantly if he hadn't ordered me away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She still loves him and would return if she knew he didn't banish her.",
+          "ui_prompt": "She still loves him and would return if she knew he didn't banish her.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.23]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.24]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic the truth about Ellen and he gave me a bone splinter in a tin case as thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 3 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "ui_prompt": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's a few groschen. Now tell me the truth.",
+          "ui_prompt": "Here's a few groschen. Now tell me the truth.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "Bless you, sir. The truth is I'd go back to Benesh instantly if he hadn't ordered me away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She still loves him and would return if she knew he didn't banish her.",
+          "ui_prompt": "She still loves him and would return if she knew he didn't banish her.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b2e598e6c245_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic the truth about Ellen and he gave me a bone splinter in a tin case as thanks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She told me she'd rather freeze in a ditch than ever go near him again.",
+          "ui_prompt": "She told me she'd rather freeze in a ditch than ever go near him again.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "I feared as much. Her heart was broken too deeply. Take this holy bone, friend, you earned it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic that Ellen refused to ever set foot in Kuttenberg again. He took my word for it and paid me with the bone splinter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "ui_prompt": "Father Dominic sent me. He wants to know if you would ever return to Kuttenberg.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "ui_prompt": "The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Bald Ellen",
+          "text": "God help me, I still love him. If I knew it was his mother's doing and not his, I'd return to him in an instant.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_21afed4cdb2c_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found her, but what she told me is none of your business.",
+          "ui_prompt": "I found her, but what she told me is none of your business.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "You went all that way to tell me nothing? The Lord sees your stubbornness, lad, and I'll keep my relic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned the truth from Ellen but chose not to share it with the priest. He was angry about my silence and kept his holy relic.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Bald Ellen dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Bald Ellen died in the mud of Bylany before I could ask her anything, leaving me to bring the bad news back to the priest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have some bad news, Father. Bald Ellen is dead.",
+          "ui_prompt": "I have some bad news, Father. Bald Ellen is dead.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Dead? Merciful God, the poor girl. Benesh must never know of this, it would destroy him completely.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Bald Ellen died before she could tell me her true feelings. I brought the bad news back to Father Dominic without getting a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Who is this woman, Father?",
+          "ui_prompt": "Who is this woman, Father?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "And what is she to you?",
+          "ui_prompt": "And what is she to you?",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2",
+          "provenance": "npc_quest_lines.more_2",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_more_2_reply",
+          "provenance": "npc_quest_lines.more_2_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "more_2"
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask her, Father. Quietly.",
+          "ui_prompt": "I'll go to Bylany and ask her, Father. Quietly.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Bald Ellen if she would return.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Dominic",
+          "text": "Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P8.13]",
+          "beat_kind": "spoken",
+          "speaker": "Father Dominic",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_21afed4cdb2c_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P8.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Father Dominic I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_21afed4cdb2c_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "more_2"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

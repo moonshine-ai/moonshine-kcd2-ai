@@ -1,0 +1,2163 @@
+{
+  "quest_id": "98521309fed1",
+  "name": "Change for the Worse",
+  "kind": "ask",
+  "story_id": "four-copper-groschen",
+  "story_title": "Bitter Bread",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_317",
+  "giver_name": "Jan the Hare",
+  "target_soul": "kkut_extras_man_132",
+  "target_name": "Kvyetoslav the Great",
+  "report_md": "four-copper-groschen/98521309fed1-change-for-the-worse.md",
+  "scorecard": {
+    "quest_id": "98521309fed1",
+    "overall_score": 40.8,
+    "raw_score": 58.0,
+    "mechanical_subscore": 18.2,
+    "sense_epistemic_subscore": 10.5,
+    "voice_period_subscore": 18.1,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 3,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "The central premise collapses on the `pay` branch. A counterfeiter facing the rope would offer a bribe to keep Henry quiet, but the current graph forces Henry to pay the criminal for his own confession.",
+      "epistemic_hygiene": "Major epistemic violation on the `giver_lied` path: Henry quotes Kvyetoslav's 'passing merchant' excuse verbatim to Jan without ever actually speaking to Kvyetoslav.",
+      "voice_fluency": "Solid class voices and mining terminology, but it relies on an empty `greet_offer` and generic `opener`/`accept` lines, missing opportunities for texture. 'Minutes' walk' is anachronistic.",
+      "period_bible_fit": "The crime and its stakes (the rope for false coin) fit 1403 flawlessly. Just requires a minor polish to remove modern time units.",
+      "fun_and_engagement": "Good street-level stakes, but stripping out the opportunity for Henry to accept a juicy bribe removes the most engaging moral choice from the source material."
+    },
+    "executive_summary": "A structurally sound continuation of the 'Bitter Bread' chain that faithfully portrays Kuttenberg's mint tensions, but it suffers from a fatal mechanical inversion. The source story hinges on a moral dilemma where the counterfeiter bribes Henry for his silence; here, the standard `ask` template forces Henry to pay the counterfeiter 10 groschen for a confession, which makes no narrative or economic sense. Additionally, the quest contains a major epistemic breach where Henry correctly guesses the target's exact alibi when lying to the giver.",
+    "player_experience": "Players returning to Jan the Hare after the baker's dispute will enjoy the unfolding street-level drama regarding the false coin. Confronting Kvyetoslav feels authentic until the player explores the 'pay' resolution and finds themselves paying a criminal for his own confession. If the player opts to lie to Jan immediately, Henry magically knows Kvyetoslav's alibi without ever hearing it.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Plays well, just needs polish on the anachronistic directions and generic openers."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Works fine; Henry's bluff about Claus the guard in persuasion holds up independently of the skipped 'more' node."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Good escalation from failed persuasion to physical threat."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Solid branch. Intimidation is perfectly justified here."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "BROKEN",
+        "note": "Narrative and economic contradiction. Henry should not be paying a counterfeiter out of pocket for a confession."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "BROKEN",
+        "note": "Epistemic breach. Henry miraculously knows Kvyetoslav's specific 'passing merchant' alibi without ever meeting him."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Nice, wry outcome letting Henry keep the secret for no mechanical reason."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Could use punchier, drier gallows humor per the narrative bible."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard functional exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "P6.10",
+        "current_text": "",
+        "problem": "Henry magically quotes Kvyetoslav's exact 'passing merchant' alibi to Jan on the path where Henry never actually visits Kvyetoslav.",
+        "proposed_fix": "He swore he won them playing dice and didn't know they were bad.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.lie_reply",
+        "line_ref": "P6.11",
+        "current_text": "",
+        "problem": "Jan's reply needs updating to match the corrected epistemic lie about dice.",
+        "proposed_fix": "Playing dice? Christ, and I suppose I'm the one who ends up paying for his luck. Well, thank you for asking him, friend. Whatever you'd know from me now, you've only to ask.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.06",
+        "current_text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+        "problem": "Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Pre-detected M04: Uses modern time unit 'minutes' walk'.",
+        "proposed_fix": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a short walk to the east from here. He'll be boasting to someone.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.dead_reply",
+        "line_ref": "P8.11",
+        "current_text": "",
+        "problem": "Target dead reply is a bit solemn. Needs the signature KCD2 gallows humor touch.",
+        "proposed_fix": "Dead? Lord Almighty. Well, at least he won't be spending any more of his bad silver. God rest his soul, even if he was a liar.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "Pre-detected M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing contextual walk-up hook. Giver is currently silent before Henry initiates.",
+        "proposed_fix": "<sighs> Cursed loudmouth...",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.01",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Pre-detected M02: Generic opener instead of reacting to the giver's immediate, previously established trouble.",
+        "proposed_fix": "Are you still troubled over that coin?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "P1.05",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Pre-detected M03: Generic accept line.",
+        "proposed_fix": "I'll talk to him.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "98521309fed1",
+        "field": "npc_quest_lines.pay_groschen",
+        "line_ref": "Quest Structure / pay_groschen",
+        "current_text": "",
+        "problem": "The quest uses a standard `ask` 'pay for info' template (`pay_groschen=10`), meaning Henry pays the counterfeiter to confess. The source story correctly features the counterfeiter bribing Henry (20 groschen) for silence.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the node to a true bribe (Henry accepts money from Kvyetoslav) using `Moonshine.PayMoney` in ExitScript.",
+          "Remove the `pay` branch entirely and rely only on `persuade` and `threaten`, leaving the bribe mechanic for a more complex nested quest structure."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The social dynamics and mint-worker backdrop are perfectly captured, and abstracting the mint authority offscreen is a smart scope adjustment. However, converting Kvyetoslav's 20-groschen bribe to Henry into a mechanic where Henry pays Kvyetoslav 10 groschen completely undermines the moral dilemma of the original story.",
+    "historical_grounding_verdict": "MINOR_SLIP",
+    "historical_grounding_note": "The mechanics of 'washing' copper blanks to pass as Prague groschen aligns brilliantly with the 1408 confession of Blasius of Brod. However, the dialogue includes a modern time measurement ('minutes' walk')."
+  },
+  "source_dossier": {
+    "story_id": "four-copper-groschen",
+    "story_title": "Bitter Bread",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Kuttenberg baker finally got paid a debt of forty groschen by a miner, and four of the coins bit soft: copper with a wash of silver. In the town where the King's groschen are struck that is a rope, and the baker wants no part of it, but he wants his four silver ones. He gives Henry the four coppers and sends him to the miner. The miner swears he had them in change from a coiner's man at the Hole in the Wall, and can name him. The coiner's man, if Henry goes on, denies everything, then offers twenty good groschen for the four bad ones and Henry's silence. Henry can take the miner's four honest groschen (he has them; he was hoping nobody would bite), take the coiner's twenty, or carry the coppers to the mint-master's men (spoken of, never met) and watch his standing in the Hole in the Wall fall.",
+    "companion_story_text": "",
+    "requirements": [
+      "A baker or other tradesman in Kuttenberg and a miner who owed him.",
+      "A man connected to the Italian Court or its quarter who drinks in the Hole in the Wall."
+    ],
+    "drawn_from": "a debtor who \"paid the whole, but four groschen were of copper\" (#2964); Blasius of Brod confessing to counterfeiting groschen for a year and a half (#3517); everyone suspecting the coiners of debasement when the groschen weakened under Wenceslaus (`inspiration.md`, Guilds).",
+    "feasibility_note": "a `deliver` of a custom \"copper groschen\" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom \"copper groschen\" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-2964",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1373–1379 (#2964)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. Část I (1373-1379) (1893), p. 252 [Record #2964].",
+        "date_and_place": "1379 · Bohemia / Moravia",
+        "summary": "A debtor pays off his debt, but four of the groschen he hands over turn out to be copper.",
+        "original_excerpt": "(Anno LXXIX. die ultima m. Junii solvit totum, sed quatuor gr. cuprei fuerunt.)",
+        "english_translation": "(In the year 79, on the last day of the month of June he paid the whole, but four groschen were of copper.)",
+        "url": "https://www.rbmonline.cz/portal/book/1102?lpage=252",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1102/268.jpg"
+      },
+      {
+        "citation_id": "hap-3517",
+        "relation": "direct_archival_record",
+        "short_title": "Corrector of the clergy 1407–10 (#3517)",
+        "bibliographic_citation": "Adámek, Jan, Archiv český XLIII. Acta correctoris cleri civitatis et diocesis Pragensis annis 1407-1410 comparata (2018), p. 180 [Record #3517].",
+        "date_and_place": "1408 · Německý Brod / Uherský Brod (Broda Theotincali / Ungaricali)",
+        "summary": "Blasius de Broda Theotunicali confessed to counterfeiting groschen coins, stating he began six years ago but only worked at it for about a year and a half or less.",
+        "original_excerpt": "quem' interrogavit eundem, a quot annis incepit laborare monetam grossorum. Respondit, quod a sex annis, sed solum per medium alterum annum vel minus eandem laboravit.",
+        "english_translation": "whom he interrogated the same, from how many years he began to work the money of groschen. He responded, that from six years, but only for a middle other year or less he worked the same.",
+        "url": "https://www.rbmonline.cz/portal/book/1323?lpage=180",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1323/220.jpg"
+      },
+      {
+        "citation_id": "kutna-hora-corporations-mint",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining, Minting & Parish Institutions in the Long 14th Century",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora & Sedlec Abbey",
+        "summary": "Documents the historical tensions around Wenceslaus IV's weakening Prague groschen, Italian Court coiners, Czech hewers vs. German foremen, and Sedlec Abbey's parish/burial monopoly.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "ui_prompt": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Keep your voice down! Endres at the mint gives me copper blanks and I wash them in silver. Just keep this between us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "ui_prompt": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Sakra, so he washes mint blanks and plays the rich man? I knew he was a liar. Thank you, friend. Whatever you want to know from me now, just ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav washes copper blanks from the mint. He was glad to hear it and said he'd help me however he can: whatever I ask him, he'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "ui_prompt": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Keep your voice down! Endres at the mint gives me copper blanks and I wash them in silver. Just keep this between us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "ui_prompt": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Sakra, so he washes mint blanks and plays the rich man? I knew he was a liar. Thank you, friend. Whatever you want to know from me now, just ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav washes copper blanks from the mint. He was glad to hear it and said he'd help me however he can: whatever I ask him, he'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "ui_prompt": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Let them try! I have nothing to hide. It was a merchant, and that's all there is to it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me where you got them, or I'll drag you to the guardhouse myself and let them ask you.",
+          "ui_prompt": "Tell me where you got them, or I'll drag you to the guardhouse myself and let them ask you.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "You think you scare me? Try dragging a hewer anywhere and see how many teeth you keep.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "ui_prompt": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Sakra, so he washes mint blanks and plays the rich man? I knew he was a liar. Thank you, friend. Whatever you want to know from me now, just ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav washes copper blanks from the mint. He was glad to hear it and said he'd help me however he can: whatever I ask him, he'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me where you got them, or I'll drag you to the guardhouse myself and let them ask you.",
+          "ui_prompt": "Tell me where you got them, or I'll drag you to the guardhouse myself and let them ask you.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Curse you, fine! A man named Endres at the mint sells me copper blanks and I wash them. Just keep your mouth shut.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "ui_prompt": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Sakra, so he washes mint blanks and plays the rich man? I knew he was a liar. Thank you, friend. Whatever you want to know from me now, just ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav washes copper blanks from the mint. He was glad to hear it and said he'd help me however he can: whatever I ask him, he'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here is some silver for your trouble. Just tell me where the coin came from.",
+          "ui_prompt": "Here is some silver for your trouble. Just tell me where the coin came from.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "I'll take your silver, then. Endres at the mint sneaks me copper blanks and I wash them myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "ui_prompt": "He gets copper blanks from a man inside the mint and washes them in silver himself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Sakra, so he washes mint blanks and plays the rich man? I knew he was a liar. Thank you, friend. Whatever you want to know from me now, just ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav washes copper blanks from the mint. He was glad to hear it and said he'd help me however he can: whatever I ask him, he'll answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He swore he just got them in change from a passing merchant.",
+          "ui_prompt": "He swore he just got them in change from a passing merchant.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "A passing merchant? Christ, so it really was just my awful luck. Well, thank you for asking him, friend. Whatever you'd know from me now, you've only to ask.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare that Kvyetoslav really did just get the bad coins from a passing merchant. It seemed easier than getting involved in the mint's business, and Jan believed me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "ui_prompt": "Jan the Hare sent me. He wants to know where you really got that bad coin you gave him at the tavern.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Tell Jan he's a drunk who can't remember his own purse! I got them in change from a passing merchant, just like I told everyone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "ui_prompt": "Claus the guard is asking questions. If you don't give up a name, he'll just blame the man spending the most silver.",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kvyetoslav the Great",
+          "text": "Keep your voice down! Endres at the mint gives me copper blanks and I wash them in silver. Just keep this between us.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_98521309fed1_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I managed to get the truth out of Kvyetoslav. He gets copper blanks from a man named Endres at the mint and washes them in silver himself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know where he got them, but I'm keeping it to myself.",
+          "ui_prompt": "I know where he got them, but I'm keeping it to myself.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Not going to tell me? Then why did I even ask you? Get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned where Kvyetoslav gets the false coin, but I said nothing to Jan. He was angry to be left in the dark, but what can you do.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Kvyetoslav the Great dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kvyetoslav died, so I won't be getting the truth about the false coin out of him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kvyetoslav is dead. You won't be getting any answers from him.",
+          "ui_prompt": "Kvyetoslav is dead. You won't be getting any answers from him.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Dead? Lord Almighty. Well, I suppose the secret died with him. God rest his soul, even if he was a liar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kvyetoslav died with his secret, so I went back to the North houses and told Jan the Hare he will never know the truth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Ay, friend. You sorted things with the baker, but Kvyetoslav still mocks me over the bad coin. Look for him about the town. Get the truth out of him, and I'll offer you what help I can. Whatever you want to know, you ask me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so sure he's lying?",
+          "ui_prompt": "Why are you so sure he's lying?",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "He claims he gets interest on tools he lent at Candlemas. But poor men don't pay interest, and he always has fresh silver in his pouch.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "Praise be. You'll find him on the edge of town, right by the bathhouse, just a few minutes' walk to the east from here. He'll be boasting to someone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out the truth from Kvyetoslav.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Jan the Hare wants to know where Kvyetoslav got those false coins. I agreed to press the boaster for the truth over by the bathhouse.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan the Hare",
+          "text": "Reckon you've spoken to Kvyetoslav yet? I need to know the truth before he runs his loud mouth to anyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_98521309fed1_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Jan the Hare",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_98521309fed1_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Jan the Hare I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_98521309fed1_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

@@ -176,9 +176,12 @@ def mux_review_video(run_dir: Path, shadowplay_mp4: Path | None) -> Path | None:
     if audio_wav.is_file() and audio_wav.stat().st_size > 1000:
         cmd.extend(["-i", str(audio_wav), "-c:a", "aac", "-b:a", "128k", "-shortest"])
     cmd.extend([
-        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
-        "-pix_fmt", "yuv420p",
-        "-c:v", "libx264", "-preset", "fast", "-crf", "24",
+        "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
+        "-colorspace", "bt709",
+        "-color_primaries", "bt709",
+        "-color_trc", "bt709",
+        "-color_range", "tv",
+        "-c:v", "libx264", "-preset", "fast", "-crf", "20",
         "-movflags", "+faststart",
         str(out_mp4),
     ])

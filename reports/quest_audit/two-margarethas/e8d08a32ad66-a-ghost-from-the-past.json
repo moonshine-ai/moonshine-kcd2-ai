@@ -1,0 +1,2133 @@
+{
+  "quest_id": "e8d08a32ad66",
+  "name": "A Ghost from the Past",
+  "kind": "ask",
+  "story_id": "two-margarethas",
+  "story_title": "Till Death Do Us Part",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kpri_woman_7",
+  "giver_name": "Adleta",
+  "target_soul": "kpri_man_21",
+  "target_name": "Alan",
+  "report_md": "two-margarethas/e8d08a32ad66-a-ghost-from-the-past.md",
+  "scorecard": {
+    "quest_id": "e8d08a32ad66",
+    "overall_score": 80.5,
+    "raw_score": 86.3,
+    "mechanical_subscore": 20.8,
+    "sense_epistemic_subscore": 24.7,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 18.0,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
+    "axis_scores": {
+      "narrative_sense": 5,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
+    },
+    "axis_rationales": {
+      "narrative_sense": "The plot elegantly follows up on the previous quest, using Henry's status as the messenger to escalate the stakes. Alan's reaction is entirely logical and dramatically satisfying.",
+      "epistemic_hygiene": "Major slip on the 'giver_lied' branch, as Adleta never tells Henry about the 'old debt' excuse, making Henry's lie telepathic. Additionally, target-dead logs temporarily 'forget' that Henry knows Marika sent the letter.",
+      "voice_fluency": "Strong character voices, particularly Alan's desperate outbursts. Missing walk-up hooks and generic accept/opener lines slightly detract from the flow.",
+      "period_bible_fit": "Flawless adherence to offscreen hospitality rules (empty reward_class is correctly mapped to a social promise). The domestic stakes are perfectly scaled.",
+      "fun_and_engagement": "Rich player agency with meaningful branches (threaten, pay, lie, truth) and excellent connective tissue to the previous quest."
+    },
+    "executive_summary": "This is a highly compelling follow-up to the predecessor scene, letting Henry deal with the domestic fallout of the letter he delivered. The narrative capitalizes brilliantly on Henry's role as the messenger (e.g., Alan's panicked 'You brought the bloody thing!'). However, a few epistemic seams require tightening: Adleta's initial offer needs to supply Alan's 'old debt' excuse to justify Henry's knowledge on the lie branch, and the target-dead journal logs currently forget that Henry already knows who sent the letter. These are easily mended via AUTO_FIXABLE rewrites, resulting in a gold-standard sequential quest.",
+    "player_experience": "Players will appreciate the continuity of seeing the immediate consequences of their delivery in the previous quest. The interaction where Alan lashes out at Henry for stirring the pot is a standout moment of narrative reactivity. Resolving the domestic tension by blackmailing Alan, taking a bribe, or telling Adleta the truth offers rich roleplaying, and the offscreen hospitality reward perfectly reinforces the grounded, peasant-level stakes of the world.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Flows exceptionally well, especially Alan's recognition of Henry as the messenger."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "PASS",
+        "note": "Epistemic flow works once the offer is rewritten to explicitly mention the debt."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Fallback to threaten works perfectly for Henry's tougher persona."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "PASS",
+        "note": "Valid and responsive."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Alan taking the hush money to fund his potential escape is a great detail."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Henry cites the 'old debt' excuse without having heard it from Alan or Adleta. Fixable by editing the offer text."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Adleta's angry dismissal is very much in character."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Logs claim Henry failed to 'find out what the letter said', contradicting his prior knowledge."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Standard early exit."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Adleta never tells Henry that Alan's excuse is an 'old debt', making Henry's lie on the giver_lied branch a telepathic epistemic breach. It also lacks direct acknowledgment that Henry is the messenger.",
+        "proposed_fix": "You brought Alan that letter from Kuttenberg, so you might know why he turned white reading it. He claims it's an old debt, but I saw a woman's name on the fold. Get the truth out of him, and I'll promise you a hot supper at the back door and the good end of the joint.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_text.log_target_dead",
+        "line_ref": "npc_quest_text.log_target_dead",
+        "current_text": "",
+        "problem": "Henry claims 'before I could find out what the letter said', but he already knows its contents because he delivered it for Marika Bell. He only needed Alan's confession.",
+        "proposed_fix": "Alan died before I could get him to confess to Adleta. Now I have to go and break the news to her.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_text.log_completed_dead",
+        "line_ref": "npc_quest_text.log_completed_dead",
+        "current_text": "",
+        "problem": "Henry claims Alan passed away 'without ever revealing what the letter said' and leaves Henry with 'no answers', ignoring Henry's prior knowledge from the predecessor quest.",
+        "proposed_fix": "Alan passed away without admitting the truth to his wife. I brought the news to Adleta, leaving me with empty hands.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
+        "current_text": "",
+        "problem": "The journal phrasing acts slightly as if Henry doesn't already know the letter is from Kuttenberg.",
+        "proposed_fix": "Adleta wants to know the truth about the Kuttenberg letter her husband Alan received. She's sure he's hiding a mistress, and wants me to get a confession out of him.",
+        "human_options": []
+      },
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — greet_offer is empty, missing the vital walk-up hook.",
+        "proposed_fix": "You're the lad who brought that letter. A word with you!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic opener instead of reacting to the specific walk-up hook.",
+        "proposed_fix": "You seem troubled, Goodwife. Is it about the letter?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8d08a32ad66",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "npc_quest_lines.accept",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic accept line for an 'ask' quest.",
+        "proposed_fix": "I'll see if I can get him to talk.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Splitting the complex 'Till Death Do Us Part' generated story into a sequential delivery followed by this domestic interrogation scene is excellent design. It maintains the core tension of the bigamist brewer/farmer while adhering to engine limits.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The bigamy situation perfectly mirrors the cited 1379-1382 Archdeaconry of Prague visitation records (#773, #951), capturing the messy reality of marital status and mobility in 14th-century Bohemia."
+  },
+  "source_dossier": {
+    "story_id": "two-margarethas",
+    "story_title": "Till Death Do Us Part",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A refugee woman in Kuttenberg, burnt out of her village by the soldiers, has heard that her husband, a brewer, is alive in Suchdol, and asks Henry to carry him a letter; she can't walk that far with the child. When Henry finds the brewer he has a wife in Suchdol, and has had for six years, and she is also called Margaretha, and she is standing in the doorway. He reads the letter white-faced and asks Henry to go back and say the brewer is dead. He'll pay for it. Henry can tell the first wife the truth, tell her the lie and take the money, or tell the second wife what he knows and let the household sort itself out. There is no version where everybody is glad to have met him.",
+    "companion_story_text": "",
+    "requirements": [
+      "A woman without a husband among the refugees or poor of Kuttenberg.",
+      "A brewer, innkeeper or maltster in a village, with a wife in his household."
+    ],
+    "drawn_from": "Swacho the brewer, twelve years bigamously married in Brandýs while his lawful wife lived near Mělník, \"both named Margaretha\", who never took communion (#773); the herdsman Pesko who married by words of the present in one village, left after half a year, and married again in the next (#951).",
+    "feasibility_note": "a `deliver` of a custom letter to the brewer, then a return with tell / lie; the second wife is a third talkable soul who needs a few lines. Paying for the lie is the existing money transfer. Nobody's routine changes; the marriage that breaks or doesn't lives in the cards.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom letter to the brewer, then a return with tell / lie; the second wife is a third talkable soul who needs a few lines. Paying for the lie is the existing money transfer. Nobody's routine changes; the marriage that breaks or doesn't lives in the cards."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-773",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#773)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 243 [Record #773].",
+        "date_and_place": "late 14th–early 15th c. · Brandýs nad Labem (Brandiss / Mikow sub Melniko)",
+        "summary": "Jaxo reports that his parishioner Swacho the brewer has been bigamously married to a woman in Brandýs for twelve years while his legitimate wife lives near Mělník. Both wives are named Margaretha, and Swacho never takes communion.",
+        "original_excerpt": "Swacho brasiator, parrochianus suus, habens legiti- mam uxorem Margaretam nomine in villa Mikow sub Melniko\"), aliam sibi copulavit\" ibidem in Brandiss, eciam nomine Margaretham a XII annis, de quo eciam in visitacionibus preteritis pluries est dictum. Et idem brasiator nunquam communicat.",
+        "english_translation": "Swacho the brewer, his parishioner, having a legitimate wife named Margareta in the village of Mikow below Melnik, married another to himself there in Brandiss, also named Margaretha twelve years ago, concerning which it was also spoken many times in past visitations. And the same brewer never takes communion.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=243",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/245.jpg"
+      },
+      {
+        "citation_id": "hap-951",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#951)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 279 [Record #951].",
+        "date_and_place": "1379 · Kořice; Kostelec (Korziczan; Kostelecz)",
+        "summary": "Pesko the herdsman says that fourteen years ago, before he met Wanka, he married a woman named Nedka in Kořice by words of the present, lived with her for half a year, left her, went to Kostelec, and there married Wanka (recorded as Velka) by words of the present.",
+        "original_excerpt": "Item dicit Pesko, pastor predictus, quod ipse ante XIIII annos vel\ncitra, antequam cum dicta Wanka contraxeratm), contraxerat matrimo-\nnium per verba depresenti cum quadam Nedka in Korziczan, cum qua\nmansit medio anno, et ea relicta ivit in Kostelecz et serviendo ibidem\ncum ipsa Velka contraxit per verba depresenti, cum qua\") manet.",
+        "english_translation": "Also Pesko, the aforesaid herdsman, says that he before 14 years or so, before he contracted with the said Wanka, had contracted marriage by words of the present with a certain Nedka in Korziczan, with whom he remained half a year, and leaving her went into Kostelecz and serving there with this Velka contracted by words of the present, with whom he remains.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=279",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/281.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "ui_prompt": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Christ almighty... It's worse. The letter was from Marika. My first wife. Pavlena told me she burned in the church, but she's alive. If anyone finds out, I'll hang.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "ui_prompt": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta that Alan's first wife is alive, and she handed over her promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "ui_prompt": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Christ almighty... It's worse. The letter was from Marika. My first wife. Pavlena told me she burned in the church, but she's alive. If anyone finds out, I'll hang.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "ui_prompt": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta that Alan's first wife is alive, and she handed over her promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "ui_prompt": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Let her think what she wants! It's a debt, and I'll not say another word on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me the whole truth, or I'll go to the village and tell everyone you've got a Kuttenberg whore.",
+          "ui_prompt": "Tell me the whole truth, or I'll go to the village and tell everyone you've got a Kuttenberg whore.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You think I care what you tell the village? Get off my land before I take a pitchfork to you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "ui_prompt": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta that Alan's first wife is alive, and she handed over her promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Tell me the whole truth, or I'll go to the village and tell everyone you've got a Kuttenberg whore.",
+          "ui_prompt": "Tell me the whole truth, or I'll go to the village and tell everyone you've got a Kuttenberg whore.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Quiet, damn you! It's not a whore. It's my first wife, Marika. I thought she died in the fire six years ago. Happy now?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "ui_prompt": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta that Alan's first wife is alive, and she handed over her promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "How about a purse for your trouble? Tell me what's really going on with Marika, and I can keep it quiet.",
+          "ui_prompt": "How about a purse for your trouble? Tell me what's really going on with Marika, and I can keep it quiet.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Fine. The coin will help if I have to run. My first wife didn't burn in the fire. She sent the letter, and now I have two wives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "ui_prompt": "It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta that Alan's first wife is alive, and she handed over her promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "He's telling the truth. It's just a reminder of an old debt from before he came here.",
+          "ui_prompt": "He's telling the truth. It's just a reminder of an old debt from before he came here.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Just a debt? He'd rather shout than admit it? Fine. Come to the back door whenever you like for a hot supper and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta the letter was just about an old debt, exactly as Alan claimed. She believed me and agreed to feed me from her kitchen as my reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "ui_prompt": "Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "ui_prompt": "She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Christ almighty... It's worse. The letter was from Marika. My first wife. Pavlena told me she burned in the church, but she's alive. If anyone finds out, I'll hang.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_e8d08a32ad66_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I spoke to him, but I'm not going to tell you what he said.",
+          "ui_prompt": "I spoke to him, but I'm not going to tell you what he said.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "You know something and you won't say? You're as bad as he is! Get out of my sight. You're getting nothing from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found out about Alan's first wife but kept my mouth shut, leaving Adleta angry and my hands empty.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Alan dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan died before I could find out what the letter said. Now I have to go and break the news to Adleta.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alan is dead, so you won't be getting any answers.",
+          "ui_prompt": "Alan is dead, so you won't be getting any answers.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Dead? Lord almighty... Then whatever was in that letter doesn't matter anymore. But there'll be no hot suppers from my kitchen now, I have a farm to run.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alan passed away without ever revealing what the letter said. I brought the news to Adleta, leaving me with empty hands and no answers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not ask him about it yourself?",
+          "ui_prompt": "Why not ask him about it yourself?",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Find out from Alan about the letter.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "Adleta",
+          "text": "Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "Adleta",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_e8d08a32ad66_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Adleta I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8d08a32ad66_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

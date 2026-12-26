@@ -1,0 +1,2330 @@
+{
+  "quest_id": "d2269763a8cc",
+  "name": "The Tally Slate",
+  "kind": "ask",
+  "story_id": "the-ore-tally",
+  "story_title": "The Tally Slate",
+  "is_enabled": false,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_additive_man_120",
+  "giver_name": "William",
+  "target_soul": "kgru_man_76",
+  "target_name": "Ralph",
+  "report_md": "the-ore-tally/d2269763a8cc-the-tally-slate.md",
+  "scorecard": {
+    "quest_id": "d2269763a8cc",
+    "overall_score": 52.7,
+    "raw_score": 66.2,
+    "mechanical_subscore": 14.8,
+    "sense_epistemic_subscore": 17.4,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 11.2,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
+    "axis_scores": {
+      "narrative_sense": 2,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 3
+    },
+    "axis_rationales": {
+      "narrative_sense": "A strong setup that is ruined mechanically by the ending. The giver explicitly tasks Henry with a new objective to confront the foreman at the North houses, but because this is a simple 'ask' quest, the quest completes immediately, breaking causality.",
+      "epistemic_hygiene": "Information flow is clean. Henry knows Lambert's name from the initial offer, making the lie branch logically sound even if he skips the optional questions.",
+      "voice_fluency": "Ralph's 'I only count the water' and William's furious oaths are fantastic character writing. Henry's lines are somewhat generic on the mechanical nodes (opener, accept), slightly bringing down an otherwise stellar script.",
+      "period_bible_fit": "Flawless integration of Kuttenberg's historical mining dynamics, referencing St. Barbara, tally slates, the Czech-German labor tension, and authentic local geography.",
+      "fun_and_engagement": "The core dispute and characters are excellent, providing a compelling slice of life. However, the phantom objective given at hand-in completely derails the ending, leaving the player confused."
+    },
+    "executive_summary": "A thematic adaptation of Kuttenberg's historical mining tensions, featuring strong class-based dialogue and period-authentic details (St. Barbara, tally slates). However, a critical mechanical mismatch occurs at hand-in: the giver issues a second set of instructions to confront a foreman, but the quest lacks the nodes to support this and simply completes, stranding the player. Additionally, a promised physical reward is missing its inventory payload.",
+    "player_experience": "The player is hooked by a grounded, everyday grievance with authentic ethnic tensions. Talking to Ralph the washer offers a great character moment. But returning to William results in confusion when he hands over a non-existent luck-stone and commands the player to march to the North houses to extort a foreman—only for the quest to abruptly finish and vanish from the journal.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "BROKEN",
+        "note": "Hanging objective at the end (second offer/agreed loop with no supporting mechanics); missing physical reward."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "BROKEN",
+        "note": "Hanging objective at the end; missing physical reward."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "BROKEN",
+        "note": "Hanging objective at the end; missing physical reward."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "BROKEN",
+        "note": "Hanging objective at the end; missing physical reward."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "BROKEN",
+        "note": "Hanging objective at the end; missing physical reward."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "MINOR_ISSUES",
+        "note": "Reward promised in text but missing mechanically."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "Functions correctly as a refusal of involvement."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "Functions correctly."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Functions correctly."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "M01",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "M01",
+        "current_text": "",
+        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, causing the NPC to stare silently before Henry initiates dialogue.",
+        "proposed_fix": "Kurva, three baskets! I'll skin that German bastard!",
+        "human_options": []
+      },
+      {
+        "issue_id": "M02",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "M02",
+        "current_text": "Is there anything I can help you with?",
+        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the fallback generic opener instead of responding to the miner's obvious fury.",
+        "proposed_fix": "Who are you going to skin?",
+        "human_options": []
+      },
+      {
+        "issue_id": "M03",
+        "source": "mechanical",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_lines.accept",
+        "line_ref": "M03",
+        "current_text": "I'll help you.",
+        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry's accept line is a generic 'I'll help you' instead of a contextual response.",
+        "proposed_fix": "I can go talk to the washer for you.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.17",
+        "current_text": "",
+        "problem": "The hand-in sequence (thanks) transitions into a second set of offer/accept/agreed dialogue where William tells Henry to confront Lambert. Because this is a simple 'ask' quest, there are no graph nodes for this new objective; the quest simply completes, leaving a broken narrative promise.",
+        "proposed_fix": "",
+        "human_options": [
+          "Remove the second offer/accept/agreed sequence entirely and let William's anger be the conclusion.",
+          "Change the quest 'kind' to something that supports a multi-stage dispute or brawl resolution.",
+          "Have William explicitly state he's going to the tavern to settle it himself, resolving the narrative off-screen without giving Henry a fake objective."
+        ]
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "M04",
+        "current_text": "",
+        "problem": "William says 'Here's your stone' and the description promises a luck-stone, but reward_class is empty and reward_groschen is 0, so the player receives nothing in their inventory.",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a specific miscellaneous item GUID (like a generic rock/ore) to reward_class.",
+          "Rewrite the text to offer groschen instead and set reward_groschen to a non-zero value.",
+          "Rewrite thanks to be a purely verbal expression of gratitude with no promised physical item."
+        ]
+      },
+      {
+        "issue_id": "M04",
+        "source": "mechanical",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d2269763a8cc",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "",
+        "current_text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+        "problem": "Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'a lump of ore with silver showing in it, the kind the men keep back for luck'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory!",
+        "proposed_fix": "",
+        "human_options": [
+          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
+          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
+          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The quest captures the essence of the source story's labor dispute but tries to cram the second half of the narrative (confronting the foreman) into the post-hand-in dialogue of a simple 'ask' quest, resulting in a broken narrative promise.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent use of period Kuttenberg mining dynamics, St. Barbara oaths, and Czech-German labor tensions."
+  },
+  "source_dossier": {
+    "story_id": "the-ore-tally",
+    "story_title": "The Tally Slate",
+    "source_file": "generated-stories.md",
+    "source_story_text": "A Czech hewer at a Kuttenberg pit says the German shift-foreman counted him nine baskets on Saturday when he sent up twelve, and that it's the third week running; three baskets is a week's bread. The foreman says the hewer's baskets were half deads and he counts ore, not stone, and that the Czechs always say this in the week before St. Barbara's when the drink money is due. Neither will speak to the other except through Henry. The ore-washer at the stream below the works, who saw the baskets come down, has his own opinion and it is not what either man wants: nine baskets of ore, but the foreman knew them to be twelve on Thursday and had forgotten by Saturday. Henry can carry the washer's word to both, carry the hewer's number and let the foreman pay, carry the foreman's and let it lie, or say the wrong thing in the tavern where both sides drink and stand back while it comes to fists.",
+    "companion_story_text": "",
+    "requirements": [
+      "A circle of miners with a Czech hewer and a German foreman or hutman, and a tavern they share.",
+      "An ore-washer or smelter in a workshop circle nearby.",
+      "At least two men on each side with a `combat_level` if the brawl is to be staged."
+    ],
+    "drawn_from": "ore-share tallies and short weights as the wage miners' standing grievance, \"Czech labour under German masters\" (`inspiration.md`, Guilds); the scholars of St. Adalbert and Zderaz ordered to walk the streets \"without harassing one another\" (#3718); priests and a bath-keeper who nearly came to blows over dice (#492).",
+    "feasibility_note": "a `travel` to the washer and a tell / lie return to two givers, with the brawl staged through `brawl_with` (`behaviors.md` §7) as the fourth outcome, ended at the first knock-out. The pit and the baskets are never shown; the washers do work the stream in the shipped routines, so the marker sits on him. This is the street-level ceiling for politics the bible allows, and sits beside *Feuding Miners* as the same fault line in a smaller frame.",
+    "intentional_adaptations": [
+      "Engine scope & world-limit design note (`Feasibility`): a `travel` to the washer and a tell / lie return to two givers, with the brawl staged through `brawl_with` (`behaviors.md` §7) as the fourth outcome, ended at the first knock-out. The pit and the baskets are never shown; the washers do work the stream in the shipped routines, so the marker sits on him. This is the street-level ceiling for politics the bible allows, and sits beside *Feuding Miners* as the same fault line in a smaller frame."
+    ],
+    "landing_page_file": "",
+    "citations": [
+      {
+        "citation_id": "hap-3718",
+        "relation": "direct_archival_record",
+        "short_title": "Consistory acts 1401–1404 (#3718)",
+        "bibliographic_citation": "Tadra, Ferdinand, Acta judiciaria consistorii Pragensis / Soudní akta konsistoře Pražské. část IV (1401-1404) (1898), p. 35 [Record #3718].",
+        "date_and_place": "1401 · Zderaz (Sderass)",
+        "summary": "An agreement dictates that the scholars of St. Adalbert and Zderaz must walk the streets peacefully without harassing one another.",
+        "original_excerpt": "Est eciam ibidem ex-\npressum, quod clerici de scolis s. Adalberti et Sderasiens.\ntranseant concordati pacifice se mutuo non impedientes",
+        "english_translation": "It is also there expressed, that the clerics of the schools of St. Adalbert and Sderaz shall pass by in peaceful agreement, not mutually hindering each other",
+        "url": "https://www.rbmonline.cz/portal/book/448?lpage=35",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/448/49.jpg"
+      },
+      {
+        "citation_id": "hap-492",
+        "relation": "direct_archival_record",
+        "short_title": "Visitation 1379–82 (#492)",
+        "bibliographic_citation": "Hlaváček, Ivan; Hledíková, Zdeňka, Protocollum visitationis archidiaconatus Pragensis annis 1379-1382 per Paulum de Janowicz, archidiaconum Pragensem, factae / Visitační protokol pražského arcijáhenství pražského arcijáhna Pavla z Janovic z let 1379-1382 (1973), p. 146 [Record #492].",
+        "date_and_place": "late 14th–early 15th c. · Hostomice (Hostomicz)",
+        "summary": "The vicar of Jince and two other priests played dice with a bathhouse keeper in Hostomice. They ended up cursing at each other with the worst words and nearly got into a physical fight.",
+        "original_excerpt": "in crastino Omnium sanctorum [2. XI.] dominus Gilko, vicarius in Jinecz et alii duo presbyteri in Hostomicz circa Martinum luserunt taxillos cum balneatore quodam et ibidem dicto teste presente increpuerunt se mutuo pessimis verbis volentes se percutere.",
+        "english_translation": "on the morrow of All Saints lord Gilko, vicar in Jinecz, and two other priests in Hostomicz around Martin played dice with a certain bath-keeper and there, with the said witness present, they rebuked each other with the worst words, wanting to strike each other.",
+        "url": "https://www.rbmonline.cz/portal/book/1211?lpage=146",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1211/148.jpg"
+      },
+      {
+        "citation_id": "kutna-hora-corporations-mint",
+        "relation": "primary_historical_work",
+        "short_title": "Kutná Hora Mining, Minting & Parish Institutions in the Long 14th Century",
+        "bibliographic_citation": "Sociální studia, 'Město a společnost: Kutná Hora v dlouhém 14. století' (Masaryk University); Wenceslas II, Ius regale montanorum (c. 1300).",
+        "date_and_place": "14th–early 15th c. · Kutná Hora & Sedlec Abbey",
+        "summary": "Documents the historical tensions around Wenceslaus IV's weakening Prague groschen, Italian Court coiners, Czech hewers vs. German foremen, and Sedlec Abbey's parish/burial monopoly.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://journals.muni.cz/socialni_studia/article/download/5542/4640",
+        "scan_url": ""
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "ui_prompt": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Christ, fine. William sent nine baskets of ore, but Lambert called twelve on Thursday. Come Saturday the foreman forgot his count and docked him anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "ui_prompt": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "ui_prompt": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Christ, fine. William sent nine baskets of ore, but Lambert called twelve on Thursday. Come Saturday the foreman forgot his count and docked him anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "ui_prompt": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "ui_prompt": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "I already told you, I count the water. Leave me alone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can tell me what you heard, or I can beat it out of you right here.",
+          "ui_prompt": "You can tell me what you heard, or I can beat it out of you right here.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "You won't touch me in broad daylight. Try it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_threaten_no",
+          "provenance": "npc_quest_lines.threaten_no",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "ui_prompt": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You can tell me what you heard, or I can beat it out of you right here.",
+          "ui_prompt": "You can tell me what you heard, or I can beat it out of you right here.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Alright, hold your hands! It was nine baskets of ore. Lambert called twelve on Thursday and forgot it all by Saturday. That is all I know!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "ui_prompt": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 10 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Maybe a few groschen from my purse would jog your memory about what the foreman said on Thursday?",
+          "ui_prompt": "Maybe a few groschen from my purse would jog your memory about what the foreman said on Thursday?",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "That changes things. It was nine baskets of ore, but Lambert acknowledged twelve on Thursday. By Saturday the foreman forgot his own count and docked him anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "ui_prompt": "Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.19]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "next_accept"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ralph says Lambert told him to keep quiet and docked your haul out of spite.",
+          "ui_prompt": "Ralph says Lambert told him to keep quiet and docked your haul out of spite.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "St. Barbara be my witness, I knew he did it just to spite a Czech! Here is your stone. Now I know exactly where I stand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told William the foreman docked him out of spite and he gave me my reward, his suspicions entirely satisfied.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "ui_prompt": "William sent me. He wants to know what you heard the foreman say about his tally.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "ui_prompt": "If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now.",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Ralph",
+          "text": "Christ, fine. William sent nine baskets of ore, but Lambert called twelve on Thursday. Come Saturday the foreman forgot his count and docked him anyway.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_d2269763a8cc_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.14]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I talked to him, but I'm not getting involved in this.",
+          "ui_prompt": "I talked to him, but I'm not getting involved in this.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.16]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "You went all the way down there and came back with nothing? Get out of my sight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P7.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned what happened at the stream but refused to tell William, leaving him angry and me without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Ralph dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph is dead, so the truth of the washing stream died with him. Now I have to go and tell William.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm sorry, but Ralph is dead.",
+          "ui_prompt": "I'm sorry, but Ralph is dead.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Dead? Christ almighty. Then there's no one left to prove my count.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ralph died before I could talk to him, so I went back and told William. I left without the truth and without a reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P9.01]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Is there anything I can help you with?",
+          "ui_prompt": "Is there anything I can help you with?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.02]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P9.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why is this foreman so hard on you?",
+          "ui_prompt": "Why is this foreman so hard on you?",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.04]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P9.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.06]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P9.07]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask Ralph about the tally.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.08]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P9.09]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P9.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.11]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_d2269763a8cc_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P9.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told William I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d2269763a8cc_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}

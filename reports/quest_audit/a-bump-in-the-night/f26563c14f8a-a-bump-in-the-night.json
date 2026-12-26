@@ -1,0 +1,2576 @@
+{
+  "quest_id": "f26563c14f8a",
+  "name": "A Bump in the Night",
+  "kind": "ask",
+  "story_id": "a-bump-in-the-night",
+  "story_title": "A Bump in the Night",
+  "is_enabled": true,
+  "level": "kutnohorsko",
+  "giver_soul": "kkut_man_15",
+  "giver_name": "Kunz Klein",
+  "target_soul": "kkut_woman_11",
+  "target_name": "Alice",
+  "report_md": "a-bump-in-the-night/f26563c14f8a-a-bump-in-the-night.md",
+  "scorecard": {
+    "quest_id": "f26563c14f8a",
+    "overall_score": 51.7,
+    "raw_score": 77.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 16.9,
+    "cap_applied": "",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P0_ENABLED_CANARY",
+    "axis_scores": {
+      "narrative_sense": 3,
+      "epistemic_hygiene": 2,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
+    },
+    "axis_rationales": {
+      "narrative_sense": "The premise and lore are compelling, but the dialogue entirely drops Henry's choice to betray Alice's secret at hand-in. Additionally, Henry awkwardly narrating his deductions across four separate consecutive aside nodes ruins the flow of the investigation.",
+      "epistemic_hygiene": "Critical breaches on the `giver_lied` path where Henry guesses the target's precise secret (sneaking out to dance) without any investigation. Additionally, branch bleed occurs when the journal assumes Henry told the secret despite the dialogue never articulating it.",
+      "voice_fluency": "Kunz and Alice feature highly authentic, class-appropriate dialogue with fitting exclamations ('Christ almighty', 'shivers'). Henry sounds literal and practical. The only detraction is the robotic repetition in the inspection asides.",
+      "period_bible_fit": "Flawless incorporation of 1403 domestic superstition. The offscreen technical limitations are entirely respected by keeping all secondary household drama and character relations spoken-about rather than requiring unmeetable NPCs to spawn.",
+      "fun_and_engagement": "The tension between a maid protecting her job and a superstitious master chasing demons is a classic KCD2 trope. The agency granted by bribes, betrayal, and cover-ups provides an engaging gameplay loop."
+    },
+    "executive_summary": "A Bump in the Night correctly captures the grounded, superstitious tone of early 15th-century Bohemia, dividing a larger source story into a suspenseful two-part narrative. The dialogue shines with authentic class voices and period-accurate details like laying lines of blessed salt to deter demons on Mondays. However, the quest graph suffers from severe epistemic breaches on the `giver_lied` path (where Henry magically guesses Alice's exact secret without visiting her) and a disconnected `tell_secret` branch where Henry chooses to betray Alice but lacks the dialogue to actually tell Kuenz the secret, despite the journal acting as if he did.",
+    "player_experience": "Players will enjoy the grounded mystery and the authentic mundane reality hiding behind the superstition of a 'demon'. Confronting Alice feels earned and branching offers solid agency. However, players who skip the investigation line to immediately lie to Kunz will be confused when Henry magically guesses the whole plot. Similarly, players who intentionally choose to betray Alice to Kunz will feel cheated when Henry's hand-in dialogue completely ignores this choice, only for the journal to later claim the betrayal happened.",
+    "path_verdicts": [
+      {
+        "path_id": "canonical_full",
+        "status": "PASS",
+        "note": "Plays well overall, though the four back-to-back asides during inspection are clunky."
+      },
+      {
+        "path_id": "canonical_minimal_expo",
+        "status": "MINOR_ISSUES",
+        "note": "Henry miraculously identifies the scrap of cloth as matching Alice's dress before he has ever met her."
+      },
+      {
+        "path_id": "tell_secret",
+        "status": "BROKEN",
+        "note": "Henry never actually tells Kunz the secret in the dialogue sequence (reverting to the generic demon report), yet the journal updates as if he successfully betrayed her."
+      },
+      {
+        "path_id": "alice_bribe",
+        "status": "MINOR_ISSUES",
+        "note": "The dialogue text cites a 15 groschen bribe, conflicting with standard mechanical blocks that default to 10."
+      },
+      {
+        "path_id": "giver_lied",
+        "status": "BROKEN",
+        "note": "Henry magically uses Alice's real secret (dancing) as a fabricated lie without having investigated anything. The lie needs to be a blind invention."
+      },
+      {
+        "path_id": "giver_quiet",
+        "status": "PASS",
+        "note": "The silent refusal paths and Kunz's angry dismissal trigger correctly."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "PASS",
+        "note": "A dry, functionally sound contingency path."
+      },
+      {
+        "path_id": "abandon",
+        "status": "PASS",
+        "note": "Cleanly aborts the quest as expected."
+      }
+    ],
+    "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "P5.12",
+        "current_text": "",
+        "problem": "Henry magically knows Alice's exact secret (sneaking out to go dancing) without ever investigating the clues or talking to her. The lie must be an invention.",
+        "proposed_fix": "She claims it's just rats in the walls and the wind rattling the shutters, nothing more.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.lie_reply",
+        "line_ref": "P5.13",
+        "current_text": "",
+        "problem": "Kunz's reply assumes Henry told him about Alice dancing, which breaks epistemic hygiene on the lie path.",
+        "proposed_fix": "Rats? Christ almighty, they must be the size of badgers to make that racket! But if that's all it is, I suppose I can put out some poison. Come by my stall anytime and you'll have my bread at half price, as promised.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.log_completed_lied",
+        "line_ref": "P5.14",
+        "current_text": "",
+        "problem": "The journal records Henry lying about Alice dancing, which he cannot know. It must match the newly invented mundane lie.",
+        "proposed_fix": "I told Kunz the noises were just rats in the walls, closing the matter early. Relieved it was no demon, he promised to put out poison and sell me his bread at half price.",
+        "human_options": []
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.confront_beg",
+        "line_ref": "P4.20",
+        "current_text": "",
+        "problem": "Alice offers a bribe of 'fifteen groschen', but the engine block defines `pay_groschen=10`. To avoid a text-to-inventory mismatch, the dialogue should match the mechanical value.",
+        "proposed_fix": "Please, no! If he puts me out on the street I have nowhere to go! Look, I have ten groschen saved from my wages. Take it, just swear you will not tell him!",
+        "human_options": []
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.confront_bribe",
+        "line_ref": "P4.21",
+        "current_text": "",
+        "problem": "Henry demands 'fifteen groschen', contradicting the expected engine value of 10 groschen.",
+        "proposed_fix": "Give me the ten groschen, and I will keep your dancing to myself.",
+        "human_options": []
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.report",
+        "line_ref": "P3.25",
+        "current_text": "",
+        "problem": "The `tell_secret` hand-in dialogue is missing. Henry opts to betray Alice to her face, but the dialogue string used at hand-in (`report`) only mentions demons and never tells Kunz the secret, causing severe branch bleed when the journal proceeds to claim he did.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a dedicated `report_secret` dialogue branch where Henry explicitly tells Kunz about the ladder and the dancing, and Kunz reacts appropriately.",
+          "Route the betrayal choice seamlessly to a generic failure or angry state if no unique dialogue can be written, deleting the contradictory `log_completed_secret` entry."
+        ]
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P1.26",
+        "current_text": "",
+        "problem": "The mechanical reward `reward_kind=rumour` (`slate_reward_text` about market credit) is never delivered in the hand-in dialogue. Kunz only mentions the narrative half-price bread.",
+        "proposed_fix": "",
+        "human_options": [
+          "Append the rumor delivery ('I'll tell you who in the market owes whom...') directly to the `thanks` node.",
+          "Change `reward_kind` to `none` in the quest mechanics if the rumor actually belongs to the sequel quest."
+        ]
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_quest_lines.inspect_aside",
+        "line_ref": "P2.09",
+        "current_text": "",
+        "problem": "Henry repetitively narrates the clues four times across `aside:ribbon_unmet` and multiple `inspect_aside` nodes. Additionally, he magically recognizes the cloth as matching Alice's dress before ever laying eyes on her.",
+        "proposed_fix": "",
+        "human_options": [
+          "Consolidate the multiple `inspect_aside` lines into a single smooth deduction.",
+          "Replace the premature recognition of Alice's dress with a generic observation like 'A woman's dark red dress', saving the concrete connection for when he actually meets and confronts her."
+        ]
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest sympathetically breaks a longer module (`stories.md` / A Bump in the Night) into two standalone quests, correctly focusing this intro quest on Alice's ladder and her domestic secret to maintain pacing and suspense before the cellar stakeout.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent use of period-attested domestic friction (servants sneaking out to dances over ladders, as seen in Gesta Romanorum #7341) and authentic 15th-century Bohemian superstition mechanics (laying blessed salt, demons resting on the day after the Lord's Day)."
+  },
+  "source_dossier": {
+    "story_id": "a-bump-in-the-night",
+    "story_title": "A Bump in the Night",
+    "source_file": "stories.md",
+    "source_story_text": "Depends on completing the \"serial killer\" quest that introduces you to the former town official. People still approach him when they have a problem and the guard won't help, and a townsman reports he and his family have been hearing mysterious noises in the night, which sound like knocking, footsteps, and low grunts. They've searched the house and found nothing, and the guardsmen dismiss their worries as the product of too much cheese before bed. They ask Henry to look into what's going on.\n\nHenry can question the household and initially nobody will admit to anything. One member will drop a hint about another housemaid \"who's no better than she should be\". When pushed the maid will admit that she's sometimes climbed out of a window to go dancing, but says she's heard the noises on plenty of nights when she has stayed home. Another household member is convinced that it's demons punishing the family for being insufficiently devout, and recommends scattering salt around the fireplaces (which does nothing). Inspecting the cellar will reveal some rock dust, some silver in a chest that the quest giver was unaware of if asked, and a cellar door that's locked but has fresh footprints leading to and from it. The householder will admit that the door was there before he was born, but that it was sealed shut and anyway just led to a cess pit. Henry can either lock pick it (very hard) or use an extremely tough strength check to break it down.\n\nIf Henry does succeed, he'll find a stool and a couple of empty wine jugs behind the door, with the Kuttenberg tunnels beyond that. There the trail goes cold, but if he stakes out the cellar at midnight he'll find three miners opening the door and placing silver in the chest. When confronted they won't immediately attack, but will ask Henry to keep their secret, promising to never use the cellar again. They're miners whose boss is underpaying and overworking them, and the authorities take his side. To feed their own families they've been smuggling silver out of the mine, dropping it off in the chest where a confederate who's a vegetable trader picks it up when making deliveries. They will even offer him all their silver if he spares them. Henry can either decide to turn them in to be hanged, which will cause them to attack him, or he can let them go if they promise to avoid the house in the future, and they will offer him the silver as a reward, which Henry can accept or not. What Henry tells the householder is up to him, he can blame it on animals that snuck into the cellar, tell him about the cellar door but not the silver thieves, or reveal the whole story, which will put the miners in danger.",
+    "companion_story_text": "",
+    "requirements": [],
+    "drawn_from": "",
+    "feasibility_note": "",
+    "intentional_adaptations": [
+      "Split into two standalone-playable scenes ('A Bump in the Night' for Alice's upstairs window/ladder clues and 'Digging in the Dark' for the midnight cellar stakeout and silver-smuggling miner Andrew the Hophead), without requiring a base-game prerequisite quest."
+    ],
+    "landing_page_file": "a-bump-in-the-night.html",
+    "citations": [
+      {
+        "citation_id": "ius-regale-montanorum-urbura",
+        "relation": "primary_historical_work",
+        "short_title": "Wenceslas II, Ius regale montanorum (Constitutiones iuris metallici, c. 1300)",
+        "bibliographic_citation": "King Wenceslas II & Gozzo of Orvieto, Ius regale montanorum (Kutná Hora mining code, c. 1300), Books II & IV; ed. Jaromíruška / J. Bílek, Kutnohorské dolování 9 (Czech Museum of Silver).",
+        "date_and_place": "c. 1300–1403 · Kutná Hora (Kuttenberg)",
+        "summary": "Established the Bohemian crown's silver monopoly (urbura) administered from the Italian Court (Vlašský dvůr) and severe penalties for miners smuggling unassayed silver ore through the labyrinth of medieval shafts and burgher cellars beneath Kutná Hora.",
+        "original_excerpt": "",
+        "english_translation": "",
+        "url": "https://www.cms-kh.cz/sites/default/files/books/bilek-kutnohorske_dolovani_9Hst.pdf",
+        "scan_url": ""
+      },
+      {
+        "citation_id": "hap-7341",
+        "relation": "period_archival_parallel",
+        "short_title": "Old Czech Gesta Romanorum (#7341)",
+        "bibliographic_citation": "Šimek, František, Příběhy římské. Staročeská Gesta Romanorum (1967), p. 102 [Record #7341].",
+        "date_and_place": "late 14th c. · Bohemia / Moravia",
+        "summary": "Late-14th-century Old Czech sermon tale (*Příběhy římské*) on household servants slipping out behind their master's back to go dancing — the mundane explanation behind Alice's bolted door and ladder scrapes. (Archival summary: As soon as the master and lady leave the house, the servants abandon the child they were supposed to watch and go to a village dance, leaving the doors wide open.)",
+        "original_excerpt": "Ale když pán i paní z domu vyšli, také\nvšecka čeled vyšla na ves k tanci, a dietěte samého doma\nnechali, otevřevše dveře.",
+        "english_translation": "But when the master and lady left the house, all the servants also went out to the village to a dance, and left the child alone at home, having opened the doors.",
+        "url": "https://www.rbmonline.cz/portal/book/1514?lpage=102",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1514/102.jpg"
+      },
+      {
+        "citation_id": "hap-8616",
+        "relation": "period_archival_parallel",
+        "short_title": "Štítný on the householder (#8616)",
+        "bibliographic_citation": "Foch, Václav, Tomáše ze Štítného Knížky o hospodářovi, o hospodyni a o čeledi (1929), p. 30 [Record #8616].",
+        "date_and_place": "1370s–1390s · Bohemia / Moravia",
+        "summary": "Tomáš Štítný's Czech household treatise (*Knížky o hospodářovi, o hospodyni a o čeledi*, 1370s–90s) warning masters about household members dressing up to slip off to dances and night festivities. (Archival summary: Frivolous wives falsely claim they buy extravagant clothes to please their husbands, but in truth they do it to show off to young fools at dances and festivals.)",
+        "original_excerpt": "Pakli takové omluvu sobě vezmú řkúc: „Svým mužóm mosíme se tak připraviti, abychom se jim slíbily,“ ne vždy j' to pravda; neb často se o to některá s mužem svadí, chtiec ráda jmietimnoho rúcha. Protož ne pro muže to činí, ale aby vesele mohla skákati na masopust neb na posviecení, aby se slíbila mladým bláznóm a takýmž potvorám, jakož jest sama",
+        "english_translation": "If such ones take an excuse for themselves saying: \"We must prepare ourselves thus for our husbands, so that we please them,\" it is not always true; for often some woman quarrels with her husband about it, gladly wanting to have much clothing. Therefore she does not do it for the husband, but so she could merrily leap at carnival or at the dedication festival, to please young fools and such monsters as she is herself",
+        "url": "https://www.rbmonline.cz/portal/book/1165?lpage=30",
+        "scan_url": "https://www.rbmonline.cz/portal/book_by_id/1165/30.jpg"
+      }
+    ]
+  },
+  "paths": [
+    {
+      "path_id": "canonical_full",
+      "title": "Canonical Path (Full Exposition & Primary Resolution)",
+      "category": "canonical",
+      "is_canonical": true,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P1.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P1.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P1.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P1.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.11]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth snagged on this ladder. Someone caught their clothing climbing down here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_ribbon_unmet",
+          "provenance": "npc_quest_lines.aside:ribbon_unmet",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth caught on this ladder. That matches Alice's dark red dress. I wonder where she has been propping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected1",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Two fresh gray scrape marks right under that upstairs window, about the width of a ladder. Someone has been climbing in and out up there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected2",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Ladder scrapes under Alice's upstairs window and a torn scrap of dark red cloth matching her dress snagged on the ladder down here. She has been sneaking out at night. Time to have a word with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "ui_prompt": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "ui_prompt": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront",
+          "provenance": "npc_quest_lines.confront",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P1.18]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
+          "provenance": "npc_quest_lines.confront_yes",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "ui_prompt": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press",
+          "provenance": "npc_quest_lines.confront_press",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Because all the doors are kept locked and barred at night, and every last one of them is still locked in the morning, so no mortal man could get in! Besides, I laid lines of blessed salt across the cellar floor to keep them contained, and by morning they had been trampled right through. Only a very powerful demon could cross salt like that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press_reply",
+          "provenance": "npc_quest_lines.confront_press_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P1.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look into the cellar myself. Your secret is safe for now.",
+          "ui_prompt": "I will look into the cellar myself. Your secret is safe for now.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done",
+          "provenance": "npc_quest_lines.confront_done",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "God bless you. If you really spend the night down there, I will leave a pint of ale on the cellar table to keep your courage up. Just take care, whatever walks under those stones is not of this world.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done_reply",
+          "provenance": "npc_quest_lines.confront_done_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P1.23]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice confessed she sneaks out to dance, which explains the outside noise, but swore the cellar is haunted by demons that leave chalk marks, trample her salt lines, and walk every night except Monday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.24]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P1.25]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "ui_prompt": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.26]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Demons in my cellar? Christ almighty, I knew it was no mortal thing!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.27]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_auto_next_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz that Alice thinks the cellar is haunted by demons leaving chalk marks, and kept her midnight dancing to myself. Kunz agreed to let me stake out the cellar tonight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "confront"
+        ],
+        [
+          "holder",
+          "confront_done_2"
+        ],
+        [
+          "holder",
+          "confront_press"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "canonical_minimal_expo",
+      "title": "Minimal-Exposition Path (Skip Optional `more` Questions)",
+      "category": "minimal_expo",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.03]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P2.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.05]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P2.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.08]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth snagged on this ladder. Someone caught their clothing climbing down here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_ribbon_unmet",
+          "provenance": "npc_quest_lines.aside:ribbon_unmet",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.09]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth caught on this ladder. That matches Alice's dark red dress. I wonder where she has been propping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected1",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Two fresh gray scrape marks right under that upstairs window, about the width of a ladder. Someone has been climbing in and out up there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected2",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Ladder scrapes under Alice's upstairs window and a torn scrap of dark red cloth matching her dress snagged on the ladder down here. She has been sneaking out at night. Time to have a word with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "ui_prompt": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "ui_prompt": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront",
+          "provenance": "npc_quest_lines.confront",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
+          "provenance": "npc_quest_lines.confront_yes",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P2.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "ui_prompt": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press",
+          "provenance": "npc_quest_lines.confront_press",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Because all the doors are kept locked and barred at night, and every last one of them is still locked in the morning, so no mortal man could get in! Besides, I laid lines of blessed salt across the cellar floor to keep them contained, and by morning they had been trampled right through. Only a very powerful demon could cross salt like that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press_reply",
+          "provenance": "npc_quest_lines.confront_press_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look into the cellar myself. Your secret is safe for now.",
+          "ui_prompt": "I will look into the cellar myself. Your secret is safe for now.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done",
+          "provenance": "npc_quest_lines.confront_done",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P2.19]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "God bless you. If you really spend the night down there, I will leave a pint of ale on the cellar table to keep your courage up. Just take care, whatever walks under those stones is not of this world.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done_reply",
+          "provenance": "npc_quest_lines.confront_done_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice confessed she sneaks out to dance, which explains the outside noise, but swore the cellar is haunted by demons that leave chalk marks, trample her salt lines, and walk every night except Monday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.21]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P2.22]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "ui_prompt": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.23]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Demons in my cellar? Christ almighty, I knew it was no mortal thing!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.24]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_auto_next_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.25]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz that Alice thinks the cellar is haunted by demons leaving chalk marks, and kept her midnight dancing to myself. Kunz agreed to let me stake out the cellar tonight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "confront"
+        ],
+        [
+          "holder",
+          "confront_done_2"
+        ],
+        [
+          "holder",
+          "confront_press"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "tell_secret",
+      "title": "Betray Secret to Giver (`tell_secret` -> `turnin_angry`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P3.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P3.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P3.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P3.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth snagged on this ladder. Someone caught their clothing climbing down here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_ribbon_unmet",
+          "provenance": "npc_quest_lines.aside:ribbon_unmet",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth caught on this ladder. That matches Alice's dark red dress. I wonder where she has been propping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected1",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Two fresh gray scrape marks right under that upstairs window, about the width of a ladder. Someone has been climbing in and out up there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected2",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Ladder scrapes under Alice's upstairs window and a torn scrap of dark red cloth matching her dress snagged on the ladder down here. She has been sneaking out at night. Time to have a word with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "ui_prompt": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "ui_prompt": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront",
+          "provenance": "npc_quest_lines.confront",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
+          "provenance": "npc_quest_lines.confront_yes",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P3.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I am telling Master Kunz about your sneaking out.",
+          "ui_prompt": "I am telling Master Kunz about your sneaking out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_tell",
+          "provenance": "npc_quest_lines.confront_tell",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_tell"
+        },
+        {
+          "line_id": "[P3.20]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Please, no! If he puts me out on the street I have nowhere to go! Look, I have fifteen groschen saved from my wages. Take it, just swear you will not tell him!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_beg",
+          "provenance": "npc_quest_lines.confront_beg",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_tell"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Keep your coin. Master Kunz deserves to know what is going on under his roof.",
+          "ui_prompt": "Keep your coin. Master Kunz deserves to know what is going on under his roof.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_stand",
+          "provenance": "npc_quest_lines.confront_stand",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_stand"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "You cold-hearted bastard! Go on then, run to Master Kunz and ruin me, see if I care! And good luck with whatever walks in that cellar!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_stand_reply",
+          "provenance": "npc_quest_lines.confront_stand_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_stand"
+        },
+        {
+          "line_id": "[P3.23]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice confessed she sneaks out to dance, which explains the outside noise, but swore the cellar is haunted by demons that leave chalk marks, trample her salt lines, and walk every night except Monday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.24]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P3.25]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "ui_prompt": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Demons in my cellar? Christ almighty, I knew it was no mortal thing!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.27]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_auto_next_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz about both the cellar footsteps and Alice sneaking out to dance. Kunz swore he would throw her out, and agreed to let me stake out the cellar tonight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed_secret",
+          "provenance": "npc_quest_lines.log_completed_secret",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "confront"
+        ],
+        [
+          "holder",
+          "confront_stand"
+        ],
+        [
+          "holder",
+          "confront_tell"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "alice_bribe",
+      "title": "Extort Holder Over Clues (`confront_bribe`)",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth snagged on this ladder. Someone caught their clothing climbing down here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_ribbon_unmet",
+          "provenance": "npc_quest_lines.aside:ribbon_unmet",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth caught on this ladder. That matches Alice's dark red dress. I wonder where she has been propping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected1",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Two fresh gray scrape marks right under that upstairs window, about the width of a ladder. Someone has been climbing in and out up there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected2",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Ladder scrapes under Alice's upstairs window and a torn scrap of dark red cloth matching her dress snagged on the ladder down here. She has been sneaking out at night. Time to have a word with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "ui_prompt": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "ui_prompt": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront",
+          "provenance": "npc_quest_lines.confront",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
+          "provenance": "npc_quest_lines.confront_yes",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P4.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I am telling Master Kunz about your sneaking out.",
+          "ui_prompt": "I am telling Master Kunz about your sneaking out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_tell",
+          "provenance": "npc_quest_lines.confront_tell",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_tell"
+        },
+        {
+          "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Please, no! If he puts me out on the street I have nowhere to go! Look, I have fifteen groschen saved from my wages. Take it, just swear you will not tell him!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_beg",
+          "provenance": "npc_quest_lines.confront_beg",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_tell"
+        },
+        {
+          "line_id": "[P4.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Give me the fifteen groschen, and I will keep your dancing to myself.",
+          "ui_prompt": "Give me the fifteen groschen, and I will keep your dancing to myself.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_bribe",
+          "provenance": "npc_quest_lines.confront_bribe",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_bribe"
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Here, take every coin of it. God forgive you for wringing a maid dry, just keep your word and stay quiet about the window.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_bribe_reply",
+          "provenance": "npc_quest_lines.confront_bribe_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_bribe"
+        },
+        {
+          "line_id": "[P4.23]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice confessed she sneaks out to dance, which explains the outside noise, but swore the cellar is haunted by demons that leave chalk marks, trample her salt lines, and walk every night except Monday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.24]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.25]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "ui_prompt": "Alice swears the cellar is haunted by demons. Let me spend the night down there and find out.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.26]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Demons in my cellar? Christ almighty, I knew it was no mortal thing!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.27]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_auto_next_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.28]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz that Alice thinks the cellar is haunted by demons leaving chalk marks, and kept her midnight dancing to myself. Kunz agreed to let me stake out the cellar tonight.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "confront"
+        ],
+        [
+          "holder",
+          "confront_bribe"
+        ],
+        [
+          "holder",
+          "confront_tell"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice has been sneaking out her window at night to go dancing, so it must be her you heard.",
+          "ui_prompt": "Alice has been sneaking out her window at night to go dancing, so it must be her you heard.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Sneaking out her window at night to go dancing?! God be praised, I thought the house was cursed, and it was just that foolish girl all along! I'll put a stout bar on her window and set her straight. Come by my stall anytime and you'll have my bread at half price, as promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz the noises were just Alice sneaking out her window at night to go dancing, closing the matter early. Relieved it was no demon, he promised to bar her window and sell me his bread at half price.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_quiet",
+      "title": "Withhold Truth at Hand-In (`quiet`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth snagged on this ladder. Someone caught their clothing climbing down here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_ribbon_unmet",
+          "provenance": "npc_quest_lines.aside:ribbon_unmet",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.12]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "A torn scrap of dark red cloth caught on this ladder. That matches Alice's dark red dress. I wonder where she has been propping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected1",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.13]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Two fresh gray scrape marks right under that upstairs window, about the width of a ladder. Someone has been climbing in and out up there.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected2",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "aside",
+          "speaker": "Henry (to himself)",
+          "text": "Ladder scrapes under Alice's upstairs window and a torn scrap of dark red cloth matching her dress snagged on the ladder down here. She has been sneaking out at night. Time to have a word with her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_self_inspected",
+          "provenance": "npc_quest_lines.inspect_aside",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "ui_prompt": "Kunz Klein sent me. He wants to know what you hear at night.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.16]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P6.17]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "ui_prompt": "I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront",
+          "provenance": "npc_quest_lines.confront",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P6.18]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
+          "provenance": "npc_quest_lines.confront_yes",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront"
+        },
+        {
+          "line_id": "[P6.19]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "ui_prompt": "Demons? What makes you so sure it isn't just rats or a thief?",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press",
+          "provenance": "npc_quest_lines.confront_press",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P6.20]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Because all the doors are kept locked and barred at night, and every last one of them is still locked in the morning, so no mortal man could get in! Besides, I laid lines of blessed salt across the cellar floor to keep them contained, and by morning they had been trampled right through. Only a very powerful demon could cross salt like that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_press_reply",
+          "provenance": "npc_quest_lines.confront_press_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_press"
+        },
+        {
+          "line_id": "[P6.21]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look into the cellar myself. Your secret is safe for now.",
+          "ui_prompt": "I will look into the cellar myself. Your secret is safe for now.",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done",
+          "provenance": "npc_quest_lines.confront_done",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P6.22]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "God bless you. If you really spend the night down there, I will leave a pint of ale on the cellar table to keep your courage up. Just take care, whatever walks under those stones is not of this world.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_done_reply",
+          "provenance": "npc_quest_lines.confront_done_reply",
+          "dialog_file": "q_f26563c14f8a_holder.xml",
+          "sequence_name": "confront_done_2"
+        },
+        {
+          "line_id": "[P6.23]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice confessed she sneaks out to dance, which explains the outside noise, but swore the cellar is haunted by demons that leave chalk marks, trample her salt lines, and walk every night except Monday.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.24]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.25]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I know what she heard, but I'm keeping it to myself.",
+          "ui_prompt": "I know what she heard, but I'm keeping it to myself.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_quiet",
+          "provenance": "npc_quest_lines.quiet",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P6.26]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "You come back empty-handed and expect me to smile? Get out of my bakery before I fetch the bailiff!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_quiet_reply",
+          "provenance": "npc_quest_lines.quiet_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "quiet"
+        },
+        {
+          "line_id": "[P6.27]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I learned what Alice saw but chose not to tell Kunz, leaving him to guess.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed_quiet",
+          "provenance": "npc_quest_lines.log_completed_quiet",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "quiet"
+        ],
+        [
+          "holder",
+          "confront"
+        ],
+        [
+          "holder",
+          "confront_done_2"
+        ],
+        [
+          "holder",
+          "confront_press"
+        ],
+        [
+          "holder",
+          "open"
+        ]
+      ],
+      "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Alice dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice died before I could find out what she heard in the night. Now I have to go back and tell Kunz he won't be getting any answers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice is dead, so we'll never know.",
+          "ui_prompt": "Alice is dead, so we'll never know.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "Dead? Christ almighty, and taking her secrets with her! Now I'll never know what's under those floorboards. Be gone with you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice perished before I could get any answers out of her. Kunz gave me nothing.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
+    },
+    {
+      "path_id": "abandon",
+      "title": "Abandon Errand at Giver (`abandon`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "hail",
+          "speaker": "Kunz Klein",
+          "text": "Hey, you there! A word, if you have a steady nerve and an eye for trouble!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_hail",
+          "provenance": "npc_quest_lines.hail",
+          "dialog_file": "q_f26563c14f8a_hail.xml",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Thank the Lord someone stopped. I have barely slept a wink all week, and the bailiff only laughed in my face.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did the bailiff laugh at you? What is going on?",
+          "ui_prompt": "Why did the bailiff laugh at you? What is going on?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "My house is cursed with heavy footsteps under the cellar at night, and I have heard noises outside in the lane too. My maid Alice sleeps in her room upstairs. She claims she hears nothing, yet she bolts her door every night. Look about the house and lane and ask her what she knows, and if you get to the bottom of it I'll let you have my bread at half price whenever you pass my stall.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Have you checked the cellar or asked Alice yourself?",
+          "ui_prompt": "Have you checked the cellar or asked Alice yourself?",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "I have ventured down with a serving lad when the noises start at night, and there is never a trace of any living soul. Alice swears she hears nothing at all. Something unholy is under those stones, I tell you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I will look around your house and yard and have a word with Alice.",
+          "ui_prompt": "I will look around your house and yard and have a word with Alice.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "God bless you for it. Mind yourself back there, and come tell me straight away if you turn up anything.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Inspect Kunz Klein's house and yard, then question Alice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Kunz Klein hears heavy footsteps under his house and noises outside in the lane at night. He suggested speaking to his maid Alice and checking around the house and lane.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Did you ask my maid Alice about those cursed footsteps? I can't sleep for the noise.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I can't help you with this after all.",
+          "ui_prompt": "I can't help you with this after all.",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_abandon",
+          "provenance": "npc_quest_lines.abandon",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P8.13]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Klein",
+          "text": "So be it. I'll manage on my own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_gv_give_up_reply",
+          "provenance": "npc_quest_lines.give_up_reply",
+          "dialog_file": "q_f26563c14f8a_giver.xml",
+          "sequence_name": "abandon"
+        },
+        {
+          "line_id": "[P8.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Kunz Klein I would not be doing it after all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f26563c14f8a_log_abandoned",
+          "provenance": "npc_quest_lines.log_abandoned",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "abandon"
+        ],
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "abandoned"
+    }
+  ]
+}
