@@ -32,7 +32,7 @@ DEFAULT_MODEL = "gemini-3.1-pro-preview"
 CLOUD_SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 DEFAULT_CACHE_DB = REPO_ROOT / "build" / "quest_audit_cache" / "verdicts.sqlite"
 
-PROMPT_VERSION = "quest-audit-v1.3"
+PROMPT_VERSION = "quest-audit-v1.4"
 
 AUDIT_SCHEMA: dict[str, Any] = {
     "type": "OBJECT",
@@ -59,6 +59,33 @@ AUDIT_SCHEMA: dict[str, Any] = {
                 "historical_grounding_verdict",
                 "historical_grounding_note",
             ],
+        },
+        "bio_consistency": {
+            "type": "OBJECT",
+            "properties": {
+                "verdict": {
+                    "type": "STRING",
+                    "enum": ["CONSISTENT", "MINOR_MISMATCH", "CONTRADICTORY"],
+                },
+                "summary": {"type": "STRING"},
+                "cast_verdicts": {
+                    "type": "ARRAY",
+                    "items": {
+                        "type": "OBJECT",
+                        "properties": {
+                            "role": {"type": "STRING"},
+                            "soul_name": {"type": "STRING"},
+                            "status": {
+                                "type": "STRING",
+                                "enum": ["PASS", "UPDATE_BIO", "RECAST_NPC"],
+                            },
+                            "note": {"type": "STRING"},
+                        },
+                        "required": ["role", "soul_name", "status", "note"],
+                    },
+                },
+            },
+            "required": ["verdict", "summary", "cast_verdicts"],
         },
         "scores": {
             "type": "OBJECT",
@@ -117,9 +144,14 @@ AUDIT_SCHEMA: dict[str, Any] = {
                             "reward_world",
                             "engagement",
                             "source_fidelity",
+                            "npc_bio",
                         ],
                     },
                     "disposition": {"type": "STRING", "enum": ["AUTO_FIXABLE", "HUMAN_DECISION"]},
+                    "fix_mechanism": {
+                        "type": "STRING",
+                        "enum": ["QUEST_TEXT", "UPDATE_BIO", "RECAST_NPC", "DESIGN_CHOICE"],
+                    },
                     "problem": {"type": "STRING"},
                     "proposed_rewrite": {"type": "STRING"},
                     "human_options": {"type": "ARRAY", "items": {"type": "STRING"}},
@@ -130,6 +162,7 @@ AUDIT_SCHEMA: dict[str, Any] = {
                     "severity",
                     "category",
                     "disposition",
+                    "fix_mechanism",
                     "problem",
                     "proposed_rewrite",
                     "human_options",
@@ -141,6 +174,7 @@ AUDIT_SCHEMA: dict[str, Any] = {
         "executive_summary",
         "player_experience",
         "source_cross_check",
+        "bio_consistency",
         "scores",
         "path_verdicts",
         "issues",
@@ -190,11 +224,20 @@ Cross-check this quest scene against both its **Authored Source Story** (`storie
    - Check how the quest handles the real historical record, canon-law rule, scholastic/patristic citation (e.g. Aquinas *ST* II-II q. 168 on *eutrapelia*/boorishness, Augustine *De bono coniugali*, Peter Lombard *Sententiae*, Gratian's Gelasian decree vs. Charles IV's *Pasionál* on St. Anne's *trinubium*), Bohemian legal/civic custom (*Ius regale montanorum*, oath wording, escheat, guild wages, Sedlec burial dues, archidiaconal visitations), or period event (*Nicopolis 1396*, *Bal des Ardents 1393*, *1400 Roman Jubilee*) listed in the Primary Historical Sources section.
    - Rate `GROUNDED` if the dialogue is faithful to 1403 Bohemia and the cited primary source's substance, `MINOR_SLIP` for slight historical/terminological imprecision, and `CONTRADICTS_SOURCE` if a character misstates the theology, law, or historical event in a way the quest treats as authoritative truth.
 
-### 3. ISSUE SEPARATION RULES (`AUTO_FIXABLE` vs. `HUMAN_DECISION`)
-Report the most important issues (up to 10, highest severity first):
-- **`AUTO_FIXABLE`**: The quest's `kind`, cast, coordinates, and Skald graph branches work as designed, and the issue can be 100% solved by rewriting or filling in one specific text field (`npc_quest_text.<col>` or `npc_quest_lines.<field>`). You MUST provide the exact `field` name and a complete, drop-in, character-voiced `proposed_rewrite` (`human_options` = `[]`).
-  *Note:* For any deterministic `AUTO_FIXABLE` mechanical finding listed below (such as missing `greet_offer`, generic `opener`, or a `"minutes' walk"` anachronism), include an entry with a bespoke character-voiced `proposed_rewrite` so an automated mend pass can apply it directly!
-- **`HUMAN_DECISION`**: Fixing the issue requires a human design decision—e.g. changing quest `kind`, adding a missing dialogue choice/branch, assigning an item GUID to `reward_class` vs. rewriting the reward, overriding an NPC's routine, resolving a plot/cast contradiction with multiple valid story directions, or reworking a flat premise. Set `proposed_rewrite` = `""` and provide 2–3 concrete, actionable choices in `human_options`.
+### 2C. NPC BIO vs. QUEST DIALOGUE, ROLE & ACTION CONSISTENCY (`bio_consistency` & `npc_bio` issues)
+Players can open freeform `Chat` (powered by `card`, `self_account`, `about_again`, `opinions`, `knowledge`, and `help_replies`) with every cast NPC before, during, and after this quest, while watching their actual KCD2 body (`appearance_summary`, `vanilla_occupation`, `routine_trade`, and daily `routines`). Check every cast member for consistency across four axes:
+1. **Bio Facts vs. Quest Dialogue:** Do `card`, `self_account`, `long_bio`, `opinions`, or `knowledge` contradict the quest dialogue on trade, family/marital status, sums of groschen, saint's days/timeline, where an item is hidden, or how characters know each other?
+2. **Pre-Quest Freeform Epistemic / Spoiler Leaks:** `npc_opinion` rows are NEVER gated by quest completion, and `npc_knowledge` rows are only gated when `after_quest` is set! Flag any ungated `opinion`, ungated `knowledge` (`after_quest=""`), `card`, or `self_account` that prematurely reveals a secret twist or culprit the speaker does NOT yet know (or hides) when the quest begins (e.g., a householder whose quest premise is terror of unknown cellar noises having an ungated `opinion` naming the midnight intruder!).
+3. **Persona & Demeanour vs. Quest Role:** Does the giver's `card` front-load their active trouble accurately? Does an `unyielding` antagonist's or terrified witness's `card`/`opinions`/`self_account` match how they behave in the quest?
+4. **Physical Body, Clothing & Daily Actions vs. Bio & Quest Role:** Does the NPC's KCD2 body (`appearance_summary`, `dress_tier`, weapons, headwear, `vanilla_occupation`, `routine_trade`, `settlement`, `routines`) clash with their bio or quest actions (e.g., a pious parish clerk wearing a miner's hat and sword, a stonemason whose KCD2 body runs mining routines, a poor beggar dressed as a wealthy burgher, or an NPC claiming to spend all day somewhere their schedule never visits)?
+
+### 3. ISSUE SEPARATION RULES (`AUTO_FIXABLE` vs. `HUMAN_DECISION` & `fix_mechanism`)
+Report the most important issues (up to 12 total across quest dialogue and NPC bios, highest severity first):
+- **`AUTO_FIXABLE`**:
+  1. **`fix_mechanism="QUEST_TEXT"`**: Solvable by rewriting or filling one specific quest field (`npc_quest_text.<col>` or `npc_quest_lines.<field>`). Provide the exact `field` and a complete character-voiced `proposed_rewrite` (`human_options` = `[]`).
+  2. **`fix_mechanism="UPDATE_BIO"`** (`category="npc_bio"`): Bio/persona inconsistency or ungated spoiler solvable by updating the NPC's bio/persona tables! Set `disposition="AUTO_FIXABLE"`, set `field` to the exact target (`npc_person[<soul>].card`, `npc_person[<soul>].self_account`, `npc_person[<soul>].long_bio`, `npc_opinion[<soul>-><about>].text`, `npc_knowledge[<soul>:<topic>].text` or `npc_knowledge[<soul>:<topic>].after_quest`, `npc_seed_answer[<soul>:help_0].text`), and provide a complete drop-in `proposed_rewrite` (`human_options` = `[]`).
+  3. **`fix_mechanism="RECAST_NPC"`** (`category="npc_bio"`): Physical KCD2 body, clothing/weapons, `vanilla_occupation`, `routine_trade`, or daily schedule clashes with the NPC's quest role/actions! Set `disposition="AUTO_FIXABLE"`, set `field` to `npc_cast[<role>:<soul>]`, and state the concrete recast specification (referencing candidate uncast souls listed in the packet when available) in `proposed_rewrite` (`human_options` = `[]`).
+- **`HUMAN_DECISION`** (`fix_mechanism="DESIGN_CHOICE"`): Fixing the issue requires a human quest-design call—changing quest `kind`, adding/removing Skald branches, assigning a missing `reward_class` item GUID, or reworking a broken quest premise. Set `proposed_rewrite` = `""` and provide 2–3 concrete options in `human_options`.
 
 ---
 
@@ -220,7 +263,11 @@ def load_bible_excerpt() -> str:
     return _BIBLE_CACHE
 
 
-def format_quest_packet_for_llm(ctx: QuestAuditContext, mech_issues: list[AuditIssue]) -> str:
+def format_quest_packet_for_llm(
+    ctx: QuestAuditContext,
+    mech_issues: list[AuditIssue],
+    bio_issues: list[AuditIssue] | None = None,
+) -> str:
     out: list[str] = []
     out.append(f"# Quest `{ctx.quest_id}` — *{ctx.name}* (`kind={ctx.kind}`, `enabled_in_mod={ctx.is_enabled}`)")
     out.append(f"- **Story**: *{ctx.story_title}* (`{ctx.story_id}`)")
@@ -250,22 +297,42 @@ def format_quest_packet_for_llm(ctx: QuestAuditContext, mech_issues: list[AuditI
                 )
         out.append("")
     mech_extras: list[str] = []
-    for ek in ("stakeout_chair", "inspect_pos", "unyielding", "helper_soul", "helper_door_price", "helper_key_price", "counsel_soul", "dictate_begin", "seen_with", "keepsake_name", "routine_day", "routine_day_target", "auto_next"):
+    for ek in (
+        "stakeout_chair", "inspect_pos", "unyielding", "helper_soul", "helper_door_price",
+        "helper_key_price", "counsel_soul", "dictate_begin", "seen_with", "keepsake_name",
+        "routine_day", "routine_day_target", "routine_day_helper", "dress_giver", "dress_target",
+        "strip_weapons_giver", "strip_weapons_target", "reward_count", "cost_kept",
+        "alt_soul", "alt_groschen", "bribe_groschen", "purse_groschen", "auto_next", "chest_paper_name",
+    ):
         if ctx.db_lines.get(ek):
             mech_extras.append(f"{ek}={ctx.db_lines[ek]!r}")
+    duel_note = (
+        f" *(NOTE on `kind=duel`: `DuelSpared` transfers `purse_groschen={ctx.db_lines.get('purse_groschen', ctx.pay_groschen)}` groschen FROM the opponent TO Henry on `spare`, with `pay_groschen={ctx.pay_groschen}` as the minimum floor — Henry NEVER pays the opponent!)*"
+        if ctx.kind == "duel"
+        else ""
+    )
     out.append(
         f"- **Mechanics**: kind=`{ctx.kind}`, dispute=`{ctx.dispute}`, item=`{ctx.item_name or '(none)'}` (`{ctx.item_class or 'none'}`), "
         f"pay_groschen={ctx.pay_groschen}, reward_groschen={ctx.reward_groschen}, "
         f"reward_kind=`{ctx.reward_kind or 'none'}`, reward_class=`{ctx.reward_class or '(empty)'}`, "
         f"slate_reward_text={ctx.reward_text!r}"
         + (f", custom_mechanics=[{', '.join(mech_extras)}]" if mech_extras else "")
+        + duel_note
     )
+    if ctx.db_lines.get("chest_paper"):
+        out.append(
+            f"- **Found Chest Clue Document (`{ctx.db_lines.get('chest_paper_name', 'paper')}`)**: "
+            f"\"{ctx.db_lines['chest_paper']}\" *(Read by Henry when opening the chest on `stolen` paths)*"
+        )
     if ctx.after_quest_id:
         out.append(f"- **Chain Link**: Follows `{ctx.after_quest_id}` on `after_how={ctx.after_how or 'any'}`")
     if ctx.requires_quest_id:
         out.append(f"- **Nested Requirement**: Requires `{ctx.requires_quest_id}`")
 
-    out.append("\n## Cast & Daily Routines (World Ground Truth — Player Only Knows What Is Spoken)")
+    out.append("\n## Cast Bios, Freeform Personas, Physical Appearance & Daily Routines")
+    cast_names = {prof["full_name"] for prof in ctx.cast_profiles.values()} | {
+        prof["full_name"].split()[0] for prof in ctx.cast_profiles.values() if prof.get("full_name")
+    } | {ab["name"] for ab in ctx.circle_absentees}
     for role, prof in ctx.cast_profiles.items():
         r_wins = prof.get("routines", [])
         r_str = ", ".join(
@@ -273,12 +340,54 @@ def format_quest_packet_for_llm(ctx: QuestAuditContext, mech_issues: list[AuditI
             + (f"@{w['place_name']}" if w.get("place_name") else "")
             for w in r_wins[:6]
         ) or "(no default routine rows)"
+        bd = ctx.cast_bios.get(role)
+        if bd is None:
+            out.append(
+                f"- **{role.upper()}**: `{prof['full_name']}` (`{prof['soul_name']}`), {prof['gender']} {prof['occupation']} "
+                f"[class=`{prof['social_class']}`, settlement=`{prof['settlement']}`, public_by_day=`{prof['public_by_day']}`]\n"
+                f"  - Bio summary: {prof.get('card') or prof.get('self_account', '')[:240]}\n"
+                f"  - Daily schedule: {r_str}"
+            )
+            continue
+
+        rtrade_str = f", routine_trade=`{bd.routine_trade}` ({bd.routine_trade_why})" if bd.routine_trade else ""
+        withheld_str = f" **[RUNTIME CARD WITHHELD: `{bd.person_issues}`]**" if bd.card_withheld_at_runtime else ""
         out.append(
-            f"- **{role.upper()}**: `{prof['full_name']}` (`{prof['soul_name']}`), {prof['gender']} {prof['occupation']} "
-            f"[class=`{prof['social_class']}`, settlement=`{prof['settlement']}`, public_by_day=`{prof['public_by_day']}`]\n"
-            f"  - Bio summary: {prof.get('card') or prof.get('self_account', '')[:240]}\n"
-            f"  - Daily schedule: {r_str}"
+            f"### {role.upper()}: `{bd.full_name}` (`{bd.soul_name}`){withheld_str}\n"
+            f"- **Engine Body**: gender=`{bd.gender}`, vanilla_occ=`{bd.vanilla_occupation}`, class=`{bd.social_class}`, "
+            f"settlement=`{bd.settlement}`, public_by_day=`{bd.public_by_day}`, combat_level=`{bd.combat_level or 'none'}`{rtrade_str}\n"
+            f"- **In-Game Appearance (`npc_clothing`)**: `{bd.appearance_summary or bd.dress_tier or 'default'}`\n"
+            f"- **Daily Schedule (`npc_routine`)**: {r_str}"
         )
+        if bd.relationships:
+            out.append(f"- **World Kin/Links (`npc_relationship`)**: {'; '.join(bd.relationships[:6])}")
+        if bd.recast_candidates:
+            out.append(f"- **Available Uncast Same-Settlement Candidates (if recasting)**: {', '.join(bd.recast_candidates)}")
+        out.append(f"- **`npc_person.card` (2nd-person freeform prompt)**: {bd.card or '(empty)'}")
+        out.append(f"- **`npc_person.self_account` (1st-person spoken)**: {bd.self_account or '(empty)'}")
+        if bd.about_again:
+            out.append(f"- **`about_again` (2nd-ask spoken)**: {bd.about_again}")
+        if bd.long_bio:
+            lb_words = bd.long_bio.split()
+            lb_digest = bd.long_bio if len(lb_words) <= 260 else (" ".join(lb_words[:180]) + " ... " + " ".join(lb_words[-70:]))
+            out.append(f"- **`npc_person.long_bio` (3rd-person writer sheet)**: {lb_digest}")
+        if bd.help_replies:
+            hr_fmt = " | ".join(f"\"{t}\"" + (f" [ref={rq}]" if rq else "") for t, rq in bd.help_replies[:3])
+            out.append(f"- **`help_replies` (spoken)**: {hr_fmt}")
+        if bd.opinions:
+            # Prioritize opinions about fellow cast members & absentees, plus first few others
+            rel_ops = [op for op in bd.opinions if any(cn and cn.lower() in op["about"].lower() for cn in cast_names)]
+            other_ops = [op for op in bd.opinions if op not in rel_ops]
+            shown_ops = (rel_ops + other_ops)[:6]
+            out.append("- **`npc_opinion` (UNGATED spoken freeform opinions — active even BEFORE quest!)**:")
+            for op in shown_ops:
+                out.append(f"  - about `{op['about']}`: \"{op['text']}\"")
+        if bd.knowledge:
+            out.append("- **`npc_knowledge` (spoken topics, with `after_quest` gates shown)**:")
+            for kn in bd.knowledge[:8]:
+                gate = f"after_quest={kn['after_quest']!r} ({kn['after_how'] or 'any'})" if kn["after_quest"] else "UNGATED (available before quest!)"
+                clue_tag = f", clue_quest={kn['clue_quest']!r}" if kn["clue_quest"] else ""
+                out.append(f"  - `{kn['topic_key']}` (\"{kn['label']}\", trust=`{kn['trust']}`, {gate}{clue_tag}): \"{kn['text']}\"")
     if ctx.circle_absentees:
         out.append("- **Unmeetable Offscreen Absentees (spoken about only, never met in world)**:")
         for ab in ctx.circle_absentees:
@@ -301,10 +410,12 @@ def format_quest_packet_for_llm(ctx: QuestAuditContext, mech_issues: list[AuditI
             prompt_note = f" *(UI prompt: \"{pl.ui_prompt}\")*" if pl.ui_prompt and pl.ui_prompt != pl.text else ""
             out.append(f"- {pl.line_id} **{pl.speaker}** [{pl.beat_kind}]{prompt_note}: {pl.text}{prov_tag}")
 
-    if mech_issues:
-        out.append("\n## Pre-Detected Deterministic Findings (Include bespoke rewrites for AUTO_FIXABLE items where helpful; do not duplicate HUMAN_DECISION items unless adding narrative context)")
-        for mi in mech_issues:
-            out.append(f"- `{mi.issue_id}` [{mi.severity}/{mi.disposition}] `{mi.field}`: {mi.problem} (current: {mi.current_text[:120]!r})")
+    combined_det = list(mech_issues) + list(bio_issues or [])
+    if combined_det:
+        out.append("\n## Pre-Detected Deterministic Quest & Bio Findings (Include bespoke rewrites for AUTO_FIXABLE items where helpful; do not duplicate HUMAN_DECISION items unless adding narrative context)")
+        for mi in combined_det:
+            mech_tag = f"/{mi.fix_mechanism}" if mi.fix_mechanism else ""
+            out.append(f"- `{mi.issue_id}` [{mi.severity}/{mi.disposition}{mech_tag}] `{mi.field}`: {mi.problem} (current: {mi.current_text[:120]!r})")
 
     return "\n".join(out)
 
@@ -393,6 +504,7 @@ def evaluate_quest_with_llm(
     ctx: QuestAuditContext,
     mech_issues: list[AuditIssue],
     cache: VerdictCache,
+    bio_issues: list[AuditIssue] | None = None,
     model: str = DEFAULT_MODEL,
     thinking: str = "high",
     force: bool = False,
@@ -400,7 +512,7 @@ def evaluate_quest_with_llm(
 ) -> tuple[dict[str, Any], dict[str, int], bool]:
     """Return `(verdict_dict, usage_dict, from_cache)`."""
     bible = load_bible_excerpt()
-    packet = format_quest_packet_for_llm(ctx, mech_issues)
+    packet = format_quest_packet_for_llm(ctx, mech_issues, bio_issues)
     sha = compute_audit_sha(packet, bible, model)
 
     if not force:

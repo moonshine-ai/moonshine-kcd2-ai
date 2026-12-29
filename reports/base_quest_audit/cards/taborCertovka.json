@@ -1,0 +1,98 @@
+{
+  "quest_id": "taborCertovka",
+  "title": "Something rotten...",
+  "quest_type": "Micro",
+  "level": "kutnohorsko",
+  "strict_score": 83.0,
+  "normalized_score": 86.5,
+  "strict_mech_subscore": 20.5,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 4,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Strong branching logic and off-screen consequences for lying, though Grunta forgets to ask for proof on one completion branch despite explicitly demanding it in the offer.",
+    "epistemic_hygiene": "Nearly flawless, except Henry's opener assumes knowledge of the bandit trouble without any on-screen context.",
+    "voice_fluency": "Outstanding. The dialogue is full of KCD's signature earthy insults ('beggar's ball sack') and Henry's wry tone.",
+    "period_bible_fit": "Perfectly captures 1403 Bohemia, with rural superstition played for laughs, grounded stakes, and a great meta-joke about KCD1's bandit ears.",
+    "fun_and_engagement": "Highly engaging. The ability to steal the hat to lie, only for the bandit to return and beat up the giver, is a brilliant consequence."
+  },
+  "executive_summary": "The quest 'Something rotten...' (taborCertovka) is an excellent, shipped KCD2 base-game micro-quest that perfectly captures the tone and branching mechanics of the game. It features earthy dialogue, a highly reactive narrative where Henry can lie about killing the bandit leader (which results in the quest giver getting brutally beaten up later), and an option to prank the superstitious innkeeper. The minor flaws identified are an empty giver-dead log, a slightly generic completed log, and one completion branch where the innkeeper inexplicably forgets he explicitly asked for physical proof.",
+  "player_experience": "Players will appreciate the multiple approaches (poisoning the camp, combat, or sneaking in to steal the hat to fake the objective). The writing is incredibly flavorful, from descriptions of the bandit's bad breath to the hilarious aftermath if the player lies and the 'dead' bandit returns to break the innkeeper's jaw. The dialogue flows naturally and offers excellent roleplaying choices, including a purely religious/sarcastic refusal option.",
+  "stats": {
+    "quest_id": "taborCertovka",
+    "quest_type": "Micro",
+    "level": "kutnohorsko",
+    "title": "Something rotten...",
+    "fader_dialog_count": 4,
+    "bark_dialog_count": 0,
+    "total_decisions": 28,
+    "total_sequences": 48,
+    "spoken_turn_count": 161,
+    "silent_camera_turn_count": 12,
+    "parenthetical_count": 106,
+    "unique_speaker_count": 2,
+    "objective_count": 6,
+    "journal_log_count": 7,
+    "avg_journal_words": 17.3,
+    "max_journal_words": 40,
+    "avg_prompt_chars": 23.3,
+    "max_prompt_chars": 40
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "epistemic",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "taborCertovka",
+      "field": "dialog.zada_henry_jeste_k_tomu_t_y1UZ",
+      "line_ref": "P1.37",
+      "current_text": "",
+      "problem": "Henry opens the quest offer dialogue by asking 'Anything new with those bandits? Do they still come in and give you trouble?' There is no visible prior context for how Henry knows Grunta is having bandit trouble, making him sound slightly psychic.",
+      "proposed_fix": "I heard there's a gang giving you trouble. Have they been around lately?",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L03",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "taborCertovka",
+      "field": "npc_quest_text.log_completed",
+      "line_ref": "[P1.77]",
+      "current_text": "",
+      "problem": "The completed journal log ('The innkeeper looked satisfied, which means my work is done.') is a bit brief and generic compared to the standard KCD2 style, which usually recaps the action slightly.",
+      "proposed_fix": "I dealt with Eggman's gang and brought the innkeeper his proof. Grosch was glad to be rid of them and paid me for my trouble.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "narrative_sense",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "taborCertovka",
+      "field": "dialog.odev_henry_tak_jsem_byl_j_VEwn",
+      "line_ref": "P1.02",
+      "current_text": "",
+      "problem": "Grunta explicitly asks for proof that Eggman is dead ('bring me some proof'). However, on the completion branch where Henry doesn't bring the hat (P1.02-P1.07), Henry simply says 'It's taken care of' and Grunta immediately pays him without asking for or receiving the requested proof.",
+      "proposed_fix": "",
+      "human_options": [
+        "Add a condition: if Henry lacks the hat, Grunta demands proof and won't pay until Henry provides it.",
+        "Add a Persuade/Intimidate check where Henry convinces Grunta that Eggman is dead without showing proof.",
+        "Modify the offer dialogue to make proof optional (e.g., 'If you bring proof, I'll pay you extra')."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

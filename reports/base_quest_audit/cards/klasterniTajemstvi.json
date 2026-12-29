@@ -1,0 +1,64 @@
+{
+  "quest_id": "klasterniTajemstvi",
+  "title": "In Vino Veritas",
+  "quest_type": "Side",
+  "level": "kutnohorsko",
+  "strict_score": 65.9,
+  "normalized_score": 80.9,
+  "strict_mech_subscore": 5.5,
+  "normalized_mech_subscore": 14.5,
+  "axes": {
+    "narrative_sense": 4,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 4,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Strong multi-step investigation with a satisfying mundane revelation (sulphur). However, the text for the giver's death log is incorrectly populated with text from the failure state.",
+    "epistemic_hygiene": "Overall solid. Henry knows Havel's name because Casper previously told him. However, the initial journal log skips the objective to get the wine book from Adleta.",
+    "voice_fluency": "Excellent character voices. The pompous innkeeper and the wry Henry are great. One minor modern slip ('The German states, basically.').",
+    "period_bible_fit": "Perfect fit. Wine rivalry, domestic stakes, sulfur barrel smoking as a mundane 'secret', and grounded dialogue.",
+    "fun_and_engagement": "High player agency with various skill checks (poetry, swordsmith bluff, tax collector bluff) and a humorous, memorable premise."
+  },
+  "executive_summary": "The quest is a shipped KCD2 base-game side quest ('In Vino Veritas') with a strong domestic premise (a rival vineyard owner trying to discover a monastery's winemaking secret). The dialogue is wry, class-appropriate, and features excellent branching—such as posing as a wine expert, dealing with a bodyguard, and bluffing as a tax collector. However, the Skald export reveals a miscast GIVER role in the metadata, a misplaced failure log erroneously pasted into the `log_giver_dead` field, and a few minor issues with modern phrasing and journal sequence.",
+  "player_experience": "Players will enjoy the multi-step investigation: getting the wine book from the guarded daughter, bluffing through a wine tasting with the pompous innkeeper, and discovering the perfectly mundane 'secret' (sulphur). The narrative is grounded, the skill checks are characterful, and it fits the 1403 setting flawlessly.",
+  "stats": {
+    "quest_id": "klasterniTajemstvi",
+    "quest_type": "Side",
+    "level": "kutnohorsko",
+    "title": "In Vino Veritas",
+    "fader_dialog_count": 11,
+    "bark_dialog_count": 7,
+    "total_decisions": 124,
+    "total_sequences": 252,
+    "spoken_turn_count": 627,
+    "silent_camera_turn_count": 11,
+    "parenthetical_count": 174,
+    "unique_speaker_count": 7,
+    "objective_count": 13,
+    "journal_log_count": 30,
+    "avg_journal_words": 36.3,
+    "max_journal_words": 111,
+    "avg_prompt_chars": 20.8,
+    "max_prompt_chars": 55
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "epistemic",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "klasterniTajemstvi",
+      "field": "npc_quest_text.log_started",
+      "line_ref": "npc_quest_text.log_started",
+      "current_text": "",
+      "problem": "The starting log completely skips Casper's instruction to go get the wine book from Adleta, pointing Henry straight to Havel.",
+      "proposed_fix": "Casper Rudolf wants me to uncover the secret of the Sedletz monastery's wine by posing as a well-travelled wine expert to the innkeeper Havel. First, I need to borrow a book on wine from a girl named Adleta to learn what to say, and I should dress well for the occasion.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

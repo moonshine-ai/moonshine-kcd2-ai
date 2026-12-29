@@ -1,0 +1,64 @@
+{
+  "quest_id": "kajicna_pout__trosecko",
+  "title": "Pilgrimage",
+  "quest_type": "Activity",
+  "level": "trosecko",
+  "strict_score": 64.0,
+  "normalized_score": 64.8,
+  "strict_mech_subscore": 22.2,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 2,
+    "epistemic_hygiene": 2,
+    "voice_fluency": 4,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 3
+  },
+  "axis_rationales": {
+    "narrative_sense": "The narrative premise holds together in dialogue, but the completed journal log shatters it by documenting an entirely different quest.",
+    "epistemic_hygiene": "The completed log contains unearned player knowledge ('I know it wasn't suicide') that belongs to a different story, violating epistemic constraints.",
+    "voice_fluency": "The priest's formal clerical tone and Henry's recitation of the Pater Noster are well-written and period-appropriate.",
+    "period_bible_fit": "Flawless integration of 1403 Bohemian religious life, specifically the use of conciliation crosses for public penance.",
+    "fun_and_engagement": "A basic walk-and-interact activity that serves its mechanical purpose without needing complex stakes or twists."
+  },
+  "executive_summary": "The quest is a straightforward penitential pilgrimage activity from the base game. The dialogue, mechanics, and historical grounding (conciliation crosses as penance) are highly authentic and function smoothly. However, the `log_completed` entry is a severe copy-paste error from an entirely different pilgrimage quest, referencing a different location and backstory, which completely breaks narrative and epistemic continuity.",
+  "player_experience": "The player asks a priest for a way to repent and is sent to pray at a specific conciliation cross. The interaction is short, thematic, and immersive. Upon completing the prayer, the player checks their journal only to find Henry summarizing a completely different story about a suicide near Troskowitz instead of the hanged man at Slatego.",
+  "stats": {
+    "quest_id": "kajicna_pout__trosecko",
+    "quest_type": "Activity",
+    "level": "trosecko",
+    "title": "Pilgrimage",
+    "fader_dialog_count": 1,
+    "bark_dialog_count": 1,
+    "total_decisions": 8,
+    "total_sequences": 22,
+    "spoken_turn_count": 40,
+    "silent_camera_turn_count": 1,
+    "parenthetical_count": 13,
+    "unique_speaker_count": 2,
+    "objective_count": 4,
+    "journal_log_count": 12,
+    "avg_journal_words": 41.2,
+    "max_journal_words": 58,
+    "avg_prompt_chars": 23.9,
+    "max_prompt_chars": 34
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "epistemic",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "kajicna_pout__trosecko",
+      "field": "npc_quest_text.log_completed",
+      "line_ref": "P1.13",
+      "current_text": "",
+      "problem": "The completed journal log abruptly refers to a completely different location ('above the rock near Troskowitz' instead of 'outside Slatego') and backstory ('a suicide' instead of 'a wrongfully convicted man'), creating a massive continuity and epistemic breach.",
+      "proposed_fix": "Chaplain Nicodemus sent me on a penitential pilgrimage to the conciliation cross outside Slatego. I prayed for the soul of the wrongfully hanged man and his executioners, just as the Father asked. I hope that settles my account.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

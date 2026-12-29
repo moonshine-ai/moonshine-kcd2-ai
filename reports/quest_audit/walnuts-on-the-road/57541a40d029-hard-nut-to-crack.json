@@ -13,130 +13,161 @@
   "report_md": "walnuts-on-the-road/57541a40d029-hard-nut-to-crack.md",
   "scorecard": {
     "quest_id": "57541a40d029",
-    "overall_score": 64.2,
-    "raw_score": 74.4,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 14.8,
-    "voice_period_subscore": 22.9,
+    "overall_score": 90.3,
+    "raw_score": 93.1,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 2,
-      "voice_fluency": 4,
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The core setup is highly plausible and the offscreen hospitality reward fits the world perfectly. However, the broken transition on the failed threaten branch undermines the cause-and-effect of the scene.",
-      "epistemic_hygiene": "A critical flaw in the threaten failure path causes Henry to magically acquire the knife despite William's spoken refusal, and the journal falsely logs it as a successful intimidation.",
-      "voice_fluency": "Excellent class voices: William is appropriately threatening and Andreas sounds like a genuine aggrieved peasant. Minor deductions for missing a contextual walk-up greeting and using a generic opener.",
-      "period_bible_fit": "Perfect alignment with the narrative bible. Low stakes, grounded domestic items (a horn-handled knife), landmark-based directions, and the 'giver dead' log has the exact required brand of dry gallows humor.",
-      "fun_and_engagement": "A nice, tight micro-quest with multiple valid skill approaches and a compelling emotional hook regarding the father's knife."
+      "narrative_sense": "Simple, clear causality. The economic transaction (a toll paid via a stolen knife) is highly plausible for a corrupt garrison soldier.",
+      "epistemic_hygiene": "No knowledge leaks across paths. Freeform opinions accurately reflect the pre-quest status of a victim and his mugger without breaking the quest logic.",
+      "voice_fluency": "Exceptional Henry and NPC voice. Phrases like 'scarred bastard', 'Sakra', and William's cynical justifications capture the world's tone perfectly.",
+      "period_bible_fit": "Nails the domestic stakes and off-screen hospitality rule ('a meal and the fire, whenever you want it' without a broken item reward). Follows all KCD2 limits.",
+      "fun_and_engagement": "A classic, well-executed favor quest. While it lacks a massive twist, the sharp dialogue and satisfying confrontation make it highly engaging for its tier."
     },
-    "executive_summary": "The quest successfully captures the grounded, everyday stakes of KCD2 by focusing on a pedlar's sentimental attachment to his late father's knife, supported by solid period details and character voices. However, a major structural bug in the coercion failure path breaks the narrative logic by granting the player the knife even after they fail to intimidate the holder. Additionally, the signature 'walnut' detail from the source story is missing from the spoken dialogue.",
-    "player_experience": "Players will enjoy a straightforward, low-stakes dispute with multiple valid approaches (persuade, threaten, pay). The dialogue is punchy and characterful, especially William's pragmatic defense of his toll-taking. However, if the player attempts to threaten William and fails, the scene immediately glitches to Henry possessing the knife without a fight, breaking immersion and causing the final journal to lie about what happened.",
+    "executive_summary": "A grounded, authentic KCD2 retrieve quest with an excellent domestic hook, flawless voice work, and a clever use of off-screen hospitality as a reward. The quest successfully adapts its primary historical source (a 1417 highway robbery involving scattered walnuts), although minor bio discrepancies regarding the target's weapon (crossbow vs. longbow) and the giver's daily schedule require clean-up.",
+    "player_experience": "Very satisfying. The player encounters an injured, whining pedlar who paints a vivid picture of a petty extortionist. Confronting the unrepentant soldier William feels entirely natural to the 1403 Bohemia setting, offering the player a standard suite of retrieve options (persuade, threaten, pay) with pitch-perfect dialogue that avoids lecturing.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean exposition and a logical, satisfying persuasion check."
+        "note": "Smooth flow from offer to persuasion resolution."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Safely skips the crossbow exposition without creating plot holes or epistemic breaks."
+        "note": "No missing context when skipping optional questions."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Failing the threaten check immediately grants the item and logs a success, skipping the necessary combat or steal resolution."
+        "status": "MINOR_ISSUES",
+        "note": "Slight dialogue stitching hiccup where Henry and William repeat their opening lines verbatim when the conversation restarts."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Threaten success properly resolves the conflict in character."
+        "note": "Threat works cleanly and fits William's cowardly bully persona."
       },
       {
         "path_id": "holder_pay",
         "status": "PASS",
-        "note": "Payment branch works logically and highlights Henry's soft heart."
+        "note": "Bribery is perfectly justified by the mercenary nature of the target."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Properly handles Henry voluntarily walking away from the quest."
+        "note": "Standard shrug and dry journal update."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "source_fidelity",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "57541a40d029",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.02",
-        "current_text": "",
-        "problem": "The source story (and quest description) highlights that the pedlar is most vocal about his scattered walnuts, but Andreas never mentions them in his actual dialogue.",
-        "proposed_fix": "That scarred bastard William took my purse on the road, scattered my walnuts in the dirt just for a laugh, and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "57541a40d029",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is missing, leaving the giver silent before the choice menu opens.",
-        "proposed_fix": "<sighs> My poor knee... and my walnuts all over the mud... What a bloody miserable day.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "57541a40d029",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of contextually reacting to the giver's visible distress.",
-        "proposed_fix": "You look like you're in a bad way. What happened to you?",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "57541a40d029",
-        "field": "npc_quest_lines.threaten_no",
-        "line_ref": "P3.14 - P3.15",
+        "field": "npc_person[kmis_man_33].self_account",
+        "line_ref": "npc_person[kmis_man_33].self_account",
         "current_text": "",
-        "problem": "When the threaten check fails (threaten_no), William refuses to hand over the knife. However, the dialog immediately ends and the state jumps to log_handed, acting as if Henry received the knife, and the final journal claims Henry successfully threatened him.",
-        "proposed_fix": "",
-        "human_options": [
-          "Correct the Skald graph so threaten_no properly fails the dialog and forces the player to fight or steal the knife offscreen.",
-          "Add a beat resolution branch in the dialog and a specific log_completed_beat journal entry for taking it by force."
-        ]
+        "problem": "Andreas's bio says he walks the Kolin road from sunrise to dusk, but his engine routines have him doing woodwork and milling at the Miskowitz tavern all day.",
+        "proposed_fix": "I'm a pedlar, lad, but my knees have finally given out. I used to walk the Kolin road from sunrise to dusk, but now I'm stuck carving spoons here at the Miskowitz tavern just to afford my ale. I'm trying to scrape together enough coin to buy a hand-cart so I can get back out there without carrying a basket.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "57541a40d029",
+        "field": "npc_person[kkut_closedCastle_vlasskyDvur_10].self_account",
+        "line_ref": "npc_person[kkut_closedCastle_vlasskyDvur_10].self_account",
+        "current_text": "",
+        "problem": "William's self_account says his primary activity is patrolling the Kolin road, but his routine_day_target places him as a static guard at the Italian Court in Kuttenberg.",
+        "proposed_fix": "I'm a soldier of the Kuttenberg garrison, friend. I stand guard at the Italian Court, but when they send us to patrol the Kolin road, we make sure the watch gets its due. Before the levy, I was pulling rocks out of the dirt on a farm near Miskowitz. I took the oath for the pay, but a man has to look out for his own purse.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "57541a40d029",
+        "field": "npc_knowledge[kkut_closedCastle_vlasskyDvur_10:garrison_duty].text",
+        "line_ref": "npc_knowledge[kkut_closedCastle_vlasskyDvur_10:garrison_duty].text",
+        "current_text": "",
+        "problem": "William's knowledge says he uses a 'crossbow' (mirroring the historical record), but his engine loadout has an 'Elm longbow', which Andreas correctly cites in dialogue.",
+        "proposed_fix": "I left the farm dirt behind when the levy was raised. The king's pay is nothing but a promise, but a man with a longbow and a badge can make his own wages on the road. We keep the peace, and the peace pays us.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "57541a40d029",
+        "field": "npc_opinion[kmis_man_33->kkut_closedCastle_vlasskyDvur_10].text",
+        "line_ref": "npc_opinion[kmis_man_33->kkut_closedCastle_vlasskyDvur_10].text",
+        "current_text": "",
+        "problem": "Andreas's freeform opinion references a crossbow, clashing with the longbow in his dialogue and William's engine loadout.",
+        "proposed_fix": "He's a scarred bastard who hides behind a longbow and calls himself the law. He robbed me blind on the Kolin road, and if I had half a spine I'd gut him myself.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "57541a40d029",
+        "field": "npc_quest_lines.open",
+        "line_ref": "npc_quest_lines.open",
+        "current_text": "",
+        "problem": "If Henry fails persuasion, the conversation node resets, and Henry repeats the long, verbatim opener 'I'm here for the horn-handled knife you took from the pedlar Andreas,' making him sound robotic.",
+        "proposed_fix": "About that horn-handled knife you took from the pedlar.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "source_sympathy_verdict": "PARTIAL_DRIFT",
-    "source_sympathy_note": "While the core robbery and the sentimental knife are intact, the quest drops the pedlar's obsessive complaining about his spilled walnuts from the dialogue entirely, even though it is the title of the quest and the primary hook of the source story.",
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Beautifully adapts the specific, humiliating detail of scattered walnuts from the source story, condensing the narrative into a tight confrontation with a corrupt guard over a sentimental knife.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Faithfully adapts the Jihlava execution record of the robbed pedlar and the Kolin road setting. Mentions of the crossbow, the scarred face, and the toll abuse by garrison soldiers fit 1403 Bohemia perfectly."
+    "historical_grounding_note": "Directly leverages the 1417 Jihlava execution record of a pedlar robbed of half a kopa and his walnuts, alongside the 1408 Corrector of the clergy account of a scarred thief. The engine-mandated substitution of a longbow for a crossbow is a reasonable adaptation, though it creates minor bio inconsistencies.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Both characters have bios that clash slightly with their KCD2 engine realities. Andreas claims to wander the Kolin road all day, but his routine keeps him doing woodwork at the Miskowitz tavern. William's bio mentions a crossbow, but his engine loadout has a longbow, and he claims to patrol the roads full-time despite being a static guard at the Italian Court.",
+    "cast_bio_verdicts": [
+      {
+        "role": "GIVER",
+        "soul_name": "Andreas",
+        "status": "UPDATE_BIO",
+        "note": "Update self_account to explain that his bad knees have temporarily grounded him at the tavern to carve spoons, matching his 'woodwork' routine."
+      },
+      {
+        "role": "TARGET",
+        "soul_name": "William",
+        "status": "UPDATE_BIO",
+        "note": "Update self_account and knowledge to reflect that he is a static guard who only occasionally extorts travelers when sent on patrol, and change 'crossbow' to 'longbow' to match his engine loadout."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "walnuts-on-the-road",
@@ -191,20 +222,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -212,7 +254,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you try to stop him?",
@@ -223,10 +265,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong.",
+          "text": "Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -234,7 +276,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -245,7 +287,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -256,7 +298,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -267,7 +309,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -278,7 +320,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
@@ -289,7 +331,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
@@ -300,7 +342,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It belonged to his dead father. He's got nothing else. Just give it here.",
@@ -311,7 +353,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Fine, take it. Bloody pedlar probably couldn't even use it right anyway.",
@@ -322,7 +364,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the knife from William. I should take it back to Andreas.",
@@ -333,7 +375,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -344,7 +386,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -355,7 +397,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it.",
@@ -366,7 +408,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk William into returning the horn-handled knife and brought it back to Andreas.",
@@ -422,20 +464,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -443,7 +496,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -454,7 +507,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -465,7 +518,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -476,7 +529,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -487,7 +540,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
@@ -498,7 +551,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
@@ -509,7 +562,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It belonged to his dead father. He's got nothing else. Just give it here.",
@@ -520,7 +573,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Fine, take it. Bloody pedlar probably couldn't even use it right anyway.",
@@ -531,7 +584,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the knife from William. I should take it back to Andreas.",
@@ -542,7 +595,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -553,7 +606,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -564,7 +617,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it.",
@@ -575,7 +628,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk William into returning the horn-handled knife and brought it back to Andreas.",
@@ -629,20 +682,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -650,7 +714,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you try to stop him?",
@@ -661,10 +725,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong.",
+          "text": "Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -672,7 +736,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -683,7 +747,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -694,7 +758,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -705,7 +769,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -716,7 +780,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
@@ -727,7 +791,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
@@ -738,7 +802,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It belonged to his dead father. He's got nothing else. Just give it here.",
@@ -749,7 +813,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He owed the toll and I collected. A man takes your coin, you curse him; he takes a good knife, you remember his face. I'm keeping it.",
@@ -760,7 +824,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
+          "ui_prompt": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
+          "string_name": "moonshine_names_q_57541a40d029_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_57541a40d029_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_57541a40d029_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand it over, or I'll show you what a real beating looks like.",
@@ -771,18 +857,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "You think I'm scared of you? I face worse than you every day. Try it, friend.",
+          "text": "Alright, alright! Take the bloody thing. Not worth getting bruised over a pedlar's trinket.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_57541a40d029_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_57541a40d029_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_57541a40d029_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the knife from William. I should take it back to Andreas.",
@@ -793,7 +879,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -804,7 +890,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -815,7 +901,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it.",
@@ -826,7 +912,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten William a little, but he handed over the horn-handled knife and I returned it to Andreas.",
@@ -888,20 +974,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -909,7 +1006,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you try to stop him?",
@@ -920,10 +1017,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong.",
+          "text": "Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -931,7 +1028,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -942,7 +1039,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -953,7 +1050,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -964,7 +1061,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -975,7 +1072,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
@@ -986,7 +1083,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
@@ -997,7 +1094,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand it over, or I'll show you what a real beating looks like.",
@@ -1008,7 +1105,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Alright, alright! Take the bloody thing. Not worth getting bruised over a pedlar's trinket.",
@@ -1019,7 +1116,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the knife from William. I should take it back to Andreas.",
@@ -1030,7 +1127,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -1041,7 +1138,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1052,7 +1149,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it.",
@@ -1063,7 +1160,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten William a little, but he handed over the horn-handled knife and I returned it to Andreas.",
@@ -1121,20 +1218,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1142,7 +1250,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you try to stop him?",
@@ -1153,10 +1261,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong.",
+          "text": "Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1164,7 +1272,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1175,7 +1283,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -1186,7 +1294,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -1197,7 +1305,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -1208,7 +1316,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the horn-handled knife you took from the pedlar Andreas.",
@@ -1219,7 +1327,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?",
@@ -1230,7 +1338,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How about I give you some silver for your trouble, and you give me the knife?",
@@ -1241,7 +1349,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Silver talks louder than a pedlar's whining. Here, take the knife.",
@@ -1252,7 +1360,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the knife from William. I should take it back to Andreas.",
@@ -1263,7 +1371,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -1274,7 +1382,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1285,7 +1393,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it.",
@@ -1296,7 +1404,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid William for the horn-handled knife and returned it to Andreas at the tavern.",
@@ -1352,20 +1460,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Andreas",
+          "text": "Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_57541a40d029_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_57541a40d029_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. And what's this about a knife?",
+          "ui_prompt": "You look like you're in pain. And what's this about a knife?",
           "string_name": "moonshine_names_q_57541a40d029_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_57541a40d029_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire.",
+          "text": "That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1373,7 +1492,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you try to stop him?",
@@ -1384,10 +1503,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong.",
+          "text": "Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1395,7 +1514,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1406,7 +1525,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
           "text": "Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road.",
@@ -1417,7 +1536,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Andreas's horn-handled knife back from William.",
@@ -1428,7 +1547,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day.",
@@ -1439,7 +1558,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Andreas",
           "text": "Please tell me you've found William and got my father's knife back. I feel naked without it, sakra.",
@@ -1450,7 +1569,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1461,10 +1580,10 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Andreas",
-          "text": "So be it. I'll manage on my own.",
+          "text": "So be it. I'll just sit here and drink until my knees give out, I suppose.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_57541a40d029_gv_give_up_reply",
           "provenance": "npc_quest_lines.give_up_reply",
@@ -1472,7 +1591,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Andreas I would not be doing it after all.",

@@ -1,0 +1,48 @@
+{
+  "quest_id": "poklad",
+  "title": "The Axe from the Lake",
+  "quest_type": "Micro",
+  "level": "trosecko",
+  "strict_score": 96.0,
+  "normalized_score": 96.7,
+  "strict_mech_subscore": 22.2,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The premise is delightful: Henry hears a local fairytale, decides to actually follow the made-up directions, and miraculously finds the treasure. The comedic beat where the storyteller refuses to believe Henry found it is a perfect subversion.",
+    "epistemic_hygiene": "Information is gated flawlessly. The tipster points Henry to the Mouth; Henry pays for the story; the journal records exactly what Henry heard without any omniscient knowledge. (The bark at P1.61 and tipster at P1.58 are simply Skald extraction ordering artifacts).",
+    "voice_fluency": "Exceptional use of earthy commoner vernacular ('yanking my pizzle', 'bugger right off'). Henry's wry storytelling attempts (using Kunesh as an ogre) and his dry journal entries are textbook KCD2 voice.",
+    "period_bible_fit": "Adheres strictly to the Narrative Bible. The journal uses purely landmark-based directions ('Rocktower Pond pier', 'uphill between the rocks to the place where an old oak tree grows'). 'Varlet' is correctly displayed as 'hired hand'.",
+    "fun_and_engagement": "The treasure hunt relies entirely on player observation of the environment rather than map markers, and the dialogue options (Henry teasing the drunkard with a toast) make the setup highly entertaining."
+  },
+  "executive_summary": "This is a shipped base-game KCD2 micro-quest that serves as a gold-standard benchmark. It flawlessly executes the 'superstition offered straight' trope while providing a highly engaging, wryly comedic interaction between Henry and a local drunkard. The dialogue is remarkably earthy, the journal entries perfectly model the required landmark-based directional style, and the in-jokes (referencing Kunesh from KCD1) feel organic to Henry's character.",
+  "player_experience": "The player enjoys a deeply characterful interaction with a tavern storyteller, trades witty banter, and then embarks on an unguided treasure hunt using only environmental landmark descriptions (a pier, an oak tree, a rock, a grave). Returning to the storyteller to blow his mind by proving his fairytale is real offers a highly satisfying, humorous conclusion.",
+  "stats": {
+    "quest_id": "poklad",
+    "quest_type": "Micro",
+    "level": "trosecko",
+    "title": "The Axe from the Lake",
+    "fader_dialog_count": 3,
+    "bark_dialog_count": 5,
+    "total_decisions": 22,
+    "total_sequences": 44,
+    "spoken_turn_count": 156,
+    "silent_camera_turn_count": 3,
+    "parenthetical_count": 132,
+    "unique_speaker_count": 3,
+    "objective_count": 3,
+    "journal_log_count": 8,
+    "avg_journal_words": 26.2,
+    "max_journal_words": 78,
+    "avg_prompt_chars": 20.9,
+    "max_prompt_chars": 44
+  },
+  "llm_issues": [],
+  "strict_caps": ""
+}

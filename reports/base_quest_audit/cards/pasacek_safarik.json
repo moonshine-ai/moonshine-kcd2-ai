@@ -1,0 +1,97 @@
+{
+  "quest_id": "pasacek_safarik",
+  "title": "Carrot on a Stick",
+  "quest_type": "Micro",
+  "level": "trosecko",
+  "strict_score": 52.6,
+  "normalized_score": 61.7,
+  "strict_mech_subscore": 18.0,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 2,
+    "epistemic_hygiene": 2,
+    "voice_fluency": 4,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 3
+  },
+  "axis_rationales": {
+    "narrative_sense": "The core story is fine, but the script linkage between the dialog and journal completely breaks causal logic (logging a successful rescue after reporting the ram's death).",
+    "epistemic_hygiene": "The giver miraculously knows the ram is dead in P1.23 before Henry has a chance to report it, violating epistemic strictness.",
+    "voice_fluency": "Dialogue is mostly solid and fits the class, though Henry's 'Now what does that remind me of?' feels slightly anachronistic or like a fourth-wall wink.",
+    "period_bible_fit": "Wolves, lost sheep, carrots, and groschen rewards are perfect for the setting's texture.",
+    "fun_and_engagement": "Luring an animal with a carrot is a fun, lightweight mechanic, but it is heavily undermined by the technical bugs and broken hand-in flow."
+  },
+  "executive_summary": "The quest presents a grounded, period-appropriate premise—finding a lost ram using a carrot as bait—but suffers from severe technical and script implementation errors. A human male townsperson is cast as the ram ('Beran Ignac'), leading to absurd gameplay. Furthermore, the hand-in dialogue contains a speaker assignment error (the giver psychically knows the ram is dead before Henry speaks) and a logical contradiction where the 'success' journal log fires after the 'ram is dead' dialogue branch.",
+  "player_experience": "The player is asked to find a lost ram using a carrot. However, upon locating the target in the woods, the player encounters a human man instead of an animal. When returning to the shepherd after failing to save the 'ram' from wolves, the shepherd telepathically states the ram is dead before Henry can. Despite this failure conversation playing out, the journal cheerfully logs that Henry successfully led the ram back to the pen.",
+  "stats": {
+    "quest_id": "pasacek_safarik",
+    "quest_type": "Micro",
+    "level": "trosecko",
+    "title": "Carrot on a Stick",
+    "fader_dialog_count": 2,
+    "bark_dialog_count": 2,
+    "total_decisions": 13,
+    "total_sequences": 22,
+    "spoken_turn_count": 44,
+    "silent_camera_turn_count": 3,
+    "parenthetical_count": 16,
+    "unique_speaker_count": 3,
+    "objective_count": 5,
+    "journal_log_count": 8,
+    "avg_journal_words": 15.4,
+    "max_journal_words": 36,
+    "avg_prompt_chars": 20.2,
+    "max_prompt_chars": 27
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "epistemic",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "pasacek_safarik",
+      "field": "npc_quest_lines.dialog.odev_lov_vlku__ale_berane_37Oz",
+      "line_ref": "P1.23",
+      "current_text": "",
+      "problem": "Lov Vlku Pastevec C says 'But the ram is dead' before Henry has reported it. This line should belong to Henry as he delivers the bad news.",
+      "proposed_fix": "[Henry] But the ram is dead.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L03",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "pasacek_safarik",
+      "field": "npc_quest_lines.dialog.zada_henry_to_mi_neco_pri_eshc",
+      "line_ref": "P1.20",
+      "current_text": "",
+      "problem": "Henry's remark 'Now what does that remind me of?' feels like a fourth-wall wink to the 'carrot on a stick' trope. A more grounded, practical response fits his character better.",
+      "proposed_fix": "[Henry] A carrot? I hope you're right. Let's see if he's as hungry as he is stupid.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "narrative_sense",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "pasacek_safarik",
+      "field": "npc_quest_text.log_completed",
+      "line_ref": "P1.30",
+      "current_text": "",
+      "problem": "The dialogue played is the 'ram is dead/wolves' branch, but the emitted journal log is `quest.log_completed` claiming 'I led the ram back to the pen'. The failure branch should emit a different journal log reflecting the death.",
+      "proposed_fix": "",
+      "human_options": [
+        "Emit `log_failed` or `log_completed_dead` after the wolves dialogue instead of `log_completed`.",
+        "Ensure the Skald node for delivering the news of the dead ram routes to the correct journal state."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

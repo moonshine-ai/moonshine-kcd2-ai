@@ -1,40 +1,40 @@
-# The Promised Kettle (`621de4c29420`) — Score: **63.3 / 100** (`AUTO_MEND_READY`)
+# The Promised Kettle (`621de4c29420`) — Score: **70.7 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *The Promised Kettle* (`the-kettle-promised`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`13/19` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`13/20` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The Promised Kettle is a conceptually brilliant side quest that seamlessly fuses two distinct 14th-century historical records into a deeply engaging 'law vs. conscience' dilemma. However, its execution suffers from a major epistemic leak where Henry divines the un-met daughter's exact wishes, likely a hangover from an earlier draft that included her as a third NPC. Paired with a conversational stitching error on the brokered return path, the quest requires a minor dialogue rewrite to achieve gold-standard quality.
+**Summary:** The Promised Kettle is a grounded domestic dispute that successfully adapts two 14th-century Moravian/Bohemian archival records. The core "law versus conscience" dilemma—a dowry held hostage over domestic abuse—is well-executed, particularly through the period-authentic interactive resolution of brokering an oath by a saint. However, the quest currently suffers from a few narrative artifacts (a reference to an absent character's wishes, and a bribery reaction that undermines the moral stakes). Furthermore, the NPC bios contain modern Czech anachronisms and severe ungated spoilers.
 
-**Player Experience:** Players are drawn in by a simple retrieval task that immediately complicates into a thorny domestic dispute. The off-screen presence of the abused wife casts a shadow over the abusive farmer's lawful claim to his dowry. The options to pay off the mother-in-law, coerce the farmer into a formal oath, or persuade the mother by appealing to the wife's safety provide excellent player agency and a satisfying, historically grounded resolution.
+**Player Experience:** Players will enjoy a classic KCD2 'hear both sides' scenario. What initially appears as a straightforward retrieval of stolen property turns into a morally loaded family dispute. The option to broker a solemn oath for the abusive farmer is highly satisfying and fits the 15th-century setting perfectly, though players who choose to bribe the mother-in-law might feel her sudden capitulation betrays her protective motives.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **14.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **18.3** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **63.3** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **70.7** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Strong domestic stakes and compelling causal links. The only flaw is the phantom presence of Else's inner thoughts in the persuade branch, which breaks logic since she cannot be met. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Major epistemic breach: Henry persuades Cecily by citing exactly what Else wants ('Else just wants peace in the family'), despite never speaking to Else. Additionally, the brokered path forces Henry and Cecily to repeat their exact initial greeting and shock verbatim upon his return. |
-| **Voice & Journal Fluency** | **4 / 5** | Excellent use of class-appropriate profanity ('By God's wounds', 'Lord above') and literal, practical dialogue options from Henry. The logs are appropriately dry. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Perfect application of the 'Saint Peter' oath and offscreen hospitality rewards (a meal and fire instead of groschen). Only minor spelling (Pritoky) and distance unit slips mar it. |
-| **Fun, Stakes & Agency** | **5 / 5** | A quintessential KCD2 quest structure: hear both sides, navigate a lesser-evil dilemma, and choose between mechanical solutions (pay, persuade, broker) that all have satisfying, distinct narrative flavors. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong central conflict and causality. However, the 'pay' branch response undercuts the moral stakes (she shouldn't sell out her daughter's safety so casually), and the 'persuade' branch references the daughter's wishes as if she were part of the quest. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Mostly clean turn-to-turn stitching, but John's annulment topic is ungated, leaking his darkest secret to a stranger prior to the quest. |
+| **Voice & Journal Fluency** | **4 / 5** | Excellent use of 'By God's wounds' and dry Henry responses. Journals and giver-dead logs hit the tone perfectly, though Cecily's 'eases the insult' feels slightly off-voice for a protective mother. |
+| **1403 Bohemia & Bible Fit** | **3 / 5** | The quest text is excellent, but the background bios contain 'Dum cp. 7' (1770s house numbering) and 'Obchodnicky statek' (modernized Czech), which strictly violate the 1403 texture. |
+| **Fun, Stakes & Agency** | **4 / 5** | The law vs. conscience dilemma works incredibly well, and brokering an oath is a highly satisfying interactive resolution with real human stakes. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *The Promised Kettle*) | **`SYMPATHETIC`** | The quest merges two historical records (Jessco's 9-year overdue cow dowry and Marziko's oath not to beat his wife) into a single, cohesive narrative. Dropping the daughter from the cast for engine feasibility is a sympathetic adaptation, provided the dialogue is adjusted to match. |
-| **Primary Historical Grounding** (`2` linked sources) | **`MINOR_SLIP`** | The legal and social customs (dowry property rights vs. the formal oath to cease abuse) are extremely well-grounded in the provided primary sources. The only minor slip is the anachronistic 'half hour's walk' time-distance measurement. |
+| **Source Story Adaptation** (`generated-stories.md`: *The Promised Kettle*) | **`SYMPATHETIC`** | Removing the daughter from the active cast and converting the 9-year cow debt to a copper kettle are smart engine adaptations that preserve the core dilemma of a dowry withheld over domestic abuse. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Excellent integration of the two historical records. The nine-year delay (from the 1380 Lipňany summons) and the oath not to strike the wife (from the 1379 Beroun visitation) are woven seamlessly into the 1403 setting. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): `retrieve` of the copper kettle item from the mother-in-law; three talkable souls. "At the washing" is a real routine slot (`launder`) in many villages, but check the cast's `npc_routine` before the offer names it. The violence is spoken about and disputed, never shown, and the quest does not decide who is telling the truth.
@@ -88,35 +88,37 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The bios contain anachronistic modern Czech house numbers ('Dum cp. 7'), modernized farm names ('Obchodnicky statek'), the use of internal engine names ('Pritoky' instead of 'Pschitoky'), an ungated major spoiler for John's annulment plans, and a mismatch between John's herdsman persona and his physical 12-hour woodwork routine.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | John (`kpri_man_33`) | herdsman | labourer (~144g): headwear: Work scarf | **`UPDATE_BIO`** | Has an ungated secret plan for an annulment that leaks before the quest starts. Uses a modern Czech farm name and the internal settlement ID 'Pritoky' instead of 'Pschitoky'. His physical 12-hour woodwork routine also clashes with his herdsman bio. |
+| **target** | Cecily (`ksuc_woman_29`) | housekeeper | villager_or_trade (~64g): clothes: Work dress; headwear: Work headscarf | **`UPDATE_BIO`** | Uses highly anachronistic 18th-century conscription numbers ('Dum cp. 7') in her bio and self-account. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MINOR] L03** (voice_fluency) at `npc_quest_lines.open` ([P5.16]-[P5.17]): When Henry returns to Cecily after getting John's oath, he uses the generic 'open' prompt and Cecily repeats her shocked 'refuse' line verbatim, treating him like he never left.
-  - **Option 1:** Add a condition to bypass the `refuse` line if the quest state is currently 'brokering_oath', jumping Henry straight to the `brokered` prompt.
-  - **Option 2:** Add a dedicated `open_return` node for Henry returning to the target after speaking to the giver.
-  - **Option 3:** Rewrite the `brokered` line to acknowledge the repetition (e.g., 'I know you said you'd melt it, but John swore...').
+- **[MINOR] L05** (npc_bio) at `npc_cast[giver:John]` (npc_routine): John is written as a herdsman who drives sheep, but his assigned KCD2 physical routine is 12 hours of continuous woodwork. This clashes visibly if the player observes him.
+  - **Option 1:** Recast John to a Pschitoky NPC with an actual pastoral or farming routine.
+  - **Option 2:** Change John's daily routine in the engine to 'pastoral' or 'farming'.
 
-### B. Auto-Fixable by Model Pass (`7` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_lines.persuade` ([P1.11]): Henry states 'Else just wants peace in the family', but Else is not a talkable NPC in this quest and Henry has never met her. He cannot know this.
-  - *Proposed Rewrite:* "If you keep his lawful property, he might just take his anger out on Else."
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.persuade_yes` ([P1.12]): Cecily's response relies on Henry's phantom knowledge of Else's wishes ('If Else wants the quarrel over...').
-  - *Proposed Rewrite:* "Lord, you might be right... I don't want to bring him down on her again. Take the cursed thing."
-- **[MINOR] M03** (bible_period) at `npc_quest_text.description` (M03): Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Inconsistent Czech spelling 'Pritoky'; KCD2 standard is 'Pschitoky'.
-  - *Current:* "John, a farmer in Pritoky, wants his dowry copper kettle back from his mother-in-law Cecily in Suchdol. He claims it is his lawful property, but I'll see what I can do."
-  - *Proposed Rewrite:* "John, a farmer in Pschitoky, wants his dowry copper kettle back from his mother-in-law Cecily in Suchdol. He claims it is his lawful property, but I'll see what I can do."
-- **[MINOR] M04** (bible_period) at `npc_quest_lines.agreed` (M04): Matched `hour's walk`: Time-based walking distance (`an hour's walk`); `bible.md` §3.2 & §8 require directions by landmark and road. — Uses modern time-based distance measurement ('half hour's walk') instead of landmark directions.
-  - *Current:* "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp."
-  - *Proposed Rewrite:* "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just head west along the path. Look for her right by the tavern, near the army camp."
-- **[MINOR] M05** (bible_period) at `npc_quest_lines.log_completed_persuaded` (M05): Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Inconsistent Czech spelling 'Pritoky'; KCD2 standard is 'Pschitoky'.
-  - *Current:* "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pritoky. John was satisfied and gave me a hot meal."
-  - *Proposed Rewrite:* "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pschitoky. John was satisfied and gave me a hot meal."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up greet_offer sequence; giver stays silent before the choice menu.
-  - *Proposed Rewrite:* "You look like a lad who gets around. Got time to do a man a favour?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's state.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You're waving your arms about. What's the matter?"
+- **[MAJOR] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.pay_yes` (npc_quest_lines.pay_yes): Cecily is holding the kettle to protect her daughter from physical abuse. Accepting a 10-groschen bribe by saying 'I suppose a few groschen eases the insult' undercuts the serious stakes and makes her look like she only cared about her own pride.
+  - *Proposed Rewrite:* "You think a few coins can buy my silence while that brute beats my daughter? Fine, take the cursed thing. The silver will go to Else, but tell John he's a coward for sending you."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[John:annulment_plan].after_quest` (npc_knowledge[John:annulment_plan]): John's secret plan to annul his marriage is available as an ungated freeform topic before the quest even begins, spoiling his true motives and violating epistemic gating.
+  - *Proposed Bio Update:* "621de4c29420"
+- **[MAJOR] L03** (bible_period) `[fix:UPDATE_BIO]` at `npc_person[Cecily].self_account` (npc_person[Cecily].self_account): Cecily refers to her location as 'Dum cp. 7'. 'č.p.' (číslo popisné / conscription number) was introduced in 1770 and is highly anachronistic for 1403 Bohemia.
+  - *Proposed Bio Update:* "I keep the house for the masters here in Suchdol, and I keep it properly. A housekeeper's work is measuring out flour and making sure the ledgers balance, not sitting about gossiping. The masters expect the work of three men for a single wage, so I have no time for idlers. I have been tending hearths long enough to know when a merchant is cheating me on oats. I look after my own, and I keep my promises, which is more than I can say for some farmers in Pschitoky."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` (npc_quest_lines.persuade_yes): Cecily says 'If Else wants the quarrel over, take the cursed thing.' This is a leftover from the source story where Else was actually present. Henry hasn't mentioned Else wanting the quarrel over, so this response comes out of nowhere.
+  - *Proposed Rewrite:* "You might be right, youngster. Nine years is a long time to carry a bitter heart. Take the cursed thing, but tell him I'll be watching him."
+- **[POLISH] L06** (bible_period) `[fix:UPDATE_BIO]` at `npc_person[John].self_account` (npc_person[John].self_account): John introduces himself using 'Obchodnicky statek', which is a modernized Czech term, and the internal engine spelling 'Pritoky' rather than the localized German exonym 'Pschitoky'.
+  - *Proposed Bio Update:* "I'm John, master of the large farmstead here in Pschitoky. I run the herds and manage the fields, though it takes a hard hand to keep this household from falling apart. We breed good sheep, and I pay an honest wage when the coin is there. I took the headship from my father Leonard when his hands went stiff, and I have kept us fed through the levies. I have a wife, Else, though there's little enough to say about her."
+- **[POLISH] L07** (bible_period) `[fix:UPDATE_BIO]` at `npc_person[Cecily].long_bio` (npc_person[Cecily].long_bio): Contains the modern Czech house numbering 'Dum cp. 7'.
+  - *Proposed Bio Update:* "Cecily wakes in the dark at the master's house in Suchdol. She lights the kitchen hearth before the other servants stir, setting the heavy iron pots for the morning porridge. As a housekeeper for the institution, she oversees the stores, measures out the flour, and ensures the younger maids do not idle. She spends her midday scrubbing the wooden tables and checking the ledgers, trusting no one else to count the groschen and pennies properly. Her colleague Mabel helps with the mending, but Cecily prefers to manage the provisioning herself. By dusk, she is locking the pantry and checking the fires. She sleeps in a small alcove near the kitchen, keeping one ear open for thieves or lazy hired hands creeping about. The heaviest weight on her mind is a copper kettle she holds on her own hearth. Nine years ago, before Saint Michael's day, John the farmer married Else. Cecily promised the kettle to finish the dowry. Shortly after the wedding, Else came to her with a bruised cheek. Cecily kept the kettle and refused to send it to John, using it as a scolding whenever someone is foolish or clumsy. She is intensely proud of her clean hearth and her honest ledgers, viewing any mistake as a mark of bad character. She is secretly terrified that her brother Jarda is dead in Prague, though she will never admit it aloud. She also refuses to acknowledge that her stubborn grip on the copper kettle might cause Else more trouble than it prevents."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -136,12 +138,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Features the epistemic leak where Henry knows Else's wishes without having met her. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak regarding Else's wishes. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Clean fallback logic, though the initial persuade attempt still contains the epistemic leak. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Clean execution. Paying the bribe perfectly skirts the moral debate. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Stitching breaks when Henry returns with the oath; Cecily repeats her initial shocked refusal verbatim. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean and well-voiced. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Cecily's `persuade_yes` refers to Else wanting the quarrel over, an unearned reference to an absent character. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same issue with the unearned reference to Else. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | The `pay_yes` line undermines the stakes by treating domestic abuse as a personal insult that can be eased with a 10-groschen bribe. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Same issue with the `pay_yes` line. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **PASS** | A highly satisfying resolution combining dialogue mechanics with period-authentic oath-swearing. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean refusal and journal fallback. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -154,31 +156,32 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **John:** *"By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire."*
-3. **Pick Choice:** `"Why did she keep it out of spite?"` → **Henry:** *"Why did she keep it out of spite?"*
-4. **John:** *"I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **John:** *"Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp."*
-7. **HUD Objective:** `Get John's copper kettle from Cecily.`
-8. **Journal Entry:** *"John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp."*
-9. **Pick Choice:** `"I'm here about John's copper kettle."` → **Henry:** *"I'm here about John's copper kettle."*
-10. **Cecily:** *"Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?"*
-11. **Pick Choice:** `"Else just wants peace in the family. Let it go."` → **Henry:** *"Else just wants peace in the family. Let it go."*
-12. **Cecily:** *"You might be right, youngster. If Else wants the quarrel over, take the cursed thing."*
-13. **Journal Entry:** *"I have the copper kettle from Cecily. I should take it back to John."*
-14. **Opening Greeting (John):** *"By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **John:** *"About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised."*
-17. **Journal Entry:** *"I managed to talk Cecily into giving up the dowry kettle and carried it back to Pritoky. John was satisfied and gave me a hot meal."*
+1. **Opening Greeting (John):** *"By God's wounds, nine years since the wedding and that old woman still keeps what's mine!"*
+2. **Pick Choice:** `"You sound angry enough to chew iron. Who kept what's yours?"` → **Henry:** *"You sound angry enough to chew iron. Who kept what's yours?"*
+3. **John:** *"By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth."*
+4. **Pick Choice:** `"Why did she keep it out of spite?"` → **Henry:** *"Why did she keep it out of spite?"*
+5. **John:** *"I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **John:** *"Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp."*
+8. **HUD Objective:** `Get John's copper kettle from Cecily.`
+9. **Journal Entry:** *"John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp."*
+10. **Pick Choice:** `"I'm here about John's copper kettle."` → **Henry:** *"I'm here about John's copper kettle."*
+11. **Cecily:** *"Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?"*
+12. **Pick Choice:** `"It's been nine years. Isn't it time to let the anger go?"` → **Henry:** *"It's been nine years. Isn't it time to let the anger go?"*
+13. **Cecily:** *"You might be right, youngster. If Else wants the quarrel over, take the cursed thing."*
+14. **Journal Entry:** *"I have the copper kettle from Cecily. I should take it back to John."*
+15. **Opening Greeting (John):** *"By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **John:** *"About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised."*
+18. **Journal Entry:** *"I managed to talk Cecily into giving up the dowry kettle and carried it back to Pschitoky. John was satisfied and gave me a hot meal."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"Else just wants peace in the family. Let it go."` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"Else just wants peace in the family. Let it go."` → `"How about some silver for your trouble?"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"How about some silver for your trouble?"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"What if I make John swear he won't strike her ag…"` → `"Cecily demands you swear by Saint Peter that you…"` → `"I'm here about John's copper kettle."` → `"John swore by Saint Peter that he struck her unj…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You sound angry enough to chew iron. Who kept wh…"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"It's been nine years. Isn't it time to let the a…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You sound angry enough to chew iron. Who kept wh…"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"It's been nine years. Isn't it time to let the a…"` → `"I'm here about John's copper kettle."` → `"How about some silver for your trouble?"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You sound angry enough to chew iron. Who kept wh…"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"How about some silver for your trouble?"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You sound angry enough to chew iron. Who kept wh…"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I'm here about John's copper kettle."` → `"What if I make John swear he won't strike her ag…"` → `"Cecily demands you swear by Saint Peter that you…"` → `"John swore by Saint Peter that he struck her unj…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You sound angry enough to chew iron. Who kept wh…"` → `"Why did she keep it out of spite?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

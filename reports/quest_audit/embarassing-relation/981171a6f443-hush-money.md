@@ -1,41 +1,41 @@
-# Hush Money (`981171a6f443`) — Score: **94.1 / 100** (`SHIP_READY`)
+# Hush Money (`981171a6f443`) — Score: **83.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *The Beggar's Secret* (`embarassing-relation`) | **Kind**: `deliver` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P4_SHIP_READY` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
 - **Follows**: `f6b3fd8270d8` (on `lied`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** This quest acts as a strong, highly logical consequence to a predecessor scene where Henry lied to the giver. The burgher's paranoia and the beggar's wry acceptance of an unexpected windfall are beautifully written and perfectly aligned with the historical anxiety of the period. The scene's contextual memory—specifically Henry's journal acknowledging his previous lie—is exceptionally well executed.
+**Summary:** A strong, emotionally grounded follow-up quest resolving the consequence of Henry's lie in the prequel. Voice, tone, and the epistemic logic of the burgher's status anxiety are excellent. The main issues are environmental and bio-related: the giver's daily routine physically places him in the slum he supposedly avoids, and the target beggar has ungated pre-quest chat topics that leak the secret blood tie before the prequel even begins.
 
-**Player Experience:** Players will greatly enjoy seeing the direct consequence of their previous deception. Markvart's frantic attempt to buy off a non-existent blackmail threat feels authentic, and the beggar's bemused reaction to getting free silver ('Well, silver is silver') is a satisfying, humorous payoff. The off-screen hospitality reward fits the low-stakes, domestic tone perfectly.
+**Player Experience:** Players will enjoy the direct consequence of their previous lie coming to fruition. Handing over the cruel warning letter to the cousin who actually just wanted friendship hits exactly the right tone of KCD2's lesser-evil or messy resolutions. The offscreen hospitality reward fits the 1403 setting well.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **23.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
 | Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.6** | 20.0 |
-| **Overall Quality Score** | **94.1** | **100.0** |
+| **Overall Quality Score** | **83.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | The causality from the predecessor scene is perfectly maintained. Markvart's actions and Thomas's reactions make complete sense based on the lie Henry told previously. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Henry's journal correctly references his previous lie ('I told Markvart the beggar meant to bleed him dry'). No unearned knowledge is present, and conversational stitching is smooth. |
-| **Voice & Journal Fluency** | **5 / 5** | Markvart's frantic, status-obsessed tone and Thomas's grounded, slightly cynical voice ('Well, silver is silver') are excellent. Henry's dialogue is suitably practical. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | The off-screen hospitality reward is handled exactly as prescribed in the bible (§9.2), and the social dynamics of class shame are spot-on for 1403 Bohemia. |
-| **Fun, Stakes & Agency** | **4 / 5** | While mechanically a simple delivery quest, the narrative context of it being the punchline to Henry's own lie makes it highly engaging and rewarding to play. |
+| **Narrative Sense & Causality** | **4 / 5** | Plot causality is airtight. Minor slips occur on the 'kept' and 'opened' branches where characters reference the wax seal or stealing silver *out* of the letter regardless of whether Henry broke the seal or just kept the sealed letter whole. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | In-quest dialogue flows perfectly with zero leaps in logic. The deduction in score comes from the ungated freeform bio leaks that allow players to learn the twist before the prequel starts. |
+| **Voice & Journal Fluency** | **5 / 5** | Excellent class voices. Henry's journals are perfectly sized, past-tense, and practical. The burgher's paranoia and the beggar's dry, cynical masking ('Well, silver is silver') are exceptionally well-written. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless adherence to offscreen limits (the hospitality reward is a textbook example of allowed offscreen warmth). The social dynamics between burgher and beggar are highly authentic to 1403 Bohemia. |
+| **Fun, Stakes & Agency** | **4 / 5** | Provides a satisfying, slightly tragic conclusion to a messy lie. The option to break the seal, keep the money, and face the guards adds great mechanical agency. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *The Beggar's Secret*) | **`SYMPATHETIC`** | Beautifully adapts the source story by making this scene the direct consequence of a 'lied' branch from the predecessor, allowing Thomas to benefit from Markvart's historically-grounded paranoia without actually betraying his own gentle motives. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects the intense social anxiety and fear of public shame (as cited in Pseudo-Bernard and the Jihlava Oberhof rulings) a rising burgher would feel regarding a vagrant relative. 'Cheaper than a scandal' is a perfectly period-appropriate motivation. |
+| **Source Story Adaptation** (`stories.md`: *The Beggar's Secret*) | **`SYMPATHETIC`** | Perfectly adapts the source story's premise for the branch where Henry lied in the prequel. The burgher's paranoid reaction and the beggar's wry, masked acceptance are highly faithful to the emotional core of the original prompt. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Captures the intense status anxiety of 15th-century burghers and their acute fear of public disgrace, aligning seamlessly with the cited Pseudo-Bernard household advice and Jihlava rulings. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Pseudo-Bernard on running a household (#8404)** (*14th-c. Bohemian Archival Parallel*, 13th c. (Czech ms. of 1447) · Bohemia / Moravia): Old Czech *Řeč Bernarda doktora o řádném hospodářství* on burgher household status anxiety, prudence, and fear of public shame. (Archival summary: It is wise to frequently check the state of one's affairs, because it brings less shame to cut back on expenses voluntarily before a fall than to be forced to do so after ruin strikes.)
@@ -86,19 +86,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Quest dialogue aligns with the characters' personas, but Markvart Schmidt's daily routine contradicts his bio (a wealthy tradesman terrified of the slum should not be scheduled to loiter there). Additionally, Gaunt Thomas has ungated knowledge and opinions that leak the secret connection to the player before the prequel quest begins.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Markvart Schmidt (`kkut_extras_man_104`) | townsman | burgher (~427g): headwear: Master huntsman's hat | **`RECAST_NPC`** | Routine loitering in 'leflirska parcel02' (the slum) contradicts his intense fear of vagrants and his status as an established tradesman. |
+| **target** | Gaunt Thomas (`kkut_begginMonk_1`) | beggar | clergy (~283g): clothes: Wanderer's robe; headwear: Cleric's hood | **`UPDATE_BIO`** | Ungated knowledge topic 'markvarts_secret' and opinion leak the secret blood tie prematurely. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`2` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up `greet_offer` hook. Markvart should hail Henry nervously, reacting to the news he just received in the predecessor scene.
-  - *Proposed Rewrite:* "You! Come here, quickly. I've thought of a way to deal with my cousin."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic fallback `opener`. Henry should ask what Markvart wants now, continuing the thread from the previous scene.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You wanted to see me about Thomas?"
+- **[MAJOR] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[Markvart Schmidt:kkut_extras_man_104]` (npc_cast[Markvart Schmidt:kkut_extras_man_104]): Markvart Schmidt is a wealthy tradesman terrified of the slum, but his daily routine is `loitering@leflirska parcel02` (the slum). This physically places him in the exact environment he claims to avoid.
+  - *Recast / Bio Action:* "Recast `Markvart Schmidt` to a townsman with a routine in the wealthy merchant district or guildhall, such as `budovaniLazni_drunkard1` (Thomas Tanner) or another suitable candidate."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_begginMonk_1:markvarts_secret].after_quest` (npc_knowledge[kkut_begginMonk_1:markvarts_secret]): This knowledge topic reveals Markvart's secret fear of his own flesh, but it is UNGATED. If the player asks Thomas about this before the prequel quest `f6b3fd8270d8`, the twist is spoiled.
+  - *Proposed Bio Update:* "'f6b3fd8270d8' (any)"
+- **[MINOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_begginMonk_1->kkut_extras_man_104].text` (npc_opinion[kkut_begginMonk_1->kkut_extras_man_104]): The opinion is UNGATED and hints too strongly at the secret connection ('terrified I'll speak to him') before the prequel quest begins.
+  - *Proposed Bio Update:* "He wears fine cloth and buys rounds for the guild masters. He crosses the street when he sees me, like most of the wealthy do."
+- **[MINOR] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.kept_reply` (P4.12): If Henry kept the letter without opening it, he didn't technically steal silver *out* of a sealed letter; he kept the whole sealed letter. Rephrasing fixes the logic for both the sealed and unsealed kept paths.
+  - *Proposed Rewrite:* "You pocketed my silver to my face?! Thief! Guards! Bailiff's men, seize this cutpurse, he stole my sealed letter and the silver inside!"
+- **[POLISH] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.hand_reply` (P3.13): Thomas says 'and now he sends wax?' which implies the letter is still sealed. If Henry broke the seal on the `deliver_opened` path, this line feels slightly off. Changing it to 'a letter' covers both paths seamlessly.
+  - *Proposed Rewrite:* "Markvart? He crosses the street to avoid my shadow, and now he sends a letter? Let me see... Hah! A warning and a few groschen. Well, silver is silver."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -117,10 +131,10 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Excellent continuity and voice. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Skips the exposition cleanly; Henry's journal still accurately reflects his prior knowledge. |
-| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **PASS** | The letter text is well-written and adds great flavor to Markvart's character. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Markvart's angry reaction to Henry failing the errand works well. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth delivery with all context. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Skips perfectly without losing necessary context. |
+| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **MINOR_ISSUES** | Thomas reacts to the letter by saying 'now he sends wax?' which ignores that Henry already broke the seal. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **MINOR_ISSUES** | Markvart accuses Henry of stealing silver 'out of my sealed letter', which sounds odd if Henry never broke the seal and just kept the whole thing. |
 | `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
@@ -129,33 +143,34 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Markvart Schmidt | `kkut_extras_man_104` | Kuttenberg | `(3172.9, 650.8, 51.8)` | `#player:SetWorldPos({x=3172.9, y=650.8, z=51.8})` |
+| **giver** | Markvart Schmidt | `kkut_extras_man_104` | Kuttenberg | `(3174.0, 656.0, 0.0)` | `#player:SetWorldPos({x=3174.0, y=656.0, z=0.0})` |
 | **target** | Gaunt Thomas | `kkut_begginMonk_1` | Kuttenberg | `(3225.0, 630.6, 49.0)` | `#player:SetWorldPos({x=3225.0, y=630.6, z=49.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Markvart Schmidt:** *"After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table."*
-3. **Pick Choice:** `"Why send him silver if you think he's a threat?"` → **Henry:** *"Why send him silver if you think he's a threat?"*
-4. **Markvart Schmidt:** *"Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Markvart Schmidt:** *"Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you."*
-7. **HUD Objective:** `Take the warning letter to Gaunt Thomas.`
-8. **Journal Entry:** *"I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning."*
-9. **Pick Choice:** `"Markvart sent you this letter."` → **Henry:** *"Markvart sent you this letter."*
-10. **Gaunt Thomas:** *"Markvart? He crosses the street to avoid my shadow, and now he sends wax? Let me see... Hah! A warning and a few groschen. Well, silver is silver."*
-11. **Journal Entry:** *"I handed the letter to Gaunt Thomas. Markvart Schmidt will want to hear it."*
-12. **Opening Greeting (Markvart Schmidt):** *"Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away."*
-13. **Pick Choice:** `"Thomas has your letter."` → **Henry:** *"Thomas has your letter."*
-14. **Markvart Schmidt:** *"Thank God. If he has any sense, he'll stay away. Stop by my door when you're hungry and I'll see you get that jug of ale."*
-15. **Journal Entry:** *"I gave Markvart's letter to Gaunt Thomas. When I told the burgher it was done, he said I could take a bite from his table whenever I pass his door."*
+1. **Opening Greeting (Markvart Schmidt):** *"You there! I need another favour, and quietly."*
+2. **Pick Choice:** `"You look like you've seen a ghost. What's wrong?"` → **Henry:** *"You look like you've seen a ghost. What's wrong?"*
+3. **Markvart Schmidt:** *"After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table."*
+4. **Pick Choice:** `"Why send him silver if you think he's a threat?"` → **Henry:** *"Why send him silver if you think he's a threat?"*
+5. **Markvart Schmidt:** *"Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Markvart Schmidt:** *"Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you."*
+8. **HUD Objective:** `Take the warning letter to Gaunt Thomas.`
+9. **Journal Entry:** *"I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning."*
+10. **Pick Choice:** `"Markvart sent you this letter."` → **Henry:** *"Markvart sent you this letter."*
+11. **Gaunt Thomas:** *"Markvart? He crosses the street to avoid my shadow, and now he sends wax? Let me see... Hah! A warning and a few groschen. Well, silver is silver."*
+12. **Journal Entry:** *"I handed the letter to Gaunt Thomas. Markvart Schmidt will want to hear it."*
+13. **Opening Greeting (Markvart Schmidt):** *"Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away."*
+14. **Pick Choice:** `"Thomas has your letter."` → **Henry:** *"Thomas has your letter."*
+15. **Markvart Schmidt:** *"Thank God. If he has any sense, he'll stay away. Stop by my door when you're hungry and I'll see you get that jug of ale."*
+16. **Journal Entry:** *"I gave Markvart's letter to Gaunt Thomas. When I told the burgher it was done, he said I could take a bite from his table whenever I pass his door."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Markvart sent you this letter."` → `"Thomas has your letter."`
-- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"Is there anything I can help you with?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"Markvart sent you this letter."` → `"Thomas has your letter."`
-- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"Is there anything I can help you with?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"I didn't deliver your letter."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you've seen a ghost. What's wrong?"` → `"I'll help you."` → `"Markvart sent you this letter."` → `"Thomas has your letter."`
+- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"You look like you've seen a ghost. What's wrong?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"Markvart sent you this letter."` → `"Thomas has your letter."`
+- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"You look like you've seen a ghost. What's wrong?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"I kept your letter and the silver inside it."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you've seen a ghost. What's wrong?"` → `"Why send him silver if you think he's a threat?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

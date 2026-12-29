@@ -1,4 +1,4 @@
-# Dead Men's Silver (`e8ec9a1d5e47`) — Score: **78.5 / 100** (`AUTO_MEND_READY`)
+# Dead Men's Silver (`e8ec9a1d5e47`) — Score: **74.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -7,34 +7,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully adapts a spooky premise (looting a 'vampire' corpse) into a grounded 1403 narrative by attributing the supernatural curse to the very real danger of 'bad air' (mine damp) in the Kuttenberg tunnels. The dialogue captures the ruffian voice well, and the landmark directions are excellent. However, there are a few noticeable dialogue slips: Henry inexplicably refers to the stolen grave goods as a 'rag' during the lie branch, Ginger's reaction to Henry abandoning the quest contradicts his terror of the tunnels, and the opening sequence lacks a proper hook.
+**Summary:** The atmospheric 'Dead Men's Silver' adapts a revenant and damp-mine story into a faithful KCD2 micro-quest. It accurately grounds period superstition in mundane reality (foul air in the Kuttenberg tunnels). However, it suffers from a major epistemic breach where Henry psychically learns of a partner's offscreen death before it is spoken, an immersion-breaking modern idiom ('death warmed up'), and a severe visual clash where the explicitly destitute thief wears top-tier plate armour.
 
-**Player Experience:** Players will enjoy the creepy atmosphere of descending into the dark tunnels to return stolen grave goods. The stakes are clear—Ginger is terrified and sweating from fever—and the mundane explanation of 'bad air' killing his partner provides a great period-accurate deflation of the supernatural. The quest flows well overall, though players might be confused when Henry suddenly mentions returning a 'rag' if they choose to lie, and the opening interaction feels slightly abrupt due to a missing greet hook.
+**Player Experience:** Players will enjoy a spooky, grounded descent into Kuttenberg's old workings, reflecting authentic medieval fears of miasma and the undead. The branches for returning, keeping, or withholding the truth work cleanly. But the illusion cracks if they notice Henry divining the partner's death telepathically, or the 'impoverished' thief wearing heavy poleyns.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **23.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **21.7** | 30.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
 | Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **78.5** | **100.0** |
+| **Overall Quality Score** | **74.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | Generally solid, but the 'lie' branch contains a continuity error where Henry refers to the stolen trinkets (ring, pin, coin) as a 'rag'. Additionally, Ginger's reaction in the 'abandon' branch contradicts his established terror. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Good structural hygiene. Minimal exposition paths work flawlessly, as the location of the coffin is provided in the initial offer. The only slip is Henry citing a 'rag' that was never mentioned. |
-| **Voice & Journal Fluency** | **4 / 5** | Ginger's voice is well-written with appropriate profanity, panic, and class markers ('Praise Saint Jude', 'lad'). Henry's lines are mostly practical, but the generic fallback opener and missing greet_offer slightly diminish the natural conversational flow. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Perfect adherence to KCD2 standards. Directions use local landmarks ('Tarmark', 'wooden gallery past the crossroads'), the superstition is grounded in the reality of mine gas, and the stakes are distinctly low-level and human. |
-| **Fun, Stakes & Agency** | **4 / 5** | A compelling, eerie micro-quest. The stakes are real to the giver, and the player gets to explore a creepy subterranean location with the choice to do the right thing or selfishly keep the silver. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong plot and consequence, but Ginger's 'abandon' reply ('I'll manage on my own') contradicts the entire premise that he is too terrified to ever return to the tunnels. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Major breach: Henry asks what killed the partner in the `more` prompt, despite the partner's death never having been mentioned yet. |
+| **Voice & Journal Fluency** | **4 / 5** | NPC voice is perfectly tuned to an earthy, terrified commoner. Henry's voice slips into a decidedly 20th-century British idiom ('death warmed up') in the opener. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless KCD2 texture. Superstition offered straight and deflated by events; the use of the abandoned Kuttenberg tunnels and mundane miasma hazards hits the sweet spot. |
+| **Fun, Stakes & Agency** | **4 / 5** | Creepy, atmospheric, and provides a clear moral dilemma. Returning the items out of pity vs keeping them for profit is classically KCD2. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Dead Men's Silver*) | **`SYMPATHETIC`** | A smart adaptation. The original story's mechanical complexity (Henry catching a disease if he keeps the items) is streamlined into a standard 'return' quest driven by Ginger's terror and fever, preserving the emotional core and moral choice (returning them vs. lying and keeping them) without over-burdening the engine. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Excellent use of the 'bad air' (miasma/mine damp) detail. It perfectly aligns with the KCD rule of 'superstition offered straight, deflated by events' by grounding 14th-century Bohemian revenant/curse fears in the mundane, deadly reality of sealed Kutná Hora vaults. |
+| **Source Story Adaptation** (`stories.md`: *Dead Men's Silver*) | **`SYMPATHETIC`** | A highly sympathetic adaptation of the original brief and period Bohemian revenant/miasma chronicles. Framing the partner's death as 'bad air vs dead man's wrath' perfectly fits the KCD2 mandate of sincere superstition mapped to mundane hazards. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Spot-on integration of period archival anxieties (illicit grave looting as recorded in the 1379 Radotín visitation) and the very real dangers of bad air ('damp') in Kutná Hora's deep workings. Toponyms like Tandlmark provide authentic anchor points. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Abbot Jan Neplach of Opatovice, Summula chronicae tam Romanae quam Bohemicae (c. 1360s) — Bohemian Revenant Accounts (1336 & 1344)** (*Primary Period Work / Event*, 1336–1360s · Kingdom of Bohemia): Famous 14th-century Bohemian monastic chronicle recording panics over uncorrupted corpses (revenants/vampires) in Bohemia, here paired with the mundane medieval hazard of foul miasma ('damp') in sealed Kutná Hora vaults.
@@ -83,6 +83,14 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Ginger's visual KCD2 body entirely contradicts his bio. An impoverished alley loiterer who allegedly pawned a gambeson for ale money and has 'soles wearing through' is currently walking around in nearly 1,000 groschen worth of armour (poleyns and a long gambeson). Also, a pre-quest generic help reply leaks his specific terror of 'the dark'.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Ginger (`kkut_additive_man_73`) | ruffian | armed (~925g): armour: Poleyn, Gambeson long, Padded chausses; headwear: Miner's hood | **`RECAST_NPC`** | Wears heavy/expensive armor (poleyn, long gambeson) contradicting his deep poverty. Needs recast to a beggar/townsman. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
@@ -91,17 +99,16 @@ _None — no structural, mechanic, or design blockers require human sign-off._
 
 ### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L01** (narrative_sense) at `npc_quest_lines.lie` (npc_quest_lines.lie): Henry says 'I put the rag back in the coffin.' Ginger never mentioned a rag; the items are 'trinkets' (a ring, a pin, and a coin).
-  - *Proposed Rewrite:* "I put the trinkets back by the coffin. Your bad luck should be over."
-- **[MINOR] L02** (narrative_sense) at `npc_quest_lines.give_up_reply` (npc_quest_lines.give_up_reply): Ginger responds to Henry abandoning the quest by saying 'I'll manage on my own.' This contradicts his extreme terror and refusal to ever go back to the tunnels.
-  - *Proposed Rewrite:* "Then I'm a dead man. I'll never go back down there... Christ have mercy on me."
-- **[POLISH] L03** (narrative_sense) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Ginger asks Henry to return the items but never verbally hands them over. Adding a handover phrase makes the physical exchange clear.
-  - *Proposed Rewrite:* "Praise Saint Jude! Here, take the bloody things. Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing `greet_offer` leaves the NPC standing silently in a menu state instead of hooking the player with his panic.
-  - *Proposed Rewrite:* "Christ... you don't look like you're afraid of the dark, lad. I need help."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic fallback opener 'Is there anything I can help you with?' fails to react to Ginger's obvious distress and sweating fever.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're about to drop dead. What's wrong?"
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.more` (P1.04): Henry asks 'What exactly killed your partner down there?' but Ginger only said 'Me and Nickel went down' and never mentioned that Nickel died.
+  - *Proposed Rewrite:* "Where's Nickel? Why can't he take them back?"
+- **[MAJOR] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:Ginger]` (Ginger's Body): Ginger's KCD2 body wears expensive poleyns and a long gambeson (~925g), which completely contradicts his bio of extreme poverty, wearing-through boots, and pawning a gambeson for ale money.
+  - *Recast / Bio Action:* "Recast Ginger to an impoverished, unarmed beggar or drunkard soul, such as `budovaniLazni_drunkard1`, to match his bio of extreme poverty."
+- **[MAJOR] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.give_up_reply` (P5.12): Ginger says 'I'll manage on my own' if Henry abandons the quest, which contradicts his absolute terror and refusal to ever go back into the dark.
+  - *Proposed Rewrite:* "Then I'm a dead man. The saints have mercy on my soul, because I'm never going back into that dark."
+- **[MINOR] L04** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (P1.02): Henry uses the phrase 'death warmed up', which is a 20th-century modern idiom and breaks period immersion.
+  - *Proposed Rewrite:* "You look terrible. What's the matter with you?"
+- **[POLISH] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[Ginger:help_0].text` (Ginger's Help Reply): Ginger's generic help reply blurts out 'I'm staying out of the dark from now on' even if asked for directions before the quest begins, leaking his specific trauma out of context.
+  - *Proposed Bio Update:* "I'm not doing any favours. You go bother someone else."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -120,11 +127,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows well; the explanation of Nickel's death establishes the real danger of the tunnels. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Works perfectly; the core objective and location are given upfront. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Henry refers to the stolen items as a 'rag', which contradicts the 'trinkets' (ring, pin, coin) established in the bio and dialogue. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | A bit abrupt, but functional for a player refusing to disclose their actions. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Ginger says 'I'll manage on my own', which directly contradicts his feverish refusal to ever go back down. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry asks about Nickel's death before it is established. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Plays out cleanly. Skipping the exposition avoids the epistemic breach. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Henry keeping the items and bluffing the terrified thief works smoothly. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | A highly characteristic rogue branch where Henry refuses to reassure the thief. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Ginger's reaction to Henry abandoning the quest makes him suddenly brave enough to go into the dark himself. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -136,27 +143,28 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Ginger:** *"I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know."*
-3. **Pick Choice:** `"What exactly killed your partner down there?"` → **Henry:** *"What exactly killed your partner down there?"*
-4. **Ginger:** *"Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Ginger:** *"Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery."*
-7. **HUD Objective:** `Return the grave goods to the coffin.`
-8. **Journal Entry:** *"Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back."*
-9. **World Action:** Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.
-10. **Journal Entry:** *"I found the pale corpse and put Ginger's stolen things back by the coffin."*
-11. **Opening Greeting (Ginger):** *"Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone."*
-12. **Pick Choice:** `"I left the things right by the coffin."` → **Henry:** *"I left the things right by the coffin."*
-13. **Ginger:** *"Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask."*
-14. **Journal Entry:** *"Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back."*
+1. **Opening Greeting (Ginger):** *"Jesus Christ... my bones are freezing..."*
+2. **Pick Choice:** `"You look like death warmed up. What's wrong with you?"` → **Henry:** *"You look like death warmed up. What's wrong with you?"*
+3. **Ginger:** *"It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do."*
+4. **Pick Choice:** `"What exactly killed your partner down there?"` → **Henry:** *"What exactly killed your partner down there?"*
+5. **Ginger:** *"Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Ginger:** *"Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you."*
+8. **HUD Objective:** `Return the grave goods to the coffin.`
+9. **Journal Entry:** *"Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back."*
+10. **World Action:** Place 3x grave goods (handed over by Ginger) back into the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.
+11. **Journal Entry:** *"I found the pale corpse and put Ginger's stolen things back by the coffin."*
+12. **Opening Greeting (Ginger):** *"Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone."*
+13. **Pick Choice:** `"I left the things right by the coffin."` → **Henry:** *"I left the things right by the coffin."*
+14. **Ginger:** *"Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask."*
+15. **Journal Entry:** *"Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I left the things right by the coffin."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I put the rag back in the coffin. Your bad luck …"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I went down, but what I did there's my business."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like death warmed up. What's wrong with…"` → `"I'll help you."` → `"I left the things right by the coffin."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like death warmed up. What's wrong with…"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I put your trinkets back in the coffin. Your bad…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like death warmed up. What's wrong with…"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I went down, but what I did there's my business."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like death warmed up. What's wrong with…"` → `"What exactly killed your partner down there?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

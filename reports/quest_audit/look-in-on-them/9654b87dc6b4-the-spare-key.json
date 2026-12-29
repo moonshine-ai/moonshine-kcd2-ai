@@ -13,184 +13,206 @@
   "report_md": "look-in-on-them/9654b87dc6b4-the-spare-key.md",
   "scorecard": {
     "quest_id": "9654b87dc6b4",
-    "overall_score": 40.7,
-    "raw_score": 66.2,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 17.4,
-    "voice_period_subscore": 21.0,
-    "engagement_subscore": 6.3,
+    "overall_score": 57.0,
+    "raw_score": 71.3,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
+    "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 2,
-      "epistemic_hygiene": 4,
+      "narrative_sense": 3,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 2
+      "period_bible_fit": 3,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Major continuity error regarding Vitek's pilgrimage destination (Rome vs. Sedletz) and a missing `beat` completion state that causes failed speech checks to log as verbal successes.",
-      "epistemic_hygiene": "Generally strong. Minimal exposition paths work perfectly because Henry retains knowledge of Vitek from the predecessor. The only minor slip is Joan referencing an 'apology' she never asked for.",
-      "voice_fluency": "Joan's aggressive baker persona and Julian's defensive whining are distinct and natural. Henry's dialogue is solid, though he relies on a generic opener.",
-      "period_bible_fit": "Good integration of period legal concepts (guardianship, landlord disputes) and an authentic non-monetary reward ('who pays late').",
-      "fun_and_engagement": "The source material's moral dilemma was removed, making the quest a flat fetch/beat errand. The broken `pay` economy actively punishes the player for using alternate solutions."
+      "narrative_sense": "The plot works mechanically as a 'beat' quest, but the omission of the key in the 'fought' branch and the awkwardness of Julian claiming legal guardianship over a 40-day trip weakens the premise.",
+      "epistemic_hygiene": "Major epistemic bleed in Henry's opener and log_started claiming he saw Julian at the door every time, which contradicts the predecessor scene. Joan's ungated help_replies spoil the quest.",
+      "voice_fluency": "Joan's fiery dialogue ('God's nails...') is excellent. Julian is perfectly sleazy. Henry's lines are straightforward and practical.",
+      "period_bible_fit": "The misapplication of escheat/guardianship to a 40-day trip to Sedletz stretches period law. Julian's engine body wearing a knight's sword and peacock feathers breaks immersion.",
+      "fun_and_engagement": "Good domestic stakes (the baker's busy season, the lazy brother-in-law). The choice of solutions is standard but effective, and the 'target dead' reaction is great gallows humor."
     },
-    "executive_summary": "The quest continues the Bread and Penance storyline but flattens the source material's compelling 'law vs. conscience' dilemma into a linear enforcer errand. Mechanically, it suffers from a missing `beat` completion state (forcing nonsensical journals if combat occurs) and an economically broken `pay` branch where Henry spends 20 groschen for a free rumour. It also contains a major continuity error regarding the husband's pilgrimage destination.",
-    "player_experience": "Players will enjoy Joan's fiery dialogue, but the lack of moral agency when confronting Julian is disappointing. The quest falls apart mechanically if players try alternate routes: paying Julian costs 20 groschen for a mere rumour, and failing speech checks leads to a fistfight that the game awkwardly logs as a verbal threat success. Attentive players will also be confused why Henry claims Vitek went to Rome when the predecessor explicitly sent him to Sedletz.",
+    "executive_summary": "The quest provides a solid domestic dispute over a bakery, featuring excellent, fiery dialogue from Joan Mercer and a suitably sleazy antagonist in Julian Horner. However, it suffers from a major epistemic bleed: Henry's opener and journal claim he saw Julian loitering at the door 'every time I looked in', which falsely imports events from the writer's prompt that never actually occurred in the predecessor scene. Additionally, Julian's physical KCD2 body wears wealthy burgher clothing and a knight's sword, severely clashing with his destitute bio, and Joan's ungated fallback replies spoil the quest's ending before it begins.",
+    "player_experience": "Players will enjoy the grounded, petty stakes of a lazy brother-in-law trying to steal a hardworking baker's kitchen while her husband is away. The dialogue is sharp and authentic to KCD2's tone. However, players who remember the predecessor quest will be confused when Henry claims he saw Julian loitering, and Julian's appearance as a wealthy, armed burgher completely undermines his complaints about being unable to afford roof shingles.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Contains the Rome vs. Sedletz continuity error."
+        "note": "Epistemic bleed in opener and log_started."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Contains the Rome vs. Sedletz continuity error."
+        "note": "Epistemic bleed in opener and log_started."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Missing a dedicated `beat` completion. Hand-in and journal pretend Henry successfully frightened Julian verbally even after the check failed and combat occurred."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in opener and log_started."
       },
       {
         "path_id": "holder_threaten",
-        "status": "PASS",
-        "note": "Works smoothly and avoids the Rome continuity error."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in opener and log_started."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Henry pays 20 groschen out of pocket but only receives a free rumour in return, which is an economic blocker."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed in opener and log_started."
+      },
+      {
+        "path_id": "beat_fought",
+        "status": "MINOR_ISSUES",
+        "note": "Missing dialogue for the key recovery, unlike other branches."
       },
       {
         "path_id": "target_dead_confess",
-        "status": "MINOR_ISSUES",
-        "note": "Joan claims she asked for an apology, which contradicts her original demand for Julian to renounce his claim."
+        "status": "PASS",
+        "note": "Good gallows humor and realistic consequence."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean abandonment."
+        "note": "Standard clean exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L03",
+        "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_lines.persuade",
-        "line_ref": "npc_quest_lines.persuade",
-        "current_text": "",
-        "problem": "Henry threatens Julian with Vitek coming back from 'Rome', but the predecessor quest explicitly established that Vitek went to Sedletz. This is a glaring continuity error.",
-        "proposed_fix": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_lines.dead_reply",
-        "line_ref": "npc_quest_lines.dead_reply",
-        "current_text": "",
-        "problem": "Joan says she asked for an apology, but her actual request was for Julian to formally renounce his claim to the house.",
-        "proposed_fix": "Dead? Jesus Christ, the council will hang me for this! I wanted him out of my house, not dead! Get out of my bakery before the guards come!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up sequence is silent before opening the menu.",
-        "proposed_fix": "Don't just stand there gawping, lad! If you're not buying bread, make yourself useful!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9654b87dc6b4",
         "field": "npc_quest_lines.opener",
         "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback greeting instead of reacting to Joan's furious demeanor and the initial hook.",
-        "proposed_fix": "You look like you're about to hit someone with that peel. What's wrong?",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
-        "issue_id": "L01",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "npc_quest_lines.pay",
         "current_text": "",
-        "problem": "Henry pays Julian 20 groschen out of his own pocket to leave, but Joan's only reward is a free rumour. Players will not spend 20 groschen to receive a standard NPC rumour without reimbursement.",
-        "proposed_fix": "",
-        "human_options": [
-          "Change the quest to reimburse Henry (add 20+ groschen to `reward_groschen`).",
-          "Remove the `pay` branch entirely and force a social/combat resolution.",
-          "Have Joan provide a material reward (like a unique baker's recipe or a valuable item) worth the player's 20 groschen investment."
-        ]
+        "problem": "Henry claims he saw Julian loitering at the door every time he looked in. This bleeds from the `generated-stories.md` prompt and contradicts the predecessor scene where Henry never saw Julian, only heard Joan complain about him.",
+        "proposed_fix": "Vitek asked me to look in, and you said Julian was loitering. Is he still giving you trouble?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_lines.report",
-        "line_ref": "path_persuade_fail_fallback",
+        "field": "npc_quest_text.log_started",
+        "line_ref": "npc_quest_text.log_started",
         "current_text": "",
-        "problem": "In a `kind=beat` quest, failing speech checks leads to combat. However, there is no `report_beat` dialogue or `log_completed_beat` journal. The game incorrectly uses the `threaten` success dialogue/log ('I frightened Julian') even if Henry had to beat him up.",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a dedicated `report_beat` dialogue line (e.g., 'I beat some sense into him') and a corresponding `log_completed_beat` journal entry.",
-          "Remove `kind=beat` and make the quest fail or stall if speech checks fail."
-        ]
+        "problem": "The journal claims 'He was at the door every time I looked in', directly copying the writer's prompt rather than reflecting the predecessor scene's events.",
+        "proposed_fix": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. She said he's been hovering around the bakery, so he shouldn't be hard to find.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9654b87dc6b4",
+        "field": "npc_cast[Julian Horner:kkut_additive_man_28]",
+        "line_ref": "npc_cast[Julian Horner:kkut_additive_man_28]",
+        "current_text": "",
+        "problem": "Julian's bio describes him as a destitute man scraping for pennies who can't afford roof shingles, but his KCD2 body wears wealthy burgher clothing (~452g) with a cap with peacock feathers and a Knight's sword.",
+        "proposed_fix": "Recast to `budovaniLazni_drunkard1` (Thomas Tanner, townsman) or another poor townsman without expensive gear.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "major",
-        "category": "source_fidelity",
-        "disposition": "HUMAN_DECISION",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "9654b87dc6b4",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
+        "field": "npc_seed_answer[Joan Mercer:help_0].text",
+        "line_ref": "npc_seed_answer[Joan Mercer:help_0].text",
         "current_text": "",
-        "problem": "The original source story hinged on a compelling 'law vs conscience' dilemma where the brother legally deserves guardianship but morally abdicated it. This quest flattens it into a one-sided errand where Henry acts as Joan's thug without a choice.",
-        "proposed_fix": "",
-        "human_options": [
-          "Reintroduce the dilemma: allow Henry to side with Julian (law) and force Joan to accept him, or side with Joan (conscience) and drive Julian out.",
-          "If keeping it one-sided, rewrite Julian's dialogue to acknowledge he gave up the claim before the council originally, maintaining the moral texture of the source."
-        ]
+        "problem": "Joan's ungated help_replies say 'No, the work is done and the kitchen is mine again.' This spoils the quest resolution if the player asks for work before starting or finishing the errand.",
+        "proposed_fix": "I have no time to chat! The Easter rush is on, and I run these ovens myself!",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9654b87dc6b4",
+        "field": "npc_knowledge[Joan Mercer:errand_beat].text",
+        "line_ref": "npc_knowledge[Joan Mercer:errand_beat].text",
+        "current_text": "",
+        "problem": "Joan says 'Tell whatever stranger he sent...' while speaking directly TO the stranger (Henry), and the topic is ungated.",
+        "proposed_fix": "I don't need Vitek sending you or anyone else to 'check' on me. He ran off because he's a coward who can't stand the heat of his own kitchen. Unless you're offering to carry a sack of flour, get out of my way.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9654b87dc6b4",
+        "field": "npc_person[Julian Horner].self_account",
+        "line_ref": "npc_person[Julian Horner].self_account",
+        "current_text": "",
+        "problem": "Julian claims 'I moved my son Edward in to keep things in proper order'. This contradicts the quest text where Joan only complains about Julian sleeping by the oven, with no mention of a son occupying her house.",
+        "proposed_fix": "I'm a registered townsman of Kuttenberg, and currently the lawful guardian of this household. My half-brother Vitek went to Sedletz for his prayers, leaving his bakery without a man to guide it. It's a heavy burden, but family blood demands I step in to uphold the family honour and manage the property.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
-    "source_sympathy_verdict": "UNSYMPATHETIC",
-    "source_sympathy_note": "The original story required Henry to navigate a tough dilemma where the brother legally deserves guardianship but morally abdicated it. This quest strips away the player's choice, turning Julian into a one-dimensional squatter and forcing Henry to act as Joan's unquestioning enforcer.",
-    "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Julian's claim to legal guardianship as the nearest male kin is accurate to period law. The mention of Rome is also historically aligned with the 1390 Jubilee records (though it contradicts the predecessor quest's Sedletz adaptation)."
+    "human_decision_issues": [
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "9654b87dc6b4",
+        "field": "npc_quest_lines.fought",
+        "line_ref": "npc_quest_lines.fought",
+        "current_text": "",
+        "problem": "In the threaten, pay, and persuade paths, Henry explicitly says 'Here's your spare iron key' at hand-in. In the fought path, Henry never mentions the key and Joan doesn't ask for it. Also, because `item=none`, no key is actually transferred in the UI.",
+        "proposed_fix": "",
+        "human_options": [
+          "Keep as is: KCD2 accepts dialogue-only props without physical inventory transfer, and the objective was to drop the claim, not fetch the key.",
+          "Change `item=iron_key` to make the handover physical, and add a line to `fought` to loot/demand the key from him.",
+          "Remove 'Here's your spare iron key' from Henry's report lines and just focus on Julian dropping his claim."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      }
+    ],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The writer successfully adapted the source story's long Rome pilgrimage into a 40-day Sedletz vigil to fit engine constraints, and split the 'look in three times' mechanic into a predecessor scene. This preserves the domestic tension and character dynamics, even if it caused some epistemic drift in the journal.",
+    "historical_grounding_verdict": "MINOR_SLIP",
+    "historical_grounding_note": "The historical sources refer to a brother claiming guardianship of orphans after the father dies on a perilous Rome pilgrimage. The quest misapplies this 'lawful guardianship' to a living man's 40-day vigil to neighboring Sedletz, making Julian's claim before the council legally absurd for the period.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Julian's physical KCD2 body portrays a wealthy man with a Knight's sword, contradicting his destitute role. Joan's ungated fallback replies spoil the quest ending, and her knowledge topics break the fourth wall.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Joan Mercer",
+        "soul_name": "kkut_woman_249",
+        "status": "UPDATE_BIO",
+        "note": "Her ungated help_replies spoil the quest ending before it starts. Her errand_beat knowledge breaks the fourth wall by talking to Henry about 'whatever stranger'."
+      },
+      {
+        "role": "Julian Horner",
+        "soul_name": "kkut_additive_man_28",
+        "status": "RECAST_NPC",
+        "note": "His physical KCD2 body wears wealthy burgher clothing (~452g) and a Knight's sword, contradicting his destitute bio."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "look-in-on-them",
@@ -328,20 +350,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -349,7 +382,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he wait until now to claim the house?",
@@ -360,7 +393,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
@@ -371,7 +404,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -382,7 +415,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -393,7 +426,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -404,7 +437,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -415,18 +448,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
-          "ui_prompt": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
@@ -437,21 +470,21 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
-          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
+          "text": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
+          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
-          "text": "Fine! I don't want the cursed house anyway. But she owes me for the trouble.",
+          "text": "Fine! Take her cursed iron key back, I don't want the smoky house anyway!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -459,7 +492,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -470,21 +503,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's done. He agreed to drop his claim and leave.",
-          "ui_prompt": "It's done. He agreed to drop his claim and leave.",
+          "text": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
+          "ui_prompt": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late.",
+          "text": "My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -492,7 +525,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I convinced Julian to drop his claim over the bakery and Joan gave me the names of masters who pay on time.",
@@ -548,20 +581,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -569,7 +613,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -580,7 +624,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -591,7 +635,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -602,7 +646,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -613,18 +657,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
-          "ui_prompt": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
@@ -635,21 +679,21 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
-          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
+          "text": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
+          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
-          "text": "Fine! I don't want the cursed house anyway. But she owes me for the trouble.",
+          "text": "Fine! Take her cursed iron key back, I don't want the smoky house anyway!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -657,7 +701,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -668,21 +712,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's done. He agreed to drop his claim and leave.",
-          "ui_prompt": "It's done. He agreed to drop his claim and leave.",
+          "text": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
+          "ui_prompt": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late.",
+          "text": "My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -690,7 +734,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I convinced Julian to drop his claim over the bakery and Joan gave me the names of masters who pay on time.",
@@ -744,20 +788,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -765,7 +820,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he wait until now to claim the house?",
@@ -776,7 +831,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
@@ -787,7 +842,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -798,7 +853,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -809,7 +864,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -820,7 +875,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -831,18 +886,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
-          "ui_prompt": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
@@ -853,18 +908,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
-          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done.",
+          "text": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
+          "ui_prompt": "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "Vitek's not here, is he? I'm staying right by this fire.",
@@ -875,7 +930,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9654b87dc6b4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Julian Horner",
+          "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9654b87dc6b4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't drop the claim and walk out, I'm going to break your jaw.",
@@ -886,18 +963,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
-          "text": "You wouldn't dare strike a lawful townsman! The guards would have you in irons.",
+          "text": "Alright, keep your fists down! Here's the iron key, the bakery is hers!",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_9654b87dc6b4_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_9654b87dc6b4_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -908,21 +985,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's done. He agreed to drop his claim and leave.",
-          "ui_prompt": "It's done. He agreed to drop his claim and leave.",
+          "text": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
+          "ui_prompt": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late.",
+          "text": "My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -930,7 +1007,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Julian into leaving the bakery and giving up his claim. Joan rewarded me with some useful names.",
@@ -992,20 +1069,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1013,7 +1101,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he wait until now to claim the house?",
@@ -1024,7 +1112,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
@@ -1035,7 +1123,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1046,7 +1134,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -1057,7 +1145,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -1068,7 +1156,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -1079,18 +1167,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
-          "ui_prompt": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
@@ -1101,7 +1189,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't drop the claim and walk out, I'm going to break your jaw.",
@@ -1112,10 +1200,10 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
-          "text": "Alright, keep your hands off me! The house is hers. Madmen, the lot of you!",
+          "text": "Alright, keep your fists down! Here's the iron key, the bakery is hers!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_threaten_yes",
           "provenance": "npc_quest_lines.threaten_yes",
@@ -1123,7 +1211,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -1134,21 +1222,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's done. He agreed to drop his claim and leave.",
-          "ui_prompt": "It's done. He agreed to drop his claim and leave.",
+          "text": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
+          "ui_prompt": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late.",
+          "text": "My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1156,7 +1244,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Julian into leaving the bakery and giving up his claim. Joan rewarded me with some useful names.",
@@ -1214,20 +1302,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1235,7 +1334,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he wait until now to claim the house?",
@@ -1246,7 +1345,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
@@ -1257,7 +1356,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1268,7 +1367,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -1279,7 +1378,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -1290,7 +1389,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -1301,18 +1400,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
-          "ui_prompt": "Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery.",
+          "text": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
+          "ui_prompt": "Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_9654b87dc6b4_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
           "text": "I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper.",
@@ -1323,7 +1422,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I give you a purse to pack your bags and find another roof?",
@@ -1334,10 +1433,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Julian Horner",
-          "text": "Now that's a proper argument. I'll take the coin and leave her to it.",
+          "text": "Twenty groschen? Now that's proper rent! Here, take her iron key back and tell her I'm gone.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_holder_pay_yes",
           "provenance": "npc_quest_lines.pay_yes",
@@ -1345,7 +1444,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -1356,21 +1455,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's done. He agreed to drop his claim and leave.",
-          "ui_prompt": "It's done. He agreed to drop his claim and leave.",
+          "text": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
+          "ui_prompt": "Here's your spare iron key. Julian has dropped his claim to the bakery.",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late.",
+          "text": "My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1378,7 +1477,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Julian Horner some coin to renounce his claim, and he agreed to leave. I brought Joan the news and she gave me the promised names.",
@@ -1426,30 +1525,39 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "target_dead_confess",
-      "title": "Target Dies -> Confess to Giver (`confess`)",
-      "category": "failure",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [
-        "Target dies"
-      ],
+      "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1457,7 +1565,29 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he wait until now to claim the house?",
+          "ui_prompt": "Why did he wait until now to claim the house?",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1468,7 +1598,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -1479,7 +1609,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -1490,7 +1620,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -1501,10 +1631,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Julian Horner dies before errand completes.",
+          "text": "Defeat Julian Horner in an unarmed brawl.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -1512,18 +1642,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Julian Horner died before I could speak to him. There is nobody left to claim the bakery, but I still have to tell Joan.",
+          "text": "I knocked Julian Horner down in the street and left him groaning in the dirt.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_9654b87dc6b4_log_target_dead",
-          "provenance": "npc_quest_lines.log_target_dead",
+          "string_name": "moonshine_names_q_9654b87dc6b4_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -1534,7 +1664,188 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I knocked him down. He won't be claiming your house anymore.",
+          "ui_prompt": "I knocked him down. He won't be claiming your house anymore.",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "You hit him? Christ, he'll probably complain to the aldermen, but at least he's out of my kitchen. Here are the names.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I beat Julian until he gave up his claim. Joan gave me the names she promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Joan Mercer",
+          "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Julian renounce his claim to the bakery.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Julian Horner dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Julian Horner died before I could speak to him. There is nobody left to claim the bakery, but I still have to tell Joan.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Julian is dead. You won't have to worry about his claim anymore.",
@@ -1545,10 +1856,10 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "Dead? Jesus Christ, the council will hang me for this! I asked for an apology, not a corpse. Get out of my bakery before the guards come!",
+          "text": "Dead? Jesus Christ, the council will hang me for this! I asked you to make him drop his claim, not kill him! Get out of my bakery before the guards come!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_dead_reply",
           "provenance": "npc_quest_lines.dead_reply",
@@ -1556,7 +1867,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Julian died before he could renounce his claim. I told Joan, but she was terrified the council would blame her and furiously threw me out.",
@@ -1599,21 +1910,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joan Mercer",
+          "text": "God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9654b87dc6b4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9654b87dc6b4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
+          "ui_prompt": "Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9654b87dc6b4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
-          "text": "That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late.",
+          "text": "Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9654b87dc6b4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1621,7 +1943,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he wait until now to claim the house?",
@@ -1632,7 +1954,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread.",
@@ -1643,7 +1965,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1654,7 +1976,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering.",
@@ -1665,7 +1987,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Julian renounce his claim to the bakery.",
@@ -1676,7 +1998,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find.",
@@ -1687,7 +2009,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Joan Mercer",
           "text": "Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!",
@@ -1698,7 +2020,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1709,7 +2031,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Joan Mercer",
           "text": "So be it. I'll manage on my own.",
@@ -1720,7 +2042,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Joan Mercer I would not be doing it after all.",

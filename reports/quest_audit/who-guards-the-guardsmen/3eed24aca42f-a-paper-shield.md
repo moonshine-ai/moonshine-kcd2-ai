@@ -1,4 +1,4 @@
-# A Paper Shield (`3eed24aca42f`) — Score: **75.7 / 100** (`AUTO_MEND_READY`)
+# A Paper Shield (`3eed24aca42f`) — Score: **80.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A structurally tight, rewarding retrieval quest that smartly adapts the 'A Blind Eye' source story. By placing the insurance letter in the hands of a camp soldier rather than requiring a full bandit-camp raid, the scene maintains the source's moral tension (keeping the letter as leverage vs. reporting) while fitting neatly into the urban guard ecology. The primary issues are minor anachronisms ('minutes', 'magistrate', 'shiny badge') and a journal bleed on the threaten path that incorrectly assumes a physical fight occurred.
+**Summary:** This is an excellent, grounded adaptation of the historical execution records that smoothly splits the source story into a clean two-part arc. It offers good roleplaying options (persuade, pay, threaten) and provides a satisfying, context-appropriate reward (mace training from a guard instead of generic groschen). The core dialogue is solid and period-accurate, though a few premature spoilers in the NPCs' freeform bios need locking down.
 
-**Player Experience:** The player follows up on the previous quest's revelation, stepping into a tense standoff between a terrified informant and a cynical soldier. The dialogue is snappy, and rewarding the player with mace/axe training rather than groschen creates a memorable and highly valuable payoff. The branches accommodate multiple playstyles smoothly.
+**Player Experience:** The player experiences a strong narrative continuation from the prequel quest. Confronting the soldier Hermann reveals he is not a generic villain but a desperate man waiting for wages, adding good moral texture. The player can use speech, coin, or force to resolve the standoff. Returning the letter grants heavy weapons training, which feels highly rewarding and logically integrated into Jezhek's character. The branching paths work smoothly, and the gallows humor in the failure logs hits the exact tone of the game.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **14.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **75.7** | **100.0** |
+| **Overall Quality Score** | **80.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The plot causality is rock solid and the stakes are human and clear. The only flaw is a journal entry that claims Henry committed physical violence when he only used verbal intimidation. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Information flows perfectly. The minimal exposition path is fully supported by the initial offer, and there are no magical leaps in logic on alternate paths. |
-| **Voice & Journal Fluency** | **4 / 5** | NPCs and Henry mostly sound authentic to their class, though a few lines lean on modern idioms ('Wait a minute', 'shiny badge') or generic fallback openers. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Overall strong, but slips slightly with the use of 'minutes' for distance and 'magistrate' rather than Captain or Bailiff for local authority. |
-| **Fun, Stakes & Agency** | **5 / 5** | The non-monetary heavy weapons training reward is a fantastic motivator, and the conflict between the two men is compelling and grounded. |
+| **Narrative Sense & Causality** | **5 / 5** | Clear stakes, logical causality, and an excellent substitution of skill-training as a reward instead of raw groschen, which fits the guard-to-Henry dynamic perfectly. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Core dialogue paths are perfectly clean with no unearned knowledge. However, the freeform NPC bios contain several epistemic leaks and chronological gating errors. |
+| **Voice & Journal Fluency** | **4 / 5** | Dialogue is generally excellent and captures Henry's wry tone well. A couple of minor slips ('A pleasure doing business' and a slightly overconfident abandon reply from a terrified character) need polish. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless adherence to the narrative bible. The landmarks ('meadow, right by Pach... south-west'), oaths ('Sakra', 'God's breath'), and mundane constraints are all handled natively. |
+| **Fun, Stakes & Agency** | **5 / 5** | Real human stakes anchor the errand. The target is given a relatable motive (insurance against corrupt guards while waiting for wages), giving the player a compelling street-level interaction. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *A Blind Eye*) | **`SYMPATHETIC`** | Compressing the trip to an active bandit camp into confronting a corrupt royal camp soldier (Hermann) is an excellent editorial choice that preserves the 'insurance' dilemma, the target's fear of reprisal, and the skill-training reward while keeping the scope grounded. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Aligns perfectly with the 1399 Rožmberk and 1419 Jihlava execution records detailing systemic collusion between local officials, innkeepers, and highwaymen. |
+| **Source Story Adaptation** (`stories.md`: *A Blind Eye*) | **`SYMPATHETIC`** | The mod intelligently compresses the original story's long chain by splitting it: the player already befriended the guard in the prequel, so this quest focuses entirely on retrieving the evidence from the camp. This preserves the core dilemma and the unique training reward while making the engine implementation robust. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The premise of town guards and local officials colluding with highwaymen to betray merchant carts is directly attested in the 1399 Rožmberk and 1419 Jihlava execution records. The adaptation to the Kuttenberg royal encampment fits 1403 seamlessly. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Rožmberk execution book (#191)** (*14th-c. Bohemian Archival Parallel*, 1399 · Dubá): 1399 Rožmberk execution confession revealing armed retainers and local officials colluding with highwaymen to ambush merchants' caravans. (Archival summary: Jakeš from Zhoř confesses under torture that he and other servants captured a merchant from Lübeck and his four companions, delivering them and their goods to Lord Vaněk and his burgrave at Dubá.)
@@ -86,34 +86,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The physical bodies and routines of both NPCs perfectly match their roles, but their freeform knowledge and opinions contain chronological leaks, either hinting at the letter before the prequel quest or incorrectly asserting they still have the letter after this quest is completed.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Jezhek (`kkut_man_286`) | guard | armed (~487g): armour: Short gambeson; clothes: Ordinary coat with crest; bareheaded; weapons: Captain's mace (mace) | **`UPDATE_BIO`** | His ungated opinion and knowledge about Hermann prematurely mention 'holding things that don't belong to him', leaking the quest premise. Additionally, his knowledge topic about the tally paper is gated by the prequel, causing it to persist as a volatile present-tense statement forever. |
+| **target** | Hermann (`kkut_man_326`) | soldier | armed (~15638g): armour: Smooth cuirass, Silesian brigandine sleeves, Short chainmail; clothes: Embroidered heater coat; headwear: Spined kettle hat; weapons: Elm longbow (bow), Burgher's hunting sword (hunting_sword) | **`UPDATE_BIO`** | His knowledge topic about holding the tally paper is gated by 'after_quest=3eed24aca42f', meaning it only unlocks AFTER this quest is finished, when he has already given the paper away. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`8` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_text.log_completed_threatened` (P4.17): Journal text 'I slapped Hermann around a little' claims Henry committed physical violence, which contradicts the `threaten_yes` path where Hermann verbally surrenders the letter without a fight.
-  - *Proposed Rewrite:* "I threatened Hermann until he handed over the sealed letter, and brought it back to Jezhek. He had his proof, and taught me how to use a mace."
-- **[MINOR] L06** (bible_period) at `npc_quest_lines.more` (P1.03): Henry suggests going to the 'magistrate'. In 1403 Kuttenberg, the local authority would be the Captain or the Bailiff.
-  - *Proposed Rewrite:* "<Response Role="HENRY"><Text>Why don't you just tell the Captain of the guards?</Text></Response>"
-- **[MINOR] M03** (bible_period) at `npc_quest_lines.agreed` (P1.06): Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern time unit 'few minutes' walk', prohibited by bible.md.
-  - *Current:* "Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents."
-  - *Proposed Rewrite:* "<Response Role="JEZHEK"><Text>Praise be! You'll find him in the meadow, right by Pach. It's just a short walk south-west from here. Look for the muddy tents.</Text></Response>"
-- **[MINOR] M04** (bible_period) at `npc_quest_lines.greet_settle_unasked` (M04): Matched `Wait a minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern idiom 'Wait a minute', prohibited by bible.md.
-  - *Current:* "Wait a minute, is that my sealed letter? How in God's name did you get that back from Hermann?"
-  - *Proposed Rewrite:* "<Response Role="JEZHEK"><Text>Hold on, is that my sealed letter? How in God's name did you get that back from Hermann?</Text></Response>"
-- **[MINOR] M05** (bible_period) at `npc_quest_lines.persuade` (P1.11): Matched `town watch`: Wrong civic institution; 1403 Kuttenberg/Trosky law is enforced by the `bailiff`, `catchpoles`, or `guards` (`SKILL.md` §10.B). — Refers to the 'town watch'. The more appropriate KCD2 localized terminology is 'town guards'.
-  - *Current:* "You don't need a fight with the town watch over one piece of parchment."
-  - *Proposed Rewrite:* "<Response Role="HENRY"><Text>You don't need a fight with the town guards over one piece of parchment.</Text></Response>"
-- **[POLISH] L08** (bible_period) at `npc_quest_lines.refuse` (P1.10): Hermann calls Jezhek a 'boy with a shiny badge', which evokes a modern police trope. A tabard or livery fits 1403 better.
-  - *Proposed Rewrite:* "<Response Role="HERMANN"><Text>That paper is my insurance against the guards. You think I'll just give it away to some boy in his new tabard? Not a chance.</Text></Response>"
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, leaving the giver silently staring before the dialogue menu opens.
-  - *Proposed Rewrite:* "<Response Role="JEZHEK"><Text>Over here, Henry. Keep your voice down.</Text></Response>"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback `opener` rather than reacting to Jezhek's nervous, shoulder-glancing demeanour established in his bio.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "<Response Role="HENRY"><Text>You're looking jumpy. Is everything alright?</Text></Response>"
+- **[MAJOR] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_man_286->kkut_man_326].text` (npc_opinion[kkut_man_286->kkut_man_326].text): Jezhek's ungated opinion mentions Hermann 'holds things that don't belong to him' before the player even starts the prequel quest, leaking the existence of the letter prematurely.
+  - *Proposed Bio Update:* "One of the king's soldiers in the camp. I have seen him watching the carts a little too closely."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_man_286:hermann_the_soldier].text` (npc_knowledge[kkut_man_286:hermann_the_soldier].text): Ungated knowledge says 'he has things that other people want', leaking the quest premise before it begins.
+  - *Proposed Bio Update:* "He sits out there with the rest of the soldiers. I have seen him whispering with the older guards when he thinks nobody is looking. I don't trust him at all."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_man_326:the_held_tally].text` (npc_knowledge[kkut_man_326:the_held_tally].text): Gated by `after_quest='3eed24aca42f'`, meaning it unlocks AFTER this quest is finished. But the text says 'I have the tally paper... Ten groschen, and it's his', even though he has already given it to Henry.
+  - *Proposed Bio Update:* "I gave that tally paper to a lad who came asking. It's the town watch's problem now, not mine. I've got enough to worry about just waiting for my wages."
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_man_286:the_tally_paper].text` (npc_knowledge[kkut_man_286:the_tally_paper].text): Gated by the prequel, this volatile present-tense quest state ('Hermann has a piece of parchment') persists forever even after Henry retrieves the item. It should be rewritten as a post-quest reflection (and ideally its gate updated to this quest).
+  - *Proposed Bio Update:* "Thanks to you, I have the tally paper. With this in hand, those older guards won't dare pass another message to the camp. I owe you for that."
+- **[MINOR] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.give_up_reply` (P6.12): Jezhek is terrified of the corrupt guards and previously stated they would break his legs if he acted openly. Saying 'So be it. I'll manage on my own' sounds far too confident.
+  - *Proposed Rewrite:* "God's nails... what am I supposed to do now? I can't go out there myself."
+- **[POLISH] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.pay_yes` (P5.13): 'A pleasure doing business' is a slightly modern idiom that feels out of place for a desperate 15th-century soldier selling black-market leverage.
+  - *Proposed Rewrite:* "Now you're talking sense. Here's the letter. May it serve you better than it did me."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -133,12 +134,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows cleanly; narrative stakes are clearly communicated. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | The offer gives enough context for Henry to proceed without asking 'more'. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Mechanically correct; the threat fails, leading to implied offscreen gameplay/theft to acquire the item. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Journal log bleed: states Henry slapped Hermann around, but the dialogue shows a peaceful (if tense) surrender without blows. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Trading 10 groschen for heavy weapons training is an excellent bargain for the player. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit with appropriate shrug journal. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean exposition and resolution. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Log text safely relies on the offer line, avoiding reliance on skipped questions. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Standard hub-looping works properly when a check fails. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Intimidation branch flows naturally. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Paying out of pocket for the item makes sense given the unique training reward from the giver. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Jezhek's reply is slightly out of character given his established terror of acting alone. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -151,31 +152,32 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Jezhek:** *"You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe."*
-3. **Pick Choice:** `"Why don't you just tell the magistrate?"` → **Henry:** *"Why don't you just tell the magistrate?"*
-4. **Jezhek:** *"A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Jezhek:** *"Praise be! You'll find him in the meadow, right by Pach. It's just a few minutes' walk south-west from here. Look for the muddy tents."*
-7. **HUD Objective:** `Retrieve the sealed letter from Hermann.`
-8. **Journal Entry:** *"Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving."*
-9. **Pick Choice:** `"I've come for Jezhek's sealed letter."` → **Henry:** *"I've come for Jezhek's sealed letter."*
-10. **Hermann:** *"That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance."*
-11. **Pick Choice:** `"You don't need a fight with the town watch over one piece of parchment."` → **Henry:** *"You don't need a fight with the town watch over one piece of parchment."*
-12. **Hermann:** *"Sakra. Fine, take it. I've got enough trouble waiting for my wages without looking over my shoulder for guards."*
-13. **Journal Entry:** *"I have the sealed letter from Hermann. I should take it back to Jezhek."*
-14. **Opening Greeting (Jezhek):** *"Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Jezhek:** *"God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly."*
-17. **Journal Entry:** *"I managed to talk Hermann into handing over the sealed letter and gave it to Jezhek. He had his proof against the guards, and taught me how to use a mace."*
+1. **Opening Greeting (Jezhek):** *"You're back. I've been thinking about what we discussed."*
+2. **Pick Choice:** `"You look like you've made a decision."` → **Henry:** *"You look like you've made a decision."*
+3. **Jezhek:** *"You kept my secret. The guards pass messages to the camp in sealed letters, and I need one as proof to stop them. Hermann has one with a thumbprint in the wax. Bring it, and I'll teach you the mace and axe."*
+4. **Pick Choice:** `"Why don't you just tell the magistrate?"` → **Henry:** *"Why don't you just tell the magistrate?"*
+5. **Jezhek:** *"A known informer doesn't last a week on the watch. They'd find me in an alley with my legs broken."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Jezhek:** *"Praise be! You'll find him in the meadow, right by Pach. It's just a short walk south-west from here. Look for the muddy tents."*
+8. **HUD Objective:** `Retrieve the sealed letter from Hermann.`
+9. **Journal Entry:** *"Jezhek wants me to get a sealed letter back from Hermann, a soldier encamped in the meadow to the south-west. With it in hand, he can stop the older guards from thieving."*
+10. **Pick Choice:** `"I've come for Jezhek's sealed letter."` → **Henry:** *"I've come for Jezhek's sealed letter."*
+11. **Hermann:** *"That paper is my insurance against the watchmen. You think I'll just give it away to a boy with a shiny badge? Not a chance."*
+12. **Pick Choice:** `"You don't need a fight with the town guards over one piece of parchment."` → **Henry:** *"You don't need a fight with the town guards over one piece of parchment."*
+13. **Hermann:** *"Sakra. Fine, take it. I've got enough trouble waiting for my wages without looking over my shoulder for guards."*
+14. **Journal Entry:** *"I have the sealed letter from Hermann. I should take it back to Jezhek."*
+15. **Opening Greeting (Jezhek):** *"Have you had any luck with Hermann yet? I really need that sealed letter back before he does something stupid with it."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Jezhek:** *"God's breath, you actually got it! Now those bastards will have to listen to me. Come here, let me show you how to swing that mace properly."*
+18. **Journal Entry:** *"I managed to talk Hermann into handing over the sealed letter and gave it to Jezhek. He had his proof against the guards, and taught me how to use a mace."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"You don't need a fight with the town watch over …"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"You don't need a fight with the town watch over …"` → `"Hand it over now, or I'll beat you until you can…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"Hand it over now, or I'll beat you until you can…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"I'll pay a bit of silver for your trouble."` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you've made a decision."` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"You don't need a fight with the town guards over…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you've made a decision."` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"You don't need a fight with the town guards over…"` → `"I've come for Jezhek's sealed letter."` → `"Hand it over now, or I'll beat you until you can…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you've made a decision."` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"Hand it over now, or I'll beat you until you can…"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you've made a decision."` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I've come for Jezhek's sealed letter."` → `"I'll pay a bit of silver for your trouble."` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you've made a decision."` → `"Why don't you just tell the magistrate?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

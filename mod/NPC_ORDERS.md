@@ -48,6 +48,7 @@ From the in-game dev console (or Moonshine console bridge):
 /order <npc_name> walk|run|sprint <x> <y> [z]
 /order <npc_name> dance [unstance_name]
 /order <npc_name> dancewith [1|2]
+/order <npc_name> hug [short|long]
 /order <npc_name> anim <fragment> [tags]
 /order <npc_name> stop
 ```
@@ -83,6 +84,7 @@ Core order dispatcher. Preempts any currently running order on `npc`.
 - **`Moonshine.NpcPlayUnstance(npc, unstance, opts)`** — plays an unstance in place (`pos = nil`, holds indefinitely unless `opts.hold` is given).
 - **`Moonshine.NpcPlayAnim(npc, fragment, tags, opts)`** — plays a one-shot Mannequin fragment in place.
 - **`Moonshine.NpcDanceWithPlayer(npc, opts)`** — launches a synchronized first-person couple dance between Henry and either a female or male NPC (~52 s). Female partners (`class = "NPC_Female"`) play `Party_DancingPlayerWithFemale_Female`; male partners (`class = "NPC"`) automatically play the vanilla `party_duo_standing_dancing_01`/`02` unstance (`Party_Duo_Standing_Dancing_In` → `_Loop` → `_Out`, no `AnimateCamera`). See [Couple Dancing with Henry](#couple-dancing-with-henry-npcdancewithplayer) below.
+- **`Moonshine.NpcHugWithPlayer(npc, opts)`** — launches a synchronized hug between Henry and a female or male NPC using Warhorse's `Quest_HugShort` (4.53 s, default) or `Quest_HugLong` (6.40 s) via `<JoinedAnimationAction>` on a shared `SmartObjectHolder` lock barrier (`noAlign = true`, pre-aligned to Warhorse's exact `actor_anim_action.xml` partner offset). Female partners (`class = "NPC_Female"`) play `Quest_HugShort`/`Quest_HugLong` natively; male partners (`class = "NPC"`) automatically use the retargeted `mn_hug_{short,long}_partner_m.caf` clips bound to `Test_SynchroWalk_Fail_Capon` / `Test_SynchroWalk_V3_Fail_Capon` in `tests_male.adb` when `Data/moonshine_mouth.pak` (`scripts/build_mouthpak.py --couple-dance`) is installed (falling back to `Quest_HugShort`/`Quest_HugLong` otherwise).
 - **`Moonshine.NpcStop(npc)`** — preempts any active move/unstance/hold and runs `<StanceElement stance="standing"><WaitAction /></StanceElement>` so the NPC cleanly returns to standing `MotionIdle`.
 - **`Moonshine.NpcRoute(npc, waypoints, opts)`** — chains a list of positions or per-waypoint option tables (`{ pos = ..., speed = ..., unstance = ..., hold = ... }`). Stops early if any leg fails or if another order preempts the NPC. Supports `opts.speed`, `opts.stopDist`, `opts.ground`, `opts.onWaypoint(ent, idx, wp, rec)`, and `opts.onDone(ent, status, lastIdx)`.
 - **`Moonshine.NpcOrderState(npc)`** — returns the latest order record (`{ token, status, doMove, pos, speed, unstance, anim, hold, failed, ... }`) for `npc`, or `nil, err`.

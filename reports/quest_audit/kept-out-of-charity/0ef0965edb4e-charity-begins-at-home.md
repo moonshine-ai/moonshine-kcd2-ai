@@ -1,40 +1,40 @@
-# Charity Begins at Home (`0ef0965edb4e`) — Score: **66.8 / 100** (`NEEDS_HUMAN_DECISION`)
+# Charity Begins at Home (`0ef0965edb4e`) — Score: **87.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Charity Begins at Home* (`kept-out-of-charity`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`13/21` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`13/22` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest accurately captures the 1379 visitation record's dispute between a priest and his housekeeper, presenting a believable 'hear both sides' scenario where both parties feel justified. The dialogue generally reads well, but the quest suffers from orphaned narrative setup: the player uncovers a juicy clue about the priest's mistress in Kolin, but can never use it against him. Additionally, there are minor epistemic slips (Henry magically knowing about 'life savings' if optional questions are skipped), an awkward dialogue repetition on the brokered path, and an anachronistic use of 'minutes'.
+**Summary:** A highly authentic and engaging adaptation of a 14th-century visitation record. The quest features excellent KCD2 voice, a compelling dispute with a satisfying 'lesser evil' compromise path, and strong epistemic hygiene. The primary issues are physical routine clashes: the priest spends his day at a grave robber's home, and the servant's bio claims she scrubs all day while her engine routine is 'loitering'.
 
-**Player Experience:** Players will appreciate the grounded, domestic stake of retrieving an old servant's purse and the opportunity to resolve it through a face-saving compromise. The situation feels authentically period-appropriate. However, players who take the time to investigate and learn about the priest's mistress will be frustrated that the game offers no dialogue option to actually blackmail or confront him with this information, leaving the twist feeling incomplete.
+**Player Experience:** Players will enjoy a classic KCD2 domestic dispute with real historical flavor. The dialogue is sharp and characterful, and the option to broker a humiliating but practical compromise for the servant feels perfectly aligned with the game's moral latitude. The twist involving the Kolin mistress is well-integrated.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **19.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **66.8** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
+| **Overall Quality Score** | **87.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The central conflict is well-structured and logical, but the plot sets up a major blackmail hook (the Kolin mistress) that is entirely dropped in the resolution. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Henry magically refers to Constance's 'life savings' in the persuade branch even if the player skipped the 'more' question. Furthermore, the 'brokered' return path awkwardly forces Henry and the priest to repeat their opening lines without acknowledging the return trip. |
-| **Voice & Journal Fluency** | **4 / 5** | Constance and Father Vincent have distinct, well-realized voices. The giver-dead log is perfectly dry. However, Henry threatening to 'break your nose' to a priest is unusually coarse for his culturally pious baseline. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Strong 1403 texture overall, capturing the tone of archidiaconal visitation disputes perfectly, though it contains a minor 'minutes' walk' anachronism. |
-| **Fun, Stakes & Agency** | **3 / 5** | The 'law vs. conscience' mediation where Constance must swallow her pride is excellent, but the complete lack of mechanical payoff for uncovering the Kolin mistress severely flattens the investigative reward. |
+| **Narrative Sense & Causality** | **5 / 5** | The plot causality, motives, and economic plausibility are rock solid. The three resolution paths (persuade, threaten, broker) all make perfect sense and resolve the dispute logically. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Very strong overall. The Kolin secret is properly established in the offer, preventing any epistemic leaks on the minimal exposition path. The only flaw is a minor dialogue loop when the persuade check fails. |
+| **Voice & Journal Fluency** | **5 / 5** | Flawless KCD2 voice. The dialogue uses period-appropriate phrasing ('spavined nags', 'Saints preserve us!'), and Henry's journal entries are perfectly dry and concise. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | The narrative perfectly captures the mundane, grounded tone of 1403 Bohemia and the historical source material. However, the priest's routine at a grave robber's home breaks immersion. |
+| **Fun, Stakes & Agency** | **5 / 5** | The stakes are deeply human, and the 'law vs. conscience' dynamic is handled beautifully, especially in the brokered path where Constance must swallow her pride to get her money back. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Charity Begins at Home*) | **`SYMPATHETIC`** | Compressing the sacristan witness's Kolin clue into Constance's own dialogue and dropping the complex split between unpaid wages and lent savings is a valid, sympathetic pacing adaptation for a small retrieve quest. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The core dispute—a housekeeper demanding back pay/savings while the priest insists he kept her purely 'in grace' (out of charity) because she was too weak to work—is a direct and faithful adaptation of the 1379 visitation records from Rousínov and Vrané. |
+| **Source Story Adaptation** (`generated-stories.md`: *Charity Begins at Home*) | **`SYMPATHETIC`** | The quest elegantly compresses the historical visitation records (#1088, #1251) into a direct dispute between the priest and the servant. Removing the sacristan witness and giving the Kolin secret directly to Constance streamlines the narrative while preserving the core moral tension and historical stakes. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The dispute over unpaid wages, charity, and stolen horses perfectly mirrors the 1379-82 visitation records and 1401-1404 consistory acts. The dialogue captures the period's clerical and domestic dynamics flawlessly. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `retrieve` of money via the holder menu, with a third soul as an optional witness who opens a second persuasion line. The servant is paid or not; her routine is the same either way, so the consequence is entirely in her card and Henry's log.
@@ -104,31 +104,29 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The character personas and dialogue are excellent, but there are significant clashes with their physical KCD2 routines. Father Vincent has an invalid schedule for a priest, and Constance's bio claims she does heavy labor while her engine routine is 'loitering'.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Constance (`kkut_additive_woman_26`) | wench *(routine: maidservant)* | villager_or_trade (~150g): clothes: Work dress; headwear: Simple bonnet | **`UPDATE_BIO`** | Her self_account claims she scrubs floors from dawn till dusk, but her routine is 'loitering'. Her bio should be updated to reflect that she is now too frail for heavy work, which aligns with her routine and Vincent's claims. |
+| **target** | Father Vincent (`kkut_additive_man_134`) | priest | clergy (~749g): clothes: Embroidered shirt; bareheaded | **`RECAST_NPC`** | His daily routine has him milling at a grave robber's home ('maliruvLek_vykradaciHrobuHome'), which is a severe clash for a parish priest. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L01** (engagement) at `npc_quest_lines.N/A` (npc_quest_lines.more_reply): The source story's twist (blackmailing the priest about his Kolin mistress) is set up in `more_reply` but completely orphaned. Henry never brings it up to Father Vincent, making the clue useless.
-  - **Option 1:** Make `more` mandatory so `persuade` can safely mention the Kolin mistress without epistemic breaches.
-  - **Option 2:** Add a second conditional `persuade` branch that only unlocks if Henry heard the Kolin clue, allowing him to blackmail Father Vincent.
-  - **Option 3:** Move the Kolin accusation into the base `offer` so Henry always knows about it and can use it in his baseline persuade.
+- **[MINOR] L03** (voice_fluency) at `npc_quest_lines.persuade_no` (npc_quest_lines.persuade_no): When the `persuade` check fails, the dialogue loops back to the root, causing Henry and Vincent to repeat their exact same `open` and `refuse` lines ('I've come for Constance's leather purse.' / 'That purse was a pious gift...').
+  - **Option 1:** Attach the `threaten` and `broker` options directly to the `refuse` hub so returning from a failed check doesn't replay the opener.
+  - **Option 2:** Create an alternate return hub where Vincent says 'I've said my piece. Are you going to be reasonable or not?'
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`2` issues)
 
-- **[MINOR] L02** (epistemic) at `npc_quest_lines.persuade` (npc_quest_lines.persuade): Henry calls the purse her 'life savings', but in `canonical_minimal_expo`, Constance never used that phrase (only 'I need that coin before I freeze').
-  - *Proposed Rewrite:* "She's an old woman, Father. You took all the coin she has left to survive the winter."
-- **[MINOR] L03** (voice_fluency) at `npc_quest_lines.brokered` (npc_quest_lines.brokered): On the return trip to Father Vincent, the dialogue tree forces Henry to repeat his opening, and Vincent repeats his exact demand. Henry's reply needs to acknowledge the repetition to stitch the conversation smoothly.
-  - *Proposed Rewrite:* "She already has. Constance admits you kept her out of pure Christian charity."
-- **[MINOR] L04** (voice_fluency) at `npc_quest_lines.threaten` (npc_quest_lines.threaten): Henry threatening to 'break your nose' to a priest is unusually thuggish for his baseline character, who is culturally reflex-Christian and generally respects the cloth even when angry.
-  - *Proposed Rewrite:* "Give it here, Father, before I forget you're a man of God and take it by force."
-- **[MINOR] M03** (bible_period) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minutes' used, which violates the bible constraints on distance and time.
-  - *Current:* "About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you."
-  - *Proposed Rewrite:* "About time someone helped. You'll find him over by the church, just a short walk to the north-west. Don't let his holy words fool you."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, causing the giver to stare silently before the dialogue menu opens.
-  - *Proposed Rewrite:* "Sakra, my back is killing me. And the Father won't even look my way."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener instead of reacting to the giver's obvious discomfort.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're in pain. Is there something wrong?"
+- **[MAJOR] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_quest_lines.npc_cast` (npc_cast[target:kkut_additive_man_134]): Father Vincent is a parish priest, but his daily routine has him milling at a grave robber's home (`maliruvLek_vykradaciHrobuHome`) all day. This is a severe physical/schedule clash with his role.
+  - *Recast / Bio Action:* "Recast Father Vincent to an available Kuttenberg priest soul with a valid church or parsonage routine (e.g., praying, writing, or milling at a church hub), as his current routine at a grave robber's home is invalid for his role."
+- **[MINOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_woman_26].self_account` (npc_person[kkut_additive_woman_26].self_account): Constance claims in her self_account that she scrubs floors from dawn till dusk, but her physical KCD2 routine is entirely `loitering@staff`. Her bio should align with her engine behavior by leaning into her being physically unable to do heavy work anymore, which also matches Vincent's claims.
+  - *Proposed Bio Update:* "I'm a housemaid here at the parsonage. Kept Father Vincent's hearth since ninety-one. We agreed on ten groschen a year, paid at Martinmas, and I earned every penny of it. I used to be able to do the work of two men before the chest fever took me five winters ago. Now my bones ache in the damp, and I can barely manage the sweeping. He says I'm kept out of Christian charity now. Charity, heh. If it's charity, why does he still owe me fifty groschen? Anyway, I get by."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -148,12 +146,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | The Kolin clue is revealed but completely unused in the resolution. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak: Henry uses the phrase 'life savings' in persuade despite Constance never saying it in the offer. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Henry threatening a priest's nose is slightly out of voice. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Henry threatening a priest's nose is slightly out of voice. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Conversational stitching forces an awkward repetition of 'open' and 'refuse' lines before Henry can deliver the compromise. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flawless execution of the primary persuasion path. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Epistemically sound; the Kolin secret is established in the offer, so Henry's use of it in persuasion is earned. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Failing the persuade check loops back to the root, causing Henry and Vincent to awkwardly repeat their exact opening lines. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Clean and effective intimidation path. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **PASS** | An excellent, highly engaging compromise path that perfectly fits the KCD2 design philosophy. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard and functional. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -162,35 +160,36 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Constance | `kkut_additive_woman_26` | Kuttenberg | — | — |
-| **target** | Father Vincent | `kkut_additive_man_134` | Kuttenberg | `(3098.8, 962.8, 63.7)` | `#player:SetWorldPos({x=3098.8, y=962.8, z=63.7})` |
+| **target** | Father Vincent | `kkut_additive_man_134` | Kuttenberg | `(3129.0, 966.0, 0.0)` | `#player:SetWorldPos({x=3129.0, y=966.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Constance:** *"Father Vincent took my heavy leather purse to buy draught horses. It has a frayed knot on the drawstrings. I need that coin before I freeze. I'll pay a few groschen if you get it back."*
-3. **Pick Choice:** `"Where did the rest of the money go?"` → **Henry:** *"Where did the rest of the money go?"*
-4. **Constance:** *"He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Constance:** *"About time someone helped. You'll find him over by the church, just a few minutes' walk to the north-west. Don't let his holy words fool you."*
-7. **HUD Objective:** `Get Constance's leather purse from Father Vincent.`
-8. **Journal Entry:** *"Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage."*
-9. **Pick Choice:** `"I've come for Constance's leather purse."` → **Henry:** *"I've come for Constance's leather purse."*
-10. **Father Vincent:** *"That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity."*
-11. **Pick Choice:** `"She's an old woman. It's her life savings and she needs it to survive."` → **Henry:** *"She's an old woman. It's her life savings and she needs it to survive."*
-12. **Father Vincent:** *"Lord have mercy. Take the wretched thing and leave me in peace."*
-13. **Journal Entry:** *"I have the purse from Father Vincent. I should take it back to Constance."*
-14. **Opening Greeting (Constance):** *"Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Constance:** *"It's lighter than it was, but at least I have something left. Here is for your trouble."*
-17. **Journal Entry:** *"I managed to talk Father Vincent into handing over Constance's heavy leather purse. I returned it to her and she gave me my reward."*
+1. **Opening Greeting (Constance):** *"You there, lad. You look like you've got strong legs and a moment to spare for an old woman."*
+2. **Pick Choice:** `"You look troubled. What's the matter?"` → **Henry:** *"You look troubled. What's the matter?"*
+3. **Constance:** *"Father Vincent took my heavy leather purse, claiming it was for draught horses, yet he rides to Kolin and comes back smelling of cheap perfume! Get my savings back, and I'll pay you."*
+4. **Pick Choice:** `"Are you sure he spent it all on horses?"` → **Henry:** *"Are you sure he spent it all on horses?"*
+5. **Constance:** *"He bought spavined nags and rides to Kolin. If a man comes back smelling of cheap perfume, you've bought a whore, not a mare."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Constance:** *"About time someone helped. You'll find him over by the church, just a short walk to the north-west. Don't let his holy words fool you."*
+8. **HUD Objective:** `Get Constance's leather purse from Father Vincent.`
+9. **Journal Entry:** *"Constance asked me to get her heavy leather purse back from Father Vincent at the parsonage."*
+10. **Pick Choice:** `"I've come for Constance's leather purse."` → **Henry:** *"I've come for Constance's leather purse."*
+11. **Father Vincent:** *"That purse was a pious gift to God. Tell her I'll return it, provided she admits I kept her out of pure Christian charity."*
+12. **Pick Choice:** `"Constance knows those nags carry you to a woman in Kolin, Father. Return her purse quietly before the archdeacon hears where the parish silver goes."` → **Henry:** *"Constance knows those nags carry you to a woman in Kolin, Father. Return her purse quietly before the archdeacon hears where the parish silver goes."*
+13. **Father Vincent:** *"Keep your voice down, for the love of God! Take the wretched purse and hold your tongue about Kolin."*
+14. **Journal Entry:** *"I have the purse from Father Vincent. I should take it back to Constance."*
+15. **Opening Greeting (Constance):** *"Did you get it back from Father Vincent yet? I'm telling you, I need that coin before the frost sets in."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Constance:** *"It's lighter than it was, but at least I have something left. Here is for your trouble."*
+18. **Journal Entry:** *"I managed to talk Father Vincent into handing over Constance's heavy leather purse. I returned it to her and she gave me my reward."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"She's an old woman. It's her life savings and sh…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Where did the rest of the money go?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"She's an old woman. It's her life savings and sh…"` → `"Hand over that purse right now or I'll break you…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Where did the rest of the money go?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"Hand over that purse right now or I'll break you…"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Where did the rest of the money go?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"What if Constance admits you kept her out of cha…"` → `"Father Vincent wants you to admit he kept you ou…"` → `"I've come for Constance's leather purse."` → `"Constance admits you kept her out of pure Christ…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Where did the rest of the money go?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look troubled. What's the matter?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"Constance knows those nags carry you to a woman …"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look troubled. What's the matter?"` → `"Are you sure he spent it all on horses?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"Constance knows those nags carry you to a woman …"` → `"I've come for Constance's leather purse."` → `"Hand over that purse right now or I'll break you…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look troubled. What's the matter?"` → `"Are you sure he spent it all on horses?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"Hand over that purse right now or I'll break you…"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look troubled. What's the matter?"` → `"Are you sure he spent it all on horses?"` → `"I'll help you."` → `"I've come for Constance's leather purse."` → `"What if Constance admits you kept her out of cha…"` → `"Father Vincent wants you to admit he kept you ou…"` → `"Constance admits you kept her out of pure Christ…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look troubled. What's the matter?"` → `"Are you sure he spent it all on horses?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

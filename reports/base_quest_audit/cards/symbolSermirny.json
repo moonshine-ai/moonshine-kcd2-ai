@@ -1,0 +1,83 @@
+{
+  "quest_id": "symbolSermirny",
+  "title": "Mark of the Brotherhood",
+  "quest_type": "Micro",
+  "level": "kutnohorsko",
+  "strict_score": 93.5,
+  "normalized_score": 96.0,
+  "strict_mech_subscore": 20.5,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The plot flows logically with a great twist (the rubbish heap lie) and a highly satisfying, lore-friendly resolution (welding the broken sword).",
+    "epistemic_hygiene": "Henry's dialogue branches perfectly account for whether he already has the sword, whether he fought Jimram, or whether he was tricked.",
+    "voice_fluency": "Menhard's German code-switching is authentic, Jimram is appropriately coarse, and Henry's dry responses ('I would') and blacksmithing expertise are spot-on.",
+    "period_bible_fit": "Flawless integration of Kuttenberg's Czech/German cultural friction, local landmarks (Ruthard's), and grounded, mundane stakes.",
+    "fun_and_engagement": "The petty spite of breaking the sword in half so they wouldn't argue over it is a fantastic, humorous character beat that makes the quest highly memorable."
+  },
+  "executive_summary": "This is a shipped base-game micro quest that perfectly exemplifies the KCD2 narrative bible. The stakes are delightfully petty (a spitefully broken guild sword), the solution leans on Henry's specific background as a blacksmith, and the dialogue features excellent voice fluency, including Menhard's German code-switching and Jimram's gruff Kuttenberger deflections.",
+  "player_experience": "The player is sent on a fool's errand to a rubbish heap, only to return and find that the target spitefully broke the sword in half. The resolution allows Henry to use his blacksmithing background to weld the blade back together as a wall decoration, satisfying both the quest giver and the lore constraints of the world.",
+  "stats": {
+    "quest_id": "symbolSermirny",
+    "quest_type": "Micro",
+    "level": "kutnohorsko",
+    "title": "Mark of the Brotherhood",
+    "fader_dialog_count": 7,
+    "bark_dialog_count": 9,
+    "total_decisions": 23,
+    "total_sequences": 46,
+    "spoken_turn_count": 109,
+    "silent_camera_turn_count": 4,
+    "parenthetical_count": 65,
+    "unique_speaker_count": 7,
+    "objective_count": 8,
+    "journal_log_count": 24,
+    "avg_journal_words": 13.2,
+    "max_journal_words": 40,
+    "avg_prompt_chars": 24.0,
+    "max_prompt_chars": 53
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "symbolSermirny",
+      "field": "npc_quest_lines.dialog.uvod_menhart_z_dekuju_ti__uswQ",
+      "line_ref": "P1.28",
+      "current_text": "",
+      "problem": "The word 'immerwere' appears to be a typo in the English translation for the German 'immerdar' (always/forever) or 'immerfort'.",
+      "proposed_fix": "Wunderbar, Heinrich! And give my greetings to Emmeram. We don't need to argue immerdar, no?",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "narrative_sense",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "symbolSermirny",
+      "field": "npc_quest_lines.dialog.unknown",
+      "line_ref": "P1.76",
+      "current_text": "",
+      "problem": "An aside 'Fuck, I killed him!' appears at the end of the canonical hand-in path in the extraction. If this triggers during the peaceful hand-in, it is a bug. It may be an orphaned node for a murder branch, or a mistranslation of 'I destroyed it' (referring to the sword, as 'meč' is masculine in Czech).",
+      "proposed_fix": "",
+      "human_options": [
+        "Verify the node conditions so it only plays if Henry actually murdered Jimram.",
+        "If it is a mistranslation of 'I broke it' (referring to the sword), rewrite to 'Fuck, I broke it!'",
+        "Remove the node if it is an orphaned fader artifact."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

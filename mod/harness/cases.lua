@@ -1484,13 +1484,16 @@ end)
 -- at the hand-in, one more than he had, by PayReward with the groschen.
 case("PayReward: a reward that is a thing is made in Henry's pocket, even if he has one", function(E, M, check)
     local id, q
-    for i, qq in pairs(M.quests) do if qq.rewardClass ~= nil then id, q = i, qq break end end
+    for i, qq in pairs(M.quests) do
+        if qq.rewardClass ~= nil and not string.find(qq.rewardClass, " ", 1, true) then id, q = i, qq break end
+    end
     check(q ~= nil, "a quest pays in a thing")
     if q == nil then return end
     player.inventory:CreateItem(q.rewardClass, 100, 1)
     local had = player.inventory:GetCountOfClass(q.rewardClass)
     M.PayReward(q)
-    check(player.inventory:GetCountOfClass(q.rewardClass) == had + 1, "one more of it, had=" .. had)
+    local expectedAdd = math.max(1, q.rewardCount or 1)
+    check(player.inventory:GetCountOfClass(q.rewardClass) == had + expectedAdd, "reward added, had=" .. had)
     check(E.find("BRIDGE quest reward given"), "logged as the reward")
 end)
 
@@ -2191,7 +2194,7 @@ case("The giver's prompt: a gated scene lights only when its predecessor ends ri
         end
     end
     check(id, "a gated scene with a giver of one favour")
-    local giver = E.soul(q.giver)
+    local giver = E.soul(q.giver, q.giverSpot and { pos = { x = q.giverSpot[1], y = q.giverSpot[2], z = 0 } } or nil)
     local function hint() local a = E.look(giver); return a[1] and a[1].fields.hint end
     check(hint() == M.hint, "plain while locked")
     local open, void = "persuaded", "quiet"
@@ -6019,8 +6022,10 @@ case("Marker: a giver's marker comes off while he stands in a trespass area and 
     check(M.Trespass({ x = 0, y = 0, z = 0 }) == nil, "a level with no labels cannot say")
     -- The watch: the giver in the open, nothing; indoors, one closed token after two ticks.
     E.labels = {}
-    E.soul(q.giver, { pos = { x = 100, y = 100, z = 0 } })
-    player:SetWorldPos({ x = 500, y = 500, z = 0 })
+    local gx = q.giverSpot and q.giverSpot[1] or 100
+    local gy = q.giverSpot and q.giverSpot[2] or 100
+    E.soul(q.giver, { pos = { x = gx, y = gy, z = 0 } })
+    player:SetWorldPos({ x = gx + 400, y = gy + 400, z = 0 })
     M.WatchArm("world")
     check(M.watching == true, "the watch is armed with nothing accepted, for the gate")
     local mark = E.mark()
@@ -6055,7 +6060,7 @@ case("Marker: a giver's marker comes off while he stands in a trespass area and 
     check(M.Count(player, q.giverOpen) == 0, "and gone")
     -- Accepted: the objective's marker takes over, the gate is quiet.
     E.labels = { private = true, personal = true }
-    M.npc = E.soul(q.giver)
+    M.npc = E.soul(q.giver, { pos = { x = gx, y = gy, z = 0 } })
     M.QuestCommand(id, "accept")
     E.advance(4500)
     E.advance(2100)
@@ -6086,8 +6091,15 @@ case("Marker: a link's marker is told open by the mod's token once the favour be
     end
     check(links > 0 and links < heads, links .. " links among " .. heads .. " heads")
     E.labels = {}
-    E.soul(q.giver, { pos = { x = 100, y = 100, z = 0 } })
-    player:SetWorldPos({ x = 500, y = 500, z = 0 })
+    local lgx, lgy = 100, 100
+    for _, oq in pairs(M.quests) do
+        if oq.giver == q.giver and oq.giverSpot ~= nil then
+            lgx, lgy = oq.giverSpot[1], oq.giverSpot[2]
+            break
+        end
+    end
+    E.soul(q.giver, { pos = { x = lgx, y = lgy, z = 0 } })
+    player:SetWorldPos({ x = lgx + 400, y = lgy + 400, z = 0 })
     M.WatchArm("world")
     local mark = E.mark()
     local opened = "BRIDGE quest " .. id .. " link open: " .. q.after
@@ -7620,8 +7632,10 @@ case("Switches: an off quest's giver has no marker and calls nobody over, and bo
     local id, q = byName(M, "In the Stocks")
     check(q.giverClosed ~= nil, "the quest's head carries the marker gate")
     E.labels = {}
-    E.soul(q.giver, { pos = { x = 100, y = 100, z = 0 } })
-    player:SetWorldPos({ x = 100 + M.hailMetres - 2, y = 100, z = 0 })
+    local sgx = q.giverSpot and q.giverSpot[1] or 100
+    local sgy = q.giverSpot and q.giverSpot[2] or 100
+    E.soul(q.giver, { pos = { x = sgx, y = sgy, z = 0 } })
+    player:SetWorldPos({ x = sgx + M.hailMetres - 2, y = sgy, z = 0 })
     -- Off: wherever he stands, closed once two ticks agree, and no shout though Henry is near.
     M.QuestSwitch({ id }, false)
     local mark = E.mark()
@@ -8443,6 +8457,70 @@ case("NpcDanceWithPlayer coordinates partner + player JoinedAnimationAction and 
     check(M.playerOrder ~= nil and M.playerOrder.tags == "variant_02", "/order dancewith 2 queued variant_02")
 end)
 
+case("NpcHugWithPlayer coordinates short/long hugs for female & male partners and /order hug", function(E, M, check)
+    E.arrive()
+    local fem = E.soul("mn_hug_fem", { pos = { x = 3172, y = 476, z = 39 } })
+    fem.class = "NPC_Female"
+    E.terrainZ = function(x, y) return 38.8 end
+
+    local log = {}
+    local tok, err = M.NpcHugWithPlayer(fem, {
+        variant = "short",
+        onDone = function(e, st) log[#log + 1] = "npc:" .. st end,
+        onPlayerDone = function(e, st) log[#log + 1] = "player:" .. st end,
+    })
+    check(err == nil and tok ~= nil, "NpcHugWithPlayer short succeeded, err=" .. tostring(err))
+    check(M.playerOrder ~= nil and M.playerOrder.fragment == "Quest_HugShort", "playerOrder queued Quest_HugShort")
+    check(M.playerOrder.noAlign == true, "playerOrder uses noAlign=true for symmetric hug placement")
+
+    local npcData = { this = { id = fem.this.id } }
+    check(M.OrderPull(fem, npcData) == true, "female hug OrderPull succeeded")
+    check(npcData.mn_doJoinPlayer == true and npcData.mn_noAlign == true, "female hug sets mn_doJoinPlayer & mn_noAlign")
+    check(npcData.mn_animFrag == "Quest_HugShort", "female hug fragment Quest_HugShort")
+    check(npcData.mn_lockName == M.playerOrder.lockName, "shared hug lockName matches")
+
+    local pData = {}
+    check(M.PlayerOrderPull(E.player, pData) == true, "player hug PlayerOrderPull succeeded")
+    check(pData.mn_active == true and pData.mn_noAlign == true and pData.mn_solo == false, "player hug pulls synchronized noAlign barrier")
+    check(pData.mn_frag == "Quest_HugShort", "player hug fragment Quest_HugShort")
+
+    check(M.OrderFacePlayer(fem, npcData) == true, "OrderFacePlayer succeeds for hug")
+    local pp, npAfter = M.Player():GetWorldPos(), fem:GetWorldPos()
+    local dAfter = math.sqrt((npAfter.x - pp.x)^2 + (npAfter.y - pp.y)^2)
+    check(math.abs(dAfter - math.sqrt(1.140979^2 + (-0.013924)^2)) < 0.01, "short hug aligned distance=" .. tostring(dAfter))
+
+    M.OrderEvent(fem, npcData, "join_done")
+    M.OrderEvent(fem, npcData, "done")
+    M.PlayerOrderEvent(E.player, pData, "done")
+    check(table.concat(log, ",") == "npc:ok,player:ok", "both hug callbacks fired: " .. table.concat(log, ","))
+
+    -- Male partner with retargeted moonshine_mouth.pak clip routes to tests_male.adb fragment
+    local male = E.soul("mn_hug_male", { pos = { x = 3172, y = 476, z = 39 } })
+    male.class = "NPC"
+    male.GetAnimationLength = function(_, _, name)
+        if name == "mn_hug_long_partner_m" or name == "mn_hug_short_partner_m" then return 6.4 end
+        return 0
+    end
+    local mtok, merr = M.NpcHugWithPlayer(male, { variant = "long" })
+    check(merr == nil and mtok ~= nil, "male long NpcHugWithPlayer succeeded, err=" .. tostring(merr))
+    local mData = { this = { id = male.this.id } }
+    check(M.OrderPull(male, mData) == true, "male hug OrderPull succeeded")
+    check(mData.mn_animFrag == "Test_SynchroWalk_V3_Fail_Capon", "male long hug uses retargeted Test_SynchroWalk_V3_Fail_Capon")
+    check(M.playerOrder.fragment == "Quest_HugLong", "player plays Quest_HugLong with male partner")
+
+    -- Male partner without moonshine_mouth.pak gracefully falls back to Quest_HugShort
+    local malePlain = E.soul("mn_hug_male_plain", { pos = { x = 3172, y = 476, z = 39 } })
+    malePlain.class = "NPC"
+    local ptok, perr = M.NpcHugWithPlayer(malePlain, { variant = "short" })
+    check(perr == nil and ptok ~= nil, "male fallback NpcHugWithPlayer succeeded")
+    local mpData = { this = { id = malePlain.this.id } }
+    check(M.OrderPull(malePlain, mpData) == true and mpData.mn_animFrag == "Quest_HugShort", "male fallback uses Quest_HugShort")
+
+    -- Console /order <npc> hug long works
+    E.console("/order mn_hug_fem hug long")
+    check(M.playerOrder ~= nil and M.playerOrder.fragment == "Quest_HugLong", "/order hug long queued Quest_HugLong")
+end)
+
 case("Stick fetch: Mutt-only entry, entry gates, bow-style draw, pump-fake, and exit", function(E, M, check)
     E.arrive()
     E.interior = false
@@ -8674,7 +8752,7 @@ case("Two-tier: Tier 1 (app down) hides non-quest Chat and suppresses BRIDGE voi
     -- Pick a default-on quest and a non-quest named soul
     local qid, q
     for id, qq in pairs(M.quests) do
-        if M.QuestOfferable(id) then qid, q = id, qq; break end
+        if M.QuestOfferable(id) and qq.giverSpot == nil then qid, q = id, qq; break end
     end
     check(qid ~= nil, "found an offerable quest")
     local prevNamed = M.namedSouls[q.giver]
@@ -8731,7 +8809,7 @@ case("Two-tier Option B: Tier 2 GiverFreeformStart opens carrier and @quest acce
 
     local qid, q
     for id, qq in pairs(M.quests) do
-        if M.QuestOfferable(id) then qid, q = id, qq; break end
+        if M.QuestOfferable(id) and qq.giverSpot == nil then qid, q = id, qq; break end
     end
     check(qid ~= nil, "found an offerable quest")
     local giver = E.soul(q.giver)
@@ -9515,6 +9593,101 @@ case("St. Barbara cathedral access ladders spawn near the SE wall, survive save 
           and System.GetEntityByName("mn_st_barbara_ladder_inside") == nil,
           "ladders despawn cleanly on trosecko once Henry is off the ladder")
     local _ = proto
+end)
+
+case("Audit mechanics: Matilda's pie buff clamps nourishment, StripNpcWeapons clears presets, Emmeram's 30-day meat deal enforces daily limit and voids on onward, and PayReward handles multi-item rewards", function(E, M, check)
+    E.arrive()
+    local me = M.Player()
+
+    -- 1. WatchPieBuff clamps hunger into [95, 100] while buff is active.
+    me.soul.states.hunger = 42
+    M.WatchPieBuff()
+    check(me.soul.states.hunger == 42, "hunger untouched without Matilda's pie buff")
+    local binst = me.soul:AddBuff(M.matildaPieBuff)
+    M.WatchPieBuff()
+    check(me.soul.states.hunger >= 95 and me.soul.states.hunger <= 100,
+          "hunger clamped into [95, 100] while pie buff is active")
+    me.soul.states.hunger = 112
+    M.WatchPieBuff()
+    check(me.soul.states.hunger <= 100, "overeating clamped at <= 100 while pie buff is active")
+    me.soul:RemoveBuff(binst)
+
+    -- 2. StripNpcWeapons equips _empty preset and deletes common daggers.
+    local ernest = E.soul("kkut_additive_man_138")
+    ernest.inventory:CreateItem("3a640e5d-d8bd-4e8b-b61d-8cd5180e79e7", 100, 1)
+    check(M.StripNpcWeapons(ernest) == true, "StripNpcWeapons succeeds on NPC")
+    check(ernest.preset == M.emptyWeaponPreset, "NPC equipped with _empty weapon preset")
+    check(ernest.inventory:GetCountOfClass("3a640e5d-d8bd-4e8b-b61d-8cd5180e79e7") == 0,
+          "common dagger removed from NPC inventory")
+
+    -- 3. Multi-class / multi-count PayReward.
+    local c1 = "0712d873-29bd-4fdd-8966-79aefb82c829"
+    local c2 = "18694c4b-2c87-4e11-8790-5ffdc4df322e"
+    M.PayReward({ rewardClass = c1 .. " " .. c2, rewardCount = 2, reward = 0 })
+    check(M.Count(me, c1) == 2 and M.Count(me, c2) == 2,
+          "PayReward grants rewardCount of each space-separated rewardClass GUID")
+
+    -- 4. Emmeram's 30-day daily meat deal (5b3ad4bccce6).
+    if M.quests["5b3ad4bccce6"] ~= nil then
+        local butcher = E.soul(M.quests["5b3ad4bccce6"].target)
+        E.worldBase = 100000
+        M.QuestCommand("5b3ad4bccce6", "accept")
+        M.QuestHolderGave("5b3ad4bccce6", "persuade")
+        M.QuestGift("5b3ad4bccce6", "took")
+        check(M.state.meatDeal ~= nil and M.state.meatDeal.soul == M.quests["5b3ad4bccce6"].target,
+              "persuade + gift took arms 30-day meat deal on Emmeram")
+        local out1 = {}
+        M.AddConversationAction(butcher, me, false, out1)
+        local claimAct = nil
+        for _, a in ipairs(out1) do
+            if a.fields and a.fields.hint == "@ui_mn_claim_butcher_meat" then claimAct = a end
+        end
+        check(claimAct ~= nil, "daily meat action offered on day 0")
+        if claimAct ~= nil and claimAct.fields and claimAct.fields.func ~= nil then claimAct.fields.func() end
+        local outSameDay = {}
+        M.AddConversationAction(butcher, me, false, outSameDay)
+        local againSameDay = false
+        for _, a in ipairs(outSameDay) do
+            if a.fields and a.fields.hint == "@ui_mn_claim_butcher_meat" then againSameDay = true end
+        end
+        check(not againSameDay, "daily meat action hidden after claiming on same day")
+        -- Advance 1 full day: offered again!
+        E.worldBase = 100000 + 86400 + 60
+        local outNextDay = {}
+        M.AddConversationAction(butcher, me, false, outNextDay)
+        local nextDayOffered = false
+        for _, a in ipairs(outNextDay) do
+            if a.fields and a.fields.hint == "@ui_mn_claim_butcher_meat" then nextDayOffered = true end
+        end
+        check(nextDayOffered, "daily meat action offered again on day 1")
+        -- Advance past 30 days: expired!
+        E.worldBase = 100000 + 31 * 86400
+        local outExpired = {}
+        M.AddConversationAction(butcher, me, false, outExpired)
+        local expiredOffered = false
+        for _, a in ipairs(outExpired) do
+            if a.fields and a.fields.hint == "@ui_mn_claim_butcher_meat" then expiredOffered = true end
+        end
+        check(not expiredOffered, "daily meat action expires after 30 days")
+        -- Betraying Emmeram via onward voids the deal immediately.
+        E.worldBase = 100000 + 2 * 86400
+        M.QuestCommand("5b3ad4bccce6", "onward")
+        check(M.state.meatDeal == nil, "betraying Emmeram via onward voids the meat deal")
+    end
+
+    -- 5. Unresolved non-lie fallback & guard_theft costKept.
+    for qid, q in pairs(M.quests) do
+        if q.kind == "retrieve" then
+            M.QuestCommand(qid, "accept")
+            check(E.gvar(q.giverUnresolvedVar) == 0, "giverUnresolvedVar is 0 before failing checks")
+            M.QuestStage(qid, "refused persuade")
+            check(E.gvar(q.giverUnresolvedVar) == 1, "giverUnresolvedVar flips to 1 after failing a holder check")
+            M.QuestCommand(qid, "unresolved", true)
+            check(M.state.quests[qid].done == true and M.state.quests[qid].how == "unresolved",
+                  "unresolved marks quest done with how='unresolved'")
+            break
+        end
+    end
 end)
 
 return { cases = cases, order = order }

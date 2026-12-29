@@ -13,161 +13,195 @@
   "report_md": "sympathetic-magic/5f8274531a7f-a-sour-stomach.md",
   "scorecard": {
     "quest_id": "5f8274531a7f",
-    "overall_score": 39.7,
-    "raw_score": 64.2,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 10.5,
-    "voice_period_subscore": 21.0,
-    "engagement_subscore": 11.2,
+    "overall_score": 66.3,
+    "raw_score": 84.3,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 18.3,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 18.0,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 2,
+      "narrative_sense": 4,
       "epistemic_hygiene": 2,
-      "voice_fluency": 4,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 3
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "The quest promises a second phase (fetching the charm) in dialogue but mechanically terminates, leaving the player confused. The phantom confrontation with Roger also breaks narrative causality.",
-      "epistemic_hygiene": "Major violation: Henry learns Stinky William's name via a journal entry (`log_told`) describing a confrontation with Roger that never happens in gameplay.",
-      "voice_fluency": "Henry's voice is generally good, and the giver-dead log is excellent. Some generic openers and a slightly robotic abandon log hold it back.",
-      "period_bible_fit": "The premise of sympathetic magic and curses is highly authentic to the period. However, a common woodcutter offering to write a note is a noticeable literacy anachronism.",
-      "fun_and_engagement": "The setup is engaging and the ambush twist is classic KCD, but the abrupt, broken ending ruins the payoff of actually meeting the magician."
+      "narrative_sense": "Plot works well, but there is a mechanical mismatch (disarming the giver instead of ambushers) and a minor journal mismatch regarding written vs spoken directions.",
+      "epistemic_hygiene": "Severe pre-quest bio leaks spoil the twist entirely, and Ernest magically knows the beggar's exact price and garment requirement prior to the follow-up quest.",
+      "voice_fluency": "Excellent, dry KCD2 voice. Roger's panic and Ernest's disgust at magic coming 'from the dirt' fit their classes and states perfectly.",
+      "period_bible_fit": "Superstition is played perfectly straight but handled mundanely; excellent landmark directions and period details.",
+      "fun_and_engagement": "Great midnight graveyard ambush hook followed up by a fun confrontation with the cowardly mastermind. Stakes are clear and specific."
     },
-    "executive_summary": "The quest successfully adapts the historical premise of sympathetic magic and features excellent gallows humor in its giver-dead log. However, it suffers from two critical structural blockers. First, the `ambush` schema skips the confrontation with Roger, forcing a major plot reveal (Stinky William's name) into a phantom journal log. Second, the final hand-in dialogue promises a second phase (delivering a hood and silver to the magician) that the quest engine immediately aborts, leaving the player with contradictory instructions and missing items.",
-    "player_experience": "The player will enjoy the initial hook of a townsman suffering from a 'cursed' sour stomach. They go to the tavern, get directed to a graveyard, and survive an ambush. But upon returning, they'll be confused when the journal claims they interrogated Roger without any dialogue occurring. Finally, when reporting back to Ernest, they are told to take his hood and silver to the slum, only for the quest to instantly complete with no items given, leaving them feeling shortchanged and confused.",
+    "executive_summary": "A solid, highly engaging adaptation of the historical paper-charm trials with a well-executed ambush twist. The dialogue is wry, grounded, and fits the KCD2 voice perfectly. However, the quest suffers from severe epistemic hygiene issues in the NPC bios (where the target leaks the entire ambush twist before the quest even starts) and a mechanical configuration error that incorrectly disarms the quest giver instead of the ambushers.",
+    "player_experience": "The player meets a terrified townsman rubbing his sour stomach, is sent to a tavern, and walks into a classic midnight graveyard trap. Surviving the ambush and confronting the cowardly hired hand is highly satisfying, and the transition into a chained follow-up quest is handled seamlessly.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Phantom journal confrontation and false promise of Phase 2 at hand-in."
+        "status": "MINOR_ISSUES",
+        "note": "Journal says 'wrote out directions', and Ernest mysteriously knows the exact price to give Henry directly after learning the name."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Phantom journal confrontation and false promise of Phase 2 at hand-in."
+        "status": "MINOR_ISSUES",
+        "note": "Same issues as canonical_full."
       },
       {
         "path_id": "giver_lied",
         "status": "PASS",
-        "note": "Bypasses the broken ambush and hand-in logic entirely."
+        "note": "Clean execution. The desperate payment for a dead end is plausible."
       },
       {
         "path_id": "giver_quiet",
-        "status": "BROKEN",
-        "note": "Still relies on the phantom journal confrontation to learn the magician's name."
+        "status": "PASS",
+        "note": "Excellent mercenary refusal path."
       },
       {
         "path_id": "target_dead_confess",
-        "status": "MINOR_ISSUES",
-        "note": "Generic opener, but otherwise resolves cleanly."
+        "status": "PASS",
+        "note": "Standard contingency handling."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Generic opener and slightly robotic log."
+        "status": "PASS",
+        "note": "Clean abandonment path."
       }
     ],
     "auto_fixable_issues": [
       {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5f8274531a7f",
+        "field": "npc_knowledge[kkut_man_253:the_true_way].after_quest",
+        "line_ref": "npc_knowledge[kkut_man_253:the_true_way]",
+        "current_text": "",
+        "problem": "Roger's knowledge topic explicitly describes Henry returning unhurt from the ambush and Roger blurting out the beggar's name, but it is UNGATED, meaning the player can hear the entire quest resolution before even starting it.",
+        "proposed_fix": "5f8274531a7f",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5f8274531a7f",
+        "field": "npc_person[kkut_man_253].card",
+        "line_ref": "npc_person[kkut_man_253].card",
+        "current_text": "",
+        "problem": "Roger's freeform persona card describes him in a post-ambush state of terror ('thought sending a stranger... but the man came back walking') as his default persona, which breaks immersion when Henry first approaches him.",
+        "proposed_fix": "You shift your weight constantly and avoid looking strangers in the eye, dropping tavern oaths into every sentence. You are desperate for coin to replace the pennies you stole from Master Andrew's tally. If a stranger asks about a magician, you see an opportunity and smoothly direct them to St James's graveyard at midnight, secretly hoping Jacob and his footpads will rob them so you get a cut.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
         "issue_id": "L03",
         "source": "llm_judge",
         "severity": "major",
-        "category": "bible_period",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5f8274531a7f",
-        "field": "npc_quest_lines.direct_reply",
-        "line_ref": "P1.10",
+        "field": "3fd6ec9c8213:npc_quest_text.offer",
+        "line_ref": "[P1.21] / [P2.19]",
         "current_text": "",
-        "problem": "Roger, a common woodcutter, tells Henry 'I'll write the meeting place down for you.' In 1403 Bohemia, laboring commoners were entirely illiterate and could not write notes. He should hand over a pre-existing map or give verbal directions.",
-        "proposed_fix": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Here, take this crude map my mate drew up. It'll show you where to wait.",
-        "human_options": []
+        "problem": "Ernest magically knows that Stinky William charges exactly twenty groschen and a worn garment immediately after hearing his name for the first time, despite being too afraid to investigate him prior.",
+        "proposed_fix": "Stinky William, a beggar in the slum? I've heard of his sort, they always demand silver and a worn garment. I can't be seen there. Take my hood and twenty groschen, bring the charm, and I'll name the safe roads.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5f8274531a7f",
+        "field": "npc_knowledge[kkut_additive_man_40:finding_a_wizard].after_quest",
+        "line_ref": "npc_knowledge[kkut_additive_man_40:finding_a_wizard]",
+        "current_text": "",
+        "problem": "Ernest's knowledge topic explicitly states he 'sent someone to follow his lead' (referring to Henry), but it is UNGATED, meaning he will say this to Henry before the quest is even offered.",
+        "proposed_fix": "5f8274531a7f",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5f8274531a7f",
-        "field": "npc_quest_lines.log_abandoned",
-        "line_ref": "P6.12",
+        "field": "npc_knowledge[kkut_additive_man_40:the_charm].after_quest",
+        "line_ref": "npc_knowledge[kkut_additive_man_40:the_charm]",
         "current_text": "",
-        "problem": "The abandoned log is slightly robotic and lacks Henry's typical wry voice.",
-        "proposed_fix": "I told Ernest Weaver I wouldn't be looking for any magicians. He'll have to cure his sour stomach on his own.",
-        "human_options": []
+        "problem": "Ernest talks about having the parchment charm and paying his best cloth hood for it, gated by completing THIS quest `5f8274531a7f (any)`. But the charm is retrieved in the FOLLOW-UP quest `3fd6ec9c8213`. If Henry abandons this first quest, Ernest will still claim to possess the charm.",
+        "proposed_fix": "3fd6ec9c8213",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5f8274531a7f",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_quest_lines.log_directed",
+        "line_ref": "[P1.12] / [P2.10]",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, so Ernest stares silently before the dialogue prompt appears.",
-        "proposed_fix": "Christ, not another twinge... You there! You look like a man who isn't afraid of a few shadows. I need a quiet word.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5f8274531a7f",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting to Ernest's obvious stomach pain and suspicious behavior.",
-        "proposed_fix": "You look like you've eaten something sour. What's the matter?",
-        "human_options": []
+        "problem": "The journal states Roger 'wrote out directions', but in the dialogue he simply speaks them aloud. This is a narrative mismatch.",
+        "proposed_fix": "I found Roger at the tavern and he gave me directions to the magician. He says the man only meets at midnight by St James's graveyard.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "reward_world",
+        "severity": "major",
+        "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "5f8274531a7f",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.15 to P1.18",
+        "field": "npc_quest_lines.custom_mechanics",
+        "line_ref": "custom_mechanics",
         "current_text": "",
-        "problem": "Ernest's final hand-in dialogue orders Henry to take his hood and silver and fetch the charm from Stinky William, promising a second phase. However, `reward_class` is empty (no items given), and the quest instantly terminates at `log_completed`. This leaves the player with contradictory instructions and missing quest items.",
+        "problem": "The custom mechanics include `strip_weapons_giver='1'`, which incorrectly removes weapons from Ernest (the quest giver) instead of the ambushers at the graveyard as intended by the source story ('three men will try to beat you up, unarmed').",
         "proposed_fix": "",
         "human_options": [
-          "Rewrite the hand-in dialogue so Ernest simply pays Henry for the name and says he'll have to find someone else to deliver his garment to the slum.",
-          "Change the quest structure to a multi-step `kind=chain` to mechanically support the second phase of visiting Stinky William, and populate `reward_class` with the hood and groschen."
-        ]
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "5f8274531a7f",
-        "field": "npc_quest_lines.log_told",
-        "line_ref": "P1.10 to P1.11",
-        "current_text": "",
-        "problem": "`log_told` claims Henry returned to the tavern and confronted Roger ('a terrified Roger confessed he set me up...'), learning Stinky William's name. But this conversation NEVER happens in the extracted dialogue paths. The entire plot reveal occurs in a phantom journal pop-up because the `ambush` schema jumps straight from the trap back to the giver.",
-        "proposed_fix": "",
-        "human_options": [
-          "Have Roger reveal Stinky William's name in his initial `direct_reply` ('It's Stinky William, but meet his apprentice at the graveyard first...'), so Henry already has the name when he survives the ambush.",
-          "If the engine allows, add a `confront` and `confront_reply` node for Henry to actually interrogate Roger after returning from the ambush."
-        ]
+          "Change to `strip_weapons_ambushers='1'` or equivalent to ensure the graveyard attackers fight unarmed.",
+          "Remove the weapon stripping entirely and let the ambushers fight armed, adjusting the combat difficulty."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "PARTIAL_DRIFT",
-    "source_sympathy_note": "The quest captures the setup and the ambush twist well, but completely drops the second half of the source story (meeting the magician and getting the nonsense charm), creating a jarring cutoff that the dialogue tries and fails to bridge.",
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "Effectively compresses the source story by turning the ambush into the climax of this first quest, and having the giver organically supply the silver and garment required for the chained follow-up quest in the final node.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The premise of a townsman seeking a charm against a curse and paying silver/garments for it perfectly matches the cited Prague Consistory records and Hradec manuscript."
+    "historical_grounding_note": "Perfectly captures the reality of 14th-century Bohemian townsfolk secretly buying 'breves' (paper charms with holy wards) from marginal figures, mirroring the Prague Consistory prosecutions and Hradec satires.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Roger's bio card describes him in a post-ambush state of terror before the quest even begins, and his freeform knowledge topics completely spoil the quest's twist and resolution.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Ernest Weaver",
+        "soul_name": "kkut_additive_man_40",
+        "status": "UPDATE_BIO",
+        "note": "Ernest's 'finding_a_wizard' topic is ungated, and his 'the_charm' topic premature assumes he has the item from the follow-up quest."
+      },
+      {
+        "role": "Roger",
+        "soul_name": "kkut_man_253",
+        "status": "UPDATE_BIO",
+        "note": "Roger's persona card assumes the ambush has already occurred, and his 'the_true_way' knowledge topic completely spoils the ambush twist before the quest starts."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "sympathetic-magic",
@@ -222,17 +256,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -243,7 +288,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Who do you think cursed you?",
@@ -254,7 +299,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Another cloth merchant, surely. They want my stall at the market and aren't afraid to use the devil's work to get it.",
@@ -265,7 +310,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -276,7 +321,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -287,7 +332,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -298,7 +343,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -309,7 +354,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "A townsman sent me. He says you know a magician who can lift a curse.",
@@ -320,10 +365,10 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
-          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Hang on, I'll write the meeting place down for you.",
+          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Go to St James's graveyard at midnight. Wait by the old charnel house, and the magician will find you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5f8274531a7f_holder_direct_reply",
           "provenance": "npc_quest_lines.direct_reply",
@@ -331,7 +376,62 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Roger at the tavern and he wrote out directions to the magician. He says the man only meets at midnight by St James's graveyard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_directed",
+          "provenance": "npc_quest_lines.log_directed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Go to the graveyard by St James's, at midnight and defeat the ambushers (kkut_additive_man_146 kkut_additive_man_147 kkut_additive_man_148).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Roger's directions were a trap, as there was no magician at the graveyard, only three men waiting to rob me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_ambushed",
+          "provenance": "npc_quest_lines.log_ambushed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "ui_prompt": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth",
+          "provenance": "npc_quest_lines.truth",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Roger",
+          "text": "Bloody hell! Look, I'm sorry, I owe my master coin! The real man is Stinky William, a beggar in the Leflirska slum!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth_reply",
+          "provenance": "npc_quest_lines.truth_reply",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "When I returned to the tavern, a terrified Roger confessed he set me up for silver. He swore the real magician is a beggar named Stinky William at the Leflirska slum.",
@@ -342,7 +442,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.18]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -353,7 +453,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Roger says it's a beggar named Stinky William at the Leflirska slum.",
@@ -364,7 +464,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.20]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Stinky William, a beggar in the slum? Christ almighty, I suppose magic comes from the dirt. Here is your coin, lad, and keep quiet about this.",
@@ -375,46 +475,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.21]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "3fd6ec9c8213:npc_quest_text.offer",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.22]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "3fd6ec9c8213:npc_quest_lines.accept",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.23]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "3fd6ec9c8213:npc_quest_lines.agreed",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.24]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ernest to look for Stinky William at the slum. He paid me for the name, though he didn't like dealing with a beggar.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5f8274531a7f_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.25]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `3fd6ec9c8213` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -451,6 +562,10 @@
         [
           "holder",
           "direct"
+        ],
+        [
+          "holder",
+          "truth"
         ]
       ],
       "ending_how": "truth"
@@ -464,17 +579,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -485,7 +611,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -496,7 +622,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -507,7 +633,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -518,7 +644,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -529,7 +655,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "A townsman sent me. He says you know a magician who can lift a curse.",
@@ -540,10 +666,10 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Roger",
-          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Hang on, I'll write the meeting place down for you.",
+          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Go to St James's graveyard at midnight. Wait by the old charnel house, and the magician will find you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5f8274531a7f_holder_direct_reply",
           "provenance": "npc_quest_lines.direct_reply",
@@ -551,7 +677,62 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Roger at the tavern and he wrote out directions to the magician. He says the man only meets at midnight by St James's graveyard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_directed",
+          "provenance": "npc_quest_lines.log_directed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Go to the graveyard by St James's, at midnight and defeat the ambushers (kkut_additive_man_146 kkut_additive_man_147 kkut_additive_man_148).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Roger's directions were a trap, as there was no magician at the graveyard, only three men waiting to rob me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_ambushed",
+          "provenance": "npc_quest_lines.log_ambushed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "ui_prompt": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth",
+          "provenance": "npc_quest_lines.truth",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Roger",
+          "text": "Bloody hell! Look, I'm sorry, I owe my master coin! The real man is Stinky William, a beggar in the Leflirska slum!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth_reply",
+          "provenance": "npc_quest_lines.truth_reply",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "When I returned to the tavern, a terrified Roger confessed he set me up for silver. He swore the real magician is a beggar named Stinky William at the Leflirska slum.",
@@ -562,7 +743,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.16]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -573,7 +754,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Roger says it's a beggar named Stinky William at the Leflirska slum.",
@@ -584,7 +765,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.18]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Stinky William, a beggar in the slum? Christ almighty, I suppose magic comes from the dirt. Here is your coin, lad, and keep quiet about this.",
@@ -595,46 +776,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.19]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "3fd6ec9c8213:npc_quest_text.offer",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "3fd6ec9c8213:npc_quest_lines.accept",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.21]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "3fd6ec9c8213:npc_quest_lines.agreed",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ernest to look for Stinky William at the slum. He paid me for the name, though he didn't like dealing with a beggar.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5f8274531a7f_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.23]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `3fd6ec9c8213` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -667,6 +859,10 @@
         [
           "holder",
           "direct"
+        ],
+        [
+          "holder",
+          "truth"
         ]
       ],
       "ending_how": "truth"
@@ -680,17 +876,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -701,7 +908,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Who do you think cursed you?",
@@ -712,7 +919,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Another cloth merchant, surely. They want my stall at the market and aren't afraid to use the devil's work to get it.",
@@ -723,7 +930,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -734,7 +941,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -745,7 +952,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -756,7 +963,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -767,7 +974,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -778,7 +985,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Roger said the magician fled Kuttenberg a week ago. He's gone.",
@@ -789,7 +996,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Left the city? Damn it all! What am I supposed to do now? Just suffer? Here, take your coin for the effort, though it does me no good.",
@@ -800,7 +1007,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ernest that Roger's magician had left Kuttenberg for good. He swallowed the lie and paid me for my efforts anyway.",
@@ -848,17 +1055,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -869,7 +1087,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Who do you think cursed you?",
@@ -880,7 +1098,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Another cloth merchant, surely. They want my stall at the market and aren't afraid to use the devil's work to get it.",
@@ -891,7 +1109,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -902,7 +1120,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -913,7 +1131,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -924,7 +1142,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -935,7 +1153,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "A townsman sent me. He says you know a magician who can lift a curse.",
@@ -946,10 +1164,10 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
-          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Hang on, I'll write the meeting place down for you.",
+          "text": "Ay, another poor cursed bastard! I know just the man he needs, but it's a secret, see? Go to St James's graveyard at midnight. Wait by the old charnel house, and the magician will find you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5f8274531a7f_holder_direct_reply",
           "provenance": "npc_quest_lines.direct_reply",
@@ -957,7 +1175,62 @@
           "sequence_name": "direct"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I found Roger at the tavern and he wrote out directions to the magician. He says the man only meets at midnight by St James's graveyard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_directed",
+          "provenance": "npc_quest_lines.log_directed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Go to the graveyard by St James's, at midnight and defeat the ambushers (kkut_additive_man_146 kkut_additive_man_147 kkut_additive_man_148).",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Roger's directions were a trap, as there was no magician at the graveyard, only three men waiting to rob me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_log_ambushed",
+          "provenance": "npc_quest_lines.log_ambushed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "ui_prompt": "Your three friends at the graveyard weren't very magical. Now give me the real name.",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth",
+          "provenance": "npc_quest_lines.truth",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Roger",
+          "text": "Bloody hell! Look, I'm sorry, I owe my master coin! The real man is Stinky William, a beggar in the Leflirska slum!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_holder_truth_reply",
+          "provenance": "npc_quest_lines.truth_reply",
+          "dialog_file": "q_5f8274531a7f_holder.xml",
+          "sequence_name": "truth"
+        },
+        {
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "When I returned to the tavern, a terrified Roger confessed he set me up for silver. He swore the real magician is a beggar named Stinky William at the Leflirska slum.",
@@ -968,7 +1241,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.18]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -979,7 +1252,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I found out who the magician is, but I'm keeping it to myself.",
@@ -990,7 +1263,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.20]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "You know the name and you won't say? What kind of cruel joke is this? Go to hell, you'll get no silver from me!",
@@ -1001,7 +1274,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found out the magician's name, but I decided not to tell Ernest. He gave me nothing and was left clutching his stomach.",
@@ -1040,6 +1313,10 @@
         [
           "holder",
           "direct"
+        ],
+        [
+          "holder",
+          "truth"
         ]
       ],
       "ending_how": "quiet"
@@ -1055,17 +1332,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -1076,7 +1364,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1087,7 +1375,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -1098,7 +1386,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -1109,7 +1397,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -1120,7 +1408,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Roger dies before errand completes.",
@@ -1131,7 +1419,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Roger is dead, so I will have to break the bad news to Ernest.",
@@ -1142,7 +1430,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -1153,7 +1441,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you. Roger is dead.",
@@ -1164,7 +1452,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Dead? The hired hand is dead? God in Heaven, the curse is spreading! Now I'll never find the magician.",
@@ -1175,7 +1463,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Roger died before he could tell me who the magician was. I told Ernest his only lead was gone, which meant I got no coin.",
@@ -1219,17 +1507,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Ugh, my stomach... Every day it burns worse! Are you looking for work, lad?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5f8274531a7f_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5f8274531a7f_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in pain. Can I help?",
+          "ui_prompt": "You look like you're in pain. Can I help?",
           "string_name": "moonshine_names_q_5f8274531a7f_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5f8274531a7f_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "My purse vanished, my roof leaks, and my stomach burns! A rival cursed me. Roger at the Hole in the Wall knows a magician. I can't risk my station there, but get the name and I'll pay you.",
@@ -1240,7 +1539,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Who do you think cursed you?",
@@ -1251,7 +1550,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Another cloth merchant, surely. They want my stall at the market and aren't afraid to use the devil's work to get it.",
@@ -1262,7 +1561,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1273,7 +1572,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be. The Hole in the Wall is down in Dira, just a short walk south-east from this market. Find him there, but keep my name quiet!",
@@ -1284,7 +1583,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Roger at the Hole in the Wall.",
@@ -1295,7 +1594,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver believes a rival cursed his stomach. Too proud for the Hole in the Wall, he sent me to ask a hired hand named Roger who supposedly knows a magician.",
@@ -1306,7 +1605,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "Sakra, tell me you have spoken to Roger at the tavern. I can't suffer this foul curse on my stomach for another day.",
@@ -1317,7 +1616,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1328,7 +1627,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "So be it. I'll manage on my own.",
@@ -1339,7 +1638,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ernest Weaver I would not be doing it after all.",

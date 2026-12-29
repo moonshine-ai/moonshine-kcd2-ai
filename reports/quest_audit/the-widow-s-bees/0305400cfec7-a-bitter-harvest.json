@@ -1,7 +1,7 @@
 {
   "quest_id": "0305400cfec7",
   "name": "A Bitter Harvest",
-  "kind": "ask",
+  "kind": "beat",
   "story_id": "the-widow-s-bees",
   "story_title": "A Watchful Eye",
   "is_enabled": false,
@@ -13,229 +13,200 @@
   "report_md": "the-widow-s-bees/0305400cfec7-a-bitter-harvest.md",
   "scorecard": {
     "quest_id": "0305400cfec7",
-    "overall_score": 31.9,
-    "raw_score": 57.9,
-    "mechanical_subscore": 20.8,
+    "overall_score": 56.2,
+    "raw_score": 65.7,
+    "mechanical_subscore": 23.0,
     "sense_epistemic_subscore": 10.5,
-    "voice_period_subscore": 15.5,
+    "voice_period_subscore": 21.0,
     "engagement_subscore": 11.2,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
+    "status_badge": "NEEDS_HUMAN_DECISION",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 2,
       "epistemic_hygiene": 2,
-      "voice_fluency": 3,
-      "period_bible_fit": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
       "fun_and_engagement": 3
     },
     "axis_rationales": {
-      "narrative_sense": "The causal chain breaks down completely when a petty theft investigation escalates into a casual murder confession that both Henry and the Bailiff treat as a minor administrative nuisance.",
-      "epistemic_hygiene": "A failed `threaten_no` skill check incorrectly routes directly into the success state `log_told`, granting the player unearned knowledge of the theft's motive.",
-      "voice_fluency": "Joseph lacks his defining formal vocabulary in the offer, and William misses his saintly oaths. Henry's dialogue openers are also generic placeholders.",
-      "period_bible_fit": "The setup respects period estate law, but the resolution violates the 'grounded and domestic' rule by treating a confessed homicide like a stolen horseshoe.",
-      "fun_and_engagement": "The premise of playing proxy investigator for a Bailiff afraid of losing a worker is solid, but the absurd murder confession ruins the payoff."
+      "narrative_sense": "William volunteering a full confession to murder when pressed solely about honey—especially when merely bribed with 10 groschen—makes zero character sense and ruins the plot's inherent tension.",
+      "epistemic_hygiene": "The 'quiet' path suffers a severe cross-branch journal bleed, claiming Henry spilled the truth when he actually withheld it. Beyond that, the secrets are properly gated.",
+      "voice_fluency": "Character voices are generally strong. William's swearing and Joseph's administrative arrogance fit KCD2 well, though Henry's casual 'Joseph' opener to a bailiff needs polishing.",
+      "period_bible_fit": "Escheat law and estate honey administration are wonderfully grounded in real 1403 practices. A minor routine clash in the bio slightly hurts technical integration limits.",
+      "fun_and_engagement": "The premise is solid and the law-vs-conscience angle is present, but the mystery is undercut by the target instantly unloading all his secrets upon a single, low-stakes interaction."
     },
-    "executive_summary": "The quest successfully executes the 'ask' mechanic but suffers from a catastrophic narrative escalation. In the source story, William was cleared of Maurice's murder by an inquest, and the stakes revolve purely around him stealing honey to recoup a petty debt while Bozhena unjustly suspects him. Here, William casually confesses to the actual murder over a 10-groschen bribe or a basic speech check, and the Bailiff reacts to this capital crime by handing Henry pocket change and saying he'll 'think on how to handle this.' This completely shatters the grounded KCD2 tone and historical plausibility. Additionally, the Skald graph contains a major epistemic bug where failing the threaten check (`threaten_no`) incorrectly routes directly into the success journal (`log_told`).",
-    "player_experience": "Players will experience severe tonal whiplash. Henry talks to a peasant who cheerfully admits to a brutal murder just because Henry asked nicely, and then the local magistrate (the Bailiff) essentially ignores the homicide to focus on the stolen honey. It feels like a placeholder script rather than a living world. Furthermore, players who fail the threaten check will magically receive the confession in their journal anyway due to a graph logic error, breaking immersion entirely.",
+    "executive_summary": "The quest structurally adapts the historical escheat records smoothly and provides decent path variety, but falters severely in narrative execution when the target volunteers a full murder confession simply because he is asked about stolen honey. Additionally, a major epistemic bleed occurs in the 'quiet' resolution where the generic journal log falsely claims Henry revealed the truth despite the dialogue showing he expressly refused to do so.",
+    "player_experience": "Players will enjoy the authentic portrayal of a stressed estate manager enforcing escheat laws against the backdrop of the coming levy. However, the central mystery breaks immersion when the culprit blithely confesses to manslaughter for a 10-groschen bribe about a separate theft. While the choices work mechanically, the narrative flow of the confrontation feels unearned and rushed.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "William casually confesses to murder; Bailiff treats it as a minor annoyance."
+        "status": "MINOR_ISSUES",
+        "note": "William immediately blurts out a murder confession without Henry bringing up the death."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Murder confession absurdity remains."
+        "status": "MINOR_ISSUES",
+        "note": "Shares the same implausible confession issue as the full path."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Failed threaten check (threaten_no) incorrectly grants the success journal (log_told)."
+        "status": "MINOR_ISSUES",
+        "note": "Shares the same implausible confession issue upon being threatened."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Murder confession absurdity remains."
+        "status": "MINOR_ISSUES",
+        "note": "Shares the same implausible confession issue."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Confesses to murder for a 10-groschen bribe."
+        "status": "MINOR_ISSUES",
+        "note": "Narratively jarring that William sells a murder confession for 10 groschen."
+      },
+      {
+        "path_id": "beat_fought",
+        "status": "MINOR_ISSUES",
+        "note": "Beating him extracts the confession, which is slightly more plausible but still rushed."
       },
       {
         "path_id": "giver_lied",
         "status": "PASS",
-        "note": "Lie path is logically sound."
+        "note": "Logic holds up nicely; Joseph accepts a mundane lie and pays for it."
       },
       {
         "path_id": "giver_quiet",
-        "status": "PASS",
-        "note": "Quiet path resolves appropriately."
+        "status": "BROKEN",
+        "note": "Epistemic bleed: the journal claims Henry told Joseph about the murder, completely contradicting the dialogue where Henry refused to tell."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Dead target fallback works cleanly."
+        "note": "Cleanly resolves the quest if William dies independently."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Abandon path works."
+        "note": "Functions correctly."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L04",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
+        "severity": "major",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.persuade_yes",
-        "line_ref": "P1.12",
+        "field": "npc_quest_lines.log_completed_quiet",
+        "line_ref": "P8.15 - P8.17",
         "current_text": "",
-        "problem": "William casually confesses to murder for a simple speech check, violating the source story (where he was cleared) and escalating the stakes absurdly.",
-        "proposed_fix": "By all the saints, keep your voice down! Yes, I take it. Maurice owed me two groschen before he got himself stabbed, and his mother won't pay. But I didn't kill him, whatever she says!",
-        "human_options": []
+        "problem": "The `quiet` path (where Henry refuses to reveal what William said) lacks a bespoke log and falls back to a generic completion that creates a severe epistemic bleed, falsely claiming Henry told Joseph the truth and was paid.",
+        "proposed_fix": "I refused to tell Joseph what William's secret was. The bailiff dismissed me in a fury, but I kept the lad's secret.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0305400cfec7",
+        "field": "npc_person[kpri_bailiff].long_bio",
+        "line_ref": "npc_person.long_bio",
+        "current_text": "",
+        "problem": "Joseph's bio claims he physically rides out to Maleshov at midday, but his KCD2 routine firmly locks him to Pritoky fortress. It also contains trailing garbled text from a previous quest.",
+        "proposed_fix": "Joseph of Rabstein wakes at first light in the draughty stone keep of Pritoky fortress. Before the sun clears the horizon, he is already seated at his oak writing desk, inspecting the ledgers by the light of a single tallow candle. His mornings are consumed by ink and parchment, verifying the tithes and rents owed by the souls under the fortress's direct administration. At midday, he receives field reports from Richard's farm at Malesov without leaving his desk. He taps his belt rhythmically with his forefinger as he counts the sheaves, a constant nervous habit. By dusk, he eats a sparse, hurried meal in the hall. He sleeps alone in a narrow chamber near the estate's iron-bound strongbox, keeping the heavy iron key on a thong around his neck. His deepest fear is the coming levy. With the King seized, Joseph knows a muster roll is imminent. He believes that if his estate ledgers show perfect order, the lord will deem him too valuable to send away.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "0305400cfec7",
+        "field": "npc_person[kmal_man_6].long_bio",
+        "line_ref": "npc_person.long_bio",
+        "current_text": "",
+        "problem": "William's bio contains truncated and garbled text mid-sentence ('He became fast friends with Maurice, the ... breeches and avoids looking').",
+        "proposed_fix": "William sleeps in the hayloft above Richard's stables at the farm known as Malesov cp. 3. He wakes before the cock crows, sliding down the wooden ladder to begin the morning chores. His hands are calloused from gripping pitchforks and hauling water buckets from the well. By midday, he is usually out in the fields or repairing the split-rail fences, taking his bread and cheese away from the main house. At dusk, he returns to groom the draught horses and lock the sheds. He goes out of his way to avoid the orchard and the beehives at the back of the property, at least when the sun is up. Three years ago, William arrived at Malesov looking for a wage. He desperately wants a small tenancy of his own to keep his name off the muster rolls. He became fast friends with Maurice, but the friendship ended in a fatal brawl over an unpaid debt. Now, he rubs his palms on his breeches and avoids looking anyone in the eye for more than a heartbeat. He swears by the saints constantly, using piety as a shield, unable to admit he murdered his friend.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L05",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
+        "severity": "polish",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.threaten_yes",
-        "line_ref": "P4.12",
+        "field": "npc_person[kpri_bailiff].card",
+        "line_ref": "npc_person.card",
         "current_text": "",
-        "problem": "William confesses to murder under threat, completely derailing the small-stakes nature of the trouble.",
-        "proposed_fix": "Holy Mother of God, alright! I take the honey! Maurice owed me for a wager before that stranger knifed him. The bailiff cleared me of the killing, so I'm just taking what's mine!",
-        "human_options": []
+        "problem": "Joseph's acting card directs him to ask a stranger to 'check on the woman three times to catch the thief' (the plot of the previous quest) rather than focusing on pressing William.",
+        "proposed_fix": "You speak formally and use long words to keep the peasantry at a distance. Your mind is fixed on catching whoever is stealing the taxable honey from Bozhena's hives at Malesov. You know William the houseman is the culprit, but you are terrified of accusing your strongest worker and driving him away before the levy. You want a stranger to press him for the truth instead. When impatient, you tap a steady rhythm on your belt.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.pay_yes",
-        "line_ref": "P5.12",
-        "current_text": "",
-        "problem": "William confesses to murder for a 10-groschen bribe, which is highly implausible.",
-        "proposed_fix": "By St. Peter... fine. Maurice owed me silver. Everyone knows the inquest cleared me of his murder, so I'm just taking the honey to get my coin back.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.report",
-        "line_ref": "P1.15",
-        "current_text": "",
-        "problem": "Henry reports a murder confession to the Bailiff as if it's a minor detail.",
-        "proposed_fix": "He's taking the honey to cover a debt Maurice owed him. He's terrified you'll think he killed the boy over it, though.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L08",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P1.16",
-        "current_text": "",
-        "problem": "The Bailiff reacts to a murder confession with a mild shrug and a 10-groschen tip. He should react to the theft instead.",
-        "proposed_fix": "A debt? Damn it. My inquest already proved a vagrant killed the boy, but I cannot have William taking the estate's honey as payment. I shall have to discipline him. Here is your coin.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L09",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.log_told",
-        "line_ref": "P1.13",
-        "current_text": "",
-        "problem": "The log claims William admitted his knife killed the boy, perpetuating the murder confession error.",
-        "proposed_fix": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, though he swears by all the saints he had nothing to do with the boy's murder.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu).",
-        "proposed_fix": "You there! Come here, I have a matter requiring discretion.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "0305400cfec7",
         "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's demeanour or hook (tapping his belt).",
-        "proposed_fix": "You were tapping your belt. Is something troubling you, Bailiff?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "M03",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — `ask` quest has no custom Henry `accept` line.",
-        "proposed_fix": "I'll go to Malesov and see what he has to say.",
-        "human_options": []
+        "line_ref": "P1.02",
+        "current_text": "",
+        "problem": "Henry greets the lord's bailiff simply as 'Joseph', which is overly familiar for a commoner. He should use an honorific.",
+        "proposed_fix": "Master Joseph. You're drumming on your belt again. What's the matter?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L10",
+        "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "0305400cfec7",
-        "field": "npc_quest_lines.threaten_no",
-        "line_ref": "P3.14",
+        "field": "npc_quest_lines.pay_yes",
+        "line_ref": "P1.13, P4.13, P5.13",
         "current_text": "",
-        "problem": "The graph incorrectly routes the failure node `threaten_no` directly into the success state `log_told`, allowing the player to report the truth without succeeding the skill check.",
+        "problem": "William blurts out a full confession to murdering Maurice when Henry only asks about stolen honey, even when merely bribed with 10 groschen (`pay_yes`). This is narratively absurd and contradicts his bio trait of clinging to his innocence.",
         "proposed_fix": "",
         "human_options": [
-          "Fix the Skald graph so `threaten_no` routes to a failure state or initiates a brawl without granting the secret.",
-          "Rename the node and rewrite it to be a reluctant concession if it is intended to grant the secret upon success."
-        ]
+          "Rewrite all success branches (`pay_yes`, `persuade_yes`, etc.) to have William only confess to stealing the honey for a debt, leaving the murder unspoken.",
+          "Redesign the quest to require Henry to first discover a murder clue before he can push William into a confession."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "PARTIAL_DRIFT",
-    "source_sympathy_note": "The quest retains the core premise of William taking honey for a debt, but completely derails the tone and stakes by having William casually confess to Maurice's murder. In the source story, William was cleared by the inquest, and the tension is that Bozhena suspects him unjustly while he just wants his coin. Having him be a confessed murderer ruins the small-stakes nature of the trouble.",
-    "historical_grounding_verdict": "MINOR_SLIP",
-    "historical_grounding_note": "While the estate economics (escheat, taxable hives, ledgers, muster) are well-placed and faithful to the Nové Hrady accounts, a bailiff's reaction to a direct confession of homicide would not be a mild shrug and a 10-groschen tip. Murder was a capital crime requiring immediate arrest, not 'thinking on how to handle this'."
+    "source_sympathy_note": "The script drastically compresses the source story's tension. Instead of the widow identifying her son's friend as a thief and specifically tipping Henry off to her murder suspicions, Henry approaches the friend solely about honey, only for the friend to instantly confess to the murder. This ruins the deliberate dramatic reveal of the source material.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The references to the Nové Hrady accounts of 1390-91 regarding the 'three threescore' escheat payment and the taxability of the hives are seamlessly and accurately integrated into the bailiff's dialogue and worldview.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Both Joseph's and William's long bios contain garbled and truncated text bleeding over from design templates. Joseph's bio also claims he physically rides out to Maleshov daily, contradicting his KCD2 engine routine which strictly confines him to Pritoky fortress.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Joseph of Rabstein",
+        "status": "UPDATE_BIO",
+        "note": "Long bio and card contain trailing text from the previous quest; long bio claims he rides to Maleshov but his schedule restricts him to the fortress."
+      },
+      {
+        "role": "target",
+        "soul_name": "William",
+        "status": "UPDATE_BIO",
+        "note": "Long bio contains a truncated sentence about his friendship with Maurice and abruptly cuts off."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "the-widow-s-bees",
@@ -313,17 +284,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -334,7 +316,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -345,7 +327,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -356,18 +338,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -378,7 +360,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -389,7 +371,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -400,7 +382,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -411,7 +393,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -422,7 +404,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely.",
@@ -433,7 +415,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Alright, yes! Maurice owed me coin and wouldn't pay. It was my knife that killed him, and I take the honey because I'm owed!",
@@ -442,17 +424,6 @@
           "provenance": "npc_quest_lines.persuade_yes",
           "dialog_file": "q_0305400cfec7_holder.xml",
           "sequence_name": "persuade"
-        },
-        {
-          "line_id": "[P1.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
         },
         {
           "line_id": "[P1.14]",
@@ -469,8 +440,8 @@
           "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
-          "ui_prompt": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
+          "text": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
+          "ui_prompt": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_0305400cfec7_giver.xml",
@@ -491,10 +462,10 @@
           "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
+          "text": "I talked William into confessing about Maurice's debt and the fatal scuffle, and reported the truth to Bailiff Joseph for my silver.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
-          "provenance": "npc_quest_text.log_completed",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -544,17 +515,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -565,18 +547,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -587,7 +569,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -598,7 +580,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -609,7 +591,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -620,7 +602,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -631,7 +613,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely.",
@@ -642,7 +624,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Alright, yes! Maurice owed me coin and wouldn't pay. It was my knife that killed him, and I take the honey because I'm owed!",
@@ -651,17 +633,6 @@
           "provenance": "npc_quest_lines.persuade_yes",
           "dialog_file": "q_0305400cfec7_holder.xml",
           "sequence_name": "persuade"
-        },
-        {
-          "line_id": "[P2.11]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
         },
         {
           "line_id": "[P2.12]",
@@ -678,8 +649,8 @@
           "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
-          "ui_prompt": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
+          "text": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
+          "ui_prompt": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_0305400cfec7_giver.xml",
@@ -700,10 +671,10 @@
           "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
+          "text": "I talked William into confessing about Maurice's debt and the fatal scuffle, and reported the truth to Bailiff Joseph for my silver.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
-          "provenance": "npc_quest_text.log_completed",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_persuaded",
+          "provenance": "npc_quest_lines.log_completed_persuaded",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -751,17 +722,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -772,7 +754,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -783,7 +765,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -794,18 +776,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -816,7 +798,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -827,7 +809,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -838,7 +820,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -849,7 +831,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -860,7 +842,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely.",
@@ -871,7 +853,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Let him come. I haven't touched a single drop of her honey.",
@@ -882,7 +864,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
+          "ui_prompt": "Joseph sent me. He knows you're taking Bozhena's honey.",
+          "string_name": "moonshine_names_q_0305400cfec7_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_0305400cfec7_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_0305400cfec7_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the truth, or I'll beat it out of you right now.",
@@ -893,29 +897,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "Try it, you bastard. I've got a pitchfork right here.",
+          "text": "Christ, alright! Maurice owed me for a wager. We scuffled, I drew my knife, and he died. The honey is just to settle the debt!",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_0305400cfec7_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_0305400cfec7_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "Joseph of Rabstein",
           "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
@@ -926,18 +919,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
-          "ui_prompt": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
+          "text": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
+          "ui_prompt": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Sakra. Over a petty debt? And the killing was his doing... I must think on how to handle this. Here's a little something for your troubles.",
@@ -948,13 +941,13 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
+          "text": "A hard warning broke William's silence about Maurice's debt and death. Bailiff Joseph paid me my coin and went quiet.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
-          "provenance": "npc_quest_text.log_completed",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1010,17 +1003,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -1031,7 +1035,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -1042,7 +1046,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -1053,18 +1057,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -1075,7 +1079,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -1086,7 +1090,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -1097,7 +1101,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -1108,7 +1112,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -1119,7 +1123,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the truth, or I'll beat it out of you right now.",
@@ -1130,7 +1134,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Christ, alright! Maurice owed me for a wager. We scuffled, I drew my knife, and he died. The honey is just to settle the debt!",
@@ -1139,17 +1143,6 @@
           "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_0305400cfec7_holder.xml",
           "sequence_name": "threaten"
-        },
-        {
-          "line_id": "[P4.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
         },
         {
           "line_id": "[P4.14]",
@@ -1166,8 +1159,8 @@
           "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
-          "ui_prompt": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
+          "text": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
+          "ui_prompt": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_0305400cfec7_giver.xml",
@@ -1188,10 +1181,10 @@
           "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
+          "text": "A hard warning broke William's silence about Maurice's debt and death. Bailiff Joseph paid me my coin and went quiet.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
-          "provenance": "npc_quest_text.log_completed",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1243,17 +1236,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -1264,7 +1268,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -1275,7 +1279,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -1286,18 +1290,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -1308,7 +1312,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -1319,7 +1323,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -1330,7 +1334,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -1341,7 +1345,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -1352,7 +1356,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's a few groschen. Now tell me what's really going on.",
@@ -1363,7 +1367,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Fine, if you're paying. Maurice owed me. We fought, my knife slipped, and he died. I take the honey to get my coin back.",
@@ -1372,17 +1376,6 @@
           "provenance": "npc_quest_lines.pay_yes",
           "dialog_file": "q_0305400cfec7_holder.xml",
           "sequence_name": "pay"
-        },
-        {
-          "line_id": "[P5.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
         },
         {
           "line_id": "[P5.14]",
@@ -1399,8 +1392,8 @@
           "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
-          "ui_prompt": "He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night.",
+          "text": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
+          "ui_prompt": "He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_0305400cfec7_giver.xml",
@@ -1421,10 +1414,10 @@
           "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
+          "text": "I paid William ten groschen to loosen his tongue, then brought his confession back to Bailiff Joseph for a tidy profit.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
-          "provenance": "npc_quest_text.log_completed",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_paid",
+          "provenance": "npc_quest_lines.log_completed_paid",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1466,25 +1459,36 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "giver_lied",
-      "title": "Lie to Giver Without Doing Errand (`lie`)",
-      "category": "rogue_ending",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
       "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -1495,7 +1499,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -1506,7 +1510,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -1517,18 +1521,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -1539,7 +1543,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -1550,7 +1554,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -1561,7 +1565,29 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Defeat William in an unarmed brawl.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William came at me rather than answer, so I knocked him into the grass until he confessed to the debt and Maurice's death.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "Joseph of Rabstein",
           "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
@@ -1572,7 +1598,186 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I had to beat it out of him. He takes the honey for a debt Maurice owed him, and his knife killed the boy.",
+          "ui_prompt": "I had to beat it out of him. He takes the honey for a debt Maurice owed him, and his knife killed the boy.",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "You beat him? Sakra, I hope he can still swing a scythe! Over a petty debt, and the killing was his doing... Here is your silver, I must think on this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "After I knocked William down, he admitted taking the honey for a debt and killing Maurice in a scuffle. Joseph paid me and looked grim.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why are you so afraid of losing him?",
+          "ui_prompt": "Why are you so afraid of losing him?",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph of Rabstein",
+          "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Get the truth of the honey from William.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he's just stealing it because he's hungry and the rations are thin.",
@@ -1583,7 +1788,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Just a hungry peasant looking for sweets? I suppose that makes sense. Here is your coin.",
@@ -1594,7 +1799,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Joseph that William was just stealing the honey because he was hungry. The bailiff was satisfied with that and paid me.",
@@ -1641,18 +1846,29 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -1663,7 +1879,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -1674,7 +1890,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -1685,18 +1901,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -1707,7 +1923,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -1718,7 +1934,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -1729,7 +1945,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph sent me. He knows you're taking Bozhena's honey.",
@@ -1740,7 +1956,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else.",
@@ -1751,7 +1967,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely.",
@@ -1762,7 +1978,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Alright, yes! Maurice owed me coin and wouldn't pay. It was my knife that killed him, and I take the honey because I'm owed!",
@@ -1773,18 +1989,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P7.14]",
+          "line_id": "[P8.14]",
           "beat_kind": "npc_greet",
           "speaker": "Joseph of Rabstein",
           "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
@@ -1795,7 +2000,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P8.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I talked to him, but I'm not going to tell you what he said.",
@@ -1806,7 +2011,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P8.16]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "You expect me to believe you went all that way for nothing? Get out of my sight.",
@@ -1817,13 +2022,13 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P8.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I kept William's secret to myself, which left Joseph angry and me without a reward.",
+          "text": "I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_0305400cfec7_log_completed_quiet",
-          "provenance": "npc_quest_lines.log_completed_quiet",
+          "string_name": "moonshine_names_q_0305400cfec7_log_completed",
+          "provenance": "npc_quest_text.log_completed",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1874,18 +2079,29 @@
       ],
       "lines": [
         {
-          "line_id": "[P8.01]",
+          "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -1896,18 +2112,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -1918,7 +2134,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -1929,7 +2145,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -1940,7 +2156,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "William dies before errand completes.",
@@ -1951,7 +2167,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William is dead and I'm left without any answers about the stolen honey. Now I have to go back and tell Joseph.",
@@ -1962,7 +2178,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Joseph of Rabstein",
           "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
@@ -1973,7 +2189,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William is dead.",
@@ -1984,7 +2200,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Dead? Damn it all. I've lost a good worker and the truth along with him.",
@@ -1995,7 +2211,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William is dead, so his secret is gone. I brought Joseph the bad news and the bailiff dismissed me without a reward.",
@@ -2038,18 +2254,29 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P9.01]",
+          "line_id": "[P10.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Joseph of Rabstein",
+          "text": "There you are. I have need of someone who can be discreet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0305400cfec7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_0305400cfec7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P10.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Joseph. You're drumming on your belt again. What's the matter?",
+          "ui_prompt": "Joseph. You're drumming on your belt again. What's the matter?",
           "string_name": "moonshine_names_q_0305400cfec7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P10.03]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you.",
@@ -2060,7 +2287,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P10.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid of losing him?",
@@ -2071,7 +2298,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P10.05]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields.",
@@ -2082,18 +2309,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P10.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go down to the farm and talk to him.",
+          "ui_prompt": "I'll go down to the farm and talk to him.",
           "string_name": "moonshine_names_q_0305400cfec7_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_0305400cfec7_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P10.07]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables.",
@@ -2104,7 +2331,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P10.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the honey from William.",
@@ -2115,7 +2342,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P10.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth.",
@@ -2126,7 +2353,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P10.10]",
           "beat_kind": "npc_greet",
           "speaker": "Joseph of Rabstein",
           "text": "Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate.",
@@ -2137,7 +2364,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P10.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2148,7 +2375,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P10.12]",
           "beat_kind": "spoken",
           "speaker": "Joseph of Rabstein",
           "text": "So be it. I'll manage on my own.",
@@ -2159,7 +2386,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P10.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Joseph of Rabstein I would not be doing it after all.",

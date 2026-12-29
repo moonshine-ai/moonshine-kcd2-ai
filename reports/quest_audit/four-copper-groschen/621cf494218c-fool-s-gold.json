@@ -13,167 +13,176 @@
   "report_md": "four-copper-groschen/621cf494218c-fool-s-gold.md",
   "scorecard": {
     "quest_id": "621cf494218c",
-    "overall_score": 76.8,
-    "raw_score": 81.6,
-    "mechanical_subscore": 20.2,
-    "sense_epistemic_subscore": 25.2,
-    "voice_period_subscore": 21.0,
-    "engagement_subscore": 15.1,
+    "overall_score": 56.8,
+    "raw_score": 71.3,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 21.7,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 6.3,
     "cap_applied": "",
     "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 4,
+      "narrative_sense": 3,
       "epistemic_hygiene": 4,
       "voice_fluency": 4,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 4
+      "period_bible_fit": 3,
+      "fun_and_engagement": 2
     },
     "axis_rationales": {
-      "narrative_sense": "The plot logically follows the predecessor scene, and Henry's dialogue smartly incorporates his prior knowledge. However, the premise assumes Claus is on duty at the gatehouse, which contradicts his actual daily routine.",
-      "epistemic_hygiene": "Henry correctly uses knowledge from the previous quest. Claus revealing Endres's name as a reward works, though it slightly stretches belief that Claus knows the mint contact but still needs Henry to check if Kvyetoslav looks 'smug'.",
-      "voice_fluency": "Dialogue is generally well-written in the KCD2 style, but relies on generic openers/accepts and misses Claus's specific biographical quirk (spitting).",
-      "period_bible_fit": "Contains a modern time unit anachronism ('minutes'). Otherwise, the world texture, locations, and economic stakes are highly authentic.",
-      "fun_and_engagement": "A satisfying, quick follow-up that rewards players for their actions in the previous quest, offering multiple ways to handle the hand-in."
+      "narrative_sense": "The plot causality holds, but the mechanics (a travel quest just to confirm a demeanour) make it feel hollow, given Henry already holds the confession from the previous quest.",
+      "epistemic_hygiene": "The dialogue paths maintain epistemic hygiene well, but Kvyetoslav's 'endres_mint' topic acts as a spoiler/repeater that breaks continuity if asked after the confrontation.",
+      "voice_fluency": "The dialogue is well-written and authentic to Henry's practical voice, though some raw bio sheets are awkwardly truncated with ellipses.",
+      "period_bible_fit": "Authentic setting and mint references, but the severely broken NPC schedules (a guard who never guards, a miner at a distant farm) damage world immersion.",
+      "fun_and_engagement": "The core gameplay loop of this scene is just walking to a bench, looking at a stationary NPC, and walking back. It lacks agency or stakes compared to the source story."
     },
-    "executive_summary": "The quest serves as a logical, low-stakes epilogue to the 'Bitter Bread' storyline, allowing Henry to leverage knowledge gained in the predecessor scene to earn a rumour from the town watch. The narrative correctly tracks Henry's prior discoveries (washing blanks). However, it suffers from a major routine clash (the giver is written as being stationed at the Kourim gate, but his schedule is entirely tavern-based) and minor polish issues including an anachronism ('minutes') and missing character quirks.",
-    "player_experience": "Players who completed the previous quest will enjoy the continuity of reporting Kvyetoslav's smugness to the authorities. The option to lie or withhold the information provides good agency. The reward (a rumour about Endres) feels earned, though players might be confused if they try to find Claus at the gatehouse instead of the tavern where he actually spends his days.",
+    "executive_summary": "The third and final scene of the 'Bitter Bread' chain suffers from severe physical world-sync issues and a mechanically weak premise. As an engine adaptation, turning the source story's act of handing over physical evidence to authorities into a passive `travel` quest (where Henry just walks over to look at the culprit) feels anticlimactic. Compounding this, both cast members have entirely broken routines (the gate guard never leaves the pub, and the town miner works at a distant farm). The dialogue and epistemic branching itself is mostly solid, though some bio clean-up is required.",
+    "player_experience": "The player is asked by a gate guard to go gauge the demeanour of Kvyetoslav, whom Henry already extracted a counterfeiting confession from in the previous quest. The player literally walks to a bench, looks at Kvyetoslav, and walks back to report his smugness (or lie) in exchange for a rumour. Because the NPCs are likely spawning in completely incorrect locations due to broken daily schedules, finding them may be frustrating or immersion-breaking.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Routine clash regarding the gatehouse, anachronism in directions, and missing character quirks."
+        "status": "PASS",
+        "note": "Functionally sound. Henry volunteering the confession makes sense narratively."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Same issues as canonical_full."
+        "status": "PASS",
+        "note": "Minimal exposition works cleanly."
       },
       {
         "path_id": "giver_lied",
-        "status": "MINOR_ISSUES",
-        "note": "The journal log for lying fails to mention the rumour reward Henry receives."
+        "status": "PASS",
+        "note": "Claus sharing the Endres rumour here is backed by his ungated opinion that Kvyetoslav boasts about a mint contact, so it is epistemically safe."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "Clean refusal to share information."
+        "note": "A good option for players wishing to protect Kvyetoslav."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Standard abandon flow."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L03",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
+        "severity": "blocker",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.log_completed_lied",
-        "line_ref": "P3.12",
+        "field": "npc_cast[giver:kkut_man_275]",
+        "line_ref": "giver:kkut_man_275",
         "current_text": "",
-        "problem": "The lied journal log says Claus 'traded me what the watch knew' but fails to actually record the rumour about Endres, unlike the canonical log.",
-        "proposed_fix": "I lied and told Claus the miner looked nervous. In return, he told me a weakness of the mint worker involved.",
-        "human_options": []
+        "problem": "Claus's routine is 24/7 dicing and drinking indoors at Hub houses. He is supposed to be a watchman standing guard at the Kourim gate.",
+        "proposed_fix": "Recast Claus to a proper guard soul like extraGuards_kutnaHora_soldiers_guards_1 (Thomas) or extraGuards_kutnaHora_soldiers_guards_2 (John) who actually stand watch.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "P1.06",
-        "current_text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
-        "problem": "Matched `few minutes`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern time unit 'minutes', which is prohibited by the narrative bible.",
-        "proposed_fix": "Good. Walk east from here, past the market. It's only a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
-        "human_options": []
+        "field": "npc_cast[target:kkut_extras_man_132]",
+        "line_ref": "target:kkut_extras_man_132",
+        "current_text": "",
+        "problem": "Kvyetoslav's routine sets him loitering and farming at 'chmelna parcel01', far away from Kuttenberg's North houses where he is supposed to work as a miner.",
+        "proposed_fix": "Recast Kvyetoslav to a Kuttenberg miner/varlet soul like kkut_man_27 (John) or kkut_man_42 (Benjamin) who operate within the town.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "P1.04",
+        "field": "npc_knowledge[target:endres_mint].text",
+        "line_ref": "npc_knowledge[target:endres_mint]",
         "current_text": "",
-        "problem": "Claus's bio states 'You spit before answering questions', but this quirk is missing from his dialogue.",
-        "proposed_fix": "<spits> He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly.",
-        "human_options": []
+        "problem": "The knowledge topic unlocks AFTER the predecessor quest, yet Kvyetoslav repeats his initial bribe offer ('I'll pay you twenty good silver groschen') even though the confrontation already happened.",
+        "proposed_fix": "Keep your voice down! Endres from the mint gets me the blanks, and I already told you everything. Just leave me be before the guards notice us.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
+        "field": "npc_person[giver].long_bio",
+        "line_ref": "npc_person[giver].long_bio",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up greet_offer sequence has an empty response, causing the giver to stay silent before the choice menu opens.",
-        "proposed_fix": "You there. The one asking questions about our wealthy miner.",
-        "human_options": []
+        "problem": "The text is cut off with raw ellipses: 'He has hidden ... the ground before he answers'",
+        "proposed_fix": "Claus stands the watch at the Kourim gate of Kuttenberg from the hour the morning bell rings until the dusk horn sounds. He takes his post on the cobblestones, checking the carts that come in from the countryside and collecting the tolls owed to the town. At midday, he takes his meal at the guardhouse table, eating whatever the young guards like Andrew and Christopher have fetched from the market. When his shift ends, he returns to his cot in the guardhouse barracks, surrounded by the snoring of Erhard, Fritz, and the others. He rarely goes to the taverns unless ordered to break up a brawl, preferring the quiet of the watchroom. Ten years ago, in the year of our Lord thirteen hundred and ninety-three, a riot broke out in the square over the price of grain. Claus was in the thick of it when a mercenary brought the haft of a mace down on his hand. The bones shattered and knit back together crooked. Today, his grip is weak, and his fingers are stiff and aching. He spits on the ground before he answers a question, taking his time to size up the man asking it. He is a tired man, worn down by the long hours and the drunken miners he has to corral. He is fiercely vain about his uniform and the authority it brings, and he is frightened of nothing more than the day he can no longer hold a weapon tight enough to defend it.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L06",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback opener instead of reacting to the giver's hook.",
-        "proposed_fix": "You wanted to speak with me?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "P1.05",
-        "current_text": "I'll help you.",
-        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic accept line for a travel/observation quest.",
-        "proposed_fix": "I'll go take a look at him.",
-        "human_options": []
+        "field": "npc_person[target].long_bio",
+        "line_ref": "npc_person[target].long_bio",
+        "current_text": "",
+        "problem": "The text is cut off with raw ellipses: 'His wealth is a lie built on copper ... him nervous.'",
+        "proposed_fix": "Kvyetoslav the Great wakes at first light in the crowded sleeping quarters of the North houses, already talking. He boasts about the dreams he had and the ale he drank before pulling on his heavy boots. By the time the sun clears the horizon, he is deep in the dark seams, working as a hewer alongside Jan the Hare. Kvyetoslav is a strong man and he strikes the rock hard, but he spends half his shift complaining that the German masters are cheating him out of his true worth. At midday, he eats whatever meat he bought the night before, waving it around so the other miners can see he does not live on hard bread alone. When the shift ends at dusk, he does not go to the barracks to rest. He heads straight for the Hole in the Wall, his purse heavy with coin, ready to buy a round and hold court. He sleeps wherever he falls, usually back at the North houses, snoring loudly enough to wake the dead. His wealth is a lie built on copper, which makes him nervous. He jangles the coins in his pouch constantly when he speaks, a nervous habit he disguises as boasting. He calls everyone friend, laughs too loud, and speaks in a booming voice. He is vain about his strength and his supposed wealth, but he is desperately frightened of the rope. He will never admit that he is just a common thief playing a dangerous game with the King's money.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L03",
         "source": "llm_judge",
         "severity": "major",
-        "category": "reward_world",
+        "category": "engagement",
         "disposition": "HUMAN_DECISION",
         "quest_id": "621cf494218c",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "P1.06, P1.14",
+        "field": "npc_quest_lines.kind",
+        "line_ref": "kind=travel",
         "current_text": "",
-        "problem": "Routine clash: Claus's dialogue ('Walk east from the gatehouse here') and the journal ('I went back to the Kourim gate') explicitly place him on duty at the gate. However, his daily schedule consists entirely of dicing and drinking at taverns/home. He is never at the gate.",
+        "problem": "The quest is an extremely passive `travel` quest where Henry just walks to a bench, looks at a guy, and walks back. Given that Henry already has a confession, a simple visual check feels like a weak capstone to a 3-part chain.",
         "proposed_fix": "",
         "human_options": [
-          "Update Claus's daily routine in the world metadata to include a guarding shift at the Kourim gate.",
-          "Rewrite Claus's dialogue and journal logs to reflect that Henry meets him drinking or dicing at the tavern rather than on duty."
-        ]
+          "Change the quest to an `ask` where Henry must actively provoke Kvyetoslav to test his nerve on behalf of the watch.",
+          "Add an option in the opener for Henry to immediately report the confession without having to do the visual check walk first.",
+          "Keep as `travel` but have Kvyetoslav physically meeting an unknown contact (a mint worker) at the location, giving Henry something actual to spy on."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Adapts the source story's 'report to the mint-master's men' branch into a feasible engine implementation by having Henry trade his observations to a suspicious guard for a rumour, preserving the theme of authority closing in on the counterfeiter.",
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The original story had Henry physically carrying the false coppers to the mint-master's men to ruin the coiner. Converting this into a passive visual-check `travel` quest for a gate guard loses the moral weight of turning over evidence and ends the chain on a whimper.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The mechanics of counterfeiting Prague groschen (washing copper blanks with silver) and the involvement of mint workers accurately reflect historical debasement issues under Wenceslaus IV and the specific confession of Blasius of Brod."
+    "historical_grounding_note": "The context of counterfeit copper groschen in Kuttenberg and references to the Italian Court mint align perfectly with the historical counterfeiting panics and the Consistory acts.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both NPCs suffer from severe routine clashes with their stated bios and quest roles, essentially placing them in the wrong locations entirely. Several long_bio fields also contain raw text truncations.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Claus",
+        "status": "RECAST_NPC",
+        "note": "Bio claims he stands watch at the Kourim gate, but his KCD2 routine is 24/7 dicing and drinking indoors at Hub houses. Also has a truncated long_bio."
+      },
+      {
+        "role": "target",
+        "soul_name": "Kvyetoslav the Great",
+        "status": "RECAST_NPC",
+        "note": "Bio claims he works as a miner at the North houses in Kuttenberg, but his routine sets him loitering and farming at 'chmelna parcel01' far away. Also has a truncated long_bio."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "four-copper-groschen",
@@ -240,17 +249,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Claus",
+          "text": "Ay! You there. Hold a moment, I need a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621cf494218c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621cf494218c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You wanted a word with me?",
+          "ui_prompt": "You wanted a word with me?",
           "string_name": "moonshine_names_q_621cf494218c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows.",
@@ -261,7 +281,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you suspect this Kvyetoslav?",
@@ -272,7 +292,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly.",
@@ -283,21 +303,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I can go take a look at him.",
+          "ui_prompt": "I can go take a look at him.",
           "string_name": "moonshine_names_q_621cf494218c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Claus",
-          "text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
+          "text": "Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -305,7 +325,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "See how Kvyetoslav carries himself.",
@@ -316,7 +336,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news.",
@@ -327,7 +347,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Kvyetoslav the Great (arrogant).",
@@ -338,7 +358,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found Kvyetoslav at the North houses. He looked as smug as a king, entirely unbothered by his work or the trouble around him.",
@@ -349,7 +369,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "npc_greet",
           "speaker": "Claus",
           "text": "Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses.",
@@ -360,7 +380,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord.",
@@ -371,7 +391,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "Washing blanks? Just as I thought. Here is what I promised: the worker he meets at the mint, Endres, is a coward who folds at the first threat.",
@@ -382,7 +402,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I went back to the Kourim gate and told Claus that Kvyetoslav was washing blanks and acting as arrogant as ever. In return, he told me a weakness of the mint worker involved.",
@@ -430,17 +450,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Claus",
+          "text": "Ay! You there. Hold a moment, I need a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621cf494218c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621cf494218c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You wanted a word with me?",
+          "ui_prompt": "You wanted a word with me?",
           "string_name": "moonshine_names_q_621cf494218c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows.",
@@ -451,21 +482,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I can go take a look at him.",
+          "ui_prompt": "I can go take a look at him.",
           "string_name": "moonshine_names_q_621cf494218c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Claus",
-          "text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
+          "text": "Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -473,7 +504,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "See how Kvyetoslav carries himself.",
@@ -484,7 +515,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news.",
@@ -495,7 +526,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Kvyetoslav the Great (arrogant).",
@@ -506,7 +537,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found Kvyetoslav at the North houses. He looked as smug as a king, entirely unbothered by his work or the trouble around him.",
@@ -517,7 +548,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "npc_greet",
           "speaker": "Claus",
           "text": "Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses.",
@@ -528,7 +559,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord.",
@@ -539,7 +570,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "Washing blanks? Just as I thought. Here is what I promised: the worker he meets at the mint, Endres, is a coward who folds at the first threat.",
@@ -550,7 +581,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I went back to the Kourim gate and told Claus that Kvyetoslav was washing blanks and acting as arrogant as ever. In return, he told me a weakness of the mint worker involved.",
@@ -594,17 +625,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Claus",
+          "text": "Ay! You there. Hold a moment, I need a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621cf494218c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621cf494218c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You wanted a word with me?",
+          "ui_prompt": "You wanted a word with me?",
           "string_name": "moonshine_names_q_621cf494218c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows.",
@@ -615,7 +657,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you suspect this Kvyetoslav?",
@@ -626,7 +668,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly.",
@@ -637,21 +679,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I can go take a look at him.",
+          "ui_prompt": "I can go take a look at him.",
           "string_name": "moonshine_names_q_621cf494218c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Claus",
-          "text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
+          "text": "Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -659,7 +701,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "See how Kvyetoslav carries himself.",
@@ -670,7 +712,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news.",
@@ -681,7 +723,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "npc_greet",
           "speaker": "Claus",
           "text": "Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses.",
@@ -692,7 +734,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He looked terrified. Jumping at every noise and looking over his shoulder.",
@@ -703,7 +745,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "Jumping at shadows? Good, he's getting careless. As promised, here's what I know: the worker he meets at the mint, Endres, is a coward who folds at the first threat.",
@@ -714,7 +756,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I lied and told Claus the miner looked nervous, and he traded me what the watch knew for the news.",
@@ -762,17 +804,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Claus",
+          "text": "Ay! You there. Hold a moment, I need a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621cf494218c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621cf494218c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You wanted a word with me?",
+          "ui_prompt": "You wanted a word with me?",
           "string_name": "moonshine_names_q_621cf494218c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows.",
@@ -783,7 +836,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you suspect this Kvyetoslav?",
@@ -794,7 +847,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly.",
@@ -805,21 +858,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I can go take a look at him.",
+          "ui_prompt": "I can go take a look at him.",
           "string_name": "moonshine_names_q_621cf494218c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Claus",
-          "text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
+          "text": "Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -827,7 +880,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "See how Kvyetoslav carries himself.",
@@ -838,7 +891,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news.",
@@ -849,7 +902,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Kvyetoslav the Great (arrogant).",
@@ -860,7 +913,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found Kvyetoslav at the North houses. He looked as smug as a king, entirely unbothered by his work or the trouble around him.",
@@ -871,7 +924,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "npc_greet",
           "speaker": "Claus",
           "text": "Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses.",
@@ -882,7 +935,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I saw him, but what he was doing is my own business.",
@@ -893,7 +946,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "If you won't tell me, then you get nothing. Off with you.",
@@ -904,10 +957,10 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I went back to the gatehouse but decided to keep what I saw to myself. Claus wasn't pleased and kept his coin.",
+          "text": "I went back to the gatehouse but decided to keep what I saw to myself. Claus wasn't pleased and kept his information to himself.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_log_completed_quiet",
           "provenance": "npc_quest_lines.log_completed_quiet",
@@ -952,17 +1005,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Claus",
+          "text": "Ay! You there. Hold a moment, I need a word.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621cf494218c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621cf494218c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You wanted a word with me?",
+          "ui_prompt": "You wanted a word with me?",
           "string_name": "moonshine_names_q_621cf494218c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows.",
@@ -973,7 +1037,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you suspect this Kvyetoslav?",
@@ -984,7 +1048,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly.",
@@ -995,21 +1059,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I can go take a look at him.",
+          "ui_prompt": "I can go take a look at him.",
           "string_name": "moonshine_names_q_621cf494218c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_621cf494218c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Claus",
-          "text": "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
+          "text": "Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621cf494218c_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1017,7 +1081,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "See how Kvyetoslav carries himself.",
@@ -1028,7 +1092,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news.",
@@ -1039,7 +1103,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Claus",
           "text": "Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses.",
@@ -1050,7 +1114,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1061,7 +1125,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Claus",
           "text": "So be it. I'll manage on my own.",
@@ -1072,7 +1136,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Claus I would not be doing it after all.",

@@ -1,0 +1,64 @@
+{
+  "quest_id": "dvojityAgent",
+  "title": "Ransom",
+  "quest_type": "Side",
+  "level": "kutnohorsko",
+  "strict_score": 45.0,
+  "normalized_score": 91.9,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 20.5,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 4,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Flawless causal logic. The premise of extorting a family by hiding a captive's death makes perfect sense, and all paths (betrayal, loyalty, brute force) resolve coherently.",
+    "epistemic_hygiene": "Excellent. Henry explicitly uses Jan's physical description to identify Peter's corpse in the camp, and László's dialogue correctly adapts based on whether Henry revealed the secret early or kept quiet.",
+    "voice_fluency": "Henry's voice is spot on (e.g., 'If I met him on the battlefield, I'd shit myself!' when lying about Peter's fearsome health). Jan and László also sound distinctly like a distressed young nobleman and an arrogant baron.",
+    "period_bible_fit": "Very strong overall, capturing the pragmatism of medieval ransom and warfare, though a minor anachronism ('blackmail') slipped into a journal log.",
+    "fun_and_engagement": "High stakes, great twists, and the freedom to play both sides make this a quintessential and highly engaging KCD quest."
+  },
+  "executive_summary": "A highly robust and engaging KCD2 base-game side quest. The narrative offers excellent branching, allowing Henry to act as a loyal envoy, a double agent, or a brute, with strong logical consequences and great character dialogue. A minor anachronism ('blackmail') and a truncated sentence in one of the journal logs needs fixing, but otherwise, this is a gold-standard quest.",
+  "player_experience": "Players are drawn into a seemingly standard ransom negotiation that quickly devolves into deception and double-crossing. The ability to find the captive's body early and subsequently plot with the quest giver—or betray him for the Hungarian baron's coin—provides fantastic roleplaying depth. Henry's dialogue, especially his ability to smoothly lie about the captive's health to the baron, is perfectly wry and fitting.",
+  "stats": {
+    "quest_id": "dvojityAgent",
+    "quest_type": "Side",
+    "level": "kutnohorsko",
+    "title": "Ransom",
+    "fader_dialog_count": 35,
+    "bark_dialog_count": 19,
+    "total_decisions": 200,
+    "total_sequences": 408,
+    "spoken_turn_count": 1036,
+    "silent_camera_turn_count": 62,
+    "parenthetical_count": 748,
+    "unique_speaker_count": 29,
+    "objective_count": 25,
+    "journal_log_count": 85,
+    "avg_journal_words": 22.4,
+    "max_journal_words": 74,
+    "avg_prompt_chars": 24.4,
+    "max_prompt_chars": 54
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "bible_period",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "dvojityAgent",
+      "field": "npc_quest_lines.text",
+      "line_ref": "npc_quest_lines.sublog_DefeatJan_completed_janisdefeated",
+      "current_text": "",
+      "problem": "The journal uses the anachronistic term 'blackmail' (which historically derives from 16th-century Scottish border rent) and the text appears cut off at the end ('avenged Sir Peter of ').",
+      "proposed_fix": "László thought he could extort coin from us and get away with it. He was mistaken. We have avenged Sir Peter of Suchotlesky.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": "Capped at 45 (Hard mechanical blocker or broken core premise)"
+}

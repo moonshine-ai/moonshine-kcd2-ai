@@ -1,4 +1,4 @@
-# The Prodigal Son (`6a8f707440d8`) — Score: **86.6 / 100** (`AUTO_MEND_READY`)
+# The Prodigal Son (`6a8f707440d8`) — Score: **71.2 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** This quest serves as a strong, emotionally grounded conclusion to the 'Bad Company' chain. The adaptation gracefully handles the mother's desperation and the son's guilt. The primary issue is a notable period/theological slip in the letter's text, where the mother explicitly tells her son not to confess to a priest, which contradicts the deeply ingrained Catholic worldview of 1403 Bohemia. Minor polish is also needed to smooth the conversational stitching from the preceding quest.
+**Summary:** The quest serves as a satisfying, emotionally grounded conclusion to the 'Bad Company' 3-part chain, successfully adapting the source story's themes of a wayward student, penitential guilt, and a mother's protection. However, the target NPC (Droopy Andreas) suffers from severe epistemic leaks in his freeform bio: his ungated opinions and knowledge topics freely discuss his past in Kuttenberg taverns, completely blowing his cover as a clueless Prague orphan before the player ever forces his confession. Additionally, a minor continuity error in the quest offer contradicts the giver's established rural/peasant background by mentioning a 'shop'.
 
-**Player Experience:** The player transitions directly from bringing Isabel the shocking news of her son's intention to take the cowl, to being asked to deliver an urgent letter to stop him. If the player peeks at the letter, they get a touching glimpse of a mother's practical forgiveness. The reward pays off a thread seeded earlier in the chain, providing a satisfying sense of closure to the localized Kuttenberg/Bylany drama.
+**Player Experience:** The player experiences a poignant final errand, carrying a mother's desperate letter of forgiveness to a son consumed by guilt. The option to break the soot seal and read the letter adds a nice touch of world texture. The conversational flow is mostly smooth, though the illusion breaks if the player chats with Andreas outside the quest and hears him openly judge the Kuttenberg locals he is supposed to be hiding from.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **23.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **18.3** | 30.0 |
 | Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.6** | 20.0 |
-| **Overall Quality Score** | **86.6** | **100.0** |
+| **Overall Quality Score** | **71.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | The causality is flawless. It picks up exactly where the previous quest left off, and the reward (a secret about Menhard) makes perfect sense for a mother who has been observing the hired hand. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Information is strictly contained. Minimal paths work correctly, and reading the letter provides appropriate journal updates without breaking logic. |
-| **Voice & Journal Fluency** | **4 / 5** | The dialogue is natural and emotive. A point is deducted only for the missing `greet_offer` and generic `opener`, which creates a slight robotic pause between this quest and the previous one. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Strong overall, but telling a son he 'need not confess... to any priest' after a robbery-homicide is a major theological anachronism for a 1403 Catholic. A loving mother would want him to confess to save his soul, even if she urges him to flee the secular law. |
-| **Fun, Stakes & Agency** | **4 / 5** | A straightforward delivery quest elevated by genuine human stakes. The temptation to read the sealed letter adds a nice layer of player agency. |
+| **Narrative Sense & Causality** | **4 / 5** | The delivery errand makes perfect sense as the climax of the chain, and the letter's contents are well-written. The only flaw is the continuity slip regarding the 'shop'. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | While the scripted quest paths are clean, the freeform chat is broken. Andreas's ungated knowledge and opinions leak his true identity and past associations before the player is supposed to know them. |
+| **Voice & Journal Fluency** | **4 / 5** | Isabel's voice is strong and maternal ('gentle heart', 'shame is breaking it'). Henry's lines are practical. Andreas's reaction to receiving the letter is slightly abrupt but acceptable. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent use of period details like the letter 'sealed with a thumb of soot' and the threat of the winter frost. The 'shop' mention for a rural laborer is a minor slip. |
+| **Fun, Stakes & Agency** | **4 / 5** | A simple delivery, but it carries strong emotional stakes built up over the previous two quests. The option to read the letter adds good flavor. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Bad Company*) | **`SYMPATHETIC`** | Excellent adaptation. The writer smartly split the long source story into a multi-part chain. This specific scene perfectly captures the mother's protective instinct, the violent husband, and the son's penitential crisis at the shrine. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The quest grounds the Old Czech verse satire of wayward students nicely in the physical reality of the Kuttenberg/Bylany area, though the letter's stance on the sacrament of confession needs a slight adjustment. |
+| **Source Story Adaptation** (`stories.md`: *Bad Company*) | **`SYMPATHETIC`** | The quest faithfully captures the emotional core of the source story: the mother's desperate attempt to save her son from his own guilt and her husband's wrath, and the son's genuine penitence at the shrine. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The motif of a wayward student falling into tavern violence (echoing the 'Podkoní a žák' satire) and subsequently undertaking a penitential pilgrimage to a wayside shrine is highly authentic to 1403 Bohemian religious and civic life. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Old Czech Verse Satire Podkoní a žák ('The Groom and the Student', c. 1400) & Luke 15:11–32** (*Primary Period Work / Event*, c. 1380–1400 · Kingdom of Bohemia): Contemporary Bohemian tavern satire about a wayward student squandering his youth in inns and bathhouses, paired with the medieval custom of penitential pilgrimage to wayside shrines after bloodshed.
@@ -100,23 +100,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Droopy Andreas's freeform persona completely contradicts his quest role. He is supposed to be hiding his identity as a Kuttenberg local involved in a robbery, yet his ungated opinions and knowledge topics freely admit to drinking in Kuttenberg taverns with Menhard and knowing local residents like John and Heinz. Isabel's quest dialogue also contradicts her bio by claiming her husband 'watches the shop', whereas her bio establishes them as poor laborers working a dirt strip.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Isabel (`kkut_woman_263`) | housekeeper | villager_or_trade (~127g): clothes: Festive dress; headwear: Simple bonnet | **`UPDATE_BIO`** | Her quest dialogue mentions a 'shop', which clashes with her bio as a housekeeper in a dirt-floor house whose husband fights over a 'far strip of land'. |
+| **target** | Droopy Andreas (`kbyl_man_18`) | beggar | beggar (~702g): clothes: Beggar's coat, Beggar tunic; headwear: Beggar's hood | **`UPDATE_BIO`** | His ungated opinions and knowledge topics about Kuttenberg locals (Menhard, John, Heinz) break his cover as a Prague orphan. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L01** (bible_period) at `npc_quest_lines.letter` (P3.09): The letter says 'you need not confess it to me or to any priest.' In 1403 Bohemia, failing to confess a mortal sin means eternal damnation. A devout mother would never tell her son to avoid the sacrament of confession, even if she wanted him to avoid the secular bailiff.
-  - *Proposed Rewrite:* "To my dearest son Andreas.
-Whatever you have done, God's mercy is great. Do not throw your life away in a cloister. Your home remains open to you. Your father shouts loud, but he is easily managed when his belly is full, and I have kept the silver safe under the boards. Come back before the winter frost sets in.
-Your loving mother, Isabel."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — M01: The walk-up `greet_offer` is empty. Since this quest triggers immediately after Henry reports the son's grim intentions, Isabel should have a voiced reaction before the menu opens.
-  - *Proposed Rewrite:* "I can't just let him do it, lad. I won't lose my boy to a cloister."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — M02: Henry uses the generic 'Is there anything I can help you with?' which feels disjointed right after they just finished discussing her son's fate in the previous hand-in.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "Have you thought about what to do about Andreas?"
+- **[MAJOR] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kbyl_man_18:menhard_varlet].after_quest` (Droopy Andreas npc_knowledge): Andreas's knowledge topic about Menhard is UNGATED, meaning he freely admits to drinking in taverns with Menhard before Lent, completely blowing his cover as a Prague orphan before the player forces his confession in the predecessor quest.
+  - *Proposed Bio Update:* "7d3d74779aa2"
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kbyl_man_18->Menhard].text` (Droopy Andreas npc_opinion): Andreas's freeform opinion about Menhard reveals he knows him from Kuttenberg, breaking his cover. He should feign ignorance to maintain his persona.
+  - *Proposed Bio Update:* "I know no Menhard. I told you, I am from Prague, and I know no one from Kuttenberg or its taverns."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kbyl_man_18->John].text` (Droopy Andreas npc_opinion): Andreas's freeform opinion about John reveals he knows him as an angry man in Kuttenberg, breaking his cover.
+  - *Proposed Bio Update:* "I don't know any John from Kuttenberg. I try to avoid men of wrath wherever they are from."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (P1.03): Isabel tells Henry to deliver the letter 'while John watches the shop'. Her bio establishes they are poor laborers living in a dirt-floor house at Pach cp. 4, and John fights over a 'far strip of land'. They do not own a shop.
+  - *Proposed Rewrite:* "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John is working the dirt outside, and you can have Andreas's bound scholar's book."
+- **[POLISH] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.give_up_reply` (P5.12): Isabel says 'I'll manage on my own' if Henry abandons the quest, but the entire premise is that she cannot leave the house because her husband watches her too closely.
+  - *Proposed Rewrite:* "So be it. I'll have to pray the saints send someone else before it's too late."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -135,11 +145,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Plays well, though stitching from the previous quest needs polish. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Works perfectly. |
-| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **MINOR_ISSUES** | The letter contains a theological period slip. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Appropriate angry reaction and journal closure. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Cleanly handled. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Plays well, but Isabel's offer line mentions a 'shop' which contradicts her established living situation. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Clean path, skipping the optional question works fine. |
+| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **PASS** | The letter text is well-written and aligns with the narrative stakes. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Standard refusal path. Isabel's reaction is a bit melodramatic but functional. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Isabel says 'I'll manage on my own', which contradicts her earlier statement that she is watched too closely to leave the house. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -148,32 +158,33 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Isabel | `kkut_woman_263` | Kuttenberg | — | — |
-| **target** | Droopy Andreas | `kbyl_man_18` | Bylany | `(1623.6, 1098.9, 109.0)` | `#player:SetWorldPos({x=1623.6, y=1098.9, z=109.0})` |
+| **target** | Droopy Andreas | `kbyl_man_18` | Bylany | `(1628.0, 1097.0, 0.0)` | `#player:SetWorldPos({x=1628.0, y=1097.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Isabel:** *"He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand."*
-3. **Pick Choice:** `"Why does he want to become a monk?"` → **Henry:** *"Why does he want to become a monk?"*
-4. **Isabel:** *"He fell in with Menhard and a rough tavern crowd, and he thinks his life is over. My boy has a gentle heart, and the shame is breaking it."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Isabel:** *"Praise the saints! Hurry back to him at the shrine before he does something foolish."*
-7. **HUD Objective:** `Deliver the letter to Andreas.`
-8. **Journal Entry:** *"Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine."*
-9. **Pick Choice:** `"I brought a letter for you from Isabel in Kuttenberg."` → **Henry:** *"I brought a letter for you from Isabel in Kuttenberg."*
-10. **Droopy Andreas:** *"From my mother? God forgive me, I shouldn't take it, but... let me see it."*
-11. **Journal Entry:** *"I handed the letter to Droopy Andreas. Isabel will want to hear it."*
-12. **Opening Greeting (Isabel):** *"Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon."*
-13. **Pick Choice:** `"It's done. I gave Andreas your letter."` → **Henry:** *"It's done. I gave Andreas your letter."*
-14. **Isabel:** *"Thank you. As for Menhard, the men say he's a thief, and they're right. I saw him pawn my John's war gear to the ale-wife."*
-15. **Journal Entry:** *"I handed the letter over to Andreas. Isabel told me her secret about Menhard the hired hand."*
+1. **Opening Greeting (Isabel):** *"A monk... I can't let him do this."*
+2. **Pick Choice:** `"You said you wanted to stop Andreas from becoming a monk?"` → **Henry:** *"You said you wanted to stop Andreas from becoming a monk?"*
+3. **Isabel:** *"He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book."*
+4. **Pick Choice:** `"Are you sure a letter will change his mind?"` → **Henry:** *"Are you sure a letter will change his mind?"*
+5. **Isabel:** *"It has to. He has a gentle heart, and the shame is breaking it, but I won't let him throw his life away in a cloister because of one mistake."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Isabel:** *"Praise the saints! Hurry back to him at the shrine before he does something foolish."*
+8. **HUD Objective:** `Deliver the letter to Andreas.`
+9. **Journal Entry:** *"Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine."*
+10. **Pick Choice:** `"I brought a letter for you from Isabel in Kuttenberg."` → **Henry:** *"I brought a letter for you from Isabel in Kuttenberg."*
+11. **Droopy Andreas:** *"From my mother? God forgive me, I shouldn't take it, but... let me see it."*
+12. **Journal Entry:** *"I handed the letter to Droopy Andreas. Isabel will want to hear it."*
+13. **Opening Greeting (Isabel):** *"Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon."*
+14. **Pick Choice:** `"It's done. I gave Andreas your letter."` → **Henry:** *"It's done. I gave Andreas your letter."*
+15. **Isabel:** *"God bless you for putting it in his hands, friend. Here is Andreas's bound scholar's book, just as I promised; may its learning serve you better than the taverns served him."*
+16. **Journal Entry:** *"I delivered Isabel's letter to Andreas at the Bylany shrine, and his grateful mother rewarded me with his bound scholar's book."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I brought a letter for you from Isabel in Kutten…"` → `"It's done. I gave Andreas your letter."`
-- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"Is there anything I can help you with?"` → `"Why does he want to become a monk?"` → `"I'll help you."` → `"I brought a letter for you from Isabel in Kutten…"` → `"It's done. I gave Andreas your letter."`
-- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"Is there anything I can help you with?"` → `"Why does he want to become a monk?"` → `"I'll help you."` → `"I changed my mind. I'm not taking your letter."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why does he want to become a monk?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You said you wanted to stop Andreas from becomin…"` → `"I'll help you."` → `"I brought a letter for you from Isabel in Kutten…"` → `"It's done. I gave Andreas your letter."`
+- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"You said you wanted to stop Andreas from becomin…"` → `"Are you sure a letter will change his mind?"` → `"I'll help you."` → `"I brought a letter for you from Isabel in Kutten…"` → `"It's done. I gave Andreas your letter."`
+- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"You said you wanted to stop Andreas from becomin…"` → `"Are you sure a letter will change his mind?"` → `"I'll help you."` → `"I changed my mind. I'm not taking your letter."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You said you wanted to stop Andreas from becomin…"` → `"Are you sure a letter will change his mind?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

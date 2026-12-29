@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<ParticleLibrary Name="moonshine_butterflies" ParticleVersion="28">
+	<!-- Disabled (`Count="0"`): 2D `butterfly_diff.tif` sprites blow out to near-white in HDR sunlight
+	     and bypass `Moonshine.ambientMaxEntities`; all meadow butterflies use real 3D species `.cdf`s. -->
+	<Particles Name="meadow.swarm">
+		<Params Count="0" Continuous="false" ParticleLifeTime="0" />
+	</Particles>
+</ParticleLibrary>

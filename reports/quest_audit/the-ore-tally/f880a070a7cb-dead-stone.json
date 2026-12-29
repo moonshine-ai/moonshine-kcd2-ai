@@ -13,96 +13,103 @@
   "report_md": "the-ore-tally/f880a070a7cb-dead-stone.md",
   "scorecard": {
     "quest_id": "f880a070a7cb",
-    "overall_score": 68.7,
-    "raw_score": 81.2,
-    "mechanical_subscore": 21.5,
+    "overall_score": 53.8,
+    "raw_score": 77.8,
+    "mechanical_subscore": 20.0,
     "sense_epistemic_subscore": 21.7,
-    "voice_period_subscore": 22.9,
+    "voice_period_subscore": 21.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P1_QUICK_PROMOTE",
+    "status_badge": "BLOCKED",
+    "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 3,
       "epistemic_hygiene": 4,
       "voice_fluency": 4,
-      "period_bible_fit": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The core dispute is logical, but the 'pay' branch completely inverts economic sense by having Henry pay a debtor to settle a debt owed to the giver. The missing 'beaten' log also creates a minor narrative gap if a brawl occurs.",
-      "epistemic_hygiene": "Perfect epistemic isolation regarding the Thursday tally knowledge (which players legitimately unearned in the predecessor quest). Scored slightly down due to the generic opener failing to stitch the conversation smoothly from the prior quest.",
-      "voice_fluency": "Character dialogue is highly authentic with excellent class markers ('Ay', 'Mein Gott', 'St. Barbara'). Dropped to a 4 solely because the quest description breaks the Bible rule by being written in the 3rd person rather than Henry's 1st-person voice.",
-      "period_bible_fit": "Flawless adherence to 1403 Bohemia world texture. Mentioning the offscreen 'Master Jacob' and using landmarks ('North houses', 'past the smithy') anchors the quest perfectly in Kuttenberg.",
-      "fun_and_engagement": "The stakes are intensely human (a week's bread/holiday coin). Confronting Lambert is satisfying, though he yields a bit quickly to persuasion without much pushback."
+      "narrative_sense": "The core plot flows well, but the 'pay' branch is economically absurd, and the 'fought' branch dialogue forgets to actually resolve the retrieval of the coin, contradicting the journal.",
+      "epistemic_hygiene": "Quest gating and dialogue limits are well observed, though William's freeform bio knowledge leaks his pre-quest ignorance into the present timeline.",
+      "voice_fluency": "Strong, grounded voices for both the hot-headed Czech hewer and the strict German foreman.",
+      "period_bible_fit": "Perfectly captures the mundane, street-level labor disputes encouraged by the bible, strictly adhering to the 1403 Kuttenberg mining context.",
+      "fun_and_engagement": "A highly relatable, grounded stake (holiday drink money lost to a bureaucratic mistake) with satisfying, multi-path resolutions."
     },
-    "executive_summary": "This quest serves as a grounded, satisfying continuation of 'The Tally Slate' storyline, faithfully adhering to the street-level labor dispute themes of 1403 Kuttenberg. The dialogue is well-characterised, and the integration of period mining elements is excellent. However, the scene suffers from a major narrative logic flaw in the 'pay' branch, where Henry pays the debtor (Lambert) his own silver to settle the debt owed to the giver (William), which makes no economic sense. Additionally, the quest description is improperly written in the 3rd person, and the scene relies on a generic opener. Reframing the 'pay' option as a small bribe to correct the ledger resolves the logic discrepancy completely.",
-    "player_experience": "Players will appreciate the direct continuation of the dispute and the ability to confront the haughty foreman with the truth they uncovered earlier. The satisfaction of finally securing William's holiday coin is palpable. However, players who choose the 'pay' option will be deeply confused as to why they are handing their own silver to the man who owes the money, only to then pretend they retrieved the coin for William. Furthermore, failing the threaten check and getting into a fistfight will result in a slightly jarring journal entry that claims they only 'threatened' the foreman.",
+    "executive_summary": "The quest successfully continues the 'Tally Slate' storyline, splitting the source material into a logical chain where Henry now confronts the foreman to collect the owed drink money. The dialogue voices are strong and period-appropriate. However, the scene suffers from a blocker-level mechanical absurdity in the 'pay' branch (where Henry pays silver just to be handed back the exact same silver), a narrative disconnect in the 'fought' branch dialogue (which forgets to have Henry actually take the coin), and several significant NPC bio/routine inconsistencies, including the giver lacking a mining routine and both characters' freeform cards containing outdated or cross-quest leakage.",
+    "player_experience": "Players will enjoy the grounded, street-level labor dispute and the continuation of William's grievance. Persuading or threatening Lambert feels natural and satisfying. However, players who choose to pay Lambert out of pocket will be baffled by the exact 1-to-1 silver exchange, and players who brawl with him will notice that Henry never actually retrieves the coin in the dialogue despite the journal claiming he did. Chatting with William or Lambert outside the strict quest nodes may also result in confusing, outdated remarks about the tally or unrelated stolen hammers.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean, logical resolution bridging the previous quest's findings into a satisfying confrontation."
+        "note": "Flows logically; persuasion makes good use of the knowledge gained in the predecessor quest."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Functions perfectly without the optional 'more' context."
+        "note": "Clean skip of the optional exposition."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "MINOR_ISSUES",
-        "note": "Failing the threaten check leads to a brawl, but the journal inaccurately records the resolution as a successful verbal threat."
+        "note": "Standard engine looping causes Henry and Lambert to awkwardly repeat their opening lines back-to-back after the persuasion failure."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Standard coercion path; works cleanly."
+        "note": "Effective and in-character."
       },
       {
         "path_id": "holder_pay",
         "status": "BROKEN",
-        "note": "Henry pays the debtor to settle the debt, which makes zero economic sense and contradicts Henry's later claim that he retrieved the coin."
+        "note": "Henry pays 10 groschen to Lambert, only for Lambert to instantly hand 10 groschen back to Henry to give to William. Economically absurd."
+      },
+      {
+        "path_id": "beat_fought",
+        "status": "MINOR_ISSUES",
+        "note": "Dialogue has Henry say 'I laid him out flat' without mentioning taking the coin, making William's reply and the journal narrative disconnected."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Excellent, dry reaction to death from the giver, fitting the KCD2 gallows humor perfectly."
+        "note": "Appropriately unsentimental reaction to death."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Standard abandonment flow."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L01",
-        "source": "llm_judge",
+        "issue_id": "B01",
+        "source": "bio_check",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "P5.11",
-        "current_text": "",
-        "problem": "The 'pay' option currently has Henry paying Lambert his own silver to settle William's tally, which makes no economic sense since Lambert is the one who owes William. It should be reframed as a small bribe to get Lambert to correct the ledger and hand over the coin.",
-        "proposed_fix": "Look, here's a few groschen for your own pocket. Just correct the ledger and hand over his drink money.",
-        "human_options": []
+        "field": "npc_person[kkut_additive_man_120].card",
+        "line_ref": "npc_person[kkut_additive_man_120].card",
+        "current_text": "You speak very quickly, the words rushing out of you, and you spit often. You swear by St. Barbara when making a point and strike your fist into your open palm. You are furious that Lambert shorted your tally by three baskets, and you want someone to get the truth out of Ralph the washer to prove it. You will gladly pay to see Lambert given a beating.",
+        "problem": "William (`giver`, `kkut_additive_man_120`) has non-soft `npc_person.issues` (`card leaves Ralph to its second half (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — William's card has a syntax error and is withheld at runtime. It also needs to reflect the current quest state where he knows Lambert forgot the tally.",
+        "proposed_fix": "You speak very quickly, the words rushing out of you, and you spit often. You swear by St. Barbara when making a point and strike your fist into your open palm. You are furious that Lambert forgot your tally and docked you three baskets, and you want someone to make him pay your holiday drink money.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_lines.pay_yes",
-        "line_ref": "P5.12",
+        "field": "npc_cast[giver:kkut_additive_man_120]",
+        "line_ref": "npc_cast[giver:kkut_additive_man_120]",
         "current_text": "",
-        "problem": "Lambert's response to 'pay' currently assumes Henry is paying William's debt for him, rather than bribing him to pay what he owes.",
-        "proposed_fix": "You're bribing me to correct my own tally? Hmph. Fine. Give him his holiday coin and tell him we are finished.",
-        "human_options": []
+        "problem": "William is a hewer who works 10 hours a day in the deep shafts, but his KCD2 body (`kkut_additive_man_120`) has a daily routine of drinking and cooking all day with no mining routine.",
+        "proposed_fix": "Recast to `havirskyTurnaj_animchar_22` (Johannes the Bull) or another available miner candidate with a valid `mining` routine.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L03",
@@ -111,79 +118,116 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_text.log_completed_paid",
-        "line_ref": "P5.16",
+        "field": "npc_quest_lines.fought",
+        "line_ref": "npc_quest_lines.fought",
         "current_text": "",
-        "problem": "The journal log for the 'pay' branch states Henry paid the silver 'to resolve the tally dispute', which is economically confusing. It should reflect the bribe out of Henry's pocket.",
-        "proposed_fix": "Lambert was stubborn, so I had to slip him a few groschen of my own to amend the ledger and hand over William's holiday coin.",
-        "human_options": []
+        "problem": "In the `fought` branch, the journal states Henry brawled with Lambert until he yielded the coin, but the dialogue only has Henry say 'I laid him out flat' and William says 'I just wanted my coin, but I suppose...'. Henry never actually hands over the coin in the dialogue.",
+        "proposed_fix": "I beat the holiday coin out of him. He'll think twice before docking you again.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f880a070a7cb",
+        "field": "npc_quest_lines.fought_reply",
+        "line_ref": "npc_quest_lines.fought_reply",
+        "current_text": "",
+        "problem": "Following the `fought` branch fix, William's reply needs to acknowledge receiving the coin rather than implying he didn't get it.",
+        "proposed_fix": "You flattened a foreman? Christ almighty! I only asked you to make him pay, but I suppose that arrogant bastard deserved a bruised jaw. Here, take your share.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f880a070a7cb",
+        "field": "npc_person[kkut_additive_man_314].card",
+        "line_ref": "npc_person[kkut_additive_man_314].card",
+        "current_text": "",
+        "problem": "Lambert's card front-loads a completely different quest (Tobias stealing his hammer) and instructs him to complain about Tobias when asked what is wrong, which will break his freeform persona during this quest.",
+        "proposed_fix": "You speak slowly and deliberately, and you often fold your arms across your chest. You are dealing with a hot-headed Czech named William, who is whining that you docked his ore tally by three baskets before the feast. You insist you tallied the slate correctly and refuse to pay for dead stone.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_text.description",
-        "line_ref": "DESC",
+        "field": "npc_knowledge[kkut_additive_man_120:washer_ralph].text",
+        "line_ref": "npc_knowledge[kkut_additive_man_120:washer_ralph].text",
         "current_text": "",
-        "problem": "The quest description is written in the 3rd person, violating the Bible rule that descriptions must be in Henry's 1st-person past-tense voice.",
-        "proposed_fix": "William the hewer was docked part of his ore haul by Lambert the foreman, which cost him his holiday money. Even though the German simply forgot the count rather than cheating him, I promised to help William get his coin back.",
-        "human_options": []
+        "problem": "William's knowledge about Ralph is stuck in the pre-quest state, claiming Ralph is too much of a coward to speak up, even though Henry already told him Ralph's testimony in the previous quest.",
+        "proposed_fix": "Ralph finally admitted that Lambert called twelve baskets on Thursday. The coward should have spoken up sooner, but at least I know the truth now.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_knowledge[kkut_additive_man_120:st_barbaras_tally].text",
+        "line_ref": "npc_knowledge[kkut_additive_man_120:st_barbaras_tally].text",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up 'greet_offer' sequence has an empty string, causing a silent stare before the dialogue menu opens.",
-        "proposed_fix": "[npc_greet] Ay, you're back! Don't just stand there, that stubborn German still owes me my coin!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f880a070a7cb",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener instead of contextually linking to the predecessor quest where Henry agreed to confront the foreman.",
-        "proposed_fix": "You're certain you want me to shake down the foreman for your coin?",
-        "human_options": []
+        "problem": "William's knowledge about the tally claims Lambert docked him maliciously ('the bastard knows it'), contradicting his quest offer where he acknowledges Lambert's memory failed him.",
+        "proposed_fix": "I sent twelve full baskets up that rope before the feast day. Lambert forgot the count and only wrote down nine on the slate. Even if it was his memory and not his malice, he still owes me my holiday drink money!",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L05",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
+        "severity": "blocker",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "f880a070a7cb",
-        "field": "npc_quest_text.log_completed_threatened",
-        "line_ref": "P3.18",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "npc_quest_lines.pay",
         "current_text": "",
-        "problem": "The quest lacks a dedicated 'log_completed_beaten' for when Henry fails the threaten check and must beat Lambert in a fistfight. Failing 'threaten' currently triggers this 'threatened' log, which inaccurately implies Henry succeeded with words alone.",
+        "problem": "The `pay` branch requires Henry to pay Lambert 10 groschen out of his own pocket, just so Lambert hands back 10 groschen for Henry to deliver to William. This is economically absurd and violates the rule against paying silver just to collect silver.",
         "proposed_fix": "",
         "human_options": [
-          "Add a 'log_completed_beaten' state to the Skald graph and hook it to the combat victory outcome.",
-          "Revise this 'log_completed_threatened' text to be ambiguous enough to cover both a verbal threat and a physical beating (e.g., 'I made it clear to Lambert he had no choice but to hand over the coin.')."
-        ]
+          "Change the `pay` branch so Henry pays Lambert a smaller bribe (e.g., 5 groschen) to amend the ledger, and Lambert gives Henry the 10 groschen backpay.",
+          "Change the `pay` branch so Henry simply gives his own 10 groschen directly to William, lying that he got it from Lambert.",
+          "Remove the `pay` branch entirely, as bribing a foreman to pay a debt doesn't make sense."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The scene sympathetically adapts the conclusion of the source story, condensing the sprawling tavern brawl into a focused 'beat' quest confrontation at the foreman's post, which fits cleanly within engine capabilities while preserving the class tension.",
+    "source_sympathy_note": "Splitting the original multi-stage investigation from the source story into two sequential quests (discovering the truth from the washer, then confronting the foreman) is a smart, sympathetic engine adaptation that prevents quest fatigue and keeps stakes clear.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Strong integration of 14th-century Kuttenberg mining context, including St. Barbara as the patron saint, tally slates, drink money (holiday coin), and the historical friction between Czech hewers and German foremen."
+    "historical_grounding_note": "Excellent use of period mining mechanics (tally slates, deads/useless rock vs. silver ore), feast day wage customs (St. Barbara's holiday coin), and authentic ethnic labor friction (Czech hewers vs. German foremen).",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "William's routine completely lacks the 10-hour mining shifts his bio describes, replacing them with all-day drinking. Furthermore, William's runtime card is withheld due to a syntax error, and his ungated knowledge nodes are stuck in the prequel quest's state. Lambert's card front-loads an entirely different quest about a stolen hammer.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "William",
+        "status": "RECAST_NPC",
+        "note": "Routine consists of drinking and cooking all day with no mining behavior. Bio card is broken, and freeform knowledge about Ralph and the tally contradicts his current quest state."
+      },
+      {
+        "role": "target",
+        "soul_name": "Lambert",
+        "status": "UPDATE_BIO",
+        "note": "His 2nd-person card front-loads complaints about a stolen hammer from a different quest, breaking his persona hook for this scene."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "the-ore-tally",
@@ -251,20 +295,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -272,7 +327,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why won't you just talk to him yourself?",
@@ -283,7 +338,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
@@ -294,7 +349,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -305,7 +360,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -316,7 +371,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -327,7 +382,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -338,7 +393,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
@@ -349,7 +404,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
@@ -360,7 +415,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ralph heard you acknowledge all twelve baskets on Thursday. You just forgot the count by Saturday.",
@@ -371,7 +426,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "Mein Gott, Thursday... perhaps I did. Fine, take his holiday coin to him and tell him we're finished.",
@@ -382,7 +437,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -393,7 +448,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the holiday coin he owed you.",
@@ -404,7 +459,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Ay, let me see! By St. Barbara, you actually got it! Here's a few groschen for your trouble.",
@@ -415,7 +470,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I argued with Lambert until he handed over the holiday coin for the missing haul. I brought the money back to William and was rewarded.",
@@ -471,20 +526,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -492,7 +558,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -503,7 +569,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -514,7 +580,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -525,7 +591,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -536,7 +602,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
@@ -547,7 +613,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
@@ -558,7 +624,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ralph heard you acknowledge all twelve baskets on Thursday. You just forgot the count by Saturday.",
@@ -569,7 +635,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "Mein Gott, Thursday... perhaps I did. Fine, take his holiday coin to him and tell him we're finished.",
@@ -580,7 +646,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -591,7 +657,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the holiday coin he owed you.",
@@ -602,7 +668,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Ay, let me see! By St. Barbara, you actually got it! Here's a few groschen for your trouble.",
@@ -613,7 +679,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I argued with Lambert until he handed over the holiday coin for the missing haul. I brought the money back to William and was rewarded.",
@@ -667,20 +733,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -688,7 +765,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why won't you just talk to him yourself?",
@@ -699,7 +776,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
@@ -710,7 +787,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -721,7 +798,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -732,7 +809,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -743,7 +820,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -754,7 +831,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
@@ -765,7 +842,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
@@ -776,7 +853,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ralph heard you acknowledge all twelve baskets on Thursday. You just forgot the count by Saturday.",
@@ -787,7 +864,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "Master Jacob expects strict accounts. I won't alter my ledger for a lying pitman.",
@@ -798,7 +875,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
+          "ui_prompt": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
+          "string_name": "moonshine_names_q_f880a070a7cb_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f880a070a7cb_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Lambert",
+          "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f880a070a7cb_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're going to pay him right now, or I'll break your jaw and take it myself.",
@@ -809,18 +908,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
-          "text": "You dare threaten a Kuttenberg foreman? Try it, you vagrant.",
+          "text": "Keep your hands off me, you brute! Take his wretched coin to him and leave me be.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_f880a070a7cb_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_f880a070a7cb_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_f880a070a7cb_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -831,7 +930,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the holiday coin he owed you.",
@@ -842,7 +941,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Ay, let me see! By St. Barbara, you actually got it! Here's a few groschen for your trouble.",
@@ -853,7 +952,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Lambert until he gave me the holiday coin for the docked ore. I brought the money back to the hewer and got my share.",
@@ -915,20 +1014,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -936,7 +1046,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why won't you just talk to him yourself?",
@@ -947,7 +1057,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
@@ -958,7 +1068,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -969,7 +1079,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -980,7 +1090,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -991,7 +1101,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -1002,7 +1112,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
@@ -1013,7 +1123,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
@@ -1024,7 +1134,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're going to pay him right now, or I'll break your jaw and take it myself.",
@@ -1035,7 +1145,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "Keep your hands off me, you brute! Take his wretched coin to him and leave me be.",
@@ -1046,7 +1156,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -1057,7 +1167,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the holiday coin he owed you.",
@@ -1068,7 +1178,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Ay, let me see! By St. Barbara, you actually got it! Here's a few groschen for your trouble.",
@@ -1079,7 +1189,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Lambert until he gave me the holiday coin for the docked ore. I brought the money back to the hewer and got my share.",
@@ -1137,20 +1247,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1158,7 +1279,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why won't you just talk to him yourself?",
@@ -1169,7 +1290,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
@@ -1180,7 +1301,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1191,7 +1312,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -1202,7 +1323,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -1213,7 +1334,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -1224,7 +1345,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William sent me about his St. Barbara's tally. He wants the drink money for the ore you docked.",
@@ -1235,7 +1356,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
           "text": "That hot-headed fool sent you? He only sent up nine baskets of ore. I tallied the slate on Saturday myself.",
@@ -1246,21 +1367,21 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Look, take this silver. Give it to him and tell him it's his St. Barbara's pay.",
-          "ui_prompt": "Look, take this silver. Give it to him and tell him it's his St. Barbara's pay.",
+          "text": "Here's the silver for the missing three baskets. Now give me his holiday coin.",
+          "ui_prompt": "Here's the silver for the missing three baskets. Now give me his holiday coin.",
           "string_name": "moonshine_names_q_f880a070a7cb_holder_pay",
           "provenance": "npc_quest_lines.pay",
           "dialog_file": "q_f880a070a7cb_holder.xml",
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Lambert",
-          "text": "You want to waste your own coin on that fool? Be my guest. I will tell him the tally is settled.",
+          "text": "You want to waste your own coin on a pitman's rubble? Be my guest. Here is his coin, the ledger is whole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_holder_pay_yes",
           "provenance": "npc_quest_lines.pay_yes",
@@ -1268,7 +1389,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -1279,7 +1400,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the holiday coin he owed you.",
@@ -1290,7 +1411,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Ay, let me see! By St. Barbara, you actually got it! Here's a few groschen for your trouble.",
@@ -1301,7 +1422,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid Lambert the silver myself to resolve the tally dispute and went back to William.",
@@ -1349,30 +1470,39 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "target_dead_confess",
-      "title": "Target Dies -> Confess to Giver (`confess`)",
-      "category": "failure",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [
-        "Target dies"
-      ],
+      "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1380,7 +1510,29 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why won't you just talk to him yourself?",
+          "ui_prompt": "Why won't you just talk to him yourself?",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1391,7 +1543,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -1402,7 +1554,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -1413,7 +1565,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -1424,10 +1576,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Lambert dies before errand completes.",
+          "text": "Defeat Lambert in an unarmed brawl.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -1435,18 +1587,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Lambert died before the tally dispute could be settled, leaving me without my promised reward.",
+          "text": "I knocked Lambert to the ground in the North houses before leaving him to think about the tally slate.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_f880a070a7cb_log_target_dead",
-          "provenance": "npc_quest_lines.log_target_dead",
+          "string_name": "moonshine_names_q_f880a070a7cb_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -1457,7 +1609,188 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I laid him out flat in the dirt. He'll think twice before docking you again.",
+          "ui_prompt": "I laid him out flat in the dirt. He'll think twice before docking you again.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "You flattened a foreman? Christ almighty! I just wanted my coin, but I suppose that arrogant bastard deserved a bruised jaw. Here, take this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lambert wouldn't listen to threats, so I had to brawl with the foreman in the street until he yielded William's holiday coin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Lambert pay William's drink money.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Lambert dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Lambert died before the tally dispute could be settled, leaving me without my promised reward.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Lambert is dead. There won't be any drink money.",
@@ -1468,7 +1801,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Dead? Bloody hell, I only wanted the holiday coin he forgot to tally! Now I'll never see my money, and there's a corpse besides. Get out of here!",
@@ -1479,7 +1812,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Lambert died before he could answer for William's missing tally. The hewer was terrified he would hang for it, and I was left with nothing.",
@@ -1522,21 +1855,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William",
+          "text": "Ay, lad! Don't run off, we aren't finished yet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f880a070a7cb_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f880a070a7cb_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you want to do about Lambert?",
+          "ui_prompt": "What do you want to do about Lambert?",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f880a070a7cb_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
+          "text": "Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f880a070a7cb_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1544,7 +1888,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why won't you just talk to him yourself?",
@@ -1555,7 +1899,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "If I speak to him, I'll end up braining him with a pickaxe. The man crossed out a week's bread just because his memory failed him.",
@@ -1566,7 +1910,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1577,7 +1921,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy.",
@@ -1588,7 +1932,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Lambert pay William's drink money.",
@@ -1599,7 +1943,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William the hewer asked me to find Lambert the foreman up at the North houses. I need to make the German pay the holiday drink money he owes William for the docked ore.",
@@ -1610,7 +1954,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "William",
           "text": "Ay, lad, don't tell me you haven't rattled Lambert yet? I want my drink money out of him!",
@@ -1621,7 +1965,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1632,7 +1976,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "So be it. I'll manage on my own.",
@@ -1643,7 +1987,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told William I would not be doing it after all.",

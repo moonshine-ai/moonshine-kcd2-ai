@@ -1,40 +1,40 @@
-# Word of the Law (`c094c0181565`) — Score: **13.3 / 100** (`BLOCKED`)
+# Word of the Law (`c094c0181565`) — Score: **73.0 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
-- **Story**: *Word of the Law* (`on-this-i-swear`) | **Kind**: `travel` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
+- **Story**: *Word of the Law* (`on-this-i-swear`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `9` (`14/22` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest is fundamentally broken by a severe mechanical mismatch. The writer attempted to adapt a story about getting a legal ruling on an oath using a `kind=travel` (silent observation) template. As a result, the dialogue asks Henry to 'bring back his word', but the mechanics only allow Henry to watch the scribe from afar. The quest then suffers a catastrophic epistemic collapse where the journal hallucinates a bribery plot that was never spoken, and the giver magically concludes the oath is void because Henry didn't see a bribe take place. Furthermore, the promised physical reward is missing from the data.
+**Summary:** The quest successfully adapts a fascinating 1390 Moravian court record about a clipped oath into a grounded, highly authentic KCD2 micro-quest. The dialogue is wry, the stakes (a heifer and village pride) are perfectly scaled, and the legal dispute structure works well. However, there are a few epistemic leaks (Henry's journal claiming he mentioned John's absence when he didn't, and the scribe's ungated bio implying John already visited) as well as a visual mismatch where the 'destitute' scribe is wearing 850-groschen noble clothing.
 
-**Player Experience:** The player is asked to get a legal ruling from a scribe in Kuttenberg, but upon arriving, they only get a prompt to observe him. When they return, Henry reports that the scribe was walking alone, and the giver immediately declares the false oath invalid and gives the player invisible grain and bacon. The experience is baffling and completely detached from cause and effect.
+**Player Experience:** Players will enjoy the authentic period legal flavor of disputing a clipped oath. They are given a solid hook, clear directions, and multiple ways to extract the ruling from the reluctant scribe (pay, persuade, threaten). Handing the truth back to Hugh, or lying to him for a laugh, feels appropriately petty and rewarding for a small village dispute.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **16.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **3.6** | 30.0 |
-| Character Voice & 1403 Period Craft | **12.3** | 25.0 |
-| Fun, Human Stakes & Player Agency | **2.2** | 20.0 |
-| **Overall Quality Score** | **13.3** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **73.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **1 / 5** | A complete non-sequitur. Observing a scribe walking alone does not answer the legal question of whether a missing phrase invalidates an oath. |
-| **Epistemic Hygiene & Stitching** | **1 / 5** | Severe leaks: The `log_started` states Hugh suspects John of bribing the scribe, but Hugh never mentions a bribe in his `offer` or `more_reply`. Hugh's `greet_owed` asks for a 'clear answer' that Henry was never equipped to get. |
-| **Voice & Journal Fluency** | **3 / 5** | The core voices are passable, but Henry relies heavily on generic fallback lines ('Is there anything I can help you with?', 'I'll help you.'). |
-| **1403 Bohemia & Bible Fit** | **2 / 5** | The historical texture of the oath dispute is present in the setup, but immediately abandoned for a completely ungrounded spying resolution. The missing physical reward also violates world consistency. |
-| **Fun, Stakes & Agency** | **1 / 5** | The broken mechanics and logic make the quest confusing and unsatisfying to play, stripping out all the interesting moral choices of the source material. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong causality and motive. The only logical slip is Hugh complaining he'll have to pay a scribe 'twice over' if David Baker dies, despite never having paid him in the first place. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Major bleed in the canonical completion log, where Henry writes that he told Hugh there was 'no sign of John', but Henry never actually says this in his spoken report. David Baker's bio also leaks John's visit prematurely. |
+| **Voice & Journal Fluency** | **4 / 5** | Excellent use of KCD2 peasant and burgher voice ('chewing on a sour apple', 'void from the root'). A stray capitalization typo in the threaten branch is the only flaw. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Perfect use of domestic stakes, period legalism, and wayside crosses. The slightly too-definitive legal ruling is the only minor historical deviation. |
+| **Fun, Stakes & Agency** | **4 / 5** | A compelling, highly specific dispute that gives Henry a chance to act as an impromptu legal investigator. The lie/quiet branches give good roleplay latitude. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Word of the Law*) | **`UNSYMPATHETIC`** | The original story hinges on the pedantic legal wording of an oath and the moral dilemma of passing a true ruling versus taking the swearer's counter-bribe. The mod completely Abandons this core tension, flattening it into a nonsensical 'spy from afar' mission that ignores the actual 'word of the law'. |
-| **Primary Historical Grounding** (`1` linked source) | **`CONTRADICTS_SOURCE`** | The 1390 Moravian record cited is entirely about whether omitting the phrase 'on this I swear' invalidates an oath. This quest resolves that deep legal question by having a farmer conclude the oath is void simply because he didn't see his neighbour talking to a scribe in an alley. It makes a mockery of the period legal dispute. |
+| **Source Story Adaptation** (`generated-stories.md`: *Word of the Law*) | **`SYMPATHETIC`** | The quest beautifully captures the bizarre but genuine historical reality of the 1390 Moravian court summons (#4900). Trimming the swearer's on-road interception is an explicitly documented adaptation for engine scope, retaining the narrative core. |
+| **Primary Historical Grounding** (`1` linked source) | **`MINOR_SLIP`** | The primary source notes the 1390 court 'could not find whether he had proceeded well or badly' (ambiguous), whereas the quest has the scribe definitively state that Bohemian law renders the clipped oath completely void. This is a minor drift from the record to provide the player with a cleaner mechanical resolution. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): `travel` to the scribe (the marker sits on his soul), talk, return, with the tell / lie branches the travel errand already has. Nothing is carried. The heifer and the cross are spoken about.
@@ -72,44 +72,46 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+David Baker's physical KCD2 clothing implies wealth that clashes with his destitute bio, and his ungated freeform opinions leak information that undermines the quest's tension.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Hugh (`klor_man_9`) | farmer | villager_or_trade (~314g): headwear: Narrow straw hat | **`PASS`** | His bio, opinions, and clothing align perfectly with his role as an aggrieved, stubborn farmer. |
+| **target** | David Baker (`kkut_extras_man_74`) | townsman | noble (~850g): headwear: Round cap, Burgher's hood | **`UPDATE_BIO`** | His noble/burgher clothing (~850g) clashes with his 'thin blanket and cheap meat pie' backstory. More importantly, his ungated opinion on John implies John has already visited him, ruining the quest's premise. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_text.offer` (npc_quest_text.offer): Mechanical mismatch causing plot collapse: The quest is `kind=travel` (silent observation), but Hugh asks Henry to 'Bring me his word' (a verbal ruling). The journal then hallucinates a bribery plot that Hugh never mentioned, and the resolution pretends Henry proved the oath void by not seeing a bribe.
-  - **Option 1:** Change `kind` to `ask` so Henry can actually talk to David Baker and get the verbal legal ruling, restoring the original source story.
-  - **Option 2:** Keep `kind=travel` but completely rewrite Hugh's dialogue to remove the request for a ruling, making it explicitly clear in the `offer` that he only wants Henry to spy on Baker to catch a bribe.
-- **[MAJOR] L03** (epistemic) at `npc_quest_text.log_started` (npc_quest_text.log_started): The journal states 'Hugh thinks his neighbour John is in Kuttenberg bribing David Baker', but Hugh never mentions a bribe in his dialogue—he only asks Henry to get the scribe's 'word' on the oath.
-  - **Option 1:** Rewrite the `offer` dialogue so Hugh explicitly shares his suspicion of a bribe with Henry.
-  - **Option 2:** Rewrite the journal log to remove the mention of the bribe, focusing only on observing the scribe.
-- **[MAJOR] M04** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here's the ` — slate: 'a sack of good grain and a side of bacon at the killing'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Hugh says 'Here's the grain and bacon', and the logs confirm Henry received it, but `reward_class` is empty and `reward_groschen` is 0, meaning the player receives absolutely nothing.)
-  - *Current text:* "God be praised! So John hasn't bought him off yet, and that false oath won't stand. Here's the grain and bacon, just as I said."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Assign valid item GUIDs for a sack of grain and a side of bacon to `reward_class`.
-  - **Option 5:** Rewrite the `thanks` line and logs so Hugh pays in groschen, and set `reward_groschen` to a positive integer.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` is empty, causing the NPC to stay completely silent before the dialogue prompt opens.
-  - *Proposed Rewrite:* "Bloody John... I swear, if he thinks he can buy his way out of an oath..."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener rather than reacting to the giver's demeanour.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're ready to hit someone. What's the matter?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (npc_quest_lines.accept): `travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry uses the generic 'I'll help you' fallback instead of a specific acceptance suited to a travel/spy errand.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "Alright, I'll go to Kuttenberg and see what I can find out."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.report` (npc_quest_lines.report): Henry's log_completed explicitly says 'I told Hugh that I saw the scribe alone... with no sign of John', but Henry's spoken report never actually mentions John or his absence.
+  - *Proposed Rewrite:* "I found him alone, with no sign of John. He says the law is clear: leaving the last four words off an oath makes it completely void."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_extras_man_74->John].text` (npc_opinion[kkut_extras_man_74->John].text): David Baker's ungated opinion on John states 'He played a trick... still tracks muck on my floor', implying John has already visited him. This spoils the tension of the quest and contradicts Henry's report that John wasn't there.
+  - *Proposed Bio Update:* "A Lorec farmer who thinks he's sharper than the rest. I've heard the labourers arguing about some trick he played at a wayside cross, but thankfully he hasn't brought his muck to my lodgings yet."
+- **[MINOR] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.dead_reply` (npc_quest_lines.dead_reply): Hugh complains 'now I'll have to pay a town scribe twice over!', but he never paid David Baker (he only offered Henry bacon to go look).
+  - *Proposed Rewrite:* "Dead? God rest him. Sakra, now I'll have to find another scribe and probably pay through the nose just to get an answer!"
+- **[MINOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_extras_man_74].long_bio` (npc_person[kkut_extras_man_74].long_bio): David Baker's bio describes him as destitute, shivering under a thin blanket, and eating cheap meat pies. This severely clashes with his KCD2 engine body, which wears 850-groschen noble clothing (Burgher's hood).
+  - *Proposed Bio Update:* "David Baker is a well-dressed Kuttenberg scribe who lives beyond his means. He drafts charters for local merchants, but his expensive tastes and a grasping former landlady, Felice, drain his purse faster than he can fill it. Desperate to cover a sudden debt, he pawned a piece of war gear belonging to Andrew Newman. He rubs his ink-stained fingers together when nervous, terrified of being exposed as a fraud. He looks down on the common labourers of Lorec, yet happily takes their coin when they argue over heifers."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.threaten_yes` (npc_quest_lines.threaten_yes): Capitalization typo after a comma: 'Bite your tongue, Nobody bribed me!'
+  - *Proposed Rewrite:* "Bite your tongue, nobody bribed me! Fine: under town law, leaving even one word off the formula voids the oath completely! Now leave me in peace."
 
 ## 3. Conversation Tree & Walked Paths
 
 ```mermaid
 flowchart LR
-    Start(["Walk up to Hugh"]) --> Offer["Offer (travel)"]
+    Start(["Walk up to Hugh"]) --> Offer["Offer (ask)"]
     Offer -. "optional more Q&A" .-> Offer
     Offer -- "decline" --> Declined(["Not Accepted"])
     Offer -- "accept" --> Active["Quest Active"]
     Active --> Target["David Baker"]
+    Target -- "persuade" --> TurnIn["Return to Hugh"]
+    Target -- "threaten" --> TurnIn["Return to Hugh"]
+    Target -- "pay" --> TurnIn["Return to Hugh"]
     TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
     Active -- "lie early" --> EndLied(["Completed (Lied)"])
     TurnIn -- "quiet / withhold" --> EndQuiet(["Completed (Quiet)"])
@@ -118,11 +120,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Epistemic leaps, nonsensical resolution, and the promised physical reward is not delivered. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Fails for the same logical and mechanical reasons as the full path. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **BROKEN** | Henry lies about a bribe plot that the giver never actually articulated to him in the offer. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **BROKEN** | Henry says 'what he was doing is my business', which makes little sense since the player knows they were sent to get a legal ruling, not spy. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Ends cleanly, but suffers from the missing walk-up polish and generic opener. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic bleed between the spoken report and the log_completed regarding John's absence. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same epistemic bleed in the final turn-in. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Good structural flow and fallback logic. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Contains a typo ('Nobody') in the middle of a sentence. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 5 groschen | **PASS** | Mechanically and narratively sound. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Excellent rogue option with a great reaction from Hugh. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Valid refusal to disclose. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Hugh claims he has to pay 'twice over', which contradicts the fact he hadn't paid the scribe yet. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard clean break. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -135,27 +141,35 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Hugh:** *"John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon."*
-3. **Pick Choice:** `"Why not just ask him yourself?"` → **Henry:** *"Why not just ask him yourself?"*
-4. **Hugh:** *"If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Hugh:** *"Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back."*
-7. **HUD Objective:** `Observe David Baker in Kuttenberg.`
-8. **Journal Entry:** *"Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet."*
-9. **World Action:** Walk within sight of David Baker (nervous).
-10. **Journal Entry:** *"I found David Baker wandering the streets of Kuttenberg. He looked very nervous and kept rubbing his fingers, but there was no sign of John."*
-11. **Opening Greeting (Hugh):** *"Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold."*
-12. **Pick Choice:** `"He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him."` → **Henry:** *"He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him."*
-13. **Hugh:** *"God be praised! So John hasn't bought him off yet, and that false oath won't stand. Here's the grain and bacon, just as I said."*
-14. **Journal Entry:** *"I brought Hugh the word that an oath with its last words left off is no oath at all. He paid me the grain and bacon he promised."*
+1. **Opening Greeting (Hugh):** *"Ay! You there. You've got the look of a man who can walk where he pleases."*
+2. **Pick Choice:** `"You look like you're chewing on a sour apple. What's the matter?"` → **Henry:** *"You look like you're chewing on a sour apple. What's the matter?"*
+3. **Hugh:** *"John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon."*
+4. **Pick Choice:** `"Why not just ask him yourself?"` → **Henry:** *"Why not just ask him yourself?"*
+5. **Hugh:** *"If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret."*
+6. **Pick Choice:** `"I'll ask David Baker in Kuttenberg whether a clipped oath holds in law."` → **Henry:** *"I'll ask David Baker in Kuttenberg whether a clipped oath holds in law."*
+7. **Hugh:** *"Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling."*
+8. **HUD Objective:** `Ask David Baker in Kuttenberg whether a clipped oath holds.`
+9. **Journal Entry:** *"Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court."*
+10. **Pick Choice:** `"A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?"` → **Henry:** *"A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?"*
+11. **David Baker:** *"Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street."*
+12. **Pick Choice:** `"You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff."` → **Henry:** *"You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff."*
+13. **David Baker:** *"Well, since it's plain town custom: in Bohemian law, an oath stumbled or clipped of its closing invocation is void altogether. Tell Hugh his neighbour's oath won't stand."*
+14. **Journal Entry:** *"David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh."*
+15. **Opening Greeting (Hugh):** *"Ay! Did you see them? Has John bought him off?"*
+16. **Pick Choice:** `"David Baker says the law is clear: leaving the last four words off an oath makes it completely void."` → **Henry:** *"David Baker says the law is clear: leaving the last four words off an oath makes it completely void."*
+17. **Hugh:** *"God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend."*
+18. **Journal Entry:** *"I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"He was wandering the streets alone and looking n…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why not just ask him yourself?"` → `"I'll help you."` → `"John was there. I saw him slip the scribe a heav…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why not just ask him yourself?"` → `"I'll help you."` → `"I saw him, but what he was doing is my business."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why not just ask him yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're chewing on a sour apple. Wh…"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"You know the court custom by heart, Master Baker…"` → `"David Baker says the law is clear: leaving the l…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"You know the court custom by heart, Master Baker…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"Answer the question plainly, Master Baker, befor…"` → `"David Baker says the law is clear: leaving the l…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"Answer the question plainly, Master Baker, befor…"` → `"David Baker says the law is clear: leaving the l…"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 5 groschen)*: `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"Here are five groschen for a clerk's consultatio…"` → `"David Baker says the law is clear: leaving the l…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"David Baker says once a man raises his fingers, …"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"A vine-grower in Lorec named Hugh sent me. If a …"` → `"You know the court custom by heart, Master Baker…"` → `"I saw him, but what he was doing is my business."`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're chewing on a sour apple. Wh…"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"I have bad news. David Baker is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're chewing on a sour apple. Wh…"` → `"Why not just ask him yourself?"` → `"I'll ask David Baker in Kuttenberg whether a cli…"` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

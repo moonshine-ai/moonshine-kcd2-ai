@@ -13,155 +13,230 @@
   "report_md": "philosopher-s-stone/c40a9b4e8264-silver-for-silver.md",
   "scorecard": {
     "quest_id": "c40a9b4e8264",
-    "overall_score": 61.8,
-    "raw_score": 66.3,
-    "mechanical_subscore": 15.5,
-    "sense_epistemic_subscore": 18.6,
-    "voice_period_subscore": 21.0,
+    "overall_score": 41.6,
+    "raw_score": 67.6,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 10.5,
+    "voice_period_subscore": 22.9,
     "engagement_subscore": 11.2,
     "cap_applied": "",
-    "status_badge": "NEEDS_HUMAN_DECISION",
+    "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 3,
+      "narrative_sense": 2,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
-      "period_bible_fit": 4,
+      "period_bible_fit": 5,
       "fun_and_engagement": 3
     },
     "axis_rationales": {
-      "narrative_sense": "The core causality holds up, but the generic chain opener breaks conversational continuity, and Basil's dialogue contradicts his actual physical status (claiming to be 'confined to the house' while stationed at an outdoor beggars' camp).",
-      "epistemic_hygiene": "The `broker` path suffers from severe dialogue amnesia, forcing Henry and Tobias to repeat their opening `open` and `refuse` lines verbatim when Henry returns with the apology.",
-      "voice_fluency": "Strong character voices. Tobias sounds appropriately transactional and gruff, and Basil's pious despair feels authentic. Henry's dialogue is suitably practical.",
-      "period_bible_fit": "Excellent period texture. The alchemical fraud mechanics are grounded, and the use of 'Jewish Street' as a geographical landmark perfectly follows the bible's exception rules.",
-      "fun_and_engagement": "The stakes are real for the disgraced monk, but the mechanical execution is a bit dry compared to the source story, relying entirely on standard skill checks and simple payouts without twists."
+      "narrative_sense": "Tobias giving away expensive silver for free on the persuade and broker paths completely contradicts his tight-fisted merchant character and basic economic reality, while the absence of the source story's hoax-device swap flattens the plot.",
+      "epistemic_hygiene": "Henry and Tobias speak as if they are mid-conversation on their very first interaction. Both characters suffer from major ungated bio leaks that spoil the chain's investigation prematurely.",
+      "voice_fluency": "Individual lines are well-written and authentic to the classes (clerical for Basil, gruff burgher for Tobias), despite the logical leaps connecting them.",
+      "period_bible_fit": "Strong adherence to period texture (Angelus, pilgrim's badge, correctly localized Jewish Street) and properly utilizes the medieval alchemical fraud context without over-explaining it.",
+      "fun_and_engagement": "The setup is compelling, but the resolution feels flat because the source story's clever climax was replaced by simply asking the merchant nicely or threatening him."
     },
-    "executive_summary": "The quest functions as a straightforward retrieve task, continuing the story of Brother Basil's alchemical folly. While the historical flavor of the gilded-lead fraud is well-preserved, the scene drops the source story's central twist—the alchemist proposing a counter-scam against the merchant—flattening the narrative into a standard fetch-and-persuade errand. Mechanically, the scene suffers from rough edges inherited from its chained predecessor, a missing physical inventory reward, and a structurally flawed dialogue loop on the broker path.",
-    "player_experience": "Players will appreciate following the trail of the stolen chalice to a stubborn Kuttenberg merchant. Tobias's transactional worldview provides a good foil to Basil's desperation. However, immersion is immediately broken when Henry robotically asks 'Is there anything I can help you with?' right after discussing Tobias in the predecessor's hand-in. The 'broker' path, which offers a satisfying humiliating-apology resolution, forces players to awkwardly repeat their opening introductions. Finally, players will feel cheated when promised a pilgrim's badge but receiving nothing.",
+    "executive_summary": "The quest successfully maintains the authentic 1403 Bohemia tone and delivers strong character voices for both the disgraced monk and the tight-fisted merchant. However, it suffers from a major structural downgrade from its source material: by abandoning the clever 'hoax-device swap' plot in favour of standard skill checks, it forces the greedy merchant to act completely out of character by giving away an expensive silver chalice for free on the `persuade` and `broker` paths. Furthermore, the scene is hampered by severe conversational stitching errors on the opening turns and multiple ungated epistemic leaks in the NPC bios that spoil the chain's mystery before the player even begins.",
+    "player_experience": "Players will enjoy the authentic clerical dialogue and the grim reality of the disgraced monk's situation. However, the immersion breaks immediately when Henry approaches Tobias and is met with 'I already told you' before they've even spoken. If players choose the diplomatic routes, they will likely be baffled when a merchant who just swore he'd never part with the silver for less than he paid suddenly hands it over for free just because the monk apologized. If players speak to the NPCs before starting the quest line, they will have the entire multi-quest investigation spoiled by ungated freeform opinions.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Jarring chain opener and missing physical reward item."
+        "note": "Stitching errors on the opener and Tobias's refusal, plus the logical flaw of Tobias giving the silver away out of pity."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Jarring chain opener and missing physical reward item."
+        "note": "Carries the same stitching and logic errors as the full path."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "MINOR_ISSUES",
-        "note": "Jarring chain opener and missing physical reward item."
+        "note": "The transition to threaten works well, though the initial stitching error remains."
       },
       {
         "path_id": "holder_threaten",
         "status": "MINOR_ISSUES",
-        "note": "Jarring chain opener and missing physical reward item."
+        "note": "The threat succeeds plausibly for a merchant terrified of losing his stock, but the opener is still disjointed."
       },
       {
         "path_id": "holder_pay",
         "status": "MINOR_ISSUES",
-        "note": "Jarring chain opener and missing physical reward item."
+        "note": "The most logical resolution economically, though the conversational stitching error is present."
       },
       {
         "path_id": "holder_broker",
         "status": "BROKEN",
-        "note": "Forces Henry and Tobias to repeat their initial introduction and refusal before delivering the apology; missing physical reward."
+        "note": "A tight-fisted merchant willingly giving away an expensive silver chalice for absolutely free just because the original owner admitted he was a crook breaks all economic and character logic."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Functions correctly, though the chain opener remains jarring."
+        "note": "Functions correctly."
       }
     ],
     "auto_fixable_issues": [
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c40a9b4e8264",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic 'Is there anything I can help you with?' immediately after the predecessor scene's hand-in where they just discussed Tobias. This destroys conversational continuity.",
-        "proposed_fix": "What are you going to do about Tobias?",
-        "human_options": []
-      },
-      {
-        "issue_id": "L04",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c40a9b4e8264",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
-        "current_text": "",
-        "problem": "Basil claims he will be 'kept confined to the house forever', but his daily routine places him begging at the outdoor Beggars' Camp, and in the previous quest he explicitly stated he was 'cast out into the dirt'.",
-        "proposed_fix": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be stuck begging in the dirt forever. I only have an old pilgrim's badge to offer you.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c40a9b4e8264",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` is empty, leaving Basil unnaturally silent when Henry approaches for this chained link.",
-        "proposed_fix": "It is a sign from God that it isn't melted!",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
         "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "c40a9b4e8264",
-        "field": "npc_quest_lines.open",
-        "line_ref": "npc_quest_lines.open",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "npc_quest_lines.refuse",
         "current_text": "",
-        "problem": "On the `broker` path, when Henry returns to Tobias with the apology, the dialogue tree forces Henry to say `open` ('I'm here about the silver chalice...') and Tobias to say `refuse` again before Henry can deliver the apology.",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a sequence condition to `open` so it only plays once, allowing `brokered` to be selected immediately on return.",
-          "Move the apology delivery to a custom `greet` override for Tobias."
-        ]
+        "problem": "Tobias says 'I already told you' to Henry when Henry opens with 'About that silver chalice...', even though this is their very first interaction in the game.",
+        "proposed_fix": "I paid good silver for that cup. I'm not giving it away to some disgraced beggar unless I get my coin back, or he admits to my face he's a crook.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M03",
-        "source": "mechanical",
+        "issue_id": "L03",
+        "source": "llm_judge",
         "severity": "major",
-        "category": "reward_world",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_opinion[ksed_man_2->kkut_man_44].text",
+        "line_ref": "npc_opinion[ksed_man_2->kkut_man_44].text",
+        "current_text": "",
+        "problem": "Brother Basil's opinion on Tobias explicitly states Tobias bought the chalice and demands coin for it. Because this is UNGATED, it leaks this knowledge before Henry even investigates the chalice's whereabouts in the predecessor quest.",
+        "proposed_fix": "I hear there are merchants in Kuttenberg who deal in silver, but I am forbidden from entering the town.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_opinion[kkut_man_44->ksed_man_2].text",
+        "line_ref": "npc_opinion[kkut_man_44->ksed_man_2].text",
+        "current_text": "",
+        "problem": "Tobias's opinion on Basil states that the monk wants something of his but must pay his price. This UNGATED opinion prematurely reveals that Tobias has the chalice and knows Basil wants it, before Henry ever speaks to him.",
+        "proposed_fix": "A disgraced beggar from Sedletz? I have no business with monks who have been thrown out onto the street.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_knowledge[kkut_man_44:sedletz_chalice].after_quest",
+        "line_ref": "npc_knowledge[kkut_man_44:sedletz_chalice].after_quest",
+        "current_text": "",
+        "problem": "Tobias's knowledge about buying the heavy silver chalice from Joseph is UNGATED, meaning players can learn where the chalice is directly from Tobias before even starting the investigation in the predecessor quest.",
+        "proposed_fix": "c40a9b4e8264",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_opinion[ksed_man_2->joseph_thatcher].text",
+        "line_ref": "npc_opinion[ksed_man_2->joseph_thatcher].text",
+        "current_text": "",
+        "problem": "Basil's opinion on Joseph Thatcher is UNGATED and reveals the twist about the wooden box and the stolen silver, spoiling the entire quest chain if asked before the quests begin.",
+        "proposed_fix": "He's an apothecary who works near the Certovka bathhouse. We... had some dealings once.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "npc_quest_lines.greet_offer",
+        "current_text": "",
+        "problem": "The `greet_offer` asks 'did you find the apothecary?' which ignores the fact that the previous quest just ended with Henry telling Basil exactly what the apothecary did. It repeats the predecessor's hook awkwardly.",
+        "proposed_fix": "Merciful God... tell me you'll go to the merchant.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "npc_quest_lines.opener",
+        "current_text": "",
+        "problem": "Henry's opener 'I spoke to Joseph about your chalice' treats the information as new, when he already delivered this news at the end of the predecessor quest.",
+        "proposed_fix": "I'll go see Tobias about your chalice.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L09",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c40a9b4e8264",
+        "field": "npc_person[ksed_man_2].card",
+        "line_ref": "npc_person[ksed_man_2].card",
+        "current_text": "",
+        "problem": "Basil's card text solely focuses on getting the purse from Alan (the first quest in the chain) and never updates or mentions his ultimate goal of recovering the stolen chalice.",
+        "proposed_fix": "You are consumed by shame over stealing a silver chalice from the monastery. First, you needed the coin owed by Alan of Old Kutna, but now you desperately need someone to retrieve the chalice itself from Tobias the merchant. After that, you worry about the ruined, badly healed bone in your hand and the shame of your banishment. You whisper when you speak and avoid looking anyone in the eye. You constantly cradle your bad hand against your chest. When someone asks what is wrong, you beg them to help you recover the monastery's silver so you can end your penance.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "c40a9b4e8264",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
-        "problem": "Quest promises/logs an immediate physical reward (`take this ` — slate: \"a pilgrim's badge from a shrine he walked to as a young man, and has kept since\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Basil explicitly gives Henry a pilgrim's badge in `thanks`, but `reward_class` is empty and `reward_groschen` is 0, so no item is actually transferred to the player.)",
+        "field": "npc_quest_lines.brokered_yes",
+        "line_ref": "npc_quest_lines.brokered_yes",
+        "current_text": "",
+        "problem": "In both the `broker` and `persuade` paths, Tobias, explicitly established as a tight-fisted merchant who balances every ledger, happily gives away an expensive silver chalice for absolutely free. This contradicts his character and basic economic reality, and drops the source story's clever hoax-device swap.",
         "proposed_fix": "",
         "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign a valid miscellaneous item GUID (e.g., a badge or amulet) to `reward_class`.",
-          "Rewrite `offer`, `thanks`, and `log_completed_*` so Basil only offers prayers and blessings, removing the physical item promise."
-        ]
+          "Restore the source story's plot where Henry fraudulently sells the hoax device to Tobias in exchange for the chalice.",
+          "Change the broker and persuade paths so they only convince Tobias to sell it back at a discount, requiring Henry to still pay some groschen."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "PARTIAL_DRIFT",
-    "source_sympathy_note": "The quest flattens the source story's core moral twist—the alchemist's proposal to fraudulently sell the hoax device to the merchant to recover the church treasure. By removing this agency, the scene devolves into a standard persuade/threaten/pay interaction, drifting from the thematic 'fools and their money' grift of the original.",
+    "source_sympathy_note": "The scene entirely drops the core twist of the original source story—where the alchemist asks Henry to fraudulently sell the hoax device to the trader in a poetic scam to recover the silver—replacing it with standard persuade/pay/threaten checks. This flattens the poetic justice of the original tale.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The portrayal of the hoax device as gilded lead spitting out fake gold perfectly matches the historical reality of 14th-century alchemical fraud, aligning with the cited decretal from Pope John XXII and Chaucer's accounts."
+    "historical_grounding_note": "The mention of an alchemical trick using a wooden box spitting gold (gilded lead) accurately reflects real-world late 14th-century alchemical scams referenced in Chaucer and Pope John XXII's decretal.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both Brother Basil and Tobias suffer from severe ungated epistemic leaks in their freeform opinions and knowledge, spoiling the mystery of the chalice and the wooden box before the quests even begin. Basil's card also statically focuses on the first quest in the chain and ignores this finale.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "Brother Basil",
+        "status": "UPDATE_BIO",
+        "note": "Ungated opinions leak his dealings with Joseph and Tobias prematurely. His card text needs updating to cover his need for the chalice, not just the purse from Alan."
+      },
+      {
+        "role": "Target",
+        "soul_name": "Tobias",
+        "status": "UPDATE_BIO",
+        "note": "Ungated opinion on Basil and ungated knowledge about the sedletz_chalice spoil the quest's premise and the predecessor's investigation before Henry ever speaks to him."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "philosopher-s-stone",
@@ -211,20 +286,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -232,7 +318,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -243,7 +329,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -254,7 +340,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -265,7 +351,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -276,7 +362,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -287,7 +373,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -298,21 +384,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -320,7 +406,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined.",
@@ -331,7 +417,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Sakra, fine. The ledger is unbalanced, but I suppose wringing a ruined monk for coin isn't worth the trouble. Take it and go.",
@@ -342,7 +428,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -353,7 +439,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -364,7 +450,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -375,7 +461,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -386,7 +472,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Tobias into giving up the chalice. I brought the silver back to Brother Basil, and he gave me an old pilgrim's badge.",
@@ -442,20 +528,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -463,7 +560,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -474,7 +571,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -485,7 +582,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -496,7 +593,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -507,21 +604,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -529,7 +626,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined.",
@@ -540,7 +637,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Sakra, fine. The ledger is unbalanced, but I suppose wringing a ruined monk for coin isn't worth the trouble. Take it and go.",
@@ -551,7 +648,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -562,7 +659,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -573,7 +670,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -584,7 +681,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -595,7 +692,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Tobias into giving up the chalice. I brought the silver back to Brother Basil, and he gave me an old pilgrim's badge.",
@@ -649,20 +746,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -670,7 +778,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -681,7 +789,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -692,7 +800,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -703,7 +811,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -714,7 +822,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -725,7 +833,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -736,21 +844,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -758,7 +866,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined.",
@@ -769,7 +877,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Absolutely not. I have my own debts to pay, and a merchant doesn't survive by giving away good silver to thieves.",
@@ -780,7 +888,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
+          "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c40a9b4e8264_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Tobias",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c40a9b4e8264_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand it over, or I'll smash up your shop and take it anyway.",
@@ -791,18 +921,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "Get out of my sight before I call the watch, you vagrant.",
+          "text": "Are you mad? Fine, take it! Just keep your hands off my stock!",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_c40a9b4e8264_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -813,7 +943,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -824,7 +954,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -835,7 +965,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -846,7 +976,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Tobias into handing over the chalice. I suppose merchants aren't used to being threatened. I returned it to Basil, who praised God for His mercy.",
@@ -908,20 +1038,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -929,7 +1070,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -940,7 +1081,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -951,7 +1092,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -962,7 +1103,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -973,7 +1114,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -984,7 +1125,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -995,21 +1136,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1017,7 +1158,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand it over, or I'll smash up your shop and take it anyway.",
@@ -1028,7 +1169,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Are you mad? Fine, take it! Just keep your hands off my stock!",
@@ -1039,7 +1180,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -1050,7 +1191,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -1061,7 +1202,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1072,7 +1213,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -1083,7 +1224,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Tobias into handing over the chalice. I suppose merchants aren't used to being threatened. I returned it to Basil, who praised God for His mercy.",
@@ -1141,20 +1282,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1162,7 +1314,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -1173,7 +1325,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -1184,7 +1336,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1195,7 +1347,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -1206,7 +1358,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -1217,7 +1369,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -1228,21 +1380,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1250,7 +1402,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How about a purse of silver for your trouble? Will that settle the ledger?",
@@ -1261,7 +1413,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "That will do nicely. Silver is silver, whether it has a cross stamped on it or the King's face. Here is the cup.",
@@ -1272,7 +1424,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -1283,7 +1435,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -1294,7 +1446,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1305,7 +1457,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -1316,7 +1468,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid Tobias for the chalice myself. The coin settled his ledger, and I gave the silver to Brother Basil, who was overjoyed to receive it.",
@@ -1374,20 +1526,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1395,7 +1558,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -1406,7 +1569,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -1417,7 +1580,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1428,7 +1591,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -1439,7 +1602,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -1450,7 +1613,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -1461,21 +1624,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
+          "text": "About that silver chalice...",
+          "ui_prompt": "About that silver chalice...",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
+          "text": "I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1483,7 +1646,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll tell him what you said.",
@@ -1494,7 +1657,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Do that. I want to hear it.",
@@ -1505,7 +1668,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.13]",
+          "line_id": "[P6.14]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -1516,7 +1679,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.14]",
+          "line_id": "[P6.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tobias says he won't give it back unless you admit you're a worse crook than any merchant.",
@@ -1527,7 +1690,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.15]",
+          "line_id": "[P6.16]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I confess it. I stole from God Himself for a wooden box. I'm worse than any merchant. Tell him I said so.",
@@ -1538,29 +1701,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here about the silver chalice you bought from the apothecary.",
-          "ui_prompt": "I'm here about the silver chalice you bought from the apothecary.",
-          "string_name": "moonshine_names_q_c40a9b4e8264_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_c40a9b4e8264_holder.xml",
-          "sequence_name": "open"
-        },
-        {
           "line_id": "[P6.17]",
-          "beat_kind": "spoken",
-          "speaker": "Tobias",
-          "text": "I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_c40a9b4e8264_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Basil admits it. He says he's a worse crook than you are.",
@@ -1568,10 +1709,10 @@
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_brokered",
           "provenance": "npc_quest_lines.brokered",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.19]",
+          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Tobias",
           "text": "Ha! At least the little thief is honest about it. Very well, a bargain is a bargain. Here's your silver.",
@@ -1579,10 +1720,10 @@
           "string_name": "moonshine_names_q_c40a9b4e8264_holder_brokered_yes",
           "provenance": "npc_quest_lines.brokered_yes",
           "dialog_file": "q_c40a9b4e8264_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.20]",
+          "line_id": "[P6.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Tobias. I should take it back to Brother Basil.",
@@ -1593,7 +1734,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.21]",
+          "line_id": "[P6.20]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -1604,7 +1745,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.22]",
+          "line_id": "[P6.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1615,7 +1756,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.23]",
+          "line_id": "[P6.22]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well.",
@@ -1626,7 +1767,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.24]",
+          "line_id": "[P6.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Tobias that Basil admitted to being a crook. The merchant handed the silver over, and Brother Basil gave me his pilgrim's badge.",
@@ -1672,7 +1813,7 @@
         ],
         [
           "holder",
-          "brokered"
+          "brokered_direct"
         ],
         [
           "holder",
@@ -1690,20 +1831,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Merciful God... did you find the apothecary?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c40a9b4e8264_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I spoke to Joseph about your chalice.",
+          "ui_prompt": "I spoke to Joseph about your chalice.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c40a9b4e8264_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1711,7 +1863,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did you trade holy silver for a wooden box?",
@@ -1722,7 +1874,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead.",
@@ -1733,7 +1885,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1744,7 +1896,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
@@ -1755,7 +1907,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Retrieve the silver chalice from Tobias.",
@@ -1766,7 +1918,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake.",
@@ -1777,7 +1929,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?",
@@ -1788,7 +1940,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1799,7 +1951,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "So be it. I'll manage on my own.",
@@ -1810,7 +1962,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil I would not be doing it after all.",

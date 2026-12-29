@@ -13,77 +13,78 @@
   "report_md": "the-bell-ringer-s-name/895f926a2b54-back-on-the-altar.md",
   "scorecard": {
     "quest_id": "895f926a2b54",
-    "overall_score": 69.5,
-    "raw_score": 75.0,
-    "mechanical_subscore": 16.2,
-    "sense_epistemic_subscore": 18.6,
-    "voice_period_subscore": 25.0,
-    "engagement_subscore": 15.1,
+    "overall_score": 83.0,
+    "raw_score": 91.5,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 18.0,
     "cap_applied": "",
     "status_badge": "NEEDS_HUMAN_DECISION",
     "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 3,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
       "voice_fluency": 5,
-      "period_bible_fit": 5,
-      "fun_and_engagement": 4
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "Suffers from a major branch bleed/contradiction on the `cover` path where the priest vows to ban Benesh from the tower, yet Benesh celebrates that the priest knows nothing of him.",
-      "epistemic_hygiene": "Conversational stitching with the predecessor scene is stiff; the previous scene ended with the exact same offer instructions that this scene repeats as its `opener`/`offer`, treating the player as if they have amnesia.",
-      "voice_fluency": "Superb character voices. Father Adam's shock and guilt, and Benesh's desperate, pragmatic instructions sound completely natural and class-accurate.",
-      "period_bible_fit": "Flawless integration of 1403 Bohemian texture. Church politics, the stocks, offertory keys, and landmark directions are woven seamlessly into the dialogue.",
-      "fun_and_engagement": "A strong, dialogue-driven bridging quest that organically sets up the climax at the bailiff's office while giving the player meaningful agency in how to handle the priest."
+      "narrative_sense": "Strong branching and logical consequences, but the 'abandon' path mechanically allows Henry to walk away with the silver chalice without Benesh reacting to the theft.",
+      "epistemic_hygiene": "Flawless knowledge gating. The 'cover' and 'evade' dialogues smoothly navigate the priest's questions without leaking facts, and Benesh's knowledge state perfectly aligns with the predecessor quest.",
+      "voice_fluency": "Exceptional dialogue. Henry's deflections ('does it matter how?', 'I took it off a bandit') sound exactly like his practical, wry self. The priest and Benesh are highly distinct and period-appropriate.",
+      "period_bible_fit": "Brilliant adaptation of historical church dynamics and use of existing NPC assets, but held back slightly by the engine limitation of the priest's base daily routine being at a graverobber's mill.",
+      "fun_and_engagement": "A gripping 'law vs conscience' dilemma. Do you lie to a priest to protect an innocent man, or tell the truth and trigger a dangerous confrontation? Excellent, grounded stakes."
     },
-    "executive_summary": "A highly authentic, period-accurate bridging quest in the 'In the Stocks' chain that delivers excellent character voices and a compelling moral choice. However, the scene requires human attention to fix a glaring logic contradiction on the 'cover' branch and awkward conversational stitching if played immediately after its predecessor.",
-    "player_experience": "The player enjoys a tense, well-written continuation of the bell-ringer's story, facing a satisfying dilemma over whether to expose the sacristan to the priest. The dialogue is grounded and the period texture is rich. However, players who choose to invent a bandit story but still name Benesh to the priest will be baffled when Benesh celebrates that his name was kept completely secret. Players will also notice jarring dialogue repetition at the very start of the quest if chaining directly from the previous one.",
+    "executive_summary": "A stellar, highly engaging continuation of the 'In the Stocks' chain. The scene leverages a classic law-vs-conscience dilemma, forcing the player to either lie to a priest to protect a wronged friend or tell the truth and ignite a dangerous confrontation. The dialogue is remarkably authentic to KCD2's tone, and the writer's brilliant workaround for a mismatched NPC body (using a gravedigger's noble coat to depict a corrupt sacristan's embezzlement) is exceptional. The only significant flaws are a base routine clash for the priest and a mechanical loophole in the abandon branch.",
+    "player_experience": "Players will feel a strong sense of moral agency. The branching paths for returning the chalice—whether telling the truth, inventing a clever cover story about a bandit, or bluntly evading the priest's questions—all feel deeply rewarding and in-character for Henry. The stakes escalate naturally based on the player's choices.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Structurally clever hand-off to the next quest in the chain upon telling the priest the truth."
+        "note": "Excellent transition into the next quest; telling the truth naturally shifts the objective from delivery to persuasion."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Functions correctly."
+        "note": "Smooth flow that perfectly retains logic without the optional questions."
       },
       {
         "path_id": "deliver_cover",
-        "status": "BROKEN",
-        "note": "Henry explicitly names Benesh to Father Adam, but Benesh's hand-in dialogue blindly assumes his name was kept out of it."
+        "status": "PASS",
+        "note": "Great bespoke lie about finding the chalice on a bandit, with believable reactions from the priest."
       },
       {
         "path_id": "deliver_evade",
         "status": "PASS",
-        "note": "Evading the priest's questions resolves cleanly."
+        "note": "Henry's blunt refusal to answer is perfectly in character and yields a fantastic character moment with the priest."
       },
       {
         "path_id": "giver_kept",
         "status": "PASS",
-        "note": "The rogue branch is handled well."
+        "note": "Logical consequence for keeping the item; Benesh rightfully treats Henry as a thief."
       },
       {
         "path_id": "abandon",
-        "status": "PASS",
-        "note": "Clean exit."
+        "status": "MINOR_ISSUES",
+        "note": "Mechanically allows Henry to keep the chalice without Benesh treating it as a theft, unlike the 'keep' path."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "895f926a2b54",
-        "field": "npc_quest_lines.log_completed_fibbed",
-        "line_ref": "M02",
-        "current_text": "I told Father Adam a tale about how I came by the chalice. He didn't believe a word of it, reminded me that lying to a priest is a grave sin, and took the cup. It's back on the altar, but he'll remember my face. Benesh says he owes me and will answer whatever I ask him.",
-        "problem": "Journal entry is long (57 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is too long (57 words) and exceeds the micro-quest target size.",
-        "proposed_fix": "I returned the chalice to Father Adam with a tale about how I found it. He didn't believe me, but he accepted it anyway.",
-        "human_options": []
+        "field": "npc_seed_answer[kkut_additive_man_52:help_2].text",
+        "line_ref": "Benesh's help_replies",
+        "current_text": "",
+        "problem": "Benesh's third help reply has him claiming he is content and currently ringing the bells, which completely contradicts the quest premise that he was fired, disgraced, and hauls stone.",
+        "proposed_fix": "I've enough trouble earning my bread without taking on yours, lad.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
@@ -91,74 +92,65 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "HUMAN_DECISION",
         "quest_id": "895f926a2b54",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P3.18 / P3.23",
+        "field": "npc_cast[kkut_additive_man_135]",
+        "line_ref": "Father Adam's Cast Body / Routine",
         "current_text": "",
-        "problem": "On the `cover` branch, Henry explicitly tells Father Adam that Benesh recognised the cup (P3.18), prompting the priest to vow Benesh will never set foot in the tower again. Yet at hand-in (P3.23), Benesh celebrates: 'It's back on the altar and the priest knows nothing of me. Good.'",
+        "problem": "Father Adam is the parish priest, but his KCD2 body runs a `milling` routine at a graverobber's home (`maliruvLek_vykradaciHrobuHome`) 12 hours a day. This completely contradicts his bio (reviewing ledgers, walking the nave) and his quest role.",
         "proposed_fix": "",
         "human_options": [
-          "Add a conditional `thanks_named` node for when Henry names Benesh, where Benesh is furious that Henry ruined his chance at returning to the church.",
-          "Rewrite `tell_named` and `tell_named_reply` so Henry names a generic townsman instead of Benesh, preserving the current `thanks` node logic."
-        ]
-      },
-      {
-        "issue_id": "M01",
-        "source": "quest_lint",
-        "severity": "major",
-        "category": "reachability",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "895f926a2b54",
-        "field": "quest_lint:emitted",
-        "line_ref": "",
-        "current_text": "",
-        "problem": "`quest_lint.py` [emitted]: holder ExitScript names quest 506fd2dfa88c",
-        "proposed_fix": "",
-        "human_options": [
-          "If intentional cross-quest chaining (e.g. `find_holder_lead_next`), whitelist `next_quest` in `quest_lint.py`.",
-          "Otherwise fix the emitted Skald XML / Lua mismatch."
-        ]
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "895f926a2b54",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01-P1.03",
-        "current_text": "",
-        "problem": "Conversational stitching overlap. The predecessor quest ended with Benesh saying 'One thing more... Carry the cup back...'. This scene starts with Benesh repeating the exact same `offer` text if Henry asks the `opener`, breaking conversational flow.",
-        "proposed_fix": "",
-        "human_options": [
-          "Remove the offer dialogue from the end of the predecessor scene and let this scene handle the transition entirely.",
-          "Change this scene's `opener` and `offer` to acknowledge the immediate hand-off (e.g., Henry: 'I'm ready to take it to the priest now.')."
-        ]
+          "Find a valid priest NPC with a church-based or idle routine to recast Father Adam.",
+          "If no such NPC exists, rewrite his bio and dialogue to explain why the priest is hiding out or working at the graverobber's mill (e.g., a secret debt or penance)."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "reward_world",
+        "severity": "major",
+        "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "895f926a2b54",
-        "field": "npc_quest_lines.ExitScript",
-        "line_ref": "M01",
+        "field": "npc_quest_lines.abandon",
+        "line_ref": "Path P6 - abandon branch",
         "current_text": "",
-        "problem": "Pre-detected lint: holder ExitScript names quest 506fd2dfa88c instead of the expected target hook.",
+        "problem": "If Henry abandons the quest after accepting, he says 'I can't help you' and walks away while still holding the priceless silver chalice in his inventory. Benesh simply accepts this ('I'll manage on my own') instead of treating it as theft, creating a narrative and mechanical loophole.",
         "proposed_fix": "",
         "human_options": [
-          "Update the ExitScript to point to the correct subsequent quest ID in the chain."
-        ]
+          "Remove the `abandon` branch entirely once the cup is in Henry's possession, forcing the player to either deliver the chalice or explicitly choose the `keep` branch.",
+          "Add an ExitScript to the `abandon` branch that removes the silver chalice from Henry's inventory and returns it to Benesh, updating the dialogue to reflect Henry handing it back."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Expanding the visitation record into a multi-part chain where the stolen chalice must be returned discreetly preserves the emotional core and human stakes of the bell-ringer seeking to clear his name while fearing retaliation.",
+    "source_sympathy_note": "A superb, expanded adaptation of the historical visitation record (#233). It takes the core fact—a bell-ringer blamed for a sacristan's theft—and transforms it into a tense, multi-part parish noir where the player must navigate the social fallout.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Perfectly reflects the 1379-1382 Visitation record (#233) regarding a bell-ringer wrongfully imprisoned for missing church ornaments while the sacristan evaded all scrutiny."
+    "historical_grounding_note": "The quest perfectly integrates 1403 Bohemian church life, authentically referencing the stocks, the offertory box, the sacristan's keys, and the role of the bailiff in resolving secular/clerical disputes.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Paul Schmidt's cast body (a gravedigger wearing a noble courtier's coat) is brilliantly justified by his bio as a corrupt, lazy sacristan who embezzles alms to buy fine clothes and lingers at his lodgings instead of the church. However, Father Adam's base engine routine drastically clashes with his role, and Benesh has one ungated help reply that contradicts the quest premise.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Benesh",
+        "soul_name": "kkut_additive_man_52",
+        "status": "UPDATE_BIO",
+        "note": "His third help reply claims he is still happily ringing the bells, contradicting the entire quest premise that he was disgraced and fired."
+      },
+      {
+        "role": "Father Adam",
+        "soul_name": "kkut_additive_man_135",
+        "status": "RECAST_NPC",
+        "note": "His daily routine is milling at a graverobber's home, completely contradicting his role as a parish priest who reviews ledgers and walks the nave."
+      },
+      {
+        "role": "Paul Schmidt",
+        "soul_name": "kkut_man_51",
+        "status": "PASS",
+        "note": "The noble clothing and gravedigger routine are perfectly weaponized by the bio to depict him as a corrupt, lazy embezzler."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "the-bell-ringer-s-name",
@@ -402,10 +394,10 @@
           "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Father Adam",
-          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "text": "The bailiff won't take a priest's word alone against his sacristan, and Benesh won't come for my asking. Persuade him to stand with us at first light, and you'll have thirty groschen from the offertory.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "506fd2dfa88c:npc_quest_text.offer",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "truth"
         },
@@ -416,7 +408,7 @@
           "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
           "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "506fd2dfa88c:npc_quest_lines.accept",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "next_accept"
         },
@@ -427,7 +419,7 @@
           "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "506fd2dfa88c:npc_quest_lines.agreed",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "next_accept"
         },
@@ -626,10 +618,10 @@
           "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Father Adam",
-          "text": "Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers.",
+          "text": "The bailiff won't take a priest's word alone against his sacristan, and Benesh won't come for my asking. Persuade him to stand with us at first light, and you'll have thirty groschen from the offertory.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "506fd2dfa88c:npc_quest_text.offer",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "truth"
         },
@@ -640,7 +632,7 @@
           "text": "All right. I'll go to Benesh and bring him round, if he can be brought.",
           "ui_prompt": "All right. I'll go to Benesh and bring him round, if he can be brought.",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "506fd2dfa88c:npc_quest_lines.accept",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "next_accept"
         },
@@ -651,7 +643,7 @@
           "text": "Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_506fd2dfa88c_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "506fd2dfa88c:npc_quest_lines.agreed",
           "dialog_file": "q_895f926a2b54_holder.xml",
           "sequence_name": "next_accept"
         },
@@ -904,8 +896,8 @@
           "line_id": "[P3.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Benesh the bell-ringer recognised it. He told me where it belonged.",
-          "ui_prompt": "Benesh the bell-ringer recognised it. He told me where it belonged.",
+          "text": "I showed it to a silversmith in town. He recognised the church's mark and pointed me here.",
+          "ui_prompt": "I showed it to a silversmith in town. He recognised the church's mark and pointed me here.",
           "string_name": "moonshine_names_q_895f926a2b54_holder_tell_named",
           "provenance": "npc_quest_lines.tell_named",
           "dialog_file": "q_895f926a2b54_holder.xml",
@@ -915,7 +907,7 @@
           "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Father Adam",
-          "text": "Benesh? He knows this cup well, having had it long enough. I'll take it and thank you, but that thief won't set foot in my tower again.",
+          "text": "The Lord works through mysterious messengers. I'll take it and thank you. Go with God.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_holder_tell_named_reply",
           "provenance": "npc_quest_lines.tell_named_reply",

@@ -1,40 +1,40 @@
-# A Gentleman's Word (`264c9b0cae91`) — Score: **76.9 / 100** (`NEEDS_HUMAN_DECISION`)
+# A Gentleman's Word (`264c9b0cae91`) — Score: **63.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *A Gentleman's Word* (`a-knave-by-birth`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`14/23` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest 'A Gentleman's Word' is a strong, historically grounded adaptation of its source material, successfully capturing the tension between noble pride and tradesman pragmatism. The characters have distinct voices, and the dilemma of a noble refusing to pay for labor while needing his lineage proof works beautifully within the KCD2 framework. However, a major issue exists with a promised physical reward (hat and gloves) failing to transfer due to an empty `reward_class`, and there are minor conversational stitching bugs on the mediation (broker) path.
+**Summary:** The quest is a functional 'retrieve' with a full suite of resolution options (pay, persuade, threaten, broker). However, it suffers from several epistemic breaks: the target fails to actually demand the 30 groschen debt in his dialogue before Henry offers to pay it, and the post-quest NPC knowledge topics are incorrectly written as if the quest is still ongoing. The stitching between the walk-up hook and Henry's opener is also disconnected.
 
-**Player Experience:** Players will enjoy dealing with Geoffrey's haughty but impoverished demands and Erhard's stubborn insistence on being paid. The dialogue is snappy and well-characterized. The multiple resolution paths (pay, persuade, threaten, or mediate an apology) offer excellent player agency. The experience is slightly marred if they notice that Geoffrey's promised hat and gloves don't actually appear in their inventory, and the conversational loop when returning to Erhard during the mediation path feels a bit robotic.
+**Player Experience:** Players will enjoy the varied ways to deal with the stubborn scribe, from brokering an apology to paying the debt. The dialogue mostly captures the haughty nobleman and the meticulous tradesman well. However, observant players will notice Henry paying a debt the scribe didn't explicitly ask for, and the narrative misses the fun twist from the source story about the letter potentially being a forgery.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
-| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **76.9** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Character Voice & 1403 Period Craft | **20.1** | 25.0 |
+| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
+| **Overall Quality Score** | **63.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The plot causality is sound and the dispute is well-constructed. However, the empty `reward_class` completely undermines the narrative climax where Geoffrey explicitly hands over a hat and gloves. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally excellent. Even on the minimal exposition path, the scribe cleanly provides the missing context (the unpaid wages) before Henry acts. However, the broker path forces Henry and Erhard to repeat their initial greeting and refusal verbatim, breaking conversational continuity. |
-| **Voice & Journal Fluency** | **5 / 5** | Superb character voices. Erhard's clipped, practical dialogue ('Coin is coin', 'A seal is a man's blood') contrasts perfectly with Geoffrey's aristocratic entitlement ('suffer these indignities', 'insolent scribe'). The gallows humor in the giver-dead log is flawless. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | The tone, moral latitude, and local flavor (Italian Court) are excellent. A minor deduction for using a pure compass bearing ('north-east of my door') in the directions, which violates the landmark-only navigation rule. |
-| **Fun, Stakes & Agency** | **4 / 5** | The 'hear both sides' structure is highly engaging, as neither character is entirely in the right. The player has genuine agency in how to resolve the dispute, though the mechanical reward failure dampens the final payoff. |
+| **Narrative Sense & Causality** | **4 / 5** | The branching logic works and the dispute is clear, but the 'broker' path implies Erhard considers the debt paid via an apology in a slightly confusing way, and the 'pay' path lacks setup. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Henry offers to pay a debt that Erhard hasn't mentioned in the quest dialogue, and the post-quest knowledge topics are temporally broken. |
+| **Voice & Journal Fluency** | **3 / 5** | The stitching between the walk-up hook and Henry's opener is highly disconnected. Some completed journal logs abruptly stop before mentioning the hand-in and reward. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Excellent use of mundane stakes, class-appropriate voice (the haughty noble vs the clipped tradesman), and correct terminology like 'groschen' and 'Italian Court'. |
+| **Fun, Stakes & Agency** | **3 / 5** | The multiple paths are good, but dropping the source story's twist about the forged letter makes the scribe's motivation purely financial, which is less compelling. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *A Gentleman's Word*) | **`SYMPATHETIC`** | The quest perfectly preserves the core character dynamics and historical honor stakes (the insult of being called a knave). While the engine adaptation drops the option to deliver the letter to the insulter, this is an acceptable, documented scope compression that maintains the emotional heart of the dispute. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The dispute over a sealed letter of lineage to counter defamation (as seen in the 1405 Kuneš/Vaník record) is historically accurate. References to Michaelmas, the Italian Court, and the value of a physical wax seal ('a man's blood poured in wax') firmly anchor the quest in 1403 Kuttenberg. |
+| **Source Story Adaptation** (`generated-stories.md`: *A Gentleman's Word*) | **`PARTIAL_DRIFT`** | The core dispute over the unpaid fee is intact, but the scene completely drops the scribe's claim that the letter is a recent forgery (newer than the seal), which flattens the dispute into a simple debt collection rather than a question of authentic lineage. It also lacks the alternative hand-in to the insulting rival. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The references to the Italian Court, scribal fees for copies, Michaelmas, and public insults to lineage align well with the provided archival records and 1403 Kuttenberg setting. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a custom letter from the scribe with all four paths, then a `deliver` whose destination Henry chooses. The letter can carry a few lines of real text and a forged look if the scribe is right; that fact is fixed at generation and only the completed logs know it. No duel.
@@ -88,30 +88,39 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Both the giver and target have 'after_quest' knowledge topics that are written in the present tense, asserting that the scribe still holds the letter. Additionally, the giver's bio describes him spending evenings in taverns, but his engine routine keeps him strictly on the street.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Geoffrey of Danemark (`kkut_additive_man_218`) | nobleman | noble (~374g): headwear: Chaperon, Coif; weapons: Basilard (sword) | **`UPDATE_BIO`** | His 'after_quest' knowledge needs to reflect that he has his letter back. His long_bio must be updated to replace tavern visits with loitering on the street to match his routine. |
+| **target** | Erhard Dietrich (`kkut_additive_man_7`) | townsman | burgher (~533g): clothes: Gallant coat; headwear: Embroidered hood | **`UPDATE_BIO`** | His 'after_quest' knowledge needs to be updated to reflect that he no longer holds the letter. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`0` issues)
 
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here is the ` — slate: 'a fine hat and a pair of gloves he no longer wears, the sort a man is noticed in'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Geoffrey explicitly promises and says he is handing over 'a fine hat and gloves', but `reward_class` is empty and `reward_groschen=0`, meaning the player receives absolutely nothing in their inventory.)
-  - *Current text:* "Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Assign an appropriate clothing item GUID (e.g., a noble's hat/chausses) to `reward_class`.
-  - **Option 5:** Change `reward_groschen` to 40 and rewrite the `offer` and `thanks` dialogue to offer silver instead of old clothes.
-- **[MINOR] L02** (epistemic) at `npc_quest_lines.brokered` (npc_quest_lines.brokered): Conversational stitching loop: In the `broker` path, when Henry returns to Erhard with Geoffrey's apology, the graph forces them to repeat `open` ('I've come for Geoffrey's sealed letter') and `refuse` ('He brought empty hands...') exactly as if they had never spoken.
-  - **Option 1:** Create a dedicated `return_brokered` entry point in Erhard's root dialogue that bypasses `open` -> `refuse` if Henry has secured the apology.
-  - **Option 2:** Add a condition to `open`/`refuse` that triggers alternate 'Welcome back' dialogue when the quest is in the brokering state.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`8` issues)
 
-- **[MINOR] L05** (bible_period) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Directions use a compass bearing ('just a short walk north-east of my door here'), which violates the 'never compass bearings alone' guideline.
-  - *Proposed Rewrite:* "Excellent. You'll find that insolent scribe near Town Hall Street, by the Italian Court. Bring my seal back swiftly, lad."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence has an empty string, meaning the giver stares silently before the choice menu appears.
-  - *Proposed Rewrite:* "<sigh> To be treated like a commoner by these grubbing burghers..."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener ('Is there anything I can help you with?') instead of responding to the giver's noble status or visible annoyance.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like a man with a grievance, My Lord. Is there something I can do?"
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.refuse` (npc_quest_lines.refuse): Erhard demands ONLY an apology in his refuse line, making Henry's subsequent 'pay' option an epistemic leap. It also misses the source story twist about the forgery.
+  - *Proposed Rewrite:* "He brought empty hands for the copy last Michaelmas. The letter stays locked up until he pays the thirty groschen he owes me, or admits he tried to cheat a working man. And between us? That 'ancient' letter is a good deal newer than the wax seal."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_218:the_sealed_letter].text` (npc_knowledge[kkut_additive_man_218:the_sealed_letter]): Topic is gated after_quest but written in the present tense as if he still lacks the letter.
+  - *Proposed Bio Update:* "Thanks to you, I have my original letter of lineage back from Erhard. I can finally answer Hynek's insults at the Italian Court and prove my grandfather's noble birth. The whole matter was a dreadful humiliation, but it is settled."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_7:the_sealed_letter].text` (npc_knowledge[kkut_additive_man_7:the_sealed_letter]): Topic is gated after_quest but written as if he still holds the letter in his chest.
+  - *Proposed Bio Update:* "The high-born beggar finally got his precious letter of lineage back. Whether he paid the thirty groschen or just swallowed his pride, he's no longer my problem. I have honest charters to draft."
+- **[MINOR] L04** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (npc_quest_lines.opener): Stitching mismatch: Geoffrey's greet_offer says 'You look like a man who knows how to run an errand', but Henry replies 'You look like you're waiting for something.'
+  - *Proposed Rewrite:* "An errand? What kind of work is it?"
+- **[MINOR] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.brokered_yes` (npc_quest_lines.brokered_yes): Erhard says 'work done is work paid for' when accepting Geoffrey's apology, even though he is specifically NOT getting paid on the broker path.
+  - *Proposed Rewrite:* "Ha! The high-born beggar finally bends. Very well, if he admits he's a cheat, I'll consider the debt settled in pride. Here is his precious seal."
+- **[MINOR] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_paid` (npc_quest_lines.log_completed_paid): The completed log for the 'pay' branch abruptly ends after getting the letter, failing to mention handing it back to Geoffrey or receiving the reward.
+  - *Proposed Rewrite:* "I paid the scribe some silver from my own purse to get the letter back. I brought it to Geoffrey, who rewarded me with his old hat and gloves."
+- **[MINOR] L07** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_brokered` (npc_quest_lines.log_completed_brokered): The completed log for the 'broker' branch abruptly ends after getting the letter, failing to mention handing it back to Geoffrey or receiving the reward.
+  - *Proposed Rewrite:* "I told Erhard what he wanted to hear from Geoffrey, and he handed over the sealed letter. I took it back to Geoffrey, who gave me a fine hat and gloves."
+- **[POLISH] L08** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_218].long_bio` (npc_person[kkut_additive_man_218].long_bio): Bio claims he spends afternoons and evenings in taverns, but his engine routine has him loitering on the street (hradecka parcel05) until 20:00 and then sleeping.
+  - *Proposed Bio Update:* "Geoffrey of Danemark wakes late in his rented rooms near the Italian Court, listening to the sounds of Kuttenberg already well into its day. He arrived in the town last Easter, securing lodging on the promise of rents from his estates, a promise that has worn dangerously thin. He spends his mornings carefully brushing the dust from his doublet and checking the cuffs of his sleeves for fraying threads, ensuring he looks every inch the wealthy gentleman. By midday, he is walking the streets around the mint, keeping his chin high and his steps measured. He waves his hands dismissively at the merchants calling out their wares, a gesture practiced to hide the fact that he cannot afford to buy a single apple. He spends his afternoons and evenings loitering near his rented rooms, speaking loudly of his grand investments to anyone who will listen, all while keeping a nervous eye on the door for anyone he might owe money. At night, he retreats to his rented bed, terrified of being exposed as a fraud. Geoffrey speaks slowly, using grand titles, and absolutely refuses to swear, believing profanity is beneath his station. He is fiercely vain about his bought lineage, as it is the only thing standing between him and the common dirt."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -132,13 +141,13 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth flow, solid persuasion logic. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Epistemic hygiene holds up because Erhard volunteers the missing context. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Natural fallback to threats. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threats fit Henry's available repertoire. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Clean resolution. Dialogue avoids specifying the exact groschen amount, masking the 30 vs 20 lore/mechanic discrepancy. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Conversational stitching error: Henry and Erhard repeat the `open` and `refuse` lines exactly when Henry returns from Geoffrey with the apology. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard abandon flow. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Disconnect between greet_offer and opener. Persuade works well. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same hook disconnect. No epistemic bleed on the minimum path. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Standard Skald loop to threaten works as expected. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threaten path works fine. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 30 groschen | **MINOR_ISSUES** | Henry offers to pay the debt before Erhard has actually mentioned the 30 groschen in dialogue. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Erhard's response 'work done is work paid for' is slightly awkward when he only receives an apology. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Abandon path functions correctly. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -151,32 +160,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Geoffrey of Danemark:** *"Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Retrieve it, and I'll give you a fine hat and gloves I no longer wear."*
-3. **Pick Choice:** `"Why did the scribe lock your letter away?"` → **Henry:** *"Why did the scribe lock your letter away?"*
-4. **Geoffrey of Danemark:** *"I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Geoffrey of Danemark:** *"Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad."*
-7. **HUD Objective:** `Get the sealed letter from Erhard.`
-8. **Journal Entry:** *"Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court."*
-9. **Pick Choice:** `"I've come for Geoffrey's sealed letter."` → **Henry:** *"I've come for Geoffrey's sealed letter."*
-10. **Erhard Dietrich:** *"He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages."*
-11. **Pick Choice:** `"You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box."` → **Henry:** *"You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box."*
-12. **Erhard Dietrich:** *"Fine, take it. The parchment isn't worth the ache in my head from arguing about it."*
-13. **Journal Entry:** *"I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark."*
-14. **Opening Greeting (Geoffrey of Danemark):** *"Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Geoffrey of Danemark:** *"Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you."*
-17. **Journal Entry:** *"I managed to talk the stubborn scribe into handing over the sealed letter. I brought it back to Geoffrey, who gave me a fine hat and gloves."*
+1. **Opening Greeting (Geoffrey of Danemark):** *"Mind your step, peasant, you're kicking dust on my boots... Actually, wait a moment. You look like a man who knows how to run an errand."*
+2. **Pick Choice:** `"You look like you're waiting for something."` → **Henry:** *"You look like you're waiting for something."*
+3. **Geoffrey of Danemark:** *"Erhard the scribe locked my family's sealed letter of lineage in his chest. Without it, I can't prove my birth against insults at the Court. Get it back for me, and I'll give you a fine hat and gloves I no longer wear."*
+4. **Pick Choice:** `"Why did the scribe lock your letter away?"` → **Henry:** *"Why did the scribe lock your letter away?"*
+5. **Geoffrey of Danemark:** *"I engaged him to draft a copy last autumn. Instead of accepting a gentleman's promise of later payment, the stubborn fool seized my property out of spite."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Geoffrey of Danemark:** *"Excellent. You'll find that insolent scribe near Town Hall Street, just a short walk north-east of my door here. Bring my seal back swiftly, lad."*
+8. **HUD Objective:** `Get the sealed letter from Erhard.`
+9. **Journal Entry:** *"Geoffrey of Danemark needs his family's sealed letter back to prove his noble birth. It's currently held by Erhard, a scribe at the Italian Court."*
+10. **Pick Choice:** `"I've come for Geoffrey's sealed letter."` → **Henry:** *"I've come for Geoffrey's sealed letter."*
+11. **Erhard Dietrich:** *"He brought empty hands for the copy last Michaelmas. The letter stays locked up until he admits he tried to cheat a working man out of his wages."*
+12. **Pick Choice:** `"You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box."` → **Henry:** *"You've kept it long enough. A seal is a nobleman's proof, and it does you no good locked away in a box."*
+13. **Erhard Dietrich:** *"Fine, take it. The parchment isn't worth the ache in my head from arguing about it."*
+14. **Journal Entry:** *"I have the sealed letter from Erhard Dietrich. I should take it back to Geoffrey of Danemark."*
+15. **Opening Greeting (Geoffrey of Danemark):** *"Well? Have you retrieved my letter from that insolent scribe yet, or must I continue to suffer these indignities at Court?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Geoffrey of Danemark:** *"Ah, my family's seal! You have done a gentleman a great service today. Here is the hat and the gloves I promised you."*
+18. **Journal Entry:** *"I managed to talk the stubborn scribe into handing over the sealed letter. I brought it back to Geoffrey, who gave me a fine hat and gloves."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"You've kept it long enough. A seal is a nobleman…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"You've kept it long enough. A seal is a nobleman…"` → `"Open the chest and give me the letter, or I'll s…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"Open the chest and give me the letter, or I'll s…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"I have some silver here. Will this cover his deb…"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"What if Geoffrey admits he was wrong to withhold…"` → `"Erhard says you must admit you tried to cheat a …"` → `"I've come for Geoffrey's sealed letter."` → `"Geoffrey admits he tried to cheat you out of you…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're waiting for something."` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"You've kept it long enough. A seal is a nobleman…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're waiting for something."` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"You've kept it long enough. A seal is a nobleman…"` → `"I've come for Geoffrey's sealed letter."` → `"Open the chest and give me the letter, or I'll s…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're waiting for something."` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"Open the chest and give me the letter, or I'll s…"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 30 groschen)*: `"You look like you're waiting for something."` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"I have some silver here. Will this cover his deb…"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look like you're waiting for something."` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I've come for Geoffrey's sealed letter."` → `"What if Geoffrey admits he was wrong to withhold…"` → `"Erhard says you must admit you tried to cheat a …"` → `"Geoffrey admits he tried to cheat you out of you…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're waiting for something."` → `"Why did the scribe lock your letter away?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

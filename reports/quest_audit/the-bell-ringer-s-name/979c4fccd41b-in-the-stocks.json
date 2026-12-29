@@ -13,182 +13,122 @@
   "report_md": "the-bell-ringer-s-name/979c4fccd41b-in-the-stocks.md",
   "scorecard": {
     "quest_id": "979c4fccd41b",
-    "overall_score": 82.0,
-    "raw_score": 83.5,
-    "mechanical_subscore": 15.8,
-    "sense_epistemic_subscore": 24.7,
-    "voice_period_subscore": 23.1,
+    "overall_score": 91.3,
+    "raw_score": 95.8,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 27.8,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 20.0,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
       "narrative_sense": 5,
-      "epistemic_hygiene": 3,
+      "epistemic_hygiene": 4,
       "voice_fluency": 5,
-      "period_bible_fit": 4,
+      "period_bible_fit": 5,
       "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "Flawless setup and causality. The stakes are clear and grounded, the motivations make sense, and the chaining into the next quest is handled seamlessly.",
-      "epistemic_hygiene": "One major leak: the 'log_named' journal entry claims Benesh's proof is 'his own eyes' watching Paul through a shutter, which is never spoken in dialogue. Otherwise excellent.",
-      "voice_fluency": "Voices are distinct and highly authentic. Benesh's desperate commoner phrasing and Paul Schmidt's haughty, sanctimonious tone are top-tier.",
-      "period_bible_fit": "Except for two minor uses of modern time units ('minutes'/'minute'), the text perfectly adheres to the bible's restrictions and off-screen boundaries.",
-      "fun_and_engagement": "Provides a deeply satisfying low-stakes mystery with a solid antagonist and multiple distinct, supported gameplay vectors for retrieval."
+      "narrative_sense": "Brilliant causality and use of the 'unyielding' constraint to force environmental problem-solving.",
+      "epistemic_hygiene": "Minor bleed if the player lockpicks the chest without returning to Benesh first, causing Henry to reference the chest prematurely in the turn-in line.",
+      "voice_fluency": "Outstanding, sharp dialogue across all three characters. Elsbeth's fearful pragmatism and Paul's pious hypocrisy are top-tier.",
+      "period_bible_fit": "Flawless adherence to mundane stakes, social class norms, and KCD2 offscreen mechanics (hospitality reward, schedule overrides).",
+      "fun_and_engagement": "Strong stakes, multiple viable approaches (door bribe, key bribe, threat, pure stealth), and a highly satisfying hook for the next quest in the chain."
     },
-    "executive_summary": "A structurally superb and highly engaging first part of a 'parish noir' chain. The quest smartly adapts historical visitation records into a compelling law-vs-conscience narrative. Character voices are excellent and the integration of multiple infiltration vectors (bribing/intimidating the house-girl, stealth) is flawlessly executed. A few minor polish issues and one notable epistemic leak in a journal entry require fixing, but the quest is essentially ready to ship.",
-    "player_experience": "Players will enjoy a classic KCD 'street-level investigation' feel. The dynamic between the wronged, desperate bellringer and the smooth, haughty sacristan provides clear motivation. The ability to use coin, threats, or stealth to access the sacristan's heavily guarded chest gives the player meaningful agency, and the smooth transition into the next quest provides excellent narrative momentum.",
+    "executive_summary": "Quest 'In the Stocks' is a masterfully written, highly grounded adaptation of 1379 Prague archidiaconal visitation records. The multi-path retrieve structure leverages the 'unyielding' tag flawlessly to force the player into a stealth, bribery, or intimidation resolution rather than a simple speech check. The character voice—from the bitter, ruined bell-ringer to the smooth, hypocritical sacristan and the terrified, pragmatic house-girl—is authentic, tense, and perfectly captures the stakes of 1403 commoner life. Only a minor epistemic bleed on the turn-in line (if the player bypasses the intermediate step) and a metadata fragment in the helper's bio require fixing.",
+    "player_experience": "Players are drawn in by a classic injustice hook—a ruined man punished for a crime he didn't commit. The fact that the target (Paul Schmidt) flatly refuses to be persuaded or threatened forces the player to switch tactics and engage with the environment. The house-girl Elsbeth provides an excellent alternative path: she can be bribed for the door latch (cheap), bribed for the key (expensive), or intimidated, and her dialogue reflects genuine fear and class dynamics. Finding the watch-shift clue in the chest adds a brilliant breadcrumb for the next quest in the chain. The offscreen hospitality reward fits the impoverished giver perfectly.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Epistemic leak in log_named and modern 'minute' unit in Elsbeth's dialogue."
+        "status": "PASS",
+        "note": "Smooth, compelling progression."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Epistemic leak in log_named."
+        "status": "PASS",
+        "note": "Holds together perfectly even if Henry skips the 'proof' question."
       },
       {
         "path_id": "helper_door",
-        "status": "MINOR_ISSUES",
-        "note": "Modern 'minutes' unit in Henry's coerce option."
+        "status": "PASS",
+        "note": "Cheap bribe path flows naturally."
       },
       {
         "path_id": "helper_threat",
         "status": "PASS",
-        "note": "Functions correctly; minor log length polish recommended."
+        "note": "Intimidation fits Henry's optional rougher edge."
       },
       {
         "path_id": "stolen_lockpick",
-        "status": "PASS",
-        "note": "Functions perfectly for stealth players."
+        "status": "MINOR_ISSUES",
+        "note": "Henry references the chest as 'just as you said' upon turn-in, even if he skipped the dialogue where Benesh mentions it."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean, sad exit with appropriate consequences."
+        "note": "Proper gallows-humor closure."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M04",
-        "source": "mechanical",
+        "issue_id": "L01",
+        "source": "llm_judge",
         "severity": "major",
-        "category": "voice_fluency",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.log_named",
-        "line_ref": "P1.27",
-        "current_text": "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock.",
-        "problem": "Journal entry is long (111 words; `bible.md` §3.2 micro-quest target is 13–33 words). — The journal asserts Henry knows Benesh's 'proof' was his own eyes watching Paul through the shutter, but Benesh never says this in the dialogue.",
-        "proposed_fix": "Paul Schmidt wouldn't listen. Benesh told me the chalice is locked in Paul's chest at the gravedigger's house on Ceska street. With Paul at the tavern all day, I might be able to pay the house-girl Elsbeth to let me in, or just pick the lock.",
-        "human_options": []
+        "field": "npc_quest_lines.give",
+        "line_ref": "npc_quest_lines.give",
+        "current_text": "",
+        "problem": "If the player bypasses Benesh after being rebuffed by Paul and lockpicks the chest on their own (Path 5), Henry's turn-in line 'out of Paul Schmidt's chest, just as you said' makes no sense because Benesh never told him about the chest.",
+        "proposed_fix": "Here. The parish chalice. I got it out of Paul Schmidt's chest.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.log_completed_stolen",
-        "line_ref": "P1.41",
+        "field": "npc_person[kkut_woman_45].long_bio",
+        "line_ref": "npc_person[kkut_woman_45].long_bio",
         "current_text": "",
-        "problem": "The completion log only mentions taking the chalice from the chest, missing the hand-in to Benesh and his instructions to return it to Father Adam.",
-        "proposed_fix": "I retrieved the chalice from Paul's chest and brought it to Benesh. He asked me to secretly return it to Father Adam so his name could be cleared.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.helper_door",
-        "line_ref": "P3.30",
-        "current_text": "I need a few minutes in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
-        "problem": "Matched `few minutes`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minutes' is used, violating the standard against anachronistic units of time.",
-        "proposed_fix": "I need a short while in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.helper_key_yes",
-        "line_ref": "P1.31",
-        "current_text": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be a minute. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
-        "problem": "Matched `minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minute' is used.",
-        "proposed_fix": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll be right back. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L06",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.log_scared",
-        "line_ref": "P4.32",
-        "current_text": "",
-        "problem": "Journal log is 52 words, slightly over the target length.",
-        "proposed_fix": "I frightened Elsbeth into leaving the gravedigger's side door on the latch. Paul's room is the first one inside, with his chest at the foot of the bed.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "npc_quest_lines.log_letin",
-        "line_ref": "P3.32",
-        "current_text": "",
-        "problem": "Journal log is 46 words, slightly over the target length.",
-        "proposed_fix": "I paid Elsbeth twenty groschen to leave the gravedigger's side door on the latch. Paul's room is the first one inside, with his chest at the foot of the bed.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "npc_quest_text.log_started",
-        "line_ref": "P1.14",
-        "current_text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
-        "problem": "Journal entry is long (74 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal log is 74 words, well over the 13-33 word target.",
-        "proposed_fix": "Benesh the bellringer claims Paul Schmidt the sacristan stole the parish chalice. I need to find Paul at Havel's tavern down the hill from the church and convince him to return it.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "audio_loc",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "979c4fccd41b",
-        "field": "moonshine_names_q_979c4fccd41b_holder_open",
-        "line_ref": "P1.15",
-        "current_text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-        "problem": "Dialogue choice prompt is very long (222 chars; concise literal prompts read cleaner in Skald menus). — Dialogue prompt is 222 characters long, which will overflow the UI. Needs to be a concise literal statement.",
-        "proposed_fix": "Benesh says you stole the chalice.",
-        "human_options": []
+        "problem": "Elsbeth's long_bio contains a cut-off metadata fragment ('...after her father's land was taken for a debt, and the ... talk her past her fear before she would do it.').",
+        "proposed_fix": "Elsbeth keeps the gravedigger's house on Ceska street, the last house before the churchyard wall, a few steps from the gate of the little parish church. She is up before the master to lay the fire, sweeps the step and the lane in front of the door where the whole street can see her, feeds the hens in the yard, fills the water tub and carries a jug each morning to the door of the back room, where the lodger, Paul Schmidt the sacristan, takes it without a word and shuts the door on her. The gravedigger is among his graves from the bells until dusk; from mid-morning the house is hers and the lodger's, and the lodger is at Havel's tavern down the hill from the church, so for most of the day it is hers alone, and she sits on the step with her broom across her knees and watches Ceska street go by. She came in from a village east of the town three winters ago, after her father's land was taken for a debt. She speaks quickly and low, glancing up and down the lane while she talks, and says 'God's truth' when she means it and 'I'm sure I don't know' when she does not want to. She calls a stranger 'sir' and the gravedigger 'the master', and the lodger 'Herr Schmidt' to his face and 'him in the back' to anyone else.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Adapts the historical 1379 Visitation record of a wrongfully accused bellringer and a corrupt sacristan perfectly into the game's mechanics, repurposing existing NPCs brilliantly.",
+    "source_sympathy_note": "Adapts the visitation record of a bell-ringer wrongfully imprisoned for stolen ornaments while the sacristan stole his wages, expanding it beautifully into a multi-part parish noir.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The tone, church hierarchy, and socio-economic dynamics (hauling stone, pawning gear, church gate watches) are deeply authentic to 1403 Bohemia."
+    "historical_grounding_note": "Accurately reflects parish politics, the stocks as local punishment, and the material value of church silver and winter coats.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The cast's routines, engine bodies, and personas align perfectly with their roles. The visual storytelling of Paul Schmidt wearing a 'noble' tier coat on a sacristan's wage perfectly matches Benesh's dialogue. However, Elsbeth's long_bio contains a cut-off fragment/metadata leak regarding her mechanic constraints.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Benesh",
+        "soul_name": "kkut_additive_man_52",
+        "status": "PASS",
+        "note": "Routine and persona match his ruined state perfectly."
+      },
+      {
+        "role": "Paul Schmidt",
+        "soul_name": "kkut_man_51",
+        "status": "PASS",
+        "note": "Excellent use of the target dress_target to visually demonstrate his embezzlement."
+      },
+      {
+        "role": "Elsbeth",
+        "soul_name": "kkut_woman_45",
+        "status": "UPDATE_BIO",
+        "note": "long_bio contains a fragment."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "the-bell-ringer-s-name",
@@ -388,7 +328,7 @@
           "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -399,8 +339,8 @@
           "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-          "ui_prompt": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
+          "text": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
+          "ui_prompt": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
           "string_name": "moonshine_names_q_979c4fccd41b_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_979c4fccd41b_holder.xml",
@@ -531,7 +471,7 @@
           "line_id": "[P1.27]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock.",
+          "text": "Paul refused to listen, so Benesh sent me to the gravedigger's house on Ceska street, where the sacristan lodges. The chalice is locked in Paul's chest. I could bribe the house-girl Elsbeth to let me in, or deal with the lock myself.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_named",
           "provenance": "npc_quest_lines.log_named",
@@ -575,7 +515,7 @@
           "line_id": "[P1.31]",
           "beat_kind": "spoken",
           "speaker": "Elsbeth",
-          "text": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be a minute. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
+          "text": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be long. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_helper_key_yes",
           "provenance": "npc_quest_lines.helper_key_yes",
@@ -655,7 +595,7 @@
           "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "895f926a2b54:npc_quest_text.offer",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "turnin"
         },
@@ -666,7 +606,7 @@
           "text": "All right. Give me the cup; I'll take it back to Father Adam.",
           "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
           "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "895f926a2b54:npc_quest_lines.accept",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -677,7 +617,7 @@
           "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "895f926a2b54:npc_quest_lines.agreed",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -689,6 +629,17 @@
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_completed_stolen",
           "provenance": "npc_quest_lines.log_completed_stolen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.42]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -842,7 +793,7 @@
           "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -853,8 +804,8 @@
           "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-          "ui_prompt": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
+          "text": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
+          "ui_prompt": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
           "string_name": "moonshine_names_q_979c4fccd41b_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_979c4fccd41b_holder.xml",
@@ -985,7 +936,7 @@
           "line_id": "[P2.20]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock.",
+          "text": "Paul refused to listen, so Benesh sent me to the gravedigger's house on Ceska street, where the sacristan lodges. The chalice is locked in Paul's chest. I could bribe the house-girl Elsbeth to let me in, or deal with the lock myself.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_named",
           "provenance": "npc_quest_lines.log_named",
@@ -1029,7 +980,7 @@
           "line_id": "[P2.24]",
           "beat_kind": "spoken",
           "speaker": "Elsbeth",
-          "text": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be a minute. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
+          "text": "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be long. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_helper_key_yes",
           "provenance": "npc_quest_lines.helper_key_yes",
@@ -1109,7 +1060,7 @@
           "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "895f926a2b54:npc_quest_text.offer",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "turnin"
         },
@@ -1120,7 +1071,7 @@
           "text": "All right. Give me the cup; I'll take it back to Father Adam.",
           "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
           "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "895f926a2b54:npc_quest_lines.accept",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -1131,7 +1082,7 @@
           "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "895f926a2b54:npc_quest_lines.agreed",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -1143,6 +1094,17 @@
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_completed_stolen",
           "provenance": "npc_quest_lines.log_completed_stolen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.35]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1363,7 +1325,7 @@
           "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1374,8 +1336,8 @@
           "line_id": "[P3.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-          "ui_prompt": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
+          "text": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
+          "ui_prompt": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
           "string_name": "moonshine_names_q_979c4fccd41b_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_979c4fccd41b_holder.xml",
@@ -1506,7 +1468,7 @@
           "line_id": "[P3.27]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock.",
+          "text": "Paul refused to listen, so Benesh sent me to the gravedigger's house on Ceska street, where the sacristan lodges. The chalice is locked in Paul's chest. I could bribe the house-girl Elsbeth to let me in, or deal with the lock myself.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_named",
           "provenance": "npc_quest_lines.log_named",
@@ -1539,8 +1501,8 @@
           "line_id": "[P3.30]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I need a few minutes in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
-          "ui_prompt": "I need a few minutes in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
+          "text": "I need a moment in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
+          "ui_prompt": "I need a moment in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know.",
           "string_name": "moonshine_names_q_979c4fccd41b_helper_door",
           "provenance": "npc_quest_lines.helper_door",
           "dialog_file": "q_979c4fccd41b_helper.xml",
@@ -1630,7 +1592,7 @@
           "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "895f926a2b54:npc_quest_text.offer",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "turnin"
         },
@@ -1641,7 +1603,7 @@
           "text": "All right. Give me the cup; I'll take it back to Father Adam.",
           "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
           "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "895f926a2b54:npc_quest_lines.accept",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -1652,7 +1614,7 @@
           "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "895f926a2b54:npc_quest_lines.agreed",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -1664,6 +1626,17 @@
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_completed_stolen",
           "provenance": "npc_quest_lines.log_completed_stolen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.42]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1896,7 +1869,7 @@
           "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1907,8 +1880,8 @@
           "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-          "ui_prompt": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
+          "text": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
+          "ui_prompt": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
           "string_name": "moonshine_names_q_979c4fccd41b_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_979c4fccd41b_holder.xml",
@@ -2039,7 +2012,7 @@
           "line_id": "[P4.27]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock.",
+          "text": "Paul refused to listen, so Benesh sent me to the gravedigger's house on Ceska street, where the sacristan lodges. The chalice is locked in Paul's chest. I could bribe the house-girl Elsbeth to let me in, or deal with the lock myself.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_named",
           "provenance": "npc_quest_lines.log_named",
@@ -2163,7 +2136,7 @@
           "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "895f926a2b54:npc_quest_text.offer",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "turnin"
         },
@@ -2174,7 +2147,7 @@
           "text": "All right. Give me the cup; I'll take it back to Father Adam.",
           "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
           "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "895f926a2b54:npc_quest_lines.accept",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -2185,7 +2158,7 @@
           "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "895f926a2b54:npc_quest_lines.agreed",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -2197,6 +2170,17 @@
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_completed_stolen",
           "provenance": "npc_quest_lines.log_completed_stolen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.42]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -2429,7 +2413,7 @@
           "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -2440,8 +2424,8 @@
           "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
-          "ui_prompt": "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further.",
+          "text": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
+          "ui_prompt": "Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly.",
           "string_name": "moonshine_names_q_979c4fccd41b_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_979c4fccd41b_holder.xml",
@@ -2575,7 +2559,7 @@
           "text": "One thing more, lad, and then we're square. Carry the cup back to Father Adam behind the church, and say nothing of me or Paul. Make up whatever story you like, and I'll answer anything you want to know about this town.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "895f926a2b54:npc_quest_text.offer",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "turnin"
         },
@@ -2586,7 +2570,7 @@
           "text": "All right. Give me the cup; I'll take it back to Father Adam.",
           "ui_prompt": "All right. Give me the cup; I'll take it back to Father Adam.",
           "string_name": "moonshine_names_q_895f926a2b54_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "895f926a2b54:npc_quest_lines.accept",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -2597,7 +2581,7 @@
           "text": "Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_895f926a2b54_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "895f926a2b54:npc_quest_lines.agreed",
           "dialog_file": "q_979c4fccd41b_giver.xml",
           "sequence_name": "next_accept"
         },
@@ -2609,6 +2593,17 @@
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_completed_stolen",
           "provenance": "npc_quest_lines.log_completed_stolen",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.31]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -2819,7 +2814,7 @@
           "line_id": "[P6.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest.",
+          "text": "Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_979c4fccd41b_log_started",
           "provenance": "npc_quest_text.log_started",

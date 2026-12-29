@@ -52,7 +52,9 @@ def pin_auto_fixes_to_db(
     results: list[tuple],
 ) -> int:
     """Explicit opt-in (`--pin-auto-fixes`): write AUTO_FIXABLE rewrites into `npc_quest_comment`
-    without ever overwriting human `User:` / editor notes."""
+    (for quest fields) and `npc_comment` (for `UPDATE_BIO` / `RECAST_NPC` bio findings) without
+    ever overwriting human `User:` / editor notes."""
+    import re
     conn = sqlite3.connect(db_path)
     conn.execute(
         """
@@ -66,11 +68,44 @@ def pin_auto_fixes_to_db(
         )
         """
     )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS npc_comment (
+            soul_name TEXT NOT NULL,
+            field TEXT NOT NULL,
+            comment TEXT NOT NULL,
+            text_then TEXT,
+            written_at TEXT NOT NULL,
+            PRIMARY KEY (soul_name, field)
+        )
+        """
+    )
     pinned = 0
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    bio_fld_re = re.compile(r"^(npc_[a-z_]+)\[([^\]]+)\](?:\.(.+))?$")
     for ctx, card in results:
         for iss in card.auto_fixable_issues:
-            if not iss.proposed_fix or "." not in iss.field:
+            if not iss.proposed_fix:
+                continue
+            mb = bio_fld_re.match(iss.field)
+            if mb:
+                tbl_b, bracket_inner, sub_fld = mb.group(1), mb.group(2), mb.group(3) or "cast"
+                soul_target = bracket_inner.split(":", 1)[-1].split("->", 1)[0].strip()
+                fld_key = f"{tbl_b}.{sub_fld}" if ":" not in bracket_inner and "->" not in bracket_inner else f"{bracket_inner}.{sub_fld}"
+                existing_b = conn.execute(
+                    "SELECT comment FROM npc_comment WHERE soul_name = ? AND field = ?",
+                    (soul_target, fld_key),
+                ).fetchone()
+                if existing_b and not str(existing_b[0]).startswith(("audit:", "roads:", "reader:")):
+                    continue
+                note_b = f'audit [{iss.fix_mechanism or "UPDATE_BIO"}]: {iss.problem} Try: "{iss.proposed_fix}"'
+                conn.execute(
+                    "INSERT OR REPLACE INTO npc_comment VALUES (?, ?, ?, ?, ?)",
+                    (soul_target, fld_key, note_b, iss.current_text or "", stamp),
+                )
+                pinned += 1
+                continue
+            if "." not in iss.field:
                 continue
             tbl, fld = iss.field.split(".", 1)
             if tbl not in ("npc_quest_text", "npc_quest_lines"):
@@ -122,6 +157,7 @@ def main() -> int:
     ensure_genai_python(need_llm=not args.no_llm)
 
     sys.path.insert(0, str(REPO_ROOT))
+    from tools.quest_audit.bio_checker import run_bio_consistency_checks
     from tools.quest_audit.graph_walker import ModQuestCorpus
     from tools.quest_audit.llm_judge import VerdictCache, create_vertex_client, estimate_cost_usd, evaluate_quest_with_llm
     from tools.quest_audit.mechanical_checks import load_audio_cache_meta, run_external_quest_lint, run_mechanical_checks
@@ -165,13 +201,23 @@ def main() -> int:
         print("ERROR: No quests matched selection filters.", file=sys.stderr)
         return 1
 
-    print(f"[2/4] Walking Skald <FaderDialog> trees & running mechanical checks on {len(target_qids)} quest(s)...")
+    print(f"[2/4] Walking Skald <FaderDialog> trees & running mechanical + NPC bio checks on {len(target_qids)} quest(s)...")
     lint_map = run_external_quest_lint(args.mod_dir, args.db)
     audio_meta = load_audio_cache_meta()
 
     contexts = {qid: corpus.build_context(qid) for qid in target_qids}
     mech_map = {
         qid: run_mechanical_checks(contexts[qid], lint_map.get(qid, []), audio_meta)
+        for qid in target_qids
+    }
+    bio_map = {
+        qid: run_bio_consistency_checks(
+            quest_id=qid,
+            quest_kind=contexts[qid].kind,
+            db_lines=contexts[qid].db_lines,
+            cast_bios=contexts[qid].cast_bios,
+            bio_loader=corpus.bio_loader,
+        )
         for qid in target_qids
     }
 
@@ -190,6 +236,7 @@ def main() -> int:
                 client=client,
                 ctx=contexts[qid],
                 mech_issues=mech_map[qid],
+                bio_issues=bio_map[qid],
                 cache=cache,
                 model=args.model,
                 thinking=args.thinking,
@@ -209,7 +256,7 @@ def main() -> int:
                     fresh_calls += 1
                     spent_usd += estimate_cost_usd(usage)
                 ctx = contexts[qid]
-                sc_preview = score_quest(ctx, mech_map[qid], verdict)
+                sc_preview = score_quest(ctx, mech_map[qid], verdict, bio_issues=bio_map[qid])
                 tag = "cached" if from_cache else f"${estimate_cost_usd(usage):.3f}"
                 print(
                     f"  [{done_n:2d}/{len(target_qids)}] {ctx.name:30s} ({qid}) -> "
@@ -220,7 +267,7 @@ def main() -> int:
         print("[3/4] Skipping LLM judge (`--no-llm`).")
 
     results = [
-        (contexts[qid], score_quest(contexts[qid], mech_map[qid], llm_verdicts[qid]))
+        (contexts[qid], score_quest(contexts[qid], mech_map[qid], llm_verdicts[qid], bio_issues=bio_map[qid]))
         for qid in target_qids
     ]
 

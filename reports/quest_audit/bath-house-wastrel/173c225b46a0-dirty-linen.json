@@ -13,148 +13,138 @@
   "report_md": "bath-house-wastrel/173c225b46a0-dirty-linen.md",
   "scorecard": {
     "quest_id": "173c225b46a0",
-    "overall_score": 62.8,
-    "raw_score": 73.8,
-    "mechanical_subscore": 18.2,
-    "sense_epistemic_subscore": 17.4,
+    "overall_score": 63.4,
+    "raw_score": 82.9,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 21.7,
     "voice_period_subscore": 23.1,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 2,
+      "narrative_sense": 3,
       "epistemic_hygiene": 4,
       "voice_fluency": 5,
       "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The narrative flow and motivations are excellent, but the complete mismatch between the quest's premise (finding Andreas working at the bathhouse at night) and his actual AI routine (sleeping at home) is a fundamental continuity break.",
-      "epistemic_hygiene": "Generally very clean, but Henry magically knows the husband smells of 'lye' even if the player skips the optional exposition node that introduces this specific detail.",
-      "voice_fluency": "Flawless KCD voice. Christina's exasperated 'Lord above' and Andreas's defensive pride sound exactly like 15th-century Bohemian commoners. The journal entries are perfectly dry and concise.",
-      "period_bible_fit": "Captures the mundane struggles of the era perfectly. Only a minor slip where Christina uses the modern time unit 'minutes'.",
-      "fun_and_engagement": "High human stakes derived from a mundane premise. The choices to lie to protect his pride, or force the truth out of him, make for a very satisfying small-scale resolution."
+      "narrative_sense": "The plot itself is solid, but the economic mismatch on the pay branch and Andreas's completely incorrect daily routine undermine the logic.",
+      "epistemic_hygiene": "Generally clean, with no unearned knowledge. However, the persuade-fail fallback loops Henry and Andreas through their exact opening lines verbatim.",
+      "voice_fluency": "Excellent use of class voice. Christina's brisk, proud tone and Andreas's defensive, weary demeanor are distinct and authentic.",
+      "period_bible_fit": "Fits the 1403 Bohemia setting well, though the engine mechanics failing to properly schedule Andreas at the bathhouse in the evening is a technical slip.",
+      "fun_and_engagement": "High domestic stakes with a satisfying twist and a good opportunity for Henry to exercise moral latitude (the 'quiet' ending)."
     },
-    "executive_summary": "The quest features excellent character voices and perfectly adapts the emotional stakes of the source story within engine limits. However, there is a critical narrative blocker: the dialogue and journal direct the player to find the husband sweeping floors at the bathhouse in the evening, but his AI schedule has him sleeping at home during those hours. Fixing this routine mismatch, alongside a minor epistemic slip and a modern time unit, will make this a flawless side quest.",
-    "player_experience": "The player is drawn in by a believable domestic dispute. Confronting the husband reveals a sympathetic twist—he is secretly working a second job out of pride to support his family. The dialogue is snappy, the stakes are real, and the choices to lie, threaten, or pay are satisfyingly handled, provided the player doesn't end up confronting the husband in his bed instead of the bathhouse.",
+    "executive_summary": "A strong, grounded domestic quest about pride and poverty, adapted sympathetically from the source story. However, it suffers from a broken 'pay' branch economy (net zero profit) and severe NPC routine/bio mismatches, particularly Andreas's daily schedule and leaked cut-content in both characters' persona cards.",
+    "player_experience": "Players will enjoy the relatable stakes of a wife suspecting infidelity and the twist of a proud husband secretly working a menial job. The 'quiet' ending where Henry protects the husband's pride is a nice touch. However, the immersion breaks if the player uses the 'pay' option and earns no profit, or if they notice Andreas never actually goes to the bathhouse or the Italian Court in his daily routine.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Andreas's schedule never places him at the bathhouse, making it impossible to naturally confront him there as the dialogue intends. Also missing custom opener/accept nodes."
+        "status": "PASS",
+        "note": "Clean exposition and resolution."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Same schedule blocker. Furthermore, Henry mentions 'lye' in his open node despite skipping the 'more' question that provides this detail."
+        "status": "PASS",
+        "note": "Henry assumes facts correctly based on the offer."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Schedule blocker."
+        "status": "MINOR_ISSUES",
+        "note": "Repeats 'open' and 'refuse' lines verbatim after the failed persuasion."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Schedule blocker."
+        "status": "PASS",
+        "note": "Logical threat based on Christina's information."
       },
       {
         "path_id": "holder_pay",
         "status": "BROKEN",
-        "note": "Schedule blocker."
+        "note": "Henry pays 10 groschen and receives 10 groschen, resulting in net zero profit."
       },
       {
         "path_id": "giver_lied",
-        "status": "MINOR_ISSUES",
-        "note": "Path technically functions without seeing Andreas, but is missing custom walk-up, opener, and accept nodes."
+        "status": "PASS",
+        "note": "Plausible lie that Christina readily accepts."
       },
       {
         "path_id": "giver_quiet",
-        "status": "BROKEN",
-        "note": "Schedule blocker."
+        "status": "PASS",
+        "note": "Excellent roleplay option allowing Henry to protect Andreas's pride."
       },
       {
         "path_id": "target_dead_confess",
-        "status": "MINOR_ISSUES",
-        "note": "Missing custom walk-up, opener, and accept nodes."
+        "status": "PASS",
+        "note": "Standard target dead handling."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Missing custom walk-up, opener, and accept nodes."
+        "status": "PASS",
+        "note": "Standard abandon handling."
       }
     ],
     "auto_fixable_issues": [
       {
         "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.open",
-        "line_ref": "npc_quest_lines.open",
+        "field": "npc_cast[target:kkut_additive_man_51]",
+        "line_ref": "Andreas Oswald",
         "current_text": "",
-        "problem": "Henry mentions Andreas 'smelling of lye', but if the player skipped the optional 'more' question, Christina only told them he was 'smelling of the baths'. This causes unearned knowledge on the canonical_minimal_expo path.",
-        "proposed_fix": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
-        "human_options": []
+        "problem": "Andreas's KCD2 routine does not match his role. He is supposed to be a mason living with Christina, but his schedule has him sleeping at an inn hub, doing mining/woodwork, and never visiting the bathhouse.",
+        "proposed_fix": "Recast Andreas Oswald to a townsman/mason NPC whose daily schedule includes sleeping at `ceska parcel09` and who can be scheduled at the bathhouse in the evening.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "npc_quest_lines.agreed",
-        "current_text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
-        "problem": "Matched `few minutes' walk`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Christina uses the modern time unit 'minutes' ('a few minutes' walk'), which is banned by the narrative bible.",
-        "proposed_fix": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_person[kkut_extras_woman_158].card",
+        "line_ref": "Christina Oswald",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is missing (empty Response), leaving the giver awkwardly silent before the UI opens.",
-        "proposed_fix": "You there! I need a favour from someone who isn't afraid of a bathhouse.",
-        "human_options": []
+        "problem": "Christina's card explicitly promises her grandfather's metal-toed mining boots as payment, but the quest only rewards 10 groschen due to engine limitations cutting the boots.",
+        "proposed_fix": "You speak briskly, crossing your arms and sighing heavily. You use the phrase 'Lord above' when exasperated and refuse to raise your voice in public. The first thing on your mind is your husband Andreas: you suspect he is drinking and spending his wages on a wench at Henslin Binder's bathhouse, and you want a stranger to go in and find the truth. You offer a few groschen from your household money as payment for the truth. When someone asks what is wrong, you name this trouble immediately. You often rub your arms as if you are cold.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's distress.",
-        "proposed_fix": "You look upset. What's wrong?",
-        "human_options": []
+        "field": "npc_person[kkut_additive_man_51].card",
+        "line_ref": "Andreas Oswald",
+        "current_text": "",
+        "problem": "Andreas's card leaks a cut plot point about wanting to hire a stranger to frighten Henslin Binder for unpaid wages. In this quest, his only role is hiding his floor-sweeping from his wife.",
+        "proposed_fix": "You speak slowly and defensively, frequently using the words 'reckon' and 'plain fact'. You often rub your face or your sore knuckles when talking. Your greatest trouble is that your wages at the Italian Court were cut, forcing you to secretly sweep floors at Henslin Binder's bathhouse to pay the rent. You are hiding this second job from your wife Christina, letting her think you are out drinking instead, because you are too proud to admit you cannot provide. When asked what is wrong, you defensively insist a man is entitled to a jug of ale after work.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses a generic 'I'll help you' instead of a custom contextual acceptance line.",
-        "proposed_fix": "I'll go to the bathhouse and see what he's up to.",
-        "human_options": []
+        "field": "npc_knowledge[kkut_extras_woman_158:grandfathers_boots].text",
+        "line_ref": "Christina Oswald",
+        "current_text": "",
+        "problem": "Christina's 'grandfathers_boots' knowledge topic discusses the boots that were cut from the quest as a reward. The text implies they might be given away, which is misleading.",
+        "proposed_fix": "They were my grandfather's. Heavy mining boots with iron toes, meant to save a man's legs if the rock falls in the deep shafts. I keep them polished by the hearth. They are too small for Andreas, but they're the most valuable thing I own, and I'd never part with them. Real, honest work went into them.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
@@ -162,24 +152,60 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "blocker",
-        "category": "narrative_sense",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "173c225b46a0",
-        "field": "npc_quest_lines.routine",
-        "line_ref": "World Data / npc_quest_text.offer",
+        "field": "npc_quest_lines.reward_groschen",
+        "line_ref": "P5.12",
         "current_text": "",
-        "problem": "The quest explicitly directs the player to find Andreas at the bathhouse 'this evening' (in dialogue and journal), but Andreas's actual schedule (00:00-00:00 sleeping, 07:00-20:00 mining/loitering) never places him there. The player will confront him in his bed at home instead, breaking the narrative.",
+        "problem": "Henry pays 10 groschen to Andreas on the 'pay' branch, but Christina's total reward for the quest is only 10 groschen. Henry makes zero profit.",
         "proposed_fix": "",
         "human_options": [
-          "Add an evening routine slot (e.g. 20:00-00:00) placing Andreas at Henslin Binder's bathhouse to sweep floors before he goes to sleep.",
-          "If the routine cannot be changed, rewrite the quest premise so Henry confronts him during the day at the works or tavern instead."
-        ]
+          "Increase Christina's reward_groschen to 20 or 30 so Henry makes a profit.",
+          "Change the 'pay_groschen' amount for Andreas to a smaller bribe like 2 or 3 groschen.",
+          "Remove the 'pay' branch entirely, as Andreas is hiding his shame, not trying to extort Henry."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "173c225b46a0",
+        "field": "npc_quest_lines.open",
+        "line_ref": "P3.14",
+        "current_text": "",
+        "problem": "If the player fails the 'persuade' check, the fallback loop causes Henry and Andreas to repeat their exact 'open' and 'refuse' lines verbatim, breaking conversational flow.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add alternate 'open_2' and 'refuse_2' lines for the fallback loop.",
+          "Allow the player to trigger 'threaten' directly from the 'persuade_no' node without looping back through the opener."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest adapts the core premise perfectly. The writer intentionally omitted the fist fight and boots reward due to engine limits (as noted in the Writer Brief), focusing instead on the human dynamic of the husband's wounded pride and secret second job. This is a very sympathetic and well-executed adaptation.",
+    "source_sympathy_note": "The quest wisely compresses the source story, dropping the fistfight and boss-negotiation to focus purely on the domestic tension between Christina and Andreas. The emotional core is intact.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The dialogue accurately reflects the precarious economic status of wage-miners (havíři) having their wages cut by the master (Udo) and moonlighting at the bathhouse, fitting the cited primary sources on Kutná Hora labour and bathhouse environments."
+    "historical_grounding_note": "Properly grounds the story in the Kuttenberg mason trade and the dual nature of period bathhouses as wash-houses and rowdy taverns.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both NPCs have severe inconsistencies. Andreas's daily routine does not match his job or residence, and his card leaks a plot point about extorting his boss. Christina's card and knowledge topics promise mining boots as a reward, which were cut from the quest in favor of groschen.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Christina Oswald",
+        "status": "UPDATE_BIO",
+        "note": "Card and 'grandfathers_boots' knowledge promise boots as a reward, contradicting the 10 groschen payout."
+      },
+      {
+        "role": "target",
+        "soul_name": "Andreas Oswald",
+        "status": "RECAST_NPC",
+        "note": "Routine has him sleeping at an inn hub and mining/woodworking instead of masonry. Card leaks a cut plot about frightening his boss for coin."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "bath-house-wastrel",
@@ -229,17 +255,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -250,7 +287,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -261,7 +298,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -272,21 +309,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -294,7 +331,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -305,7 +342,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -316,18 +353,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -338,7 +375,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She thinks you're spending the rent on bath-maids. If you don't tell me, she'll probably come down here herself and cause a scene.",
@@ -349,7 +386,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Christ! Don't let her come here. Udo cut our wages, so I sweep Henslin's floors and throw out drunks for rent. Just don't tell the other masons.",
@@ -360,7 +397,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -371,7 +408,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -382,7 +419,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He isn't seeing a bath-maid. His wages were cut, so he sweeps floors at the bathhouse to pay your rent.",
@@ -393,7 +430,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Sweeping floors? My Andreas, hauling dirty water like a common servant? Lord above. Here's your coin, lad.",
@@ -404,7 +441,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina the truth about Andreas sweeping floors at the bathhouse, and she paid me. She was more shocked that he was working like a servant than anything else.",
@@ -460,17 +497,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -481,21 +529,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -503,7 +551,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -514,7 +562,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -525,18 +573,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -547,7 +595,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She thinks you're spending the rent on bath-maids. If you don't tell me, she'll probably come down here herself and cause a scene.",
@@ -558,7 +606,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Christ! Don't let her come here. Udo cut our wages, so I sweep Henslin's floors and throw out drunks for rent. Just don't tell the other masons.",
@@ -569,7 +617,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -580,7 +628,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -591,7 +639,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He isn't seeing a bath-maid. His wages were cut, so he sweeps floors at the bathhouse to pay your rent.",
@@ -602,7 +650,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Sweeping floors? My Andreas, hauling dirty water like a common servant? Lord above. Here's your coin, lad.",
@@ -613,7 +661,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina the truth about Andreas sweeping floors at the bathhouse, and she paid me. She was more shocked that he was working like a servant than anything else.",
@@ -667,17 +715,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -688,7 +747,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -699,7 +758,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -710,21 +769,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -732,7 +791,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -743,7 +802,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -754,18 +813,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -776,7 +835,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She thinks you're spending the rent on bath-maids. If you don't tell me, she'll probably come down here herself and cause a scene.",
@@ -787,7 +846,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Let her think what she wants. I'm not answering to you or her, so leave me to my ale.",
@@ -798,7 +857,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "string_name": "moonshine_names_q_173c225b46a0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_173c225b46a0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Andreas Oswald",
+          "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_173c225b46a0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me what you're doing, or I'll tell the other masons I saw you skulking around the baths.",
@@ -809,18 +890,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
-          "text": "You think I care what you tell her? She's already angry. Go on, say whatever you like, see if I care.",
+          "text": "You wouldn't dare! Fine. Master Udo cut our wages, so I sweep Henslin's floors and throw out drunks for a pittance to keep us fed.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_173c225b46a0_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_173c225b46a0_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -831,7 +912,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -842,7 +923,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He isn't seeing a bath-maid. His wages were cut, so he sweeps floors at the bathhouse to pay your rent.",
@@ -853,7 +934,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Sweeping floors? My Andreas, hauling dirty water like a common servant? Lord above. Here's your coin, lad.",
@@ -864,7 +945,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina the truth about Andreas sweeping floors at the bathhouse, and she paid me. She was more shocked that he was working like a servant than anything else.",
@@ -926,17 +1007,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -947,7 +1039,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -958,7 +1050,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -969,21 +1061,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -991,7 +1083,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -1002,7 +1094,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -1013,18 +1105,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -1035,7 +1127,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me what you're doing, or I'll tell the other masons I saw you skulking around the baths.",
@@ -1046,7 +1138,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "You wouldn't dare! Fine. Master Udo cut our wages, so I sweep Henslin's floors and throw out drunks for a pittance to keep us fed.",
@@ -1057,7 +1149,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -1068,7 +1160,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -1079,7 +1171,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He isn't seeing a bath-maid. His wages were cut, so he sweeps floors at the bathhouse to pay your rent.",
@@ -1090,7 +1182,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Sweeping floors? My Andreas, hauling dirty water like a common servant? Lord above. Here's your coin, lad.",
@@ -1101,7 +1193,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina the truth about Andreas sweeping floors at the bathhouse, and she paid me. She was more shocked that he was working like a servant than anything else.",
@@ -1159,17 +1251,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -1180,7 +1283,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -1191,7 +1294,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -1202,21 +1305,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1224,7 +1327,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -1235,7 +1338,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -1246,18 +1349,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -1268,7 +1371,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll give you a few groschen from my own purse if you just tell me what's going on.",
@@ -1279,7 +1382,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "I won't say no to honest coin. Udo cut my wages at the works. I sweep up after Henslin's drunks so my family doesn't starve, plain and simple.",
@@ -1290,7 +1393,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -1301,7 +1404,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -1312,7 +1415,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He isn't seeing a bath-maid. His wages were cut, so he sweeps floors at the bathhouse to pay your rent.",
@@ -1323,7 +1426,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Sweeping floors? My Andreas, hauling dirty water like a common servant? Lord above. Here's your coin, lad.",
@@ -1334,7 +1437,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina the truth about Andreas sweeping floors at the bathhouse, and she paid me. She was more shocked that he was working like a servant than anything else.",
@@ -1390,17 +1493,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -1411,7 +1525,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -1422,7 +1536,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -1433,21 +1547,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1455,7 +1569,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -1466,7 +1580,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -1477,7 +1591,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -1488,7 +1602,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He's just drinking and throwing dice with the other masons after his shift.",
@@ -1499,7 +1613,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "I knew it! Just drinking his wages away with the other fools while I scrape for flour. Lord above, give me strength. Here is your coin.",
@@ -1510,7 +1624,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina that Andreas was just drinking with the other masons, and she paid me what we agreed.",
@@ -1558,17 +1672,28 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -1579,7 +1704,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -1590,7 +1715,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -1601,21 +1726,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1623,7 +1748,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -1634,7 +1759,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -1645,18 +1770,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
-          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of lye and sporting a black eye.",
+          "text": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
+          "ui_prompt": "Your wife Christina sent me. She wants to know what you're really doing here every night, smelling of the baths and sporting a black eye.",
           "string_name": "moonshine_names_q_173c225b46a0_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_173c225b46a0_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Tell Christina a man who works hard stone all day is entitled to a bath and a jug of ale without being questioned by the whole town.",
@@ -1667,7 +1792,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She thinks you're spending the rent on bath-maids. If you don't tell me, she'll probably come down here herself and cause a scene.",
@@ -1678,7 +1803,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Andreas Oswald",
           "text": "Christ! Don't let her come here. Udo cut our wages, so I sweep Henslin's floors and throw out drunks for rent. Just don't tell the other masons.",
@@ -1689,7 +1814,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas confessed his wages were cut. He sweeps floors and throws out drunks at the bathhouse to make the rent, but was too ashamed to admit it.",
@@ -1700,7 +1825,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -1711,7 +1836,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to him, but it's not my place to tell you his business.",
@@ -1722,7 +1847,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "You went all that way, learned the truth, and now you won't speak? You're as useless as the rest of them! Get out of my sight.",
@@ -1733,7 +1858,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I decided not to tell Christina about her husband's humiliation, which left her fuming. I didn't get paid, but at least I didn't ruin the man's pride.",
@@ -1791,17 +1916,28 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -1812,21 +1948,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1834,7 +1970,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -1845,7 +1981,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -1856,7 +1992,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Andreas Oswald dies before errand completes.",
@@ -1867,7 +2003,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I went to the bathhouse to ask Andreas what he was doing, but since he's dead I'll just have to tell Christina.",
@@ -1878,7 +2014,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -1889,7 +2025,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Andreas is dead. He died before I could find out what he was doing.",
@@ -1900,7 +2036,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Dead? Andreas... Lord above, no. What will become of us now?",
@@ -1911,7 +2047,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andreas died before I could get the truth out of him, so I had to go back and give Christina the bad news.",
@@ -1955,17 +2091,28 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christina Oswald",
+          "text": "Are you looking for work? I need a stranger's help.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_173c225b46a0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_173c225b46a0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem agitated. Is there something I can do?",
+          "ui_prompt": "You seem agitated. Is there something I can do?",
           "string_name": "moonshine_names_q_173c225b46a0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "My Andreas is a mason, but lately comes home smelling of the baths and sporting a black eye. He's squandering our rent at Henslin Binder's place at Hradecka. I can't cross that threshold. Find him and demand the truth, and I'll pay you.",
@@ -1976,7 +2123,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How long has he been coming home late?",
@@ -1987,7 +2134,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "Since before Lent. He used to come straight home from the Italian Court, but now he stinks of cheap wine and lye every single night.",
@@ -1998,21 +2145,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_173c225b46a0_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_173c225b46a0_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
-          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a few minutes' walk south-east of here. Find him and get the truth.",
+          "text": "Lord above, finally someone with sense. Henslin's bathhouse is just a short walk south-east of here. Find him and get the truth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_173c225b46a0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -2020,7 +2167,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth from Andreas.",
@@ -2031,7 +2178,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Christina Oswald thinks her husband Andreas is seeing a woman at the bathhouse. She's too proud to go there herself, so she wants me to find him this evening and ask.",
@@ -2042,7 +2189,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Christina Oswald",
           "text": "Tell me you've been to Henslin Binder's! Is my Andreas squandering our rent on those maids?",
@@ -2053,7 +2200,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2064,7 +2211,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Christina Oswald",
           "text": "So be it. I'll manage on my own.",
@@ -2075,7 +2222,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christina Oswald I would not be doing it after all.",

@@ -1,4 +1,4 @@
-# Fit for a Lord (`8a3cbc4e2af6`) — Score: **19.4 / 100** (`BLOCKED`)
+# Fit for a Lord (`8a3cbc4e2af6`) — Score: **25.0 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -7,34 +7,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest faithfully captures the tone of a high-strung medieval cook demanding fresh ingredients, but suffers from a major narrative and historical contradiction by making her the cook for the master of the keep. A lord's cook would requisition game from the lord's huntsmen; hiring a stranger to poach the lord's own deer to serve back to him is absurd and a capital crime. Furthermore, the giver spends her day in a private zone, forcing the player to trespass to interact with her, and references 'Eastertide' despite the game taking place in summer.
+**Summary:** The quest suffers from severe textual and logical disconnects: the giver explicitly asks for 'wild mint or thyme', but the engine objective, world actions, and hand-in dialogue demand '2 cuts of venison'. Additionally, the completed journal log incorrectly claims Henry delivered herbs. There are also glaring epistemic leaks, including Henry asking about a trader who was never mentioned, and multiple ungated knowledge topics in the NPC's bio that spoil the quest premise before it begins.
 
-**Player Experience:** The player arrives in Miskowitz, realizes they must illegally trespass into the keep's private areas to speak to Matilda, and is then bafflingly asked to poach the local lord's deer to feed the lord himself. The dialogue is otherwise snappy and well-characterized, but the foundational logic of the errand and its location are broken.
+**Player Experience:** Players will be immediately confused. They are asked to pick herbs, but the UI objective tells them to hunt deer. Upon turning in the deer, the journal records that they delivered herbs. Furthermore, Henry clairvoyantly asks why the cook threw out a trader out of nowhere, breaking conversational immersion entirely.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **4.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **17.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **12.3** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **3.6** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **6.3** | 20.0 |
-| **Overall Quality Score** | **19.4** | **100.0** |
+| **Overall Quality Score** | **25.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The premise collapses under its own context: the cook of a noble keep hiring a stranger to commit a capital crime (poaching) against her own lord to provide meat for that same lord's table. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally clean, though the starting journal claims she 'threw out her trader', a fact the player only knows if they read the out-of-character quest description. |
-| **Voice & Journal Fluency** | **3 / 5** | Matilda's voice is excellent ('Saint Lawrence be praised'), but Henry suffers from a missing greet_offer hook, a generic opener, and a highly robotic abandon log. |
-| **1403 Bohemia & Bible Fit** | **2 / 5** | Beyond the glaring forest prerogative contradiction, the quest centers around an 'Eastertide' feast, which contradicts the game's summer 1403 timeframe. |
-| **Fun, Stakes & Agency** | **2 / 5** | Mechanically frustrating since the giver spends her entire daytime routine in a private trespass zone, forcing the player to commit a crime just to accept and turn in the quest. |
+| **Narrative Sense & Causality** | **1 / 5** | There is a complete contradiction between the spoken request (herbs) and the actual objective/mechanics (venison) across all paths, culminating in a completed log that again claims herbs were delivered. |
+| **Epistemic Hygiene & Stitching** | **1 / 5** | Henry asks about a thrown-out trader before she is mentioned in the opener/offer, the minimal exposition log references stale meat unearned, and the NPC's bio leaks the entire plot to anyone who chats with her beforehand. |
+| **Voice & Journal Fluency** | **3 / 5** | The individual lines capture the voice of a stressed, sharp-tongued cook well ('Bloody hell', 'Saint Lawrence'), but the mechanical and logical flow is entirely broken. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Well-grounded in the period realities of lordly feasts and poaching, though the text's mechanical failures overshadow it. |
+| **Fun, Stakes & Agency** | **2 / 5** | The premise of a chained provisioning quest for a feast is fine, but the broken text makes following the story confusing and frustrating. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Fit for a Lord*) | **`SYMPATHETIC`** | The core premise of a demanding cook refusing stale market meat and requiring fresh, poached game is successfully adapted from the source story. |
-| **Primary Historical Grounding** (`2` linked sources) | **`CONTRADICTS_SOURCE`** | The quest cites the Bohemian forest prerogative, establishing that high game belongs to the lord. By making Matilda the cook for the Miskowitz keep, it contradicts this reality: a lord's cook has legal access to game via the lord's huntsman and would never hire a wandering stranger to illegally poach her own master's deer. |
+| **Source Story Adaptation** (`stories.md`: *Fit for a Lord*) | **`SYMPATHETIC`** | Splitting the source story's massive shopping list (deer, hare, boar, mushrooms, herbs) into a sequence of chained quests (starting with venison, then branching to hares) is smart editorial judgment to avoid overwhelming the player. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest accurately reflects the realities of medieval Central European lordly feasts, the forest prerogative (making illicit hunting poaching), and the disdain for stale market meat. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Bohemian Forest/Hunting Prerogative (Ondřej z Dubé, Práva zemská česká, c. 1400) & Medieval Central European Feast Cookery** (*Primary Period Work / Event*, c. 1350–1400 · Bohemia & Central Europe): High game (red deer, wild boar) belonged to the lord's forest prerogative, making illicit procurement poaching, while noble banquets demanded fresh venison, hare, wild mushrooms, and spiced meat pies.
@@ -83,36 +83,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Matilda's bio and role as the keep's cook are consistent, but she has multiple quest-specific knowledge topics that lack `after_quest` gates, allowing her to spill quest details and motivations before the quest is even offered.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Matilda Cross (`kmis_woman_21`) | cook | villager_or_trade (~100g): clothes: Work dress; headwear: Embroidered bonnet | **`UPDATE_BIO`** | Apply `after_quest` gates to her quest-related knowledge topics (`deer_meat`, `stale_market`, `work_kitchen`, etc.) so she does not leak the quest premise prematurely. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.narrative_context` (npc_quest_text.offer): Matilda is the cook for the master of the keep, yet asks a stranger to illegally poach venison for the master's feast. The lord employs his own huntsmen; a stranger poaching the lord's deer to feed the lord makes no logical or historical sense.
-  - **Option 1:** Change Matilda's employer to a wealthy burgher or the local tavern keeper, where hiring a poacher makes sense.
-  - **Option 2:** Rewrite the premise so the lord's huntsman is injured, and she officially deputizes Henry to hunt, removing the 'poaching' angle entirely.
-- **[MAJOR] L02** (engagement) at `npc_quest_lines.routine` (npc_quest_lines.routine_day): Quest giver kmis_woman_21 spends the day in a private trespass zone, making it a crime for the player to accept or hand in the quest.
-  - **Option 1:** Move her daytime routine to the public bailey or an outdoor kitchen.
-  - **Option 2:** Relocate her to a tavern or public house where she is fully accessible.
-- **[MINOR] M01** (reward_world) at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kmis_woman_21 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker.
-  - **Option 1:** Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.
-  - **Option 2:** Add an outdoor `hail` bark + `welcome=1` household trespass exemption.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[BLOCKER] M04** (bible_period) at `npc_quest_lines.offer_2` (npc_quest_lines.offer_2): Zero-tolerance Narrative Bible prohibited word `wenches` (`bible.md` §5.3, §8). — Pre-detected finding flags the use of the prohibited word 'wenches'.
-  - *Current:* "The lord wants a proper roast for Eastertide. Slip into the woods and get it fresh. I'd go myself, but if I turn my back for a single moment, the wenches will burn the bread."
-  - *Proposed Rewrite:* "The lord wants a proper roast for the feast. Slip into the woods and get it fresh. I'd go myself, but if I turn my back the housemaids will ruin the bread!"
-- **[MINOR] L03** (bible_period) at `npc_quest_text.offer` (npc_quest_text.offer): Mentions an 'Eastertide' feast. KCD2 takes place in summer/autumn 1403, long after Easter. Since Matilda swears by St. Lawrence, an August 10th St. Lawrence's Day feast fits the season perfectly.
-  - *Proposed Rewrite:* "The larder is bare for the St. Lawrence's Day feast because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions."
-- **[MINOR] L06** (epistemic) at `npc_quest_text.log_started` (npc_quest_text.log_started): Journal claims she 'threw out her trader', a fact Henry only knows if he reads the meta-description. Also fixes the 'Eastertide' anachronism.
-  - *Proposed Rewrite:* "Matilda at the Miskowitz keep needs 2 cuts of venison for a St. Lawrence's Day feast. Her trader tried selling her rotting meat, so it looks like I'll be doing some poaching for her instead."
-- **[MINOR] L07** (voice_fluency) at `npc_quest_lines.log_abandoned` (npc_quest_lines.log_abandoned): Robotic phrasing that doesn't sound like Henry's natural journal voice.
-  - *Proposed Rewrite:* "I agreed to fetch some meat for Matilda, but I changed my mind. I'm not risking the bailiff's wrath just to stock her larder."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing greet_offer. Matilda just stares silently before the UI pops up.
-  - *Proposed Rewrite:* "Wipe your boots if you're coming near my hearth! What do you want?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic fallback opener ignores the giver's stressed and panicked demeanor.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're in a bit of a panic. Do you need a hand?"
+- **[BLOCKER] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` ([P1.03]): Matilda asks for 'wild mint or thyme', but the quest objective, engine mechanics, and hand-in dialogue require 2 cuts of venison. This offer also fails to mention the trader, which breaks the subsequent 'more' question.
+  - *Proposed Rewrite:* "The bailiff feasts tonight and I have an empty larder because I had to throw the market trader out! I need two fresh cuts of venison for the roast, and I don't care if you have to poach it. Bring me some, lad, and I'll cut you a thick wedge of my hearty meat pie that keeps a man full for two whole days."
+- **[BLOCKER] L02** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.more` ([P1.04]): Henry asks 'Why did you throw the trader out?' but Matilda never mentioned a trader or throwing anyone out in her currently-written opener or offer.
+  - *Proposed Rewrite:* "Why did you throw the trader out?"
+- **[BLOCKER] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.log_completed` ([P1.17]): The completed log says Henry brought her 'fresh herbs', directly contradicting the venison objective and hand-in dialogue.
+  - *Proposed Rewrite:* "I brought Matilda the fresh venison for her feast, and she rewarded me with a thick wedge of her famous hearty pie."
+- **[MAJOR] L04** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.log_started` ([P2.07]): The minimal exposition log states 'She refused her trader's stale meat', a fact Henry only learns if he asks the optional 'more' question. (Note: If the offer is rewritten as proposed above, this epistemic leak is naturally resolved, but the current text is broken).
+  - *Proposed Rewrite:* "Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She refused her trader's stale meat, so it looks like I'll be poaching."
+- **[MAJOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kmis_woman_21:deer_meat].after_quest` (Bio): The 'deer_meat' knowledge topic (along with 'stale_market' and others) is UNGATED, allowing the player to ask about poaching deer before the quest even starts, spoiling the premise.
+  - *Proposed Bio Update:* "8a3cbc4e2af6"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -129,9 +125,9 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic bleed in the starting log regarding throwing the trader out; seasonal anachronism with 'Eastertide'. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Shares the same epistemic and seasonal issues as the full path. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Features a very robotic abandon log that does not sound like Henry's natural voice. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Matilda asks for mint/thyme but the objective requires venison; Henry asks about a trader unprompted; the completed log says herbs were delivered. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Shares the venison/herbs mismatch; the started log mentions the trader's stale meat which was skipped. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **BROKEN** | Shares the broken offer and unearned epistemic leaps before Henry Abandons the quest. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -139,31 +135,33 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Matilda Cross | `kmis_woman_21` | Miskowitz | — | — |
+| **giver** | Matilda Cross | `kmis_woman_21` | Miskowitz | `(1517.0, 1990.0, 0.0)` | `#player:SetWorldPos({x=1517.0, y=1990.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Matilda Cross:** *"The Eastertide larder is bare because Margery tried selling me rotting filth. I need fresh venison from the woods, but I can't leave this hearth. Bring some, and I'll tell a wandering lad like you which master hires strangers without asking questions."*
-3. **Pick Choice:** `"Why did you throw the trader out?"` → **Henry:** *"Why did you throw the trader out?"*
-4. **Matilda Cross:** *"Margery tried to sell me grey pork that smelled of a graveyard. I refuse to serve poison to the master of this keep."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Matilda Cross:** *"Good. Head past the mill and into the deep woods behind the keep. A short walk that way and you'll find plenty of game, just mind the bailiff."*
-7. **HUD Objective:** `Bring Matilda 2 cuts of venison.`
-8. **Journal Entry:** *"Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She threw out her trader and won't serve stale meat, so it looks like I'll be poaching."*
-9. **World Action:** Gather 2x deer meat
-10. **Opening Greeting (Matilda Cross):** *"Bloody hell, have you found me a decent cut of venison yet? I still have an empty larder and a feast to prepare for the master."*
-11. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-12. **Matilda Cross:** *"Saint Lawrence be praised, it doesn't smell of the grave. Put it by the block. Go see the master builder in the bailey; he takes strangers without questions."*
-13. **Matilda Cross:** *"Venison serves the high table, but lesser guests need hares. If I leave this hearth, Alice will burn the bread! By Saint Lawrence, find a few fresh ones. I will pay from my own purse."*
-14. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-15. **Matilda Cross:** *"Good. If you know how to lay a snare, head past the keep's palisade and check the scrub near the edge of the woods. It's just a short walk down the hill from here."*
-16. **Journal Entry:** *"I brought the deer meat to Matilda at the keep. She took it without asking any questions and told me about a master who hires strangers."*
+1. **Opening Greeting (Matilda Cross):** *"Bloody hell, look at this empty larder! By Saint Lawrence, everything falls on my shoulders!"*
+2. **Pick Choice:** `"You look like you're ready to murder someone. Is something burning?"` → **Henry:** *"You look like you're ready to murder someone. Is something burning?"*
+3. **Matilda Cross:** *"The bailiff feasts tonight and I haven't a scrap of wild mint or thyme for the roast! Gather them fresh for me, lad, and I'll cut you a thick wedge of my hearty meat pie that keeps a man full for two whole days."*
+4. **Pick Choice:** `"Why did you throw the trader out?"` → **Henry:** *"Why did you throw the trader out?"*
+5. **Matilda Cross:** *"Margery tried to sell me grey pork that smelled of a graveyard. I refuse to serve poison to the master of this keep."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Matilda Cross:** *"Good. Head past the mill and into the deep woods behind the keep. A short walk that way and you'll find plenty of game, just mind the bailiff."*
+8. **HUD Objective:** `Bring Matilda 2 cuts of venison.`
+9. **Journal Entry:** *"Matilda at the Miskowitz keep needs 2 cuts of venison for the Eastertide feast. She refused her trader's stale meat, so it looks like I'll be poaching."*
+10. **World Action:** Gather 2x deer meat
+11. **Opening Greeting (Matilda Cross):** *"Bloody hell, have you found me a decent cut of venison yet? I still have an empty larder and a feast to prepare for the master."*
+12. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+13. **Matilda Cross:** *"Saint Lawrence be praised, fresh and fragrant! Here is a thick slice of my hearty meat pie, lad; eat it and you won't feel a pang of hunger for two days."*
+14. **Matilda Cross:** *"Venison serves the high table, but lesser guests need hares. If I leave this hearth, Alice will burn the bread! By Saint Lawrence, find a few fresh ones. I will pay from my own purse."*
+15. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+16. **Matilda Cross:** *"Good. If you know how to lay a snare, head past the keep's palisade and check the scrub near the edge of the woods. It's just a short walk down the hill from here."*
+17. **Journal Entry:** *"I brought Matilda the fresh herbs for her feast, and she rewarded me with a thick wedge of her famous hearty pie."*
+18. **HUD Objective:** `[Chained Follow-Up Quest `e02914b2b5ac` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why did you throw the trader out?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're ready to murder someone. Is…"` → `"I'll help you."` → `"I have what you asked for."` → `"I'll help you."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're ready to murder someone. Is…"` → `"Why did you throw the trader out?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

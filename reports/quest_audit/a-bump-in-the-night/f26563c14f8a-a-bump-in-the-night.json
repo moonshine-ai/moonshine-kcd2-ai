@@ -13,202 +13,166 @@
   "report_md": "a-bump-in-the-night/f26563c14f8a-a-bump-in-the-night.md",
   "scorecard": {
     "quest_id": "f26563c14f8a",
-    "overall_score": 51.7,
-    "raw_score": 77.7,
+    "overall_score": 64.0,
+    "raw_score": 81.3,
     "mechanical_subscore": 23.0,
-    "sense_epistemic_subscore": 14.8,
-    "voice_period_subscore": 22.9,
+    "sense_epistemic_subscore": 18.3,
+    "voice_period_subscore": 23.1,
     "engagement_subscore": 16.9,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
-      "narrative_sense": 3,
+      "narrative_sense": 4,
       "epistemic_hygiene": 2,
-      "voice_fluency": 4,
-      "period_bible_fit": 5,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The premise and lore are compelling, but the dialogue entirely drops Henry's choice to betray Alice's secret at hand-in. Additionally, Henry awkwardly narrating his deductions across four separate consecutive aside nodes ruins the flow of the investigation.",
-      "epistemic_hygiene": "Critical breaches on the `giver_lied` path where Henry guesses the target's precise secret (sneaking out to dance) without any investigation. Additionally, branch bleed occurs when the journal assumes Henry told the secret despite the dialogue never articulating it.",
-      "voice_fluency": "Kunz and Alice feature highly authentic, class-appropriate dialogue with fitting exclamations ('Christ almighty', 'shivers'). Henry sounds literal and practical. The only detraction is the robotic repetition in the inspection asides.",
-      "period_bible_fit": "Flawless incorporation of 1403 domestic superstition. The offscreen technical limitations are entirely respected by keeping all secondary household drama and character relations spoken-about rather than requiring unmeetable NPCs to spawn.",
-      "fun_and_engagement": "The tension between a maid protecting her job and a superstitious master chasing demons is a classic KCD2 trope. The agency granted by bribes, betrayal, and cover-ups provides an engaging gameplay loop."
+      "narrative_sense": "Strong plot and grounded domestic stakes. The transition from ghost story to a teenager sneaking out to dance is classic KCD2.",
+      "epistemic_hygiene": "A blocker epistemic failure on the 'tell_secret' path: the 'report' dialogue is shared with the canonical path, meaning Henry never actually tells Kunz about Alice sneaking out, yet the journal claims he did and that Kunz threw her out.",
+      "voice_fluency": "Excellent voice work. Kunz's complaints about the bailiff and his 'ears full of dough' lines, and Alice's sharp defensiveness are perfectly pitched.",
+      "period_bible_fit": "Very strong period texture with the salt lines, demons, and market gossip. Docked slightly because the dialogue promises a mechanical 'half price' shop discount that the engine cannot deliver via a rumour reward.",
+      "fun_and_engagement": "Investigating the physical clues and confronting the maid is engaging, and the bribe/extortion path is satisfying. The ending perfectly hooks into the 'Digging in the Dark' follow-up."
     },
-    "executive_summary": "A Bump in the Night correctly captures the grounded, superstitious tone of early 15th-century Bohemia, dividing a larger source story into a suspenseful two-part narrative. The dialogue shines with authentic class voices and period-accurate details like laying lines of blessed salt to deter demons on Mondays. However, the quest graph suffers from severe epistemic breaches on the `giver_lied` path (where Henry magically guesses Alice's exact secret without visiting her) and a disconnected `tell_secret` branch where Henry chooses to betray Alice but lacks the dialogue to actually tell Kuenz the secret, despite the journal acting as if he did.",
-    "player_experience": "Players will enjoy the grounded mystery and the authentic mundane reality hiding behind the superstition of a 'demon'. Confronting Alice feels earned and branching offers solid agency. However, players who skip the investigation line to immediately lie to Kunz will be confused when Henry magically guesses the whole plot. Similarly, players who intentionally choose to betray Alice to Kunz will feel cheated when Henry's hand-in dialogue completely ignores this choice, only for the journal to later claim the betrayal happened.",
+    "executive_summary": "A Bump in the Night is a well-written, atmospheric mystery that successfully splits the source story's scope by focusing on the household investigation and the maid's secret, paving the way for the cellar stakeout. The voice writing for Kunz and Alice is excellent, feeling perfectly grounded in 1403 Kuttenberg. However, it suffers from a blocker-severity epistemic bleed on the 'tell_secret' path, where Henry's dialogue fails to actually tell Kunz the maid's secret, despite the journal claiming he did. Additionally, Kunz's physical KCD2 body and schedule violently clash with his baker persona, and his dialogue repeatedly promises a mechanical shop discount that the quest cannot deliver.",
+    "player_experience": "Players will enjoy the creepy setup and the grounded detective work (finding ladder scrapes and a torn dress), followed by a very human confrontation with the maid. The branching options to extort her, keep her secret, or betray her are solid KCD2 staples. However, players who choose to betray Alice to Kunz will be utterly confused when Henry's dialogue completely omits the secret and Kunz only reacts to demons, followed by a journal update that hallucinates a furious reaction from the baker.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Plays well overall, though the four back-to-back asides during inspection are clunky."
-      },
-      {
-        "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Henry miraculously identifies the scrap of cloth as matching Alice's dress before he has ever met her."
+        "note": "Plays perfectly, delivering the intended mystery and keeping the maid's secret."
       },
       {
         "path_id": "tell_secret",
         "status": "BROKEN",
-        "note": "Henry never actually tells Kunz the secret in the dialogue sequence (reverting to the generic demon report), yet the journal updates as if he successfully betrayed her."
+        "note": "Henry never tells Kunz about Alice in the dialogue (he only mentions demons), but the journal explicitly claims he told Kunz and that Kunz threw her out."
       },
       {
         "path_id": "alice_bribe",
-        "status": "MINOR_ISSUES",
-        "note": "The dialogue text cites a 15 groschen bribe, conflicting with standard mechanical blocks that default to 10."
+        "status": "PASS",
+        "note": "The extortion flows well and the groschen payout is correctly handled via engine ExitScript."
       },
       {
         "path_id": "giver_lied",
-        "status": "BROKEN",
-        "note": "Henry magically uses Alice's real secret (dancing) as a fabricated lie without having investigated anything. The lie needs to be a blind invention."
-      },
-      {
-        "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "The silent refusal paths and Kunz's angry dismissal trigger correctly."
+        "note": "Lying to Kunz about rats and damp beams works flawlessly as a mundane excuse."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "A dry, functionally sound contingency path."
-      },
-      {
-        "path_id": "abandon",
-        "status": "PASS",
-        "note": "Cleanly aborts the quest as expected."
+        "note": "Gallows humor on the death log fits the KCD2 standard perfectly."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_cast[giver:kkut_man_15]",
+        "line_ref": "npc_cast",
+        "current_text": "",
+        "problem": "Kunz is written as a hardworking master baker who works the ovens at first light, but his physical KCD2 body wears a 910g noble hunting coat and he drinks at the tavern from 08:00 to 20:00 every day.",
+        "proposed_fix": "Recast Kunz Klein to a common townsman NPC who has an active working routine (e.g., cooking or standing at a stall) and wears ordinary tradesman clothing (apron, linen shirt) rather than noble attire.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f26563c14f8a",
+        "field": "npc_seed_answer[Kunz Klein:help_0].text",
+        "line_ref": "npc_seed_answer",
+        "current_text": "",
+        "problem": "Kunz's ungated help reply claims his house is quiet. If the player asks him for help before the quest is finished, he prematurely acts as if the noises have stopped.",
+        "proposed_fix": "Buy a loaf or leave me be, I have enough to worry about without strangers prying into my affairs.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      }
+    ],
+    "human_decision_issues": [
       {
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "blocker",
         "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
+        "disposition": "HUMAN_DECISION",
         "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "P5.12",
+        "field": "npc_quest_lines.report",
+        "line_ref": "P3.25 - P3.28",
         "current_text": "",
-        "problem": "Henry magically knows Alice's exact secret (sneaking out to go dancing) without ever investigating the clues or talking to her. The lie must be an invention.",
-        "proposed_fix": "She claims it's just rats in the walls and the wind rattling the shutters, nothing more.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.lie_reply",
-        "line_ref": "P5.13",
-        "current_text": "",
-        "problem": "Kunz's reply assumes Henry told him about Alice dancing, which breaks epistemic hygiene on the lie path.",
-        "proposed_fix": "Rats? Christ almighty, they must be the size of badgers to make that racket! But if that's all it is, I suppose I can put out some poison. Come by my stall anytime and you'll have my bread at half price, as promised.",
-        "human_options": []
+        "problem": "On the 'tell_secret' path, Henry promises to tell Kunz the truth about Alice sneaking out. However, the dialog node 'report' is shared with the canonical path, so Henry only tells Kunz about demons. The journal then falsely claims Henry told Kunz everything and that Kunz threw her out.",
+        "proposed_fix": "",
+        "human_options": [
+          "Create a distinct 'report_secret' dialogue branch in Skald where Henry explicitly tells Kunz about the ladder and the dancing, and Kunz reacts with anger.",
+          "Change the confront_stand resolution so Henry chickens out at the last second, and alter log_completed_secret to state that Henry decided not to ruin her life after all."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.log_completed_lied",
-        "line_ref": "P5.14",
-        "current_text": "",
-        "problem": "The journal records Henry lying about Alice dancing, which he cannot know. It must match the newly invented mundane lie.",
-        "proposed_fix": "I told Kunz the noises were just rats in the walls, closing the matter early. Relieved it was no demon, he promised to put out poison and sell me his bread at half price.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L06",
-        "source": "llm_judge",
         "severity": "major",
         "category": "reward_world",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.confront_beg",
-        "line_ref": "P4.20",
-        "current_text": "",
-        "problem": "Alice offers a bribe of 'fifteen groschen', but the engine block defines `pay_groschen=10`. To avoid a text-to-inventory mismatch, the dialogue should match the mechanical value.",
-        "proposed_fix": "Please, no! If he puts me out on the street I have nowhere to go! Look, I have ten groschen saved from my wages. Take it, just swear you will not tell him!",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.confront_bribe",
-        "line_ref": "P4.21",
-        "current_text": "",
-        "problem": "Henry demands 'fifteen groschen', contradicting the expected engine value of 10 groschen.",
-        "proposed_fix": "Give me the ten groschen, and I will keep your dancing to myself.",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
-        "issue_id": "L04",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.report",
-        "line_ref": "P3.25",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.04 / P1.27",
         "current_text": "",
-        "problem": "The `tell_secret` hand-in dialogue is missing. Henry opts to betray Alice to her face, but the dialogue string used at hand-in (`report`) only mentions demons and never tells Kunz the secret, causing severe branch bleed when the journal proceeds to claim he did.",
+        "problem": "Kunz explicitly promises a mechanical recurring shop discount ('I'll let you have my bread at half price whenever you pass my stall') but the quest reward is just 'reward_kind=rumour' (a slate text about market gossip). The game engine cannot dynamically apply a half-price discount to a standard merchant just through this quest.",
         "proposed_fix": "",
         "human_options": [
-          "Add a dedicated `report_secret` dialogue branch where Henry explicitly tells Kunz about the ladder and the dancing, and Kunz reacts appropriately.",
-          "Route the betrayal choice seamlessly to a generic failure or angry state if no unique dialogue can be written, deleting the contradictory `log_completed_secret` entry."
-        ]
+          "Rewrite the offer dialogue to promise the actual reward: '...and if you get to the bottom of it, I'll share a very useful secret about who owes whom in the market.'",
+          "Keep the dialogue but frame it as offscreen hospitality rather than a mechanical price drop: '...and you are welcome to break bread at my table whenever you pass.'"
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
         "issue_id": "L05",
         "source": "llm_judge",
-        "severity": "major",
-        "category": "reward_world",
+        "severity": "polish",
+        "category": "voice_fluency",
         "disposition": "HUMAN_DECISION",
         "quest_id": "f26563c14f8a",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P1.26",
+        "field": "npc_quest_lines.aside",
+        "line_ref": "P1.11 / P1.12",
         "current_text": "",
-        "problem": "The mechanical reward `reward_kind=rumour` (`slate_reward_text` about market credit) is never delivered in the hand-in dialogue. Kunz only mentions the narrative half-price bread.",
+        "problem": "The investigation barks trigger back-to-back, causing Henry to repeat 'A torn scrap of dark red cloth' multiple times in a row if the player triggers the clues sequentially.",
         "proposed_fix": "",
         "human_options": [
-          "Append the rumor delivery ('I'll tell you who in the market owes whom...') directly to the `thanks` node.",
-          "Change `reward_kind` to `none` in the quest mechanics if the rumor actually belongs to the sequel quest."
-        ]
-      },
-      {
-        "issue_id": "L08",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "f26563c14f8a",
-        "field": "npc_quest_lines.inspect_aside",
-        "line_ref": "P2.09",
-        "current_text": "",
-        "problem": "Henry repetitively narrates the clues four times across `aside:ribbon_unmet` and multiple `inspect_aside` nodes. Additionally, he magically recognizes the cloth as matching Alice's dress before ever laying eyes on her.",
-        "proposed_fix": "",
-        "human_options": [
-          "Consolidate the multiple `inspect_aside` lines into a single smooth deduction.",
-          "Replace the premature recognition of Alice's dress with a generic observation like 'A woman's dark red dress', saving the concrete connection for when he actually meets and confronts her."
-        ]
+          "Consolidate the clue interactions in Skald so they share a single unified bark.",
+          "Rewrite the variants so they don't restate the same noun phrase if triggered back-to-back (e.g., 'That cloth I saw... it matches her dress.')"
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest sympathetically breaks a longer module (`stories.md` / A Bump in the Night) into two standalone quests, correctly focusing this intro quest on Alice's ladder and her domestic secret to maintain pacing and suspense before the cellar stakeout.",
+    "source_sympathy_note": "Splitting the cellar stakeout (miners) into a separate scene and focusing this quest entirely on Alice's sneaking out and the household paranoia is a perfect example of sympathetic adaptation to manage scope and pacing.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Excellent use of period-attested domestic friction (servants sneaking out to dances over ladders, as seen in Gesta Romanorum #7341) and authentic 15th-century Bohemian superstition mechanics (laying blessed salt, demons resting on the day after the Lord's Day)."
+    "historical_grounding_note": "The quest perfectly captures the spirit of the Old Czech Gesta Romanorum source regarding servants sneaking out to dances while masters fear demons. The use of blessed salt and chalk marks adds authentic period superstition.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Alice's bio and routine are perfectly consistent with her role. Kunz's dialogue and bio claim he is a hardworking baker, but his physical in-game body wears expensive noble clothing and drinks for 12 hours a day. He also has a help_reply that prematurely assumes the quest is over.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Kunz Klein",
+        "status": "RECAST_NPC",
+        "note": "Written as a master baker who works the ovens at dawn, but his KCD2 body wears a 910g noble hunting coat and he drinks from 08:00 to 20:00. Recast to a working tradesman, or rewrite his persona to be a wealthy retired townsman."
+      },
+      {
+        "role": "target",
+        "soul_name": "Alice",
+        "status": "PASS",
+        "note": "Routine, clothing, and bio perfectly match her role as a busy, stressed housekeeper who sneaks out at night."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "a-bump-in-the-night",
@@ -461,7 +425,7 @@
           "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
           "provenance": "npc_quest_lines.confront_yes",
@@ -788,7 +752,7 @@
           "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
           "provenance": "npc_quest_lines.confront_yes",
@@ -1144,7 +1108,7 @@
           "line_id": "[P3.18]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
           "provenance": "npc_quest_lines.confront_yes",
@@ -1504,7 +1468,7 @@
           "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
           "provenance": "npc_quest_lines.confront_yes",
@@ -1798,8 +1762,8 @@
           "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Alice has been sneaking out her window at night to go dancing, so it must be her you heard.",
-          "ui_prompt": "Alice has been sneaking out her window at night to go dancing, so it must be her you heard.",
+          "text": "I checked around the house, Master Kunz. It's only rats in the wainscoting and damp beams settling.",
+          "ui_prompt": "I checked around the house, Master Kunz. It's only rats in the wainscoting and damp beams settling.",
           "string_name": "moonshine_names_q_f26563c14f8a_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_f26563c14f8a_giver.xml",
@@ -1809,7 +1773,7 @@
           "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
-          "text": "Sneaking out her window at night to go dancing?! God be praised, I thought the house was cursed, and it was just that foolish girl all along! I'll put a stout bar on her window and set her straight. Come by my stall anytime and you'll have my bread at half price, as promised.",
+          "text": "Rats and damp beams? God be praised, and here I lay sweating over unholy spirits! Come by my bakery whenever you pass and you'll have a friend's price on my bread.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_gv_lie_reply",
           "provenance": "npc_quest_lines.lie_reply",
@@ -1820,7 +1784,7 @@
           "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Kunz the noises were just Alice sneaking out her window at night to go dancing, closing the matter early. Relieved it was no demon, he promised to bar her window and sell me his bread at half price.",
+          "text": "Without digging any deeper, I told Kunz Klein the noises were only rats and damp beams settling. Relieved it was no demon, he thanked me warmly.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_log_completed_lied",
           "provenance": "npc_quest_lines.log_completed_lied",
@@ -2054,7 +2018,7 @@
           "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
+          "text": "Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f26563c14f8a_holder_confront_yes",
           "provenance": "npc_quest_lines.confront_yes",

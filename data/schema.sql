@@ -453,6 +453,11 @@ CREATE TABLE npc_qa_tip (
     dir_reply TEXT DEFAULT ''
 );
 
+CREATE TABLE npc_ui_prompt (
+    string_key TEXT PRIMARY KEY,
+    prompt_text TEXT NOT NULL
+);
+
 -- ---- their days ------------------------------------------------------------------ app mod sched
 
 CREATE TABLE npc_routine (

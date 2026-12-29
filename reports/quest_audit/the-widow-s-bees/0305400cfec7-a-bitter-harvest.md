@@ -1,41 +1,41 @@
-# A Bitter Harvest (`0305400cfec7`) — Score: **31.9 / 100** (`BLOCKED`)
+# A Bitter Harvest (`0305400cfec7`) — Score: **56.2 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
-- **Story**: *A Watchful Eye* (`the-widow-s-bees`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`14/22` scripted sequences covered)
+- **Story**: *A Watchful Eye* (`the-widow-s-bees`) | **Kind**: `beat` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `10` (`15/23` scripted sequences covered)
 - **Follows**: `10643da73ae6` (on `truth`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully executes the 'ask' mechanic but suffers from a catastrophic narrative escalation. In the source story, William was cleared of Maurice's murder by an inquest, and the stakes revolve purely around him stealing honey to recoup a petty debt while Bozhena unjustly suspects him. Here, William casually confesses to the actual murder over a 10-groschen bribe or a basic speech check, and the Bailiff reacts to this capital crime by handing Henry pocket change and saying he'll 'think on how to handle this.' This completely shatters the grounded KCD2 tone and historical plausibility. Additionally, the Skald graph contains a major epistemic bug where failing the threaten check (`threaten_no`) incorrectly routes directly into the success journal (`log_told`).
+**Summary:** The quest structurally adapts the historical escheat records smoothly and provides decent path variety, but falters severely in narrative execution when the target volunteers a full murder confession simply because he is asked about stolen honey. Additionally, a major epistemic bleed occurs in the 'quiet' resolution where the generic journal log falsely claims Henry revealed the truth despite the dialogue showing he expressly refused to do so.
 
-**Player Experience:** Players will experience severe tonal whiplash. Henry talks to a peasant who cheerfully admits to a brutal murder just because Henry asked nicely, and then the local magistrate (the Bailiff) essentially ignores the homicide to focus on the stolen honey. It feels like a placeholder script rather than a living world. Furthermore, players who fail the threaten check will magically receive the confession in their journal anyway due to a graph logic error, breaking immersion entirely.
+**Player Experience:** Players will enjoy the authentic portrayal of a stressed estate manager enforcing escheat laws against the backdrop of the coming levy. However, the central mystery breaks immersion when the culprit blithely confesses to manslaughter for a 10-groschen bribe about a separate theft. While the choices work mechanically, the narrative flow of the confrontation feels unearned and rushed.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.8** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
 | Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
-| Character Voice & 1403 Period Craft | **15.5** | 25.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **31.9** | **100.0** |
+| **Overall Quality Score** | **56.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The causal chain breaks down completely when a petty theft investigation escalates into a casual murder confession that both Henry and the Bailiff treat as a minor administrative nuisance. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | A failed `threaten_no` skill check incorrectly routes directly into the success state `log_told`, granting the player unearned knowledge of the theft's motive. |
-| **Voice & Journal Fluency** | **3 / 5** | Joseph lacks his defining formal vocabulary in the offer, and William misses his saintly oaths. Henry's dialogue openers are also generic placeholders. |
-| **1403 Bohemia & Bible Fit** | **3 / 5** | The setup respects period estate law, but the resolution violates the 'grounded and domestic' rule by treating a confessed homicide like a stolen horseshoe. |
-| **Fun, Stakes & Agency** | **3 / 5** | The premise of playing proxy investigator for a Bailiff afraid of losing a worker is solid, but the absurd murder confession ruins the payoff. |
+| **Narrative Sense & Causality** | **2 / 5** | William volunteering a full confession to murder when pressed solely about honey—especially when merely bribed with 10 groschen—makes zero character sense and ruins the plot's inherent tension. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | The 'quiet' path suffers a severe cross-branch journal bleed, claiming Henry spilled the truth when he actually withheld it. Beyond that, the secrets are properly gated. |
+| **Voice & Journal Fluency** | **4 / 5** | Character voices are generally strong. William's swearing and Joseph's administrative arrogance fit KCD2 well, though Henry's casual 'Joseph' opener to a bailiff needs polishing. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Escheat law and estate honey administration are wonderfully grounded in real 1403 practices. A minor routine clash in the bio slightly hurts technical integration limits. |
+| **Fun, Stakes & Agency** | **3 / 5** | The premise is solid and the law-vs-conscience angle is present, but the mystery is undercut by the target instantly unloading all his secrets upon a single, low-stakes interaction. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *A Watchful Eye*) | **`PARTIAL_DRIFT`** | The quest retains the core premise of William taking honey for a debt, but completely derails the tone and stakes by having William casually confess to Maurice's murder. In the source story, William was cleared by the inquest, and the tension is that Bozhena suspects him unjustly while he just wants his coin. Having him be a confessed murderer ruins the small-stakes nature of the trouble. |
-| **Primary Historical Grounding** (`4` linked sources) | **`MINOR_SLIP`** | While the estate economics (escheat, taxable hives, ledgers, muster) are well-placed and faithful to the Nové Hrady accounts, a bailiff's reaction to a direct confession of homicide would not be a mild shrug and a 10-groschen tip. Murder was a capital crime requiring immediate arrest, not 'thinking on how to handle this'. |
+| **Source Story Adaptation** (`generated-stories.md`: *A Watchful Eye*) | **`PARTIAL_DRIFT`** | The script drastically compresses the source story's tension. Instead of the widow identifying her son's friend as a thief and specifically tipping Henry off to her murder suspicions, Henry approaches the friend solely about honey, only for the friend to instantly confess to the murder. This ruins the deliberate dramatic reveal of the source material. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | The references to the Nové Hrady accounts of 1390-91 regarding the 'three threescore' escheat payment and the taxability of the hives are seamlessly and accurately integrated into the bailiff's dialogue and worldview. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `mind` (look in on the widow N times) with a staged conversation on one visit and an optional `beat` of the friend through the staged-brawl path. Hives are not an item and cannot be placed: they are spoken of, and the theft is a card. Nobody hurts a bee.
@@ -121,42 +121,41 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Both Joseph's and William's long bios contain garbled and truncated text bleeding over from design templates. Joseph's bio also claims he physically rides out to Maleshov daily, contradicting his KCD2 engine routine which strictly confines him to Pritoky fortress.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Joseph of Rabstein (`kpri_bailiff`) | bailiff | armed (~752g): clothes: Quilted coat; headwear: Hunting cap, Wanderer's hood; weapons: Knight's axe (axe) | **`UPDATE_BIO`** | Long bio and card contain trailing text from the previous quest; long bio claims he rides to Maleshov but his schedule restricts him to the fortress. |
+| **target** | William (`kmal_man_6`) | varlet *(routine: houseman)* | labourer (~147g): clothes: Tunic; headwear: Coif, Narrow straw hat | **`UPDATE_BIO`** | Long bio contains a truncated sentence about his friendship with Maurice and abruptly cuts off. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L10** (epistemic) at `npc_quest_lines.threaten_no` (P3.14): The graph incorrectly routes the failure node `threaten_no` directly into the success state `log_told`, allowing the player to report the truth without succeeding the skill check.
-  - **Option 1:** Fix the Skald graph so `threaten_no` routes to a failure state or initiates a brawl without granting the secret.
-  - **Option 2:** Rename the node and rewrite it to be a reluctant concession if it is intended to grant the secret upon success.
+- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.pay_yes` (P1.13, P4.13, P5.13): William blurts out a full confession to murdering Maurice when Henry only asks about stolen honey, even when merely bribed with 10 groschen (`pay_yes`). This is narratively absurd and contradicts his bio trait of clinging to his innocence.
+  - **Option 1:** Rewrite all success branches (`pay_yes`, `persuade_yes`, etc.) to have William only confess to stealing the honey for a debt, leaving the murder unspoken.
+  - **Option 2:** Redesign the quest to require Henry to first discover a murder clue before he can push William into a confession.
 
-### B. Auto-Fixable by Model Pass (`9` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[BLOCKER] L04** (narrative_sense) at `npc_quest_lines.persuade_yes` (P1.12): William casually confesses to murder for a simple speech check, violating the source story (where he was cleared) and escalating the stakes absurdly.
-  - *Proposed Rewrite:* "By all the saints, keep your voice down! Yes, I take it. Maurice owed me two groschen before he got himself stabbed, and his mother won't pay. But I didn't kill him, whatever she says!"
-- **[BLOCKER] L05** (narrative_sense) at `npc_quest_lines.threaten_yes` (P4.12): William confesses to murder under threat, completely derailing the small-stakes nature of the trouble.
-  - *Proposed Rewrite:* "Holy Mother of God, alright! I take the honey! Maurice owed me for a wager before that stranger knifed him. The bailiff cleared me of the killing, so I'm just taking what's mine!"
-- **[BLOCKER] L06** (narrative_sense) at `npc_quest_lines.pay_yes` (P5.12): William confesses to murder for a 10-groschen bribe, which is highly implausible.
-  - *Proposed Rewrite:* "By St. Peter... fine. Maurice owed me silver. Everyone knows the inquest cleared me of his murder, so I'm just taking the honey to get my coin back."
-- **[BLOCKER] L07** (narrative_sense) at `npc_quest_lines.report` (P1.15): Henry reports a murder confession to the Bailiff as if it's a minor detail.
-  - *Proposed Rewrite:* "He's taking the honey to cover a debt Maurice owed him. He's terrified you'll think he killed the boy over it, though."
-- **[BLOCKER] L08** (narrative_sense) at `npc_quest_text.thanks` (P1.16): The Bailiff reacts to a murder confession with a mild shrug and a 10-groschen tip. He should react to the theft instead.
-  - *Proposed Rewrite:* "A debt? Damn it. My inquest already proved a vagrant killed the boy, but I cannot have William taking the estate's honey as payment. I shall have to discipline him. Here is your coin."
-- **[BLOCKER] L09** (narrative_sense) at `npc_quest_lines.log_told` (P1.13): The log claims William admitted his knife killed the boy, perpetuating the murder confession error.
-  - *Proposed Rewrite:* "William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, though he swears by all the saints he had nothing to do with the boy's murder."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu).
-  - *Proposed Rewrite:* "You there! Come here, I have a matter requiring discretion."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's demeanour or hook (tapping his belt).
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You were tapping your belt. Is something troubling you, Bailiff?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (M03): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — `ask` quest has no custom Henry `accept` line.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go to Malesov and see what he has to say."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_quiet` (P8.15 - P8.17): The `quiet` path (where Henry refuses to reveal what William said) lacks a bespoke log and falls back to a generic completion that creates a severe epistemic bleed, falsely claiming Henry told Joseph the truth and was paid.
+  - *Proposed Rewrite:* "I refused to tell Joseph what William's secret was. The bailiff dismissed me in a fury, but I kept the lad's secret."
+- **[MINOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kpri_bailiff].long_bio` (npc_person.long_bio): Joseph's bio claims he physically rides out to Maleshov at midday, but his KCD2 routine firmly locks him to Pritoky fortress. It also contains trailing garbled text from a previous quest.
+  - *Proposed Bio Update:* "Joseph of Rabstein wakes at first light in the draughty stone keep of Pritoky fortress. Before the sun clears the horizon, he is already seated at his oak writing desk, inspecting the ledgers by the light of a single tallow candle. His mornings are consumed by ink and parchment, verifying the tithes and rents owed by the souls under the fortress's direct administration. At midday, he receives field reports from Richard's farm at Malesov without leaving his desk. He taps his belt rhythmically with his forefinger as he counts the sheaves, a constant nervous habit. By dusk, he eats a sparse, hurried meal in the hall. He sleeps alone in a narrow chamber near the estate's iron-bound strongbox, keeping the heavy iron key on a thong around his neck. His deepest fear is the coming levy. With the King seized, Joseph knows a muster roll is imminent. He believes that if his estate ledgers show perfect order, the lord will deem him too valuable to send away."
+- **[MINOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kmal_man_6].long_bio` (npc_person.long_bio): William's bio contains truncated and garbled text mid-sentence ('He became fast friends with Maurice, the ... breeches and avoids looking').
+  - *Proposed Bio Update:* "William sleeps in the hayloft above Richard's stables at the farm known as Malesov cp. 3. He wakes before the cock crows, sliding down the wooden ladder to begin the morning chores. His hands are calloused from gripping pitchforks and hauling water buckets from the well. By midday, he is usually out in the fields or repairing the split-rail fences, taking his bread and cheese away from the main house. At dusk, he returns to groom the draught horses and lock the sheds. He goes out of his way to avoid the orchard and the beehives at the back of the property, at least when the sun is up. Three years ago, William arrived at Malesov looking for a wage. He desperately wants a small tenancy of his own to keep his name off the muster rolls. He became fast friends with Maurice, but the friendship ended in a fatal brawl over an unpaid debt. Now, he rubs his palms on his breeches and avoids looking anyone in the eye for more than a heartbeat. He swears by the saints constantly, using piety as a shield, unable to admit he murdered his friend."
+- **[POLISH] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kpri_bailiff].card` (npc_person.card): Joseph's acting card directs him to ask a stranger to 'check on the woman three times to catch the thief' (the plot of the previous quest) rather than focusing on pressing William.
+  - *Proposed Bio Update:* "You speak formally and use long words to keep the peasantry at a distance. Your mind is fixed on catching whoever is stealing the taxable honey from Bozhena's hives at Malesov. You know William the houseman is the culprit, but you are terrified of accusing your strongest worker and driving him away before the levy. You want a stranger to press him for the truth instead. When impatient, you tap a steady rhythm on your belt."
+- **[POLISH] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (P1.02): Henry greets the lord's bailiff simply as 'Joseph', which is overly familiar for a commoner. He should use an honorific.
+  - *Proposed Rewrite:* "Master Joseph. You're drumming on your belt again. What's the matter?"
 
 ## 3. Conversation Tree & Walked Paths
 
 ```mermaid
 flowchart LR
-    Start(["Walk up to Joseph of Rabstein"]) --> Offer["Offer (ask)"]
+    Start(["Walk up to Joseph of Rabstein"]) --> Offer["Offer (beat)"]
     Offer -. "optional more Q&A" .-> Offer
     Offer -- "decline" --> Declined(["Not Accepted"])
     Offer -- "accept" --> Active["Quest Active"]
@@ -172,15 +171,16 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | William casually confesses to murder; Bailiff treats it as a minor annoyance. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Murder confession absurdity remains. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Failed threaten check (threaten_no) incorrectly grants the success journal (log_told). |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Murder confession absurdity remains. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Confesses to murder for a 10-groschen bribe. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Lie path is logically sound. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Quiet path resolves appropriately. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Dead target fallback works cleanly. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Abandon path works. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | William immediately blurts out a murder confession without Henry bringing up the death. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Shares the same implausible confession issue as the full path. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Shares the same implausible confession issue upon being threatened. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Shares the same implausible confession issue. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Narratively jarring that William sells a murder confession for 10 groschen. |
+| `beat_fought` | Beat Target in Fistfight (`fought`) | `fought` | — | **MINOR_ISSUES** | Beating him extracts the confession, which is slightly more plausible but still rushed. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Logic holds up nicely; Joseph accepts a mundane lie and pays for it. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **BROKEN** | Epistemic bleed: the journal claims Henry told Joseph about the murder, completely contradicting the dialogue where Henry refused to tell. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Cleanly resolves the quest if William dies independently. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -193,34 +193,35 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Joseph of Rabstein:** *"If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you."*
-3. **Pick Choice:** `"Why are you so afraid of losing him?"` → **Henry:** *"Why are you so afraid of losing him?"*
-4. **Joseph of Rabstein:** *"The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Joseph of Rabstein:** *"Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables."*
-7. **HUD Objective:** `Get the truth of the honey from William.`
-8. **Journal Entry:** *"The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth."*
-9. **Pick Choice:** `"Joseph sent me. He knows you're taking Bozhena's honey."` → **Henry:** *"Joseph sent me. He knows you're taking Bozhena's honey."*
-10. **William:** *"Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else."*
-11. **Pick Choice:** `"If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely."` → **Henry:** *"If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely."*
-12. **William:** *"Alright, yes! Maurice owed me coin and wouldn't pay. It was my knife that killed him, and I take the honey because I'm owed!"*
-13. **Journal Entry:** *"William finally spat it out. He's stealing the honey to cover a debt Maurice owed him, and he admitted it was his knife that killed the boy."*
+1. **Opening Greeting (Joseph of Rabstein):** *"There you are. I have need of someone who can be discreet."*
+2. **Pick Choice:** `"Joseph. You're drumming on your belt again. What's the matter?"` → **Henry:** *"Joseph. You're drumming on your belt again. What's the matter?"*
+3. **Joseph of Rabstein:** *"If William is creeping around her farm, he must be stealing her honey. I must know why, but I can't ask without risking a valuable worker fleeing. Go to Malesov and press him for the truth. There's a few groschen in it for you."*
+4. **Pick Choice:** `"Why are you so afraid of losing him?"` → **Henry:** *"Why are you so afraid of losing him?"*
+5. **Joseph of Rabstein:** *"The King is seized and the muster is coming. I need the estate ledgers perfect, which means I need hands in the fields."*
+6. **Pick Choice:** `"I'll go down to the farm and talk to him."` → **Henry:** *"I'll go down to the farm and talk to him."*
+7. **Joseph of Rabstein:** *"Thank God. From this door, head south-west past the tavern towards the Malesov farm. You'll find him in the meadow just north-west of the stables."*
+8. **HUD Objective:** `Get the truth of the honey from William.`
+9. **Journal Entry:** *"The bailiff Joseph wants to know why William is stealing Bozhena's honey. He's afraid to ask himself in case the lad runs off, so I have to find William at the Malesov farm and press him for the truth."*
+10. **Pick Choice:** `"Joseph sent me. He knows you're taking Bozhena's honey."` → **Henry:** *"Joseph sent me. He knows you're taking Bozhena's honey."*
+11. **William:** *"Tell Joseph I haven't been near that orchard since Shrovetide, just as I've told everyone else."*
+12. **Pick Choice:** `"If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely."` → **Henry:** *"If you don't tell me, the bailiff will come down here himself, and he won't be asking nicely."*
+13. **William:** *"Alright, yes! Maurice owed me coin and wouldn't pay. It was my knife that killed him, and I take the honey because I'm owed!"*
 14. **Opening Greeting (Joseph of Rabstein):** *"Well? Have you been to Malesov and pressed William for an answer yet? I can't have a thief running amok on the estate."*
-15. **Pick Choice:** `"He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night."` → **Henry:** *"He takes it for a debt Maurice owed him. Also, William was the one who drew the knife that night."*
+15. **Pick Choice:** `"He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy."` → **Henry:** *"He takes the honey for a debt Maurice owed him, and it was William's knife that killed the boy."*
 16. **Joseph of Rabstein:** *"Sakra. Over a petty debt? And the killing was his doing... I must think on how to handle this. Here's a little something for your troubles."*
-17. **Journal Entry:** *"I told Joseph that William is taking the honey for a debt and that he killed Maurice. The bailiff paid me and said he would have to think on it."*
+17. **Journal Entry:** *"I talked William into confessing about Maurice's debt and the fatal scuffle, and reported the truth to Bailiff Joseph for my silver."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"He takes it for a debt Maurice owed him. Also, W…"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"Tell me the truth, or I'll beat it out of you ri…"` → `"He takes it for a debt Maurice owed him. Also, W…"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"Tell me the truth, or I'll beat it out of you ri…"` → `"He takes it for a debt Maurice owed him. Also, W…"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"Here's a few groschen. Now tell me what's really…"` → `"He takes it for a debt Maurice owed him. Also, W…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"He says he's just stealing it because he's hungr…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"I talked to him, but I'm not going to tell you w…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"William is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why are you so afraid of losing him?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Joseph. You're drumming on your belt again. What…"` → `"I'll go down to the farm and talk to him."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"He takes the honey for a debt Maurice owed him, …"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"Tell me the truth, or I'll beat it out of you ri…"` → `"He takes the honey for a debt Maurice owed him, …"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"Tell me the truth, or I'll beat it out of you ri…"` → `"He takes the honey for a debt Maurice owed him, …"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"Here's a few groschen. Now tell me what's really…"` → `"He takes the honey for a debt Maurice owed him, …"`
+- **`beat_fought`** (Beat Target in Fistfight (`fought`)): `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"I had to beat it out of him. He takes the honey …"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"He says he's just stealing it because he's hungr…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"Joseph sent me. He knows you're taking Bozhena's…"` → `"If you don't tell me, the bailiff will come down…"` → `"I talked to him, but I'm not going to tell you w…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Joseph. You're drumming on your belt again. What…"` → `"I'll go down to the farm and talk to him."` → `"William is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Joseph. You're drumming on your belt again. What…"` → `"Why are you so afraid of losing him?"` → `"I'll go down to the farm and talk to him."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

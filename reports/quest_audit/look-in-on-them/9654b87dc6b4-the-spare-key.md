@@ -1,41 +1,41 @@
-# The Spare Key (`9654b87dc6b4`) — Score: **40.7 / 100** (`BLOCKED`)
+# The Spare Key (`9654b87dc6b4`) — Score: **57.0 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Bread and Penance* (`look-in-on-them`) | **Kind**: `beat` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`12/20` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `8` (`13/21` scripted sequences covered)
 - **Follows**: `2d747c63d9d0` (on `truth`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest continues the Bread and Penance storyline but flattens the source material's compelling 'law vs. conscience' dilemma into a linear enforcer errand. Mechanically, it suffers from a missing `beat` completion state (forcing nonsensical journals if combat occurs) and an economically broken `pay` branch where Henry spends 20 groschen for a free rumour. It also contains a major continuity error regarding the husband's pilgrimage destination.
+**Summary:** The quest provides a solid domestic dispute over a bakery, featuring excellent, fiery dialogue from Joan Mercer and a suitably sleazy antagonist in Julian Horner. However, it suffers from a major epistemic bleed: Henry's opener and journal claim he saw Julian loitering at the door 'every time I looked in', which falsely imports events from the writer's prompt that never actually occurred in the predecessor scene. Additionally, Julian's physical KCD2 body wears wealthy burgher clothing and a knight's sword, severely clashing with his destitute bio, and Joan's ungated fallback replies spoil the quest's ending before it begins.
 
-**Player Experience:** Players will enjoy Joan's fiery dialogue, but the lack of moral agency when confronting Julian is disappointing. The quest falls apart mechanically if players try alternate routes: paying Julian costs 20 groschen for a mere rumour, and failing speech checks leads to a fistfight that the game awkwardly logs as a verbal threat success. Attentive players will also be confused why Henry claims Vitek went to Rome when the predecessor explicitly sent him to Sedletz.
+**Player Experience:** Players will enjoy the grounded, petty stakes of a lazy brother-in-law trying to steal a hardworking baker's kitchen while her husband is away. The dialogue is sharp and authentic to KCD2's tone. However, players who remember the predecessor quest will be confused when Henry claims he saw Julian loitering, and Julian's appearance as a wealthy, armed burgher completely undermines his complaints about being unable to afford roof shingles.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **17.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **6.3** | 20.0 |
-| **Overall Quality Score** | **40.7** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **57.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | Major continuity error regarding Vitek's pilgrimage destination (Rome vs. Sedletz) and a missing `beat` completion state that causes failed speech checks to log as verbal successes. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally strong. Minimal exposition paths work perfectly because Henry retains knowledge of Vitek from the predecessor. The only minor slip is Joan referencing an 'apology' she never asked for. |
-| **Voice & Journal Fluency** | **4 / 5** | Joan's aggressive baker persona and Julian's defensive whining are distinct and natural. Henry's dialogue is solid, though he relies on a generic opener. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Good integration of period legal concepts (guardianship, landlord disputes) and an authentic non-monetary reward ('who pays late'). |
-| **Fun, Stakes & Agency** | **2 / 5** | The source material's moral dilemma was removed, making the quest a flat fetch/beat errand. The broken `pay` economy actively punishes the player for using alternate solutions. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot works mechanically as a 'beat' quest, but the omission of the key in the 'fought' branch and the awkwardness of Julian claiming legal guardianship over a 40-day trip weakens the premise. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Major epistemic bleed in Henry's opener and log_started claiming he saw Julian at the door every time, which contradicts the predecessor scene. Joan's ungated help_replies spoil the quest. |
+| **Voice & Journal Fluency** | **4 / 5** | Joan's fiery dialogue ('God's nails...') is excellent. Julian is perfectly sleazy. Henry's lines are straightforward and practical. |
+| **1403 Bohemia & Bible Fit** | **3 / 5** | The misapplication of escheat/guardianship to a 40-day trip to Sedletz stretches period law. Julian's engine body wearing a knight's sword and peacock feathers breaks immersion. |
+| **Fun, Stakes & Agency** | **4 / 5** | Good domestic stakes (the baker's busy season, the lazy brother-in-law). The choice of solutions is standard but effective, and the 'target dead' reaction is great gallows humor. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Bread and Penance*) | **`UNSYMPATHETIC`** | The original story required Henry to navigate a tough dilemma where the brother legally deserves guardianship but morally abdicated it. This quest strips away the player's choice, turning Julian into a one-dimensional squatter and forcing Henry to act as Joan's unquestioning enforcer. |
-| **Primary Historical Grounding** (`9` linked sources) | **`GROUNDED`** | Julian's claim to legal guardianship as the nearest male kin is accurate to period law. The mention of Rome is also historically aligned with the 1390 Jubilee records (though it contradicts the predecessor quest's Sedletz adaptation). |
+| **Source Story Adaptation** (`generated-stories.md`: *Bread and Penance*) | **`SYMPATHETIC`** | The writer successfully adapted the source story's long Rome pilgrimage into a 40-day Sedletz vigil to fit engine constraints, and split the 'look in three times' mechanic into a predecessor scene. This preserves the domestic tension and character dynamics, even if it caused some epistemic drift in the journal. |
+| **Primary Historical Grounding** (`9` linked sources) | **`MINOR_SLIP`** | The historical sources refer to a brother claiming guardianship of orphans after the father dies on a perilous Rome pilgrimage. The quest misapplies this 'lawful guardianship' to a living man's 40-day vigil to neighboring Sedletz, making Julian's claim before the council legally absurd for the period. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `mind` (look in on a soul N times) with a staged conversation on one of the visits. The pilgrim leaves the map in his card only; his routine does not change, so the quest is told from the wife's door and he is "away" in the journal. Whether he returns is decided at generation and lives in the completed log.
@@ -136,32 +136,38 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Julian's physical KCD2 body portrays a wealthy man with a Knight's sword, contradicting his destitute role. Joan's ungated fallback replies spoil the quest ending, and her knowledge topics break the fourth wall.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Joan Mercer (`kkut_woman_249`) | baker | villager_or_trade (~391g): clothes: Frilled dress; headwear: Embroidered bonnet | **`UPDATE_BIO`** | Her ungated help_replies spoil the quest ending before it starts. Her errand_beat knowledge breaks the fourth wall by talking to Henry about 'whatever stranger'. |
+| **target** | Julian Horner (`kkut_additive_man_28`) | townsman | burgher (~452g): headwear: Cap with peacock feathers; weapons: Knight's sword (sword) | **`RECAST_NPC`** | His physical KCD2 body wears wealthy burgher clothing (~452g) and a Knight's sword, contradicting his destitute bio. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (reward_world) at `npc_quest_lines.pay` (npc_quest_lines.pay): Henry pays Julian 20 groschen out of his own pocket to leave, but Joan's only reward is a free rumour. Players will not spend 20 groschen to receive a standard NPC rumour without reimbursement.
-  - **Option 1:** Change the quest to reimburse Henry (add 20+ groschen to `reward_groschen`).
-  - **Option 2:** Remove the `pay` branch entirely and force a social/combat resolution.
-  - **Option 3:** Have Joan provide a material reward (like a unique baker's recipe or a valuable item) worth the player's 20 groschen investment.
-- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.report` (path_persuade_fail_fallback): In a `kind=beat` quest, failing speech checks leads to combat. However, there is no `report_beat` dialogue or `log_completed_beat` journal. The game incorrectly uses the `threaten` success dialogue/log ('I frightened Julian') even if Henry had to beat him up.
-  - **Option 1:** Add a dedicated `report_beat` dialogue line (e.g., 'I beat some sense into him') and a corresponding `log_completed_beat` journal entry.
-  - **Option 2:** Remove `kind=beat` and make the quest fail or stall if speech checks fail.
-- **[MAJOR] L04** (source_fidelity) at `npc_quest_text.offer` (npc_quest_text.offer): The original source story hinged on a compelling 'law vs conscience' dilemma where the brother legally deserves guardianship but morally abdicated it. This quest flattens it into a one-sided errand where Henry acts as Joan's thug without a choice.
-  - **Option 1:** Reintroduce the dilemma: allow Henry to side with Julian (law) and force Joan to accept him, or side with Joan (conscience) and drive Julian out.
-  - **Option 2:** If keeping it one-sided, rewrite Julian's dialogue to acknowledge he gave up the claim before the council originally, maintaining the moral texture of the source.
+- **[MINOR] L06** (narrative_sense) at `npc_quest_lines.fought` (npc_quest_lines.fought): In the threaten, pay, and persuade paths, Henry explicitly says 'Here's your spare iron key' at hand-in. In the fought path, Henry never mentions the key and Joan doesn't ask for it. Also, because `item=none`, no key is actually transferred in the UI.
+  - **Option 1:** Keep as is: KCD2 accepts dialogue-only props without physical inventory transfer, and the objective was to drop the claim, not fetch the key.
+  - **Option 2:** Change `item=iron_key` to make the handover physical, and add a line to `fought` to loot/demand the key from him.
+  - **Option 3:** Remove 'Here's your spare iron key' from Henry's report lines and just focus on Julian dropping his claim.
 
-### B. Auto-Fixable by Model Pass (`4` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L03** (narrative_sense) at `npc_quest_lines.persuade` (npc_quest_lines.persuade): Henry threatens Julian with Vitek coming back from 'Rome', but the predecessor quest explicitly established that Vitek went to Sedletz. This is a glaring continuity error.
-  - *Proposed Rewrite:* "You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done."
-- **[MINOR] L05** (narrative_sense) at `npc_quest_lines.dead_reply` (npc_quest_lines.dead_reply): Joan says she asked for an apology, but her actual request was for Julian to formally renounce his claim to the house.
-  - *Proposed Rewrite:* "Dead? Jesus Christ, the council will hang me for this! I wanted him out of my house, not dead! Get out of my bakery before the guards come!"
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up sequence is silent before opening the menu.
-  - *Proposed Rewrite:* "Don't just stand there gawping, lad! If you're not buying bread, make yourself useful!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback greeting instead of reacting to Joan's furious demeanor and the initial hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're about to hit someone with that peel. What's wrong?"
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (npc_quest_lines.opener): Henry claims he saw Julian loitering at the door every time he looked in. This bleeds from the `generated-stories.md` prompt and contradicts the predecessor scene where Henry never saw Julian, only heard Joan complain about him.
+  - *Proposed Rewrite:* "Vitek asked me to look in, and you said Julian was loitering. Is he still giving you trouble?"
+- **[MAJOR] L02** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.log_started` (npc_quest_text.log_started): The journal claims 'He was at the door every time I looked in', directly copying the writer's prompt rather than reflecting the predecessor scene's events.
+  - *Proposed Rewrite:* "Joan Mercer hired me to make Julian Horner formally drop his claim to her house. She said he's been hovering around the bakery, so he shouldn't be hard to find."
+- **[MAJOR] L03** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[Julian Horner:kkut_additive_man_28]` (npc_cast[Julian Horner:kkut_additive_man_28]): Julian's bio describes him as a destitute man scraping for pennies who can't afford roof shingles, but his KCD2 body wears wealthy burgher clothing (~452g) with a cap with peacock feathers and a Knight's sword.
+  - *Recast / Bio Action:* "Recast to `budovaniLazni_drunkard1` (Thomas Tanner, townsman) or another poor townsman without expensive gear."
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[Joan Mercer:help_0].text` (npc_seed_answer[Joan Mercer:help_0].text): Joan's ungated help_replies say 'No, the work is done and the kitchen is mine again.' This spoils the quest resolution if the player asks for work before starting or finishing the errand.
+  - *Proposed Bio Update:* "I have no time to chat! The Easter rush is on, and I run these ovens myself!"
+- **[MINOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Joan Mercer:errand_beat].text` (npc_knowledge[Joan Mercer:errand_beat].text): Joan says 'Tell whatever stranger he sent...' while speaking directly TO the stranger (Henry), and the topic is ungated.
+  - *Proposed Bio Update:* "I don't need Vitek sending you or anyone else to 'check' on me. He ran off because he's a coward who can't stand the heat of his own kitchen. Unless you're offering to carry a sack of flour, get out of my way."
+- **[POLISH] L07** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[Julian Horner].self_account` (npc_person[Julian Horner].self_account): Julian claims 'I moved my son Edward in to keep things in proper order'. This contradicts the quest text where Joan only complains about Julian sleeping by the oven, with no mention of a son occupying her house.
+  - *Proposed Bio Update:* "I'm a registered townsman of Kuttenberg, and currently the lawful guardian of this household. My half-brother Vitek went to Sedletz for his prayers, leaving his bakery without a man to guide it. It's a heavy burden, but family blood demands I step in to uphold the family honour and manage the property."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -181,13 +187,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Contains the Rome vs. Sedletz continuity error. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Contains the Rome vs. Sedletz continuity error. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Missing a dedicated `beat` completion. Hand-in and journal pretend Henry successfully frightened Julian verbally even after the check failed and combat occurred. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Works smoothly and avoids the Rome continuity error. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **BROKEN** | Henry pays 20 groschen out of pocket but only receives a free rumour in return, which is an economic blocker. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Joan claims she asked for an apology, which contradicts her original demand for Julian to renounce his claim. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic bleed in opener and log_started. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic bleed in opener and log_started. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Epistemic bleed in opener and log_started. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Epistemic bleed in opener and log_started. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | Epistemic bleed in opener and log_started. |
+| `beat_fought` | Beat Target in Fistfight (`fought`) | `fought` | — | **MINOR_ISSUES** | Missing dialogue for the key recovery, unlike other branches. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Good gallows humor and realistic consequence. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -200,31 +207,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Joan Mercer:** *"That was Julian Horner at the door. He claimed guardianship to sleep by my oven. I can't drag him out myself. Make him drop the claim. I'll tell you who's hiring this month, who pays on the day and who pays late."*
-3. **Pick Choice:** `"Why did he wait until now to claim the house?"` → **Henry:** *"Why did he wait until now to claim the house?"*
-4. **Joan Mercer:** *"His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Joan Mercer:** *"Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering."*
-7. **HUD Objective:** `Make Julian renounce his claim to the bakery.`
-8. **Journal Entry:** *"Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find."*
-9. **Pick Choice:** `"Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery."` → **Henry:** *"Joan sent me. She wants you to formally renounce your claim to the house and get out of her bakery."*
-10. **Julian Horner:** *"I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper."*
-11. **Pick Choice:** `"You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done."` → **Henry:** *"You have no real right to this place. Leave now, before Vitek comes back from Rome and sees what you've done."*
-12. **Julian Horner:** *"Fine! I don't want the cursed house anyway. But she owes me for the trouble."*
-13. **Opening Greeting (Joan Mercer):** *"Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!"*
-14. **Pick Choice:** `"It's done. He agreed to drop his claim and leave."` → **Henry:** *"It's done. He agreed to drop his claim and leave."*
-15. **Joan Mercer:** *"God be praised. You actually got him to drop it. Listen closely, here is who you want to ask for work today, and who pays late."*
-16. **Journal Entry:** *"I convinced Julian to drop his claim over the bakery and Joan gave me the names of masters who pay on time."*
+1. **Opening Greeting (Joan Mercer):** *"God's nails, a woman can't even keep her own ovens without some lazy kinsman claiming the roof!"*
+2. **Pick Choice:** `"Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?"` → **Henry:** *"Vitek asked me to look in, and I saw Julian loitering. Did he give you trouble?"*
+3. **Joan Mercer:** *"Julian Horner stole our spare iron key off the mantel and claimed guardianship to sleep by my oven! Make him hand back that key and drop his claim, and I'll tell you which masters pay on the day."*
+4. **Pick Choice:** `"Why did he wait until now to claim the house?"` → **Henry:** *"Why did he wait until now to claim the house?"*
+5. **Joan Mercer:** *"His own roof is rotting away and the landlord won't spend a single groschen on shingles. He just wants a dry bed and my bread."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Joan Mercer:** *"Thank God. You'll find the lazy bastard down by Leflirska Street. Just walk straight from this pillory past the stalls, and you'll see him loitering."*
+8. **HUD Objective:** `Make Julian renounce his claim to the bakery.`
+9. **Journal Entry:** *"Joan Mercer hired me to make Julian Horner formally drop his claim to her house. He was at the door every time I looked in, so he shouldn't be hard to find."*
+10. **Pick Choice:** `"Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery."` → **Henry:** *"Joan sent me. Hand back the iron house key you took off her mantel and drop your claim to her bakery."*
+11. **Julian Horner:** *"I am the lawful guardian here, lad! The council knows it, and I'm not leaving this hearth for some village girl's temper."*
+12. **Pick Choice:** `"You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done."` → **Henry:** *"You have no real right to this place. Leave now, before Vitek comes back from Sedletz and sees what you've done."*
+13. **Julian Horner:** *"Fine! Take her cursed iron key back, I don't want the smoky house anyway!"*
+14. **Opening Greeting (Joan Mercer):** *"Well? Have you spoken to Julian Horner yet? I won't have him sleeping by my oven a night longer!"*
+15. **Pick Choice:** `"Here's your spare iron key. Julian has dropped his claim to the bakery."` → **Henry:** *"Here's your spare iron key. Julian has dropped his claim to the bakery."*
+16. **Joan Mercer:** *"My iron key, and that leech out of my kitchen! God be praised. Listen closely: here is who hires this month and pays on the nail."*
+17. **Journal Entry:** *"I convinced Julian to drop his claim over the bakery and Joan gave me the names of masters who pay on time."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Joan sent me. She wants you to formally renounce…"` → `"You have no real right to this place. Leave now,…"` → `"It's done. He agreed to drop his claim and leave…"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. She wants you to formally renounce…"` → `"You have no real right to this place. Leave now,…"` → `"If you don't drop the claim and walk out, I'm go…"` → `"It's done. He agreed to drop his claim and leave…"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. She wants you to formally renounce…"` → `"If you don't drop the claim and walk out, I'm go…"` → `"It's done. He agreed to drop his claim and leave…"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. She wants you to formally renounce…"` → `"What if I give you a purse to pack your bags and…"` → `"It's done. He agreed to drop his claim and leave…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Julian is dead. You won't have to worry about hi…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Vitek asked me to look in, and I saw Julian loit…"` → `"I'll help you."` → `"Joan sent me. Hand back the iron house key you t…"` → `"You have no real right to this place. Leave now,…"` → `"Here's your spare iron key. Julian has dropped h…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Vitek asked me to look in, and I saw Julian loit…"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. Hand back the iron house key you t…"` → `"You have no real right to this place. Leave now,…"` → `"Joan sent me. Hand back the iron house key you t…"` → `"If you don't drop the claim and walk out, I'm go…"` → `"Here's your spare iron key. Julian has dropped h…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Vitek asked me to look in, and I saw Julian loit…"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. Hand back the iron house key you t…"` → `"If you don't drop the claim and walk out, I'm go…"` → `"Here's your spare iron key. Julian has dropped h…"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Vitek asked me to look in, and I saw Julian loit…"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"Joan sent me. Hand back the iron house key you t…"` → `"What if I give you a purse to pack your bags and…"` → `"Here's your spare iron key. Julian has dropped h…"`
+- **`beat_fought`** (Beat Target in Fistfight (`fought`)): `"Vitek asked me to look in, and I saw Julian loit…"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"I knocked him down. He won't be claiming your ho…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Vitek asked me to look in, and I saw Julian loit…"` → `"I'll help you."` → `"Julian is dead. You won't have to worry about hi…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Vitek asked me to look in, and I saw Julian loit…"` → `"Why did he wait until now to claim the house?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

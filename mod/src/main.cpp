@@ -375,6 +375,22 @@ int main(int argc, char** argv) {
         };
 
         kcd2::Pak data_pak;
+        const std::map<std::string, std::string> ui_prompts = [&]() {
+            std::map<std::string, std::string> m;
+            if (o.dialogue) {
+                for (auto& kv : kcd2::read_ui_prompts(o.db, o.modid)) {
+                    m.emplace(std::move(kv.first), std::move(kv.second));
+                }
+            }
+            return m;
+        }();
+        std::map<std::string, std::string> emitted_ui_loc;
+        const auto add_dialogue_xml = [&](const std::string& path, std::string content) {
+            if (!ui_prompts.empty()) {
+                content = kcd2::apply_ui_prompts_to_xml(content, o.modid, ui_prompts, emitted_ui_loc);
+            }
+            data_pak.add(path, std::move(content));
+        };
         data_pak.add("Libs/Storm/storm__" + o.modid + ".xml",
                      kcd2::emit_storm_root(o.modid, o.dialogue));
         data_pak.add("Libs/Storm/names/" + o.modid + ".xml",
@@ -451,9 +467,9 @@ int main(int argc, char** argv) {
                              kcd2::emit_quest_level(o.modid, level, dialogue_name, personas, quests,
                                                     locate_souls, with_guards, qa_npcs));
                 // Base talk.xml holds only Tier 2 freeform + story quest beats (~0.8 MB).
-                data_pak.add(level_dir + dialogue_name + ".xml",
-                             kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role,
-                                                 o.beat_seconds, all_beats, {}, false, 0));
+                add_dialogue_xml(level_dir + dialogue_name + ".xml",
+                                 kcd2::emit_dialogue(o.modid, dialogue_name, o.dialogue_role,
+                                                     o.beat_seconds, all_beats, {}, false, 0));
                 // Shard this level's QA NPCs across 16 dedicated-metarole talk_qa_0..15 FaderDialogs
                 // (each ~3.3 MB / ~600 Decisions / ~6,100 Sequences) to defeat O(S^2) Skald hydration.
                 if (kcd2::level_has_qa_npcs(qa_npcs, level)) {
@@ -467,13 +483,13 @@ int main(int argc, char** argv) {
                     const std::vector<kcd2::QuestBeat> no_beats;
                     for (std::size_t sh = 0; sh < kcd2::kQaDialogueShards; ++sh) {
                         const std::string sh_node = kcd2::qa_dialogue_shard_node(sh);
-                        data_pak.add(level_dir + sh_node + ".xml",
-                                     kcd2::emit_dialogue(o.modid, sh_node, kcd2::qa_shard_role(sh),
-                                                         o.beat_seconds, no_beats, buckets[sh], true, sh));
+                        add_dialogue_xml(level_dir + sh_node + ".xml",
+                                         kcd2::emit_dialogue(o.modid, sh_node, kcd2::qa_shard_role(sh),
+                                                             o.beat_seconds, no_beats, buckets[sh], true, sh));
                     }
                 }
                 if (with_guards) {
-                    data_pak.add(level_dir + kcd2::guard_dialogue_node() + ".xml", guard_dialogue);
+                    add_dialogue_xml(level_dir + kcd2::guard_dialogue_node() + ".xml", guard_dialogue);
                 }
                 // And a beggar's thanks for a garment, a man's and a woman's, stood in the
                 // Level (thanks_class).
@@ -483,10 +499,10 @@ int main(int argc, char** argv) {
                 }
                 data_pak.add(level_dir + kcd2::stick_self_node() + ".xml",
                              kcd2::emit_stick_self_dialogue(o.modid, level));
-                data_pak.add(level_dir + kcd2::dance_music_node() + ".xml",
-                             kcd2::emit_dance_music_dialogue(o.modid, level));
+                add_dialogue_xml(level_dir + kcd2::dance_music_node() + ".xml",
+                                 kcd2::emit_dance_music_dialogue(o.modid, level));
                 for (auto& df : kcd2::emit_dance_dialogues_for_level(o.modid, level)) {
-                    data_pak.add(level_dir + df.first, df.second);
+                    add_dialogue_xml(level_dir + df.first, df.second);
                 }
                 if (std::string_view(level) == "kutnohorsko") {
                     for (std::size_t si = 0; si < kcd2::kKuttenbergStallHails.size(); ++si) {
@@ -583,9 +599,9 @@ int main(int argc, char** argv) {
                     }
                 }
                 const kcd2::Quest* next_quest = kcd2::find_same_giver_next(q, quests);
-                data_pak.add(level_dir + kcd2::giver_node(q.id) + ".xml",
-                             kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats,
-                                                       auto_next_offer, next_quest));
+                add_dialogue_xml(level_dir + kcd2::giver_node(q.id) + ".xml",
+                                 kcd2::emit_giver_dialogue(o.modid, q, o.beat_seconds, all_beats,
+                                                           auto_next_offer, next_quest));
                 for (auto& row : kcd2::giver_localization(o.modid, q, auto_next_offer, next_quest)) {
                     loc_extras.push_back(std::move(row));
                 }
@@ -594,30 +610,36 @@ int main(int argc, char** argv) {
                 }
                 // And the one an ask's word is carried on to, their one row beside it.
                 if (q.carries_on()) {
-                    data_pak.add(level_dir + kcd2::onward_node(q.id) + ".xml", kcd2::emit_onward_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::onward_node(q.id) + ".xml", kcd2::emit_onward_dialogue(o.modid, q));
                     for (auto& row : kcd2::onward_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
                     }
                 }
                 // And the one who can let Henry in (In the Stocks' Elsbeth), her menu.
                 if (q.has_helper()) {
-                    data_pak.add(level_dir + kcd2::helper_node(q.id) + ".xml", kcd2::emit_helper_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::helper_node(q.id) + ".xml", kcd2::emit_helper_dialogue(o.modid, q));
                     for (auto& row : kcd2::helper_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
                     }
                 }
                 // And the one with the argument (Blind Pride's Brother Thomas), their menu.
                 if (q.has_counsel()) {
-                    data_pak.add(level_dir + kcd2::counsel_node(q.id) + ".xml", kcd2::emit_counsel_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::counsel_node(q.id) + ".xml", kcd2::emit_counsel_dialogue(o.modid, q));
                     for (auto& row : kcd2::counsel_localization(o.modid, q)) {
+                        loc_extras.push_back(std::move(row));
+                    }
+                }
+                if (q.has_alt()) {
+                    add_dialogue_xml(level_dir + kcd2::alt_node(q.id) + ".xml", kcd2::emit_alt_dialogue(o.modid, q));
+                    for (auto& row : kcd2::alt_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
                     }
                 }
                 // And a seek's clue-holders (Plump as a Friar's neighbours), their native Talk rows.
                 if (!q.clues.empty()) {
                     for (std::size_t i = 1; i <= q.clues.size(); ++i) {
-                        data_pak.add(level_dir + kcd2::clue_node(q.id, i) + ".xml",
-                                     kcd2::emit_clue_dialogue(o.modid, q, i));
+                        add_dialogue_xml(level_dir + kcd2::clue_node(q.id, i) + ".xml",
+                                         kcd2::emit_clue_dialogue(o.modid, q, i));
                     }
                     for (auto& row : kcd2::clue_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
@@ -639,7 +661,7 @@ int main(int argc, char** argv) {
                 // A duel's man's word as Henry lands, forced on him before the blows
                 // (emit_taunt_dialogue), and its rows.
                 if (q.has_duel_taunt()) {
-                    data_pak.add(level_dir + kcd2::taunt_node(q.id) + ".xml", kcd2::emit_taunt_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::taunt_node(q.id) + ".xml", kcd2::emit_taunt_dialogue(o.modid, q));
                     for (auto& row : kcd2::taunt_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
                     }
@@ -647,7 +669,7 @@ int main(int argc, char** argv) {
                 // And his begging once his friends are down, with Henry's three rows
                 // (emit_beg_dialogue), and its rows.
                 if (q.has_duel_beg()) {
-                    data_pak.add(level_dir + kcd2::beg_node(q.id) + ".xml", kcd2::emit_beg_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::beg_node(q.id) + ".xml", kcd2::emit_beg_dialogue(o.modid, q));
                     for (auto& row : kcd2::beg_localization(o.modid, q)) {
                         loc_extras.push_back(std::move(row));
                     }
@@ -656,15 +678,15 @@ int main(int argc, char** argv) {
                 // definition, with the twelve lines it says. A find has no holder.
                 if (!q.has_holder()) continue;
                 const kcd2::Quest* holder_next = kcd2::find_holder_lead_next(q, quests);
-                data_pak.add(level_dir + kcd2::holder_node(q.id) + ".xml",
-                             kcd2::emit_holder_dialogue(o.modid, q, holder_next));
+                add_dialogue_xml(level_dir + kcd2::holder_node(q.id) + ".xml",
+                                 kcd2::emit_holder_dialogue(o.modid, q, holder_next));
                 // And, for a holder who can catch Henry behind him in the street, the forced
                 // dialogue he turns on him with (its two lines are the holder's own rows).
                 if (q.has_follow()) {
-                    data_pak.add(level_dir + kcd2::followed_node(q.id) + ".xml", kcd2::emit_followed_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::followed_node(q.id) + ".xml", kcd2::emit_followed_dialogue(o.modid, q));
                 }
                 if (q.has_bedside()) {
-                    data_pak.add(level_dir + kcd2::bedside_node(q.id) + ".xml", kcd2::emit_bedside_dialogue(o.modid, q));
+                    add_dialogue_xml(level_dir + kcd2::bedside_node(q.id) + ".xml", kcd2::emit_bedside_dialogue(o.modid, q));
                 }
                 for (auto& row : kcd2::holder_localization(o.modid, q)) {
                     loc_extras.push_back(std::move(row));
@@ -747,6 +769,9 @@ int main(int argc, char** argv) {
                                                  story_souls, qa_npcs, dance_souls));
         data_pak.write(o.out + "/Data/" + o.modid + ".pak");
 
+        for (auto& kv : emitted_ui_loc) {
+            loc_extras.emplace_back(kv.first, std::move(kv.second));
+        }
         kcd2::Pak loc_pak;
         loc_pak.add("text__" + o.modid + ".xml",
                     kcd2::emit_localization(o.modid, personas, loc_extras));

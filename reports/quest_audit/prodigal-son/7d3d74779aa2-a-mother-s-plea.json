@@ -13,76 +13,76 @@
   "report_md": "prodigal-son/7d3d74779aa2-a-mother-s-plea.md",
   "scorecard": {
     "quest_id": "7d3d74779aa2",
-    "overall_score": 61.3,
-    "raw_score": 83.3,
-    "mechanical_subscore": 20.8,
-    "sense_epistemic_subscore": 21.7,
-    "voice_period_subscore": 22.9,
-    "engagement_subscore": 18.0,
+    "overall_score": 46.2,
+    "raw_score": 65.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 10.5,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 11.2,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 4,
+      "narrative_sense": 2,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
-      "period_bible_fit": 5,
-      "fun_and_engagement": 5
+      "period_bible_fit": 4,
+      "fun_and_engagement": 3
     },
     "axis_rationales": {
-      "narrative_sense": "Plot causality and the chain-hook hand-in are excellent, but the 'more' branch contains a severe continuity error that ignores the revelations of the predecessor scene. Correcting this restores it to a 5.",
-      "epistemic_hygiene": "Generally rigorous, but the 'lie' branch has Henry magically guessing the beggar's exact 'I'm just an orphan' cover story before he has even spoken to him.",
-      "voice_fluency": "NPC dialogue is earthy and authentic, but the scene relies on generic 'opener' and 'accept' prompts, and is missing a walk-up 'greet_offer' hook.",
-      "period_bible_fit": "Immaculate adherence to the Bible. Stakes are domestic, superstition/faith is treated seriously but mundanely, and the rewards strictly obey off-screen scheduling limits.",
-      "fun_and_engagement": "High emotional stakes (a mother protecting her prodigal son from a violent husband) combined with multiple valid gameplay approaches make for a highly compelling short scene."
+      "narrative_sense": "The `offer` field is entirely disjointed from the quest mechanics, referencing a non-existent letter and a reward (a secret about Menhard) that is never delivered at hand-in.",
+      "epistemic_hygiene": "Andreas's bio leaks the entire resolution of the interrogation before the quest starts. The copy-pasted `offer` also shatters continuity.",
+      "voice_fluency": "Henry's dialogue is suitably dry and pragmatic. Andreas's religious deflections and Isabel's frantic tone are well-written.",
+      "period_bible_fit": "Good use of the physical space (shrine), realistic local stakes, and proper religious/legal context for taking the cowl after a manslaughter.",
+      "fun_and_engagement": "The stakes are deeply human, but the mechanical confusion of the missing letter and the spoiled mystery drag down the actual experience."
     },
-    "executive_summary": "This scene effectively adapts the emotional core of the 'Bad Company' source story, transitioning from the town investigation to the confrontation at the wayside shrine. The offscreen hospitality reward ('the good end of the joint') is a brilliant, period-authentic touch that strictly respects engine limits. However, there is a blocker-level continuity error in the optional 'more' branch: Henry asks why Andreas is hiding as if he doesn't know, even though Henry just told Isabel about the botched robbery in the immediate predecessor scene. Alongside a few generic UI prompts and a minor epistemic coincidence in the 'lied' branch, these are easily fixable. Once mended, this is a gold-standard micro-quest sequence.",
-    "player_experience": "The player feels the genuine anxiety of a mother trapped by an abusive husband, trying to save her wayward son. Confronting the broken, guilt-ridden Andreas at the shrine offers a strong dramatic beat, and the multiple mechanical approaches (persuade, threaten, pay, or lie) provide excellent roleplaying latitude without breaking the solemn tone.",
+    "executive_summary": "The quest suffers from a massive copy-paste error in its `offer` dialogue, which promises a letter delivery and a secret about Menhard (stolen directly from the predecessor and successor quests) instead of the actual `ask` premise and 'hot supper' reward. Additionally, Droopy Andreas's bio features severe ungated epistemic leaks, freely revealing his Kuttenberg origins and monastic plans before the player even questions him.",
+    "player_experience": "Players will be confused when Isabel asks them to deliver a letter in the dialogue, but the quest objective only tells them to 'ask' Andreas, and no letter appears in their inventory. If they talk to Andreas freely before the quest, he will proactively deny having a mother named Isabel and announce his plan to become a monk, completely ruining the persuasion/interrogation sequence.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Blocked by the 'more' dialogue contradicting the predecessor scene's established facts."
+        "status": "BROKEN",
+        "note": "Isabel asks Henry to 'Take this letter... and I will share a secret', but the quest is an `ask` (no item), and she rewards him with a 'hot supper' instead."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "PASS",
-        "note": "Flows cleanly because it skips the contradictory 'more' branch."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "MINOR_ISSUES",
-        "note": "Carries the same 'more' contradiction as the full canonical path."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "holder_threaten",
-        "status": "MINOR_ISSUES",
-        "note": "Carries the same 'more' contradiction as the full canonical path."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "holder_pay",
-        "status": "MINOR_ISSUES",
-        "note": "Carries the same 'more' contradiction as the full canonical path."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "giver_lied",
-        "status": "MINOR_ISSUES",
-        "note": "Henry's lie accidentally perfectly guesses the beggar's specific cover story."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "giver_quiet",
-        "status": "MINOR_ISSUES",
-        "note": "Carries the same 'more' contradiction as the full canonical path."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "target_dead_confess",
-        "status": "PASS",
-        "note": "The death reaction is dramatic but earned, scaling well to the emotional stakes."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Carries the same 'more' contradiction as the full canonical path."
+        "status": "BROKEN",
+        "note": "Same mismatch in the `offer`."
       }
     ],
     "auto_fixable_issues": [
@@ -93,103 +93,111 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.more",
-        "line_ref": "npc_quest_lines.more",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.03",
         "current_text": "",
-        "problem": "Henry asks why Andreas is hiding, but he already knows exactly why—he told Isabel about the botched robbery and the hanged accomplice in the immediate predecessor scene.",
-        "proposed_fix": "Does your husband know he ran off to Bylany?",
-        "human_options": []
+        "problem": "The text tells Henry to 'Take this letter... Deliver it, and I will share a secret about Menhard'. This is a mechanical contradiction (the quest is an `ask` type with no letter item) and a reward contradiction (she gives a hot supper at hand-in, not a secret). It appears copy-pasted from the successor quest.",
+        "proposed_fix": "My boy is alive, God be praised! But why hasn't he come home? Please, go to the Bylany shrine and ask him. John watches me too closely to go myself. Find out if he's coming back, and there'll be a hot supper waiting for you.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "npc_quest_lines.more_reply",
+        "field": "npc_knowledge[Droopy Andreas:isabel_mother].after_quest",
+        "line_ref": "Andreas Bio",
         "current_text": "",
-        "problem": "Isabel explains that Andreas fell in with a bad crowd, ignoring that Henry just told her about the robbery. This needs to match the updated 'more' prompt to maintain continuity.",
-        "proposed_fix": "God forbid! John despises the boy. If he finds out Andreas is hiding so close, he'd drag him back and beat him half to death. I must know his mind before John notices he's gone.",
-        "human_options": []
+        "problem": "The topic where Andreas defensively denies having a mother named Isabel is UNGATED, meaning players can trigger it before the quest even starts, spoiling his Kuttenberg origins.",
+        "proposed_fix": "7d3d74779aa2",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7d3d74779aa2",
+        "field": "npc_knowledge[Droopy Andreas:monastic_vows].after_quest",
+        "line_ref": "Andreas Bio",
+        "current_text": "",
+        "problem": "His intention to take the cowl is UNGATED, freely revealing the secret resolution of the quest to anyone who asks him before Henry forces the confession.",
+        "proposed_fix": "7d3d74779aa2",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7d3d74779aa2",
+        "field": "npc_opinion[Droopy Andreas->Isabel].text",
+        "line_ref": "Andreas Bio",
+        "current_text": "",
+        "problem": "His opinion of Isabel ('I have no mother named Isabel...') reveals he knows who Isabel is, spoiling the mystery if a player asks for his opinion on her before the quest.",
+        "proposed_fix": "I know no one by that name. I am an orphan, and my only family is the Church.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "7d3d74779aa2",
+        "field": "npc_knowledge[Isabel:menhard_inquiry].text",
+        "line_ref": "Isabel Bio",
+        "current_text": "",
+        "problem": "This UNGATED topic has Isabel begging someone to question Menhard, which was the premise of the *previous* quest. During this quest, it makes her sound like she has amnesia.",
+        "proposed_fix": "Menhard finally told you he went to Bylany. I knew that scoundrel was hiding something from me, and I'm glad you squeezed the truth out of him.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "epistemic",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "npc_quest_lines.lie",
+        "field": "npc_knowledge[Isabel:missing_boy].text",
+        "line_ref": "Isabel Bio",
         "current_text": "",
-        "problem": "Henry lies that the beggar is 'just some orphan', which magically matches the target's actual cover story before Henry has even met him. Henry should lie that it's an obviously different person.",
-        "proposed_fix": "I talked to the beggar. He's not your son, just some old man. Menhard must have lied to you.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.lie_reply",
-        "line_ref": "npc_quest_lines.lie_reply",
-        "current_text": "",
-        "problem": "Needs to match the updated 'lie' where Henry claims the beggar is an old man.",
-        "proposed_fix": "Just an old man? Then Menhard lied again! Thank you for trying, lad. Come to the back door and you'll have a hot supper and the good end of the joint.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up greet_offer sequence is empty, missing a hook to draw the player into the dialogue.",
-        "proposed_fix": "You're back! The saints be praised. Come closer, before John hears us.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's demeanour or the predecessor scene's momentum.",
-        "proposed_fix": "You look like you need something else.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "7d3d74779aa2",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic 'ask' accept line lacks Henry's specific intent.",
-        "proposed_fix": "I'll go to Bylany and talk to him.",
-        "human_options": []
+        "problem": "This UNGATED topic has Isabel terrified her son is dead in a ditch. Since she already knows he's in Bylany for this quest, the text needs to reflect that the fear is in the past.",
+        "proposed_fix": "Andreas hasn't collected his allowance in weeks. Until you found out he was in Bylany, I was terrified he was dead in a ditch.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Brilliantly splits the source story across scenes. Swapping the immediate 'skill book' reward for a housekeeper's offscreen hospitality ('hot supper at the back door') and chaining into a letter-delivery hook is exactly how KCD2 sequences micro-quests.",
+    "source_sympathy_note": "Breaking the original single story into a multi-step chain across Menhard, the shrine, and the follow-up letter is a smart structural adaptation that fits the KCD2 engine perfectly.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Begging at wayside shrines as an act of penitence, taking the cowl for atonement after bloodshed, and sealing a rustic letter with a 'thumb of soot' are all superbly grounded period details."
+    "historical_grounding_note": "The quest excellently grounds the narrative in 1403 Bohemia, correctly depicting the monastic route as a legal/spiritual sanctuary for bloodshed and mirroring the Old Czech 'Podkoní a žák' tavern brawls.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Droopy Andreas has several ungated `knowledge` and `opinion` nodes that openly spoil his Kuttenberg connection and monastic intent. Isabel's knowledge nodes also leak the premise of the *previous* quest as if it hasn't happened yet.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Isabel",
+        "soul_name": "kkut_woman_263",
+        "status": "UPDATE_BIO",
+        "note": "Her ungated `menhard_inquiry` and `missing_boy` topics act as if Henry hasn't discovered Andreas is in Bylany yet, contradicting the starting state of this quest."
+      },
+      {
+        "role": "Droopy Andreas",
+        "soul_name": "kbyl_man_18",
+        "status": "UPDATE_BIO",
+        "note": "Ungated topics `isabel_mother` and `monastic_vows` leak his secret identity and intentions before Henry earns the truth through the quest dialogue."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "prodigal-son",
@@ -251,20 +259,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -272,7 +291,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -283,7 +302,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -294,18 +313,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -316,7 +335,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -327,7 +346,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -338,7 +357,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -349,7 +368,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -360,7 +379,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her.",
@@ -371,7 +390,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "William hanged because of me! The merchant is dead! Tell her I must take the cowl. It's the only way to clean my soul.",
@@ -382,7 +401,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -393,7 +412,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -404,7 +423,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he caused two deaths and must become a monk to clean his soul.",
@@ -415,7 +434,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint.",
@@ -426,46 +445,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "6a8f707440d8:npc_quest_text.offer",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_7d3d74779aa2_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.agreed",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -519,20 +549,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -540,18 +581,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -562,7 +603,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -573,7 +614,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -584,7 +625,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -595,7 +636,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -606,7 +647,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her.",
@@ -617,7 +658,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "William hanged because of me! The merchant is dead! Tell her I must take the cowl. It's the only way to clean my soul.",
@@ -628,7 +669,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -639,7 +680,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -650,7 +691,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he caused two deaths and must become a monk to clean his soul.",
@@ -661,7 +702,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint.",
@@ -672,46 +713,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "6a8f707440d8:npc_quest_text.offer",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_7d3d74779aa2_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.agreed",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -763,20 +815,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -784,7 +847,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -795,7 +858,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -806,18 +869,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -828,7 +891,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -839,7 +902,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -850,7 +913,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -861,7 +924,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -872,7 +935,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her.",
@@ -883,7 +946,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I told you, I'm an orphan. Leave me to my prayers.",
@@ -894,7 +957,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
+          "ui_prompt": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
+          "string_name": "moonshine_names_q_7d3d74779aa2_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_7d3d74779aa2_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Droopy Andreas",
+          "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_7d3d74779aa2_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Stop lying. I know who you are, and the bailiff would love to know where you are hiding.",
@@ -905,18 +990,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
-          "text": "Bring the bailiff. God's judgment is already upon me.",
+          "text": "No, please! Don't tell the watch! Two men are dead because of me! Tell my mother I am joining a cloister to atone.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_7d3d74779aa2_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_7d3d74779aa2_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_7d3d74779aa2_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -927,7 +1012,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -938,7 +1023,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he caused two deaths and must become a monk to clean his soul.",
@@ -949,7 +1034,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint.",
@@ -960,46 +1045,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "6a8f707440d8:npc_quest_text.offer",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "6a8f707440d8:npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.agreed",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1059,20 +1155,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1080,7 +1187,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -1091,7 +1198,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -1102,18 +1209,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -1124,7 +1231,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -1135,7 +1242,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -1146,7 +1253,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -1157,7 +1264,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -1168,7 +1275,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Stop lying. I know who you are, and the bailiff would love to know where you are hiding.",
@@ -1179,7 +1286,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "No, please! Don't tell the watch! Two men are dead because of me! Tell my mother I am joining a cloister to atone.",
@@ -1190,7 +1297,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -1201,7 +1308,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -1212,7 +1319,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he caused two deaths and must become a monk to clean his soul.",
@@ -1223,7 +1330,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint.",
@@ -1234,46 +1341,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "6a8f707440d8:npc_quest_text.offer",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_7d3d74779aa2_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.agreed",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1329,20 +1447,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1350,7 +1479,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -1361,7 +1490,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -1372,18 +1501,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -1394,7 +1523,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -1405,7 +1534,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -1416,7 +1545,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -1427,7 +1556,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -1438,18 +1567,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Here, a few groschen for your prayers. Now tell me the truth.",
-          "ui_prompt": "Here, a few groschen for your prayers. Now tell me the truth.",
+          "text": "I know you owe the priest for this begging spot. Here's a few groschen. Now tell me the truth.",
+          "ui_prompt": "I know you owe the priest for this begging spot. Here's a few groschen. Now tell me the truth.",
           "string_name": "moonshine_names_q_7d3d74779aa2_holder_pay",
           "provenance": "npc_quest_lines.pay",
           "dialog_file": "q_7d3d74779aa2_holder.xml",
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "God bless you. Two men are dead because of me. Tell Isabel I must become a monk to pay for my sins. I can't go home.",
@@ -1460,7 +1589,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -1471,7 +1600,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -1482,7 +1611,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He says he caused two deaths and must become a monk to clean his soul.",
@@ -1493,7 +1622,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint.",
@@ -1504,46 +1633,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "6a8f707440d8:npc_quest_text.offer",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_7d3d74779aa2_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_agreed",
+          "provenance": "6a8f707440d8:npc_quest_lines.agreed",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1597,20 +1737,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1618,7 +1769,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -1629,7 +1780,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -1640,18 +1791,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -1662,7 +1813,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -1673,7 +1824,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -1684,7 +1835,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -1695,18 +1846,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I talked to the beggar. He's not your son, just some orphan. Menhard must have lied to you.",
-          "ui_prompt": "I talked to the beggar. He's not your son, just some orphan. Menhard must have lied to you.",
+          "text": "I went to the shrine. There's just some old tramp there, not your son. Menhard must have lied to you.",
+          "ui_prompt": "I went to the shrine. There's just some old tramp there, not your son. Menhard must have lied to you.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Just an orphan? Then Menhard lied again! Thank you for trying, lad. Come to the back door and you'll have a hot supper and the good end of the joint.",
@@ -1717,7 +1868,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the boy was just an orphan and she believed me. She promised me a hot supper at the back door anyway.",
@@ -1765,20 +1916,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1786,7 +1948,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -1797,7 +1959,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -1808,18 +1970,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -1830,7 +1992,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -1841,7 +2003,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -1852,7 +2014,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg.",
@@ -1863,7 +2025,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy.",
@@ -1874,7 +2036,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her.",
@@ -1885,7 +2047,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "William hanged because of me! The merchant is dead! Tell her I must take the cowl. It's the only way to clean my soul.",
@@ -1896,7 +2058,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas confessed his identity and said he intends to take monastic vows.",
@@ -1907,7 +2069,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -1918,7 +2080,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I found him, but I'm keeping what he said to myself.",
@@ -1929,7 +2091,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "You know and you won't say? Have you no heart at all? Get out of my sight!",
@@ -1940,7 +2102,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I refused to tell Isabel what her son said and got nothing for it.",
@@ -1998,20 +2160,31 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2019,18 +2192,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -2041,7 +2214,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -2052,7 +2225,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -2063,7 +2236,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Droopy Andreas dies before errand completes.",
@@ -2074,7 +2247,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Droopy Andreas is dead. The boy's mother will just have to live with the silence.",
@@ -2085,7 +2258,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -2096,7 +2269,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm sorry, but the young beggar in Bylany is dead.",
@@ -2107,7 +2280,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Dead? My boy is dead? May the Lord have mercy... Go away. I have nothing for you.",
@@ -2118,7 +2291,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The boy died before I could question him, so Isabel's question remains unanswered.",
@@ -2162,20 +2335,31 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Have you been to Bylany yet, lad? Please, say you'll go and look for him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_7d3d74779aa2_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About your son Andreas...",
+          "ui_prompt": "About your son Andreas...",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2183,7 +2367,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is he hiding from his own family?",
@@ -2194,7 +2378,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into.",
@@ -2205,18 +2389,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_7d3d74779aa2_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
@@ -2227,7 +2411,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Droopy Andreas about coming home.",
@@ -2238,7 +2422,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself.",
@@ -2249,7 +2433,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth.",
@@ -2260,7 +2444,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2271,7 +2455,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "So be it. I'll manage on my own.",
@@ -2282,7 +2466,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel I would not be doing it after all.",

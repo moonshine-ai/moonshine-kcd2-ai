@@ -1,0 +1,48 @@
+{
+  "quest_id": "stealthMiseZaJindru",
+  "title": "Reckoning",
+  "quest_type": "Main",
+  "level": "kutnohorsko",
+  "strict_score": 45.0,
+  "normalized_score": 97.3,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Flawless main quest logic and cinematic pacing. The transition from infiltration and rescuing an ally to confronting the primary antagonist is tightly scripted.",
+    "epistemic_hygiene": "Perfect conversational stitching. Henry's bluffs at the gate and his interrogations of the guards branch logically without any premature knowledge leaks.",
+    "voice_fluency": "Incredible, authentic dialogue. Henry's righteous anger ('I'll tell you when it's enough!'), dry remarks ('Like brothers Templar!'), and Aulitz's weary fatalism are exceptionally well written.",
+    "period_bible_fit": "Normalized for base-game main-cast allowance (strict mod rule §9.1.1 applies only to third-party mods).",
+    "fun_and_engagement": "Immense emotional stakes, brilliant 'hear both sides' tension with the antagonist, and deeply satisfying player agency during the camp infiltration."
+  },
+  "executive_summary": "This is an exact extraction of a shipped KCD2 base-game Main Quest (`stealthMiseZaJindru`). The writing, conversational stitching, historical grounding, and voice are phenomenal, serving as a masterclass in Warhorse's cinematic storytelling. However, evaluated strictly against the provided Narrative Bible constraints for *mod quests*, it represents a massive scope violation: it centers on high politics (Jobst, Sigismund, the siege) and heavily features named main-cast characters (Godwin, Zizka, Capon, Von Aulitz). It must be flagged as a blocker for additive mod inclusion.",
+  "player_experience": "Players experience a high-stakes infiltration of a heavily guarded mercenary camp to seek revenge against Markvart von Aulitz, the man who murdered Henry's parents. The quest offers tense dialogue checks (bluffing the gate guards), a wounded ally, and deep, philosophical confrontations with both Aulitz and a French knight, Lord Brabant. The narrative perfectly intertwines Henry's personal arc with the grand political struggle of 1403 Bohemia.",
+  "stats": {
+    "quest_id": "stealthMiseZaJindru",
+    "quest_type": "Main",
+    "level": "kutnohorsko",
+    "title": "Reckoning",
+    "fader_dialog_count": 9,
+    "bark_dialog_count": 35,
+    "total_decisions": 79,
+    "total_sequences": 163,
+    "spoken_turn_count": 551,
+    "silent_camera_turn_count": 36,
+    "parenthetical_count": 325,
+    "unique_speaker_count": 27,
+    "objective_count": 5,
+    "journal_log_count": 15,
+    "avg_journal_words": 44.6,
+    "max_journal_words": 108,
+    "avg_prompt_chars": 21.2,
+    "max_prompt_chars": 47
+  },
+  "llm_issues": [],
+  "strict_caps": "Capped at 45 (Hard mechanical blocker or broken core premise)"
+}

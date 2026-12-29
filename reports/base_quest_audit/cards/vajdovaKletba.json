@@ -1,0 +1,113 @@
+{
+  "quest_id": "vajdovaKletba",
+  "title": "The Voivode's Curse",
+  "quest_type": "Micro",
+  "level": "trosecko",
+  "strict_score": 54.5,
+  "normalized_score": 54.5,
+  "strict_mech_subscore": 23.0,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 3,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 3,
+    "period_bible_fit": 1,
+    "fun_and_engagement": 4
+  },
+  "axis_rationales": {
+    "narrative_sense": "The plot logic is sound, but the hand-in joke translation is very confusing, and the quest title is overly literal.",
+    "epistemic_hygiene": "Generally solid conversational flow, though Henry fails to react to Aranka's line that implies the Voivode might be dead, and Aranka blindly accepts the bloodless sabre if Henry lies.",
+    "voice_fluency": "Aranka's voice is fantastic, but Henry casually suggesting to kill a dog ('Well, so how about dog's blood?') is wildly out of character.",
+    "period_bible_fit": "Hard fail on the zero-tolerance animal cruelty rule. The quest requires the deliberate killing of a dog as a central objective.",
+    "fun_and_engagement": "The fake blessing and the superstition are highly engaging and fun, provided the player isn't alienated by the dog-killing premise."
+  },
+  "executive_summary": "An atmospherically rich but fundamentally flawed micro-quest. While the depiction of Nomad camp superstitions and Aranka's voice are gold-standard, the quest is a hard blocker due to its central premise: it forces Henry to deliberately murder a dog (or lie about it) for a blood ritual. This violates the Mod Bible's zero-tolerance ban on animal cruelty and breaks Henry's established characterization. Furthermore, a confusingly translated joke at hand-in makes it sound like the Voivode died offscreen, and the 'lie' path is missing its corresponding journal state.",
+  "player_experience": "The quest sets up a compelling, grounded slice-of-life interaction with the Nomad camp, leaning heavily into 1403 Bohemia's superstitious texture. Aranka's dialogue, complete with Romani phrases and a soot-water ritual, is incredibly atmospheric, and her final 'blessing' is a great touch of character flavor. However, the core premise catastrophically violates the Narrative Bible's strict zero-tolerance ban on animal cruelty by requiring Henry to kill a camp dog for its blood. Henry himself uncharacteristically suggests this dog-murder, which breaks his 'soft on animals' trait. Additionally, Aranka's wry hand-in joke about the dead dog no longer being able to protect the Voivode is easily misread as the Voivode himself having died offscreen, and the lie path lacks its mandatory custom journal log.",
+  "stats": {
+    "quest_id": "vajdovaKletba",
+    "quest_type": "Micro",
+    "level": "trosecko",
+    "title": "The Voivode's Curse",
+    "fader_dialog_count": 3,
+    "bark_dialog_count": 0,
+    "total_decisions": 19,
+    "total_sequences": 39,
+    "spoken_turn_count": 113,
+    "silent_camera_turn_count": 4,
+    "parenthetical_count": 105,
+    "unique_speaker_count": 3,
+    "objective_count": 3,
+    "journal_log_count": 9,
+    "avg_journal_words": 21.3,
+    "max_journal_words": 47,
+    "avg_prompt_chars": 19.6,
+    "max_prompt_chars": 38
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "narrative_sense",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "vajdovaKletba",
+      "field": "npc_quest_text.log_completed_lied",
+      "line_ref": "P4.05",
+      "current_text": "",
+      "problem": "The quest mechanically allows Henry to lie about killing the dog (P4), but lacks the mandatory custom journal log (`log_completed_lied`) where Henry wryly justifies his deception without remorse.",
+      "proposed_fix": "I brought the sabre to Aranka, but I lied about quenching it in dog's blood. The poor beast did nothing wrong, and the sabre is just a piece of iron anyway. I still got my reward, and that's what matters most.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L03",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "vajdovaKletba",
+      "field": "dialog.odev_jolanda_chudak_vajda_TyLh",
+      "line_ref": "P1.53",
+      "current_text": "",
+      "problem": "Aranka's remark 'Too bad it can't protect the Voivode anymore' is meant to be a wry joke about the dead guard dog, but the ambiguous phrasing makes it sound like the Voivode himself died offscreen, making Henry's lack of reaction jarring.",
+      "proposed_fix": "It's beautiful, beautiful. Although, since you just killed his best guard dog to make it, I suppose the camp is actually less safe now. Oh well.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L04",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "narrative_sense",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "vajdovaKletba",
+      "field": "npc_quest_text.title",
+      "line_ref": "[DESC]",
+      "current_text": "",
+      "problem": "The title 'The Voivode's Curse' is a literal description of the task. The Bible requires titles to be an idiom, proverb, or sideways comment.",
+      "proposed_fix": "Let Sleeping Dogs Lie",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "blocker",
+      "category": "bible_period",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "vajdovaKletba",
+      "field": "npc_quest_text.dialogue",
+      "line_ref": "P1.28-P1.29",
+      "current_text": "",
+      "problem": "Henry casually suggests killing a dog, and Aranka tasks him with it. This violates the Bible's zero-tolerance ban on animal cruelty ('nobody hurts one on purpose') and contradicts Henry's established 'soft on animals' character trait.",
+      "proposed_fix": "",
+      "human_options": [
+        "Change the required blood to an animal already dead (e.g., a wolf carcass near the camp).",
+        "Change the ritual to require a few drops of Henry's own blood (inflicting 1 HP damage via a skill check).",
+        "Require Henry to fetch a bucket of pig's blood from a local butcher."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

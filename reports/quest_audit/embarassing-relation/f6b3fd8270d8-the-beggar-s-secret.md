@@ -1,40 +1,40 @@
-# The Beggar's Secret (`f6b3fd8270d8`) — Score: **62.0 / 100** (`BLOCKED`)
+# The Beggar's Secret (`f6b3fd8270d8`) — Score: **90.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *The Beggar's Secret* (`embarassing-relation`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`15/25` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `9` (`15/25` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest has a strong, emotionally resonant premise perfectly mirroring the source story, with great voice work for both characters. However, it suffers from a major structural blocker: the model hallucinated a second 'deliver a letter' task at the end of the successful hand-in by duplicating the initial `offer`/`accept`/`agreed` text fields. This overwrites the start of the quest in the engine and promises mechanically unsupported rewards. Minor polish is also needed for a modern idiom ('stop sweating') and missing introductory hooks.
+**Summary:** A gold-standard micro-quest that perfectly captures KCD2's tone. It transforms a paranoid burgher's fear of 'blackmail' from a beggar into a surprisingly touching story of a lonely veteran simply wanting his childhood friend back. The quest successfully leverages all branch mechanics (persuade, threaten, pay, lie, withhold) with impeccable epistemic hygiene within the dialogue paths, crisp first-person journaling, and a flawless transition into a chained follow-up quest. Its only flaw is a pre-quest spoiler in the target's freeform bio knowledge and a minor visual mismatch with the target's equipped clothing.
 
-**Player Experience:** The player meets a nervously status-obsessed burgher who wants to know what his beggar cousin intends. The twist—that the beggar just wants his childhood friend back—is touching and well-written. The various dialog approaches (threaten, persuade, pay, lie) all feel grounded and responsive. Unfortunately, the hand-in abruptly breaks logic by trying to start a non-existent delivery quest the moment the current one ends, which shatters immersion.
+**Player Experience:** Henry is flagged down by an anxious, well-dressed burgher who confesses his deepest secret: he is blood cousins with a beggar on the church steps. Terrified that the beggar will demand extortionate silver to keep the secret, he pays Henry to act as a go-between. When Henry speaks to the beggar, he discovers a beautiful reversal: the beggar wants absolutely no coin, only the fellowship of the boy he once shared a loft with. Henry can resolve this by telling the burgher the touching truth (which shames the burgher into writing a letter and starting the next quest), extorting the burgher with a lie, or walking away.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **18.2** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **19.6** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **62.0** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
+| **Overall Quality Score** | **90.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | Plot and motive are excellent, but the hand-in sequence is structurally broken by attempting to append a second quest using duplicated string fields, ruining reward coherence. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Zero unearned knowledge. Henry's lies, reports, and persuasions perfectly match what he has learned across every branch without bleeding details. |
-| **Voice & Journal Fluency** | **4 / 5** | Dialogue is generally punchy and characterful, but uses the modern idiom 'stop sweating'/'let him sweat' for 'stop worrying'. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Strong fit for 1403 Bohemia's social fabric. Minor anachronism in the broken ending ('at my own cost' as a modern retail concept) and slightly imprecise location directions. |
-| **Fun, Stakes & Agency** | **4 / 5** | The stakes feel surprisingly human and the twist is rewarding. It would be a 5 if the hand-in didn't break mechanically. |
+| **Narrative Sense & Causality** | **5 / 5** | Flawless narrative arc. The subversion of expectations (paranoia vs. loneliness) provides excellent human stakes, and every mechanical branch resolves logically. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Within the quest paths, epistemic hygiene is a perfect 5 (Henry can lie convincingly, withholds cleanly, and the minimum-exposition path stitches flawlessly). However, the target's ungated bio knowledge leaks the twist to explorers before the quest. |
+| **Voice & Journal Fluency** | **5 / 5** | Superb KCD2 voice. Henry's lines are practical and direct ('Look, I'll give you a few groschen from my own purse'), the journals are wry and perfectly sized, and the giver-dead log features spot-on gallows humor. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Nails the period texture. Directions are given by landmarks ('out my door and go right by Town Hall Street'), the economy of groschen is respected, and the quest strictly adheres to off-screen engine limitations. |
+| **Fun, Stakes & Agency** | **5 / 5** | High emotional engagement. The player gets to choose between delivering a heartwarming truth that heals a fractured bond, or exploiting a rich man's paranoia for personal gain. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *The Beggar's Secret*) | **`SYMPATHETIC`** | Captures the heart of the source story beautifully, keeping the focus on the burgher's paranoia and the cousin's simple desire for fellowship without blowing the stakes out of proportion. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Perfectly aligns with the cited primary sources (Pseudo-Bernard and the Jihlava Oberhof rulings) regarding a rising burgher's acute anxiety over public disgrace and familial shame. |
+| **Source Story Adaptation** (`stories.md`: *The Beggar's Secret*) | **`SYMPATHETIC`** | Brilliantly adapts the core premise of the source story. It perfectly maintains the emotional heart of the tale—the contrast between the burgher's status-driven paranoia and the beggar's simple yearning for lost friendship. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Strongly grounded in the period reality documented in Jihlava Oberhof rulings and Pseudo-Bernard tracts regarding the acute anxiety rising burghers felt over maintaining public respectability and severing ties with impoverished former peers. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Pseudo-Bernard on running a household (#8404)** (*14th-c. Bohemian Archival Parallel*, 13th c. (Czech ms. of 1447) · Bohemia / Moravia): Old Czech *Řeč Bernarda doktora o řádném hospodářství* on burgher household status anxiety, prudence, and fear of public shame. (Archival summary: It is wise to frequently check the state of one's affairs, because it brings less shame to cut back on expenses voluntarily before a fall than to be forced to do so after ruin strikes.)
@@ -85,31 +85,27 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The Giver's bio perfectly supports his paranoid public cover story and private anxieties. However, the Target's freeform knowledge topic leaks the secret blood tie before the quest begins, and his physical engine body equips him in a monk's habit rather than the scavenged rags his backstory demands.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Markvart Schmidt (`kkut_extras_man_104`) | townsman | burgher (~427g): headwear: Master huntsman's hat | **`PASS`** | Excellent bio setup. His ungated knowledge convincingly maintains his cover story denying he knows the beggar, while his gated knowledge correctly waits for the quest to conclude. |
+| **target** | Gaunt Thomas (`kkut_begginMonk_1`) | beggar | clergy (~283g): clothes: Wanderer's robe; headwear: Cleric's hood | **`UPDATE_BIO`** | His ungated 'markvarts_secret' knowledge freely tells strangers that Markvart is his cousin, ruining the burgher's secret before the quest even starts. Additionally, his KCD2 body dresses him in a Cleric's hood, contradicting his backstory as an ex-levy spearman wrapped in rags. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (reward_world) at `npc_quest_text.offer` (P1.17 - P1.19): The quest attempts to append a second 'deliver a letter' task to the end of the `truth` hand-in by reusing the `offer`, `accept`, and `agreed` fields. A single `ask` quest only has one set of these fields, so the text will overwrite the start of the quest. Furthermore, the promise of 'buy whatever comes to my stall at my own cost' is mechanically unsupported by the 12 groschen reward.
-  - **Option 1:** Delete the post-thanks dialogue entirely and let the quest end cleanly on the 12 groschen reward.
-  - **Option 2:** Convert this into a two-part sequential chain where the second quest is `kind=deliver` with the letter as the item.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`2` issues)
 
-- **[MINOR] L06** (voice_fluency) at `npc_quest_lines.persuade_no` (P3.12): 'Let him sweat' incorrectly uses the same modern idiom for 'worry' rather than physical exertion.
-  - *Proposed Rewrite:* "Let him lose sleep. A man who crosses the street to avoid his own blood deserves it."
-- **[MINOR] L07** (narrative_sense) at `npc_quest_lines.agreed` (P1.06): Markvart says 'Just head out my door', but his daily routine has him loitering in the street or at a stash area by day, not standing inside his house.
-  - *Proposed Rewrite:* "Thank God. You'll find him sitting on the church steps near the marketplace. Just head towards Town Hall Street."
-- **[MINOR] M04** (bible_period) at `npc_quest_lines.persuade` (P1.11): Matched `stop sweating`: Modern idiom, legalism, or post-1403 anachronism. — M04: 'stop sweating' is a modern idiom for 'stop worrying'.
-  - *Current:* "He's terrified you're going to bleed him dry. If you tell me the truth, he might actually stop sweating."
-  - *Proposed Rewrite:* "He's terrified you're going to bleed him dry. Tell me the truth, and he might finally get a wink of sleep."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — M01: Walk-up `greet_offer` is empty, leaving the giver silent before the interaction begins.
-  - *Proposed Rewrite:* "Over here, quickly! Don't make a scene..."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — M02: Uses generic fallback `opener` instead of reacting to the giver's nervous demeanour.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You keep looking over your shoulder. Are you in trouble?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (P1.05): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — M03: `ask` quest has no custom Henry `accept` line.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll find out what he's after."
+- **[MAJOR] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_begginMonk_1:markvarts_secret].after_quest` (Gaunt Thomas's npc_knowledge[kkut_begginMonk_1:markvarts_secret]): The beggar's 'markvarts_secret' knowledge topic is ungated. If the player chats with him before starting the quest, he openly refers to the burgher as 'my cousin' and 'his own flesh', leaking the secret blood tie and ruining the burgher's paranoid quest premise.
+  - *Proposed Bio Update:* "'f6b3fd8270d8' (any)"
+- **[MINOR] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[target:kkut_begginMonk_1]` (Gaunt Thomas's npc_cast definition): The assigned soul 'kkut_begginMonk_1' equips Gaunt Thomas in a 'Cleric's hood' and 'Wanderer's robe'. This visually contradicts his backstory as a ruined levy spearman wrapped in scavenged rags, making him look like a traveling monk instead of a vagrant.
+  - *Recast / Bio Action:* "maliruvLek_vykradacHrobu_1"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -131,15 +127,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Appends a hallucinated second quest using duplicated start fields at the end of the hand-in, promising unsupported mechanics. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Broken by the same duplicated end-fields as canonical_full. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Broken by the same duplicated end-fields upon a successful truth hand-in. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Broken by the same duplicated end-fields upon a successful truth hand-in. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **BROKEN** | Broken by the same duplicated end-fields upon a successful truth hand-in. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Avoids the broken hand-in sequence because the giver reacts with anger/fear and terminates the conversation cleanly. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Cleanly handles the refusal to speak. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Cleanly handles the target dying. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Cleanly handles Henry backing out. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Beautifully stitched. The transition from completing this quest directly into the offer for the chained delivery quest is seamless. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Bypassing the 'more' questions causes no logic gaps in the ensuing conversation. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Standard hub return mechanics handled well. Henry transitions from failure directly into a successful threat. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | The beggar's unflinching reaction to Henry's threat fits his weary veteran persona perfectly. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **PASS** | Mechanically and narratively sound. Henry pays out of his own pocket to coax the truth out of the beggar, maintaining a net profit from the burgher's reward. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Henry leans into the burgher's paranoia to secure the reward without doing the legwork. A perfect rogue outcome. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Withholding the truth provokes exactly the furious, paranoid reaction you would expect from the giver. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Failsafes trigger correctly, and the burgher's refusal to pay for a dead man's secret is highly logical. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment handling. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -147,42 +143,44 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Markvart Schmidt | `kkut_extras_man_104` | Kuttenberg | `(3172.9, 650.8, 51.8)` | `#player:SetWorldPos({x=3172.9, y=650.8, z=51.8})` |
+| **giver** | Markvart Schmidt | `kkut_extras_man_104` | Kuttenberg | `(3174.0, 656.0, 0.0)` | `#player:SetWorldPos({x=3174.0, y=656.0, z=0.0})` |
 | **target** | Gaunt Thomas | `kkut_begginMonk_1` | Kuttenberg | `(3225.0, 630.6, 49.0)` | `#player:SetWorldPos({x=3225.0, y=630.6, z=49.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Markvart Schmidt:** *"My cousin Gaunt Thomas begs on the church steps. I'm terrified he'll demand silver to keep our blood tie quiet. I dare not be seen with a vagrant, but if you find out what he's planning, I'll pay you."*
-3. **Pick Choice:** `"How did he end up begging on the church steps?"` → **Henry:** *"How did he end up begging on the church steps?"*
-4. **Markvart Schmidt:** *"The muster took him to the mud of the Hungarian march. He came back with a ruined leg and chose the company of vagrants over honest work."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Markvart Schmidt:** *"Thank God. You'll find him sitting on the church steps near the marketplace. Just head out my door and go right by Town Hall Street."*
-7. **HUD Objective:** `Find out from Gaunt Thomas what he intends.`
-8. **Journal Entry:** *"Markvart Schmidt is afraid his beggar cousin on the church steps is waiting to bleed him dry. I need to find Gaunt Thomas and ask him."*
-9. **Pick Choice:** `"Markvart Schmidt sent me. He wants to know what you want from him."` → **Henry:** *"Markvart Schmidt sent me. He wants to know what you want from him."*
-10. **Gaunt Thomas:** *"Tell Markvart I'm simply waiting for God's judgment on the proud. The Almighty sees how men treat their own flesh."*
-11. **Pick Choice:** `"He's terrified you're going to bleed him dry. If you tell me the truth, he might actually stop sweating."` → **Henry:** *"He's terrified you're going to bleed him dry. If you tell me the truth, he might actually stop sweating."*
-12. **Gaunt Thomas:** *"I don't want his silver. I just want to sit with him, share a cup of cheap wine, and talk about the loft we shared as boys."*
-13. **Journal Entry:** *"Gaunt Thomas admitted he only wants a cup of wine and to remember the loft they shared as boys. He swore he wants no coin."*
-14. **Opening Greeting (Markvart Schmidt):** *"Mein Gott, don't just stand there! Did you speak to Thomas? What does the vagrant want from me?"*
-15. **Pick Choice:** `"He doesn't want your money. He only wants to share a cup of wine and talk about the loft you two shared."` → **Henry:** *"He doesn't want your money. He only wants to share a cup of wine and talk about the loft you two shared."*
-16. **Markvart Schmidt:** *"He only wants a cup of wine? Merciful God, I have been a fool. Here is the silver I promised you."*
-17. **Markvart Schmidt:** *"Lad, wait. I've written a letter asking Thomas to come to my door after dark for wine. I dare not hand it to a beggar myself. Deliver it, and you can buy whatever comes to my stall at my own cost, whenever you call."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Markvart Schmidt:** *"Thank the saints. You know where to find him by the marketplace. Keep it hidden, lad."*
-20. **Journal Entry:** *"I told Markvart that his cousin just wants to share a drink and remember their youth. He paid me for the news and looked deeply ashamed."*
+1. **Opening Greeting (Markvart Schmidt):** *"You there! Yes, you. Come here a moment, but keep your voice down."*
+2. **Pick Choice:** `"What's the matter? You look like you're jumping at shadows."` → **Henry:** *"What's the matter? You look like you're jumping at shadows."*
+3. **Markvart Schmidt:** *"My cousin Gaunt Thomas begs on the church steps. I'm terrified he'll demand silver to keep our blood tie quiet. I dare not be seen with a vagrant, but if you find out what he's planning, I'll pay you."*
+4. **Pick Choice:** `"How did he end up begging on the church steps?"` → **Henry:** *"How did he end up begging on the church steps?"*
+5. **Markvart Schmidt:** *"The muster took him to the mud of the Hungarian march. He came back with a ruined leg and chose the company of vagrants over honest work."*
+6. **Pick Choice:** `"I'll go and talk to him for you."` → **Henry:** *"I'll go and talk to him for you."*
+7. **Markvart Schmidt:** *"Thank God. You'll find him sitting on the church steps near the marketplace. Just head out my door and go right by Town Hall Street."*
+8. **HUD Objective:** `Find out from Gaunt Thomas what he intends.`
+9. **Journal Entry:** *"Markvart Schmidt is afraid his beggar cousin on the church steps is waiting to bleed him dry. I need to find Gaunt Thomas and ask him."*
+10. **Pick Choice:** `"Markvart Schmidt sent me. He wants to know what you want from him."` → **Henry:** *"Markvart Schmidt sent me. He wants to know what you want from him."*
+11. **Gaunt Thomas:** *"Tell Markvart I'm simply waiting for God's judgment on the proud. The Almighty sees how men treat their own flesh."*
+12. **Pick Choice:** `"He's terrified you're going to bleed him dry. If you tell me the truth, it might put his mind at ease."` → **Henry:** *"He's terrified you're going to bleed him dry. If you tell me the truth, it might put his mind at ease."*
+13. **Gaunt Thomas:** *"I don't want his silver. I just want to sit with him, share a cup of cheap wine, and talk about the loft we shared as boys."*
+14. **Journal Entry:** *"Gaunt Thomas admitted he only wants a cup of wine and to remember the loft they shared as boys. He swore he wants no coin."*
+15. **Opening Greeting (Markvart Schmidt):** *"Mein Gott, don't just stand there! Did you speak to Thomas? What does the vagrant want from me?"*
+16. **Pick Choice:** `"He doesn't want your money. He only wants to share a cup of wine and talk about the loft you two shared."` → **Henry:** *"He doesn't want your money. He only wants to share a cup of wine and talk about the loft you two shared."*
+17. **Markvart Schmidt:** *"He only wants a cup of wine? Merciful God, I have been a fool. Here is the silver I promised you."*
+18. **Markvart Schmidt:** *"Lad, wait. I've written a letter asking my cousin Thomas to come to my back door after dark for wine. I dare not approach the church steps myself; put it in his hand, and I'll pay you fifteen groschen."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Markvart Schmidt:** *"Thank the saints. You know where to find him by the marketplace. Keep it hidden, lad."*
+21. **Journal Entry:** *"I told Markvart that his cousin just wants to share a drink and remember their youth. He paid me for the news and looked deeply ashamed."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `a8005aa5cfc7` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"Stop talking in riddles before I beat the answer…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"Stop talking in riddles before I beat the answer…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"Look, I'll give you a few groschen from my own p…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"He's waiting for the right moment to ruin you. H…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"I spoke to him, but what he said is his own busi…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Gaunt Thomas died before I could speak to him. T…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"How did he end up begging on the church steps?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"What's the matter? You look like you're jumping …"` → `"I'll go and talk to him for you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"Markvart Schmidt sent me. He wants to know what …"` → `"Stop talking in riddles before I beat the answer…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"Stop talking in riddles before I beat the answer…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"Look, I'll give you a few groschen from my own p…"` → `"He doesn't want your money. He only wants to sha…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"He's waiting for the right moment to ruin you. H…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"Markvart Schmidt sent me. He wants to know what …"` → `"He's terrified you're going to bleed him dry. If…"` → `"I spoke to him, but what he said is his own busi…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"What's the matter? You look like you're jumping …"` → `"I'll go and talk to him for you."` → `"Gaunt Thomas died before I could speak to him. T…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"What's the matter? You look like you're jumping …"` → `"How did he end up begging on the church steps?"` → `"I'll go and talk to him for you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

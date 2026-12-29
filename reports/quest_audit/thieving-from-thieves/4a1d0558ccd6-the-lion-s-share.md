@@ -1,41 +1,41 @@
-# The Lion's Share (`4a1d0558ccd6`) — Score: **52.9 / 100** (`BLOCKED`)
+# The Lion's Share (`4a1d0558ccd6`) — Score: **81.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Silver Linings* (`thieving-from-thieves`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
 - **Follows**: `7f9b10570ff1` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully completes the 3-part 'thieving-from-thieves' retrieve arc with strong street-level characterization and grounded dialogue. However, it contains a critical mechanical defect where the 'pay' branch drains the player's wallet without reimbursement, and a severe epistemic gap on the fallback branch where the journal falsely claims the target handed over the item after an intimidation failure.
+**Summary:** A strong third installment in the 'Silver Linings' chain that correctly resolves the stolen chest plot. The dialogue and character voices are excellent, and the historic parallels to Rožmberk execution records of thieving gangs splitting loot are well-grounded. The main issues are minor narrative slips: Eberhard refers to his criminal operation as a 'guild,' and the journal logs for the persuaded/threatened paths incorrectly mention a food reward instead of the scholar's book actually given in the dialogue.
 
-**Player Experience:** The player experiences a tense confrontation with the final thief, Denis the Pole. The dialogue is well-characterised and snappy. However, they may be frustrated if they use the 'pay' option and find themselves 10 groschen poorer with only offscreen roleplay hospitality as a reward. If they fail the persuade/threaten checks and are forced to steal the brooch, they will be confused when the journal congratulates them on successfully threatening him into compliance.
+**Player Experience:** Players continue to act as an out-of-town buyer, extracting the final piece of the stolen loot. The multiple paths (pay, persuade, threaten) are satisfying, and the chained transition into the final confrontation (telling Divish to leave town) happens seamlessly at hand-in.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **18.3** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
-| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **52.9** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **81.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The narrative works well as a climax to the retrieves, though Henry suddenly dropping his 'fence' disguise with Denis without explanation slightly jars with the established arc premise. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | A severe epistemic break occurs on the fallback path: if Henry fails the threaten check, Denis refuses to hand over the brooch, requiring Henry to steal it or fight. Yet the journal logs it as 'I threatened Denis... and he handed over the silver brooch'. |
-| **Voice & Journal Fluency** | **4 / 5** | NPC voices are strong, utilizing period oaths ('By Saint Barbara') and natural ruffian dialect. The lack of a bespoke greet_offer and opener slightly weakens the presentation. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Excellent use of KCD2's grounded approach. The reward of 'a loaf or sausage from my table' perfectly captures the endorsed offscreen social warmth mechanism. |
-| **Fun, Stakes & Agency** | **3 / 5** | The confrontation is engaging, but the 'pay' branch actively punishes the player by draining their groschen for an errand that yields no monetary reimbursement. |
+| **Narrative Sense & Causality** | **4 / 5** | Plot and causality are solid, but Eberhard referring to his criminal fence ring as a 'guild' is a thematic slip, and the journal logs contradict the reward given in the scene. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | Zero leaks. The dialogue paths handle minimal exposition gracefully, and Divish's ungated opinions fit without spoiling the quest. |
+| **Voice & Journal Fluency** | **5 / 5** | Voices are excellent. Divish's swearing by Saint Barbara fits his history as a former mine wagon guard. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | No anachronisms, handles Kuttenberg geography well, and fits the scale of a mundane local squabble perfectly. |
+| **Fun, Stakes & Agency** | **4 / 5** | A compelling multi-part conclusion that offers multiple satisfying mechanical approaches (steal/pay/threaten). |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Silver Linings*) | **`SYMPATHETIC`** | The scene adapts the third and final retrieve of the 'Silver Linings' arc. Having Henry confront Denis directly, rather than posing as a fence as in the prior two steps, serves as a fitting catalyst for Denis to realise 'it is all three against him', setting up the climax. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The depiction of Kuttenberg ruffians splitting fenced silver and turning on each other directly mirrors the 1403 Rožmberk execution book accounts of gang betrayals. |
+| **Source Story Adaptation** (`stories.md`: *Silver Linings*) | **`SYMPATHETIC`** | Faithfully adapts the 'thieving-from-thieves' plot from the source, splitting it cleanly across a nested chain. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Excellent parallel to the 1389 and 1401 Rožmberk execution book records of organized gangs fencing stolen goods and turning on one another. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Rožmberk execution book (#78)** (*14th-c. Bohemian Archival Parallel*, 1389 · Netolice (Jezvin, Netolic)): 1389 Rožmberk execution confession showing Bohemian thieves stashing stolen bolts and goods with receivers who sometimes double-crossed the gang. (Archival summary: Under torture, Diviš says that Viduna stored cloth with Hlávka from Jezviny, which he had stolen near Netolice.)
@@ -86,26 +86,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONSISTENT`)
+
+Cast bios perfectly reflect the internal gang tension. Divish's appearance as an aging ruffian in a cellar, and Eberhard's slightly better status as the fence with a locked room, match their world states and routines.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Eberhard the Hook (`kkut_additive_man_59`) | ruffian | armed (~1274g): armour: Short gambeson; clothes: Ordinary coat; headwear: Steel skullcap, Simple hood | **`PASS`** | Routine and bio match his role as the fence. |
+| **target** | Divish the Pole (`kkut_additive_man_58`) | ruffian | armed (~387g): armour: Couters with rondel, Gambeson worn; clothes: Ordinary coat; headwear: Beggar's hood | **`PASS`** | Routine and appearance match the aging ruffian. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (reward_world) at `npc_quest_lines.reward_world` (Path holder_pay [P5.11 - P5.16]): Henry pays 10 groschen of his own money to Denis in the 'pay' branch, but Eberhard's quest reward is offscreen hospitality (0 groschen). The player takes a net loss of 10 groschen to do the giver's errand.
-  - **Option 1:** Change Eberhard's reward to reimburse Henry (e.g., pay out 15 groschen).
-  - **Option 2:** Remove the `pay` branch from this retrieve, forcing Henry to persuade, threaten, or steal.
-- **[BLOCKER] L02** (epistemic) at `npc_quest_lines.log_completed_threatened` (Path persuade_fail_fallback [P3.14 - P3.22]): When the threaten check fails, Denis refuses to hand over the brooch. Henry must pickpocket or knock him out. However, the assigned journal log ('log_completed_threatened') falsely claims Denis handed it over. A distinct stolen/beat fallback log is missing.
-  - **Option 1:** Create a `log_completed_stolen` log stating: 'Denis refused to hand over the brooch, so I had to take it by other means. I returned it to Eberhard.'
-  - **Option 2:** Change the fallback state to use a generic completion log that does not specify how Henry got the item.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MINOR] L03** (narrative_sense) at `npc_quest_lines.open` (Path canonical_full [P1.09]): Henry suddenly blows his 'undercover buyer' disguise by stating he is there for Eberhard's brooch, creating a minor narrative jolt for a player coming from the first two stealthy retrieves.
-  - *Proposed Rewrite:* "I'm looking to buy a silver hunting horn brooch. Word is you have one."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, leaving the giver silently staring before the UI opens.
-  - *Proposed Rewrite:* "Over here, lad! There's one more rat in the cellar we need to deal with."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of referencing the ongoing thieving-from-thieves chain.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "So who has the rest of your silver?"
+- **[MAJOR] L01** (reward_world) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_persuaded` (P1.21): The journal claims Eberhard 'promised me food from his table' (likely leftover from early slate text), but in the actual hand-in dialogue (`thanks`), Eberhard rewards Henry with a bound scholar's book.
+  - *Proposed Rewrite:* "I managed to talk Divish into handing over the silver brooch without a fight, and returned it to Eberhard, who gave me a scholar's book as a reward."
+- **[MAJOR] L02** (reward_world) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_threatened` (P4.21): Similar to the persuade log, this journal mentions 'a bite from his table' instead of the scholar's book given in dialogue.
+  - *Proposed Rewrite:* "I threatened Divish with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who rewarded me with a scholar's book."
+- **[MINOR] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (P1.03): Eberhard claims he needs the brooch 'for the guild'. Eberhard is a common fence and part of a criminal gang of ruffians; he does not belong to a formal Kuttenberg guild.
+  - *Proposed Rewrite:* "Divish took my chest and kept the silver hunting-horn brooch. Get it back, and I'll give you a scholar's bound book from that same chest."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.log_giver_dead` (DEAD.01): Refers to Eberhard joining a guild, continuing the erroneous idea that the thieves' ring is a formal guild.
+  - *Proposed Rewrite:* "Eberhard the Hook is dead, so he will not be fencing any more goods. At least I can sell his silver brooch."
+- **[POLISH] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `06d4f43b3574:npc_quest_lines.agreed` (P1.20): In the auto-triggered follow-up quest dialogue, Eberhard says 'Go to the Italian Court' (offer) but then says 'He's still loitering right by the smithy' (agreed). Divish is at the Italian Court; Richard Ramhead was the one by the smithy.
+  - *Proposed Rewrite:* "Thank God. He's still loitering by the Italian Court. Make sure he knows I mean it."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -115,7 +122,7 @@ flowchart LR
     Offer -. "optional more Q&A" .-> Offer
     Offer -- "decline" --> Declined(["Not Accepted"])
     Offer -- "accept" --> Active["Quest Active"]
-    Active --> Target["Denis the Pole"]
+    Active --> Target["Divish the Pole"]
     Target -- "persuade" --> TurnIn["Return to Eberhard the Hook"]
     Target -- "threaten" --> TurnIn["Return to Eberhard the Hook"]
     Target -- "pay" --> TurnIn["Return to Eberhard the Hook"]
@@ -125,12 +132,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | A solid, fluent path with good character interaction. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Works seamlessly even without the optional exposition. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Journal falsely claims the threaten check succeeded ('he handed over the silver brooch') when in this path Denis refused ('Try it') and Henry had to obtain the item via gameplay. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | The successful threaten branch works as intended. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Henry pays 10 groschen of his own money to complete Eberhard's errand but is rewarded only with offscreen hospitality (0 groschen), violating the standard against negative-payout pay branches. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Cleanly handles quest abandonment. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Journal log misstates the reward. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Journal log misstates the reward. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Journal log misstates the reward. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Journal log misstates the reward. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Journal log correctly mentions the scholar's book. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -139,38 +146,40 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Eberhard the Hook | `kkut_additive_man_59` | Kuttenberg | `(3164.0, 478.2, 39.2)` | `#player:SetWorldPos({x=3164.0, y=478.2, z=39.2})` |
-| **target** | Denis the Pole | `kkut_additive_man_58` | Kuttenberg | `(3162.8, 477.8, 39.2)` | `#player:SetWorldPos({x=3162.8, y=477.8, z=39.2})` |
+| **target** | Divish the Pole | `kkut_additive_man_58` | Kuttenberg | `(3162.8, 477.8, 39.2)` | `#player:SetWorldPos({x=3162.8, y=477.8, z=39.2})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Eberhard the Hook:** *"Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass."*
-3. **Pick Choice:** `"Why would he steal from his own company?"` → **Henry:** *"Why would he steal from his own company?"*
-4. **Eberhard the Hook:** *"Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Eberhard the Hook:** *"Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it."*
-7. **HUD Objective:** `Get the silver brooch from Denis the Pole.`
-8. **Journal Entry:** *"Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall."*
-9. **Pick Choice:** `"I'm here for Eberhard's silver brooch."` → **Henry:** *"I'm here for Eberhard's silver brooch."*
-10. **Denis the Pole:** *"Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine."*
-11. **Pick Choice:** `"Eberhard knows you took his chest. Hand it over before this gets ugly."` → **Henry:** *"Eberhard knows you took his chest. Hand it over before this gets ugly."*
-12. **Denis the Pole:** *"Sakra. Fine, take the cursed thing. Eberhard was always too tight-fisted to share."*
-13. **Journal Entry:** *"I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook."*
-14. **Opening Greeting (Eberhard the Hook):** *"Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Eberhard the Hook:** *"You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door."*
-17. **Eberhard the Hook:** *"Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Eberhard the Hook:** *"Thank God. He's still loitering right by the smithy. Make sure he knows I mean it."*
-20. **Journal Entry:** *"I managed to talk Denis into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table."*
+1. **Opening Greeting (Eberhard the Hook):** *"You there! I have one last job for you, and it's the most important of all."*
+2. **Pick Choice:** `"You look anxious. Have you found out who has the rest of your silver?"` → **Henry:** *"You look anxious. Have you found out who has the rest of your silver?"*
+3. **Eberhard the Hook:** *"Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest."*
+4. **Pick Choice:** `"Why would he steal from his own company?"` → **Henry:** *"Why would he steal from his own company?"*
+5. **Eberhard the Hook:** *"Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Eberhard the Hook:** *"Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it."*
+8. **HUD Objective:** `Get the silver brooch from Divish the Pole.`
+9. **Journal Entry:** *"Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall."*
+10. **Pick Choice:** `"I hear you have a silver hunting horn brooch for sale."` → **Henry:** *"I hear you have a silver hunting horn brooch for sale."*
+11. **Divish the Pole:** *"Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?"*
+12. **Pick Choice:** `"I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder."` → **Henry:** *"I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder."*
+13. **Divish the Pole:** *"Sakra. Fine, take it. It's too fine a piece to fence locally anyway."*
+14. **Journal Entry:** *"I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook."*
+15. **Opening Greeting (Eberhard the Hook):** *"Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Eberhard the Hook:** *"You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink."*
+18. **Eberhard the Hook:** *"Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Eberhard the Hook:** *"Thank God. He's still loitering right by the smithy. Make sure he knows I mean it."*
+21. **Journal Entry:** *"I managed to talk Divish into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here for Eberhard's silver brooch."` → `"Eberhard knows you took his chest. Hand it over …"` → `"I have what you asked for."` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I'm here for Eberhard's silver brooch."` → `"Eberhard knows you took his chest. Hand it over …"` → `"Give me the brooch, or I'll give you a thrashing…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I'm here for Eberhard's silver brooch."` → `"Give me the brooch, or I'll give you a thrashing…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I'm here for Eberhard's silver brooch."` → `"How about I give you some silver for your troubl…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look anxious. Have you found out who has the…"` → `"I'll help you."` → `"I hear you have a silver hunting horn brooch for…"` → `"I'm a buyer from out of town, and I ask no quest…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look anxious. Have you found out who has the…"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I hear you have a silver hunting horn brooch for…"` → `"I'm a buyer from out of town, and I ask no quest…"` → `"I hear you have a silver hunting horn brooch for…"` → `"Give me the brooch, or I'll give you a thrashing…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look anxious. Have you found out who has the…"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I hear you have a silver hunting horn brooch for…"` → `"Give me the brooch, or I'll give you a thrashing…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look anxious. Have you found out who has the…"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I hear you have a silver hunting horn brooch for…"` → `"How about I give you ten groschen for it right n…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look anxious. Have you found out who has the…"` → `"Why would he steal from his own company?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

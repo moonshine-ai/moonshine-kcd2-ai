@@ -13,144 +13,165 @@
   "report_md": "bal-des-ardents/9284cd53f7fe-thick-as-pitch.md",
   "scorecard": {
     "quest_id": "9284cd53f7fe",
-    "overall_score": 62.0,
-    "raw_score": 74.0,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 17.4,
-    "voice_period_subscore": 20.1,
+    "overall_score": 87.9,
+    "raw_score": 91.9,
+    "mechanical_subscore": 21.8,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 2,
-      "epistemic_hygiene": 4,
-      "voice_fluency": 3,
+      "narrative_sense": 5,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The narrative logic breaks completely on the `threaten_no` path, where Oswald refuses to be intimidated but Henry receives the pitch anyway without a fight.",
-      "epistemic_hygiene": "Information flow is generally clean, but the journal falsely claims Henry frightened the woodworker on the path where the intimidation check actually failed.",
-      "voice_fluency": "Oswald's refusal line is a near-exact copy of Kunz's refusal line from the previous quest, and Thomas's transition into the next quest's offer is redundant.",
-      "period_bible_fit": "Excellent use of 1403 Kuttenberg locations, class dynamics (nobles exploiting tradesmen), and historically accurate materials for the masquerade.",
-      "fun_and_engagement": "A straightforward but engaging fetch step with a clear, relatable reason for the target to refuse the noble's demand."
+      "narrative_sense": "The motivations are clear and logical: the nobleman wants his props for free, the tradesman demands payment for his labor. The transition to the next quest is seamless.",
+      "epistemic_hygiene": "Quest dialogue paths are perfectly hygienic. (The epistemic leaks in the freeform bios are caught under bio_consistency).",
+      "voice_fluency": "Henry's journals are concise and in perfect 1st-person past-tense. Thomas sounds suitably entitled, and Oswald sounds like a tired, practical tradesman.",
+      "period_bible_fit": "Directions are landmark-based, profanity is used correctly ('Sakra', 'cur'), and the wildman masquerade premise is historically grounded without feeling out of place in Kuttenberg.",
+      "fun_and_engagement": "It's a straightforward retrieve quest, but elevated by the strong character voices and the anticipation of the final masquerade event."
     },
-    "executive_summary": "The quest is a solid, historically grounded continuation of the 'Bal des Ardents' masquerade chain, accurately sourcing pitch for the wildman costumes. However, it suffers from a critical logic blocker where failing to intimidate the woodworker magically rewards Henry with the pitch anyway. There are also minor issues with repetitive dialogue (copying a line from the previous quest) and awkward conversational stitching when chaining into the next quest.",
-    "player_experience": "Players will enjoy the escalating absurdity of the noblemen's demands and the grounded, stubborn reactions of the tradesmen they are exploiting. The historical texture is excellent. However, players who fail the intimidation check will be confused when the woodworker threatens them with a mallet, only for the game to instantly hand them the pitch and update the journal as if they had successfully frightened him.",
+    "executive_summary": "The quest is a solid, highly authentic second link in the 'By the Horns' masquerade chain. The dialogue, journals, and historical grounding (referencing the 1393 Bal des Ardents) are excellent. The main issues lie in the NPC bios, where Thomas's freeform prompts and help replies are hardcoded to the end of the quest chain, prematurely spoiling his need for flax and implying he already has the pitch. There is also a minor mechanical discrepancy where Henry pays 10 groschen out of pocket on the 'pay' branch without reimbursement or narrative acknowledgment.",
+    "player_experience": "The player experiences a smooth, character-driven fetch quest. Thomas's aristocratic flippancy contrasts nicely with Oswald's working-class stubbornness. The player has multiple viable approaches (persuade, threaten, pay), and the turn-in stitches seamlessly into the next link of the chain.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean exposition and successful persuasion."
+        "note": "Smooth exposition and successful persuasion."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Works well; Henry already knows Thomas is a noble from the previous quest."
+        "note": "Cleanly skips the optional questions without assuming facts."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Threaten fails, Oswald refuses, but Henry magically receives the pitch and the journal claims he successfully frightened Oswald."
+        "status": "PASS",
+        "note": "Failing persuasion and falling back to a threat works logically."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Successful intimidation works as intended."
+        "note": "Threat branch is concise and effective."
       },
       {
         "path_id": "holder_pay",
-        "status": "PASS",
-        "note": "Paying out of pocket for a noble's favor is mechanically sound and fits the setting."
+        "status": "MINOR_ISSUES",
+        "note": "Mechanically sound, but Henry pays 10 groschen without reimbursement or narrative acknowledgment from Thomas."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean exit."
+        "note": "Standard abandonment flow works well."
       }
     ],
     "auto_fixable_issues": [
       {
+        "issue_id": "B01",
+        "source": "bio_check",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9284cd53f7fe",
+        "field": "npc_person[kkut_extras_man_150].card",
+        "line_ref": "npc_person[kkut_extras_man_150].card",
+        "current_text": "You are buzzing with anticipation for the wildman masquerade. You have the horns, pitch, and feathers, and now you only need a bundle of long winter flax from Godfrey in Lorec to weave the suits. You are terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run to Lorec for some straw, promising them a costume of their own in return.",
+        "problem": "Thomas of Bohunowitz's freeform `card` fixes weather/season (`winter`), which fights the live game clock (`person-prompt.md`). — Thomas's card is hardcoded to a later stage of the quest chain (flax/straw) and explicitly states he already has the pitch and feathers, spoiling this quest and the next one. It also dictates a winter season ('winter flax').",
+        "proposed_fix": "You are buzzing with anticipation for the wildman masquerade. You are secretly gathering supplies like horns, pitch, feathers, and flax to weave the suits, but you are terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run for supplies, promising them a reward or a costume of their own in return.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
         "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9284cd53f7fe",
-        "field": "npc_quest_lines.refuse",
-        "line_ref": "P1.10",
+        "field": "npc_seed_answer[kkut_extras_man_150:help_0].text",
+        "line_ref": "npc_seed_answer[kkut_extras_man_150:help_0].text",
         "current_text": "",
-        "problem": "Oswald's `refuse` line ('wasted on a young lord's jest without seeing some silver first') is a near-exact copy of Kunz's `refuse` line from the predecessor quest.",
-        "proposed_fix": "I spent half the day in the woods boiling that sap. If that young fop thinks he can just take a tradesman's hard work for his little games without paying, he's got another think coming.",
-        "human_options": []
+        "problem": "Thomas's help_replies are hardcoded to the end of the quest chain ('I have everything I need for the masquerade now'), which contradicts his state during the earlier links of the chain.",
+        "proposed_fix": "\"I have a few errands that need running for a private matter, if you are discreet.\" | \"I need supplies for a certain festivity, but I cannot use my own servants.\" | \"Unless you know where to find good pitch and feathers without asking too many questions, I'm perfectly fine.\"",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L03",
+        "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "voice_fluency",
+        "severity": "polish",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9284cd53f7fe",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.17",
+        "field": "npc_person[kkut_extras_man_150].long_bio",
+        "line_ref": "npc_person[kkut_extras_man_150].long_bio",
         "current_text": "",
-        "problem": "When chaining immediately into the next quest, Thomas's `offer` line starts with 'You handled that pitch well!', which is redundant because he just thanked Henry for the pitch in the preceding `thanks` line.",
-        "proposed_fix": "Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
-        "human_options": []
+        "problem": "Thomas's long_bio has a truncated sentence with an ellipsis ('Thomas cannot use his own ... when he needs their wares').",
+        "proposed_fix": "Thomas of Bohunowitz sleeps late in a rented bed at a tavern in the upper town of Kuttenberg. He wakes when the sun is high and shouts for wine before he has even put on his boots. His mornings are spent dicing with whatever idle gentlemen are at hand or wandering the market square to inspect goods he cannot afford. By midday he is at a table with Ralph of Mesoles and Nicholas von Marsh. They drink heavy wine, mock the local merchants, and talk loudly of Paris. At dusk, the real drinking begins. Thomas holds court in the taproom, buying rounds on a slate that grows longer every week. He rarely leaves the tavern until the night watch calls the small hours. He is currently entirely consumed by a plan to dress as a wildman of the woods at the upcoming Kuttenberg ball. He means to cover linen suits in pitch and feathers and frighten the ladies, a fashion he read about in a letter from his cousin Hugh. The costumes require supplies, and Thomas cannot use his own servants when he needs their wares. He speaks loudly and waves his hands in broad, sweeping arcs when he tells a story. He claps men on the shoulder as if they are old friends, right up until they mention money. He swears by Saint Wenceslas when he is amused, and refuses to swear at all when someone demands a debt be paid, suddenly adopting the cold stare of a high-born lord.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9284cd53f7fe",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_person[kkut_extras_man_63].long_bio",
+        "line_ref": "npc_person[kkut_extras_man_63].long_bio",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response.",
-        "proposed_fix": "Ah, the very man! Come here, lad, we're not done yet!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9284cd53f7fe",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the hook.",
-        "proposed_fix": "What's next for this costume of yours?",
-        "human_options": []
+        "problem": "Oswald's long_bio has a truncated sentence with an ellipsis ('The absence of the pendant gnaws at him daily, ... oaths').",
+        "proposed_fix": "Oswald Petzold rises before the bells of Kuttenberg ring for prime. He lives and works in the artisans quarter, spending his mornings shaving timber and assembling joints. By midday, he is boiling pitch in the yard, stirring the thick black mess with a long paddle. The smell of pine resin clings to his clothes, his hair, and his skin. At dusk, he sweeps the shavings from his workshop floor, eats a piece of bread with a bit of cheese, and sleeps on a pallet near his workbench. He rarely goes to the tavern, preferring the quiet of his own yard. Three winters ago, his wife Pavlena died of a fever. She was the centre of his household, and when she passed, Oswald retreated entirely into his trade. A week ago, he lost a small wooden pendant she carved for him. It was worth mere pennies, but to him it was a relic. He searches his workshop floor for it every evening, running his hands through the sawdust, but it remains lost. The absence of the pendant gnaws at him daily, and he rarely swears oaths, preferring a heavy sigh or a quiet grunt. He rubs his thumb against his chest constantly, feeling for the smooth wood of the pendant that is no longer there. He is vain about his joinery, believing no carpenter in Kuttenberg cuts a tighter mortise, but he is terrified of forgetting Pavlena's face. He will not admit that his grief has turned him into a ghost in his own town.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
+        "severity": "minor",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "9284cd53f7fe",
-        "field": "npc_quest_lines.Skald Graph",
-        "line_ref": "P3.14",
+        "field": "npc_quest_lines.reward_groschen",
+        "line_ref": "Path holder_pay",
         "current_text": "",
-        "problem": "The `threaten_no` dialogue branch (where Oswald refuses to be intimidated) incorrectly flows directly into Henry receiving the pitch (`log_handed`) without triggering a fistfight or failure state. The journal then falsely claims 'I frightened the woodworker into giving me the pitch'.",
+        "problem": "Henry pays 10 groschen out of pocket on the 'pay' branch, but Thomas does not reimburse him or offer a coin reward, and Henry's dialogue does not mention the expense. This makes the pay branch a pure loss for the player without narrative acknowledgment.",
         "proposed_fix": "",
         "human_options": [
-          "Wire `threaten_no` to trigger an unarmed combat (beat) sequence, only granting the pitch if Henry wins.",
-          "Wire `threaten_no` to a failure state where Henry does not get the pitch, forcing him to use `pay` or `steal`."
-        ]
+          "Add a small groschen reward (e.g., 15 groschen) to the quest turn-in to reimburse Henry.",
+          "Add a line in the turn-in dialogue where Henry mentions the cost and Thomas dismisses it or promises to cover it at the end of the chain."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Perfectly captures the gathering of materials for the historical wildman costumes, breaking the source story's shopping list into sequential, character-driven fetch tasks.",
+    "source_sympathy_note": "The quest chain brilliantly adapts the infamous 1393 Bal des Ardents by having a provincial Bohemian nobleman try to copy the 'Parisian fashion' based on a letter from his cousin. Breaking the costume preparation into sequential fetch quests fits the game's mechanics perfectly while building anticipation.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Accurately references the pitch and linen used in the tragic 1393 Bal des Ardents charivari."
+    "historical_grounding_note": "The references to the Paris event, the use of pitch and linen for wildman costumes, and the local trades (boiling sap for pitch) are completely accurate to the period and the source material.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Thomas's `card` and `help_replies` are hardcoded to the end of the 4-part quest chain, spoiling this quest and the next by stating he already has the pitch and feathers. Both Thomas and Oswald also have truncated sentences in their `long_bio` fields.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Thomas of Bohunowitz",
+        "soul_name": "kkut_extras_man_150",
+        "status": "UPDATE_BIO",
+        "note": "Card and help_replies spoil later stages of the chain and enforce a 'winter' season. Long_bio has a truncated sentence."
+      },
+      {
+        "role": "Oswald Petzold",
+        "soul_name": "kkut_extras_man_63",
+        "status": "UPDATE_BIO",
+        "note": "Long_bio has a truncated sentence."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "bal-des-ardents",
@@ -188,17 +209,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -209,7 +241,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he refuse to hand it over?",
@@ -220,7 +252,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "He whines about how long it took to boil the sap down in the woods. The man has no respect for his betters.",
@@ -231,7 +263,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -242,7 +274,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -253,7 +285,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -264,7 +296,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -275,7 +307,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the pitch Thomas asked for.",
@@ -286,7 +318,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
@@ -297,7 +329,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. It wouldn't do to anger him.",
@@ -308,7 +340,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "Fine. Take the damned bucket. I've got enough grief without a lord's men breaking my door down.",
@@ -319,7 +351,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the pitch from Oswald Petzold. I should take it back to Thomas of Bohunowitz.",
@@ -330,7 +362,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -341,7 +373,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -352,7 +384,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! Just smell that resin. The ladies will faint at the sight of us! I haven't forgotten my promise, lad. If you ever need a door opened, use my name.",
@@ -363,46 +395,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "80b39a5accb7:npc_quest_text.offer",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_9284cd53f7fe_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.accept",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.agreed",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Oswald into handing over the pitch so Thomas could have it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9284cd53f7fe_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `80b39a5accb7` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -456,17 +499,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -477,7 +531,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -488,7 +542,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -499,7 +553,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -510,7 +564,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -521,7 +575,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the pitch Thomas asked for.",
@@ -532,7 +586,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
@@ -543,7 +597,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. It wouldn't do to anger him.",
@@ -554,7 +608,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "Fine. Take the damned bucket. I've got enough grief without a lord's men breaking my door down.",
@@ -565,7 +619,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the pitch from Oswald Petzold. I should take it back to Thomas of Bohunowitz.",
@@ -576,7 +630,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -587,7 +641,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -598,7 +652,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! Just smell that resin. The ladies will faint at the sight of us! I haven't forgotten my promise, lad. If you ever need a door opened, use my name.",
@@ -609,46 +663,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "80b39a5accb7:npc_quest_text.offer",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_9284cd53f7fe_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.accept",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.agreed",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Oswald into handing over the pitch so Thomas could have it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9284cd53f7fe_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `80b39a5accb7` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -700,17 +765,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -721,7 +797,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he refuse to hand it over?",
@@ -732,7 +808,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "He whines about how long it took to boil the sap down in the woods. The man has no respect for his betters.",
@@ -743,7 +819,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -754,7 +830,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -765,7 +841,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -776,7 +852,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -787,7 +863,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the pitch Thomas asked for.",
@@ -798,7 +874,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
@@ -809,7 +885,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. It wouldn't do to anger him.",
@@ -820,7 +896,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "Let him be angry. I boiled that pitch myself, and a tradesman's sweat is worth more than a nobleman's promises. No silver, no pitch.",
@@ -831,7 +907,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here for the pitch Thomas asked for.",
+          "ui_prompt": "I'm here for the pitch Thomas asked for.",
+          "string_name": "moonshine_names_q_9284cd53f7fe_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9284cd53f7fe_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Oswald Petzold",
+          "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9284cd53f7fe_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the bucket now, or I'll beat it out of you.",
@@ -842,18 +940,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
-          "text": "Try it, lad. I've got a heavy mallet and a foul temper today.",
+          "text": "Sakra, there's no need for that! Take it. It's not worth a broken nose.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_9284cd53f7fe_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_9284cd53f7fe_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_9284cd53f7fe_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the pitch from Oswald Petzold. I should take it back to Thomas of Bohunowitz.",
@@ -864,7 +962,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -875,7 +973,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -886,7 +984,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! Just smell that resin. The ladies will faint at the sight of us! I haven't forgotten my promise, lad. If you ever need a door opened, use my name.",
@@ -897,46 +995,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "80b39a5accb7:npc_quest_text.offer",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "80b39a5accb7:npc_quest_lines.accept",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.agreed",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened the woodworker into giving me the pitch and brought it to Thomas.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9284cd53f7fe_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `80b39a5accb7` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -996,17 +1105,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -1017,7 +1137,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he refuse to hand it over?",
@@ -1028,7 +1148,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "He whines about how long it took to boil the sap down in the woods. The man has no respect for his betters.",
@@ -1039,7 +1159,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1050,7 +1170,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -1061,7 +1181,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -1072,7 +1192,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -1083,7 +1203,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the pitch Thomas asked for.",
@@ -1094,7 +1214,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
@@ -1105,7 +1225,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the bucket now, or I'll beat it out of you.",
@@ -1116,7 +1236,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "Sakra, there's no need for that! Take it. It's not worth a broken nose.",
@@ -1127,7 +1247,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the pitch from Oswald Petzold. I should take it back to Thomas of Bohunowitz.",
@@ -1138,7 +1258,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -1149,7 +1269,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1160,7 +1280,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! Just smell that resin. The ladies will faint at the sight of us! I haven't forgotten my promise, lad. If you ever need a door opened, use my name.",
@@ -1171,46 +1291,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "80b39a5accb7:npc_quest_text.offer",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_9284cd53f7fe_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.accept",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.agreed",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened the woodworker into giving me the pitch and brought it to Thomas.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9284cd53f7fe_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `80b39a5accb7` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1266,17 +1397,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -1287,7 +1429,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he refuse to hand it over?",
@@ -1298,7 +1440,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "He whines about how long it took to boil the sap down in the woods. The man has no respect for his betters.",
@@ -1309,7 +1451,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1320,7 +1462,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -1331,7 +1473,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -1342,7 +1484,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -1353,7 +1495,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the pitch Thomas asked for.",
@@ -1364,7 +1506,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "I spent half the day in the woods boiling that sap, and I won't see it wasted on a young lord's jest without seeing some silver first.",
@@ -1375,7 +1517,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll pay you for your trouble, just give me the bucket.",
@@ -1386,7 +1528,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Oswald Petzold",
           "text": "That's more like it. A fair price for hard work. Here's your pitch.",
@@ -1397,7 +1539,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the pitch from Oswald Petzold. I should take it back to Thomas of Bohunowitz.",
@@ -1408,7 +1550,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -1419,7 +1561,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1430,7 +1572,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! Just smell that resin. The ladies will faint at the sight of us! I haven't forgotten my promise, lad. If you ever need a door opened, use my name.",
@@ -1441,46 +1583,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "80b39a5accb7:npc_quest_text.offer",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_9284cd53f7fe_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.accept",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_agreed",
+          "provenance": "80b39a5accb7:npc_quest_lines.agreed",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Oswald refused to give up his pitch for nothing, so I paid him for his labour and took the pot.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_9284cd53f7fe_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `80b39a5accb7` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1534,17 +1687,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Ah, there you are! Come here, I have the next task for you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9284cd53f7fe_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9284cd53f7fe_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What else do you need for this masquerade?",
+          "ui_prompt": "What else do you need for this masquerade?",
           "string_name": "moonshine_names_q_9284cd53f7fe_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9284cd53f7fe_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "The horns are perfect! Now I need sticky pitch to bind the hair to our linen. I sent to Oswald Petzold for a pot of it, but the cur kept it. Fetch it, and I'll put a word in the right ear for you.",
@@ -1555,7 +1719,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he refuse to hand it over?",
@@ -1566,7 +1730,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "He whines about how long it took to boil the sap down in the woods. The man has no respect for his betters.",
@@ -1577,7 +1741,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1588,7 +1752,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Excellent! You'll find the stubborn fool working his wood by the merchant's house. It's just a short walk up the street from here.",
@@ -1599,7 +1763,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the pot of pitch from Oswald Petzold.",
@@ -1610,7 +1774,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas needs sticky pitch to bind his mummer's costumes. I have to fetch it from a woodworker named Oswald down in the artisans' quarter.",
@@ -1621,7 +1785,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Have you wrested my pitch from that scoundrel Petzold yet? We can't finish our masks until you do.",
@@ -1632,7 +1796,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1643,7 +1807,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "So be it. I'll manage on my own.",
@@ -1654,7 +1818,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Thomas of Bohunowitz I would not be doing it after all.",

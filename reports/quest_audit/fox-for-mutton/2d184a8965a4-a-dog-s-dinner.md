@@ -1,41 +1,41 @@
-# A Dog's Dinner (`2d184a8965a4`) — Score: **77.1 / 100** (`NEEDS_HUMAN_DECISION`)
+# A Dog's Dinner (`2d184a8965a4`) — Score: **86.2 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Fox for Mutton* (`fox-for-mutton`) | **Kind**: `beat` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`12/20` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `8` (`13/21` scripted sequences covered)
 - **Follows**: `5b3ad4bccce6` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest effectively bridges the 'Fox for Mutton' arc's conclusion, delivering the necessary confrontation with the hunter while keeping stakes appropriately personal (a terrified town hall porter). Issues are largely mechanical text mismatches (reward dialogue promises groschen while mechanics grant none) and one minor anachronistic phrasing ('half an hour').
+**Summary:** This quest serves as a solid, straightforward sequel to the 'Fox for Mutton' predecessor scene, smoothly handling the consequences of the uncovered meat scandal. The dialogue, tone, and logic are firmly grounded in KCD2's style, featuring excellent gallows humour in the target-dead branch and sound economic logic on the 'pay' path. Minor issues involve a visual clothing clash for the impoverished target NPC, an ungated knowledge reward from the giver, and a tense mismatch in post-quest freeform chat.
 
-**Player Experience:** Players get a satisfying wrap-up to the fox-meat scandal by going straight to the source. The choices map well to Henry's skills (persuade, pay, threaten) and the dialogue establishes the hunter's bitter motives realistically. The reward mismatch needs addressing, but the core narrative flow holds up well.
+**Player Experience:** The player follows up on a local tavern scandal by tracking down an offending huntsman to enforce guild standards. The conversational flow is natural and practical, with smooth transitions across persuade, pay, threaten, and brawl paths. A particularly nice touch is Heinz's panicked reaction if the huntsman ends up dead—refusing to pay out of fear of the hangman—which perfectly reinforces his cowardly persona.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **77.1** | **100.0** |
+| **Overall Quality Score** | **86.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Solid cause-and-effect with realistic motives. Marred mainly by a contradictory journal log and hand-in line that reference a cash payout not mechanically supported. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Excellent tracking of who knows what. Henry uses information established entirely on-screen or in the predecessor scene without unexplained leaps. |
-| **Voice & Journal Fluency** | **4 / 5** | Good characterization of Heinz's anxiety and Nicholas's bitterness. Misses the custom hook/opener, using generic fallbacks instead. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Captures the everyday, domestic KCD stakes perfectly, but contains a clear period slip by using 'half an hour' as a distance measurement. |
-| **Fun, Stakes & Agency** | **4 / 5** | Provides a satisfying finality to the fox meat plotline with well-supported skill checks and a fun cowardly giver. |
+| **Narrative Sense & Causality** | **5 / 5** | Acts as a highly logical mechanical sequel to the predecessor scene. The 'pay' path demonstrates sound mathematical logic (Henry pays 10g to earn 20g), and the 'target_dead_confess' branch features a highly plausible, character-appropriate panic from the cowardly giver. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | The narrative paths strictly respect what Henry and the NPCs know. The only epistemic flaw is that Heinz's promised 'ledger knowledge' reward is not gated in his freeform chat, allowing the player to hear his secrets before earning them. |
+| **Voice & Journal Fluency** | **5 / 5** | Henry sounds practical and grounded. Heinz's dialogue perfectly captures a nervous town porter, and Nicholas sounds authentically defensive. The 'log_giver_dead' entry nails Henry's dry, gallows humour. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Deeply grounded in 1403 Bohemia's reality, referencing Hungarian soldiers stripping the woods, strict guild meat standards, and realistic landmark-based directions ('south-west from here, out past the stud farm near Old Lhota'). |
+| **Fun, Stakes & Agency** | **4 / 5** | Provides a classic, grounded KCD errand with clear stakes. While mechanically standard, the variety of viable approaches and the highly entertaining 'target_dead' reaction elevate the engagement. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Fox for Mutton*) | **`SYMPATHETIC`** | Wisely splits the hunter confrontation into its own follow-up scene, pacing out the investigation and allowing targeted wrap-up dialogue for Nicholas's predicament without overloading a single scene. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Perfectly grounds the fear of consuming fox/wolf meat with the exact 1375 consistory record (Drslaus warning), framing it in authentic period anxieties over food purity and guild corruption. |
+| **Source Story Adaptation** (`generated-stories.md`: *Fox for Mutton*) | **`SYMPATHETIC`** | The quest smartly extends the original 'Fox for Mutton' source story by splitting the consequences (making the huntsman stop) into a dedicated follow-up task, preserving the moral and practical stakes. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Directly grounded in the 1375 Consistory acts record (#2749) of Drslaus warning a client about being fed fox and wolf meat, down to the specific 'barking stew' rumour. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): three talkable souls in one tavern circle and no item; a `travel` to the hunter and butcher with a tell / lie return. The free sausage is dialogue plus a small buff or groschen sum. The stew is never shown, which is what the butcher is counting on.
@@ -103,29 +103,31 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The cast's quest dialogue aligns with their bios, but physical and epistemic mismatches exist. Target Nicholas is written as a starving huntsman but wears wealthy burgher clothing. Giver Heinz promises ledger secrets as a reward, but his related knowledge topics are ungated and accessible before the quest.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Heinz (`kkut_additive_man_10`) | varlet *(routine: town hall porter)* | labourer (~91g): clothes: Short tunic; headwear: Coif, Old straw hat; weapons: Homemade hunting sword (sword) | **`UPDATE_BIO`** | Promises ledger secrets as a reward, but his related 'npc_knowledge' topics are ungated, leaking his reward early. |
+| **target** | Nicholas (`krab_man_29`) | huntsman crime authority | burgher (~511g): clothes: Merchant's coat, Tunic; headwear: Pointy cap, Cleric's hood; weapons: Ash hunting bow (bow), Military sword (sword) | **`RECAST_NPC`** | Bio describes a starving huntsman living in a rotting lodge, but his engine body wears expensive burgher clothing. Additionally, his post-quest confession knowledge uses the continuous present tense despite his oath to stop. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here's a ` — slate: 'his word that Henry will have what help he can give: he will tell Henry whatever he knows, when asked'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Quest dialogue and thanks claim an immediate physical reward ('Here's a few groschen...'), but `reward_groschen == 0` and slate states he gives his word/ledger access, causing a complete mechanical reward mismatch.)
-  - *Current text:* "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Increase `reward_groschen` to 10 or 15 so Henry actually gets the promised coins.
-  - **Option 5:** Rewrite `thanks` to remove the groschen reference and fully lean into the ledger access (e.g., 'You have my word—if ever you need a look at the town ledgers, I'm your man.').
+_None — no structural, mechanic, or design blockers require human sign-off._
 
 ### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[MINOR] L04** (bible_period) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Heinz uses 'half an hour' as a distance unit, violating the rule against using hours/minutes for time and units for distance.
-  - *Proposed Rewrite:* "Praise be! He's out by his ruined lodge. Head out past the Old Lhota stud farm and look for him in the meadow. Do this, and I'll share what I know from the ledgers."
-- **[MINOR] L05** (narrative_sense) at `npc_quest_lines.log_completed_persuaded` (npc_quest_lines.log_completed_persuaded): The completed log claims Henry 'was paid', contradicting the verbal reward established in the prompt which is ledger information/his word rather than coin.
-  - *Proposed Rewrite:* "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz to claim his promise of help."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty `<Response />`.
-  - *Proposed Rewrite:* "Over here, lad! Shh! I need a word."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's nervous hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're jumping at shadows. What's wrong?"
+- **[MAJOR] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[target:krab_man_29]` (npc_cast[target:krab_man_29]): Nicholas is written as an impoverished, desperate man living in a rotting lodge who traps foxes just to keep his son from starving. However, his KCD2 engine body wears wealthy burgher clothing (~511g) including a merchant's coat and cleric's hood, visually contradicting his starving persona.
+  - *Recast / Bio Action:* "Recast target to tneb_man_30 or tvid_man_7 to ensure a poorer clothing tier that matches a starving huntsman, or significantly downgrade krab_man_29's dress tier."
+- **[MINOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[krab_man_29:trapping_foxes].text` (npc_knowledge[krab_man_29:trapping_foxes].text): This knowledge is gated AFTER the quest (meaning Nicholas only speaks it after swearing to Henry to stop trapping foxes). However, the text uses the continuous present tense ('I've been trapping... I chop it up'), contradicting his recent oath to stop.
+  - *Proposed Bio Update:* "Keep your voice down. The deer are gone. The soldiers took them all. So I was trapping foxes and wolves. I chopped it up, mixed it in, and sold it as game. It was a crime against the trade, ay, but John and I had to eat. I've stopped now, like I swore."
+- **[MINOR] L03** (reward_world) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_10:guildmaster_kohl].after_quest` (npc_knowledge[kkut_additive_man_10:guildmaster_kohl].after_quest): Heinz promises to 'share what I know from the ledgers' as a narrative reward, and his long_bio specifies he knows guildmaster Kohl's housing secrets from these ledgers. However, this knowledge topic is UNGATED and can be accessed prior to the quest, rendering the narrative reward empty.
+  - *Proposed Bio Update:* "2d184a8965a4 (any)"
+- **[POLISH] L04** (reward_world) `[fix:QUEST_TEXT]` at `npc_quest_lines.fought_reply` (npc_quest_lines.fought_reply): Heinz explicitly promised 'twenty groschen and a slab of honest smoked bacon' in his offer. In the fought hand-in, he only mentions the silver ('Here's your silver'), neglecting to mention the flavour item, which feels jarring compared to the persuade hand-in.
+  - *Proposed Rewrite:* "You knocked him down? Jesus Christ, what if he comes looking for me? Well, I suppose he'll think twice about his traps now. Here's your silver, and the slab of bacon I promised."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -145,13 +147,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Reward mismatch in text, 'half an hour' modern phrase. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Reward mismatch in text, 'half an hour' modern phrase. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Reward mismatch in text, 'half an hour' modern phrase. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Reward mismatch in text, 'half an hour' modern phrase. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Reward mismatch in text, 'half an hour' modern phrase. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Clean resolution. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean resolution. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean exposition and persuasion flow with excellent directions. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Safely skips optional context without breaking epistemic logic. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Standard engine fallback causes Henry and Nicholas to strictly repeat their initial opener and refusal, mildly awkward but functional. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Intimidation fits Henry's straightforward approach well. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Economic logic holds up perfectly; Henry nets a 10g profit. |
+| `beat_fought` | Beat Target in Fistfight (`fought`) | `fought` | — | **MINOR_ISSUES** | Heinz's hand-in reply omits mentioning the bacon reward promised in the offer. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Superb character reaction from Heinz; cowardly refusal to pay for fear of hanging makes perfect sense. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean quest exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -164,31 +167,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Heinz:** *"Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall."*
-3. **Pick Choice:** `"Why does he trap foxes instead of deer?"` → **Henry:** *"Why does he trap foxes instead of deer?"*
-4. **Heinz:** *"Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Heinz:** *"Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers."*
-7. **HUD Objective:** `Make Nicholas swear to stop trapping foxes.`
-8. **Journal Entry:** *"Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin."*
-9. **Pick Choice:** `"Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it."` → **Henry:** *"Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it."*
-10. **Nicholas:** *"That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business."*
-11. **Pick Choice:** `"If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further."` → **Henry:** *"If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further."*
-12. **Nicholas:** *"Sakra, fine! I'll stop. Tell the little coward his stew is safe."*
-13. **Opening Greeting (Heinz):** *"Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped."*
-14. **Pick Choice:** `"I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again."` → **Henry:** *"I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again."*
-15. **Heinz:** *"He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble."*
-16. **Journal Entry:** *"I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz and was paid."*
+1. **Opening Greeting (Heinz):** *"Ay, Henry! I need a word with you about that huntsman."*
+2. **Pick Choice:** `"You look like you've got more on your mind than ledgers. What's wrong?"` → **Henry:** *"You look like you've got more on your mind than ledgers. What's wrong?"*
+3. **Heinz:** *"Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon."*
+4. **Pick Choice:** `"Why does he trap foxes instead of deer?"` → **Henry:** *"Why does he trap foxes instead of deer?"*
+5. **Heinz:** *"Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Heinz:** *"Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers."*
+8. **HUD Objective:** `Make Nicholas swear to stop trapping foxes.`
+9. **Journal Entry:** *"Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin."*
+10. **Pick Choice:** `"Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it."` → **Henry:** *"Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it."*
+11. **Nicholas:** *"That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business."*
+12. **Pick Choice:** `"If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further."` → **Henry:** *"If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further."*
+13. **Nicholas:** *"Sakra, fine! I'll stop. Tell the little coward his stew is safe."*
+14. **Opening Greeting (Heinz):** *"Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped."*
+15. **Pick Choice:** `"I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again."` → **Henry:** *"I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again."*
+16. **Heinz:** *"He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it."*
+17. **Journal Entry:** *"I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz, who promised to share what he knows from the ledgers."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"If the guildmaster gets proof you're trapping fo…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"If the guildmaster gets proof you're trapping fo…"` → `"You can swear to stop now, or I can beat you unt…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"You can swear to stop now, or I can beat you unt…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"What if I make it worth your while? Take this si…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Nicholas the huntsman is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you've got more on your mind than …"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"If the guildmaster gets proof you're trapping fo…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you've got more on your mind than …"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"If the guildmaster gets proof you're trapping fo…"` → `"Heinz the porter sent me. He knows about the fox…"` → `"You can swear to stop now, or I can beat you unt…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you've got more on your mind than …"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"You can swear to stop now, or I can beat you unt…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you've got more on your mind than …"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"Heinz the porter sent me. He knows about the fox…"` → `"What if I make it worth your while? Take this si…"` → `"I spoke to Nicholas. He swore he'll never bring …"`
+- **`beat_fought`** (Beat Target in Fistfight (`fought`)): `"You look like you've got more on your mind than …"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"I found your huntsman and knocked him down. He w…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you've got more on your mind than …"` → `"I'll help you."` → `"Nicholas the huntsman is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you've got more on your mind than …"` → `"Why does he trap foxes instead of deer?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

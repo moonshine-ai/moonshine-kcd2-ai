@@ -1,41 +1,41 @@
-# Proof Against Her (`d95f87482c53`) — Score: **75.5 / 100** (`BLOCKED`)
+# Proof Against Her (`d95f87482c53`) — Score: **68.7 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Words Must Not Fail* (`a-prayer-of-her-own`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `4` (`17/40` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `4` (`17/41` scripted sequences covered)
 - **Follows**: `b2cc2651365c` (on `cursed`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest 'Proof Against Her' wraps the story of the blasphemous written prayer into an excellent stealth-tailing framework, perfectly leveraging the historical visitation records of priests visiting concubines in town. The voice work is stellar ('bleed a priest in his shirt' is a highlight), and the branching resolution between blackmail and denunciation feels earned. The only significant flaws are a mechanical blocker (the giver spends the entire day in private trespassing zones) and a minor epistemic leak in the blackmail journal where Henry magically knows the unintroduced housekeeper's name.
+**Summary:** A superb, highly authentic Part II quest that perfectly captures the tone and historical grounding of KCD2. The bedside confrontation and the choice between blackmail and denunciation are compelling. However, there are a few mechanical and bio issues: Father Ernest's daily routine places him at a grave robber's house instead of the church, the blackmail branch promises 120 groschen but rewards none, and a duplicate line causes Henry to repeat his bedside greeting twice.
 
-**Player Experience:** Players are drawn into a high-stakes, low-level domestic drama. Tailing the priest through Kuttenberg at night to catch him in a compromising position is a classic KCD trope, and the payoff—extorting him for the prayer, a free mass, and his purse—feels incredibly satisfying. The offscreen hospitality reward (bread at the back door) is a beautiful touch that grounds the world.
+**Player Experience:** Players will enjoy the stealth tailing sequence and the tense bedside confrontation. The dialogue is sharp and the stakes feel deeply personal. The resolution options (blackmail for coin and a free mass, or denouncing the priest) offer satisfying moral latitude. The lack of actual groschen payout on the blackmail branch and the repeated greeting line will cause minor immersion breaks if not fixed.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
 | Mechanical, Graph & Parity Health | **17.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
-| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **18.7** | 20.0 |
-| **Overall Quality Score** | **75.5** | **100.0** |
+| **Overall Quality Score** | **68.7** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | The plot causality is airtight. The priest's refusal to hand over the evidence forces the tailing sequence, and the blackmail/denounce options resolve the conflict cleanly. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally excellent, with the minimal-exposition path flowing naturally. However, Henry's journal magically records Matilda's name and street despite him never learning them during the tailing sequence. |
-| **Voice & Journal Fluency** | **5 / 5** | Father Ernest's dialogue is superb ('You would bleed a priest in his shirt'), and Christine's quiet, desperate determination is captured perfectly. Henry's blackmail demands are appropriately blunt. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless execution of KCD2's offscreen limits. The reward is pure narrative/hospitality (bread at the back door), and the stakes revolve entirely around parish reputation and archidiaconal visitations. |
-| **Fun, Stakes & Agency** | **5 / 5** | Tailing a hypocritical priest at night to steal back a cursed prayer is incredibly engaging. The player is given satisfying agency in how to punish him. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong plot causality and excellent use of offscreen consequences, but the missing groschen reward on the blackmail branch undermines the economic plausibility. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Generally good, but the exact same line is used for Henry's stealth aside and his bedside greeting, causing a jarring repetition. |
+| **Voice & Journal Fluency** | **5 / 5** | Exceptional voice work. Christine's quiet fury and Father Ernest's weary arrogance are perfectly captured. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Deeply grounded in period reality, though Christine's use of 'at nine' is a minor anachronism for time-telling. |
+| **Fun, Stakes & Agency** | **5 / 5** | High stakes, great tension, and a deeply satisfying conclusion with meaningful player agency. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Words Must Not Fail*) | **`SYMPATHETIC`** | Splitting the original 'Words Must Not Fail' into a two-part arc allows the confiscation of the prayer to breathe as a genuine threat. The pivot to catching the priest in a hypocritical sin perfectly mirrors the stakes of the consistory acts without requiring complex courtroom mechanics. |
-| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Masterful integration of the 1379-82 Archdeacon Pavel visitation protocol (Record #817), where a bell-ringer testified his priest never slept in the parsonage but visited his concubine in town. The threat of the archdeacon's visitation is used with perfect period accuracy. |
+| **Source Story Adaptation** (`generated-stories.md`: *Words Must Not Fail*) | **`SYMPATHETIC`** | The quest brilliantly adapts the historical records of Kaczka's prayer and the bell-ringer's testimony about a priest's concubine into a cohesive, dramatic narrative. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Flawless integration of 14th-century Bohemian parish dynamics, the trauma of Nicopolis, and archidiaconal visitations. |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded into a two-part arc ('Words Must Not Fail' -> 'Proof Against Her'): Part I lets Henry shape three passages of Christine's prayer for her brother lost at Nicopolis; when written faithfully, Father Ernest confiscates it as 'blasphemy', unlocking Part II's dusk tailing to catch Ernest in housekeeper Matilda's bed.
@@ -120,33 +120,48 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Minor mismatches in bios: Father Ernest's long_bio names the wrong house owner, Matilda's long_bio is missing a word, and Christine's card has a structural issue. Father Ernest's daily routine also contradicts his quest role.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Christine (`kkut_woman_223`) | housekeeper | villager_or_trade (~98g): clothes: Festive dress; headwear: Work headscarf | **`UPDATE_BIO`** | Card structure needs fixing to pass runtime checks, and it should reflect that Henry already wrote the prayer. |
+| **target** | Father Ernest (`kkut_additive_man_138`) | priest | clergy (~433g): headwear: Cleric's hood; weapons: Dagger (dagger) | **`UPDATE_BIO`** | long_bio names Klaus Eichner instead of Nicholas von Marsh. Daily routine needs a human fix to place him at the church. |
+| **witness** | Matilda (`kkut_woman_218`) | housekeeper | villager_or_trade (~150g): clothes: Festive dress; headwear: Embroidered bonnet | **`UPDATE_BIO`** | Missing word in long_bio. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`5` issues)
 
-- **[BLOCKER] L01** (engagement) at `npc_quest_lines.daily_routine` (M01): Christine spends her entire daytime schedule (08:00-20:00) cooking and housekeeping inside Shop3, which is flagged as a private trespass zone. The player will incur a crime trying to speak to her to start or hand in the quest.
-  - **Option 1:** Add a 2-hour public market shopping trip to her daily schedule.
-  - **Option 2:** Move her 'housekeeping' node to sweeping the public stoop or courtyard outside the private zone.
-  - **Option 3:** Change the shop's daytime access flags so the front room where she works is public.
-- **[MINOR] M01** (reward_world) at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_223 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker.
+- **[MAJOR] L01** (reward_world) at `npc_quest_lines.reward_groschen` (reward_groschen): Henry successfully blackmails Father Ernest for 120 groschen in dialogue, but `reward_groschen` is 0, so the player receives no money.
+  - **Option 1:** Set `reward_groschen=120`.
+  - **Option 2:** Add a `Moonshine.PayMoney` event to the blackmail branch if custom engine handling is preferred.
+- **[MAJOR] L02** (epistemic) at `npc_quest_lines.wake` (npc_quest_lines.wake): The quest uses the exact same `npc_quest_lines.wake` line for Henry's stealth aside (mumbling to himself) and his immediate bedside greeting, causing him to say the exact same sentence twice in a row.
+  - **Option 1:** Remove the stealth aside trigger entirely.
+  - **Option 2:** Create a separate `npc_quest_lines.wake_aside` with different text like 'That's him... and he's not alone.'
+- **[MAJOR] L03** (npc_bio) at `npc_quest_lines.npc_routine` (npc_routine): Father Ernest's daily schedule has him loitering at the grave robber's house (`maliruvLek_vykradaciHrobuHome`) all day instead of the parish church, contradicting Christine's dialogue.
+  - **Option 1:** Change Ernest's routine to loiter at the Kuttenberg parish church.
+  - **Option 2:** Recast Ernest to a priest who already has a parish church routine.
+- **[MINOR] L05** (reward_world) at `npc_quest_lines.npc_routine` (npc_quest_lines.routine_day): Quest giver Christine spends the day in trespass zones (private), which will hide her quest marker and make her inaccessible without trespassing.
+  - **Option 1:** Adjust Christine's routine to include public areas during the day.
+  - **Option 2:** Move her quest start location to a public space.
+- **[MINOR] M01** (reward_world) **`[DECIDED]`** at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_223 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker.
   - **Option 1:** Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.
   - **Option 2:** Add an outdoor `hail` bark + `welcome=1` household trespass exemption.
+  - *Reviewer Decision Note:* "This is an erroneous finding. The mod already forces her to be outdoors at a sweeping spot."
 
-### B. Auto-Fixable by Model Pass (`5` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.log_completed_exposed_paid` (P1.30): Henry's journal magically knows the housekeeper's name is Matilda and the street is Radnicni, despite him only tailing the priest to an unknown house in the dark and never speaking to the sleeping woman.
-  - *Proposed Rewrite:* "I found Father Ernest in a woman's bed in town and made him pay for my silence: Christine's prayer, a free mass for Matthew, and a heavy purse. Nothing goes before the archdeacon."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.greet_offer` (M02): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is empty, meaning Christine stares silently before the dialogue menu opens.
-  - *Proposed Rewrite:* "Please, you must help me. It's about that prayer you wrote."
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.log_completed_denounced` (M03): Journal entry is long (53 words; `bible.md` §3.2 micro-quest target is 13–33 words). — The journal entry is 53 words long, exceeding the 13-33 word target for micro-quests.
-  - *Current:* "I told Christine the priest still has her prayer, and that I have made sure the town knows where he spends his nights. Nobody will take Father Ernest's word to the archdeacon now, so the paper is no danger to her, but she never got it back and I took nothing for it."
-  - *Proposed Rewrite:* "I told Christine the priest still has her prayer, but the whole town now knows where he spends his nights. Nobody will believe him, so the paper is no danger."
-- **[POLISH] M04** (voice_fluency) at `npc_quest_lines.log_completed_exposed`: Journal entry is long (63 words; `bible.md` §3.2 micro-quest target is 13–33 words).
-  - *Current:* "I found Father Ernest where no priest should be at night, in the housekeeper Matilda's bed at the merchant's house on Radnicni, and told him so to his face. He gave Christine's prayer back to buy my silence, and promised a proper mass for her brother Matthew on Sunday, at no charge. I took the paper to her. Nothing goes before the archdeacon."
-  - *Proposed Rewrite:* "Tighten to 1–3 crisp sentences in Henry's diary voice."
-- **[POLISH] M05** (audio_loc) at `moonshine_names_q_d95f87482c53_holder_expose` (UI_Prompt): Dialogue choice prompt is very long (200 chars; concise literal prompts read cleaner in Skald menus). — The dialogue choice prompt for blackmailing the priest is 200 characters long, which will clutter the UI and violates the literal/concise prompt rule.
-  - *Current:* "I know where you sleep, Father. My price is this. The prayer back, and a mass for Christine's brother Matthew, said properly and with respect, and not a groschen asked for it. Or the archdeacon hears."
-  - *Proposed Rewrite:* "The prayer, a free mass, and your purse."
+- **[MAJOR] B01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_woman_223].card` (npc_person[kkut_woman_223].card): Christine (`giver`, `kkut_woman_223`) has non-soft `npc_person.issues` (`card leaves the letter to its second half (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Christine's card has a structural issue preventing it from loading at runtime, and it incorrectly states she needs a literate man to write the prayer (which Henry already did in Part I).
+  - *Current:* "You are Christine, housekeeper at Platnerska. You desperately need a literate man to retrieve a vengeful prayer you wrote against Captain Michael from Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight. You speak slowly and deliberately, never raising your voice."
+  - *Proposed Bio Update:* "You are Christine, the housekeeper at Platnerska. You speak slowly and deliberately, never raising your voice. You desperately need Henry to retrieve the vengeful prayer he wrote down for you against Captain Michael from Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight."
+- **[MINOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_138].long_bio` (npc_person[kkut_additive_man_138].long_bio): Ernest's bio claims he sneaks to 'merchant Klaus Eichner's house', but Matilda's bio establishes it is 'Lord Nicholas von Marsh's house'.
+  - *Proposed Bio Update:* "Father Ernest rises well before the sun to mumble through the morning office, though his mind is usually on the state of his larder rather than his prayers. By the time the bells ring for prime, he is dressed and walking the short distance to the parish church in Kuttenberg. His mornings are spent in the cold nave, hearing the petty sins of the townsfolk, a duty he treats with the weary patience of a merchant tallying small coin. At midday, he takes a heavy meal at his own table, washed down with a respectable wine paid for by the parish tithes. The afternoon is reserved for parish administration: reviewing accounts, bullying the sexton over wasted altar candles, and occasionally visiting the sick if they are prominent enough to warrant his personal attention. At dusk, he retreats to his comfortable quarters, says compline with more haste than reverence, and reads by candlelight from a fine calf-bound breviary before letting himself out by the back way to Lord Nicholas von Marsh's house, where Matilda awaits. He speaks in a bored, measured tone, drawing out his vowels as if every word costs him effort. His favourite gesture is to steep his hands and tap his index fingers against his lips while listening to complaints. He is vain about his practical nature, seeing himself as the only sensible priest in Kuttenberg, but he is secretly frightened of being exposed to the bishop for his irregular handling of the parish finances."
+- **[MINOR] L07** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_lines.fast_travel_reply` (npc_quest_lines.fast_travel_reply): Christine says 'He leaves at nine', using an hour instead of a day-part or bell.
+  - *Proposed Rewrite:* "I will see you to the church. He leaves just after compline, regular as the bell. Keep well back. He knows this town in the dark better than you do."
+- **[POLISH] L08** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_woman_218].long_bio` (npc_person[kkut_woman_218].long_bio): Matilda's long_bio is missing a word: 'has a steady ... than her twenty years'.
+  - *Proposed Bio Update:* "Matilda wakes at first light in the small chamber above the kitchens at Radnicni cp. 8. She dresses carefully, smoothing her apron to copy the severe posture of the high-born ladies she used to see in the upper town. She ties the heavy iron keys to her belt, letting them clink against her thigh as she walks down the stone stairs. She inspects the hearth that Grete has lit, running a finger over the mantle. At midday, she takes her slate to the market to argue with bakers over the price of flour, returning to check the larder. At dusk, she locks the heavy oak doors, counts the stores, and sleeps alone in her room, listening to the draughts in the empty halls. The grand stone house belongs to a Prague merchant who fled when the troubles began. It is kept in trust by the young nobleman Nicholas von Marsh. He needed someone to keep the hearth swept and the linens washed for his visits to Kuttenberg. He gave the position to Matilda because she speaks politely and has a steadier head than her twenty years. She mimics the measured cadence of wealthy wives, though she often falters when flustered. She taps her iron keys against her thigh when nervous. She is vain about her ability to read the slate, treating it as proof of her station. Her greatest fear is being turned out onto the street by Lord Nicholas, losing the iron keys and the only standing she has ever known."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -164,10 +179,10 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in the final journal entry where Henry knows Matilda's name. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same epistemic leak in the final journal. |
-| `bedside_denounce` | Denounce Holder Instead of Blackmailing (`denounce`) | `denounced` | — | **PASS** | Clean resolution. The journal correctly avoids naming the woman. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Missing groschen reward and duplicate aside/greet line. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Missing groschen reward and duplicate aside/greet line. |
+| `bedside_denounce` | Denounce Holder Instead of Blackmailing (`denounce`) | `denounced` | — | **PASS** | Works perfectly. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -181,36 +196,37 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Has Father Ernest done anything with that paper?"` → **Henry:** *"Has Father Ernest done anything with that paper?"*
-2. **Christine:** *"He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?"*
-3. **Pick Choice:** `"Why would he give it up to me?"` → **Henry:** *"Why would he give it up to me?"*
-4. **Christine:** *"He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him."*
-5. **Pick Choice:** `"What if I can't get it back?"` → **Henry:** *"What if I can't get it back?"*
-6. **Christine:** *"Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please."*
-7. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-8. **Christine:** *"He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it."*
-9. **Pick Choice:** `"Show me the way back to the church, then. I'll wait for him there till dark."` → **Henry:** *"Show me the way back to the church, then. I'll wait for him there till dark."*
-10. **Christine:** *"I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do."*
-11. **HUD Objective:** `Get Christine's written prayer back from Father Ernest`
-12. **Journal Entry:** *"Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights."*
-13. **Pick Choice:** `"I've come about Christine's prayer. The one I wrote for her. She wants it back."` → **Henry:** *"I've come about Christine's prayer. The one I wrote for her. She wants it back."*
-14. **Father Ernest:** *"Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want."*
-15. **Pick Choice:** `"She's a grieving woman, not a heretic. Give it back and let it end there."` → **Henry:** *"She's a grieving woman, not a heretic. Give it back and let it end there."*
-16. **Father Ernest:** *"Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day."*
-17. **Pick Choice:** `"Never mind. I'll leave it."` → **Henry:** *"Never mind. I'll leave it."*
-18. **Father Ernest:** *"Do. And tell her to look to her soul."*
-19. **Journal Entry:** *"Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made."*
-20. **Henry Self-Talk (`SayAside`):** *"There he goes, off home. I had better keep my distance and stay out of his sight."*
-21. **Henry Self-Talk (`SayAside`):** *"That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to."*
-22. **Henry Self-Talk (`SayAside`):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
-23. **Opening Greeting (Henry):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
-24. **Opening Greeting (Father Ernest):** *"Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go."*
-25. **Pick Choice:** `"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."` → **Henry:** *"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."*
-26. **Father Ernest:** *"You would bleed a priest in his shirt. Very well. The paper is in my coat, there, and the purse under it. Take both and get out. The mass she shall have, on Sunday, and God judge between us."*
-27. **Opening Greeting (Christine):** *"Have you got it? Is it back? Tell me he hasn't sent it on already."*
-28. **Pick Choice:** `"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."` → **Henry:** *"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."*
-29. **Christine:** *"Give it here. God forgive me, I'll burn it tonight. And a mass for Matthew, from him, and not a groschen for it? I never thought to hear that. I'll be there Sunday in my good shawl. You've done more for me than anyone in this town. There's bread and a bowl in this kitchen for you whenever you come to the back door."*
-30. **Journal Entry:** *"I found Father Ernest in the housekeeper Matilda's bed on Radnicni and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a hundred and twenty groschen besides. I took the paper to her. Nothing goes before the archdeacon."*
+1. **Opening Greeting (Christine):** *"Over here, Henry. I need a word with you about that paper."*
+2. **Pick Choice:** `"Has Father Ernest done anything with that paper?"` → **Henry:** *"Has Father Ernest done anything with that paper?"*
+3. **Christine:** *"He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?"*
+4. **Pick Choice:** `"Why would he give it up to me?"` → **Henry:** *"Why would he give it up to me?"*
+5. **Christine:** *"He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him."*
+6. **Pick Choice:** `"What if I can't get it back?"` → **Henry:** *"What if I can't get it back?"*
+7. **Christine:** *"Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please."*
+8. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+9. **Christine:** *"He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it."*
+10. **Pick Choice:** `"Show me the way back to the church, then. I'll wait for him there till dark."` → **Henry:** *"Show me the way back to the church, then. I'll wait for him there till dark."*
+11. **Christine:** *"I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do."*
+12. **HUD Objective:** `Get Christine's written prayer back from Father Ernest`
+13. **Journal Entry:** *"Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights."*
+14. **Pick Choice:** `"I've come about Christine's prayer. The one I wrote for her. She wants it back."` → **Henry:** *"I've come about Christine's prayer. The one I wrote for her. She wants it back."*
+15. **Father Ernest:** *"Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want."*
+16. **Pick Choice:** `"She's a grieving woman, not a heretic. Give it back and let it end there."` → **Henry:** *"She's a grieving woman, not a heretic. Give it back and let it end there."*
+17. **Father Ernest:** *"Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day."*
+18. **Pick Choice:** `"Never mind. I'll leave it."` → **Henry:** *"Never mind. I'll leave it."*
+19. **Father Ernest:** *"Do. And tell her to look to her soul."*
+20. **Journal Entry:** *"Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made."*
+21. **Henry Self-Talk (`SayAside`):** *"There he goes, off home. I had better keep my distance and stay out of his sight."*
+22. **Henry Self-Talk (`SayAside`):** *"That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to."*
+23. **Henry Self-Talk (`SayAside`):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
+24. **Opening Greeting (Henry):** *"Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here."*
+25. **Opening Greeting (Father Ernest):** *"Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go."*
+26. **Pick Choice:** `"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."` → **Henry:** *"The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears."*
+27. **Father Ernest:** *"You would bleed a priest in his shirt. Very well. The paper is in my coat, there, and the purse under it. Take both and get out. The mass she shall have, on Sunday, and God judge between us."*
+28. **Opening Greeting (Christine):** *"Have you got it? Is it back? Tell me he hasn't sent it on already."*
+29. **Pick Choice:** `"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."` → **Henry:** *"He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him."*
+30. **Christine:** *"Give it here. God forgive me, I'll burn it tonight. And a mass for Matthew, from him, and not a groschen for it? I never thought to hear that. I'll be there Sunday in my good shawl. You've done more for me than anyone in this town. There's bread and a bowl in this kitchen for you whenever you come to the back door."*
+31. **Journal Entry:** *"I found Father Ernest in a woman's bed and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a heavy purse. I took the paper to her. Nothing goes before the archdeacon."*
 
 ### Alternate Branch Playtest Matrix
 

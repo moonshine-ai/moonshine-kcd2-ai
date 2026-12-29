@@ -13,148 +13,138 @@
   "report_md": "fox-for-mutton/5b3ad4bccce6-fox-for-mutton.md",
   "scorecard": {
     "quest_id": "5b3ad4bccce6",
-    "overall_score": 50.4,
-    "raw_score": 65.4,
-    "mechanical_subscore": 20.8,
-    "sense_epistemic_subscore": 10.5,
-    "voice_period_subscore": 18.4,
-    "engagement_subscore": 15.8,
+    "overall_score": 74.8,
+    "raw_score": 87.0,
+    "mechanical_subscore": 20.0,
+    "sense_epistemic_subscore": 25.2,
+    "voice_period_subscore": 23.1,
+    "engagement_subscore": 18.7,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 2,
-      "epistemic_hygiene": 2,
-      "voice_fluency": 4,
-      "period_bible_fit": 3,
-      "fun_and_engagement": 4
+      "narrative_sense": 4,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "The onward chain directs the player to an unmeetable NPC but resolves with a completely different character, severely breaking plot causality and coherence.",
-      "epistemic_hygiene": "The fallback path grants Henry unearned knowledge and the bribe item despite failing all checks, causing a massive epistemic break.",
-      "voice_fluency": "NPC class voices are strong, but Henry uses generic default lines for his opener and accept, and 'digestive potion' sounds like an RPG mechanic.",
-      "period_bible_fit": "Generally excellent mundane texture, but penalized for an anachronistic 'half an hour' walking distance direction.",
-      "fun_and_engagement": "The premise is fantastic, offering a funny but genuinely fraught situation with great branching options for how to handle the butcher."
+      "narrative_sense": "Strong core logic and causality. Henry's choices lead to distinct conclusions. Deducted one point because Henry's journal fails to explicitly acknowledge the double-cross if he takes the butcher's bribe but then reports the truth to the guild anyway.",
+      "epistemic_hygiene": "Generally clean. The lie path relies perfectly on information Heinz provided earlier. However, the persuade-success path has Emmeram confessing to 'what Nicholas trapped' without saying 'fox', yet Henry instantly reports it as 'fox and wolf'.",
+      "voice_fluency": "Superb character voices. Emmeram's aggressive defensive posturing, Heinz's cowardly panic ('Jesus Christ, my stomach'), and Henslin's weary formality all ring completely true to KCD2's social strata.",
+      "period_bible_fit": "Rich in period flavor and historically grounded excuses (Hungarians eating the king's deer). Deducted one point for the dialogue violating the 'no broken recurring shop mechanic' rule by promising a month of free meat.",
+      "fun_and_engagement": "High-stakes local drama based on a visceral, funny premise. The option to threaten the butcher, pay him off, or take his bribe provides excellent roleplay agency."
     },
-    "executive_summary": "The quest features a highly authentic and grounded premise drawn directly from historical records of butchers selling fox meat. However, it suffers from two critical structural failures. First, the onward chain is schizophrenic: the giver tells Henry to report to the guildmaster, then immediately gives a contradictory objective to find an offscreen huntsman, but the path resolves with the guildmaster anyway. Second, the fallback path has a massive epistemic break where Henry fails all persuasion checks but the journal and subsequent dialogue act as if the butcher confessed and handed over the bribe.",
-    "player_experience": "Players will enjoy the initial setup and the confrontation with the butcher, which feels very true to the period. However, if they fail the speech checks, the quest will magically act as if they succeeded, breaking immersion. If they proceed to the onward step, they will be thoroughly confused by being told to hunt down a huntsman, only to have the quest marker point to the guildmaster.",
+    "executive_summary": "Fox for Mutton is a highly authentic, grounded quest built directly on a 1375 consistory record of a man terrified he was fed fox meat. The dialogue, class voices, and branching are generally excellent. However, a major mismatch exists between the writer's brief/NPC bios (which specify a fox-fur hat bribe) and the dialogue text (which promises 'free meat for a month' and an immediate unrewarded item). Additionally, there is a truncated bio card for the guildmaster that causes runtime soft errors, and minor epistemic gaps on the persuasion path.",
+    "player_experience": "Players will enjoy the disgusting realization of what they've been eating and the confrontation with the unrepentant butcher. The branching allows for bribery, threats, or paying for the truth, and chaining into the guildmaster reporting creates a nice micro-arc for the town's politics. The experience is slightly marred if the player accepts the butcher's bribe and expects to receive physical inventory, only to get nothing mechanically.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Onward chain sends Henry to Nicholas but resolves with Henslin Kohl."
+        "status": "MINOR_ISSUES",
+        "note": "Emmeram promises 'free beef and bacon' and says 'Take today's cut right now', but no item is mechanically awarded."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Onward chain sends Henry to Nicholas but resolves with Henslin Kohl."
+        "status": "MINOR_ISSUES",
+        "note": "Suffers from the same unrewarded mechanical promise."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Fails both persuasion checks but mysteriously obtains the confession, the hat, and passes the truth to Heinz anyway."
+        "status": "MINOR_ISSUES",
+        "note": "Threaten success also promises the fake recurring meat reward."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Onward chain sends Henry to Nicholas but resolves with Henslin Kohl."
+        "status": "MINOR_ISSUES",
+        "note": "Same unrewarded promise."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Onward chain sends Henry to Nicholas but resolves with Henslin Kohl."
+        "status": "PASS",
+        "note": "Clean interaction. Emmeram takes the 10 groschen and just tells the truth without promising fake meat."
       },
       {
         "path_id": "giver_lied",
         "status": "PASS",
-        "note": "Works as intended without onward chain involvement."
+        "note": "Logically sound; Henry uses the huntsman's name that Heinz provided in the offer."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "Works as intended without onward chain involvement."
+        "note": "Clean withholding path."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Works as intended."
+        "note": "Excellent gallows humor and systemic fallback."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Works as intended."
+        "note": "Standard shrug."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L07",
+        "issue_id": "B01",
+        "source": "bio_check",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5b3ad4bccce6",
+        "field": "npc_person[kkut_extras_man_43].card",
+        "line_ref": "npc_person[kkut_extras_man_43].card",
+        "current_text": "You speak slowly and deliberately, weighing your words with your hands. You clear your throat often. You are deeply concerned that Butcher Emmeram has not paid his guild dues, and you refuse to believe he gave the silver to your son. Your house is rotting from the roof down because your landlord Otto fled to Prague, leaving it to ruin. If someone asks what troubles you, you complain about Otto and the holes in your ceiling. You barely notice Heinz the town hall porter, considering him a nervous weakling.",
+        "problem": "Henslin Kohl (`onward`, `kkut_extras_man_43`) has non-soft `npc_person.issues` (`card does not name Heinz (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Henslin Kohl's freeform `card` is truncated mid-sentence ('You are deeply conc'), causing a soft error and preventing the LLM from loading his persona properly at runtime. It also fails to mention Heinz.",
+        "proposed_fix": "You speak slowly and deliberately, weighing your words with your hands. You clear your throat often. You are deeply concerned that Butcher Emmeram has not paid his guild dues. Your landlord Otto fled to Prague, leaving your house to rot. If asked, complain about the leaking roof. You barely notice Heinz the town hall porter, considering him a nervous weakling.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5b3ad4bccce6",
+        "field": "npc_quest_lines.persuade_yes",
+        "line_ref": "npc_quest_lines.persuade_yes",
+        "current_text": "",
+        "problem": "Emmeram admits he 'bought what Nicholas trapped' but never explicitly says 'fox' or 'wolf'. Yet Henry's journal `log_told` and subsequent report to Heinz claim Emmeram confessed to 'fox and wolf meat'.",
+        "proposed_fix": "Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped, foxes and all. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5b3ad4bccce6",
+        "field": "2d184a8965a4:npc_quest_text.offer",
+        "line_ref": "2d184a8965a4:npc_quest_text.offer",
+        "current_text": "",
+        "problem": "After Heinz thanks Henry (P1.19) and tells him to carry word to Henslin Kohl, Heinz immediately chains into the next quest's offer (P1.20) without a pause or Henry speaking. This creates an awkward double-wall of text.",
+        "proposed_fix": "Wait, there is one more thing. Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
         "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.02",
+        "field": "npc_quest_text.log_completed",
+        "line_ref": "npc_quest_text.log_completed",
         "current_text": "",
-        "problem": "Uses 'digestive potion', which sounds like a modern clinical term or an RPG item rather than a peasant remedy.",
-        "proposed_fix": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this stomach draught.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L08",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P1.18",
-        "current_text": "",
-        "problem": "Uses 'digestive potion', which sounds like a modern clinical term.",
-        "proposed_fix": "Jesus Christ, I knew it! Here, take this draught. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, causing the giver to stare silently before the menu opens.",
-        "proposed_fix": "You there! You look like a lad who isn't afraid of a butcher's cleaver. Come here a moment!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's nervous demeanour and the hook.",
-        "proposed_fix": "You look like you're about to be sick. What's wrong?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "P1.05",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic Henry `accept` line.",
-        "proposed_fix": "I'll go and ask him what's in the pot.",
-        "human_options": []
+        "problem": "If Henry takes Emmeram's bribe to keep quiet but then tells Heinz the truth anyway, the journal just says 'I told Henslin Kohl about Emmeram's fox meat.' It doesn't acknowledge Henry's double-cross.",
+        "proposed_fix": "I brought Heinz the truth about Emmeram's fox meat, despite the butcher's bribe to keep my mouth shut. Then I passed the word on to Henslin Kohl. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
@@ -162,58 +152,48 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "blocker",
-        "category": "narrative_sense",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.Multiple",
-        "line_ref": "P1.18-P1.23",
+        "field": "npc_quest_lines.npc_quest_lines",
+        "line_ref": "npc_quest_lines.gift_take_reply",
         "current_text": "",
-        "problem": "The onward chain is structurally broken and contradictory. In `thanks` (P1.18), Heinz tells Henry to go to Henslin Kohl. In the very next line `offer` (P1.19), Heinz tells Henry to go to Nicholas the huntsman at his ruined lodge. Henry then magically talks to Henslin Kohl in `onward_hand` (P1.23). Nicholas is not in the cast list and is unmeetable.",
+        "problem": "Emmeram promises 'honest beef and bacon... free every day for a month' and says 'Take today's cut right now', but the quest has no items or groschen defined for this reward. This promises a broken recurring shop mechanic and ignores the brief/bio's 'fox-fur hat' McGuffin.",
         "proposed_fix": "",
         "human_options": [
-          "Rewrite the onward `offer` and `agreed` nodes to correctly point to Henslin Kohl, matching the `thanks` and `onward_hand` nodes.",
-          "Remove the onward chain entirely and end the quest after Henry reports the truth to Heinz."
-        ]
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.Multiple",
-        "line_ref": "P3.14-P3.17",
-        "current_text": "",
-        "problem": "Massive epistemic break in the fallback path. Henry fails both `persuade` and `threaten`, and Emmeram tells him to get out (P3.14). However, the very next step is the `log_told` journal (P3.15) claiming Emmeram confessed and gave Henry a hat, and Henry reports the truth to Heinz.",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a `log_failed_ask` journal and a dialogue branch where Henry tells Heinz he couldn't get Emmeram to talk, appropriately failing the objective.",
-          "Add a `steal` or `snoop` objective that triggers if the conversation fails, allowing Henry to find the fox pelts himself to learn the truth."
-        ]
-      },
-      {
-        "issue_id": "L03",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "5b3ad4bccce6",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "P1.21",
-        "current_text": "",
-        "problem": "Contains an anachronistic distance measurement ('half an hour'). The KCD bible explicitly forbids using minutes or hours for distance.",
-        "proposed_fix": "",
-        "human_options": [
-          "If keeping the bugged Nicholas objective, rewrite to use landmarks: 'Walk south-west from here, out past the stud farm near Old Lhota...'",
-          "If fixing the onward chain to point to Henslin Kohl, rewrite entirely to describe Henslin's location by the guildhall."
-        ]
+          "Add a custom 'fox-fur hat' to the quest's `reward_class` and rewrite Emmeram's bribe dialogue to match his bio.",
+          "Change Emmeram's offer to a one-time groschen bribe and add `reward_groschen` to the `persuade_yes` branch.",
+          "Rewrite the dialogue so Emmeram merely offers a vague promise of future favor, avoiding any immediate item handout."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Perfectly adapts the 1375 consistory record of Drslaus warning a client about fox and wolf meat into a grounded, low-stakes tavern mystery.",
+    "source_sympathy_note": "The quest brilliantly adapts the 1375 consistory record (Drslaus warning Jaroslav about fox/wolf meat) into a vivid tavern-stew panic. The choice to escalate the matter to the guildmaster perfectly aligns with the real-world 1379 visitation records involving cheating butchers.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The scam of selling fox/wolf meat as mutton/venison is directly attested in the provided primary sources, and the guild dynamics are well-represented."
+    "historical_grounding_note": "References to 'Hungarian soldiers stripping the woods of deer', 'Lent quarter-dues', and 'Saint Lawrence' (patron of cooks/butchers) are perfectly anchored in 1403 Kuttenberg.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Most cast bios are tightly aligned with their daily routines and quest roles, but Henslin Kohl's runtime card is heavily truncated. Emmeram's bio mentions the 'fox-fur hat' bribe, which the dialogue contradicts.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Heinz",
+        "soul_name": "kkut_additive_man_10",
+        "status": "PASS",
+        "note": "Terrified, nervous town hall porter. Ungated knowledge of Nicholas is perfectly aligned with his pre-quest state."
+      },
+      {
+        "role": "Butcher Emmeram",
+        "soul_name": "kkut_jimram",
+        "status": "PASS",
+        "note": "Bio mentions the fox-fur hat which the dialogue writer replaced, but the bio itself is sound. Routine and clothing match his belligerent butcher persona."
+      },
+      {
+        "role": "Henslin Kohl",
+        "soul_name": "kkut_extras_man_43",
+        "status": "UPDATE_BIO",
+        "note": "His `card` is truncated mid-sentence, causing a soft error, and fails to name Heinz. Needs an immediate text fix."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "fox-for-mutton",
@@ -280,17 +260,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -301,7 +292,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -312,7 +303,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -323,18 +314,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -345,7 +336,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -356,7 +347,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -367,7 +358,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -378,7 +369,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -389,7 +380,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name.",
@@ -400,10 +391,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Fine! The soldiers took the deer, so I buy what Nicholas brings. Nobody has sickened. Take this fox-fur hat and gloves, made from the very beasts, and forget we spoke.",
+          "text": "Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -411,21 +402,21 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll take the hat and gloves.",
-          "ui_prompt": "I'll take the hat and gloves.",
+          "text": "Done. A month of honest beef and bacon, and I'll keep your secret.",
+          "ui_prompt": "Done. A month of honest beef and bacon, and I'll keep your secret.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take",
           "provenance": "npc_quest_lines.gift_take",
           "dialog_file": "q_5b3ad4bccce6_holder.xml",
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Smart lad. Now go tell your jumpy friend his stew is fine.",
+          "text": "Smart lad! Take today's cut right now, and come by each day for the next thirty days. Just tell Heinz it was tough mutton.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take_reply",
           "provenance": "npc_quest_lines.gift_take_reply",
@@ -433,10 +424,10 @@
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -444,7 +435,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -455,7 +446,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's fox and wolf meat. He's been buying whatever the huntsman traps.",
@@ -466,10 +457,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
+          "text": "Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -477,40 +468,40 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.19]",
+          "line_id": "[P1.20]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2d184a8965a4:npc_quest_text.offer",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.20]",
+          "line_id": "[P1.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5b3ad4bccce6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.21]",
-          "beat_kind": "spoken",
-          "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.22]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.agreed",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
@@ -521,7 +512,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.23]",
+          "line_id": "[P1.24]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.25]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns.",
@@ -532,7 +534,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.24]",
+          "line_id": "[P1.26]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "Fox meat? Saint Lawrence preserve us. Are you certain of this?",
@@ -543,7 +545,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.25]",
+          "line_id": "[P1.27]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "This is a terrible scandal for the guild. I'll have to decide what to do about Emmeram, but I thank you for bringing it to me.",
@@ -611,17 +613,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -632,18 +645,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -654,7 +667,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -665,7 +678,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -676,7 +689,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -687,7 +700,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -698,7 +711,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name.",
@@ -709,10 +722,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Fine! The soldiers took the deer, so I buy what Nicholas brings. Nobody has sickened. Take this fox-fur hat and gloves, made from the very beasts, and forget we spoke.",
+          "text": "Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -720,21 +733,21 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll take the hat and gloves.",
-          "ui_prompt": "I'll take the hat and gloves.",
+          "text": "Done. A month of honest beef and bacon, and I'll keep your secret.",
+          "ui_prompt": "Done. A month of honest beef and bacon, and I'll keep your secret.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take",
           "provenance": "npc_quest_lines.gift_take",
           "dialog_file": "q_5b3ad4bccce6_holder.xml",
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Smart lad. Now go tell your jumpy friend his stew is fine.",
+          "text": "Smart lad! Take today's cut right now, and come by each day for the next thirty days. Just tell Heinz it was tough mutton.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take_reply",
           "provenance": "npc_quest_lines.gift_take_reply",
@@ -742,10 +755,10 @@
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -753,7 +766,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -764,7 +777,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's fox and wolf meat. He's been buying whatever the huntsman traps.",
@@ -775,10 +788,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
+          "text": "Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -786,40 +799,40 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.17]",
+          "line_id": "[P2.18]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2d184a8965a4:npc_quest_text.offer",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.18]",
+          "line_id": "[P2.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5b3ad4bccce6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.19]",
-          "beat_kind": "spoken",
-          "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.20]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.agreed",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
@@ -830,7 +843,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.21]",
+          "line_id": "[P2.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns.",
@@ -841,7 +865,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.22]",
+          "line_id": "[P2.24]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "Fox meat? Saint Lawrence preserve us. Are you certain of this?",
@@ -852,7 +876,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.23]",
+          "line_id": "[P2.25]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "This is a terrible scandal for the guild. I'll have to decide what to do about Emmeram, but I thank you for bringing it to me.",
@@ -918,17 +942,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -939,7 +974,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -950,7 +985,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -961,18 +996,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -983,7 +1018,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -994,7 +1029,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -1005,7 +1040,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -1016,7 +1051,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -1027,7 +1062,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name.",
@@ -1038,7 +1073,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Let the little rat talk. My meat is honest, and anyone who says otherwise will answer to my knife.",
@@ -1049,7 +1084,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz wants to know what's really in the meat you sell.",
+          "ui_prompt": "Heinz wants to know what's really in the meat you sell.",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_5b3ad4bccce6_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Butcher Emmeram",
+          "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_5b3ad4bccce6_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me what's in it, or I'll go to the guildmaster right now and tell him you're selling dog.",
@@ -1060,21 +1117,21 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "You threaten me at my own stall? Get out of here before I carve you up like a pig!",
+          "text": "Sakra, lower your voice! It was fox meat, the woods are bare! Keep quiet and tell your friend it was mutton, and I'll give you good beef and bacon free every day for a month.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_5b3ad4bccce6_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_5b3ad4bccce6_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -1082,7 +1139,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -1093,7 +1150,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's fox and wolf meat. He's been buying whatever the huntsman traps.",
@@ -1104,10 +1161,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
+          "text": "Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1115,40 +1172,40 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2d184a8965a4:npc_quest_text.offer",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "2d184a8965a4:npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.agreed",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
@@ -1159,7 +1216,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.23]",
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.27]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns.",
@@ -1170,7 +1238,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.24]",
+          "line_id": "[P3.28]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "Fox meat? Saint Lawrence preserve us. Are you certain of this?",
@@ -1181,7 +1249,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.25]",
+          "line_id": "[P3.29]",
           "beat_kind": "spoken",
           "speaker": "Henslin Kohl",
           "text": "This is a terrible scandal for the guild. I'll have to decide what to do about Emmeram, but I thank you for bringing it to me.",
@@ -1251,17 +1319,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -1272,7 +1351,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -1283,7 +1362,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -1294,18 +1373,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -1316,7 +1395,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -1327,7 +1406,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -1338,7 +1417,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -1349,7 +1428,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -1360,7 +1439,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me what's in it, or I'll go to the guildmaster right now and tell him you're selling dog.",
@@ -1371,10 +1450,10 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Sakra, alright! It's fox meat. The woods are bare and I had no choice. Keep your mouth shut and take this fox-fur hat and gloves as a pledge.",
+          "text": "Sakra, lower your voice! It was fox meat, the woods are bare! Keep quiet and tell your friend it was mutton, and I'll give you good beef and bacon free every day for a month.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_threaten_yes",
           "provenance": "npc_quest_lines.threaten_yes",
@@ -1382,21 +1461,21 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll take the hat and gloves.",
-          "ui_prompt": "I'll take the hat and gloves.",
+          "text": "Done. A month of honest beef and bacon, and I'll keep your secret.",
+          "ui_prompt": "Done. A month of honest beef and bacon, and I'll keep your secret.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take",
           "provenance": "npc_quest_lines.gift_take",
           "dialog_file": "q_5b3ad4bccce6_holder.xml",
           "sequence_name": "gift_threaten_take"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Smart lad. Now go tell your jumpy friend his stew is fine.",
+          "text": "Smart lad! Take today's cut right now, and come by each day for the next thirty days. Just tell Heinz it was tough mutton.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take_reply",
           "provenance": "npc_quest_lines.gift_take_reply",
@@ -1404,10 +1483,10 @@
           "sequence_name": "gift_threaten_take"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -1415,7 +1494,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -1426,7 +1505,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's fox and wolf meat. He's been buying whatever the huntsman traps.",
@@ -1437,10 +1516,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
+          "text": "Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1448,46 +1527,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.19]",
+          "line_id": "[P4.20]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2d184a8965a4:npc_quest_text.offer",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.20]",
+          "line_id": "[P4.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5b3ad4bccce6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.21]",
-          "beat_kind": "spoken",
-          "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.22]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.agreed",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.24]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1547,17 +1637,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -1568,7 +1669,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -1579,7 +1680,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -1590,18 +1691,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -1612,7 +1713,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -1623,7 +1724,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -1634,7 +1735,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -1645,7 +1746,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -1656,7 +1757,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's some silver for your trouble. Just tell me the truth.",
@@ -1667,10 +1768,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "For a bit of silver, fine. It's fox. Venison is gone. Take this fox-fur hat and these gloves, and tell your friend it was mutton.",
+          "text": "Ten groschen covers a quiet tongue, I suppose. Fine: the soldiers stripped the woods of deer, so I bought what Nicholas trapped, fox included. Nobody sickened.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_pay_yes",
           "provenance": "npc_quest_lines.pay_yes",
@@ -1678,10 +1779,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -1689,7 +1790,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -1700,7 +1801,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's fox and wolf meat. He's been buying whatever the huntsman traps.",
@@ -1711,10 +1812,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church.",
+          "text": "Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1722,46 +1823,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2d184a8965a4:npc_quest_text.offer",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5b3ad4bccce6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
+          "provenance": "2d184a8965a4:npc_quest_lines.agreed",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1815,17 +1927,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -1836,7 +1959,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -1847,7 +1970,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -1858,18 +1981,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -1880,7 +2003,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -1891,7 +2014,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -1902,7 +2025,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -1913,7 +2036,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's just mutton. Old, tough mutton, nothing else.",
@@ -1924,7 +2047,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! I knew Nicholas was just babbling drunk. Praise be, I can finally eat again.",
@@ -1935,7 +2058,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Heinz it was just cheap mutton. He believed me and handed over his potion without asking any more questions.",
@@ -1983,17 +2106,28 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -2004,7 +2138,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -2015,7 +2149,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -2026,18 +2160,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -2048,7 +2182,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -2059,7 +2193,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -2070,7 +2204,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz wants to know what's really in the meat you sell.",
@@ -2081,7 +2215,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
           "text": "Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it.",
@@ -2092,7 +2226,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name.",
@@ -2103,10 +2237,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Fine! The soldiers took the deer, so I buy what Nicholas brings. Nobody has sickened. Take this fox-fur hat and gloves, made from the very beasts, and forget we spoke.",
+          "text": "Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -2114,21 +2248,21 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll take the hat and gloves.",
-          "ui_prompt": "I'll take the hat and gloves.",
+          "text": "Done. A month of honest beef and bacon, and I'll keep your secret.",
+          "ui_prompt": "Done. A month of honest beef and bacon, and I'll keep your secret.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take",
           "provenance": "npc_quest_lines.gift_take",
           "dialog_file": "q_5b3ad4bccce6_holder.xml",
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "spoken",
           "speaker": "Butcher Emmeram",
-          "text": "Smart lad. Now go tell your jumpy friend his stew is fine.",
+          "text": "Smart lad! Take today's cut right now, and come by each day for the next thirty days. Just tell Heinz it was tough mutton.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_holder_gift_take_reply",
           "provenance": "npc_quest_lines.gift_take_reply",
@@ -2136,10 +2270,10 @@
           "sequence_name": "gift_persuade_take"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut.",
+          "text": "Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5b3ad4bccce6_log_told",
           "provenance": "npc_quest_lines.log_told",
@@ -2147,7 +2281,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -2158,7 +2292,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I found out, but I'm keeping it to myself.",
@@ -2169,7 +2303,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.18]",
+          "line_id": "[P7.19]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "You went all that way and won't tell me? You're as bad as the rest of them! Get out of my sight.",
@@ -2180,7 +2314,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.19]",
+          "line_id": "[P7.20]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I learned what was in the stew but kept the truth to myself, leaving Heinz completely in the dark.",
@@ -2242,17 +2376,28 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -2263,18 +2408,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -2285,7 +2430,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -2296,7 +2441,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -2307,7 +2452,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Butcher Emmeram dies before errand completes.",
@@ -2318,7 +2463,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Butcher Emmeram died, so Heinz will just have to live without knowing what went into the stew.",
@@ -2329,7 +2474,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -2340,7 +2485,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Emmeram is dead. I couldn't ask him.",
@@ -2351,7 +2496,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Dead? Jesus Christ! But what about the stew? Now I'll never know for sure!",
@@ -2362,7 +2507,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Emmeram died before I could ask him about the stew. The secret of the meat died with him.",
@@ -2406,17 +2551,28 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5b3ad4bccce6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5b3ad4bccce6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're about to be sick. What's the matter?",
+          "ui_prompt": "You look like you're about to be sick. What's the matter?",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion.",
@@ -2427,7 +2583,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you so afraid to ask him yourself?",
@@ -2438,7 +2594,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street.",
@@ -2449,18 +2605,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the market and see what he's really chopping up.",
+          "ui_prompt": "I'll go to the market and see what he's really chopping up.",
           "string_name": "moonshine_names_q_5b3ad4bccce6_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5b3ad4bccce6_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk.",
@@ -2471,7 +2627,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Butcher Emmeram about the stew.",
@@ -2482,7 +2638,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask.",
@@ -2493,7 +2649,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew.",
@@ -2504,7 +2660,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2515,7 +2671,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "So be it. I'll manage on my own.",
@@ -2526,7 +2682,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Heinz I would not be doing it after all.",

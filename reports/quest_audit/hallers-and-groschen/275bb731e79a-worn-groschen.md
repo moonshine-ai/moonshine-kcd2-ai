@@ -1,40 +1,40 @@
-# Worn Groschen (`275bb731e79a`) — Score: **90.7 / 100** (`AUTO_MEND_READY`)
+# Worn Groschen (`275bb731e79a`) — Score: **66.8 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Worn Groschen* (`hallers-and-groschen`) | **Kind**: `beat` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `7` (`12/20` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `8` (`13/21` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest is a strong, highly authentic adaptation of historical Jihlava Oberhof rulings concerning a sworn councillor trying to force payment with worn coin. Epistemic hygiene is completely clean across all paths, with information revealed organically without journal leaks. The mechanical mapping of a `beat` errand to a debt dispute works flawlessly. Minor polish is needed on dialogue to replace some slightly modern bureaucratic phrasing ('legal reason to close your shop') with more earthy, period-accurate idioms.
+**Summary:** The quest 'Worn Groschen' is a highly authentic and historically grounded adaptation of the Jihlava Oberhof rulings concerning debt, worn coin, and civic reputation. Voice, tone, and period texture—especially the references to the Kutná Hora mint assay and coin debasement—are excellent. However, a major narrative and logical blocker exists in the `beat_fought` branch, where Henry successfully completes the quest despite explicitly stating the target 'refused the purse,' leaving the massive debt unpaid and the quest item stranded in the player's inventory. There is also a minor epistemic slip in the minimal-exposition path regarding Geoffrey's title, and a database schedule gating error on his freeform chat.
 
-**Player Experience:** Players encounter an angry Kuttenberg councillor whose pride was wounded at a tavern, and are tasked with enforcing his debt repayment in dubious coin. Confronting the merchant reveals the councillor's brother works at the mint, giving Henry a choice to bully the merchant on behalf of the corrupt official, or pay the difference out of pocket to resolve the feud quietly. It is a nicely grounded, low-stakes urban dispute that perfectly captures the socio-legal flavor of 1403 Bohemia.
+**Player Experience:** The player encounters an embarrassed councillor whose worn coin was publicly refused by a proud merchant. The dialogue feels natural and rooted in the economic anxieties of 1403. The multiple resolution paths (persuade, pay the difference, threaten, beat) offer great agency. The implicit math behind the `pay` branch—where Henry pays 20 groschen to cover the exchange rate shortfall on a massive 660-groschen debt—is a brilliant subtle touch. If the player opts for a fistfight, however, the ending suddenly abandons the core premise of clearing the debt.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
-| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **90.7** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **21.7** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **66.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | Plot logic is sound. Using the `beat` structure (persuade/threaten/pay constraints) for forcing acceptance of a sub-par payment is an excellent, inventive reuse of standard mechanics. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless. In the minimal exposition path, Kunz brings up the mint naturally, and Henry leverages the councillor status he already knows. No journal bleed. |
-| **Voice & Journal Fluency** | **4 / 5** | Generally strong, but with slight modernisms in the legal threats ('find a legal reason to close your shop') and some generic coercive barks. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Superb historical texture, bringing the realities of guild politics, weakening currency, and civic term limits directly into the dialogue. |
-| **Fun, Stakes & Agency** | **5 / 5** | A compelling 'law vs. conscience' setup. The councillor is legally untouchable but morally passing bad coin; the merchant is sympathetic but aggressively stubborn. |
+| **Narrative Sense & Causality** | **3 / 5** | The `beat_fought` path completely breaks the quest's logic. Beating the merchant results in him 'refusing the purse', yet the quest succeeds, leaving the 11-threescore debt active and the physical purse stranded in Henry's inventory. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally strong, but in the minimal-exposition path, Henry magically knows Geoffrey is a 'Kuttenberg councillor' without Geoffrey ever introducing himself as such. |
+| **Voice & Journal Fluency** | **5 / 5** | Flawless KCD voice. The dialogue is grounded, pragmatic, and entirely devoid of modernisms. Geoffrey's bluster and Kunz's stubbornness are perfectly captured. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Hits all the required marks: street-level politics, genuine economic stakes, landmark directions, and deep integration of 1403 Bohemian minting realities. |
+| **Fun, Stakes & Agency** | **4 / 5** | A highly engaging 'civil dispute' quest with multiple satisfying ways to solve the problem, marred only by the logical failure in the brawl outcome. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Worn Groschen*) | **`SYMPATHETIC`** | Accurately and cleanly adapts the `hallers-and-groschen` brief into the `beat` structural template. The core confrontation over worn small groschen and the threat to confront the official once his term expires are seamlessly integrated. |
-| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Perfectly maps to the Jihlava Oberhof rulings (#6044, #6045, #6041) regarding sworn men, worn coin, and the socio-legal shield of civic office. |
+| **Source Story Adaptation** (`generated-stories.md`: *Worn Groschen*) | **`SYMPATHETIC`** | Expertly adapts the source story of the sworn man pouring out mixed coin and the creditor's refusal. Moving the alley threat into dialogue and utilizing KCD's standard dispute mechanics captures the entire spirit of the Jihlava ruling. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Perfectly integrates the Jihlava Oberhof debt rulings (#6044, #6045, #6041) with the specific historical context of Wenceslaus IV's weakening Prague groschen and the Kuttenberg mint assay. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom "purse of mixed coin" item with the holder menu's persuade / threaten / pay; the pay branch is Henry's own groschen making up the difference. The alley is offscreen. The mint gossip is the merchant's card, not a fact the quest asserts.
@@ -118,27 +118,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Both NPCs fit their roles perfectly in terms of persona and background. However, Geoffrey's freeform knowledge about the inciting incident is improperly gated, and both NPCs suffer from severely corrupted/overlapping 24/7 daily schedules in data.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Geoffrey Chandler (`kkut_additive_man_12`) | townsman | burgher (~566g): headwear: Master huntsman's hat; weapons: Dagger (dagger) | **`UPDATE_BIO`** | His crucial `tavern_humiliation` knowledge topic is gated to `after_quest`, meaning he refuses to explain his core motivation if asked mid-quest. His `npc_routine` is also corrupted (sleeping 24/7 while talking 24/7). |
+| **target** | Kunz Engel (`kkut_man_249`) | merchant | burgher (~655g): headwear: Coif, Round cap | **`PASS`** | Persona and dialogue are perfect. However, his `npc_routine` is completely broken (selling 24/7, sleeping 24/7, and running three distinct actions simultaneously from 06:00 to 08:00). |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`0` issues)
+### A. Requires Human Input (`1` issue)
 
-_None — no structural, mechanic, or design blockers require human sign-off._
+- **[MINOR] L05** (npc_bio) at `npc_quest_lines.npc_routine` (Daily Schedule): Both Geoffrey Chandler and Kunz Engel have completely broken and overlapping daily schedules in their bios (e.g., selling 24/7 while sleeping 24/7, and Kunz running three distinct actions simultaneously from 06:00 to 08:00).
+  - **Option 1:** Fix Geoffrey scheduling to sleep 22:00-06:00 and work 06:00-22:00 without overlaps.
+  - **Option 2:** Fix Kunz Engel scheduling to sleep at Havirska and sell at Platnerska cleanly.
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[MINOR] L04** (voice_fluency) at `npc_quest_lines.persuade` (P1.11): The phrase 'find a legal reason to close your shop' sounds like modern bureaucracy; a medieval town official would just find an excuse to shut the stall.
-  - *Proposed Rewrite:* "He's a sworn councillor. If you keep insulting his family, he'll find a way to shut your stall for good."
-- **[POLISH] L03** (voice_fluency) at `npc_quest_text.offer` (P1.02): Lacks the visceral anger of the tavern incident and sounds more like a reported summary than a man airing a fresh grievance.
-  - *Proposed Rewrite:* "I owe Kunz Engel silver, but the bastard threw my purse back at me in the tavern! Called my coin scrap and insulted my brother for the whole room to hear. Take this purse to his shop outside the upper market. Make him take it, and I'll put in a good word for you with the bailiff."
-- **[POLISH] L05** (bible_period) at `npc_quest_lines.more_reply` (P1.04): The threat from the primary source specifically hinged on the councillor becoming a 'common man' again; exposing this phrase enhances the strict period legality at play.
-  - *Proposed Rewrite:* "He accused Hugh of lightening the small groschen at the mint! A bloody lie. Then he swore he'd corner me in an alley when my term on the council ends and I'm a common man again."
-- **[POLISH] L06** (narrative_sense) at `npc_quest_lines.pay` (P5.11): The phrase 'throw in a purse of good silver' awkwardly implies Henry is giving Kunz an entire second full purse of silver, rather than just covering the loss of exchange value.
-  - *Proposed Rewrite:* "What if I make up the difference with my own good silver?"
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, depriving the scene of a hook where Chandler should be noticeably fuming.
-  - *Proposed Rewrite:* "Sakra, the nerve of the man! Throws my money back at me..."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of Henry reacting functionally to Chandler's obvious foul mood.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're ready to break someone's neck."
+- **[BLOCKER] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.fought` (fought): In the `beat_fought` path, Henry says Kunz 'refused the purse'. This fails the entire premise of the quest (clearing the debt) and would leave the physical purse item stuck in Henry's inventory. Yet the quest completes successfully.
+  - *Proposed Rewrite:* "I beat some sense into him and shoved the purse into his hands. Your debt is paid, and he won't be insulting you again."
+- **[MAJOR] L02** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.fought_reply` (fought_reply): Geoffrey's reaction in the `beat_fought` path accepts the failure to pay the debt, rewarding Henry just for stopping the insults. It needs to reflect that the debt was successfully cleared via force.
+  - *Proposed Rewrite:* "You brawled with him? Christ almighty, I didn't ask for a public spectacle! But as long as he took the coin and the debt is clear, I suppose it's done. I'll open those doors for you as promised."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_12:tavern_humiliation].after_quest` (Geoffrey Chandler Bio): Geoffrey's freeform knowledge topic about his humiliation at the tavern (the inciting incident of the entire quest) is gated until 'after_quest'. He will mysteriously refuse to explain his core motivation if asked via chat before or during the quest.
+- **[MINOR] L04** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (offer): In the `canonical_minimal_expo` path, Geoffrey never mentions his title. However, in Henry's `persuade` prompt, Henry relies on the knowledge that Geoffrey is a 'Kuttenberg councillor'.
+  - *Proposed Rewrite:* "I'm a Kuttenberg councillor, but I owe Kunz Engel silver, and the bastard publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -158,13 +163,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows logically with full context. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Clean. Kunz raises the mint issue organically, and Henry negotiates relying only on the 'councillor' status he already knows without breaking continuity. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Threat escalation from a failed persuasion works naturally. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | A blunt, direct resolution appropriate for a mercenary playthrough. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Paying out of pocket to smooth over the exchange loss makes perfect sense and provides a clean mechanical bypass. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Chandler's panicked reaction sharply reflects his fear of public scandal. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard refusal and closure. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows perfectly and hits all narrative beats. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Henry cites Geoffrey's status as a 'Kuttenberg councillor' during persuasion, despite Geoffrey not explicitly mentioning it in the minimal offer dialogue. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Correctly transitions to a secondary skill check. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Clean intimidation logic and handover. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Excellent economic logic; Henry covers the literal exchange rate shortfall. |
+| `beat_fought` | Beat Target in Fistfight (`fought`) | `fought` | — | **BROKEN** | Henry states the target 'refused the purse', which logically fails the task's premise (settling the debt) and strands the item in inventory, yet the giver rewards him. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Very KCD reaction from the giver complaining about the corpse. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -177,31 +183,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Geoffrey Chandler:** *"I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff."*
-3. **Pick Choice:** `"What did he say about your brother?"` → **Henry:** *"What did he say about your brother?"*
-4. **Geoffrey Chandler:** *"He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Geoffrey Chandler:** *"Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here."*
-7. **HUD Objective:** `Make Kunz Engel accept the purse`
-8. **Journal Entry:** *"Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market."*
-9. **Pick Choice:** `"Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear."` → **Henry:** *"Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear."*
-10. **Kunz Engel:** *"That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it."*
-11. **Pick Choice:** `"He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop."` → **Henry:** *"He's a councillor. If you keep insulting his family, he'll find a legal reason to close your shop."*
-12. **Kunz Engel:** *"Fine. Give me the scrap. But tell him I'll be watching his every move."*
-13. **Opening Greeting (Geoffrey Chandler):** *"Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day."*
-14. **Pick Choice:** `"It's done. He took the purse and the debt is cleared."` → **Henry:** *"It's done. He took the purse and the debt is cleared."*
-15. **Geoffrey Chandler:** *"You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff."*
-16. **Journal Entry:** *"I convinced Kunz Engel that refusing a councillor's coin would only bring him trouble, so he accepted the purse. Chandler was pleased and promised his help."*
+1. **Opening Greeting (Geoffrey Chandler):** *"Sakra, this is an outrage... You there, lad! Do you have a moment for a matter of town business?"*
+2. **Pick Choice:** `"You look like a man with a weight on his mind. What's the trouble?"` → **Henry:** *"You look like a man with a weight on his mind. What's the trouble?"*
+3. **Geoffrey Chandler:** *"I owe Kunz Engel silver, but he publicly called my coin scrap and insulted my brother! Take this purse to his shop outside the upper market. Make him accept it, and I'll put in a good word for you with the bailiff."*
+4. **Pick Choice:** `"What did he say about your brother?"` → **Henry:** *"What did he say about your brother?"*
+5. **Geoffrey Chandler:** *"He accused Hugh of lightening the small groschen at the mint! An absolute lie. Then he swore he'd corner me in an alley when my term ends."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Geoffrey Chandler:** *"Praise be, I knew I could count on a stout lad like you. You'll find his shop right by the smithy in the marketplace, just a short walk north-east of here."*
+8. **HUD Objective:** `Make Kunz Engel accept the purse`
+9. **Journal Entry:** *"Geoffrey Chandler wants Kunz Engel to take his worn coin. I should find the merchant at his shop outside the upper market."*
+10. **Pick Choice:** `"Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear."` → **Henry:** *"Geoffrey Chandler sent me. He wants you to take this purse and call the debt clear."*
+11. **Kunz Engel:** *"That arrogant fool! His brother steals from the mint, and he tries to pass off copper-tinged groschen as good silver. I won't touch it."*
+12. **Pick Choice:** `"He's a Kuttenberg councillor. If you keep publicly refusing his coin, he'll find a legal reason to close your shop."` → **Henry:** *"He's a Kuttenberg councillor. If you keep publicly refusing his coin, he'll find a legal reason to close your shop."*
+13. **Kunz Engel:** *"Fine. Give me the scrap. But tell him I'll be watching his every move."*
+14. **Opening Greeting (Geoffrey Chandler):** *"Has that stubborn fool Kunz Engel taken the purse yet? I won't have my family's name dragged through the mud for another day."*
+15. **Pick Choice:** `"It's done. He took the purse and the debt is cleared."` → **Henry:** *"It's done. He took the purse and the debt is cleared."*
+16. **Geoffrey Chandler:** *"You made him take it? Excellent work, lad. As promised, I'll put in a good word for you with the bailiff."*
+17. **Journal Entry:** *"I convinced Kunz Engel that refusing a councillor's coin would only bring him trouble, so he accepted the purse. Chandler was pleased and promised his help."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"He's a councillor. If you keep insulting his fam…"` → `"It's done. He took the purse and the debt is cle…"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"He's a councillor. If you keep insulting his fam…"` → `"Take the purse, or I'll beat you until you can't…"` → `"It's done. He took the purse and the debt is cle…"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"Take the purse, or I'll beat you until you can't…"` → `"It's done. He took the purse and the debt is cle…"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"What if I throw in a purse of good silver for yo…"` → `"It's done. He took the purse and the debt is cle…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Kunz Engel is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"What did he say about your brother?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like a man with a weight on his mind. W…"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"He's a Kuttenberg councillor. If you keep public…"` → `"It's done. He took the purse and the debt is cle…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like a man with a weight on his mind. W…"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"He's a Kuttenberg councillor. If you keep public…"` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"Take the purse, or I'll beat you until you can't…"` → `"It's done. He took the purse and the debt is cle…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like a man with a weight on his mind. W…"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"Take the purse, or I'll beat you until you can't…"` → `"It's done. He took the purse and the debt is cle…"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"You look like a man with a weight on his mind. W…"` → `"What did he say about your brother?"` → `"I'll help you."` → `"Geoffrey Chandler sent me. He wants you to take …"` → `"What if I throw in a purse of good silver for yo…"` → `"It's done. He took the purse and the debt is cle…"`
+- **`beat_fought`** (Beat Target in Fistfight (`fought`)): `"You look like a man with a weight on his mind. W…"` → `"What did he say about your brother?"` → `"I'll help you."` → `"I knocked him down. He refused the purse, but I …"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like a man with a weight on his mind. W…"` → `"I'll help you."` → `"Kunz Engel is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like a man with a weight on his mind. W…"` → `"What did he say about your brother?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

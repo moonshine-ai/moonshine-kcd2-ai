@@ -13,196 +13,146 @@
   "report_md": "bal-des-ardents/80b39a5accb7-plucking-the-goose.md",
   "scorecard": {
     "quest_id": "80b39a5accb7",
-    "overall_score": 78.0,
-    "raw_score": 83.0,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 27.4,
-    "voice_period_subscore": 22.9,
-    "engagement_subscore": 11.2,
+    "overall_score": 85.8,
+    "raw_score": 89.6,
+    "mechanical_subscore": 21.8,
+    "sense_epistemic_subscore": 27.8,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 4,
-      "epistemic_hygiene": 5,
-      "voice_fluency": 4,
+      "narrative_sense": 5,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
-      "fun_and_engagement": 3
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The logic of gathering materials in secret holds up, though the repetitive nature of the chain (fetch item, holder wants money, persuade/pay) is slightly tedious. The original lore reward was too vague to make sense as a real reward.",
-      "epistemic_hygiene": "No epistemic leaks. Henry only knows about the need for secrecy if he asks the optional 'more' question, and the journal logs accurately reflect the chosen resolution path.",
-      "voice_fluency": "Voice is generally good, though some of Henry's lines ('I have what you asked for', 'I'm here for the sack') are a bit stiff and generic. Adam's dialogue fits his character well.",
-      "period_bible_fit": "Excellent use of landmarks ('south-west out of town past the mill'), appropriate class dynamics between the huntsman and the nobleman, and accurate period swearing ('Sakra').",
-      "fun_and_engagement": "As the third identical fetch quest in a row, the mechanical engagement is low. The primary motivation is seeing the final masquerade, but the immediate reward (gossip) needs to be strong to compensate for the repetitive task."
+      "narrative_sense": "Clear stakes (nobleman's secrecy vs. tradesman's unpaid labor) and a flawless mechanical delivery of a 'lore' reward embedded in dialogue.",
+      "epistemic_hygiene": "The Skald XML paths are completely airtight, but the freeform NPC bios leak stage-specific information to the player prematurely.",
+      "voice_fluency": "Thomas's pompous yet broke aristocratic affectation contrasts brilliantly with Adam's blunt, weary peasant voice. Henry's lines and journals are perfectly calibrated.",
+      "period_bible_fit": "Rich in period terminology (Ruthards, Freyung, bailiff, groschen) and strictly adheres to the mundane limits of the engine and the world.",
+      "fun_and_engagement": "While technically a standard fetch, the character interactions, the looming threat of the masquerade, and the satisfying lore reward make it highly engaging."
     },
-    "executive_summary": "The third fetch quest in the 'By the Horns' chain functions cleanly but suffers from a repetitive structure and a highly underwhelming 'lore' reward. The dialogue is mostly solid, but the promised gossip about local families is delivered as a vague, unnamed throwaway line. Rewriting the reward to reference the Marsh family from the metadata significantly improves the payoff.",
-    "player_experience": "Players will find this a straightforward continuation of the costume-building chain. The interactions with Adam are standard but effective. However, the original lore reward feels like a placeholder, which might frustrate players expecting actual useful gossip. The updated text provides a much more satisfying and grounded piece of world-building.",
+    "executive_summary": "A highly authentic and well-stitched continuation of the 'Bal des Ardents' quest chain. The dialogue sparkles with aristocratic vanity and peasant grumbling, the 'lore' reward is flawlessly executed in the dialogue turn-in, and the quest mechanics align perfectly with the narrative. Only minor epistemic leaks in the freeform NPC bios require fixing.",
+    "player_experience": "Players will enjoy the escalating absurdity of Thomas's masquerade demands and the grounded, practical reactions of the tradesmen he inconveniences. Earning a lore reward about the Ruthard family's debts feels like a valuable, uniquely Kuttenberg piece of gossip, and the dialogue options for dealing with Adam the huntsman (persuade, pay, threaten) all play out naturally.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean path. The lore reward in the thanks line needs fleshing out."
+        "note": "Smooth transition from greeting to offer, and the follow-up chaining to the next quest is handled seamlessly via the 'But wait, we are not finished!' bridge."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Clean. Henry doesn't magically know about the secrecy requirement."
+        "note": "Journal does not assume the secret of the servant gossip; works perfectly."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "PASS",
-        "note": "Fallback to threaten works smoothly."
+        "note": "Adam's refusal holds strong on his pride in his own work."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Threaten path is functional and in character."
+        "note": "Appropriate reaction from a huntsman yielding to raw force while tossing a final insult."
       },
       {
         "path_id": "holder_pay",
         "status": "PASS",
-        "note": "Pay path works well."
+        "note": "Clean economic resolution."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Abandon path is clean."
+        "note": "Standard shrug logic."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L01",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "80b39a5accb7",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "npc_quest_text.thanks",
-        "current_text": "",
-        "problem": "The promised 'lore' reward is a vague, unnamed throwaway line ('the elder brother holds the purse, but the younger has the gambling debts') that feels like a placeholder and provides no actual world texture.",
-        "proposed_fix": "Excellent work, lad! The ladies will swoon. Now, as promised: if you ever need a favour from the Marsh family, ignore old Nicholas. It's his son William who has the gambling debts—slip him a few groschen and he'll stamp any writ you like.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, causing the giver to stay silent before the choice menu.",
-        "proposed_fix": "Ah, my discreet friend! I have another task for you.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the ongoing costume-building context.",
-        "proposed_fix": "What else do you need for this masquerade?",
-        "human_options": []
-      },
-      {
         "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.log_handed",
-        "line_ref": "npc_quest_lines.log_handed",
+        "field": "npc_knowledge[kbyl_man_17:wildman_feathers].after_quest",
+        "line_ref": "B01",
         "current_text": "",
-        "problem": "Grammar mismatch: 'I have the goose feathers... I should take it back' (plural noun, singular pronoun).",
-        "proposed_fix": "I have the goose feathers from Adam. I should take them back to Thomas of Bohunowitz.",
-        "human_options": []
+        "problem": "Adam's knowledge about Thomas's feather order is UNGATED, meaning players can ask him about it before the chain reaches this stage.",
+        "proposed_fix": "9284cd53f7fe",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "B01",
+        "source": "bio_check",
+        "severity": "minor",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.open",
-        "line_ref": "npc_quest_lines.open",
-        "current_text": "",
-        "problem": "Henry's opening line to Adam is a bit stiff and robotic.",
-        "proposed_fix": "Lord Thomas sent me for that sack of goose feathers.",
-        "human_options": []
+        "field": "npc_person[kkut_extras_man_150].card",
+        "line_ref": "B01",
+        "current_text": "You are buzzing with anticipation for the wildman masquerade. You have the horns, pitch, and feathers, and now you only need a bundle of long winter flax from Godfrey in Lorec to weave the suits. You are terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run to Lorec for some straw, promising them a costume of their own in return.",
+        "problem": "Thomas of Bohunowitz's freeform `card` fixes weather/season (`winter`), which fights the live game clock (`person-prompt.md`). — Thomas's freeform card hardcodes the 'winter' season and prematurely lists horns, pitch, and feathers as already acquired.",
+        "proposed_fix": "You are buzzing with anticipation for the upcoming wildman masquerade. You are secretly gathering supplies like horns, pitch, feathers, and flax from various tradesmen to weave the suits, terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run, promising them a costume of their own in return.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L06",
+        "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "minor",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.report",
-        "line_ref": "npc_quest_lines.report",
+        "field": "npc_person[kbyl_man_17].card",
+        "line_ref": "B01",
         "current_text": "",
-        "problem": "Generic hand-in line.",
-        "proposed_fix": "I've brought the feathers.",
-        "human_options": []
+        "problem": "Adam's card explicitly names Thomas and the feathers, which is an epistemic leak if Henry speaks to him before Thomas.",
+        "proposed_fix": "You speak briefly and keep your hands tucked tightly into your belt, constantly checking your surroundings over your shoulder. You are irritated by the endless filthy labour of plucking fowl for the town lords' grand orders. You secretly hoard your coin to escape your brother William's nagging. You avoid swearing by the saints, preferring a muttered 'sakra', and you are very proud of your ability to move silently.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L07",
+        "issue_id": "L02",
         "source": "llm_judge",
         "severity": "polish",
-        "category": "reward_world",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.log_completed_persuaded",
-        "line_ref": "npc_quest_lines.log_completed_persuaded",
+        "field": "npc_seed_answer[kkut_extras_man_150:help_0].text",
+        "line_ref": "B01",
         "current_text": "",
-        "problem": "The completed logs do not mention that Henry received the promised gossip reward.",
-        "proposed_fix": "I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume. He paid me with some useful gossip about the local lords.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L08",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "reward_world",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.log_completed_threatened",
-        "line_ref": "npc_quest_lines.log_completed_threatened",
-        "current_text": "",
-        "problem": "The completed logs do not mention that Henry received the promised gossip reward.",
-        "proposed_fix": "I threatened to beat Adam black and blue, and he handed over the feathers. He wasn't happy about it, but I got what Thomas wanted, and Thomas paid me with some useful gossip.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L09",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "reward_world",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "80b39a5accb7",
-        "field": "npc_quest_lines.log_completed_paid",
-        "line_ref": "npc_quest_lines.log_completed_paid",
-        "current_text": "",
-        "problem": "The completed logs do not mention that Henry received the promised gossip reward.",
-        "proposed_fix": "I paid Adam some silver for his trouble and he handed over the sack of goose feathers. Thomas was pleased and paid me with some useful gossip.",
-        "human_options": []
+        "problem": "Help reply assumes the entire masquerade chain is fully completed and successful.",
+        "proposed_fix": "The masquerade requires many supplies, lad, but I have errands enough in motion already.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest faithfully executes the writer brief's instruction to split the costume gathering into four distinct trips, maintaining the secrecy and the specific materials (pitch, feathers, flax) required for the wildman suits.",
+    "source_sympathy_note": "Faithfully adapts the third fetch stage of the source story, pitting the nobles' bizarre Parisian fashion needs against the mundane labor required to fulfill them.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The materials for the wildman costume (pitch and goose feathers) directly mirror the historical accounts of the Bal des Ardents (linen coated with pitch and frayed flax/feathers)."
+    "historical_grounding_note": "Perfectly references the historical Bal des Ardents (1393) as a 'Parisian fashion' and correctly cites the Ruthard patrician family of Kuttenberg and the Freyung district.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Both Thomas and Adam have minor temporal leaks in their freeform bios/cards, assuming completion of this or previous chain stages before the player has reached them. Thomas's card also hardcodes the winter season.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Thomas of Bohunowitz",
+        "soul_name": "kkut_extras_man_150",
+        "status": "UPDATE_BIO",
+        "note": "Card assumes he already has horns, pitch, and feathers, spoiling this quest. help_replies assumes the entire chain is complete."
+      },
+      {
+        "role": "Adam",
+        "soul_name": "kbyl_man_17",
+        "status": "UPDATE_BIO",
+        "note": "Card explicitly mentions holding Thomas's feathers, and his knowledge topic about it is ungated, which could leak the masquerade plot before Henry even starts the chain."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "bal-des-ardents",
@@ -240,17 +190,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -261,7 +222,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not send one of your own men for them?",
@@ -272,7 +233,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy.",
@@ -283,7 +244,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -294,7 +255,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -305,7 +266,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -316,7 +277,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -327,7 +288,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the sack of goose feathers for Thomas.",
@@ -338,7 +299,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
@@ -349,7 +310,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. You don't want to make an enemy of him over some feathers.",
@@ -360,7 +321,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Sakra. Fine. Take the bloody sack. I don't need the bailiff sniffing around my yard because some lord got his pride hurt.",
@@ -371,7 +332,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz.",
@@ -382,7 +343,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -393,7 +354,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -404,10 +365,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him.",
+          "text": "Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -415,46 +376,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "text": "You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c5dbd14588c4:npc_quest_text.offer",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_80b39a5accb7_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.accept",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.agreed",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -508,17 +480,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -529,7 +512,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -540,7 +523,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -551,7 +534,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -562,7 +545,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -573,7 +556,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the sack of goose feathers for Thomas.",
@@ -584,7 +567,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
@@ -595,7 +578,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. You don't want to make an enemy of him over some feathers.",
@@ -606,7 +589,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Sakra. Fine. Take the bloody sack. I don't need the bailiff sniffing around my yard because some lord got his pride hurt.",
@@ -617,7 +600,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz.",
@@ -628,7 +611,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -639,7 +622,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -650,10 +633,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him.",
+          "text": "Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -661,46 +644,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "text": "You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c5dbd14588c4:npc_quest_text.offer",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_80b39a5accb7_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.accept",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.agreed",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -752,17 +746,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -773,7 +778,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not send one of your own men for them?",
@@ -784,7 +789,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy.",
@@ -795,7 +800,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -806,7 +811,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -817,7 +822,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -828,7 +833,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -839,7 +844,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the sack of goose feathers for Thomas.",
@@ -850,7 +855,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
@@ -861,7 +866,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas is a nobleman. You don't want to make an enemy of him over some feathers.",
@@ -872,7 +877,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Let him be angry. I plucked every one of those birds myself, and the work was mine. I won't hand them over like a peasant paying a tithe.",
@@ -883,7 +888,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here for the sack of goose feathers for Thomas.",
+          "ui_prompt": "I'm here for the sack of goose feathers for Thomas.",
+          "string_name": "moonshine_names_q_80b39a5accb7_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_80b39a5accb7_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Adam",
+          "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_80b39a5accb7_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Give me the sack right now, or I'll beat you black and blue.",
@@ -894,18 +921,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Adam",
-          "text": "You can try, lad, but I've fought off worse than you in these woods.",
+          "text": "Alright, alright! Keep your hands off me. Take them and tell your lord he's a thief.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_80b39a5accb7_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_80b39a5accb7_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_80b39a5accb7_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz.",
@@ -916,7 +943,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -927,7 +954,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -938,10 +965,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him.",
+          "text": "Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -949,46 +976,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "text": "You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c5dbd14588c4:npc_quest_text.offer",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "c5dbd14588c4:npc_quest_lines.accept",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.agreed",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened to beat Adam black and blue, and he handed over the feathers. He wasn't happy about it, but I got what Thomas wanted.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1048,17 +1086,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -1069,7 +1118,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not send one of your own men for them?",
@@ -1080,7 +1129,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy.",
@@ -1091,7 +1140,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1102,7 +1151,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -1113,7 +1162,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -1124,7 +1173,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -1135,7 +1184,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the sack of goose feathers for Thomas.",
@@ -1146,7 +1195,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
@@ -1157,7 +1206,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Give me the sack right now, or I'll beat you black and blue.",
@@ -1168,7 +1217,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Alright, alright! Keep your hands off me. Take them and tell your lord he's a thief.",
@@ -1179,7 +1228,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz.",
@@ -1190,7 +1239,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -1201,7 +1250,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1212,10 +1261,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him.",
+          "text": "Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1223,46 +1272,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "text": "You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c5dbd14588c4:npc_quest_text.offer",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_80b39a5accb7_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.accept",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.agreed",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened to beat Adam black and blue, and he handed over the feathers. He wasn't happy about it, but I got what Thomas wanted.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1318,17 +1378,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -1339,7 +1410,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not send one of your own men for them?",
@@ -1350,7 +1421,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy.",
@@ -1361,7 +1432,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1372,7 +1443,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -1383,7 +1454,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -1394,7 +1465,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -1405,7 +1476,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the sack of goose feathers for Thomas.",
@@ -1416,7 +1487,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver.",
@@ -1427,7 +1498,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll pay for your trouble. Here's some silver.",
@@ -1438,7 +1509,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Adam",
           "text": "That's more like it. The silver is good. Take the sack, and good riddance to it.",
@@ -1449,7 +1520,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz.",
@@ -1460,7 +1531,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -1471,7 +1542,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1482,10 +1553,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him.",
+          "text": "Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1493,46 +1564,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
-          "text": "You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
+          "text": "You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c5dbd14588c4:npc_quest_text.offer",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c5dbd14588c4_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_80b39a5accb7_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Thomas of Bohunowitz",
-          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.accept",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c5dbd14588c4_gv_agreed",
+          "provenance": "c5dbd14588c4:npc_quest_lines.agreed",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid Adam some silver for his trouble and he handed over the sack of goose feathers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_80b39a5accb7_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1586,17 +1668,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Thomas of Bohunowitz",
+          "text": "Henry! Come here! The masquerade requires the next piece of our disguise!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_80b39a5accb7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_80b39a5accb7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "What do you need for this masquerade now?",
+          "ui_prompt": "What do you need for this masquerade now?",
           "string_name": "moonshine_names_q_80b39a5accb7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_80b39a5accb7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse.",
@@ -1607,7 +1700,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not send one of your own men for them?",
@@ -1618,7 +1711,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy.",
@@ -1629,7 +1722,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1640,7 +1733,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard.",
@@ -1651,7 +1744,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the sack of goose feathers from Adam.",
@@ -1662,7 +1755,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam.",
@@ -1673,7 +1766,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Thomas of Bohunowitz",
           "text": "Speak up, man! Have you seen Adam the huntsman and secured my feathers?",
@@ -1684,7 +1777,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1695,7 +1788,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Thomas of Bohunowitz",
           "text": "So be it. I'll manage on my own.",
@@ -1706,7 +1799,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Thomas of Bohunowitz I would not be doing it after all.",

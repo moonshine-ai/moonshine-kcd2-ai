@@ -13,76 +13,76 @@
   "report_md": "prodigal-son/61b064e872ee-bad-company.md",
   "scorecard": {
     "quest_id": "61b064e872ee",
-    "overall_score": 72.2,
-    "raw_score": 84.0,
-    "mechanical_subscore": 20.8,
-    "sense_epistemic_subscore": 25.2,
-    "voice_period_subscore": 22.9,
+    "overall_score": 66.2,
+    "raw_score": 81.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P1_QUICK_PROMOTE",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
       "narrative_sense": 4,
-      "epistemic_hygiene": 4,
+      "epistemic_hygiene": 3,
       "voice_fluency": 4,
-      "period_bible_fit": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The plot flows logically and the mother's fear of her husband provides a good reason for Henry's involvement. The score is slightly reduced due to the dialogue directing the player to the wrong location (smithy instead of mill).",
-      "epistemic_hygiene": "Mostly clean. The 'lie' branch has Henry magically guessing Menhard's exact 'Prague' alibi without having spoken to him, which is a minor epistemic coincidence, though 'Prague to study' is a logical lie to invent for a student.",
-      "voice_fluency": "Isabel's initial offer is a bit of an info-dump, but the voices are generally authentic. Menhard's defensive tavern slang and Isabel's desperate piety are well-characterized.",
-      "period_bible_fit": "Excellent use of period details: hanging in Lent, fetching silver, and the general atmosphere of 1403 Kuttenberg. No anachronisms or modernisms.",
-      "fun_and_engagement": "A solid, engaging micro-investigation with good use of the coercion mechanics and a satisfying reveal."
+      "narrative_sense": "Strong core narrative with logical twists. Minor mismatches exist between the slate reward text and the mechanical reward, and between the 'lied' journal log and the actual dialogue.",
+      "epistemic_hygiene": "Suffers from a major epistemic leak on the 'giver_lied' path, where Henry magically guesses Menhard's exact 'Prague' cover story without speaking to him. Pre-quest ungated topics also break epistemic boundaries.",
+      "voice_fluency": "Dialogue is natural and class-appropriate. The giver-dead log is appropriately dry and sardonic. Some exposition in the offer is slightly dense but acceptable.",
+      "period_bible_fit": "Good use of local geography and 1403 elements. Fails slightly on technical offscreen limits due to the target's physical routine clashing with his spoken routine.",
+      "fun_and_engagement": "The mother's genuine distress provides excellent stakes, and the intimidation/bribery mechanics work well with the shady target."
     },
-    "executive_summary": "A grounded, well-written 'ask' quest that sympathetically adapts the first half of the 'Bad Company' source story. The stakes are clear and the dialogue captures the period flavor of wayward students and tavern life. The primary issue is a major location mismatch in the dialogue: the text repeatedly directs the player to find Menhard at the 'smithy', but Menhard's metadata and daily routine place him at the mill as a miller's man. A few generic stitching lines (greet_offer, opener, accept) also require polish.",
-    "player_experience": "The player encounters a nervous mother who needs a discreet favor, setting up a classic investigation. Confronting the shady friend offers satisfying skill checks (persuade, threaten, pay) that reveal a darker truth about a botched robbery. The transition from the friend's lie to the truth is handled well, and the mother's reaction feels earned.",
+    "executive_summary": "The quest 'Bad Company' is a compelling, grounded adaptation of its source story, featuring real human stakes (a mother's desperate search for her son) and a well-executed cover-up by his accomplices. The narrative flow is generally strong, but it suffers from a significant engine-routine clash for the target NPC and a few severe epistemic leaks (ungated bio topics spoiling the quest, and a 'giver_lied' path where Henry magically quotes the target's exact alibi).",
+    "player_experience": "Players will enjoy the conspiratorial hook and the believable tavern-crime premise. However, observant players might notice Menhard milling flour instead of loading carts as his bio claims, or stumble upon quest spoilers if they chat with the NPCs before the quest activates.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Isabel directs Henry to the smithy, but Menhard is a miller's man whose routine is at the mill."
+        "status": "PASS",
+        "note": "Flows logically and resolves the mystery cleanly."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Location mismatch in the agreed line."
+        "status": "PASS",
+        "note": "Skipping the 'more' question does not break Henry's understanding of the situation."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "MINOR_ISSUES",
-        "note": "Location mismatch."
+        "status": "PASS",
+        "note": "Clean transition from a failed persuasion attempt to a threat."
       },
       {
         "path_id": "holder_threaten",
-        "status": "MINOR_ISSUES",
-        "note": "Location mismatch."
+        "status": "PASS",
+        "note": "Threat works appropriately."
       },
       {
         "path_id": "holder_pay",
-        "status": "MINOR_ISSUES",
-        "note": "Location mismatch."
+        "status": "PASS",
+        "note": "Bribe mechanics align with the dialogue."
       },
       {
         "path_id": "giver_lied",
         "status": "MINOR_ISSUES",
-        "note": "Henry's lie perfectly matches Menhard's secret alibi, which is a slight epistemic leap."
+        "note": "Henry guesses the exact same 'Prague' lie that Menhard uses, creating an epistemic leak."
       },
       {
         "path_id": "giver_quiet",
-        "status": "MINOR_ISSUES",
-        "note": "Location mismatch."
+        "status": "PASS",
+        "note": "Isabel's angry reaction to Henry withholding the truth is perfectly characterized."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Clean fallback."
+        "note": "Handles the target's death gracefully."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean fallback."
+        "note": "Standard clean abandonment."
       }
     ],
     "auto_fixable_issues": [
@@ -90,120 +90,144 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "61b064e872ee",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
+        "field": "npc_cast[target:kkut_additive_man_61]",
+        "line_ref": "Cast Bios",
         "current_text": "",
-        "problem": "Isabel tells Henry that Menhard is 'by the smithy', but Menhard's metadata (class=varlet, milling@staff) places his routine at the mill. This will give the player bad directions.",
-        "proposed_fix": "It's my son, Andreas. He's supposed to be a student, but he hasn't come for his silver in weeks. He used to drink with Menhard and William... the one who hanged in Lent. I can't go asking Menhard down at the mill, my husband John would skin me. Please, find out where my boy went, and I'll tell you whatever I know.",
-        "human_options": []
+        "problem": "Menhard's engine body has a `routine_trade=miller's man` (routine: milling), which directly contradicts his bio persona as a cart-loader hanging around the square, and Isabel's dialogue placing him 'by the smithy'.",
+        "proposed_fix": "Recast target to kkut_man_27 (John, varlet) or kkut_man_42 (Benjamin, varlet) to avoid the miller's man routine clash with his cart-loading persona.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "npc_quest_lines.agreed",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "P6.11",
         "current_text": "",
-        "problem": "Continues the location mismatch, directing the player to the smithy instead of the mill.",
-        "proposed_fix": "Oh, praise the saints. You'll usually find Menhard working down at the mill, or loitering somewhere nearby.",
-        "human_options": []
+        "problem": "Henry magically guesses the exact same cover story Menhard uses ('went to Prague to study at the university') without ever having spoken to Menhard.",
+        "proposed_fix": "I couldn't find Menhard, but I asked around the taverns. People say he packed his bags and went to Prague to study.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
         "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "61b064e872ee",
+        "field": "npc_knowledge[kkut_woman_263:menhard_inquiry].after_quest",
+        "line_ref": "Cast Bios",
+        "current_text": "",
+        "problem": "This topic leaks the exact quest premise ('I need someone to question Menhard...') before the quest even begins.",
+        "proposed_fix": "\"61b064e872ee\"",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "61b064e872ee",
+        "field": "npc_knowledge[kkut_additive_man_61:isabel_inquiry].after_quest",
+        "line_ref": "Cast Bios",
+        "current_text": "",
+        "problem": "This topic gives away Menhard's specific lie about Andreas going to Prague before the quest begins, breaking the flow if Henry asks him early.",
+        "proposed_fix": "\"61b064e872ee\"",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "61b064e872ee",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.07",
+        "current_text": "",
+        "problem": "Isabel tells Henry that Menhard loiters 'by the smithy', which clashes with his cart-loading bio and his engine routine. A more generic direction is safer for a recast varlet.",
+        "proposed_fix": "Oh, praise the saints. You'll usually find Menhard loitering around the square or the taverns, looking for cart work.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "61b064e872ee",
         "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
+        "line_ref": "P1.09",
         "current_text": "",
-        "problem": "Journal records the incorrect location (smithy instead of mill).",
-        "proposed_fix": "Isabel wants me to find Menhard down at the mill and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
-        "human_options": []
+        "problem": "Matches the specific 'by the smithy' location which is being changed in `agreed`.",
+        "proposed_fix": "Isabel wants me to find Menhard the hired hand and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L07",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "epistemic",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "npc_quest_lines.lie",
+        "field": "npc_quest_text.log_completed_lied",
+        "line_ref": "P6.13",
         "current_text": "",
-        "problem": "Henry magically guesses Menhard's exact 'Prague to study' alibi without having spoken to him. Rewriting it to sound more like Henry is actively inventing the lie fixes the tone.",
-        "proposed_fix": "I spoke to Menhard. He claims Andreas went back to Prague to study.",
-        "human_options": []
+        "problem": "The log claims Isabel 'promised to tell me whatever I ask her', but in `lie_reply` she explicitly just pays the twenty groschen.",
+        "proposed_fix": "I told Isabel the lie about Andreas going to Prague to study, and she paid me the twenty groschen she promised.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L08",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "minor",
+        "category": "reward_world",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.open",
-        "line_ref": "npc_quest_lines.open",
+        "field": "npc_quest_text.slate_reward_text",
+        "line_ref": "Quest Description & Giver-Dead Journal",
         "current_text": "",
-        "problem": "Henry's opening line to Menhard is a bit blunt and robotic.",
-        "proposed_fix": "Isabel sent me. She's worried about Andreas, and wants to know where he went.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — M01: Walk-up greet_offer sequence has an empty response.",
-        "proposed_fix": "Psst! Over here, lad. I need a quiet word.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — M02: Uses generic fallback opener instead of reacting to the giver's nervous demeanor.",
-        "proposed_fix": "You look like you're hiding from someone. What's wrong?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "61b064e872ee",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — M03: ask quest has no custom Henry accept line.",
-        "proposed_fix": "I'll find Menhard and see what he knows.",
-        "human_options": []
+        "problem": "The slate reward text says 'her word that Henry will have what help she can give', but the mechanics and dialogue award 20 groschen.",
+        "proposed_fix": "twenty groschen from her hidden savings",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Splitting the source story to handle the mother/friend investigation here, while leaving the Bylany shrine encounter for a follow-up quest, is a smart and sympathetic adaptation that keeps the scope manageable without losing the narrative core.",
+    "source_sympathy_note": "Faithfully adapts the core premise of the 'Bad Company' source story. The mother's fear, the son's bad tavern crowd, the hanged accomplice, and the flight to a village (Bylany) are all perfectly preserved.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The references to students squandering their silver in taverns, and the specific detail of an accomplice hanging in Lent, perfectly match the tone of the cited 'Podkoní a žák' satire."
+    "historical_grounding_note": "Accurately reflects the atmosphere of the 'Podkoní a žák' satire regarding dissolute student tavern life, and appropriately incorporates the 1403 Lent execution as backstory.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Menhard's KCD2 engine routine ('miller's man' performing 'milling') contradicts both his written persona as a cart-loader in the square and Isabel's dialogue placing him at the smithy. Additionally, both characters possess ungated knowledge topics that spoil the quest premise and twists before the quest is triggered.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "Isabel",
+        "status": "UPDATE_BIO",
+        "note": "Her ungated 'menhard_inquiry' topic leaks the exact quest premise ('I need someone to question Menhard...') before Henry even accepts the quest."
+      },
+      {
+        "role": "Target",
+        "soul_name": "Menhard",
+        "status": "RECAST_NPC",
+        "note": "Engine routine ('miller's man') clashes entirely with his cart-loading persona. His ungated 'isabel_inquiry' topic also leaks his lie before the quest."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "prodigal-son",
@@ -265,20 +289,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -286,7 +321,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -297,7 +332,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -308,18 +343,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -330,7 +365,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -341,7 +376,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -352,7 +387,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -363,7 +398,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -374,7 +409,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You drank with William before he hanged. If the bailiff finds out you're lying about Andreas, he might start looking closer at you.",
@@ -385,7 +420,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Sakra! Alright. The robbery went bad and a merchant died. Andreas ran off to Bylany to hide. I had nothing to do with it!",
@@ -396,7 +431,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -407,7 +442,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -418,7 +453,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He got mixed up in a robbery and fled to Bylany.",
@@ -429,10 +464,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Oh merciful saints, Bylany! At least he's alive. I won't forget this, friend. Whatever you want to know from me, you've only to ask.",
+          "text": "Oh merciful saints, Bylany! At least my boy is alive. Here are the twenty groschen I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -440,46 +475,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7d3d74779aa2:npc_quest_text.offer",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_61b064e872ee_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P1.19]",
           "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
+          "provenance": "7d3d74779aa2:npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
+          "provenance": "7d3d74779aa2:npc_quest_lines.agreed",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Isabel the news that her son had fled to Bylany. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "text": "I brought Isabel word that Andreas had fled to Bylany, and she paid me twenty groschen from her hidden savings.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7d3d74779aa2` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -533,20 +579,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -554,18 +611,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -576,7 +633,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -587,7 +644,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -598,7 +655,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -609,7 +666,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -620,7 +677,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You drank with William before he hanged. If the bailiff finds out you're lying about Andreas, he might start looking closer at you.",
@@ -631,7 +688,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Sakra! Alright. The robbery went bad and a merchant died. Andreas ran off to Bylany to hide. I had nothing to do with it!",
@@ -642,7 +699,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -653,7 +710,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -664,7 +721,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He got mixed up in a robbery and fled to Bylany.",
@@ -675,10 +732,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Oh merciful saints, Bylany! At least he's alive. I won't forget this, friend. Whatever you want to know from me, you've only to ask.",
+          "text": "Oh merciful saints, Bylany! At least my boy is alive. Here are the twenty groschen I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -686,46 +743,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7d3d74779aa2:npc_quest_text.offer",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_61b064e872ee_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P2.17]",
           "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
+          "provenance": "7d3d74779aa2:npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
+          "provenance": "7d3d74779aa2:npc_quest_lines.agreed",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Isabel the news that her son had fled to Bylany. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "text": "I brought Isabel word that Andreas had fled to Bylany, and she paid me twenty groschen from her hidden savings.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7d3d74779aa2` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -777,20 +845,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -798,7 +877,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -809,7 +888,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -820,18 +899,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -842,7 +921,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -853,7 +932,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -864,7 +943,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -875,7 +954,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -886,7 +965,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You drank with William before he hanged. If the bailiff finds out you're lying about Andreas, he might start looking closer at you.",
@@ -897,7 +976,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "The bailiff has nothing on me. Andreas went to Prague, and that's the end of it.",
@@ -908,7 +987,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Isabel sent me. She wants to know where Andreas went.",
+          "ui_prompt": "Isabel sent me. She wants to know where Andreas went.",
+          "string_name": "moonshine_names_q_61b064e872ee_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_61b064e872ee_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Menhard",
+          "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_61b064e872ee_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the truth right now or I'll drag you to the bailiff myself.",
@@ -919,18 +1020,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
-          "text": "Try it, you bastard. You've got no proof of anything.",
+          "text": "Alright, keep your hands off me! We tried a burglary and it went wrong. Andreas ran to Bylany. Just leave me alone.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_61b064e872ee_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_61b064e872ee_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_61b064e872ee_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -941,7 +1042,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -952,7 +1053,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He got mixed up in a robbery and fled to Bylany.",
@@ -963,10 +1064,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Oh merciful saints, Bylany! At least he's alive. I won't forget this, friend. Whatever you want to know from me, you've only to ask.",
+          "text": "Oh merciful saints, Bylany! At least my boy is alive. Here are the twenty groschen I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -974,46 +1075,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7d3d74779aa2:npc_quest_text.offer",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "7d3d74779aa2:npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7d3d74779aa2:npc_quest_lines.agreed",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Isabel the news that her son had fled to Bylany. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "text": "I brought Isabel word that Andreas had fled to Bylany, and she paid me twenty groschen from her hidden savings.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7d3d74779aa2` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1073,20 +1185,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1094,7 +1217,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -1105,7 +1228,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -1116,18 +1239,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -1138,7 +1261,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -1149,7 +1272,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -1160,7 +1283,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -1171,7 +1294,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -1182,7 +1305,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the truth right now or I'll drag you to the bailiff myself.",
@@ -1193,7 +1316,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Alright, keep your hands off me! We tried a burglary and it went wrong. Andreas ran to Bylany. Just leave me alone.",
@@ -1204,7 +1327,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -1215,7 +1338,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -1226,7 +1349,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He got mixed up in a robbery and fled to Bylany.",
@@ -1237,10 +1360,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Oh merciful saints, Bylany! At least he's alive. I won't forget this, friend. Whatever you want to know from me, you've only to ask.",
+          "text": "Oh merciful saints, Bylany! At least my boy is alive. Here are the twenty groschen I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1248,46 +1371,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7d3d74779aa2:npc_quest_text.offer",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_61b064e872ee_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P4.19]",
           "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
+          "provenance": "7d3d74779aa2:npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
+          "provenance": "7d3d74779aa2:npc_quest_lines.agreed",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Isabel the news that her son had fled to Bylany. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "text": "I brought Isabel word that Andreas had fled to Bylany, and she paid me twenty groschen from her hidden savings.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7d3d74779aa2` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1343,20 +1477,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1364,7 +1509,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -1375,7 +1520,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -1386,18 +1531,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -1408,7 +1553,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -1419,7 +1564,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -1430,7 +1575,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -1441,7 +1586,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -1452,7 +1597,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's a few groschen for your trouble. Just tell me where he is.",
@@ -1463,7 +1608,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "For that silver, I'll tell you. The robbery went bad and Andreas fled to Bylany. Don't tell anyone I told you.",
@@ -1474,7 +1619,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -1485,7 +1630,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -1496,7 +1641,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He got mixed up in a robbery and fled to Bylany.",
@@ -1507,10 +1652,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Oh merciful saints, Bylany! At least he's alive. I won't forget this, friend. Whatever you want to know from me, you've only to ask.",
+          "text": "Oh merciful saints, Bylany! At least my boy is alive. Here are the twenty groschen I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1518,46 +1663,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint.",
+          "text": "I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7d3d74779aa2_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7d3d74779aa2:npc_quest_text.offer",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_61b064e872ee_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P5.19]",
           "beat_kind": "spoken",
-          "speaker": "Isabel",
-          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to Bylany and ask him.",
+          "ui_prompt": "I'll go to Bylany and ask him.",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_accept",
+          "provenance": "7d3d74779aa2:npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Isabel",
+          "text": "God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7d3d74779aa2_gv_agreed",
+          "provenance": "7d3d74779aa2:npc_quest_lines.agreed",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Isabel the news that her son had fled to Bylany. She thanked me and promised to help me however she can: whatever I ask her, she'll answer.",
+          "text": "I brought Isabel word that Andreas had fled to Bylany, and she paid me twenty groschen from her hidden savings.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7d3d74779aa2` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1611,20 +1767,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1632,7 +1799,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -1643,7 +1810,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -1654,18 +1821,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -1676,7 +1843,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -1687,7 +1854,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -1698,7 +1865,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -1709,21 +1876,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Menhard says he went to Prague to study.",
-          "ui_prompt": "Menhard says he went to Prague to study.",
+          "text": "I didn't speak to Menhard, but I heard your boy went to Prague to study at the university.",
+          "ui_prompt": "I didn't speak to Menhard, but I heard your boy went to Prague to study at the university.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Prague? You swear it? Oh, praise God, he's safe with his books. Whatever you'd know from me now, lad, you ask and I'll tell you.",
+          "text": "Prague, safe with his books? Oh, praise God! Here are the twenty groschen I promised you, lad.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_lie_reply",
           "provenance": "npc_quest_lines.lie_reply",
@@ -1731,7 +1898,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel the lie about Andreas going to Prague to study and she promised to tell me whatever I ask her.",
@@ -1779,20 +1946,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1800,7 +1978,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -1811,7 +1989,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -1822,18 +2000,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -1844,7 +2022,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -1855,7 +2033,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -1866,7 +2044,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Isabel sent me. She wants to know where Andreas went.",
@@ -1877,7 +2055,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Tell Isabel her boy got spooked when William hanged. He packed a bag and went off to Prague to study at the university. That's all I know.",
@@ -1888,7 +2066,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You drank with William before he hanged. If the bailiff finds out you're lying about Andreas, he might start looking closer at you.",
@@ -1899,7 +2077,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Menhard",
           "text": "Sakra! Alright. The robbery went bad and a merchant died. Andreas ran off to Bylany to hide. I had nothing to do with it!",
@@ -1910,7 +2088,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard finally admitted that Andreas got mixed up in a botched robbery and fled to Bylany.",
@@ -1921,7 +2099,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -1932,7 +2110,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I found out, but I'm not telling you.",
@@ -1943,7 +2121,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "You know and you won't say? What kind of cruel bastard are you? Get out of my sight!",
@@ -1954,7 +2132,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I refused to tell Isabel what I learned and got nothing for my silence.",
@@ -2012,20 +2190,31 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2033,18 +2222,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -2055,7 +2244,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -2066,7 +2255,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -2077,7 +2266,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Menhard dies before errand completes.",
@@ -2088,7 +2277,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Menhard is dead, taking whatever he knew about Andreas with him. I'll have to return to Isabel and give her the bad news.",
@@ -2099,7 +2288,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -2110,7 +2299,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Menhard is dead. I couldn't ask him.",
@@ -2121,7 +2310,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Dead? And my Andreas? Mother of God, what am I going to do now?",
@@ -2132,7 +2321,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel that Menhard was dead. Whatever he knew about her son died with him, and I didn't get any reward.",
@@ -2176,20 +2365,31 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "Psst! Stranger! Come here, quickly, before my husband sees!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_61b064e872ee_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_61b064e872ee_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look nervous. Is something wrong?",
+          "ui_prompt": "You look nervous. Is something wrong?",
           "string_name": "moonshine_names_q_61b064e872ee_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "My Andreas was a student, but hasn't fetched his silver. He drank with Menhard and William, who hanged in Lent. I can't ask Menhard by the smithy, John would skin me. Find where my boy went, and I'll tell you whatever I know.",
+          "text": "My Andreas was a student, yet hasn't come home. He drank with Menhard and William, who hanged in Lent, and John would skin me if I asked Menhard myself. Find out where my boy went, and I'll pay you twenty groschen from under the boards.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_61b064e872ee_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2197,7 +2397,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think Menhard knows where he went?",
@@ -2208,7 +2408,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "They were always thick as thieves in the taverns. If my boy ran anywhere, Menhard would know the road he took.",
@@ -2219,18 +2419,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll talk to Menhard for you.",
+          "ui_prompt": "I'll talk to Menhard for you.",
           "string_name": "moonshine_names_q_61b064e872ee_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_61b064e872ee_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Oh, praise the saints. You'll usually find Menhard loitering by the smithy on the edge of town, just a short walk east of here.",
@@ -2241,7 +2441,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out from Menhard where Andreas went.",
@@ -2252,7 +2452,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wants me to find Menhard by the smithy and ask what happened to her son Andreas. She is too afraid of her husband to do it herself.",
@@ -2263,7 +2463,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Ay, lad! Did you speak to Menhard about my boy yet?",
@@ -2274,7 +2474,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2285,7 +2485,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "So be it. I'll manage on my own.",
@@ -2296,7 +2496,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel I would not be doing it after all.",

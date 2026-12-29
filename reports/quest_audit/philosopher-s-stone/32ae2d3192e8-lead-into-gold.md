@@ -1,41 +1,41 @@
-# Lead into Gold (`32ae2d3192e8`) — Score: **51.7 / 100** (`NEEDS_HUMAN_DECISION`)
+# Lead into Gold (`32ae2d3192e8`) — Score: **53.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Fools and their Money* (`philosopher-s-stone`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`15/25` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`15/26` scripted sequences covered)
 - **Follows**: `59d7bf630d5b` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully adapts the second act of 'Fools and their Money', casting a desperate bathhouse apothecary as the fraudulent alchemist. The dialogue is generally well-written and fits the period. However, there are significant epistemic breaches: Henry magically knows the apothecary's cover story on the lie path without ever speaking to him, and assumes the apothecary is broke on the persuade path even if the player skipped the exposition. Additionally, the quest promises a physical wine reward but fails to deliver it due to an empty reward class, and a follow-up offer line contradicts the giver's established location at the beggars' camp.
+**Summary:** The quest successfully adapts the middle beat of the 'Fools and their Money' storyline, capturing period-authentic alchemical fraud and the desperation of the disgraced monk. However, it suffers from a severe epistemic leak where Brother Basil's freeform bio opinions prematurely reveal the merchant's identity before the quest even starts, ruining the mystery. Additionally, the 'lie' branch allows Henry to magically guess the unvisited target's specific alibi, and there is an awkward conversational stitching loop when persuasion fails.
 
-**Player Experience:** Players will enjoy confronting the apothecary and uncovering his desperate attempts to fund his 'Great Work.' The multiple resolution paths (threaten, pay, persuade) offer good agency. However, players who choose to lie immediately will be confused when Henry cites an excuse he never heard, and players who complete the quest will be frustrated when the promised bottle of abbey wine never appears in their inventory.
+**Player Experience:** Players will enjoy confronting the fraudulent apothecary, who defends his actions with authentic period rhetoric about the 'Great Work' and 'reagents.' The branching paths offer standard agency with bribe, threaten, and persuasion options. However, players who engage in freeform chat with Basil before starting the quest will have the central mystery spoiled, and those who fail the persuasion check will notice a robotic repetition of the opening dialogue lines before being allowed to threaten or pay.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **12.2** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
 | Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
 | Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **51.7** | **100.0** |
+| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
+| **Overall Quality Score** | **53.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The core plot works well, but the missing physical reward and the contradiction regarding Basil's location ('confined to the house' vs. 'beggars' camp') drag down the narrative coherence. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Major breaches: Henry magically knows Joseph's 'melted it down for experiments' excuse on the lie path without meeting him, and assumes Joseph is broke on the persuade path even if the player skipped the exposition. |
-| **Voice & Journal Fluency** | **4 / 5** | NPC voices are strong and distinct, but Henry relies on generic fallback lines for his opener and accept prompts, and the walk-up greet_offer is empty. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent use of alchemical terminology and period texture, but marred by anachronistic time-based distances ('half an hour's walk') and compass bearings. |
-| **Fun, Stakes & Agency** | **4 / 5** | The confrontation with the apothecary is engaging, and the multiple ways to extract the truth (threaten, pay, persuade) provide satisfying player agency. |
+| **Narrative Sense & Causality** | **3 / 5** | The core plot is functional, but the internal logic is broken by the bio spoiler leaking the twist and the lie branch allowing Henry to guess the target's alibi without meeting him. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Severe issues: the bio spoiler leaks the resolution before the quest begins, and the 'giver_lied' branch relies on unearned knowledge of the target's specific excuse. |
+| **Voice & Journal Fluency** | **4 / 5** | Strong KCD2 voices overall, with appropriate gallows humor in death logs and period-accurate vocabulary. However, the exact repetition of opener and refusal lines upon persuasion failure creates an awkward robotic loop. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent integration of alchemical fraud and religious desperation. Minor slip with Basil giving cardinal walking directions from Sedletz to a bathhouse in the Certovka (Prague) area hub. |
+| **Fun, Stakes & Agency** | **3 / 5** | A standard coercion loop that works mechanically but drops the source story's more engaging counter-scam proposition. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`SYMPATHETIC`** | The quest perfectly adapts the middle section of the source story, logically splitting the confrontation with the alchemist into its own scene and maintaining the alchemist's desperate, pathetic characterization. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The depiction of a desperate amateur alchemist melting down (or claiming to melt down) church silver for the 'Great Work' aligns perfectly with the 1317 papal decree and 1408 Prague corrector records regarding alchemical fraud. |
+| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`PARTIAL_DRIFT`** | The original story had the alchemist present as a sympathetic figure whose bad conscience leads him to propose a clever counter-scam to trick the merchant and recover the chalice. This scene simplifies him into a hostile witness who is merely coerced into giving up a name, bypassing the source story's unique hook. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest effectively leverages the 14th-century reality of destitute alchemists using gilded lead and fake transmutation devices to defraud clerics, directly echoing Pope John XXII's decrees and Chaucerian satire. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Pope John XXII, Extravagantes 'Spondent quas non exhibent' (1317) & Chaucer, The Canon's Yeoman's Tale (c. 1390s)** (*Primary Period Work / Event*, 1317 & c. 1390s · Papal canon law & Anglo-Bohemian court era): Both canon law and late-14th-century satire describe destitute alchemists staging rigged transmutation demonstrations with pre-hidden gold/silver to gull clerics into parting with church or personal silver.
@@ -84,39 +84,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Brother Basil's ungated opinions prematurely reveal that Tobias the merchant bought the chalice, completely breaking the epistemic gating of the quest where Henry is supposed to discover this information from Joseph.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Brother Basil (`ksed_man_2`) | monk | clergy (~315g): headwear: Cleric's hood | **`UPDATE_BIO`** | Ungated opinion about Tobias explicitly spoils the quest's core revelation. |
+| **target** | Joseph Thatcher (`kcer_man_4`) | apothecary | burgher (~533g): clothes: Gallant coat; headwear: Embroidered hood | **`PASS`** | Bio, routine, and appearance align with his role as a destitute apothecary sweeping floors at a bathhouse. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] M05** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`reward_kind='wine' (a bottle of the abbey's own wine, better than anything an inn pours)` — slate: "a bottle of the abbey's own wine, better than anything an inn pours"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The quest promises and logs a physical reward ('a bottle of the abbey's own wine'), but reward_groschen is 0 and reward_class is empty, meaning Henry receives nothing in his inventory.)
-  - *Current text:* "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Assign a specific wine item GUID (e.g., `wine_fine`) to `reward_class`.
-  - **Option 5:** Change the promised reward in `offer` and `thanks` to a few groschen he collected from begging, and set `reward_groschen`.
+- **[MINOR] L05** (voice_fluency) at `npc_quest_lines.Skald Flow` (P3.14): When persuasion fails, the dialogue loops back to repeating Henry's exact opener and Joseph's exact refusal before presenting the threaten/pay options, creating an awkward robotic exchange.
+  - **Option 1:** Relink the failed persuasion node in Skald to jump directly to the root of the other coercion options (threaten/pay)
+  - **Option 2:** Add a specific fallback transition line so Joseph prompts the next options naturally without repeating the opener
 
-### B. Auto-Fixable by Model Pass (`8` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.lie` (P6.10): Henry magically knows Joseph's cover story ('He melted the chalice down for his experiments') even if the player never visited Joseph to hear it.
-  - *Proposed Rewrite:* "He doesn't have it anymore. He melted it down to a lump of silver."
-- **[MAJOR] L03** (epistemic) at `npc_quest_lines.persuade` (P1.11): Henry claims Joseph 'barely has enough coin to feed yourself', which Henry has no way of knowing if the player skipped the optional 'more' dialogue and just met Joseph.
-  - *Proposed Rewrite:* "You're an apothecary at a bathhouse, not a master smith. You don't have a furnace hot enough to melt down a heavy silver cup. Don't lie to me."
-- **[MAJOR] L04** (narrative_sense) at `npc_quest_text.offer` (P1.17): Basil says he is 'kept confined to the house forever', which contradicts his actual location (the beggars' camp) and the Predecessor Scene where he states he was 'cast out into the dirt'.
-  - *Proposed Rewrite:* "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm stuck in this beggars' camp forever. I only have an old pilgrim's badge to offer you."
-- **[MINOR] L05** (epistemic) at `npc_quest_lines.log_told` (P4.13): The journal states Joseph sold the chalice 'for reagents', even on the pay and threaten paths where Joseph explicitly says he sold it 'to buy more charcoal' or 'for a few groschen'.
-  - *Proposed Rewrite:* "I got the truth out of Joseph. He didn't melt the chalice down at all, but sold it whole to Tobias the merchant."
-- **[MINOR] M04** (bible_period) at `npc_quest_lines.agreed` (P1.06): Matched `half an hour's walk`: Time-based walking distance (`an hour's walk`); `bible.md` §3.2 & §8 require directions by landmark and road. — Uses anachronistic time-based distance ('half an hour's walk') instead of landmark directions. — Uses a compass bearing ('to the south-west') instead of landmark directions.
-  - *Current:* "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west."
-  - *Proposed Rewrite:* "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, leaving the giver silent before the choice menu opens.
-  - *Proposed Rewrite:* "You there! Please, a moment of your time. I need someone to go into the town."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener ('Is there anything I can help you with?') instead of reacting to the giver's visible distress or cradled hand.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You're cradling that hand like it's broken. What happened?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (P1.05): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses the generic fallback accept ('I'll help you.') instead of a contextual statement of intent.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go to the bathhouse and ask him."
+- **[BLOCKER] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[ksed_man_2->Tobias].text` (npc_opinion): Brother Basil's ungated opinion about Tobias explicitly states that the merchant bought the chalice from the apothecary, completely spoiling the mystery Henry is supposed to uncover during the quest.
+  - *Proposed Bio Update:* "I know nothing of the merchants in Kuttenberg. I am forbidden from entering the town."
+- **[MAJOR] L02** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.lie` (P6.11): Henry magically guesses Joseph's specific excuse (that he melted the chalice down for his alchemical gold) without ever visiting him. Henry should invent a generic lie instead of mind-reading the unvisited target's alibi.
+  - *Proposed Rewrite:* "Joseph told me the truth. He already sold it to a passing merchant who left for Prague."
+- **[MAJOR] L03** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.lie_reply` (P6.12): Updating Basil's reaction to match the fixed generic lie, so it no longer references the magically guessed melting excuse.
+  - *Proposed Rewrite:* "Sold it? Dear God, then it's truly gone. I traded my eternal soul for nothing. Here is your wine, lad. Leave me to my prayers."
+- **[MAJOR] L04** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_lied` (P6.13): Journal needs to reflect the fixed generic lie rather than the unearned excuse.
+  - *Proposed Rewrite:* "I lied to Brother Basil and told him Joseph had already sold the chalice to a passing merchant. He took it for the truth and paid me with the promised abbey wine."
+- **[MINOR] L06** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_lines.agreed` (P1.07): Basil tells Henry to 'follow the road west' from Sedletz to reach the Certovka bathhouse. Certovka is a Prague location in KCD2, making a cardinal direction walking instruction from Kuttenberg district nonsensical.
+  - *Proposed Rewrite:* "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -138,15 +134,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Contains the persuade epistemic breach, anachronistic directions, and the location contradiction in the follow-up offer. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Contains the persuade epistemic breach. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Contains the persuade epistemic breach. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Works well, though the journal bleeds slightly by mentioning 'reagents' instead of 'a few groschen'. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Works well, though the journal bleeds slightly by mentioning 'reagents' instead of 'charcoal'. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **BROKEN** | Henry magically knows Joseph's specific cover story without ever visiting him. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **MINOR_ISSUES** | Contains the persuade epistemic breach. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Clean and logical resolution. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean and logical resolution. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth exposition and resolution. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Functions correctly without the optional context. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Conversational loop: Henry and Joseph repeat their exact opener and refusal lines immediately after the failed persuasion. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Intimidation branch works cleanly. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Bribe logic is sound. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **BROKEN** | Henry guesses the unvisited target's specific excuse (melting the chalice for gold) out of thin air. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Appropriate withholding of information. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Dry, period-appropriate reaction to the target's death. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug off. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -159,37 +155,39 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Brother Basil:** *"Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine."*
-3. **Pick Choice:** `"How did an apothecary get a church chalice?"` → **Henry:** *"How did an apothecary get a church chalice?"*
-4. **Brother Basil:** *"I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Brother Basil:** *"God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west."*
-7. **HUD Objective:** `Find out where Joseph put the chalice.`
-8. **Journal Entry:** *"Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse."*
-9. **Pick Choice:** `"Brother Basil sent me. He wants to know exactly what you did with that silver chalice."` → **Henry:** *"Brother Basil sent me. He wants to know exactly what you did with that silver chalice."*
-10. **Joseph Thatcher:** *"Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be."*
-11. **Pick Choice:** `"You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me."` → **Henry:** *"You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me."*
-12. **Joseph Thatcher:** *"Alright, keep your voice down! I didn't melt it. I sold it whole to Tobias the merchant at the baker's house so I could buy reagents."*
-13. **Journal Entry:** *"I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents."*
-14. **Opening Greeting (Brother Basil):** *"Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?"*
-15. **Pick Choice:** `"Joseph didn't melt it down. He sold it to a merchant named Tobias."` → **Henry:** *"Joseph didn't melt it down. He sold it to a merchant named Tobias."*
-16. **Brother Basil:** *"Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised."*
-17. **Brother Basil:** *"The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Brother Basil:** *"God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west."*
-20. **Journal Entry:** *"I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next."*
+1. **Opening Greeting (Brother Basil):** *"Please, good Christian... could you spare a moment for a ruined man?"*
+2. **Pick Choice:** `"You look like you're in a bad way. What's wrong?"` → **Henry:** *"You look like you're in a bad way. What's wrong?"*
+3. **Brother Basil:** *"Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine."*
+4. **Pick Choice:** `"How did an apothecary get a church chalice?"` → **Henry:** *"How did an apothecary get a church chalice?"*
+5. **Brother Basil:** *"I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it."*
+6. **Pick Choice:** `"I'll go to the bathhouse and ask him."` → **Henry:** *"I'll go to the bathhouse and ask him."*
+7. **Brother Basil:** *"God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west."*
+8. **HUD Objective:** `Find out where Joseph put the chalice.`
+9. **Journal Entry:** *"Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse."*
+10. **Pick Choice:** `"Brother Basil sent me. He wants to know exactly what you did with that silver chalice."` → **Henry:** *"Brother Basil sent me. He wants to know exactly what you did with that silver chalice."*
+11. **Joseph Thatcher:** *"Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be."*
+12. **Pick Choice:** `"You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me."` → **Henry:** *"You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me."*
+13. **Joseph Thatcher:** *"Alright, keep your voice down! I didn't melt it. I sold it whole to Tobias the merchant at the baker's house so I could buy reagents."*
+14. **Journal Entry:** *"I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents."*
+15. **Opening Greeting (Brother Basil):** *"Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?"*
+16. **Pick Choice:** `"Joseph didn't melt it down. He sold it to a merchant named Tobias."` → **Henry:** *"Joseph didn't melt it down. He sold it to a merchant named Tobias."*
+17. **Brother Basil:** *"Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised."*
+18. **Brother Basil:** *"The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Brother Basil:** *"God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west."*
+21. **Journal Entry:** *"I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"You can tell me the truth, or I can start breaki…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You can tell me the truth, or I can start breaki…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"Brother Basil sent me. He wants to know exactly …"` → `"I've got a purse of silver here. Tell me where t…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"Joseph told the truth. He melted the chalice dow…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"I know what happened to it, but I'm not going to…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Joseph is dead. You'll never know what happened …"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"How did an apothecary get a church chalice?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're in a bad way. What's wrong?"` → `"I'll go to the bathhouse and ask him."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"Brother Basil sent me. He wants to know exactly …"` → `"You can tell me the truth, or I can start breaki…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You can tell me the truth, or I can start breaki…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"Brother Basil sent me. He wants to know exactly …"` → `"I've got a purse of silver here. Tell me where t…"` → `"Joseph didn't melt it down. He sold it to a merc…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"Joseph told me the truth. He melted the chalice …"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"Brother Basil sent me. He wants to know exactly …"` → `"You barely have enough coin to feed yourself, le…"` → `"I know what happened to it, but I'm not going to…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're in a bad way. What's wrong?"` → `"I'll go to the bathhouse and ask him."` → `"Joseph is dead. You'll never know what happened …"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're in a bad way. What's wrong?"` → `"How did an apothecary get a church chalice?"` → `"I'll go to the bathhouse and ask him."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

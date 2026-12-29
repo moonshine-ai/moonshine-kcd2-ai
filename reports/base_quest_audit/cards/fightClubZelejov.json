@@ -1,0 +1,112 @@
+{
+  "quest_id": "fightClubZelejov",
+  "title": "Wine, Women and Blood",
+  "quest_type": "Activity",
+  "level": "trosecko",
+  "strict_score": 45.0,
+  "normalized_score": 83.3,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 17.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Strong domestic and moral subplots wrapped cleanly around a mechanical combat activity.",
+    "epistemic_hygiene": "Excellent use of systemic fallback lines for stolen bet money. Henry's knowledge of Anna's bruises feels abrupt if not strictly gated.",
+    "voice_fluency": "Superb KCD tone. Fiala's 'pitchfork and the arse of one uppity customer' and Johan's German code-switching are gold-standard.",
+    "period_bible_fit": "Grounded stakes, believable village gossip, earthy dialogue, and believable motivations for why each man fights.",
+    "fun_and_engagement": "Turns generic brawling into a memorable interaction where Henry can enact vigilante justice for a local girl or bond with an old barber."
+  },
+  "executive_summary": "An excellent fight club activity quest with strong character subplots. The core narrative successfully integrates domestic drama (Fiala and Dorothy) and morality (Bretislav and Anna) into a repeatable arena structure. The dialogue is full of natural personality, authentic code-switching for the German wandering musician Johan, and systemic awareness (such as bespoke reactions if the player pickpockets the bet money before the fight). The only significant issues are a naming inconsistency (Bretislav vs. Bohunek) and a potential epistemic leak regarding Anna's bruises.",
+  "player_experience": "Players will enjoy a lively, fully realized fight club. The opponents feel like real locals rather than generic combat dummies, thanks to Henry's ability to learn their motivations and even intervene in Bretislav's abusive behavior. The narrative wrapper elevates a simple gameplay loop into an immersive 1403 medieval village experience.",
+  "stats": {
+    "quest_id": "fightClubZelejov",
+    "quest_type": "Activity",
+    "level": "trosecko",
+    "title": "Wine, Women and Blood",
+    "fader_dialog_count": 13,
+    "bark_dialog_count": 13,
+    "total_decisions": 78,
+    "total_sequences": 171,
+    "spoken_turn_count": 326,
+    "silent_camera_turn_count": 7,
+    "parenthetical_count": 231,
+    "unique_speaker_count": 10,
+    "objective_count": 16,
+    "journal_log_count": 32,
+    "avg_journal_words": 14.3,
+    "max_journal_words": 27,
+    "avg_prompt_chars": 23.9,
+    "max_prompt_chars": 50
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "narrative_sense",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubZelejov",
+      "field": "npc_quest_lines.npc_quest_lines",
+      "line_ref": "dialog.host_hospodsky_pak_tu_mam_9rjv",
+      "current_text": "",
+      "problem": "The Innkeeper refers to the fighter as 'Bohunek', but the NPC's actual UI name and English soul translation is 'Bretislav'.",
+      "proposed_fix": "Then we have Bretislav here. He works with horses, so he has more than enough strength to spare.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "narrative_sense",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubZelejov",
+      "field": "npc_quest_lines.npc_quest_text",
+      "line_ref": "npc_quest_text.log_giver_dead",
+      "current_text": "",
+      "problem": "The giver-dead log refers to the fighter as 'Bohunek', mismatching the soul name 'Bretislav'.",
+      "proposed_fix": "Bretislav won't be hurting Anna any longer. Or anyone else for that matter.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L04",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubZelejov",
+      "field": "npc_quest_lines.npc_quest_lines",
+      "line_ref": "dialog.bord_henry_shanim_bradyre_vjrV",
+      "current_text": "",
+      "problem": "Henry calls him 'your husband. Fiala' which is structurally awkward; combining the sentence flows much better as a single natural thought.",
+      "proposed_fix": "I'm looking for your husband, Fiala.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L03",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "epistemic",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "fightClubZelejov",
+      "field": "npc_quest_lines.npc_quest_lines",
+      "line_ref": "dialog.bret_henry_no_ja_nevim_an_c79t",
+      "current_text": "",
+      "problem": "Henry confronts Bretislav about giving Anna bruises ('Anna told me a different story'). If this branch is unconditionally available without Henry first meeting and speaking to Anna to learn this fact, it is an epistemic breach.",
+      "proposed_fix": "",
+      "human_options": [
+        "Ensure this dialogue option is strictly gated by a quest variable or SequenceUsed flag from a prior conversation with Anna.",
+        "If Anna does not exist as an interactive NPC, rewrite Henry's line to state he noticed bruises on a bathhouse maid rather than claiming she 'told' him."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": "Capped at 45 (Hard mechanical blocker or broken core premise)"
+}

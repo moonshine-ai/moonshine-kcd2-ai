@@ -13,151 +13,110 @@
   "report_md": "i-feel-quite-hungry/b4366797d0b5-to-cap-it-all.md",
   "scorecard": {
     "quest_id": "b4366797d0b5",
-    "overall_score": 70.8,
-    "raw_score": 72.0,
-    "mechanical_subscore": 15.0,
-    "sense_epistemic_subscore": 27.4,
-    "voice_period_subscore": 18.4,
-    "engagement_subscore": 11.2,
+    "overall_score": 89.6,
+    "raw_score": 91.1,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 30.0,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 4,
+      "narrative_sense": 5,
       "epistemic_hygiene": 5,
       "voice_fluency": 4,
-      "period_bible_fit": 3,
-      "fun_and_engagement": 3
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The plot causality and character motivations are sound, but the missing physical reward creates a narrative-mechanical disconnect at the end.",
-      "epistemic_hygiene": "Excellent. Information flows naturally without any unearned knowledge or cross-branch bleed. The minimal exposition path works seamlessly.",
-      "voice_fluency": "Matilda's voice is highly authentic to her stressed, working-class role. Henry is solid, though his abandon log is noticeably robotic and the generic opener misses an opportunity.",
-      "period_bible_fit": "The tone and text fit the period well, but the quest violates the technical constraint regarding daily routines by placing the giver in an inaccessible private zone.",
-      "fun_and_engagement": "It is a straightforward, functional fetch quest. While it lacks a twist or moral dilemma, the domestic stakes (ruining a feast) carry it adequately as the finale of a chain."
+      "narrative_sense": "Clear causal link, excellent stakes (a ruined high table feast), and a perfectly scaled mundane problem.",
+      "epistemic_hygiene": "Information is cleanly gated. Henry's minimal exposition path requires no skipped beats, and all logs reflect exactly what was discussed.",
+      "voice_fluency": "Matilda's voice is distinct, angry, and period-appropriate. However, the abandon lines and log revert to flat, generic phrasing rather than Henry's wry shrug or the cook's fiery temper.",
+      "period_bible_fit": "Highly grounded in period domesticity, but her hand-in dialogue falsely promises the pie 'never spoils', contradicting KCD's food spoilage system.",
+      "fun_and_engagement": "A simple fetch quest elevated by the vivid characterization of the quest giver and the satisfying accumulation of the feast over the quest chain."
     },
-    "executive_summary": "The final scene in the 'Fit for a Lord' chain successfully concludes Matilda's feast preparations with a simple foraging task. The dialogue captures her stressed, sharp-tongued personality well. However, the scene suffers from two significant mechanical flaws: Matilda spends her day in a private trespass zone, making her inaccessible to the player without committing a crime, and the promised pie reward is missing from the reward class, resulting in Henry receiving nothing upon completion.",
-    "player_experience": "Players will enjoy Matilda's consistent characterization as a frantic, perfectionist cook, and the task makes sense as the capstone to the hunting chain. However, players will be frustrated if they incur a trespassing bounty just trying to speak with her, and immersion will break when the heavily emphasized 'thick slices of pie' fail to appear in their inventory at hand-in.",
+    "executive_summary": "The quest 'To Cap It All' serves as a solid capstone to the multi-part feast-provisioning chain. Matilda's high-strung, demanding cook persona shines through nicely in the main dialogue branches, creating a lively interaction. The mechanical hook (bringing fresh wild mushrooms) is grounded and straightforward. However, the 'abandon' branch falls back on overly generic responses that lose Matilda's distinct voice, and her hand-in dialogue promises the pie 'never spoils', which contradicts the base game's food spoilage mechanics.",
+    "player_experience": "Players will enjoy the frantic, domestic stakes of helping a stressed cook finalize a lordly feast. The dialogue is snappy and flavorful. They might chuckle at her sheer hostility toward the market's 'graveyard dust' mushrooms. The custom pie reward feels earned and distinctive, though eagle-eyed players will notice if it eventually rots despite her claims.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Blocked by the giver's presence in a private zone during the day, and suffers from a missing reward item."
+        "status": "PASS",
+        "note": "Clean interaction with great flavor."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Blocked by the giver's presence in a private zone during the day, and suffers from a missing reward item."
+        "status": "PASS",
+        "note": "Works perfectly without the optional question."
       },
       {
         "path_id": "abandon",
-        "status": "BROKEN",
-        "note": "Blocked by the giver's presence in a private zone. Contains a robotic abandon log and a bland giver reaction."
+        "status": "MINOR_ISSUES",
+        "note": "Reply and log are far too generic and lose the character voices."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L06",
+        "issue_id": "L01",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "reward_world",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b4366797d0b5",
-        "field": "npc_quest_text.log_abandoned",
-        "line_ref": "P3.12",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P1.13",
         "current_text": "",
-        "problem": "The abandoned log is stiff and robotic ('I told Matilda Cross I would not be doing it after all.'), lacking Henry's typical wry shrug.",
-        "proposed_fix": "I agreed to forage for Matilda's mushrooms, but I changed my mind. She'll just have to make do with the dried ones from the market.",
-        "human_options": []
+        "problem": "Matilda promises the custom pie reward 'never spoils', which contradicts KCD2's food mechanics where all perishables eventually decay.",
+        "proposed_fix": "Aye, these caps will save the high table! Saint Lawrence be praised. Here are three thick slices of my hearty pie, lad; each one keeps a man full for two whole days.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "L05",
+        "issue_id": "L02",
         "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b4366797d0b5",
         "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "P3.11",
+        "line_ref": "P3.12",
         "current_text": "",
-        "problem": "Matilda's reaction to Henry abandoning the quest ('So be it. I'll manage on my own.') is too calm for a frantic cook whose boar is turning.",
-        "proposed_fix": "Saint Lawrence give me strength! Fine, go! I'll just serve the master graveyard dust and tell him it's your fault!",
-        "human_options": []
+        "problem": "Matilda's reaction to Henry abandoning the quest ('So be it. I'll manage on my own.') is completely flat and ignores her established fiery, high-strung persona.",
+        "proposed_fix": "By Saint Lawrence, then I'll have to use those dusty husks after all! Go on, get out of my kitchen!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L03",
+        "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b4366797d0b5",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M02",
+        "field": "npc_quest_text.log_abandoned",
+        "line_ref": "P3.13",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greeting is empty, leaving an awkward silence before the dialogue menu opens.",
-        "proposed_fix": "Christ almighty, where is that girl with the salt? And who are you?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "b4366797d0b5",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M03",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback opener instead of reacting to the cook's busy and stressed demeanor.",
-        "proposed_fix": "You look like you're in a hurry. Need a hand?",
-        "human_options": []
+        "problem": "The abandoned journal log lacks Henry's characteristic wry, first-person shrug.",
+        "proposed_fix": "I changed my mind about foraging for those mushrooms. Matilda will just have to make do with the dried ones.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "human_decision_issues": [
-      {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "b4366797d0b5",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "Aye, these will do nicely. Saint Lawrence be praised, the high table is saved. Here's your pie, lad, it'll keep you fed longer than any bread.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'several slices of her pie, cut thick, which keep a man fed longer than bread'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Matilda promises and hands over pie at the hand-in ('Here's your pie'), but `reward_class` is empty, so Henry receives nothing in his inventory.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign a food item GUID (e.g., a meat pie or pastry) to `reward_class`.",
-          "Change the reward to groschen and update the dialogue and journal to reflect a coin payment."
-        ]
-      },
-      {
-        "issue_id": "M01",
-        "source": "quest_lint",
-        "severity": "minor",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "b4366797d0b5",
-        "field": "npc_quest_lines.routine_day",
-        "line_ref": "",
-        "current_text": "",
-        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kmis_woman_21 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Matilda spends her day in a private/trespass zone (kmis_areaRathausHub_2), meaning Henry cannot approach her to start or hand in the quest without committing a crime.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
-          "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
-          "Move Matilda's daytime loitering/eating routine to a public area of the keep, like the outer bailey or a public kitchen.",
-          "Change the zone permissions for the kitchen area during the day so Henry is allowed to enter."
-        ]
-      }
-    ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Splitting the source story's massive shopping list into a sequential chain of smaller quests is a smart, sympathetic adaptation that prevents journal bloat and fits the game's micro-quest structure.",
+    "source_sympathy_note": "Captures the demanding, freshness-obsessed cook from the source story perfectly, breaking her large demand into a sequential chain where this scene handles the final wild mushroom requirement.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The culinary details—roasting boar, wild boletus for gravy, and the rejection of stale market goods—perfectly align with period feast preparations and the high standards of a noble's table."
+    "historical_grounding_note": "Accurate depiction of lordly feast preparations, high table distinctions, and the preference for fresh foraging over preserved market goods in medieval cooking.",
+    "bio_consistency_verdict": "CONSISTENT",
+    "bio_consistency_summary": "Matilda's KCD2 body, daily routines, and freeform bio completely align with her role as the keep's fiery head cook.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Matilda Cross",
+        "soul_name": "kmis_woman_21",
+        "status": "PASS",
+        "note": "Bio and dialogue match her quest role perfectly. While her ungated knowledge lists the feast ingredients beforehand, this accurately reflects her established shopping list and doesn't spoil any hidden narrative twists."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "i-feel-quite-hungry",
@@ -207,17 +166,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Don't just stand there staring at the pots, speak up!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b4366797d0b5_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing something for the pot.",
+          "ui_prompt": "You look like you're missing something for the pot.",
           "string_name": "moonshine_names_q_b4366797d0b5_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b4366797d0b5_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie.",
@@ -228,7 +198,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What's so bad about the dried mushrooms from the market?",
@@ -239,7 +209,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "They taste like graveyard dust and snap my custom blade! I wouldn't serve that rubbish to the dogs, let alone the master's high table.",
@@ -250,7 +220,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -261,7 +231,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks.",
@@ -272,7 +242,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Bring Matilda 3 boletus.",
@@ -283,7 +253,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Matilda has the boar on the spit and needs 3 wild boletus for her gravies. I should look in the deep woods, since she refuses the dried husks from the market.",
@@ -294,7 +264,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Gather 3x boletus",
@@ -305,7 +275,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "npc_greet",
           "speaker": "Matilda Cross",
           "text": "Christ almighty, where are those boletus? The boar is turning and I can't wait all day!",
@@ -316,7 +286,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -327,10 +297,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
-          "text": "Aye, these will do nicely. Saint Lawrence be praised, the high table is saved. Here's your pie, lad, it'll keep you fed longer than any bread.",
+          "text": "Aye, these caps will save the high table! Saint Lawrence be praised. Here are three thick slices of my hearty pie, lad; each one keeps a man full for two whole days and never spoils.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b4366797d0b5_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -338,10 +308,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought the mushrooms to Matilda. She gave me a few thick slices of her pie, which she claims will keep a man fed longer than bread.",
+          "text": "I brought Matilda the mushrooms for her feast, and she rewarded me with three thick slices of her hearty pie.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b4366797d0b5_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -386,17 +356,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Don't just stand there staring at the pots, speak up!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b4366797d0b5_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing something for the pot.",
+          "ui_prompt": "You look like you're missing something for the pot.",
           "string_name": "moonshine_names_q_b4366797d0b5_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b4366797d0b5_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie.",
@@ -407,7 +388,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -418,7 +399,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks.",
@@ -429,7 +410,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Bring Matilda 3 boletus.",
@@ -440,7 +421,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Matilda has the boar on the spit and needs 3 wild boletus for her gravies. I should look in the deep woods, since she refuses the dried husks from the market.",
@@ -451,7 +432,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Gather 3x boletus",
@@ -462,7 +443,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "npc_greet",
           "speaker": "Matilda Cross",
           "text": "Christ almighty, where are those boletus? The boar is turning and I can't wait all day!",
@@ -473,7 +454,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -484,10 +465,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
-          "text": "Aye, these will do nicely. Saint Lawrence be praised, the high table is saved. Here's your pie, lad, it'll keep you fed longer than any bread.",
+          "text": "Aye, these caps will save the high table! Saint Lawrence be praised. Here are three thick slices of my hearty pie, lad; each one keeps a man full for two whole days and never spoils.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b4366797d0b5_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -495,10 +476,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought the mushrooms to Matilda. She gave me a few thick slices of her pie, which she claims will keep a man fed longer than bread.",
+          "text": "I brought Matilda the mushrooms for her feast, and she rewarded me with three thick slices of her hearty pie.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b4366797d0b5_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -539,17 +520,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Matilda Cross",
+          "text": "Don't just stand there staring at the pots, speak up!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b4366797d0b5_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b4366797d0b5_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing something for the pot.",
+          "ui_prompt": "You look like you're missing something for the pot.",
           "string_name": "moonshine_names_q_b4366797d0b5_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b4366797d0b5_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie.",
@@ -560,7 +552,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What's so bad about the dried mushrooms from the market?",
@@ -571,7 +563,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "They taste like graveyard dust and snap my custom blade! I wouldn't serve that rubbish to the dogs, let alone the master's high table.",
@@ -582,7 +574,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -593,7 +585,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks.",
@@ -604,7 +596,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Bring Matilda 3 boletus.",
@@ -615,7 +607,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Matilda has the boar on the spit and needs 3 wild boletus for her gravies. I should look in the deep woods, since she refuses the dried husks from the market.",
@@ -626,7 +618,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "npc_greet",
           "speaker": "Matilda Cross",
           "text": "Christ almighty, where are those boletus? The boar is turning and I can't wait all day!",
@@ -637,7 +629,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -648,7 +640,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Matilda Cross",
           "text": "So be it. I'll manage on my own.",
@@ -659,7 +651,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Matilda Cross I would not be doing it after all.",

@@ -13,51 +13,51 @@
   "report_md": "embarassing-relation/981171a6f443-hush-money.md",
   "scorecard": {
     "quest_id": "981171a6f443",
-    "overall_score": 94.1,
-    "raw_score": 94.1,
-    "mechanical_subscore": 23.5,
-    "sense_epistemic_subscore": 30.0,
+    "overall_score": 83.5,
+    "raw_score": 90.8,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 25.2,
     "voice_period_subscore": 25.0,
     "engagement_subscore": 15.6,
     "cap_applied": "",
-    "status_badge": "SHIP_READY",
-    "priority_queue": "P4_SHIP_READY",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 5,
-      "epistemic_hygiene": 5,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 4,
       "voice_fluency": 5,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The causality from the predecessor scene is perfectly maintained. Markvart's actions and Thomas's reactions make complete sense based on the lie Henry told previously.",
-      "epistemic_hygiene": "Henry's journal correctly references his previous lie ('I told Markvart the beggar meant to bleed him dry'). No unearned knowledge is present, and conversational stitching is smooth.",
-      "voice_fluency": "Markvart's frantic, status-obsessed tone and Thomas's grounded, slightly cynical voice ('Well, silver is silver') are excellent. Henry's dialogue is suitably practical.",
-      "period_bible_fit": "The off-screen hospitality reward is handled exactly as prescribed in the bible (§9.2), and the social dynamics of class shame are spot-on for 1403 Bohemia.",
-      "fun_and_engagement": "While mechanically a simple delivery quest, the narrative context of it being the punchline to Henry's own lie makes it highly engaging and rewarding to play."
+      "narrative_sense": "Plot causality is airtight. Minor slips occur on the 'kept' and 'opened' branches where characters reference the wax seal or stealing silver *out* of the letter regardless of whether Henry broke the seal or just kept the sealed letter whole.",
+      "epistemic_hygiene": "In-quest dialogue flows perfectly with zero leaps in logic. The deduction in score comes from the ungated freeform bio leaks that allow players to learn the twist before the prequel starts.",
+      "voice_fluency": "Excellent class voices. Henry's journals are perfectly sized, past-tense, and practical. The burgher's paranoia and the beggar's dry, cynical masking ('Well, silver is silver') are exceptionally well-written.",
+      "period_bible_fit": "Flawless adherence to offscreen limits (the hospitality reward is a textbook example of allowed offscreen warmth). The social dynamics between burgher and beggar are highly authentic to 1403 Bohemia.",
+      "fun_and_engagement": "Provides a satisfying, slightly tragic conclusion to a messy lie. The option to break the seal, keep the money, and face the guards adds great mechanical agency."
     },
-    "executive_summary": "This quest acts as a strong, highly logical consequence to a predecessor scene where Henry lied to the giver. The burgher's paranoia and the beggar's wry acceptance of an unexpected windfall are beautifully written and perfectly aligned with the historical anxiety of the period. The scene's contextual memory—specifically Henry's journal acknowledging his previous lie—is exceptionally well executed.",
-    "player_experience": "Players will greatly enjoy seeing the direct consequence of their previous deception. Markvart's frantic attempt to buy off a non-existent blackmail threat feels authentic, and the beggar's bemused reaction to getting free silver ('Well, silver is silver') is a satisfying, humorous payoff. The off-screen hospitality reward fits the low-stakes, domestic tone perfectly.",
+    "executive_summary": "A strong, emotionally grounded follow-up quest resolving the consequence of Henry's lie in the prequel. Voice, tone, and the epistemic logic of the burgher's status anxiety are excellent. The main issues are environmental and bio-related: the giver's daily routine physically places him in the slum he supposedly avoids, and the target beggar has ungated pre-quest chat topics that leak the secret blood tie before the prequel even begins.",
+    "player_experience": "Players will enjoy the direct consequence of their previous lie coming to fruition. Handing over the cruel warning letter to the cousin who actually just wanted friendship hits exactly the right tone of KCD2's lesser-evil or messy resolutions. The offscreen hospitality reward fits the 1403 setting well.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Excellent continuity and voice."
+        "note": "Smooth delivery with all context."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Skips the exposition cleanly; Henry's journal still accurately reflects his prior knowledge."
+        "note": "Skips perfectly without losing necessary context."
       },
       {
         "path_id": "deliver_opened",
-        "status": "PASS",
-        "note": "The letter text is well-written and adds great flavor to Markvart's character."
+        "status": "MINOR_ISSUES",
+        "note": "Thomas reacts to the letter by saying 'now he sends wax?' which ignores that Henry already broke the seal."
       },
       {
         "path_id": "giver_kept",
-        "status": "PASS",
-        "note": "Markvart's angry reaction to Henry failing the errand works well."
+        "status": "MINOR_ISSUES",
+        "note": "Markvart accuses Henry of stealing silver 'out of my sealed letter', which sounds odd if Henry never broke the seal and just kept the whole thing."
       },
       {
         "path_id": "abandon",
@@ -67,39 +67,102 @@
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "981171a6f443",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_cast[Markvart Schmidt:kkut_extras_man_104]",
+        "line_ref": "npc_cast[Markvart Schmidt:kkut_extras_man_104]",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up `greet_offer` hook. Markvart should hail Henry nervously, reacting to the news he just received in the predecessor scene.",
-        "proposed_fix": "You! Come here, quickly. I've thought of a way to deal with my cousin.",
-        "human_options": []
+        "problem": "Markvart Schmidt is a wealthy tradesman terrified of the slum, but his daily routine is `loitering@leflirska parcel02` (the slum). This physically places him in the exact environment he claims to avoid.",
+        "proposed_fix": "Recast `Markvart Schmidt` to a townsman with a routine in the wealthy merchant district or guildhall, such as `budovaniLazni_drunkard1` (Thomas Tanner) or another suitable candidate.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "981171a6f443",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback `opener`. Henry should ask what Markvart wants now, continuing the thread from the previous scene.",
-        "proposed_fix": "You wanted to see me about Thomas?",
-        "human_options": []
+        "field": "npc_knowledge[kkut_begginMonk_1:markvarts_secret].after_quest",
+        "line_ref": "npc_knowledge[kkut_begginMonk_1:markvarts_secret]",
+        "current_text": "",
+        "problem": "This knowledge topic reveals Markvart's secret fear of his own flesh, but it is UNGATED. If the player asks Thomas about this before the prequel quest `f6b3fd8270d8`, the twist is spoiled.",
+        "proposed_fix": "'f6b3fd8270d8' (any)",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "981171a6f443",
+        "field": "npc_opinion[kkut_begginMonk_1->kkut_extras_man_104].text",
+        "line_ref": "npc_opinion[kkut_begginMonk_1->kkut_extras_man_104]",
+        "current_text": "",
+        "problem": "The opinion is UNGATED and hints too strongly at the secret connection ('terrified I'll speak to him') before the prequel quest begins.",
+        "proposed_fix": "He wears fine cloth and buys rounds for the guild masters. He crosses the street when he sees me, like most of the wealthy do.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "981171a6f443",
+        "field": "npc_quest_lines.kept_reply",
+        "line_ref": "P4.12",
+        "current_text": "",
+        "problem": "If Henry kept the letter without opening it, he didn't technically steal silver *out* of a sealed letter; he kept the whole sealed letter. Rephrasing fixes the logic for both the sealed and unsealed kept paths.",
+        "proposed_fix": "You pocketed my silver to my face?! Thief! Guards! Bailiff's men, seize this cutpurse, he stole my sealed letter and the silver inside!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "981171a6f443",
+        "field": "npc_quest_lines.hand_reply",
+        "line_ref": "P3.13",
+        "current_text": "",
+        "problem": "Thomas says 'and now he sends wax?' which implies the letter is still sealed. If Henry broke the seal on the `deliver_opened` path, this line feels slightly off. Changing it to 'a letter' covers both paths seamlessly.",
+        "proposed_fix": "Markvart? He crosses the street to avoid my shadow, and now he sends a letter? Let me see... Hah! A warning and a few groschen. Well, silver is silver.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Beautifully adapts the source story by making this scene the direct consequence of a 'lied' branch from the predecessor, allowing Thomas to benefit from Markvart's historically-grounded paranoia without actually betraying his own gentle motives.",
+    "source_sympathy_note": "Perfectly adapts the source story's premise for the branch where Henry lied in the prequel. The burgher's paranoid reaction and the beggar's wry, masked acceptance are highly faithful to the emotional core of the original prompt.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Accurately reflects the intense social anxiety and fear of public shame (as cited in Pseudo-Bernard and the Jihlava Oberhof rulings) a rising burgher would feel regarding a vagrant relative. 'Cheaper than a scandal' is a perfectly period-appropriate motivation."
+    "historical_grounding_note": "Captures the intense status anxiety of 15th-century burghers and their acute fear of public disgrace, aligning seamlessly with the cited Pseudo-Bernard household advice and Jihlava rulings.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Quest dialogue aligns with the characters' personas, but Markvart Schmidt's daily routine contradicts his bio (a wealthy tradesman terrified of the slum should not be scheduled to loiter there). Additionally, Gaunt Thomas has ungated knowledge and opinions that leak the secret connection to the player before the prequel quest begins.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Markvart Schmidt",
+        "soul_name": "kkut_extras_man_104",
+        "status": "RECAST_NPC",
+        "note": "Routine loitering in 'leflirska parcel02' (the slum) contradicts his intense fear of vagrants and his status as an established tradesman."
+      },
+      {
+        "role": "Gaunt Thomas",
+        "soul_name": "kkut_begginMonk_1",
+        "status": "UPDATE_BIO",
+        "note": "Ungated knowledge topic 'markvarts_secret' and opinion leak the secret blood tie prematurely."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "embarassing-relation",
@@ -151,17 +214,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Markvart Schmidt",
+          "text": "You there! I need another favour, and quietly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_981171a6f443_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_981171a6f443_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've seen a ghost. What's wrong?",
+          "ui_prompt": "You look like you've seen a ghost. What's wrong?",
           "string_name": "moonshine_names_q_981171a6f443_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table.",
@@ -172,7 +246,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send him silver if you think he's a threat?",
@@ -183,7 +257,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined.",
@@ -194,7 +268,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -205,7 +279,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you.",
@@ -216,7 +290,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Take the warning letter to Gaunt Thomas.",
@@ -227,7 +301,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning.",
@@ -238,7 +312,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Markvart sent you this letter.",
@@ -249,7 +323,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Gaunt Thomas",
           "text": "Markvart? He crosses the street to avoid my shadow, and now he sends wax? Let me see... Hah! A warning and a few groschen. Well, silver is silver.",
@@ -260,7 +334,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Gaunt Thomas. Markvart Schmidt will want to hear it.",
@@ -271,7 +345,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "npc_greet",
           "speaker": "Markvart Schmidt",
           "text": "Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away.",
@@ -282,7 +356,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas has your letter.",
@@ -293,7 +367,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank God. If he has any sense, he'll stay away. Stop by my door when you're hungry and I'll see you get that jug of ale.",
@@ -304,7 +378,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Markvart's letter to Gaunt Thomas. When I told the burgher it was done, he said I could take a bite from his table whenever I pass his door.",
@@ -356,17 +430,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Markvart Schmidt",
+          "text": "You there! I need another favour, and quietly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_981171a6f443_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_981171a6f443_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've seen a ghost. What's wrong?",
+          "ui_prompt": "You look like you've seen a ghost. What's wrong?",
           "string_name": "moonshine_names_q_981171a6f443_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table.",
@@ -377,7 +462,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -388,7 +473,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you.",
@@ -399,7 +484,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Take the warning letter to Gaunt Thomas.",
@@ -410,7 +495,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning.",
@@ -421,7 +506,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Markvart sent you this letter.",
@@ -432,7 +517,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Gaunt Thomas",
           "text": "Markvart? He crosses the street to avoid my shadow, and now he sends wax? Let me see... Hah! A warning and a few groschen. Well, silver is silver.",
@@ -443,7 +528,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Gaunt Thomas. Markvart Schmidt will want to hear it.",
@@ -454,7 +539,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "npc_greet",
           "speaker": "Markvart Schmidt",
           "text": "Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away.",
@@ -465,7 +550,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas has your letter.",
@@ -476,7 +561,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank God. If he has any sense, he'll stay away. Stop by my door when you're hungry and I'll see you get that jug of ale.",
@@ -487,7 +572,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Markvart's letter to Gaunt Thomas. When I told the burgher it was done, he said I could take a bite from his table whenever I pass his door.",
@@ -535,17 +620,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Markvart Schmidt",
+          "text": "You there! I need another favour, and quietly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_981171a6f443_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_981171a6f443_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've seen a ghost. What's wrong?",
+          "ui_prompt": "You look like you've seen a ghost. What's wrong?",
           "string_name": "moonshine_names_q_981171a6f443_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table.",
@@ -556,7 +652,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send him silver if you think he's a threat?",
@@ -567,7 +663,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined.",
@@ -578,7 +674,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -589,7 +685,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you.",
@@ -600,7 +696,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Take the warning letter to Gaunt Thomas.",
@@ -611,7 +707,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning.",
@@ -622,7 +718,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "world_action",
           "speaker": "World (Letter Read)",
           "text": "To Gaunt Thomas on the church steps. I know what you are doing. I am not the boy who shared a loft with you, and I will not let you ruin my standing before the aldermen. I have folded a few silver groschen in this parchment. Take them, and do not show your face anywhere near the lower street or my workshop. Do not speak my name to the other men on the church steps. If you stay away, we will have no trouble. Markvart Schmidt",
@@ -633,7 +729,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I broke the wax seal on Markvart's letter. It had a few groschen folded inside and a sharp warning for Thomas to stay far away from the merchant quarter.",
@@ -644,7 +740,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Markvart sent you this letter.",
@@ -655,7 +751,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Gaunt Thomas",
           "text": "Markvart? He crosses the street to avoid my shadow, and now he sends wax? Let me see... Hah! A warning and a few groschen. Well, silver is silver.",
@@ -666,7 +762,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Gaunt Thomas. Markvart Schmidt will want to hear it.",
@@ -677,7 +773,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "npc_greet",
           "speaker": "Markvart Schmidt",
           "text": "Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away.",
@@ -688,7 +784,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Thomas has your letter.",
@@ -699,7 +795,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank God. If he has any sense, he'll stay away. Stop by my door when you're hungry and I'll see you get that jug of ale.",
@@ -710,7 +806,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Markvart's letter to Gaunt Thomas. When I told the burgher it was done, he said I could take a bite from his table whenever I pass his door.",
@@ -762,17 +858,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Markvart Schmidt",
+          "text": "You there! I need another favour, and quietly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_981171a6f443_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_981171a6f443_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've seen a ghost. What's wrong?",
+          "ui_prompt": "You look like you've seen a ghost. What's wrong?",
           "string_name": "moonshine_names_q_981171a6f443_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table.",
@@ -783,7 +890,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send him silver if you think he's a threat?",
@@ -794,7 +901,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined.",
@@ -805,7 +912,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -816,7 +923,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you.",
@@ -827,7 +934,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Take the warning letter to Gaunt Thomas.",
@@ -838,7 +945,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning.",
@@ -849,7 +956,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "npc_greet",
           "speaker": "Markvart Schmidt",
           "text": "Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away.",
@@ -860,21 +967,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I didn't deliver your letter.",
-          "ui_prompt": "I didn't deliver your letter.",
+          "text": "I kept your letter and the silver inside it.",
+          "ui_prompt": "I kept your letter and the silver inside it.",
           "string_name": "moonshine_names_q_981171a6f443_gv_keep",
           "provenance": "npc_quest_lines.keep",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
-          "text": "You didn't give it to him? Sakra, what kind of errand boy are you? You think I have silver to throw away in the mud? Get out of my sight!",
+          "text": "You pocketed my silver to my face?! Thief! Guards! Bailiff's men, seize this cutpurse, he stole silver out of my sealed letter!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_981171a6f443_gv_kept_reply",
           "provenance": "npc_quest_lines.kept_reply",
@@ -882,10 +989,10 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I decided not to deliver Markvart's letter and told him so to his face. He shouted at me and sent me away without a reward.",
+          "text": "I kept the silver from Markvart's letter and told him to his face. He went purple with rage and shouted for the bailiff's guards to arrest me as a thief.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_981171a6f443_log_completed_kept",
           "provenance": "npc_quest_lines.log_completed_kept",
@@ -930,17 +1037,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Markvart Schmidt",
+          "text": "You there! I need another favour, and quietly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_981171a6f443_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_981171a6f443_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've seen a ghost. What's wrong?",
+          "ui_prompt": "You look like you've seen a ghost. What's wrong?",
           "string_name": "moonshine_names_q_981171a6f443_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_981171a6f443_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "After what you said, I can't sleep! Take this letter and the groschen inside to my cousin Thomas on the church steps. Tell him to stay away. I can't be seen there, so I'll give you a loaf or a jug from my table.",
@@ -951,7 +1069,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send him silver if you think he's a threat?",
@@ -962,7 +1080,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Because a few groschen now is cheaper than a scandal! If the guild masters hear I have vagrant blood, my trade is ruined.",
@@ -973,7 +1091,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -984,7 +1102,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "Thank the Lord. Just go back to him at the marketplace and hand it over. Don't let anyone see you.",
@@ -995,7 +1113,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Take the warning letter to Gaunt Thomas.",
@@ -1006,7 +1124,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have a sealed letter from Markvart Schmidt for his beggar cousin Gaunt Thomas. I told Markvart the beggar meant to bleed him dry, so he's sending him a warning.",
@@ -1017,7 +1135,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Markvart Schmidt",
           "text": "Please tell me you gave Thomas the letter. I can't rest easy until I know he's agreed to stay away.",
@@ -1028,7 +1146,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1039,7 +1157,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Markvart Schmidt",
           "text": "So be it. I'll manage on my own.",
@@ -1050,7 +1168,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Markvart Schmidt I would not be doing it after all.",

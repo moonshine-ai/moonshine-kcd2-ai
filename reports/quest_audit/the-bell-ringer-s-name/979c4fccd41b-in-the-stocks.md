@@ -1,40 +1,40 @@
-# In the Stocks (`979c4fccd41b`) — Score: **82.0 / 100** (`AUTO_MEND_READY`)
+# In the Stocks (`979c4fccd41b`) — Score: **91.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *In the Stocks* (`the-bell-ringer-s-name`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`20/53` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`20/54` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A structurally superb and highly engaging first part of a 'parish noir' chain. The quest smartly adapts historical visitation records into a compelling law-vs-conscience narrative. Character voices are excellent and the integration of multiple infiltration vectors (bribing/intimidating the house-girl, stealth) is flawlessly executed. A few minor polish issues and one notable epistemic leak in a journal entry require fixing, but the quest is essentially ready to ship.
+**Summary:** Quest 'In the Stocks' is a masterfully written, highly grounded adaptation of 1379 Prague archidiaconal visitation records. The multi-path retrieve structure leverages the 'unyielding' tag flawlessly to force the player into a stealth, bribery, or intimidation resolution rather than a simple speech check. The character voice—from the bitter, ruined bell-ringer to the smooth, hypocritical sacristan and the terrified, pragmatic house-girl—is authentic, tense, and perfectly captures the stakes of 1403 commoner life. Only a minor epistemic bleed on the turn-in line (if the player bypasses the intermediate step) and a metadata fragment in the helper's bio require fixing.
 
-**Player Experience:** Players will enjoy a classic KCD 'street-level investigation' feel. The dynamic between the wronged, desperate bellringer and the smooth, haughty sacristan provides clear motivation. The ability to use coin, threats, or stealth to access the sacristan's heavily guarded chest gives the player meaningful agency, and the smooth transition into the next quest provides excellent narrative momentum.
+**Player Experience:** Players are drawn in by a classic injustice hook—a ruined man punished for a crime he didn't commit. The fact that the target (Paul Schmidt) flatly refuses to be persuaded or threatened forces the player to switch tactics and engage with the environment. The house-girl Elsbeth provides an excellent alternative path: she can be bribed for the door latch (cheap), bribed for the key (expensive), or intimidated, and her dialogue reflects genuine fear and class dynamics. Finding the watch-shift clue in the chest adds a brilliant breadcrumb for the next quest in the chain. The offscreen hospitality reward fits the impoverished giver perfectly.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **24.7** | 30.0 |
-| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **20.0** | 20.0 |
-| **Overall Quality Score** | **82.0** | **100.0** |
+| **Overall Quality Score** | **91.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | Flawless setup and causality. The stakes are clear and grounded, the motivations make sense, and the chaining into the next quest is handled seamlessly. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | One major leak: the 'log_named' journal entry claims Benesh's proof is 'his own eyes' watching Paul through a shutter, which is never spoken in dialogue. Otherwise excellent. |
-| **Voice & Journal Fluency** | **5 / 5** | Voices are distinct and highly authentic. Benesh's desperate commoner phrasing and Paul Schmidt's haughty, sanctimonious tone are top-tier. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Except for two minor uses of modern time units ('minutes'/'minute'), the text perfectly adheres to the bible's restrictions and off-screen boundaries. |
-| **Fun, Stakes & Agency** | **5 / 5** | Provides a deeply satisfying low-stakes mystery with a solid antagonist and multiple distinct, supported gameplay vectors for retrieval. |
+| **Narrative Sense & Causality** | **5 / 5** | Brilliant causality and use of the 'unyielding' constraint to force environmental problem-solving. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Minor bleed if the player lockpicks the chest without returning to Benesh first, causing Henry to reference the chest prematurely in the turn-in line. |
+| **Voice & Journal Fluency** | **5 / 5** | Outstanding, sharp dialogue across all three characters. Elsbeth's fearful pragmatism and Paul's pious hypocrisy are top-tier. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless adherence to mundane stakes, social class norms, and KCD2 offscreen mechanics (hospitality reward, schedule overrides). |
+| **Fun, Stakes & Agency** | **5 / 5** | Strong stakes, multiple viable approaches (door bribe, key bribe, threat, pure stealth), and a highly satisfying hook for the next quest in the chain. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Adapts the historical 1379 Visitation record of a wrongfully accused bellringer and a corrupt sacristan perfectly into the game's mechanics, repurposing existing NPCs brilliantly. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The tone, church hierarchy, and socio-economic dynamics (hauling stone, pawning gear, church gate watches) are deeply authentic to 1403 Bohemia. |
+| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Adapts the visitation record of a bell-ringer wrongfully imprisoned for stolen ornaments while the sacristan stole his wages, expanding it beautifully into a multi-part parish noir. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects parish politics, the stocks as local punishment, and the material value of church silver and winter coats. |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.
@@ -89,35 +89,28 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The cast's routines, engine bodies, and personas align perfectly with their roles. The visual storytelling of Paul Schmidt wearing a 'noble' tier coat on a sacristan's wage perfectly matches Benesh's dialogue. However, Elsbeth's long_bio contains a cut-off fragment/metadata leak regarding her mechanic constraints.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Benesh (`kkut_additive_man_52`) | varlet *(routine: miner)* | labourer (~185g): headwear: Coif | **`PASS`** | Routine and persona match his ruined state perfectly. |
+| **target** | Paul Schmidt (`kkut_man_51`) | gravedigger | noble (~1393g): clothes: Courtier's coat; headwear: Brocade hood | **`PASS`** | Excellent use of the target dress_target to visually demonstrate his embezzlement. |
+| **helper** | Elsbeth (`kkut_woman_45`) | housekeeper | villager_or_trade (~143g): clothes: Frilled dress; headwear: Women's straw hat | **`UPDATE_BIO`** | long_bio contains a fragment. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`8` issues)
+### B. Auto-Fixable by Model Pass (`2` issues)
 
-- **[MAJOR] M04** (voice_fluency) at `npc_quest_lines.log_named` (P1.27): Journal entry is long (111 words; `bible.md` §3.2 micro-quest target is 13–33 words). — The journal asserts Henry knows Benesh's 'proof' was his own eyes watching Paul through the shutter, but Benesh never says this in the dialogue.
-  - *Current:* "Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock."
-  - *Proposed Rewrite:* "Paul Schmidt wouldn't listen. Benesh told me the chalice is locked in Paul's chest at the gravedigger's house on Ceska street. With Paul at the tavern all day, I might be able to pay the house-girl Elsbeth to let me in, or just pick the lock."
-- **[MINOR] L02** (narrative_sense) at `npc_quest_lines.log_completed_stolen` (P1.41): The completion log only mentions taking the chalice from the chest, missing the hand-in to Benesh and his instructions to return it to Father Adam.
-  - *Proposed Rewrite:* "I retrieved the chalice from Paul's chest and brought it to Benesh. He asked me to secretly return it to Father Adam so his name could be cleared."
-- **[MINOR] M02** (bible_period) at `npc_quest_lines.helper_door` (P3.30): Matched `few minutes`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minutes' is used, violating the standard against anachronistic units of time.
-  - *Current:* "I need a few minutes in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know."
-  - *Proposed Rewrite:* "I need a short while in his room while he's at the tavern. There's twenty groschen in it for you, and nobody need know."
-- **[MINOR] M03** (bible_period) at `npc_quest_lines.helper_key_yes` (P1.31): Matched `minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Modern time unit 'minute' is used.
-  - *Current:* "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be a minute. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street."
-  - *Proposed Rewrite:* "A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll be right back. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street."
-- **[POLISH] L06** (voice_fluency) at `npc_quest_lines.log_scared` (P4.32): Journal log is 52 words, slightly over the target length.
-  - *Proposed Rewrite:* "I frightened Elsbeth into leaving the gravedigger's side door on the latch. Paul's room is the first one inside, with his chest at the foot of the bed."
-- **[POLISH] L07** (voice_fluency) at `npc_quest_lines.log_letin` (P3.32): Journal log is 46 words, slightly over the target length.
-  - *Proposed Rewrite:* "I paid Elsbeth twenty groschen to leave the gravedigger's side door on the latch. Paul's room is the first one inside, with his chest at the foot of the bed."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_text.log_started` (P1.14): Journal entry is long (74 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal log is 74 words, well over the 13-33 word target.
-  - *Current:* "Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest."
-  - *Proposed Rewrite:* "Benesh the bellringer claims Paul Schmidt the sacristan stole the parish chalice. I need to find Paul at Havel's tavern down the hill from the church and convince him to return it."
-- **[POLISH] M05** (audio_loc) at `moonshine_names_q_979c4fccd41b_holder_open` (P1.15): Dialogue choice prompt is very long (222 chars; concise literal prompts read cleaner in Skald menus). — Dialogue prompt is 222 characters long, which will overflow the UI. Needs to be a concise literal statement.
-  - *Current:* "I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further."
-  - *Proposed Rewrite:* "Benesh says you stole the chalice."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.give` (npc_quest_lines.give): If the player bypasses Benesh after being rebuffed by Paul and lockpicks the chest on their own (Path 5), Henry's turn-in line 'out of Paul Schmidt's chest, just as you said' makes no sense because Benesh never told him about the chest.
+  - *Proposed Rewrite:* "Here. The parish chalice. I got it out of Paul Schmidt's chest."
+- **[MINOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_woman_45].long_bio` (npc_person[kkut_woman_45].long_bio): Elsbeth's long_bio contains a cut-off metadata fragment ('...after her father's land was taken for a debt, and the ... talk her past her fear before she would do it.').
+  - *Proposed Bio Update:* "Elsbeth keeps the gravedigger's house on Ceska street, the last house before the churchyard wall, a few steps from the gate of the little parish church. She is up before the master to lay the fire, sweeps the step and the lane in front of the door where the whole street can see her, feeds the hens in the yard, fills the water tub and carries a jug each morning to the door of the back room, where the lodger, Paul Schmidt the sacristan, takes it without a word and shuts the door on her. The gravedigger is among his graves from the bells until dusk; from mid-morning the house is hers and the lodger's, and the lodger is at Havel's tavern down the hill from the church, so for most of the day it is hers alone, and she sits on the step with her broom across her knees and watches Ceska street go by. She came in from a village east of the town three winters ago, after her father's land was taken for a debt. She speaks quickly and low, glancing up and down the lane while she talks, and says 'God's truth' when she means it and 'I'm sure I don't know' when she does not want to. She calls a stranger 'sir' and the gravedigger 'the master', and the lodger 'Herr Schmidt' to his face and 'him in the back' to anyone else."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -136,12 +129,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in log_named and modern 'minute' unit in Elsbeth's dialogue. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in log_named. |
-| `helper_door` | Bribe Helper to Unlock Door (`helper_door`) | `stolen` | 20 groschen | **MINOR_ISSUES** | Modern 'minutes' unit in Henry's coerce option. |
-| `helper_threat` | Intimidate Helper for Access (`helper_threat`) | `stolen` | High Coerce | **PASS** | Functions correctly; minor log length polish recommended. |
-| `stolen_lockpick` | Direct Stealth Lockpick (Skip Helper) | `stolen` | Lockpick in inventory | **PASS** | Functions perfectly for stealth players. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean, sad exit with appropriate consequences. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth, compelling progression. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Holds together perfectly even if Henry skips the 'proof' question. |
+| `helper_door` | Bribe Helper to Unlock Door (`helper_door`) | `stolen` | 20 groschen | **PASS** | Cheap bribe path flows naturally. |
+| `helper_threat` | Intimidate Helper for Access (`helper_threat`) | `stolen` | High Coerce | **PASS** | Intimidation fits Henry's optional rougher edge. |
+| `stolen_lockpick` | Direct Stealth Lockpick (Skip Helper) | `stolen` | Lockpick in inventory | **MINOR_ISSUES** | Henry references the chest as 'just as you said' upon turn-in, even if he skipped the dialogue where Benesh mentions it. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Proper gallows-humor closure. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -149,7 +142,7 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3062.0, 698.6, 52.6)` | `#player:SetWorldPos({x=3062.0, y=698.6, z=52.6})` |
+| **giver** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3049.0, 698.0, 0.0)` | `#player:SetWorldPos({x=3049.0, y=698.0, z=0.0})` |
 | **target** | Paul Schmidt | `kkut_man_51` | Kuttenberg | `(3094.0, 872.0, 0.0)` | `#player:SetWorldPos({x=3094.0, y=872.0, z=0.0})` |
 | **helper** | Elsbeth | `kkut_woman_45` | Kuttenberg | — | — |
 
@@ -168,8 +161,8 @@ flowchart LR
 11. **Pick Choice:** `"I'll go to Paul Schmidt and tell him you have proof, and to put the cup back."` → **Henry:** *"I'll go to Paul Schmidt and tell him you have proof, and to put the cup back."*
 12. **Benesh:** *"God bless you. You'll find Paul at Havel's tavern down the hill from the church most of the day, and he lodges at the gravedigger's on Ceska street by the churchyard wall. Mind him: he's all smiles and scripture till he's crossed."*
 13. **HUD Objective:** `Make Paul Schmidt give the silver chalice back.`
-14. **Journal Entry:** *"Benesh wants his name cleared. He swears Paul Schmidt, the sacristan, took the parish chalice at Easter, and says he has evidence of it, though he wouldn't tell me what; he's too afraid of the man to face him himself. I'm to go to Paul, who drinks at Havel's tavern down the hill from the church, and tell him to put the cup back on the altar, quietly, before Benesh's proof reaches the priest."*
-15. **Pick Choice:** `"I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further."` → **Henry:** *"I've come from Benesh, the bell ringer. He says you took the church's silver chalice at Easter and let him stand in the stocks for it, and he says he can prove it. Put it back on the altar, quietly, and it goes no further."*
+14. **Journal Entry:** *"Benesh the bell-ringer was falsely accused of stealing the parish chalice. He swears the sacristan, Paul Schmidt, took it, but is too afraid to confront him. I'm to find Paul at Havel's tavern and convince him to put it back."*
+15. **Pick Choice:** `"Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly."` → **Henry:** *"Benesh the bell-ringer sent me. He says you took the parish chalice at Easter and can prove it. Put it back quietly."*
 16. **Paul Schmidt:** *"Benesh? That drunken stone-hauler stole the parish silver at Easter to pay his debts, and the whole town knows it. Proof, he says? A thief's word and a stranger's face, that's his proof. And look at you. You stink of the road and you've the manners of a pig-boy, and you want me to take your word over mine? Get out of my sight before I call the watch and have you put in the stocks beside him."*
 17. **Pick Choice:** `"He has proof, he says, and he's a desperate man. Give the cup back before he takes whatever he's got to Father Adam."` → **Henry:** *"He has proof, he says, and he's a desperate man. Give the cup back before he takes whatever he's got to Father Adam."*
 18. **Paul Schmidt:** *"You dare? You walk up to the sacristan of this parish and accuse him of thieving, to his face, on the word of a man who stood in the stocks for it? I have kept these keys eleven years, brother. Get out of my sight, before I have the watch on you for slander."*
@@ -181,11 +174,11 @@ flowchart LR
 24. **Benesh:** *"Threw you out, did he? Sakra. I hoped a stranger's face might shame him where mine couldn't. Then there's only one way left, God forgive me. The cup's locked in the great chest at the foot of his bed, at the gravedigger's house on Ceska street."*
 25. **Pick Choice:** `"All right. I'll get the cup out of his chest."` → **Henry:** *"All right. I'll get the cup out of his chest."*
 26. **Benesh:** *"Good man. Try the gravedigger's house-girl, Elsbeth, on the front step during the afternoon while Paul's at the tavern; go easy with her, she's had no part in this. And if there's anything else in that chest besides the cup, I'd not mind hearing of it."*
-27. **Journal Entry:** *"Benesh's evidence, it turns out, is his own eyes: he watched Paul Schmidt through the shutter one night, late, with the cup in his hands, and saw it go into the great chest at the foot of his bed. What he was doing under Paul's window he wouldn't say. Paul lodges at the gravedigger's on Ceska street, the house against the churchyard wall, and spends his days at Havel's tavern down the hill from the church. The gravedigger's house-girl, Elsbeth, sits out on the step of an afternoon and might be paid to let me in while the house is empty. Or there's the quiet way, through a very good lock."*
+27. **Journal Entry:** *"Paul refused to listen, so Benesh sent me to the gravedigger's house on Ceska street, where the sacristan lodges. The chalice is locked in Paul's chest. I could bribe the house-girl Elsbeth to let me in, or deal with the lock myself."*
 28. **Pick Choice:** `"You keep house for the gravedigger? Paul Schmidt lodges here, the sacristan."` → **Henry:** *"You keep house for the gravedigger? Paul Schmidt lodges here, the sacristan."*
 29. **Elsbeth:** *"I keep it, sir, and I feed the hens, and I carry his water to his door of a morning, more's the pity. He's at the tavern, where he is most days. What's it to you?"*
 30. **Pick Choice:** `"He keeps a key to that chest. Get it for me and I'll make it worth your while. A hundred and fifty groschen."` → **Henry:** *"He keeps a key to that chest. Get it for me and I'll make it worth your while. A hundred and fifty groschen."*
-31. **Elsbeth:** *"A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be a minute. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street."*
+31. **Elsbeth:** *"A hundred and fifty. Mother of God. He hangs it on the bedpost when he washes of a morning, and he's at the tavern now. Stand by the wall and look at the hens, not at me, and I'll not be long. There, into your coat, quick, before the street sees. He'll think the cord broke. If he asks, I never saw you, and if you're caught, sir, you found it in the street."*
 32. **Journal Entry:** *"Elsbeth took the key to Paul Schmidt's chest off his bedpost for me. It cost me a hundred and fifty groschen, but it spares me the lock."*
 33. **World Action:** Open locked chest at (3167.4,961.9,59.6,23) and take silver chalice.
 34. **Henry Self-Talk (`SayAside`):** *"Strange. Why would Paul keep the watch shifts at the church gate? And what are the crosses for?"*
@@ -196,13 +189,14 @@ flowchart LR
 39. **Pick Choice:** `"All right. Give me the cup; I'll take it back to Father Adam."` → **Henry:** *"All right. Give me the cup; I'll take it back to Father Adam."*
 40. **Benesh:** *"Good. Here, wrap it in that cloth and keep it out of sight. The church is north-west of here, past the square; Father Adam paces by his house behind it, wringing his hands. Not a word about me."*
 41. **Journal Entry:** *"I searched Paul Schmidt's chest and took the silver chalice while he wasn't looking."*
+42. **HUD Objective:** `[Chained Follow-Up Quest `895f926a2b54` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Who took it, then?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"I've come from Benesh, the bell ringer. He says …"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"He keeps a key to that chest. Get it for me and …"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
-- **`helper_door`** (Bribe Helper to Unlock Door (`helper_door`)) *(Requires: 20 groschen)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"I've come from Benesh, the bell ringer. He says …"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"I need a few minutes in his room while he's at t…"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
-- **`helper_threat`** (Intimidate Helper for Access (`helper_threat`)) *(Requires: High Coerce)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"I've come from Benesh, the bell ringer. He says …"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"Here's how it is. I'm going into that house this…"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
-- **`stolen_lockpick`** (Direct Stealth Lockpick (Skip Helper)) *(Requires: Lockpick in inventory)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"I've come from Benesh, the bell ringer. He says …"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Who took it, then?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"Benesh the bell-ringer sent me. He says you took…"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"He keeps a key to that chest. Get it for me and …"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
+- **`helper_door`** (Bribe Helper to Unlock Door (`helper_door`)) *(Requires: 20 groschen)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"Benesh the bell-ringer sent me. He says you took…"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"I need a moment in his room while he's at the ta…"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
+- **`helper_threat`** (Intimidate Helper for Access (`helper_threat`)) *(Requires: High Coerce)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"Benesh the bell-ringer sent me. He says you took…"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"He wouldn't hear a word of it. Called me a thief…"` → `"All right. I'll get the cup out of his chest."` → `"You keep house for the gravedigger? Paul Schmidt…"` → `"Here's how it is. I'm going into that house this…"` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
+- **`stolen_lockpick`** (Direct Stealth Lockpick (Skip Helper)) *(Requires: Lockpick in inventory)*: `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"Benesh the bell-ringer sent me. He says you took…"` → `"He has proof, he says, and he's a desperate man.…"` → `"I'll leave you to it."` → `"Here. The parish chalice, out of Paul Schmidt's …"` → `"All right. Give me the cup; I'll take it back to…"`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Who took it, then?"` → `"Why can't you confront him yourself?"` → `"Why do you think Paul Schmidt took it?"` → `"What proof do you have?"` → `"I'll go to Paul Schmidt and tell him you have pr…"` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)

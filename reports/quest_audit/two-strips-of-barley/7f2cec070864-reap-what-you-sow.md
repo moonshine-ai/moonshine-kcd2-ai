@@ -1,40 +1,40 @@
-# Reap What You Sow (`7f2cec070864`) — Score: **49.0 / 100** (`BLOCKED`)
+# Reap What You Sow (`7f2cec070864`) — Score: **84.8 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Reap What You Sow* (`two-strips-of-barley`) | **Kind**: `travel` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** Reap What You Sow is a grounded, slice-of-life peasant dispute drawn directly from primary historical records of usurious barley-sowing arrangements. The engine adaptation to condense the 'hear both sides' structure into a silent observation errand is a well-considered sympathetic concession to world limits. However, the scene mechanically breaks in execution: the feasibility notes require Henry to observe Paul during his 'hoeing window,' but Paul's daily routine contains no field work, and Walter's directions fail to tell the player what time of day to go. Additionally, the minimal exposition path suffers from a minor epistemic bleed.
+**Summary:** The quest delivers a highly authentic 1403 Bohemian slice-of-life vignette, perfectly executing the 'rumour as reward' mechanic and capturing the wry vernacular of disgruntled farmers. The source adaptation is excellent: it smartly compresses the original story's scope into a workable `travel` errand while preserving the core historical usury dilemma and Father Maresh's judgment. Only minor polishing is required: `AUTO_FIXABLE` quest text adjustments to resolve a clash between the dialogue ('hoeing') and the engine's functional override (Paul sitting on a bench), alongside closing a slight epistemic leak in the minimal-exposition journal, and fixing a tense mismatch in Walter's post-quest bio.
 
-**Player Experience:** The player is drawn into a believable, petty neighborly grudge with real economic stakes. The setup and dialogue feel highly authentic to the period. However, without knowing *when* to check the field, players will be forced to guess or camp at the marker. If they do find Paul, they are rewarded with a lore-friendly rumor about the local economy rather than generic coin, which is a nice immersive touch. Unfortunately, the underlying schedule error makes the actual stakeout impossible without human intervention.
+**Player Experience:** The player is drawn in by an excellent walk-up hook from Walter, an angry farmer at the Lorec vineyard. The dialogue flows seamlessly and possesses exactly the earthy, practical tone of the base game. The historical setup (paying loan interest via field strips to circumvent usury bans) is completely period-accurate and grounds the small stakes. During the errand, if the player skips the optional questions, the journal prematurely assumes Henry knows what Paul's 'fair share' was supposed to be. Additionally, the player will observe Paul sitting on a bench (due to a mechanical override) rather than hoeing the field as the dialogue claims. Handing in the quest provides a satisfyingly mundane, highly useful world-reward (a tip on which tradesmen pay on time), reinforcing Henry's grounded mercenary nature.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **22.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **14.3** | 30.0 |
-| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
-| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **49.0** | **100.0** |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **84.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The premise is solid, but the quest's mechanical dependencies (time-restricted field observation) clash fatally with the NPC routines. The script demands an action that the world's ground truth does not support. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Mostly clean, but the canonical_minimal_expo path forces an epistemic bleed right at the start: Henry's journal knows he is looking for 'barley' even if the player skips the optional question where Walter mentions it. |
-| **Voice & Journal Fluency** | **4 / 5** | Journals are concise, dry, and wryly observant ('having clearly planted much more than his fair share'). Minor deductions for the use of the overly legalistic word 'leasehold' in Henry's internal logs, and the generic placeholder walk-ups. |
-| **1403 Bohemia & Bible Fit** | **3 / 5** | High marks for the core usury and land stakes. Major deduction because directions lack the required time-of-day landmarking (e.g., 'in the morning'). |
-| **Fun, Stakes & Agency** | **3 / 5** | The stakes are mundane but real. The inability to actually speak to the target makes it a passive experience, though the option to lie to Walter and walk away with the reward maintains good player agency. |
+| **Narrative Sense & Causality** | **4 / 5** | The plot causality and rumor reward are beautifully integrated. The only slip is the physical action mismatch where Henry reports seeing Paul 'hoeing' despite the engine strictly pinning Paul to a bench during the errand. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Mostly clean, but the `minimal_expo` path contains a leak: Henry's journal notes Paul planted 'much more than his fair share' even if Henry skipped the `more` node and never learned what the fair share or loan terms actually were. |
+| **Voice & Journal Fluency** | **5 / 5** | Flawless KCD2 voice. Walter and Paul sound exactly like bitter leaseholders ('By Christ's wounds', 'Sakra', 'spit blood'), and Henry is perfectly practical. The `giver_dead` log is a textbook example of dry gallows humor. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Exceptional period texture. The entire premise hinges on authentic 14th-century Bohemian agricultural usury loopholes, down to the kopa of groschen and the specific counting of field strips. |
+| **Fun, Stakes & Agency** | **4 / 5** | A solid, flavorful world-building errand. Even though the mechanical interaction is limited to observing a target from afar, the strong character writing, plausible animosity, and useful rumor reward carry the scene. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Reap What You Sow*) | **`SYMPATHETIC`** | The original source story allows Henry to speak with the neighbor (Paul) and hear his side or deliver the priest's threat. The quest omits this entirely in favor of a silent 'travel/look' mechanic. Given the explicit Feasibility notes outlining this engine/world-limit adaptation, this is treated as a sympathetic editorial judgment to keep the quest scoped properly. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Accurately represents late 14th/early 15th-century Bohemian debt practices (lending in exchange for sown land strips instead of pure monetary interest) and the subsequent parish accusations of usury, perfectly matching the provided 1379-1382 citation from the Prague archdeaconry. |
+| **Source Story Adaptation** (`generated-stories.md`: *Reap What You Sow*) | **`SYMPATHETIC`** | The quest intentionally compresses the original generated story by dropping the direct confrontation with the neighbour to fit a `travel` kind (observation) template. This is a sound editorial adaptation of the engine's limits while perfectly preserving the emotional core and premise of the source. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The quest accurately reflects the 1379-82 Visitation records (#728 and #1176) regarding the specific local practice of using field strips to mask interest, and the parish priest correctly identifying the illicit contract as usury. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): the `travel`/look errand as emitted: the marker sits on the neighbour, the `look` completes only in his hoeing window (`Calendar.GetWorldHourOfDay` against `npc_routine`), and the return is tell / lie. The field is whichever one his routine puts him in, and the offer must name the real hours. The number of strips is dialogue, not something the player counts.
@@ -104,32 +104,29 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Cast bios and freeform personas are richly developed and match their quest roles well. However, Walter's gated post-quest knowledge topic uses the present tense as if he is still seeking a helper, and the text's description of Paul's actions clashes with his mechanical bench routine.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Walter (`klor_man_21`) | farmer | villager_or_trade (~147g): clothes: Tunic; headwear: Coif, Narrow straw hat | **`UPDATE_BIO`** | His `the_barley_errand` knowledge topic is gated to `after_quest`, but the dialogue text is written in the present tense ('I need someone to walk by my field...'). |
+| **target** | Paul (`klor_man_19`) | farmer | villager_or_trade (~265g): headwear: Wide straw hat | **`PASS`** | His bio, persona, and opinions are flawless. The discrepancy regarding his 'hoeing' stems from quest dialogue conflicting with a necessary engine override (bench sitting), which will be addressed via quest text rewrites. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.npc_routine` (Cast & Daily Routines): The Feasibility note relies on Paul being in his 'hoeing window' for the objective script to fire. However, Paul's routine ONLY lists sleeping, eating, cooking, loitering, and milling. He has no field or hoeing schedule, making the travel/look condition unmeetable.
-  - **Option 1:** Add a morning field/hoeing behavior to Paul's daily schedule array (e.g., 07:00-11:00 field@location).
-  - **Option 2:** Change the quest script to trigger merely on proximity to Paul wherever he is, removing the time restriction.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`7` issues)
+### B. Auto-Fixable by Model Pass (`3` issues)
 
-- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.agreed` (P1.06 / P2.04 / P3.06): The Feasibility note dictates the quest relies on 'Calendar.GetWorldHourOfDay' during the target's hoeing window. However, Walter's directions fail to tell the player *when* to go check the field.
-  - *Proposed Rewrite:* "Good lad. He's out in the meadow every morning. From my door, just walk past the well and keep going a short way down the slope."
-- **[MAJOR] L03** (epistemic) at `npc_quest_text.offer` (P2.02 / P2.06): On the minimal exposition path, Walter never mentions barley (only 'rotted seed' and 'stealing my land'), but Henry's journal magically logs that he is looking for 'sown with barley'.
-  - *Proposed Rewrite:* "By Christ's wounds, Paul is stealing my land! I won't face him in the meadow just to watch him hoe my rotted seed into his barley strips. Go see how much he's planted. I'll tell you who's hiring this month, who pays on the day and who pays late."
-- **[POLISH] L04** (voice_fluency) at `npc_quest_text.log_giver_dead` (DESC / DEAD.01): The term 'leasehold' sounds slightly formal/legalistic for Henry's journal. A peasant would just say 'land' or 'field'.
-  - *Proposed Rewrite:* "Walter died, which means I won't be finding out which foreman pays on the day. I suppose his land is the Lord's problem now."
-- **[POLISH] L05** (voice_fluency) at `npc_quest_text.log_started` (P1.08 / P2.06 / P3.08): Use of 'leasehold' in Henry's initial journal log; recommend swapping to 'field'.
-  - *Proposed Rewrite:* "Walter the farmer wants me to see how much of his field Paul has sown with barley, since he refuses to go himself."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Empty walk-up string leaves the NPC staring silently before the interaction menu opens.
-  - *Proposed Rewrite:* "Over here, lad! You look like a man with eyes in his head."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic default opener fails to acknowledge Walter's frustrated demeanor.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You seem angry about something."
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (M03): `travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic default accept instead of contextually agreeing to 'travel/look'.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go and take a look for you."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_seen` (P2.09): Epistemic leak on the minimal exposition path: Henry didn't ask the `more` question, so he never learned what Paul's 'fair share' was supposed to be, yet the journal claims he saw him plant more than his fair share. Additionally, the log states Paul is 'hoeing away', but the quest engine specifically forces Paul to sit on a bench.
+  - *Proposed Rewrite:* "I went down to the field and saw Paul sitting out there looking mighty smug, surveying all the land he had taken over."
+- **[MINOR] L02** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.report` (P1.13): Henry reports that Paul is 'hoeing the whole field', but the engine uses custom mechanics (`routine_day_target='use@Bench'`) to pin Paul to a bench so the travel marker resolves cleanly. The dialogue must match the animation.
+  - *Proposed Rewrite:* "He's sitting out there surveying the whole field, looking mighty pleased with himself."
+- **[MINOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[klor_man_21:the_barley_errand].text` (Bio entry): Walter's knowledge topic about the finished errand is gated to `after_quest='7f2cec070864'`, yet it is written in the active present tense ('I need someone to walk by my field...') as if the player hasn't done it yet.
+  - *Proposed Bio Update:* "I had Henry walk by my field and count the strips Paul sowed. He was only supposed to do two for the loan, but he planted more. I refused to go look myself and give him the satisfaction."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -148,11 +145,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Fails mechanically because Paul's daily routine ('milling', 'cooking', 'eating') entirely lacks the field/hoeing behavior required for the travel observation script to fire. Path also lacks the time-of-day clue in dialogue. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Same mechanical failure as canonical_full, plus an epistemic bleed where Henry's journal knows about 'barley' despite Walter never mentioning it on this branch. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Does not require traveling to the broken target schedule, making it fully playable. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **BROKEN** | Requires completing the unmeetable observation condition on Paul. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Resolves properly without engaging the broken mechanics. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry reports Paul is 'hoeing the whole field', but the engine mechanic sets Paul's routine target to a bench. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in `log_seen` assumes knowledge of Paul's 'fair share' without asking the optional exposition question; identical 'hoeing' action clash. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Henry successfully invents a plausible lie that consoles the farmer and yields the reward without doing the legwork. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | The 'none of my business' response logically denies the player the rumour reward with appropriate scolding from Walter. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit with a perfectly weighted shrug in the journal. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -161,31 +158,32 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Walter | `klor_man_21` | Lorec | `(3387.9, 955.2, 40.1)` | `#player:SetWorldPos({x=3387.9, y=955.2, z=40.1})` |
-| **target** | Paul | `klor_man_19` | Lorec | `(3390.1, 953.3, 40.2)` | `#player:SetWorldPos({x=3390.1, y=953.3, z=40.2})` |
+| **target** | Paul | `klor_man_19` | Lorec | `(3386.0, 950.0, 0.0)` | `#player:SetWorldPos({x=3386.0, y=950.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Walter:** *"By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late."*
-3. **Pick Choice:** `"Why is he planting your field in the first place?"` → **Henry:** *"Why is he planting your field in the first place?"*
-4. **Walter:** *"I needed coin for my hearth tax, so I let him sow two strips. Now Father Maresh calls it usury and has barred us both from confession."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Walter:** *"Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope."*
-7. **HUD Objective:** `See how much barley Paul planted.`
-8. **Journal Entry:** *"Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself."*
-9. **World Action:** Walk within sight of Paul (arrogant).
-10. **Journal Entry:** *"I went to the field and saw Paul hoeing away with a smug look, having clearly planted much more than his fair share."*
-11. **Opening Greeting (Walter):** *"Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?"*
-12. **Pick Choice:** `"He's out there hoeing the whole field, looking mighty pleased with himself."` → **Henry:** *"He's out there hoeing the whole field, looking mighty pleased with himself."*
-13. **Walter:** *"Bloody hell, I knew it! The greedy bastard. Well, as promised: the cooper pays on the day, but avoid the smith."*
-14. **Journal Entry:** *"I told Walter that Paul planted nearly the whole field, and he told me which tradesman pays on the day as promised."*
+1. **Opening Greeting (Walter):** *"Sakra! If he thinks I won't notice what he's doing..."*
+2. **Pick Choice:** `"You look like you're ready to spit blood."` → **Henry:** *"You look like you're ready to spit blood."*
+3. **Walter:** *"By Christ's wounds, Paul is stealing my land! I won't face him in the barn just to watch him gloat over my rotted seed. Go see what he's doing. I'll tell you who's hiring this month, who pays on the day and who pays late."*
+4. **Pick Choice:** `"Why is he planting your field in the first place?"` → **Henry:** *"Why is he planting your field in the first place?"*
+5. **Walter:** *"My seed corn rotted in the damp last winter, so I borrowed a kopa from him and let him sow two strips to pay for it. Now Father Maresh calls it usury and has barred us both from confession."*
+6. **Pick Choice:** `"I can take a walk and see what he's up to."` → **Henry:** *"I can take a walk and see what he's up to."*
+7. **Walter:** *"Good lad. He's out in the meadow. From my door, just walk past the well and keep going a short way down the slope."*
+8. **HUD Objective:** `See how much barley Paul planted.`
+9. **Journal Entry:** *"Walter the farmer wants me to see how much of his leasehold Paul has sown with barley, since he refuses to go himself."*
+10. **World Action:** Walk within sight of Paul (arrogant).
+11. **Journal Entry:** *"I went to the field and saw Paul hoeing away with a smug look, having clearly planted much more than his fair share."*
+12. **Opening Greeting (Walter):** *"Sakra, what's taking so long? Have you had a look at Paul's fields yet, or is he still laughing at my ruin?"*
+13. **Pick Choice:** `"He's out there hoeing the whole field, looking mighty pleased with himself."` → **Henry:** *"He's out there hoeing the whole field, looking mighty pleased with himself."*
+14. **Walter:** *"Bloody hell, I knew it! The greedy bastard. Well, as promised: the cooper pays on the day, but avoid the smith."*
+15. **Journal Entry:** *"I told Walter that Paul planted nearly the whole field, and he told me which tradesman pays on the day as promised."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"He's out there hoeing the whole field, looking m…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why is he planting your field in the first place…"` → `"I'll help you."` → `"He only sowed a small patch. The rest of the fie…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why is he planting your field in the first place…"` → `"I'll help you."` → `"I saw him, but what he's doing is his own busine…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why is he planting your field in the first place…"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're ready to spit blood."` → `"I can take a walk and see what he's up to."` → `"He's out there hoeing the whole field, looking m…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're ready to spit blood."` → `"Why is he planting your field in the first place…"` → `"I can take a walk and see what he's up to."` → `"He only sowed a small patch. The rest of the fie…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're ready to spit blood."` → `"Why is he planting your field in the first place…"` → `"I can take a walk and see what he's up to."` → `"I saw him, but what he's doing is his own busine…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're ready to spit blood."` → `"Why is he planting your field in the first place…"` → `"I can take a walk and see what he's up to."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

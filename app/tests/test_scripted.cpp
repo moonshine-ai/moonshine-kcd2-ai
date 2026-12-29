@@ -99,6 +99,12 @@ TEST_CASE("a seek's clue topic opens whatever the trust while the errand is open
     REQUIRE(before.topics.size() == 2);
     CHECK(before.topics[0].key == "daily_work");
     CHECK(before.withheld);
+    // Even if friendly before the errand is accepted, a clue_quest topic must not leak early.
+    Standing friendly_before = stranger;
+    friendly_before.met = 2;
+    const Scripted before_friendly = plan_scripted("", knowledge, kHelp, {}, {}, friendly_before);
+    REQUIRE(before_friendly.topics.size() == 3);
+    for (const auto& t : before_friendly.topics) CHECK(t.key != "the_cat");
     // The errand taken up: the clue is offered, ahead of the rest, with the quest on it.
     Standing on_errand = stranger;
     on_errand.quests["497123931ded"] = "accepted";

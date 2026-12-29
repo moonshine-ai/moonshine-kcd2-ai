@@ -13,64 +13,79 @@
   "report_md": "where-does-the-water-come-from/2ce1b27ac5b9-the-golden-legend.md",
   "scorecard": {
     "quest_id": "2ce1b27ac5b9",
-    "overall_score": 71.5,
-    "raw_score": 81.7,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 22.1,
+    "overall_score": 53.4,
+    "raw_score": 75.9,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 14.8,
     "voice_period_subscore": 22.9,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 4,
-      "epistemic_hygiene": 3,
+      "narrative_sense": 3,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The progression is logical, though Hannes deduces the missing pipe sections slightly too fast at hand-in, and Kunz's demand for agreement is unnaturally blunt.",
-      "epistemic_hygiene": "Kunz's 'persuade_no' completely ignores Henry's conversational input, and the 'pay' branch implies instant copying of a manuscript. Hannes also knows about the missing pipes in the woods a moment before he theoretically looks at the map.",
-      "voice_fluency": "Henry's journal and the giver's dialogue are excellent, but Henry's 'opener' is a generic fallback, and the 'refuse' prompt is extremely gamey.",
-      "period_bible_fit": "Nailed the Kuttenberg setting, theological disputes, and the mechanics of the town's water supply.",
-      "fun_and_engagement": "The stakes are clear (the bailiff will take the Master if he fails), and the theological detour is a fun KCD2-style hurdle."
+      "narrative_sense": "Plot continuity suffers from Hannes acting like he's meeting Henry for the first time despite continuing the chain, and his claim of seeing the splintered wood yesterday contradicts his total ignorance of the pipes' location prior to Henry's investigation.",
+      "epistemic_hygiene": "Major stitching issue where the giver repeats the exact same offer from the predecessor quest's hand-in. Kunz Neumann also leaks the Bylany water source via ungated knowledge before the chain starts.",
+      "voice_fluency": "Strong dialogue capturing Henry's dry pragmatism and the procurator's educated arrogance. The logs are appropriately concise and wry.",
+      "period_bible_fit": "Flawless integration of 1403 Bohemian water conduit history (roury) and a highly accurate theological dispute over St. Anne's trinubium in the Golden Legend vs. Charles IV's Pasionál.",
+      "fun_and_engagement": "Adjudicating a theological debate to get town infrastructure plans is a creative and engaging premise that fits the world perfectly."
     },
-    "executive_summary": "The quest successfully adapts the historical Golden Legend dispute into a solid retrieve mission with good 1403 Kuttenberg flavor. The main issues are mechanical (a 'goods' reward with an empty reward class) and conversational (a robotic proposition from Kunz and a disjointed fail state for persuasion, plus a temporal gap between receiving the plans and immediately knowing what they show).",
-    "player_experience": "Players will enjoy the theological squabble as a fun obstacle to a mundane plumbing problem. However, Kunz outright stating 'Agree with me and I'll give you the item' breaks immersion, and Henry receiving an 'instant' copy of a manuscript on the pay branch is jarring. The reward promised (a hot meal) won't materialize mechanically unless fixed.",
+    "executive_summary": "A historically rich retrieve quest featuring a brilliant theological debate, but marred by major conversational stitching errors at the hand-off and a narrative plot hole regarding the pipe's location.",
+    "player_experience": "Players will highly enjoy adjudicating the dispute over the Golden Legend, which grounds the world beautifully in 1403 Bohemian realities. However, they will be jarred when Hannes Fuchs greets them as a stranger and repeats his realization about Bylany, completely ignoring that Henry just solved that mystery for him in the previous quest. The 'pay' path also leaves Henry unrewarded for a 20-groschen bribe out of his own pocket.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Robotic 'refuse' condition and epistemic gap between thanks and the next quest's offer."
+        "note": "Great dialogue, but marred by the broken conversational stitching in the opener and the plot hole in the thanks line."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Same conversational issues as full path."
+        "note": "Same stitching and narrative issues as canonical_full."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Kunz's 'persuade_no' completely ignores Henry's attempt to agree about theology and abruptly talks about miners."
+        "status": "MINOR_ISSUES",
+        "note": "Works functionally, though Henry repeats 'I've come for the plan' in the loop."
       },
       {
         "path_id": "holder_threaten",
-        "status": "PASS",
-        "note": "A bit blunt but functionally complete."
+        "status": "MINOR_ISSUES",
+        "note": "Fun interaction and great journal entry ('It wasn't very Christian of me')."
       },
       {
         "path_id": "holder_pay",
-        "status": "MINOR_ISSUES",
-        "note": "Kunz offers an instant copy of a heavy parchment plan, breaking realism."
+        "status": "BROKEN",
+        "note": "Henry pays 20 groschen to borrow the plan but receives no monetary reimbursement from Hannes, violating economic plausibility."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean abandon."
+        "note": "Standard shrug abandon log."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2ce1b27ac5b9",
+        "field": "npc_quest_lines.greet_offer",
+        "line_ref": "P1.01",
+        "current_text": "",
+        "problem": "Hannes greets Henry as a stranger asking if he's from the bailiff, ignoring that Henry literally just finished the predecessor quest to discover the Bylany secret for him.",
+        "proposed_fix": "Have you gone to see the procurator yet? The bailiff will be here any minute!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
       {
         "issue_id": "L02",
         "source": "llm_judge",
@@ -78,124 +93,116 @@
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.persuade_no",
-        "line_ref": "P3.12",
+        "field": "npc_quest_lines.opener",
+        "line_ref": "P1.02",
         "current_text": "",
-        "problem": "Kunz completely ignores Henry agreeing with him about St. Anne's marriages, responding with an abrupt non sequitur about miners digging up cellars.",
-        "proposed_fix": "You say that, but you have the unlettered look of a miner about you. I won't hand the abbey's deeds over to just anyone who nods at my words.",
-        "human_options": []
+        "problem": "Henry asks for work generically, despite already being on the chained task.",
+        "proposed_fix": "Remind me about the abbey's plans.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.refuse",
-        "line_ref": "P1.10",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.03",
         "current_text": "",
-        "problem": "Kunz sounds like a quest prompt rather than a person ('Agree that the Emperor's book is pious truth, and I'll lend you the plan.').",
-        "proposed_fix": "Wait. You look like a man of the world. My clerk claims Saint Anne's three marriages are a scandalous fiction, ignoring the Emperor's own book! Tell me, is an aged widow remarrying not perfectly pious?",
-        "human_options": []
+        "problem": "Hannes repeats his realization that the water comes from Bylany as if he's having it for the first time, pointlessly duplicating the previous quest's hand-in.",
+        "proposed_fix": "Kunz Neumann holds the abbey's parchment for the Bylany conduits. I can't find the leak without it, and the bailiff will take me for the levy. Bring the plan to me, and my Lene will fix you a hot meal and a place by the fire.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
+        "severity": "major",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.pay_yes",
-        "line_ref": "P5.12",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P1.17",
         "current_text": "",
-        "problem": "Kunz says he will have his clerk draft a copy right then, which would take hours or days, yet Henry receives it instantly in gameplay.",
-        "proposed_fix": "Silver speaks louder than my clerk's prattle. I have an older copy he drafted last year. Take it, and don't smudge the ink.",
-        "human_options": []
+        "problem": "Hannes claims he saw the broken pipe 'exactly there yesterday', which contradicts the fact that he didn't even know the town's water came from Bylany until Henry told him today.",
+        "proposed_fix": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. I walked that exact path yesterday and saw splintered wood, but I had no idea the town's pipes were buried beneath it! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.persuade",
-        "line_ref": "P1.11",
+        "field": "npc_person[kkut_additive_man_103].card",
+        "line_ref": "Bio",
         "current_text": "",
-        "problem": "Henry's agreement sounds slightly stiff and robotic.",
-        "proposed_fix": "If the Emperor's book says they were pious, who am I to argue?",
-        "human_options": []
+        "problem": "Kunz's freeform card falsely states that he is missing the water pipe plans, when in fact he holds them securely in his chest and is refusing to hand them over.",
+        "proposed_fix": "You hold the parchment plans for the town's wooden pipes, and you refuse to hand them over to the new Prague master until he shows proper respect. You are educated, proud, and easily irritated by the unlettered men of this town. You speak slowly, using long words, and you rub your temples with your index fingers when you are annoyed by a fool. When asked what is troubling you, you complain about your clerk's scandalous reading of the Golden Legend, and state that the weeping Pipe Master will get nothing from you.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_knowledge[kkut_additive_man_103:bylany_plans].after_quest",
+        "line_ref": "Bio",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing a contextual walk-up greeting for the quest offer.",
-        "proposed_fix": "Please, lad! Will you go to Kunz Neumann for the plan?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of referencing the ongoing chain.",
-        "proposed_fix": "About the abbey's plan of the water pipes.",
-        "human_options": []
+        "problem": "Kunz's knowledge about the Bylany plans is ungated, meaning players can ask him about it before the chain starts, prematurely leaking the secret that the town's water comes from Bylany.",
+        "proposed_fix": "5fca71286f7c",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L05",
         "source": "llm_judge",
         "severity": "major",
         "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "reward_class",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "P5.12-P5.21",
         "current_text": "",
-        "problem": "The quest is configured with `reward_kind=goods` but `reward_class=(empty)`. Since the narrative reward is purely offscreen hospitality ('a hot meal'), this mismatch will either fail to give an item or throw an error.",
+        "problem": "Henry pays 20 groschen out of pocket to borrow the plan, but Hannes provides reward_groschen=0 (only promising a meal). Henry takes a 20-groschen loss on a job he took for work, violating his mercenary nature. Additionally, the journal misaligns by stating Henry bought a 'copy'.",
         "proposed_fix": "",
         "human_options": [
-          "Change `reward_kind` to `none` (or `flavor`) to rely entirely on the narrative offscreen hospitality.",
-          "Keep `goods` and assign a food item GUID (e.g., bread or stew) to `reward_class`."
-        ]
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "2ce1b27ac5b9",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P1.16",
-        "current_text": "",
-        "problem": "Hannes says 'Now I can finally trace the conduits', but in the very next line (P1.17, the offer for the next quest) he already asserts as fact that 'Sections of the wooden pipe in the woods are missing.' He should deduce the location by looking at the plan right then.",
-        "proposed_fix": "",
-        "human_options": [
-          "Rewrite `thanks` to include the deduction: 'Let me look... The route goes straight through the woods! Come sit by the hearth...'",
-          "Rewrite the subsequent quest's `offer` so Hannes suspects a leak rather than stating broken pipes as an established fact."
-        ]
+          "Add reward_groschen=20 (or more) to the quest to reimburse Henry.",
+          "Remove the 'pay' branch entirely so Henry isn't out of pocket.",
+          "Change Kunz's pay_yes to sell Henry an old copy for a trivial amount (e.g., 2 groschen) so the loss is negligible."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Captures the theological dispute from the source story well, adapting the Charles IV/Pasionál context into a direct obstacle for Henry. Skipping the second monk to streamline the encounter is a reasonable engine adaptation.",
+    "source_sympathy_note": "Successfully adapts the Golden Legend debate from the source story. Streamlines the acquisition of the map by skipping the two-day wait time for a copy, which is a sensible engine adaptation for a minor side quest.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Excellent use of the real 1403 Bohemian dispute regarding St. Anne's trinubium, Gratian, and Charles IV's Pasionál. The details about Kuttenberg's wooden water conduits (roury) and Bylany springs are perfectly period-accurate."
+    "historical_grounding_note": "Excellent integration of the Legenda Aurea, Charles IV's Pasionál, and the 14th-century Kutná Hora wooden water conduits (roury). The debate between the procurator and the clerk accurately reflects contemporary Bohemian theological and canonical disputes.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Kunz Neumann's freeform card falsely claims he is missing the pipe plans (which he actually holds), and his knowledge topic about the Bylany plans is ungated, leaking the water source before the prequel quest reveals it.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "kkut_additive_man_84",
+        "status": "PASS",
+        "note": "Hannes Fuchs's bio and schedule fit his role perfectly. His gated knowledge is correct."
+      },
+      {
+        "role": "target",
+        "soul_name": "kkut_additive_man_103",
+        "status": "UPDATE_BIO",
+        "note": "Card misstates that he is missing the plans (he holds them), and his bylany_plans knowledge needs an after_quest gate to prevent early spoilers."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "where-does-the-water-come-from",
@@ -269,20 +276,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -290,7 +308,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just ask him yourself?",
@@ -301,7 +319,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!",
@@ -312,7 +330,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -323,7 +341,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -334,7 +352,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -345,7 +363,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -356,7 +374,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come for the plan of the water pipes.",
@@ -367,10 +385,10 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan.",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -378,18 +396,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Saint Anne's marriages were pious, just as you say.",
-          "ui_prompt": "Saint Anne's marriages were pious, just as you say.",
+          "text": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
+          "ui_prompt": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_2ce1b27ac5b9_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
           "text": "Finally, a man of sense! My clerk is a fool. Take the plan, but mind you don't ruin the edges.",
@@ -400,7 +418,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs.",
@@ -411,7 +429,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -422,7 +440,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -433,10 +451,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+          "text": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -444,46 +462,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "d1af27512095:npc_quest_text.offer",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P1.19]",
           "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "Alright, I'll go to Bylany and see what he has to say.",
+          "ui_prompt": "Alright, I'll go to Bylany and see what he has to say.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "d1af27512095:npc_quest_lines.accept",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "d1af27512095:npc_quest_lines.agreed",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Kunz Neumann into handing over the plan of the pipes by agreeing with his theology. He was delighted to be proven right.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `d1af27512095` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -537,20 +566,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -558,7 +598,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -569,7 +609,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -580,7 +620,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -591,7 +631,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -602,7 +642,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come for the plan of the water pipes.",
@@ -613,10 +653,10 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan.",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -624,18 +664,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Saint Anne's marriages were pious, just as you say.",
-          "ui_prompt": "Saint Anne's marriages were pious, just as you say.",
+          "text": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
+          "ui_prompt": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_2ce1b27ac5b9_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
           "text": "Finally, a man of sense! My clerk is a fool. Take the plan, but mind you don't ruin the edges.",
@@ -646,7 +686,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs.",
@@ -657,7 +697,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -668,7 +708,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -679,10 +719,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+          "text": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -690,46 +730,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "d1af27512095:npc_quest_text.offer",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P2.17]",
           "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "Alright, I'll go to Bylany and see what he has to say.",
+          "ui_prompt": "Alright, I'll go to Bylany and see what he has to say.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "d1af27512095:npc_quest_lines.accept",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "d1af27512095:npc_quest_lines.agreed",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Kunz Neumann into handing over the plan of the pipes by agreeing with his theology. He was delighted to be proven right.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `d1af27512095` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -781,20 +832,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -802,7 +864,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just ask him yourself?",
@@ -813,7 +875,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!",
@@ -824,7 +886,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -835,7 +897,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -846,7 +908,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -857,7 +919,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -868,7 +930,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come for the plan of the water pipes.",
@@ -879,10 +941,10 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan.",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -890,18 +952,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Saint Anne's marriages were pious, just as you say.",
-          "ui_prompt": "Saint Anne's marriages were pious, just as you say.",
+          "text": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
+          "ui_prompt": "Any fool can see the Emperor's book is pious truth. The boy is talking nonsense.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_2ce1b27ac5b9_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
           "text": "The abbey's deeds are all that keep the miners from digging up the monastery's own cellar. I won't hand them over to just anyone.",
@@ -912,7 +974,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I've come for the plan of the water pipes.",
+          "ui_prompt": "I've come for the plan of the water pipes.",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_2ce1b27ac5b9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Kunz Neumann",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_2ce1b27ac5b9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the parchment, or I'll knock some sense into you myself.",
@@ -923,18 +1007,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I'm the procurator of Sedletz! You don't frighten me, vagrant.",
+          "text": "Have you no respect for the Church? Fine! Take the wretched thing and leave me in peace.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_2ce1b27ac5b9_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs.",
@@ -945,7 +1029,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -956,7 +1040,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -967,10 +1051,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+          "text": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -978,46 +1062,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "d1af27512095:npc_quest_text.offer",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "Alright, I'll go to Bylany and see what he has to say.",
+          "ui_prompt": "Alright, I'll go to Bylany and see what he has to say.",
           "string_name": "moonshine_names_q_d1af27512095_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "d1af27512095:npc_quest_lines.accept",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "text": "Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "d1af27512095:npc_quest_lines.agreed",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Kunz Neumann until he gave me the plan. It wasn't very Christian of me, but I have the parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `d1af27512095` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1077,20 +1172,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1098,7 +1204,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just ask him yourself?",
@@ -1109,7 +1215,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!",
@@ -1120,7 +1226,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1131,7 +1237,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -1142,7 +1248,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -1153,7 +1259,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -1164,7 +1270,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come for the plan of the water pipes.",
@@ -1175,10 +1281,10 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan.",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1186,7 +1292,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the parchment, or I'll knock some sense into you myself.",
@@ -1197,7 +1303,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
           "text": "Have you no respect for the Church? Fine! Take the wretched thing and leave me in peace.",
@@ -1208,7 +1314,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs.",
@@ -1219,7 +1325,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -1230,7 +1336,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1241,10 +1347,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+          "text": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1252,46 +1358,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "d1af27512095:npc_quest_text.offer",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P4.19]",
           "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "Alright, I'll go to Bylany and see what he has to say.",
+          "ui_prompt": "Alright, I'll go to Bylany and see what he has to say.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "d1af27512095:npc_quest_lines.accept",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "d1af27512095:npc_quest_lines.agreed",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Kunz Neumann until he gave me the plan. It wasn't very Christian of me, but I have the parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `d1af27512095` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1347,20 +1464,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1368,7 +1496,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just ask him yourself?",
@@ -1379,7 +1507,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!",
@@ -1390,7 +1518,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1401,7 +1529,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -1412,7 +1540,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -1423,7 +1551,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -1434,7 +1562,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come for the plan of the water pipes.",
@@ -1445,10 +1573,10 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan.",
+          "text": "I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1456,7 +1584,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "There's silver in it for you if you'll let me borrow the plan.",
@@ -1467,10 +1595,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Kunz Neumann",
-          "text": "Silver speaks louder than my clerk's prattle. I'll have Gilbert draft a copy for you. See that you don't smear the fresh ink.",
+          "text": "Silver speaks louder than my clerk's prattle. You may borrow the parchment, provided you bring it back the moment that weeping tradesman is done with it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_holder_pay_yes",
           "provenance": "npc_quest_lines.pay_yes",
@@ -1478,7 +1606,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs.",
@@ -1489,7 +1617,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -1500,7 +1628,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1511,10 +1639,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you.",
+          "text": "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1522,46 +1650,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d1af27512095_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "d1af27512095:npc_quest_text.offer",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P5.19]",
           "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "Alright, I'll go to Bylany and see what he has to say.",
+          "ui_prompt": "Alright, I'll go to Bylany and see what he has to say.",
+          "string_name": "moonshine_names_q_d1af27512095_gv_accept",
+          "provenance": "d1af27512095:npc_quest_lines.accept",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d1af27512095_gv_agreed",
+          "provenance": "d1af27512095:npc_quest_lines.agreed",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid Kunz Neumann for a copy of the plan and left him to his clerk.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `d1af27512095` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1615,20 +1754,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "God's wounds, this is a disaster... Oh! Are you here from the bailiff?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2ce1b27ac5b9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "No, I'm just looking for work. What's the matter?",
+          "ui_prompt": "No, I'm just looking for work. What's the matter?",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2ce1b27ac5b9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1636,7 +1786,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just ask him yourself?",
@@ -1647,7 +1797,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!",
@@ -1658,7 +1808,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1669,7 +1819,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
@@ -1680,7 +1830,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the plan of the pipes from Kunz.",
@@ -1691,7 +1841,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging.",
@@ -1702,7 +1852,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan.",
@@ -1713,7 +1863,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1724,7 +1874,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "So be it. I'll manage on my own.",
@@ -1735,7 +1885,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Hannes Fuchs I would not be doing it after all.",

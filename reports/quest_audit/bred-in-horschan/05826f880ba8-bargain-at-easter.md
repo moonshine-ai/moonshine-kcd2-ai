@@ -1,40 +1,40 @@
-# Bargain at Easter (`05826f880ba8`) — Score: **84.7 / 100** (`AUTO_MEND_READY`)
+# Bargain at Easter (`05826f880ba8`) — Score: **62.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Bargain at Easter* (`bred-in-horschan`) | **Kind**: `retrieve` | **Level**: `trosecko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `7` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`14/23` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** Bargain at Easter is a beautifully grounded, authentic commoner dispute that translates a 1402 historical record into an everyday village-level quarrel. The economic logic of the deposit, the stubbornness of both parties, and the creative use of offscreen narrative rewards ('hot pottage and a place by the fire') perfectly capture the KCD2 idiom without running afoul of technical constraints. Character voices are spot-on. The only needed fixes are a minor epistemic bleed in the starting journal log (if the player skips optional exposition), missing walk-up lines, and slightly repetitive loop stitching on the broker path.
+**Summary:** The quest 'Bargain at Easter' is a beautifully grounded, sympathetic adaptation of a 1402 historical record regarding a ruined horse sale. The central dispute—a buyer backing out because of a priest's gossip vs a seller standing by a sworn bargain—is perfectly suited to the `retrieve` mechanic, and the `broker` path shines as a mediation option. However, there are significant epistemic leaks: the `log_started` assumes Henry heard information hidden behind an optional node, and both NPCs' freeform bios actively spoil the quest premise via ungated opinions and knowledge topics. Furthermore, a destitute farmhand offering expensive leather boots to recover a 20-groschen deposit breaks economic immersion.
 
-**Player Experience:** The player is drawn into a petty but deeply believable rural dispute over a horse deposit. The ability to persuade, threaten, buy off, or broker an apology between two stubborn farmers feels highly organic and offers excellent roleplay for Henry as a mediator. The lack of a physical item reward is well-masked by the immersive promise of a warm hearth and a meal.
+**Player Experience:** The player will enjoy the classic KCD dynamic of mediating a stubborn rural dispute. The characters speak authentically to the setting, and the ability to broker a settlement by making the buyer swallow his pride is a highly satisfying roleplaying option. However, if the player uses the Chat system before the quest, the entire dispute is prematurely spoiled by ungated bio topics. Additionally, receiving expensive boots from a man who scraped for years to save 20 groschen feels mechanically gamey rather than narratively earned.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
-| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
+| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **84.7** | **100.0** |
+| **Overall Quality Score** | **62.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | The plot causality, the dispute over the twenty-groschen deposit, and Henry's avenues to resolve it (paying ten groschen to buy off the seller, demanding an apology) are logically sound and deeply grounded in the rural economy. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Largely excellent, but suffers from one instance of epistemic bleed in the starting log if the player skips the optional 'more' dialogue, and a minor conversational stitch issue on the broker path. |
-| **Voice & Journal Fluency** | **5 / 5** | The dialogue is stellar. 'Saint Wenceslas, keep your voice down!', 'A bargain is a bargain', and 'Sakra. You make a fair point, lad' sound exactly like shipped KCD2 commoners. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless adherence to constraints. The offscreen reward is handled elegantly, the swearing is appropriate, and the stakes are entirely domestic. |
-| **Fun, Stakes & Agency** | **4 / 5** | A highly engaging micro-quest with multiple viable approaches, allowing the player to side with the letter of the law (the sworn bargain) or the spirit of fair play (the concealed horse origin). |
+| **Narrative Sense & Causality** | **3 / 5** | The core plot is solid, but Nicholas offering 'good leather boots' (worth >100g) to recover a 20-groschen deposit makes zero economic sense for a destitute farmhand who saved for two years. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | The `log_started` assumes Henry heard about the 'knackered beast' even if he skipped the `more` question. Multiple ungated bio topics leak the premise to the player beforehand. |
+| **Voice & Journal Fluency** | **4 / 5** | Excellent use of class-appropriate language ('Sakra', 'Saint Wenceslas'). Walter's sudden cave-in during persuasion is slightly abrupt given his 'stubborn old fool' persona. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of 1403 texture: Sedletz vows, tithe arrears, evening pottage, and localized horse-breeding prejudices. |
+| **Fun, Stakes & Agency** | **4 / 5** | The inclusion of the `broker` path elevates this from a simple fetch quest to a genuine mediation, allowing Henry to force the buyer to admit fault to get the silver back. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Bargain at Easter*) | **`SYMPATHETIC`** | Adapting the papal record by moving the blabbing priest offscreen and focusing the gameplay on the financial fallout between the buyer and seller is an excellent, sympathetic translation of the historical anecdote into an interactive quest format. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The dispute over a horse's provenance (substituting Horschan for Newroda), the deposit mechanics, and the stubborn laymen's reactions all map perfectly to the 1402 Bohemian record and the game's setting. |
+| **Source Story Adaptation** (`generated-stories.md`: *Bargain at Easter*) | **`SYMPATHETIC`** | The quest takes the historical record of a priest ruining a horse sale by blabbing its origin and shifts the active conflict to buyer vs. seller. This is a very sympathetic and smart design adaptation that fits the `retrieve` mechanic perfectly while keeping the historical flavor intact. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The use of Horschan as a substitute for Newroda, the 20-groschen deposit dispute, and the strict adherence to the 'a bargain is a bargain' custom are entirely period-appropriate and faithful to the archival petition. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a purse from the seller through the holder menu (persuade / threaten / pay), plus a third talkable soul. The mare is spoken about, never shown. Both givers' cards must agree on the facts and disagree on what they mean.
@@ -88,25 +88,40 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Nicholas and Walter have rich, well-written bios that perfectly match their daily routines and the quest premise. However, several of their freeform opinions and knowledge topics leak the quest's central conflict (the stolen deposit) before the quest begins, and Nicholas's help reply assumes the quest is already completed.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Nicholas (`tzda_man_5`) | varlet *(routine: farmhand)* | labourer (~242g, pool clothes_labourer): e.g. Wide straw hat; Simple hose; Tunic; Simple shoes | **`UPDATE_BIO`** | Ungated knowledge topics, opinions, and his `help_0` reply leak the quest state before it begins. |
+| **target** | Walter (`tzda_man_2`) | farmer | villager_or_trade (~352g, pool clothes_villager_male): e.g. Vagrant's boots; Simple hose; Short tunic; Simple hood; Coif; Ordinary coat | **`UPDATE_BIO`** | His ungated opinion about Nicholas explicitly leaks the deposit dispute. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MINOR] L04** (voice_fluency) at `npc_quest_lines.open` (P6.16-P6.17): On the broker path, when Henry returns to Walter, they repeat the exact same 'open' and 'refuse' lines ('I'm here about Nicholas...' / 'A bargain is a bargain...') before Henry can deliver the apology.
-  - **Option 1:** Add a condition so Henry goes directly to the `brokered` node without passing through `open` again.
-  - **Option 2:** Provide a shorter, alternate `open_return` line for Walter if the broker condition is active, such as 'Does the lad admit his fault yet?'
+- **[MINOR] L07** (reward_world) at `npc_quest_lines.reward_class` ([P1.17], [P1.03]): Nicholas is a destitute farmhand who saved for two years to get 20 groschen. Offering his 'good leather boots' (which are worth far more than 20 groschen) to get the deposit back makes no economic sense and contradicts his poverty.
+  - **Option 1:** Change the reward to a modest sum of groschen or just the promised hot pottage and a bed.
+  - **Option 2:** Change Nicholas's dialogue to remove the mention of boots, and update `reward_kind` to `food` or `money`.
+  - **Option 3:** Rewrite Nicholas's backstory so he isn't broke, making the boot reward plausible.
 
-### B. Auto-Fixable by Model Pass (`4` issues)
+### B. Auto-Fixable by Model Pass (`7` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_text.log_started` (npc_quest_text.log_started): The started log states that Walter 'kept quiet about where a mare was foaled', but Henry only learns this if he asks the optional 'more' question. If the player skips it, this is unearned knowledge.
-  - *Proposed Rewrite:* "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He found out the mare he was buying is a knackered beast from Horschan, and now Walter refuses to hand back the purse."
-- **[POLISH] L05** (voice_fluency) at `npc_quest_text.offer` (npc_quest_text.offer): The detail identifying the purse ('It has a broken tie') is tacked on as an abrupt, separate sentence.
-  - *Proposed Rewrite:* "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need my twenty groschen back so I can hire out as a carter. The purse has a broken leather tie, you'll know it. Get it, and you'll have a hot meal and a place by the fire."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is empty, leaving Henry to talk to a silent NPC before opening the dialogue menu.
-  - *Proposed Rewrite:* "Sakra... that stubborn old fool Walter has my silver!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback instead of reacting to the giver's hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look angry. Who has your silver?"
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.log_started` ([P2.07]): The journal log states Walter tried to sell a 'knackered beast from Horschan', but if the player skips the optional `more` question, Henry only hears she was foaled in Horschan, causing an epistemic leak.
+  - *Proposed Rewrite:* "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He found out the mare he was buying was from Horschan, and now Walter refuses to hand back the purse."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[tzda_man_5:help_0].text` (Nicholas Bio): Nicholas's help reply assumes the quest is already completed ('I have my coin back'), which will trigger nonsensically if the player chats with him before or during the quest.
+  - *Proposed Bio Update:* "Unless you know how to pry stolen silver from a stubborn farmer's chest, I don't need anything."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[tzda_man_5:walter_thief].after_quest` (Nicholas Bio): The topic 'walter_thief' explicitly details the stolen deposit and locked chest, but is ungated, spoiling the quest premise before Henry is offered the quest.
+  - *Proposed Bio Update:* "05826f880ba8"
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[tzda_man_5:father_paul_truth].after_quest` (Nicholas Bio): The topic 'father_paul_truth' spoils Father Paul's involvement in ruining the horse sale, but is currently UNGATED.
+  - *Proposed Bio Update:* "05826f880ba8"
+- **[MAJOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[tzda_man_5->Walter].text` (Nicholas Bio): Opinions cannot be quest-gated. Nicholas's opinion explicitly mentions Walter keeping his 'twenty groschen deposit', leaking the quest premise to players who chat before the quest starts.
+  - *Proposed Bio Update:* "A thief in farmer's clothes! I don't want to talk about him, it just makes my blood boil."
+- **[MAJOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[tzda_man_2->Nicholas].text` (Walter Bio): Walter's opinion about Nicholas explicitly references the disputed deposit, which leaks the quest premise since opinions are ungated.
+  - *Proposed Bio Update:* "A boy who wants to be his own master but hasn't half the stomach or sense for it."
+- **[POLISH] L08** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` ([P1.12]): Walter is described as a 'stubborn old fool' whose entire philosophy is 'a bargain is a bargain', but he caves instantly to a very basic logical point during persuasion.
+  - *Proposed Rewrite:* "Sakra. I suppose taking the coin and keeping the beast is pushing God's patience. I'll open the chest and get his purse."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -127,13 +142,13 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows beautifully with all exposition earned. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Journal log assumes knowledge of Walter's concealment, which Henry hasn't heard on this path. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Natural fallback to threats. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Walter's reaction to the bailiff threat is pitch-perfect. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Paying 10 groschen to recover the 20 groschen purse functions nicely as a cancellation fee. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | When returning to Walter with the apology, the dialogue awkwardly repeats the entire opening sequence. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit with appropriate shrug. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Reward mismatch (boots for a poor farmhand). |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in `log_started` which references 'knackered beast' not heard on this path. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Reward mismatch. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Reward mismatch. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Reward mismatch. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Reward mismatch. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment flow. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -146,32 +161,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Nicholas:** *"I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire."*
-3. **Pick Choice:** `"Why does it matter where she was foaled?"` → **Henry:** *"Why does it matter where she was foaled?"*
-4. **Nicholas:** *"Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Nicholas:** *"Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool."*
-7. **HUD Objective:** `Get Nicholas's purse from Walter.`
-8. **Journal Entry:** *"Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse."*
-9. **Pick Choice:** `"I'm here about Nicholas and the deposit he gave you for the mare."` → **Henry:** *"I'm here about Nicholas and the deposit he gave you for the mare."*
-10. **Walter:** *"A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own."*
-11. **Pick Choice:** `"You kept the mare, Walter. You can't keep the coin too."` → **Henry:** *"You kept the mare, Walter. You can't keep the coin too."*
-12. **Walter:** *"Sakra. You make a fair point, lad. I'll open the chest and get his purse."*
-13. **Journal Entry:** *"I have the purse from Walter. I should take it back to Nicholas."*
-14. **Opening Greeting (Nicholas):** *"Reckon you've managed to pry my purse from Walter yet, lad?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Nicholas:** *"Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire."*
-17. **Journal Entry:** *"I managed to talk Walter into giving up the purse. I brought it back to Nicholas, and he told me to come to the shed tonight for my pottage."*
+1. **Opening Greeting (Nicholas):** *"Ay, lad! You look like a man who knows how to deal with stubborn folks."*
+2. **Pick Choice:** `"You look like you're carrying a heavy load. What's the trouble?"` → **Henry:** *"You look like you're carrying a heavy load. What's the trouble?"*
+3. **Nicholas:** *"I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage."*
+4. **Pick Choice:** `"Why does it matter where she was foaled?"` → **Henry:** *"Why does it matter where she was foaled?"*
+5. **Nicholas:** *"Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Nicholas:** *"Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool."*
+8. **HUD Objective:** `Get Nicholas's purse from Walter.`
+9. **Journal Entry:** *"Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse."*
+10. **Pick Choice:** `"I'm here about Nicholas and the deposit he gave you for the mare."` → **Henry:** *"I'm here about Nicholas and the deposit he gave you for the mare."*
+11. **Walter:** *"A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own."*
+12. **Pick Choice:** `"You kept the mare, Walter. You can't keep the coin too."` → **Henry:** *"You kept the mare, Walter. You can't keep the coin too."*
+13. **Walter:** *"Sakra. You make a fair point, lad. I'll open the chest and get his purse."*
+14. **Journal Entry:** *"I have the purse from Walter. I should take it back to Nicholas."*
+15. **Opening Greeting (Nicholas):** *"Reckon you've managed to pry my purse from Walter yet, lad?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Nicholas:** *"Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire."*
+18. **Journal Entry:** *"I talked Walter into returning the deposit purse, and Nicholas handed over a fine pair of leather boots for my trouble."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"You kept the mare, Walter. You can't keep the co…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"You kept the mare, Walter. You can't keep the co…"` → `"Hand over the purse, Walter, before I go to the …"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"Hand over the purse, Walter, before I go to the …"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"I have some silver here. How about I pay you for…"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"What if Nicholas admits he broke the bargain and…"` → `"Walter says he won't give it back unless you adm…"` → `"I'm here about Nicholas and the deposit he gave …"` → `"Nicholas admits he broke the bargain and the fau…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're carrying a heavy load. What…"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"You kept the mare, Walter. You can't keep the co…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're carrying a heavy load. What…"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"You kept the mare, Walter. You can't keep the co…"` → `"I'm here about Nicholas and the deposit he gave …"` → `"Hand over the purse, Walter, before I go to the …"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're carrying a heavy load. What…"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"Hand over the purse, Walter, before I go to the …"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you're carrying a heavy load. What…"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"I have some silver here. How about I pay you for…"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look like you're carrying a heavy load. What…"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I'm here about Nicholas and the deposit he gave …"` → `"What if Nicholas admits he broke the bargain and…"` → `"Walter says he won't give it back unless you adm…"` → `"Nicholas admits he broke the bargain and the fau…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're carrying a heavy load. What…"` → `"Why does it matter where she was foaled?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -1,40 +1,40 @@
-# The Tally Slate (`d2269763a8cc`) — Score: **52.7 / 100** (`BLOCKED`)
+# The Tally Slate (`d2269763a8cc`) — Score: **82.2 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *The Tally Slate* (`the-ore-tally`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`15/25` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `9` (`15/26` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A thematic adaptation of Kuttenberg's historical mining tensions, featuring strong class-based dialogue and period-authentic details (St. Barbara, tally slates). However, a critical mechanical mismatch occurs at hand-in: the giver issues a second set of instructions to confront a foreman, but the quest lacks the nodes to support this and simply completes, stranding the player. Additionally, a promised physical reward is missing its inventory payload.
+**Summary:** The Tally Slate is a deeply grounded, well-written slice of 1403 Kuttenberg life that accurately channels the documented historical friction between Czech hewers and German foremen. The quest cleverly subverts expectations at hand-in: when Henry delivers the messy truth that only 9 baskets were ore, William completely ignores that detail in favor of feeling vindicated by the Thursday count, setting up a seamless hand-off to a chained follow-up quest. The dialogue shines with KCD2's signature wry tone and period flavor. However, the quest requires a recast for the giver (whose daily schedule currently involves drinking all day instead of mining), a fix for an ungated bio spoiler, and a correction to a copy-pasted direction in the chained quest.
 
-**Player Experience:** The player is hooked by a grounded, everyday grievance with authentic ethnic tensions. Talking to Ralph the washer offers a great character moment. But returning to William results in confusion when he hands over a non-existent luck-stone and commands the player to march to the North houses to extort a foreman—only for the quest to abruptly finish and vanish from the journal.
+**Player Experience:** Players will enjoy untangling a messy, low-stakes workplace dispute where neither side is entirely right. The multiple approaches to unlocking the washer's silence (threats, coin, or persuasion) offer good agency. The hand-in interaction—where the giver selectively hears only the part of the truth that justifies his outrage—feels incredibly human and provides a highly satisfying narrative bridge to the next quest in the chain.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **14.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **17.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
-| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **52.7** | **100.0** |
+| Mechanical, Graph & Parity Health | **20.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
+| **Overall Quality Score** | **82.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | A strong setup that is ruined mechanically by the ending. The giver explicitly tasks Henry with a new objective to confront the foreman at the North houses, but because this is a simple 'ask' quest, the quest completes immediately, breaking causality. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Information flow is clean. Henry knows Lambert's name from the initial offer, making the lie branch logically sound even if he skips the optional questions. |
-| **Voice & Journal Fluency** | **4 / 5** | Ralph's 'I only count the water' and William's furious oaths are fantastic character writing. Henry's lines are somewhat generic on the mechanical nodes (opener, accept), slightly bringing down an otherwise stellar script. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of Kuttenberg's historical mining dynamics, referencing St. Barbara, tally slates, the Czech-German labor tension, and authentic local geography. |
-| **Fun, Stakes & Agency** | **3 / 5** | The core dispute and characters are excellent, providing a compelling slice of life. However, the phantom objective given at hand-in completely derails the ending, leaving the player confused. |
+| **Narrative Sense & Causality** | **4 / 5** | Plot causality and economic stakes are excellent, but the chained follow-up quest contains a clear copy-paste error where William gives the exact same geographical directions for the North houses as he did for Grund. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Quest logic and canonical paths are perfectly clean, but Ralph's freeform knowledge leaks the twist prematurely to any player who asks about William before accepting the quest. |
+| **Voice & Journal Fluency** | **5 / 5** | Outstanding KCD2 voice capture. William's quick-tempered Czech pride, swearing by St. Barbara, and Ralph's timid deflection ('I only count the water') feel incredibly authentic. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Hits all the right notes for a small-stakes domestic quest: believable mundane truth, groschen, St. Barbara, local geography, and a strong execution of the sequential chain structure. |
+| **Fun, Stakes & Agency** | **5 / 5** | William's stubborn, selective hearing at the hand-in—using Ralph's muddled truth as proof he was robbed because it validates his prejudice—is a brilliant, highly engaging character moment. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *The Tally Slate*) | **`PARTIAL_DRIFT`** | The quest captures the essence of the source story's labor dispute but tries to cram the second half of the narrative (confronting the foreman) into the post-hand-in dialogue of a simple 'ask' quest, resulting in a broken narrative promise. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellent use of period Kuttenberg mining dynamics, St. Barbara oaths, and Czech-German labor tensions. |
+| **Source Story Adaptation** (`generated-stories.md`: *The Tally Slate*) | **`SYMPATHETIC`** | Perfectly adapts the washer's branch of the generated story. Breaking the foreman confrontation into a sequential chained follow-up is an excellent, sympathetic design choice that respects the engine's nested-quest limitations while preserving the core dispute. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellently integrates Wenceslaus IV-era mining lore, including the Feast of St. Barbara drink money customs, tally slate systems, and the documented social divisions between common Czech labor and German management. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `travel` to the washer and a tell / lie return to two givers, with the brawl staged through `brawl_with` (`behaviors.md` §7) as the fourth outcome, ended at the first knock-out. The pit and the baskets are never shown; the washers do work the stream in the shipped routines, so the marker sits on him. This is the street-level ceiling for politics the bible allows, and sits beside *Feuding Miners* as the same fault line in a smaller frame.
@@ -102,34 +102,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+William's assigned KCD2 body and routines severely contradict his role as a hardworking hewer, and Ralph possesses an ungated knowledge topic that spoils the quest's core secret before it begins.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | William (`kkut_additive_man_120`) | miner | labourer (~107g): clothes: Miner's tunic; headwear: Wanderer's hat | **`RECAST_NPC`** | William's current body (kkut_additive_man_120) runs drinking and cooking routines from 08:30 to 20:00, contradicting his bio and dialogue claiming he spends 10 hours a day down in the deep shafts. He must be recast to an actual miner. |
+| **target** | Ralph (`kgru_man_76`) | miner | labourer (~116g): clothes: Short tunic; headwear: Miner's hood | **`UPDATE_BIO`** | Ralph's ungated freeform knowledge topic about William explicitly mentions 'the truth about Thursday's count', spoiling the quest twist. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_text.offer` (P1.17): The hand-in sequence (thanks) transitions into a second set of offer/accept/agreed dialogue where William tells Henry to confront Lambert. Because this is a simple 'ask' quest, there are no graph nodes for this new objective; the quest simply completes, leaving a broken narrative promise.
-  - **Option 1:** Remove the second offer/accept/agreed sequence entirely and let William's anger be the conclusion.
-  - **Option 2:** Change the quest 'kind' to something that supports a multi-stage dispute or brawl resolution.
-  - **Option 3:** Have William explicitly state he's going to the tavern to settle it himself, resolving the narrative off-screen without giving Henry a fake objective.
-- **[MAJOR] L02** (reward_world) at `npc_quest_text.thanks` (M04): William says 'Here's your stone' and the description promises a luck-stone, but reward_class is empty and reward_groschen is 0, so the player receives nothing in their inventory.
-  - **Option 1:** Assign a specific miscellaneous item GUID (like a generic rock/ore) to reward_class.
-  - **Option 2:** Rewrite the text to offer groschen instead and set reward_groschen to a non-zero value.
-  - **Option 3:** Rewrite thanks to be a purely verbal expression of gratitude with no promised physical item.
-- **[MAJOR] M04** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'a lump of ore with silver showing in it, the kind the men keep back for luck'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory!
-  - *Current text:* "Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, causing the NPC to stare silently before Henry initiates dialogue.
-  - *Proposed Rewrite:* "Kurva, three baskets! I'll skin that German bastard!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the fallback generic opener instead of responding to the miner's obvious fury.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "Who are you going to skin?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (M03): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry's accept line is a generic 'I'll help you' instead of a contextual response.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I can go talk to the washer for you."
+- **[MAJOR] B01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_120].card` (Bio: William): William (`giver`, `kkut_additive_man_120`) has non-soft `npc_person.issues` (`card leaves Ralph to its second half (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Pre-detected issue B01: William's persona card is malformed and withheld by the engine. It needs a rewrite to properly front-load his trouble.
+  - *Current:* "You speak very quickly, the words rushing out of you, and you spit often. You swear by St. Barbara when making a point and strike your fist into your open palm. You are furious that Lambert shorted your tally by three baskets, and you want someone to get the truth out of Ralph the washer to prove it. You will gladly pay to see Lambert given a beating."
+  - *Proposed Bio Update:* "You are furious that Lambert the foreman shorted your ore tally by three baskets. You desperately want someone to get the truth out of Ralph the washer down at the Grunta stream to prove you were cheated. You speak very quickly, spit often, and swear by St. Barbara when making a point, striking your fist into your palm."
+- **[MAJOR] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_additive_man_120]` (Bio: William): William's daily schedule consists of drinking and cooking all day (08:30-20:00), which directly contradicts his role as a hewer who works 10 hours a day in the deep shafts.
+  - *Recast / Bio Action:* "havirskyTurnaj_animchar_22"
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kgru_man_76:hewer_william].text` (Bio: Ralph): Ralph's ungated freeform knowledge topic about William explicitly mentions 'the truth about Thursday's count', spoiling the quest's core twist before the player even accepts the errand.
+  - *Proposed Bio Update:* "I think William is too angry for his own good. I'm afraid he'll start a brawl at the tavern if he keeps harping on about his tally. He just needs to let it go."
+- **[MINOR] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `f880a070a7cb:npc_quest_lines.agreed` (P1.20): William gives the exact same 'south-west past the smithy' landmark directions for finding Lambert at the North houses as he did for finding Ralph in Grund. This is geographically nonsensical and a copy-paste error from the main quest.
+  - *Proposed Rewrite:* "Good. You'll find him up at the North houses. Just head up the hill past the upper market, you can't miss him."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -151,15 +149,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Hanging objective at the end (second offer/agreed loop with no supporting mechanics); missing physical reward. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Hanging objective at the end; missing physical reward. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Hanging objective at the end; missing physical reward. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Hanging objective at the end; missing physical reward. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Hanging objective at the end; missing physical reward. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Reward promised in text but missing mechanically. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Functions correctly as a refusal of involvement. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Functions correctly. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Excellent flow and organic characterization. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Epistemically sound; Henry still knows enough to question Ralph effectively. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Standard Skald loop repetition of Henry's open and Ralph's refuse lines, but perfectly playable. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Intimidation appropriately breaks Ralph's timid facade. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Financial incentive realistically overcomes Ralph's fear of the foreman. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Henry's lie perfectly feeds into William's existing bias. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Natural consequences for withholding the truth. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Good gallows humor in the journal and a believable failure state. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -167,42 +165,44 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | William | `kkut_additive_man_120` | Kuttenberg | `(3069.8, 873.5, 61.9)` | `#player:SetWorldPos({x=3069.8, y=873.5, z=61.9})` |
+| **giver** | William | `kkut_additive_man_120` | Kuttenberg | `(3098.0, 865.0, 0.0)` | `#player:SetWorldPos({x=3098.0, y=865.0, z=0.0})` |
 | **target** | Ralph | `kgru_man_76` | Grunta | `(3029.8, 2270.6, 111.2)` | `#player:SetWorldPos({x=3029.8, y=2270.6, z=111.2})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **William:** *"Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone."*
-3. **Pick Choice:** `"Why is this foreman so hard on you?"` → **Henry:** *"Why is this foreman so hard on you?"*
-4. **William:** *"Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **William:** *"Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward."*
-7. **HUD Objective:** `Ask Ralph about the tally.`
-8. **Journal Entry:** *"William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard."*
-9. **Pick Choice:** `"William sent me. He wants to know what you heard the foreman say about his tally."` → **Henry:** *"William sent me. He wants to know what you heard the foreman say about his tally."*
-10. **Ralph:** *"Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing."*
-11. **Pick Choice:** `"If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now."` → **Henry:** *"If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now."*
-12. **Ralph:** *"Christ, fine. William sent nine baskets of ore, but Lambert called twelve on Thursday. Come Saturday the foreman forgot his count and docked him anyway."*
-13. **Journal Entry:** *"Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned."*
-14. **Opening Greeting (William):** *"Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?"*
-15. **Pick Choice:** `"Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday."` → **Henry:** *"Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday."*
-16. **William:** *"Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone."*
-17. **William:** *"So he simply forgot my count! That stubborn bastard owes me my holiday coin. Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **William:** *"Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy."*
-20. **Journal Entry:** *"I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten."*
+1. **Opening Greeting (William):** *"Sakra, where is that coward Ralph? If he doesn't speak up, I'll wring his neck."*
+2. **Pick Choice:** `"You look like you're ready to hit someone. What's wrong?"` → **Henry:** *"You look like you're ready to hit someone. What's wrong?"*
+3. **William:** *"Lambert shorted my tally! I swear by St. Barbara he counted my full haul on Thursday. Ralph at the Grunta stream heard it, but he's too scared to tell me. Get the truth from him, and I'll give you a proper luck-stone."*
+4. **Pick Choice:** `"Why is this foreman so hard on you?"` → **Henry:** *"Why is this foreman so hard on you?"*
+5. **William:** *"Lambert takes his grief out on us Czechs since his wife died. He docks our wages to save the masters a few groschen, the miserable bastard."*
+6. **Pick Choice:** `"I'll find this Ralph and see what he has to say."` → **Henry:** *"I'll find this Ralph and see what he has to say."*
+7. **William:** *"Good. Head down to the meadow in Grund, just past the smithy. He'll be standing in the freezing stream, the coward."*
+8. **HUD Objective:** `Ask Ralph about the tally.`
+9. **Journal Entry:** *"William believes Lambert docked his tally on purpose. I need to find Ralph down at the Grunta stream and ask him what he heard."*
+10. **Pick Choice:** `"William sent me. He wants to know what you heard the foreman say about his tally."` → **Henry:** *"William sent me. He wants to know what you heard the foreman say about his tally."*
+11. **Ralph:** *"Tell William I wash the mud off the rock. I only count the water, I don't count the stone, and I hear nothing."*
+12. **Pick Choice:** `"If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now."` → **Henry:** *"If you don't speak, William will confront the foreman anyway, and your name will come up. Better to tell me now."*
+13. **Ralph:** *"Christ, fine. William sent nine baskets of ore, but Lambert called twelve on Thursday. Come Saturday the foreman forgot his count and docked him anyway."*
+14. **Journal Entry:** *"Ralph admitted the foreman acknowledged the full haul on Thursday and simply forgot by Saturday. I should let William know what I learned."*
+15. **Opening Greeting (William):** *"Well? Have you managed to corner Ralph down by the stream and find out if that swine Lambert cheated me?"*
+16. **Pick Choice:** `"Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday."` → **Henry:** *"Ralph says there were nine baskets of ore, but Lambert called twelve on Thursday and just forgot his count by Saturday."*
+17. **William:** *"Nine baskets? Ralph's a blind fool! Lambert called twelve on Thursday, and that's what I'm owed. He just used it to rob a Czech! Here's your stone."*
+18. **William:** *"Even if his memory failed him, that stubborn bastard still owes me my holiday coin! Go to the North houses and make Lambert pay my drink money. I can't strike a foreman without hanging, but you can make him cough it up."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **William:** *"Good. You'll find him up at the North houses. Just head south-west from here, a short walk past the smithy."*
+21. **Journal Entry:** *"I brought William the truth about his tally and he gave me a piece of luck-stone, furious that the foreman had simply forgotten."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `f880a070a7cb` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"You can tell me what you heard, or I can beat it…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"William sent me. He wants to know what you heard…"` → `"You can tell me what you heard, or I can beat it…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"William sent me. He wants to know what you heard…"` → `"Maybe a few groschen from my purse would jog you…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"Ralph says Lambert told him to keep quiet and do…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"I talked to him, but I'm not getting involved in…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm sorry, but Ralph is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why is this foreman so hard on you?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're ready to hit someone. What'…"` → `"I'll find this Ralph and see what he has to say."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"William sent me. He wants to know what you heard…"` → `"You can tell me what you heard, or I can beat it…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"William sent me. He wants to know what you heard…"` → `"You can tell me what you heard, or I can beat it…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"William sent me. He wants to know what you heard…"` → `"Maybe a few groschen from my purse would jog you…"` → `"Ralph says there were nine baskets of ore, but L…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"Ralph says Lambert told him to keep quiet and do…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"William sent me. He wants to know what you heard…"` → `"If you don't speak, William will confront the fo…"` → `"I talked to him, but I'm not getting involved in…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're ready to hit someone. What'…"` → `"I'll find this Ralph and see what he has to say."` → `"I'm sorry, but Ralph is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're ready to hit someone. What'…"` → `"Why is this foreman so hard on you?"` → `"I'll find this Ralph and see what he has to say."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

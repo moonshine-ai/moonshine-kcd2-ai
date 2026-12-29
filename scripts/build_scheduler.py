@@ -314,6 +314,9 @@ def read_specs(db: Path, level: str, modid: str) -> list[dict]:
         ("routine_day_helper",
          "(SELECT text FROM npc_quest_lines WHERE quest_id = l.quest_id AND field = 'helper_soul')",
          "(SELECT text FROM npc_quest_lines WHERE quest_id = l.quest_id AND field = 'helper_name')"),
+        ("routine_day_alt",
+         "(SELECT text FROM npc_quest_lines WHERE quest_id = l.quest_id AND field = 'alt_soul')",
+         "(SELECT text FROM npc_quest_lines WHERE quest_id = l.quest_id AND field = 'alt_name')"),
     ):
         # And the hour his day runs to (`<field>_until`, `HH:MM`, 24:00 for midnight; bugs.txt
         # 23 Nov 2026: "Paul should drink until midnight"), where the story wants it later
@@ -341,21 +344,41 @@ def read_specs(db: Path, level: str, modid: str) -> list[dict]:
         if len(parts) not in (2, 3):
             raise SystemExit(f"{quest_id}: {field} wants <BehaviorName>@<wrapper prefab>[@x,y], got {text!r}")
         behaviour, prefab = parts[0], parts[1]
-        objects = [(x, y) for x, y in conn.execute(
-            "SELECT pos_x, pos_y FROM npc_routine_object WHERE level = ? AND prefab = ?", (level, prefab))]
+        ro_cols = {r[1] for r in conn.execute("PRAGMA table_info(npc_routine_object)")}
+        if "private" in ro_cols:
+            all_objects = [(x, y, priv) for x, y, priv in conn.execute(
+                "SELECT pos_x, pos_y, private FROM npc_routine_object WHERE level = ? AND prefab = ?", (level, prefab))]
+        else:
+            all_objects = [(x, y, 0) for x, y in conn.execute(
+                "SELECT pos_x, pos_y FROM npc_routine_object WHERE level = ? AND prefab = ?", (level, prefab))]
+        objects = [(x, y) for x, y, _ in all_objects]
         every_object = list(objects)   # the prefab's whole set, for claim_wrapper's siblings
+        point = None
+        fallback_objects = None
         if len(parts) == 3:
             # Within POINT_METRES of the point, and among those the wrapper nearest home
             # (resolve). A point is a filter, not the pick: Christine's step broom outside
             # (3220.7,793.7) is 13 m from the brooms inside, so her point stands north of
             # the house where only the step is within reach (23 Oct 2026).
             px, py = (float(v) for v in parts[2].split(","))
+            point = [px, py]
             objects = [(x, y) for x, y in objects if math.hypot(x - px, y - py) <= POINT_METRES]
+            # If every object within POINT_METRES is already claimed by earlier specs (e.g.
+            # four churchyard NPCs pointing at @3129,966 where only three praying spots lie
+            # within 20 m), resolve() may fall back to non-private spots within 2*POINT_METRES.
+            fallback_objects = [
+                (x, y) for x, y, priv in all_objects
+                if not priv and math.hypot(x - px, y - py) <= 2 * POINT_METRES
+            ]
         if not objects:
             raise SystemExit(f"{quest_id}: no `{prefab}` object on {level} where {field} looks (npc_routine_object)")
         spec = {"quest_id": quest_id, "behaviour": behaviour, "prefab": prefab, "objects": objects,
                 "every_object": every_object,
                 "soul": soul, "name": name, "hub": hub, "gender": gender.lower(), "tag": ""}
+        if fallback_objects:
+            spec["fallback_objects"] = fallback_objects
+        if point is not None:
+            spec["point"] = point
         if until_minute is not None:
             spec["until"] = until_minute
         specs.append(spec)
@@ -628,71 +651,154 @@ def gender_fits(link: Link, gender: str) -> bool:
     return g == "0" or (g == "1" and gender.startswith("m")) or (g == "2" and gender.startswith("f"))
 
 
-def resolve(spec: dict, hubs: dict) -> dict:
+def colocated_wrappers(hubs: dict, wrapper_guid: str, objects: list) -> list[str]:
+    """The chosen wrapper plus any sibling behaviour wrappers on the same physical SmartObject
+    (e.g. `useStanding*` and `useKneelingGround*` on one `profession/parson/praying` object,
+    0.8 m apart: without claiming them together, Father Dominic's `useStanding` landed directly
+    in front of Benesh Bell's `useKneelingGround` on the same churchyard praying spot). Only
+    wrappers carrying a *different* non-empty behaviour set are included so separate seats of
+    a multi-place bench (which share `use`) are not blocked."""
+    out = [wrapper_guid]
+    if not objects or wrapper_guid not in hubs:
+        return out
+    whub, wlinks = hubs[wrapper_guid]
+    wpos = position(whub)
+    if not wpos:
+        return out
+    wbehs = {l.get("BehaviorName") for l in wlinks if l.get("BehaviorName")}
+    obj = min(objects, key=lambda o: math.hypot(wpos[0] - o[0], wpos[1] - o[1]))
+    if math.hypot(wpos[0] - obj[0], wpos[1] - obj[1]) > ON_OBJECT_METRES:
+        return out
+    for guid, (hub, links) in hubs.items():
+        if guid == wrapper_guid:
+            continue
+        pos = position(hub)
+        if not pos:
+            continue
+        if math.hypot(pos[0] - obj[0], pos[1] - obj[1]) > ON_OBJECT_METRES:
+            continue
+        if math.hypot(pos[0] - wpos[0], pos[1] - wpos[1]) > ON_OBJECT_METRES:
+            continue
+        behs = {l.get("BehaviorName") for l in links if l.get("BehaviorName")}
+        if behs and behs != wbehs:
+            out.append(guid)
+    return out
+
+
+def resolve(spec: dict, hubs: dict, taken_wrappers: set[str] | None = None) -> dict:
     """The two links to edit and the wrapper to point at, or a ValueError saying why not."""
     who = f"{spec['name']} ({spec['soul']}, hub {spec['hub']})"
     if spec["hub"] not in hubs:
         raise ValueError(f"{who}: no such hub in the table")
     _, npc_links = hubs[spec["hub"]]
     homes = [l for l in npc_links if l.homely and l.all_day and l.num("Priority") == 0]
-    if len(homes) != 1:
-        raise ValueError(f"{who}: expected one all-day priority-0 home link on the NPC hub, found {len(homes)}")
-    home = homes[0]
-    works = [l for l in npc_links if l.plain and not l.all_day]
-    if not works and spec["tag"]:
-        raise ValueError(f"{who}: no timed work link on the NPC hub")
-    works.sort(key=lambda l: (-l.num("Priority"), -(l.end - l.start)))
-    if home.target not in hubs:
-        raise ValueError(f"{who}: home hub {home.target} is not in the table")
-    _, home_links = hubs[home.target]
-    if works:
-        work = works[0]
+    work_new_priority = None
+    halt_on_invalid = False
+    drop_attrs: tuple[str, ...] = ()
+    if not homes and not spec["tag"] and spec.get("point"):
+        # Fixed-post sentry with no home hub (e.g. kkut_closedCastle_vlasskyDvur_10): one
+        # all-day patrol/post link on the NPC hub, retargeted in place to the point's wrapper.
+        posts = [l for l in npc_links if l.all_day
+                 and not (l.get("BuffTag") or l.get("LinkTag") or l.get("RequiredRole"))]
+        if len(posts) != 1:
+            raise ValueError(f"{who}: expected one all-day priority-0 home link on the NPC hub, found {len(homes)}")
+        work = posts[0]
+        home_target = ""
+        home_links = []
+        spare = None
+        anchor = (float(spec["point"][0]), float(spec["point"][1]))
+        drop_attrs = ("BehaviorName", "ProvidedRole")
     else:
-        # A filler soul: the one link is the home link, and his hours are the home hub's
-        # own working ones (routine_day only; the tagged shape needs the two links).
-        home_works = sorted([l for l in home_links if l.plain and not l.all_day and l.num("Priority") > 0],
-                            key=lambda l: (-(l.end - l.start), l.start))
-        if not home_works:
-            raise ValueError(f"{who}: no timed work link on the NPC hub nor on the home hub")
-        work = Link.__new__(Link)
-        work.target, work.params = home.target, dict(home.params)
-        work.params["TimeOfDayStart"] = str(home_works[0].start)
-        work.params["TimeOfDayEnd"] = str(home_works[0].end)
-    spares = [l for l in home_links if l.plain and not l.all_day and l.num("Priority") > 0]
-    if not spares and spec["tag"]:
-        raise ValueError(f"{who}: the home hub {home.target} has no timed link to repurpose")
-    spares.sort(key=lambda l: l.start)
-    spare = spares[0] if spares else None   # a routine_day leaves the home hub alone
-    # Where home is, for the nearest wrapper: the first positioned hub the home hub leads to.
-    anchor = None
-    for l in home_links:
-        if l.target in hubs:
-            anchor = position(hubs[l.target][0])
-            if anchor:
-                break
-    if anchor is None:
-        raise ValueError(f"{who}: nothing the home hub leads to has a position")
-    best = None
-    objects = spec.get("objects") or []
-    for guid, (hub, links) in hubs.items():
-        pos = position(hub)
-        if not pos:
-            continue
-        fits = [l for l in links if l.get("BehaviorName") == spec["behaviour"] and gender_fits(l, spec["gender"])]
-        if not fits:
-            continue
-        # A routine_day names the wrapper's prefab too: the hub has to stand on one of them.
-        # One standing *on* an object (ON_OBJECT_METRES) beats one merely beside it: the
-        # leaning spot by Christine's step is 3.7 m from her broom and nearer home, and
-        # took the broom's spec (23 Oct 2026). The proven picks stand within 1.3 m of theirs.
-        off = min((math.hypot(pos[0] - x, pos[1] - y) for x, y in objects), default=0.0)
-        if objects and off > OBJECT_METRES:
-            continue
-        d = math.hypot(pos[0] - anchor[0], pos[1] - anchor[1])
-        rank = (off > ON_OBJECT_METRES, d)
-        if best is None or rank < best[3]:
-            best = (d, guid, pos, rank)
+        if len(homes) != 1:
+            raise ValueError(f"{who}: expected one all-day priority-0 home link on the NPC hub, found {len(homes)}")
+        home = homes[0]
+        home_target = home.target
+        works = [l for l in npc_links if l.plain and not l.all_day]
+        if not works and spec["tag"]:
+            raise ValueError(f"{who}: no timed work link on the NPC hub")
+        works.sort(key=lambda l: (-l.num("Priority"), -(l.end - l.start)))
+        if home_target not in hubs:
+            raise ValueError(f"{who}: home hub {home_target} is not in the table")
+        _, home_links = hubs[home_target]
+        if works:
+            work = works[0]
+        else:
+            # A filler soul: the one link is the home link, and his hours are the home hub's
+            # own working ones (routine_day only; the tagged shape needs the two links).
+            home_works = sorted([l for l in home_links if l.plain and not l.all_day and l.num("Priority") > 0],
+                                key=lambda l: (-(l.end - l.start), l.start))
+            if home_works:
+                work = Link.__new__(Link)
+                work.target, work.params = home_target, dict(home.params)
+                work.params["TimeOfDayStart"] = str(home_works[0].start)
+                work.params["TimeOfDayEnd"] = str(home_works[0].end)
+            else:
+                # A shift guard (e.g. kkut_man_275, kkut_man_202): the NPC hub carries an
+                # all-day ProvidedRole=guardDay link whose downstream guardhouse shift runs
+                # 06:00-18:00 (360..1080) alongside ProvidedRole=guardNight (18:00-06:00).
+                guard_days = [l for l in npc_links if l.get("ProvidedRole") == "guardDay"
+                              and not (l.get("BuffTag") or l.get("LinkTag") or l.get("RequiredRole"))]
+                if len(guard_days) != 1:
+                    raise ValueError(f"{who}: no timed work link on the NPC hub nor on the home hub")
+                gd = guard_days[0]
+                other_prio = max(
+                    (l.num("Priority") for l in npc_links
+                     if l is not gd and not (l.get("BuffTag") or l.get("LinkTag"))),
+                    default=0,
+                )
+                work = Link.__new__(Link)
+                work.target, work.params = gd.target, dict(gd.params)
+                work.params["TimeOfDayStart"] = "360"
+                work.params["TimeOfDayEnd"] = "1080"
+                work_new_priority = max(gd.num("Priority"), other_prio + 1)
+                halt_on_invalid = True
+                drop_attrs = ("BehaviorName", "ProvidedRole")
+        spares = [l for l in home_links if l.plain and not l.all_day and l.num("Priority") > 0]
+        if not spares and spec["tag"]:
+            raise ValueError(f"{who}: the home hub {home_target} has no timed link to repurpose")
+        spares.sort(key=lambda l: l.start)
+        spare = spares[0] if spares else None   # a routine_day leaves the home hub alone
+        # Where home is, for the nearest wrapper: the first positioned hub the home hub leads to.
+        anchor = None
+        for l in home_links:
+            if l.target in hubs:
+                anchor = position(hubs[l.target][0])
+                if anchor:
+                    break
+        if anchor is None:
+            raise ValueError(f"{who}: nothing the home hub leads to has a position")
     limit = MAX_WRAPPER_METRES if spec["tag"] else DAY_WRAPPER_METRES
+    candidate_sets = [(spec.get("objects") or [], False)]
+    if spec.get("fallback_objects"):
+        candidate_sets.append((spec["fallback_objects"], True))
+    linked_wrappers = None
+    best = None
+    for objects, is_fallback in candidate_sets:
+        if is_fallback and linked_wrappers is None:
+            linked_wrappers = {l.target for _, ls in hubs.values() for l in ls}
+        best = None
+        for guid, (hub, links) in hubs.items():
+            if taken_wrappers and guid in taken_wrappers:
+                continue
+            pos = position(hub)
+            if not pos:
+                continue
+            fits = [l for l in links if l.get("BehaviorName") == spec["behaviour"] and gender_fits(l, spec["gender"])]
+            if not fits:
+                continue
+            # A routine_day names the wrapper's prefab too: the hub has to stand on one of them.
+            # One standing *on* an object (ON_OBJECT_METRES) beats one merely beside it: the
+            # leaning spot by Christine's step is 3.7 m from her broom and nearer home, and
+            # took the broom's spec (23 Oct 2026). The proven picks stand within 1.3 m of theirs.
+            off = min((math.hypot(pos[0] - x, pos[1] - y) for x, y in objects), default=0.0)
+            if objects and off > OBJECT_METRES:
+                continue
+            d = math.hypot(pos[0] - anchor[0], pos[1] - anchor[1])
+            rank = (guid not in linked_wrappers if is_fallback else False, off > ON_OBJECT_METRES, d)
+            if best is None or rank < best[3]:
+                best = (d, guid, pos, rank)
+        if best is not None and best[0] <= limit:
+            break
     if best is None or best[0] > limit:
         where = f"{best[0]:.0f} m off" if best else "nowhere in the level"
         raise ValueError(f"{who}: no `{spec['behaviour']}` wrapper within {limit:.0f} m of home ({where})")
@@ -715,9 +821,11 @@ def resolve(spec: dict, hubs: dict) -> dict:
     return {
         "npc_hub": spec["hub"], "work_target": work.target,
         "work_window": (work.start, work.end), "work_priority": work.num("Priority"),
+        "work_new_priority": work_new_priority, "halt_on_invalid": halt_on_invalid,
+        "drop_attrs": drop_attrs,
         "work_start_early": early,
         "work_variation": work.num("TimeVariation"),
-        "home_hub": home.target, "spare_target": spare.target if spare else "",
+        "home_hub": home_target, "spare_target": spare.target if spare else "",
         "spare_window": (spare.start, spare.end) if spare else (0, 0),
         "wrapper": best[1], "wrapper_pos": best[2], "wrapper_metres": best[0], "anchor": anchor,
     }
@@ -992,53 +1100,91 @@ def drop_links(hub_block: str, target: str) -> tuple[str, int]:
     return out, n
 
 
-def claim_wrapper(text: str, hubs: dict, spec: dict, r: dict, drop_shared: bool = False) -> tuple[str, list[str]]:
+def retarget_once(hub_block: str, target: str, new_target: str, attrs: dict[str, str],
+                  drop: tuple[str, ...] = ()) -> str:
+    """Point the first link to `target` at `new_target` (merging `attrs` and dropping `drop`),
+    and remove any remaining duplicate links to `target` on the same hub (e.g. Father Clement's
+    twin donationThanks / donationYelling links to the same smart object)."""
+    pattern = LINK_RE.format(target=re.escape(target)) + r"(\s*</S_ActivityLink>\s*)"
+    matches = list(re.finditer(pattern, hub_block))
+    if not matches:
+        raise ValueError(f"link to {target} appears 0 times in the hub, expected at least once")
+    out = hub_block
+    for idx in range(len(matches) - 1, -1, -1):
+        m = matches[idx]
+        if idx > 0:
+            out = out[:m.start()] + out[m.end():]
+            continue
+        params = dict(re.findall(r'([A-Za-z]+)="([^"]*)"', m.group(4)))
+        params.update(attrs)
+        for k in drop:
+            params.pop(k, None)
+        body = " ".join(f'{k}="{v}"' for k, v in sorted(params.items()))
+        out = (out[:m.start()] + m.group(1) + new_target + m.group(3) + " " + body
+               + m.group(5) + m.group(6) + out[m.end():])
+    return out
+
+
+def claim_wrapper(text: str, hubs: dict, spec: dict, r: dict, drop_shared: bool = False,
+                  taken_wrappers: set[str] | None = None,
+                  wrappers: list[str] | None = None) -> tuple[str, list[str]]:
     """The routine_day's wrapper made the soul's alone (24 Oct 2026, notes.md: Christine
     found in bed at eleven in the morning, somebody else sweeping at her step). The step
     broom the spec picked is one of four one-time-use chores on the household's own hub
     (5387674092023540176, Attraction 120: two hours at each), so for those two hours the
     broom is taken, her one work link is dead, and the best she has left is her home hub's
-    all-day sleep link. Every other hub with a link to the wrapper has that link pointed at a
-    sibling of its own instead: another link of the same hub whose wrapper carries the same
-    behaviour and stands on another object of the prefab (the three other brooms), its
-    parameters kept, so the household sweeps three spots instead of four and the step is
-    hers. A hub with no such sibling is left as it is and said so in the report; the soul's
-    own hubs (NPC, home, work) are not foreign."""
+    all-day sleep link. Every other hub with a link to the wrapper (or to a co-located
+    sibling-behaviour wrapper on the same SmartObject, e.g. `useStanding` on Benesh Bell's
+    kneeling spot) has that link pointed at a sibling of its own instead: another link of
+    the same hub whose wrapper carries the same behaviour and stands on another object of
+    the prefab (the three other brooms), its parameters kept, so the household sweeps three
+    spots instead of four and the step is hers. A hub with no such sibling is left as it is
+    and said so in the report; the soul's own hubs (NPC, home, work) are not foreign."""
     own = {r["npc_hub"], r["home_hub"], r["work_target"]}
-    wrapper = r["wrapper"]
+    targets = wrappers if wrappers is not None else [r["wrapper"]]
     notes = []
-    for guid, (hub, links) in hubs.items():
-        if guid in own or not any(l.target == wrapper for l in links):
-            continue
-        sibling = None
-        for l in links:
-            if l.target == wrapper or l.target not in hubs:
+    for wrapper in targets:
+        if wrapper == r["wrapper"]:
+            want_behs = {spec["behaviour"]}
+        else:
+            _, wlinks = hubs.get(wrapper, (None, []))
+            want_behs = {l.get("BehaviorName") for l in wlinks if l.get("BehaviorName")} or {spec["behaviour"]}
+        for guid, (hub, links) in hubs.items():
+            if guid in own or not any(l.target == wrapper for l in links):
                 continue
-            cand_hub, cand_links = hubs[l.target]
-            pos = position(cand_hub)
-            if not pos or not any(c.get("BehaviorName") == spec["behaviour"] for c in cand_links):
+            start_idx = text.find(f'<C_SmartHub EntityGuid="{guid}"')
+            end_idx = text.find("</C_SmartHub>", start_idx) if start_idx >= 0 else -1
+            if end_idx >= 0 and not re.search(LINK_RE.format(target=re.escape(wrapper)), text[start_idx:end_idx]):
                 continue
-            if min((math.hypot(pos[0] - x, pos[1] - y) for x, y in spec.get("every_object") or []),
-                   default=OBJECT_METRES + 1) > OBJECT_METRES:
+            sibling = None
+            for l in links:
+                if l.target == wrapper or (taken_wrappers and l.target in taken_wrappers) or l.target not in hubs:
+                    continue
+                cand_hub, cand_links = hubs[l.target]
+                pos = position(cand_hub)
+                if not pos or not any(c.get("BehaviorName") in want_behs for c in cand_links):
+                    continue
+                if min((math.hypot(pos[0] - x, pos[1] - y) for x, y in spec.get("every_object") or []),
+                       default=OBJECT_METRES + 1) > OBJECT_METRES:
+                    continue
+                sibling = l.target
+                break
+            if sibling is None:
+                # A pool of a dozen idle spots (the extras' area hubs) can spare the one: its
+                # link to the wrapper is dropped (drop_shared; the wedding's spots, 20 Nov
+                # 2026), so long as the hub keeps two or more others.
+                others = [l for l in links if l.target != wrapper]
+                if drop_shared and len(others) >= 2:
+                    text = edit_hub(text, guid, lambda block: drop_links(block, wrapper)[0])
+                    notes.append(f"    hub {guid} also linked to the wrapper and has no other `{spec['prefab']}` of its own; "
+                                 f"its link dropped ({len(others)} others kept): the wrapper is theirs alone")
+                    continue
+                notes.append(f"    hub {guid} also links to the wrapper and has no other `{spec['prefab']}` of its own; "
+                             "left shared (the soul will lose the spot while that hub's NPC is on it)")
                 continue
-            sibling = l.target
-            break
-        if sibling is None:
-            # A pool of a dozen idle spots (the extras' area hubs) can spare the one: its
-            # link to the wrapper is dropped (drop_shared; the wedding's spots, 20 Nov
-            # 2026), so long as the hub keeps two or more others.
-            others = [l for l in links if l.target != wrapper]
-            if drop_shared and len(others) >= 2:
-                text = edit_hub(text, guid, lambda block: drop_links(block, wrapper)[0])
-                notes.append(f"    hub {guid} also linked to the wrapper and has no other `{spec['prefab']}` of its own; "
-                             f"its link dropped ({len(others)} others kept): the wrapper is theirs alone")
-                continue
-            notes.append(f"    hub {guid} also links to the wrapper and has no other `{spec['prefab']}` of its own; "
-                         "left shared (the soul will lose the spot while that hub's NPC is on it)")
-            continue
-        text = edit_hub(text, guid, lambda block: edit_link(block, wrapper, sibling, {}, every=True))
-        notes.append(f"    hub {guid}: its link -> wrapper {wrapper} now -> {sibling}, another of its `{spec['prefab']}`; "
-                     "the wrapper is hers alone")
+            text = edit_hub(text, guid, lambda block: edit_link(block, wrapper, sibling, {}, every=True))
+            notes.append(f"    hub {guid}: its link -> wrapper {wrapper} now -> {sibling}, another of its `{spec['prefab']}`; "
+                         "the wrapper is hers alone")
     return text, notes
 
 
@@ -1148,6 +1294,8 @@ def apply(table: bytes, specs: list[dict]) -> tuple[bytes, list[str]]:
     hubs = parse_hubs(table)
     text = table.decode("utf-8")
     report = []
+    seen_day: dict[str, tuple[tuple, str]] = {}
+    taken_wrappers: set[str] = set()
     for spec in specs:
         if spec.get("bed"):
             # Where the target sleeps, for good: his home hub's sleep links pointed at the
@@ -1311,9 +1459,30 @@ def apply(table: bytes, specs: list[dict]) -> tuple[bytes, list[str]]:
                 f"{r['wrapper_pos'][0]:.1f},{r['wrapper_pos'][1]:.1f} ({r['metres']:.1f} m from the point), "
                 f"prio {prio}, all day, live while the tag is on")
             continue
-        r = resolve(spec, hubs)
         tag = spec["tag"]
         if not tag:
+            spec_sig = (
+                spec["behaviour"],
+                spec.get("prefab", ""),
+                tuple(spec.get("point") or ()),
+                spec.get("until"),
+            )
+            prev_spec = seen_day.get(spec["hub"])
+            if prev_spec is not None:
+                if prev_spec[0] != spec_sig:
+                    raise ValueError(
+                        f"{spec['quest_id']} {spec['name']} ({spec['soul']}): conflicting routine_day "
+                        f"{spec_sig} vs {prev_spec[0]} from {prev_spec[1]}"
+                    )
+                report.append(
+                    f"{spec['quest_id']} {spec['name']} ({spec['soul']}): `{spec['behaviour']}` at a "
+                    f"`{spec.get('prefab', '')}` already set by {prev_spec[1]}"
+                )
+                continue
+            r = resolve(spec, hubs, taken_wrappers=taken_wrappers)
+            colocated = colocated_wrappers(hubs, r["wrapper"], spec.get("every_object") or [])
+            taken_wrappers.update(colocated)
+            seen_day[spec["hub"]] = (spec_sig, spec["quest_id"])
             # The giver's day as the story has it, for good: the work link alone, pointed at
             # the wrapper for its own hours, untagged; home and the graph untouched. The
             # window opens at the earliest the morning link can end (resolve,
@@ -1336,15 +1505,23 @@ def apply(table: bytes, specs: list[dict]) -> tuple[bytes, list[str]]:
                     raise ValueError(f"{spec['name']} ({spec['soul']}): until {spec['until'] // 60:02d}:{spec['until'] % 60:02d} "
                                      f"is not after the day's start {ws // 60:02d}:{ws % 60:02d}")
                 we = max(we, spec["until"])
-            text = edit_hub(text, r["npc_hub"], lambda block: edit_link(
-                block, r["work_target"], r["wrapper"], {
-                    "Attraction": str(ROUTINE_ATTRACTION), "TimeVariation": "0",
-                    "TimeOfDayStart": str(ws), "TimeOfDayEnd": str(we),
-                    "Urgency": ROUTINE_URGENCY}))
+            attrs = {
+                "Attraction": str(ROUTINE_ATTRACTION), "TimeVariation": "0",
+                "TimeOfDayStart": str(ws), "TimeOfDayEnd": str(we),
+                "Urgency": ROUTINE_URGENCY,
+            }
+            if r.get("work_new_priority") is not None:
+                attrs["Priority"] = str(r["work_new_priority"])
+            if r.get("halt_on_invalid"):
+                attrs["HaltOnInvalid"] = "true"
+            text = edit_hub(text, r["npc_hub"], lambda block: retarget_once(
+                block, r["work_target"], r["wrapper"], attrs,
+                drop=("BehaviorName", *r.get("drop_attrs", ()))))
             # And the wrapper hers alone (claim_wrapper): a spot shared with the game's own
             # people is a spot she loses for hours at a time, and a soul with one dead work
             # link goes to bed.
-            text, claimed = claim_wrapper(text, hubs, spec, r)
+            text, claimed = claim_wrapper(text, hubs, spec, r, taken_wrappers=taken_wrappers,
+                                          wrappers=colocated)
             report.append(
                 f"{spec['quest_id']} {spec['name']} ({spec['soul']}): `{spec['behaviour']}` at a "
                 f"`{spec.get('prefab', '')}` for good\n"
@@ -1353,6 +1530,7 @@ def apply(table: bytes, specs: list[dict]) -> tuple[bytes, list[str]]:
                 f"at {r['wrapper_pos'][0]:.1f},{r['wrapper_pos'][1]:.1f} ({r['wrapper_metres']:.0f} m from home)"
                 + "".join("\n" + n for n in claimed))
             continue
+        r = resolve(spec, hubs)
         # The two links swap jobs. The NPC hub's work link becomes the bench link: tagged,
         # with Urgency, which is how the game's own quest links on an NPC hub take a
         # villager off her round the moment the tag goes on (`#socky_instantTavern,!Instant`

@@ -1521,7 +1521,8 @@ bool how_matches(std::string_view how, std::string_view wanted) {
 
 bool untrue_how(std::string_view how) {
     return how == "lied" || how == "quiet" || how == "kept" || how == "dead" || how == "fallen" || how == "pinned" ||
-           how == "covered" || how == "fibbed" || how == "evaded" || how == "caught" || how == "abandoned";
+           how == "covered" || how == "fibbed" || how == "evaded" || how == "caught" || how == "abandoned" ||
+           how == "unresolved";
 }
 
 std::string dictation_intent(int part, int outcome) {

@@ -13,66 +13,66 @@
   "report_md": "bred-in-horschan/05826f880ba8-bargain-at-easter.md",
   "scorecard": {
     "quest_id": "05826f880ba8",
-    "overall_score": 84.7,
-    "raw_score": 89.4,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 27.8,
-    "voice_period_subscore": 25.0,
+    "overall_score": 62.3,
+    "raw_score": 79.6,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 18.6,
+    "voice_period_subscore": 22.9,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P1_QUICK_PROMOTE",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 5,
-      "epistemic_hygiene": 4,
-      "voice_fluency": 5,
+      "narrative_sense": 3,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The plot causality, the dispute over the twenty-groschen deposit, and Henry's avenues to resolve it (paying ten groschen to buy off the seller, demanding an apology) are logically sound and deeply grounded in the rural economy.",
-      "epistemic_hygiene": "Largely excellent, but suffers from one instance of epistemic bleed in the starting log if the player skips the optional 'more' dialogue, and a minor conversational stitch issue on the broker path.",
-      "voice_fluency": "The dialogue is stellar. 'Saint Wenceslas, keep your voice down!', 'A bargain is a bargain', and 'Sakra. You make a fair point, lad' sound exactly like shipped KCD2 commoners.",
-      "period_bible_fit": "Flawless adherence to constraints. The offscreen reward is handled elegantly, the swearing is appropriate, and the stakes are entirely domestic.",
-      "fun_and_engagement": "A highly engaging micro-quest with multiple viable approaches, allowing the player to side with the letter of the law (the sworn bargain) or the spirit of fair play (the concealed horse origin)."
+      "narrative_sense": "The core plot is solid, but Nicholas offering 'good leather boots' (worth >100g) to recover a 20-groschen deposit makes zero economic sense for a destitute farmhand who saved for two years.",
+      "epistemic_hygiene": "The `log_started` assumes Henry heard about the 'knackered beast' even if he skipped the `more` question. Multiple ungated bio topics leak the premise to the player beforehand.",
+      "voice_fluency": "Excellent use of class-appropriate language ('Sakra', 'Saint Wenceslas'). Walter's sudden cave-in during persuasion is slightly abrupt given his 'stubborn old fool' persona.",
+      "period_bible_fit": "Flawless integration of 1403 texture: Sedletz vows, tithe arrears, evening pottage, and localized horse-breeding prejudices.",
+      "fun_and_engagement": "The inclusion of the `broker` path elevates this from a simple fetch quest to a genuine mediation, allowing Henry to force the buyer to admit fault to get the silver back."
     },
-    "executive_summary": "Bargain at Easter is a beautifully grounded, authentic commoner dispute that translates a 1402 historical record into an everyday village-level quarrel. The economic logic of the deposit, the stubbornness of both parties, and the creative use of offscreen narrative rewards ('hot pottage and a place by the fire') perfectly capture the KCD2 idiom without running afoul of technical constraints. Character voices are spot-on. The only needed fixes are a minor epistemic bleed in the starting journal log (if the player skips optional exposition), missing walk-up lines, and slightly repetitive loop stitching on the broker path.",
-    "player_experience": "The player is drawn into a petty but deeply believable rural dispute over a horse deposit. The ability to persuade, threaten, buy off, or broker an apology between two stubborn farmers feels highly organic and offers excellent roleplay for Henry as a mediator. The lack of a physical item reward is well-masked by the immersive promise of a warm hearth and a meal.",
+    "executive_summary": "The quest 'Bargain at Easter' is a beautifully grounded, sympathetic adaptation of a 1402 historical record regarding a ruined horse sale. The central dispute—a buyer backing out because of a priest's gossip vs a seller standing by a sworn bargain—is perfectly suited to the `retrieve` mechanic, and the `broker` path shines as a mediation option. However, there are significant epistemic leaks: the `log_started` assumes Henry heard information hidden behind an optional node, and both NPCs' freeform bios actively spoil the quest premise via ungated opinions and knowledge topics. Furthermore, a destitute farmhand offering expensive leather boots to recover a 20-groschen deposit breaks economic immersion.",
+    "player_experience": "The player will enjoy the classic KCD dynamic of mediating a stubborn rural dispute. The characters speak authentically to the setting, and the ability to broker a settlement by making the buyer swallow his pride is a highly satisfying roleplaying option. However, if the player uses the Chat system before the quest, the entire dispute is prematurely spoiled by ungated bio topics. Additionally, receiving expensive boots from a man who scraped for years to save 20 groschen feels mechanically gamey rather than narratively earned.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Flows beautifully with all exposition earned."
+        "status": "MINOR_ISSUES",
+        "note": "Reward mismatch (boots for a poor farmhand)."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Journal log assumes knowledge of Walter's concealment, which Henry hasn't heard on this path."
+        "note": "Epistemic leak in `log_started` which references 'knackered beast' not heard on this path."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "PASS",
-        "note": "Natural fallback to threats."
+        "status": "MINOR_ISSUES",
+        "note": "Reward mismatch."
       },
       {
         "path_id": "holder_threaten",
-        "status": "PASS",
-        "note": "Walter's reaction to the bailiff threat is pitch-perfect."
+        "status": "MINOR_ISSUES",
+        "note": "Reward mismatch."
       },
       {
         "path_id": "holder_pay",
-        "status": "PASS",
-        "note": "Paying 10 groschen to recover the 20 groschen purse functions nicely as a cancellation fee."
+        "status": "MINOR_ISSUES",
+        "note": "Reward mismatch."
       },
       {
         "path_id": "holder_broker",
         "status": "MINOR_ISSUES",
-        "note": "When returning to Walter with the apology, the dialogue awkwardly repeats the entire opening sequence."
+        "note": "Reward mismatch."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean exit with appropriate shrug."
+        "note": "Clean abandonment flow."
       }
     ],
     "auto_fixable_issues": [
@@ -84,78 +84,145 @@
         "disposition": "AUTO_FIXABLE",
         "quest_id": "05826f880ba8",
         "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
+        "line_ref": "[P2.07]",
         "current_text": "",
-        "problem": "The started log states that Walter 'kept quiet about where a mare was foaled', but Henry only learns this if he asks the optional 'more' question. If the player skips it, this is unearned knowledge.",
-        "proposed_fix": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He found out the mare he was buying is a knackered beast from Horschan, and now Walter refuses to hand back the purse.",
-        "human_options": []
+        "problem": "The journal log states Walter tried to sell a 'knackered beast from Horschan', but if the player skips the optional `more` question, Henry only hears she was foaled in Horschan, causing an epistemic leak.",
+        "proposed_fix": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He found out the mare he was buying was from Horschan, and now Walter refuses to hand back the purse.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "05826f880ba8",
+        "field": "npc_seed_answer[tzda_man_5:help_0].text",
+        "line_ref": "Nicholas Bio",
+        "current_text": "",
+        "problem": "Nicholas's help reply assumes the quest is already completed ('I have my coin back'), which will trigger nonsensically if the player chats with him before or during the quest.",
+        "proposed_fix": "Unless you know how to pry stolen silver from a stubborn farmer's chest, I don't need anything.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "05826f880ba8",
+        "field": "npc_knowledge[tzda_man_5:walter_thief].after_quest",
+        "line_ref": "Nicholas Bio",
+        "current_text": "",
+        "problem": "The topic 'walter_thief' explicitly details the stolen deposit and locked chest, but is ungated, spoiling the quest premise before Henry is offered the quest.",
+        "proposed_fix": "05826f880ba8",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "05826f880ba8",
+        "field": "npc_knowledge[tzda_man_5:father_paul_truth].after_quest",
+        "line_ref": "Nicholas Bio",
+        "current_text": "",
+        "problem": "The topic 'father_paul_truth' spoils Father Paul's involvement in ruining the horse sale, but is currently UNGATED.",
+        "proposed_fix": "05826f880ba8",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L05",
         "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "05826f880ba8",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
+        "field": "npc_opinion[tzda_man_5->Walter].text",
+        "line_ref": "Nicholas Bio",
         "current_text": "",
-        "problem": "The detail identifying the purse ('It has a broken tie') is tacked on as an abrupt, separate sentence.",
-        "proposed_fix": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need my twenty groschen back so I can hire out as a carter. The purse has a broken leather tie, you'll know it. Get it, and you'll have a hot meal and a place by the fire.",
-        "human_options": []
+        "problem": "Opinions cannot be quest-gated. Nicholas's opinion explicitly mentions Walter keeping his 'twenty groschen deposit', leaking the quest premise to players who chat before the quest starts.",
+        "proposed_fix": "A thief in farmer's clothes! I don't want to talk about him, it just makes my blood boil.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "05826f880ba8",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_opinion[tzda_man_2->Nicholas].text",
+        "line_ref": "Walter Bio",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is empty, leaving Henry to talk to a silent NPC before opening the dialogue menu.",
-        "proposed_fix": "Sakra... that stubborn old fool Walter has my silver!",
-        "human_options": []
+        "problem": "Walter's opinion about Nicholas explicitly references the disputed deposit, which leaks the quest premise since opinions are ungated.",
+        "proposed_fix": "A boy who wants to be his own master but hasn't half the stomach or sense for it.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L08",
+        "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "05826f880ba8",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback instead of reacting to the giver's hook.",
-        "proposed_fix": "You look angry. Who has your silver?",
-        "human_options": []
+        "field": "npc_quest_lines.persuade_yes",
+        "line_ref": "[P1.12]",
+        "current_text": "",
+        "problem": "Walter is described as a 'stubborn old fool' whose entire philosophy is 'a bargain is a bargain', but he caves instantly to a very basic logical point during persuasion.",
+        "proposed_fix": "Sakra. I suppose taking the coin and keeping the beast is pushing God's patience. I'll open the chest and get his purse.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L04",
+        "issue_id": "L07",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "05826f880ba8",
-        "field": "npc_quest_lines.open",
-        "line_ref": "P6.16-P6.17",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "[P1.17], [P1.03]",
         "current_text": "",
-        "problem": "On the broker path, when Henry returns to Walter, they repeat the exact same 'open' and 'refuse' lines ('I'm here about Nicholas...' / 'A bargain is a bargain...') before Henry can deliver the apology.",
+        "problem": "Nicholas is a destitute farmhand who saved for two years to get 20 groschen. Offering his 'good leather boots' (which are worth far more than 20 groschen) to get the deposit back makes no economic sense and contradicts his poverty.",
         "proposed_fix": "",
         "human_options": [
-          "Add a condition so Henry goes directly to the `brokered` node without passing through `open` again.",
-          "Provide a shorter, alternate `open_return` line for Walter if the broker condition is active, such as 'Does the lad admit his fault yet?'"
-        ]
+          "Change the reward to a modest sum of groschen or just the promised hot pottage and a bed.",
+          "Change Nicholas's dialogue to remove the mention of boots, and update `reward_kind` to `food` or `money`.",
+          "Rewrite Nicholas's backstory so he isn't broke, making the boot reward plausible."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Adapting the papal record by moving the blabbing priest offscreen and focusing the gameplay on the financial fallout between the buyer and seller is an excellent, sympathetic translation of the historical anecdote into an interactive quest format.",
+    "source_sympathy_note": "The quest takes the historical record of a priest ruining a horse sale by blabbing its origin and shifts the active conflict to buyer vs. seller. This is a very sympathetic and smart design adaptation that fits the `retrieve` mechanic perfectly while keeping the historical flavor intact.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The dispute over a horse's provenance (substituting Horschan for Newroda), the deposit mechanics, and the stubborn laymen's reactions all map perfectly to the 1402 Bohemian record and the game's setting."
+    "historical_grounding_note": "The use of Horschan as a substitute for Newroda, the 20-groschen deposit dispute, and the strict adherence to the 'a bargain is a bargain' custom are entirely period-appropriate and faithful to the archival petition.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Nicholas and Walter have rich, well-written bios that perfectly match their daily routines and the quest premise. However, several of their freeform opinions and knowledge topics leak the quest's central conflict (the stolen deposit) before the quest begins, and Nicholas's help reply assumes the quest is already completed.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Nicholas",
+        "soul_name": "tzda_man_5",
+        "status": "UPDATE_BIO",
+        "note": "Ungated knowledge topics, opinions, and his `help_0` reply leak the quest state before it begins."
+      },
+      {
+        "role": "Walter",
+        "soul_name": "tzda_man_2",
+        "status": "UPDATE_BIO",
+        "note": "His ungated opinion about Nicholas explicitly leaks the deposit dispute."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "bred-in-horschan",
@@ -210,20 +277,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -231,7 +309,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -242,10 +320,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -253,7 +331,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -264,7 +342,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -275,7 +353,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -286,10 +364,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -297,7 +375,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -308,7 +386,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -319,7 +397,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You kept the mare, Walter. You can't keep the coin too.",
@@ -330,7 +408,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "Sakra. You make a fair point, lad. I'll open the chest and get his purse.",
@@ -341,7 +419,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -352,7 +430,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -363,7 +441,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -374,10 +452,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -385,10 +463,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Walter into giving up the purse. I brought it back to Nicholas, and he told me to come to the shed tonight for my pottage.",
+          "text": "I talked Walter into returning the deposit purse, and Nicholas handed over a fine pair of leather boots for my trouble.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -441,20 +519,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -462,7 +551,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -473,7 +562,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -484,7 +573,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -495,10 +584,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -506,7 +595,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -517,7 +606,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -528,7 +617,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You kept the mare, Walter. You can't keep the coin too.",
@@ -539,7 +628,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "Sakra. You make a fair point, lad. I'll open the chest and get his purse.",
@@ -550,7 +639,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -561,7 +650,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -572,7 +661,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -583,10 +672,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -594,10 +683,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Walter into giving up the purse. I brought it back to Nicholas, and he told me to come to the shed tonight for my pottage.",
+          "text": "I talked Walter into returning the deposit purse, and Nicholas handed over a fine pair of leather boots for my trouble.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -648,20 +737,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -669,7 +769,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -680,10 +780,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -691,7 +791,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -702,7 +802,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -713,7 +813,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -724,10 +824,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -735,7 +835,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -746,7 +846,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -757,7 +857,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You kept the mare, Walter. You can't keep the coin too.",
@@ -768,7 +868,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A deposit seals a deal before God. I won't be made a fool of.",
@@ -779,7 +879,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
+          "ui_prompt": "I'm here about Nicholas and the deposit he gave you for the mare.",
+          "string_name": "moonshine_names_q_05826f880ba8_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_05826f880ba8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Walter",
+          "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_05826f880ba8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the purse, Walter, before I go to the bailiff and tell him you are a thief.",
@@ -790,18 +912,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Walter",
-          "text": "I'm not scared of you, lad. Get out of my sight.",
+          "text": "Saint Wenceslas, keep your voice down! Fine, I'll fetch it from the chest, just get off my land.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_05826f880ba8_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_05826f880ba8_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_05826f880ba8_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -812,7 +934,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -823,7 +945,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -834,10 +956,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -845,7 +967,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten Walter a little, but he eventually handed over the purse. I brought it back to Nicholas.",
@@ -907,20 +1029,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -928,7 +1061,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -939,10 +1072,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -950,7 +1083,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -961,7 +1094,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -972,7 +1105,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -983,10 +1116,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -994,7 +1127,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -1005,7 +1138,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -1016,7 +1149,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the purse, Walter, before I go to the bailiff and tell him you are a thief.",
@@ -1027,7 +1160,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "Saint Wenceslas, keep your voice down! Fine, I'll fetch it from the chest, just get off my land.",
@@ -1038,7 +1171,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -1049,7 +1182,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -1060,7 +1193,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1071,10 +1204,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1082,7 +1215,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten Walter a little, but he eventually handed over the purse. I brought it back to Nicholas.",
@@ -1140,20 +1273,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1161,7 +1305,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -1172,10 +1316,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1183,7 +1327,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1194,7 +1338,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -1205,7 +1349,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -1216,10 +1360,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1227,7 +1371,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -1238,7 +1382,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -1249,7 +1393,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have some silver here. How about I pay you for your trouble, and we settle the matter?",
@@ -1260,7 +1404,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "Silver eases the insult, I suppose. Wait here, I'll fetch the boy's purse from my chest.",
@@ -1271,7 +1415,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -1282,7 +1426,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -1293,7 +1437,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1304,10 +1448,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1315,10 +1459,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Walter from my own pocket to give up the purse. I brought it back to Nicholas.",
+          "text": "I paid Walter ten groschen to part with the purse, and Nicholas rewarded me with a pair of sturdy leather boots worth more than my outlay.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
@@ -1373,20 +1517,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1394,7 +1549,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -1405,10 +1560,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1416,7 +1571,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1427,7 +1582,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -1438,7 +1593,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -1449,10 +1604,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1460,7 +1615,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
@@ -1471,7 +1626,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
@@ -1482,7 +1637,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if Nicholas admits he broke the bargain and takes the blame?",
@@ -1493,7 +1648,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "If he says the fault is his own, I'll give him the purse.",
@@ -1504,7 +1659,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.13]",
+          "line_id": "[P6.14]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -1515,7 +1670,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.14]",
+          "line_id": "[P6.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Walter says he won't give it back unless you admit you broke the sworn bargain and the fault is yours.",
@@ -1526,7 +1681,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.15]",
+          "line_id": "[P6.16]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "The stubborn old fool! Fine, tell him it's my fault, just get my silver.",
@@ -1537,29 +1692,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here about Nicholas and the deposit he gave you for the mare.",
-          "ui_prompt": "I'm here about Nicholas and the deposit he gave you for the mare.",
-          "string_name": "moonshine_names_q_05826f880ba8_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_05826f880ba8_holder.xml",
-          "sequence_name": "open"
-        },
-        {
           "line_id": "[P6.17]",
-          "beat_kind": "spoken",
-          "speaker": "Walter",
-          "text": "A bargain is a bargain. If he wants his deposit back, he can stand here and admit he breaks his sworn word and the fault is his own.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_05826f880ba8_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_05826f880ba8_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Nicholas admits he broke the bargain and the fault is his.",
@@ -1567,10 +1700,10 @@
           "string_name": "moonshine_names_q_05826f880ba8_holder_brokered",
           "provenance": "npc_quest_lines.brokered",
           "dialog_file": "q_05826f880ba8_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.19]",
+          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Walter",
           "text": "Finally showing some sense. I'll open the chest and get it for you.",
@@ -1578,10 +1711,10 @@
           "string_name": "moonshine_names_q_05826f880ba8_holder_brokered_yes",
           "provenance": "npc_quest_lines.brokered_yes",
           "dialog_file": "q_05826f880ba8_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.20]",
+          "line_id": "[P6.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Walter. I should take it back to Nicholas.",
@@ -1592,7 +1725,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.21]",
+          "line_id": "[P6.20]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -1603,7 +1736,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.22]",
+          "line_id": "[P6.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1614,10 +1747,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.23]",
+          "line_id": "[P6.22]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Ah, my purse! Thank God. Come to the shed tonight, I'll see you get hot pottage and a place by the fire.",
+          "text": "Ah, my purse! Thank God. Here are the sturdy leather boots I promised, and come by the shed tonight for hot pottage by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1625,7 +1758,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.24]",
+          "line_id": "[P6.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Walter wanted Nicholas to admit the fault was his own. I took the message back and forth, got the purse, and gave it to Nicholas.",
@@ -1671,7 +1804,7 @@
         ],
         [
           "holder",
-          "brokered"
+          "brokered_direct"
         ],
         [
           "holder",
@@ -1689,20 +1822,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Nicholas",
+          "text": "Ay, lad! You look like a man who knows how to deal with stubborn folks.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_05826f880ba8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_05826f880ba8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy load. What's the trouble?",
+          "ui_prompt": "You look like you're carrying a heavy load. What's the trouble?",
           "string_name": "moonshine_names_q_05826f880ba8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_05826f880ba8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "I paid Walter a deposit for a mare, but she's a knackered beast from Horschan. I need that purse to hire out as a carter. It has a broken tie. Get it, and you'll have a hot meal and a place by the fire.",
+          "text": "I paid Walter twenty groschen on a mare before Father Paul let slip by the well that she was foaled in Horschan! Get my frayed-tie purse back, and you'll have my good leather boots and hot pottage.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1710,7 +1854,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does it matter where she was foaled?",
@@ -1721,10 +1865,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "Horschan breeds weak nags fit only for the knacker's yard. He kept his mouth shut to cheat me out of a fair price.",
+          "text": "Horschan pastures breed weak-legged nags fit for the knacker's yard! Walter kept quiet, and I'd never have known if Father Paul hadn't blabbed it at the well.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1732,7 +1876,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1743,7 +1887,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Thank Christ for that. Walter is over by the east farm. Just follow the cart track past the mill, you can't miss the stubborn old fool.",
@@ -1754,7 +1898,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Nicholas's purse from Walter.",
@@ -1765,10 +1909,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. Walter kept quiet about where a mare was foaled, and now he refuses to hand back the purse.",
+          "text": "Nicholas wants his twenty groschen deposit back from Walter at the east farm. He says Walter tried to sell him a knackered beast from Horschan, but Walter refuses to hand back the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_05826f880ba8_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1776,7 +1920,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "npc_greet",
           "speaker": "Nicholas",
           "text": "Reckon you've managed to pry my purse from Walter yet, lad?",
@@ -1787,7 +1931,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1798,7 +1942,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "So be it. I'll manage on my own.",
@@ -1809,7 +1953,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Nicholas I would not be doing it after all.",

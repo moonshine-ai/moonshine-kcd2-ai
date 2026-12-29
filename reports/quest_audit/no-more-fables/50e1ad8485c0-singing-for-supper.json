@@ -14,132 +14,164 @@
   "scorecard": {
     "quest_id": "50e1ad8485c0",
     "overall_score": 73.2,
-    "raw_score": 80.2,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 18.6,
-    "voice_period_subscore": 25.0,
+    "raw_score": 83.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 18.1,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 3,
-      "voice_fluency": 5,
-      "period_bible_fit": 5,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 3,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Economic plausibility is broken on the `pay` branch, and the giver's bio explicitly states he would pay 20 groschen, which contradicts the actual zero-groschen game reward.",
-      "epistemic_hygiene": "Cross-branch journal bleed occurs on fallback paths: failing a threaten check and stealing the item still logs that the threat succeeded.",
-      "voice_fluency": "Excellent, dry dialogue that perfectly captures class distinctions. Lines like 'I fear the vicar's judgment more than your fists, vagrant' are spot on.",
-      "period_bible_fit": "Brilliant integration of the historical record regarding the Kuttenberg preacher, references to St. Mark's day, and the reality of levies.",
-      "fun_and_engagement": "A solid, low-stakes hook that reveals interesting world details, though it lacks a tangible reward or secondary twist to elevate the conclusion."
+      "narrative_sense": "The plot causality and motives are sound, but the resolution is slightly generic and misses the specific conditional handover from the source story.",
+      "epistemic_hygiene": "No epistemic leaks. Henry's knowledge of the vicar forbidding the tales is properly established in the initial offer, ensuring the minimal exposition path makes sense.",
+      "voice_fluency": "The 'pay' branch journal uses immersion-breaking meta-language ('reimbursed me twenty-five groschen at hand-in'), and William's thanks line ('ask me whatever you like besides') reads like a prompt instruction leaking into dialogue.",
+      "period_bible_fit": "Excellent use of historical context (the vicar, fables, the levy), but the routine mismatch for William Horner slightly undermines the world texture.",
+      "fun_and_engagement": "Good stakes for both characters, but the resolution lacks the humor of the 'pear tree' story condition from the source."
     },
-    "executive_summary": "The quest closely adapts a historical record of a Kuttenberg preacher banned from telling fables. The narrative is well-grounded, and the characters' voices are authentic to 1403 Bohemia. The primary issues are mechanical and structural: a broken economy where the player can lose 20 groschen without reimbursement despite the giver's bio promising payment, and an epistemic journal bug where failing a threat check still triggers a journal log claiming the NPC was successfully frightened.",
-    "player_experience": "The player enjoys a thematic, historically rich interaction uncovering local church politics and a musician's need for material. However, those who choose to pay the preacher out of pocket will feel cheated when the giver offers no monetary reward, and those who steal the book after failing dialogue checks will notice their journal falsely claims they successfully intimidated the preacher.",
+    "executive_summary": "The quest 'Singing for Supper' is a solid, historically grounded retrieve errand that successfully adapts the archival record of a Kuttenberg preacher banned from telling fables. However, it suffers from a few execution flaws: the journal for the 'pay' branch uses immersion-breaking meta-language ('reimbursed me... at hand-in'), the giver's dialogue is slightly robotic, and the giver's bio claims he plays in Kuttenberg taverns despite his daily routine keeping him entirely in Suchdol. Additionally, the quest drops the specific punchline of the source story (the condition not to sing the 'pear tree' tale).",
+    "player_experience": "Players will experience a straightforward but flavorful fetch quest. The setup is compelling, contrasting a terrified preacher with a carefree musician. The paths work mechanically, but players who choose to pay for the book will read a jarringly transactional journal entry. The resolution feels a bit abrupt, missing the comedic potential of the source story's conditional handover.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Works cleanly; exposition flows well."
+        "note": "Works well, though the thanks dialogue is slightly clunky."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Clean epistemic gating; Henry relies on the hook's knowledge to persuade."
+        "note": "Henry knows about the vicar from the offer, so the persuade line makes sense even without asking 'more'."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "MINOR_ISSUES",
-        "note": "Fires the wrong journal log upon completion, falsely claiming a successful threat after the check failed."
+        "status": "PASS",
+        "note": "Fallback to threaten works smoothly."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Smooth coercion path with excellent voice."
+        "note": "Threaten branch resolves logically."
       },
       {
         "path_id": "holder_pay",
         "status": "MINOR_ISSUES",
-        "note": "Player loses 20 groschen out of pocket with no reimbursement from the giver."
+        "note": "The journal entry uses immersion-breaking meta-language ('reimbursed me... at hand-in')."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean refusal."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "50e1ad8485c0",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The `greet_offer` line is empty, meaning the giver just stares silently before the UI prompt appears.",
-        "proposed_fix": "Ay, lad! Stop a moment. You look like a man with good legs and an ear for a story.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "50e1ad8485c0",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — The `opener` uses a generic placeholder rather than contextualizing Henry's approach.",
-        "proposed_fix": "You've got a story to tell?",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "50e1ad8485c0",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "Path 5 / Giver Bio",
+        "field": "npc_quest_lines.log_completed_paid",
+        "line_ref": "npc_quest_lines.log_completed_paid",
         "current_text": "",
-        "problem": "The giver's bio promises he 'would gladly pay twenty groschen for it', but the quest's mechanical reward is 0 groschen (only offering to answer questions). If the player takes the `pay` branch, they spend 20 groschen and suffer a net loss for the quest.",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a `reward_groschen` payout (e.g., 30 groschen) to reimburse the player and match the bio's stakes.",
-          "Change Horner's bio and dialogue to explicitly state he has no coin but will trade a valuable secret or favor instead."
-        ]
+        "problem": "The journal entry uses immersion-breaking meta-language ('reimbursed me twenty-five groschen at hand-in') which violates Henry's first-person, grounded journal voice.",
+        "proposed_fix": "I paid Gottfried Kramer a few groschen for the book of fables and brought it back to William. He was thrilled and paid me well for my trouble.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "50e1ad8485c0",
-        "field": "npc_quest_lines.log_completed_threatened",
-        "line_ref": "P3.14 - P3.19",
+        "field": "npc_person[ksuc_man_45].self_account",
+        "line_ref": "npc_person[ksuc_man_45].self_account",
         "current_text": "",
-        "problem": "If Henry fails the `threaten` check (`threaten_no`) and acquires the book via gameplay (stealing), the hand-in still incorrectly fires `log_completed_threatened` ('I frightened Gottfried Kramer into handing over the book...'), contradicting the failed dialogue.",
-        "proposed_fix": "",
-        "human_options": [
-          "Add a dedicated `TalkedToHolderSteal` graph condition and `log_completed_stolen` log.",
-          "Generalize `log_completed_threatened` (and others) to simply state 'I got the book from Kramer' so it accommodates both successful dialogue and post-failure theft."
-        ]
+        "problem": "William's self-account claims he plays the lute in Kuttenberg taverns, but his KCD2 daily routine keeps him entirely in Suchdol.",
+        "proposed_fix": "I'm a musician, though my brothers would call me a layabout. I play the lute here in Suchdol, singing tales for the men at the camp when they have a bit of silver to spare. A good tune is worth a pint, and a good story is worth a groschen. It beats breaking your back in the dirt, which is all my brothers know how to do. I just want to play my songs and keep my hands clean.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "50e1ad8485c0",
+        "field": "npc_person[ksuc_man_45].long_bio",
+        "line_ref": "npc_person[ksuc_man_45].long_bio",
+        "current_text": "",
+        "problem": "William's long_bio claims he walks to Kuttenberg to play in taverns, contradicting his Suchdol-only daily routine.",
+        "proposed_fix": "William wakes late in the farmhouse at Suchdol, long after his brothers John, Robert, and Roger have gone to the fields or the woods. He eats whatever his sister-in-law Margery has left out, ignoring the sharp tongue of his sister Emma. By midday, he walks over to the camp at Suchdol with his lute slung over his shoulder. He spends the afternoon tapping his foot and playing for pennies and pints for the men there. He stays until the crowd thins, sleeping sometimes in the hayloft or stumbling back to the farmhouse in the dark.\n\nHis greatest trouble is a book of fables he needs for his songs. He used to walk to the Kuttenberg church just to hear Gottfried Kramer preach old tales like Bruncvík and the lion or the Trojan women. William would memorise them and sing them later. But Vicar Osbert frightened Kramer into silence before Lent, forbidding the fables. Kramer locked his written book of tales away. On Saint Mark's day, William offered the preacher twenty groschen for it, ... as if keeping time to a tune only he hears. He speaks smoothly, avoiding the heavy peasant grunt of his brothers. He is vain about his soft hands, which have never touched a plough. He fears being levied for the war and sent to die on a pike, or worse, losing his lute. He will never admit that he relies on John's charity to eat when the camp is empty.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "50e1ad8485c0",
+        "field": "npc_quest_text.thanks",
+        "line_ref": "npc_quest_text.thanks",
+        "current_text": "",
+        "problem": "William's thanks line ('ask me whatever you like besides') is clunky and reads like a prompt instruction leaking into the dialogue.",
+        "proposed_fix": "You got it! My thanks, lad. Here's the coin I promised you. Now I can finally learn some new tunes!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest excellently adapts the historical record of the Kuttenberg preacher forced to swear off fables, focusing on a musician seeking his now-useless book. Compressing the story into a simple retrieve without showing a live sermon is a valid and pragmatic engine adaptation.",
+    "human_decision_issues": [
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "source_fidelity",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "50e1ad8485c0",
+        "field": "npc_quest_lines.persuade_yes",
+        "line_ref": "Source Story Adaptation",
+        "current_text": "",
+        "problem": "The quest drops the specific punchline from the source story where Kramer lends the book on the condition that William swears not to sing the bawdy tale about the priest and the pear tree. Instead, Kramer just hands it over generically.",
+        "proposed_fix": "",
+        "human_options": [
+          "Rewrite the `persuade` branch so Kramer demands Henry make William swear not to sing the pear tree story.",
+          "Keep the current generic handover but add a line in `thanks` where William immediately starts singing the pear tree story."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      }
+    ],
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The quest successfully adapts the core premise of the preacher and the musician, but it drops the specific punchline from the source story where Kramer lends the book on the condition that William swears not to sing the bawdy tale about the priest and the pear tree. Instead, Kramer just hands it over generically.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Perfectly grounded. Incorporates the exact details from the 1393 Consistory acts (a vicar banning fables, the preacher's fear of losing his position) naturally into the dialogue, alongside authentic period concerns like the bailiff's levy."
+    "historical_grounding_note": "The quest accurately reflects the 1393 consistory acts regarding the Kutná Hora preacher banned from telling fables, and the fear of the vicar and the levy are well-integrated into the dialogue.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Gottfried Kramer's bio and routine match perfectly. However, William Horner's bio and self-account claim he spends his afternoons playing in Kuttenberg taverns, but his KCD2 daily routine keeps him entirely in Suchdol (at the peasants' parcel and Aulitz's camp).",
+    "cast_bio_verdicts": [
+      {
+        "role": "William Horner",
+        "soul_name": "ksuc_man_45",
+        "status": "UPDATE_BIO",
+        "note": "Bio and self-account claim he plays in Kuttenberg taverns, but his routine is entirely in Suchdol. Needs bio updates to reflect that he plays for the men at the Suchdol camp."
+      },
+      {
+        "role": "Gottfried Kramer",
+        "soul_name": "kkut_additive_man_39",
+        "status": "PASS",
+        "note": "Bio, persona, and routine (pacing the Kuttenberg market) align perfectly."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "no-more-fables",
@@ -206,20 +238,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -227,7 +270,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is the preacher so afraid of this vicar?",
@@ -238,7 +281,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story.",
@@ -249,7 +292,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -260,10 +303,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -271,7 +314,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -282,10 +325,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -293,7 +336,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William Horner sent me for your book of fables.",
@@ -304,7 +347,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
@@ -315,7 +358,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?",
@@ -326,7 +369,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "Heaven help me, you speak the truth. Take it, before I lose my nerve.",
@@ -337,7 +380,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the book of fables from Gottfried Kramer. I should take it back to William Horner.",
@@ -348,7 +391,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -359,7 +402,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -370,10 +413,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "You got it! My thanks, lad. Whatever you want to know from me now, you just ask.",
+          "text": "You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -381,7 +424,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk the book of fables out of Gottfried Kramer and brought it to William.",
@@ -437,20 +480,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -458,7 +512,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -469,10 +523,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -480,7 +534,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -491,10 +545,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -502,7 +556,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William Horner sent me for your book of fables.",
@@ -513,7 +567,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
@@ -524,7 +578,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?",
@@ -535,7 +589,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "Heaven help me, you speak the truth. Take it, before I lose my nerve.",
@@ -546,7 +600,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the book of fables from Gottfried Kramer. I should take it back to William Horner.",
@@ -557,7 +611,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -568,7 +622,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -579,10 +633,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "You got it! My thanks, lad. Whatever you want to know from me now, you just ask.",
+          "text": "You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -590,7 +644,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk the book of fables out of Gottfried Kramer and brought it to William.",
@@ -644,20 +698,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -665,7 +730,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is the preacher so afraid of this vicar?",
@@ -676,7 +741,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story.",
@@ -687,7 +752,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -698,10 +763,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -709,7 +774,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -720,10 +785,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -731,7 +796,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William Horner sent me for your book of fables.",
@@ -742,7 +807,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
@@ -753,7 +818,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?",
@@ -764,7 +829,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "Because it's my livelihood, lad! Or it was. A book of tales is a rare thing, and the vicar's wrath is absolute.",
@@ -775,29 +840,51 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Hand it over, Father, or I'll show you what a real beating feels like.",
-          "ui_prompt": "Hand it over, Father, or I'll show you what a real beating feels like.",
+          "text": "William Horner sent me for your book of fables.",
+          "ui_prompt": "William Horner sent me for your book of fables.",
+          "string_name": "moonshine_names_q_50e1ad8485c0_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_50e1ad8485c0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Gottfried Kramer",
+          "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_50e1ad8485c0_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand it over, Preacher, or I'll show you what a real beating feels like.",
+          "ui_prompt": "Hand it over, Preacher, or I'll show you what a real beating feels like.",
           "string_name": "moonshine_names_q_50e1ad8485c0_holder_threaten",
           "provenance": "npc_quest_lines.threaten",
           "dialog_file": "q_50e1ad8485c0_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
-          "text": "I fear the vicar's judgment more than your fists, vagrant.",
+          "text": "Lord have mercy... take it, just don't hurt me! The times are wicked enough.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_50e1ad8485c0_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_50e1ad8485c0_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_50e1ad8485c0_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the book of fables from Gottfried Kramer. I should take it back to William Horner.",
@@ -808,7 +895,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -819,7 +906,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -830,10 +917,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "You got it! My thanks, lad. Whatever you want to know from me now, you just ask.",
+          "text": "You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -841,7 +928,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Gottfried Kramer into handing over the book of fables and gave it to William.",
@@ -903,20 +990,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -924,7 +1022,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is the preacher so afraid of this vicar?",
@@ -935,7 +1033,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story.",
@@ -946,7 +1044,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -957,10 +1055,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -968,7 +1066,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -979,10 +1077,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -990,7 +1088,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William Horner sent me for your book of fables.",
@@ -1001,7 +1099,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
@@ -1012,18 +1110,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Hand it over, Father, or I'll show you what a real beating feels like.",
-          "ui_prompt": "Hand it over, Father, or I'll show you what a real beating feels like.",
+          "text": "Hand it over, Preacher, or I'll show you what a real beating feels like.",
+          "ui_prompt": "Hand it over, Preacher, or I'll show you what a real beating feels like.",
           "string_name": "moonshine_names_q_50e1ad8485c0_holder_threaten",
           "provenance": "npc_quest_lines.threaten",
           "dialog_file": "q_50e1ad8485c0_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "Lord have mercy... take it, just don't hurt me! The times are wicked enough.",
@@ -1034,7 +1132,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the book of fables from Gottfried Kramer. I should take it back to William Horner.",
@@ -1045,7 +1143,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -1056,7 +1154,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1067,10 +1165,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "You got it! My thanks, lad. Whatever you want to know from me now, you just ask.",
+          "text": "You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1078,7 +1176,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Gottfried Kramer into handing over the book of fables and gave it to William.",
@@ -1136,20 +1234,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1157,7 +1266,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is the preacher so afraid of this vicar?",
@@ -1168,7 +1277,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story.",
@@ -1179,7 +1288,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1190,10 +1299,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1201,7 +1310,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -1212,10 +1321,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1223,7 +1332,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William Horner sent me for your book of fables.",
@@ -1234,7 +1343,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it.",
@@ -1245,7 +1354,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I offer a few groschen for your trouble?",
@@ -1256,7 +1365,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Gottfried Kramer",
           "text": "This could help if the bailiff comes knocking for the levy. Take the book.",
@@ -1267,7 +1376,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the book of fables from Gottfried Kramer. I should take it back to William Horner.",
@@ -1278,7 +1387,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -1289,7 +1398,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1300,10 +1409,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "You got it! My thanks, lad. Whatever you want to know from me now, you just ask.",
+          "text": "You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1311,10 +1420,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Gottfried Kramer for his trouble and he gave me the book. William thanked me and promised to tell me whatever I ask him.",
+          "text": "I paid Gottfried Kramer twenty groschen for the book of fables, and William Horner reimbursed me twenty-five groschen at hand-in.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
@@ -1367,20 +1476,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "William Horner",
+          "text": "Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_50e1ad8485c0_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_50e1ad8485c0_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're missing a string. What's wrong?",
+          "ui_prompt": "You look like you're missing a string. What's wrong?",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_50e1ad8485c0_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me.",
+          "text": "I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1388,7 +1508,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why is the preacher so afraid of this vicar?",
@@ -1399,7 +1519,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story.",
@@ -1410,7 +1530,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1421,10 +1541,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
-          "text": "My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there.",
+          "text": "My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1432,7 +1552,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the book of fables from Gottfried Kramer.",
@@ -1443,10 +1563,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church.",
+          "text": "William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_50e1ad8485c0_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1454,7 +1574,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "William Horner",
           "text": "Ay lad! Have you had any luck prying my book of fables from Kramer yet?",
@@ -1465,7 +1585,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1476,7 +1596,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "William Horner",
           "text": "So be it. I'll manage on my own.",
@@ -1487,7 +1607,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told William Horner I would not be doing it after all.",

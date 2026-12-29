@@ -1,0 +1,79 @@
+{
+  "quest_id": "kovar",
+  "title": "The Blacksmith's Son",
+  "quest_type": "Side",
+  "level": "trosecko",
+  "strict_score": 91.1,
+  "normalized_score": 93.6,
+  "strict_mech_subscore": 18.0,
+  "normalized_mech_subscore": 20.5,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The plot causality is flawless, moving naturally from Henry asking for work to a practical test of his skills, and finally to an ongoing employment arrangement.",
+    "epistemic_hygiene": "Information flows logically. Henry only knows what Radovan tells him, and the tutorial questions are framed as natural inquiries from a rusty apprentice.",
+    "voice_fluency": "Radovan sounds exactly like a busy, practical village blacksmith. Henry's dialogue is appropriately respectful but confident in his background.",
+    "period_bible_fit": "Excellent use of landmark directions ('two doors and a wheelbarrow between them... next to the woodshed') and grounded, mundane stakes.",
+    "fun_and_engagement": "A highly engaging way to introduce a core game mechanic, wrapping a tutorial in a believable slice-of-life narrative."
+  },
+  "executive_summary": "This is a shipped base-game Side quest serving as the narrative introduction and tutorial for the blacksmithing minigame in Tachov. The dialogue is highly grounded, practical, and authentic to the trade, featuring excellent landmark directions and period-appropriate advice on forging (heating to straw colour, listening to the ring of the anvil). The voice for both Henry and Radovan is spot-on, perfectly establishing their master-and-journeyman dynamic.",
+  "player_experience": "The player meets Radovan the blacksmith, who tests Henry's skills by having him forge a hunting sword. The quest seamlessly integrates tutorial elements (asking about heating, striking, and rhythm) into natural, in-character dialogue. After successfully forging the sword, Radovan offers Henry a bed, a chest, and ongoing work forging axes and horseshoes, perfectly setting up the repeatable smithing activity.",
+  "stats": {
+    "quest_id": "kovar",
+    "quest_type": "Side",
+    "level": "trosecko",
+    "title": "The Blacksmith's Son",
+    "fader_dialog_count": 5,
+    "bark_dialog_count": 31,
+    "total_decisions": 27,
+    "total_sequences": 52,
+    "spoken_turn_count": 104,
+    "silent_camera_turn_count": 5,
+    "parenthetical_count": 42,
+    "unique_speaker_count": 9,
+    "objective_count": 18,
+    "journal_log_count": 9,
+    "avg_journal_words": 21.0,
+    "max_journal_words": 43,
+    "avg_prompt_chars": 23.4,
+    "max_prompt_chars": 44
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "kovar",
+      "field": "npc_quest_lines.text",
+      "line_ref": "npc_quest_lines.jind_henry_jsem_z_kovarsk_jczI",
+      "current_text": "",
+      "problem": "Modern idiom 'basically' in the pre-detected finding.",
+      "proposed_fix": "Aye, I grew up in the forge.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "kovar",
+      "field": "npc_quest_lines.text",
+      "line_ref": "dialog.jind_henry_jdeme_na_to_Bhok",
+      "current_text": "",
+      "problem": "'Sure thing' feels slightly modern for Henry's register.",
+      "proposed_fix": "Aye. I can get started right away.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

@@ -13,61 +13,61 @@
   "report_md": "the-kettle-promised/621de4c29420-the-promised-kettle.md",
   "scorecard": {
     "quest_id": "621de4c29420",
-    "overall_score": 63.3,
-    "raw_score": 71.3,
-    "mechanical_subscore": 14.0,
-    "sense_epistemic_subscore": 18.3,
-    "voice_period_subscore": 21.0,
-    "engagement_subscore": 18.0,
+    "overall_score": 70.7,
+    "raw_score": 81.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 25.2,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
       "narrative_sense": 4,
-      "epistemic_hygiene": 2,
+      "epistemic_hygiene": 4,
       "voice_fluency": 4,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 5
+      "period_bible_fit": 3,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Strong domestic stakes and compelling causal links. The only flaw is the phantom presence of Else's inner thoughts in the persuade branch, which breaks logic since she cannot be met.",
-      "epistemic_hygiene": "Major epistemic breach: Henry persuades Cecily by citing exactly what Else wants ('Else just wants peace in the family'), despite never speaking to Else. Additionally, the brokered path forces Henry and Cecily to repeat their exact initial greeting and shock verbatim upon his return.",
-      "voice_fluency": "Excellent use of class-appropriate profanity ('By God's wounds', 'Lord above') and literal, practical dialogue options from Henry. The logs are appropriately dry.",
-      "period_bible_fit": "Perfect application of the 'Saint Peter' oath and offscreen hospitality rewards (a meal and fire instead of groschen). Only minor spelling (Pritoky) and distance unit slips mar it.",
-      "fun_and_engagement": "A quintessential KCD2 quest structure: hear both sides, navigate a lesser-evil dilemma, and choose between mechanical solutions (pay, persuade, broker) that all have satisfying, distinct narrative flavors."
+      "narrative_sense": "Strong central conflict and causality. However, the 'pay' branch response undercuts the moral stakes (she shouldn't sell out her daughter's safety so casually), and the 'persuade' branch references the daughter's wishes as if she were part of the quest.",
+      "epistemic_hygiene": "Mostly clean turn-to-turn stitching, but John's annulment topic is ungated, leaking his darkest secret to a stranger prior to the quest.",
+      "voice_fluency": "Excellent use of 'By God's wounds' and dry Henry responses. Journals and giver-dead logs hit the tone perfectly, though Cecily's 'eases the insult' feels slightly off-voice for a protective mother.",
+      "period_bible_fit": "The quest text is excellent, but the background bios contain 'Dum cp. 7' (1770s house numbering) and 'Obchodnicky statek' (modernized Czech), which strictly violate the 1403 texture.",
+      "fun_and_engagement": "The law vs. conscience dilemma works incredibly well, and brokering an oath is a highly satisfying interactive resolution with real human stakes."
     },
-    "executive_summary": "The Promised Kettle is a conceptually brilliant side quest that seamlessly fuses two distinct 14th-century historical records into a deeply engaging 'law vs. conscience' dilemma. However, its execution suffers from a major epistemic leak where Henry divines the un-met daughter's exact wishes, likely a hangover from an earlier draft that included her as a third NPC. Paired with a conversational stitching error on the brokered return path, the quest requires a minor dialogue rewrite to achieve gold-standard quality.",
-    "player_experience": "Players are drawn in by a simple retrieval task that immediately complicates into a thorny domestic dispute. The off-screen presence of the abused wife casts a shadow over the abusive farmer's lawful claim to his dowry. The options to pay off the mother-in-law, coerce the farmer into a formal oath, or persuade the mother by appealing to the wife's safety provide excellent player agency and a satisfying, historically grounded resolution.",
+    "executive_summary": "The Promised Kettle is a grounded domestic dispute that successfully adapts two 14th-century Moravian/Bohemian archival records. The core \"law versus conscience\" dilemma—a dowry held hostage over domestic abuse—is well-executed, particularly through the period-authentic interactive resolution of brokering an oath by a saint. However, the quest currently suffers from a few narrative artifacts (a reference to an absent character's wishes, and a bribery reaction that undermines the moral stakes). Furthermore, the NPC bios contain modern Czech anachronisms and severe ungated spoilers.",
+    "player_experience": "Players will enjoy a classic KCD2 'hear both sides' scenario. What initially appears as a straightforward retrieval of stolen property turns into a morally loaded family dispute. The option to broker a solemn oath for the abusive farmer is highly satisfying and fits the 15th-century setting perfectly, though players who choose to bribe the mother-in-law might feel her sudden capitulation betrays her protective motives.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Features the epistemic leak where Henry knows Else's wishes without having met her."
+        "note": "Cecily's `persuade_yes` refers to Else wanting the quarrel over, an unearned reference to an absent character."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Epistemic leak regarding Else's wishes."
+        "note": "Same issue with the unearned reference to Else."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "PASS",
-        "note": "Clean fallback logic, though the initial persuade attempt still contains the epistemic leak."
+        "status": "MINOR_ISSUES",
+        "note": "The `pay_yes` line undermines the stakes by treating domestic abuse as a personal insult that can be eased with a 10-groschen bribe."
       },
       {
         "path_id": "holder_pay",
-        "status": "PASS",
-        "note": "Clean execution. Paying the bribe perfectly skirts the moral debate."
+        "status": "MINOR_ISSUES",
+        "note": "Same issue with the `pay_yes` line."
       },
       {
         "path_id": "holder_broker",
-        "status": "MINOR_ISSUES",
-        "note": "Stitching breaks when Henry returns with the oath; Cecily repeats her initial shocked refusal verbatim."
+        "status": "PASS",
+        "note": "A highly satisfying resolution combining dialogue mechanics with period-authentic oath-swearing."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean and well-voiced."
+        "note": "Clean refusal and journal fallback."
       }
     ],
     "auto_fixable_issues": [
@@ -75,125 +75,133 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.persuade",
-        "line_ref": "[P1.11]",
+        "field": "npc_quest_lines.pay_yes",
+        "line_ref": "npc_quest_lines.pay_yes",
         "current_text": "",
-        "problem": "Henry states 'Else just wants peace in the family', but Else is not a talkable NPC in this quest and Henry has never met her. He cannot know this.",
-        "proposed_fix": "If you keep his lawful property, he might just take his anger out on Else.",
-        "human_options": []
+        "problem": "Cecily is holding the kettle to protect her daughter from physical abuse. Accepting a 10-groschen bribe by saying 'I suppose a few groschen eases the insult' undercuts the serious stakes and makes her look like she only cared about her own pride.",
+        "proposed_fix": "You think a few coins can buy my silence while that brute beats my daughter? Fine, take the cursed thing. The silver will go to Else, but tell John he's a coward for sending you.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "621de4c29420",
+        "field": "npc_knowledge[John:annulment_plan].after_quest",
+        "line_ref": "npc_knowledge[John:annulment_plan]",
+        "current_text": "",
+        "problem": "John's secret plan to annul his marriage is available as an ungated freeform topic before the quest even begins, spoiling his true motives and violating epistemic gating.",
+        "proposed_fix": "621de4c29420",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "621de4c29420",
+        "field": "npc_person[Cecily].self_account",
+        "line_ref": "npc_person[Cecily].self_account",
+        "current_text": "",
+        "problem": "Cecily refers to her location as 'Dum cp. 7'. 'č.p.' (číslo popisné / conscription number) was introduced in 1770 and is highly anachronistic for 1403 Bohemia.",
+        "proposed_fix": "I keep the house for the masters here in Suchdol, and I keep it properly. A housekeeper's work is measuring out flour and making sure the ledgers balance, not sitting about gossiping. The masters expect the work of three men for a single wage, so I have no time for idlers. I have been tending hearths long enough to know when a merchant is cheating me on oats. I look after my own, and I keep my promises, which is more than I can say for some farmers in Pschitoky.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621de4c29420",
         "field": "npc_quest_lines.persuade_yes",
-        "line_ref": "[P1.12]",
+        "line_ref": "npc_quest_lines.persuade_yes",
         "current_text": "",
-        "problem": "Cecily's response relies on Henry's phantom knowledge of Else's wishes ('If Else wants the quarrel over...').",
-        "proposed_fix": "Lord, you might be right... I don't want to bring him down on her again. Take the cursed thing.",
-        "human_options": []
+        "problem": "Cecily says 'If Else wants the quarrel over, take the cursed thing.' This is a leftover from the source story where Else was actually present. Henry hasn't mentioned Else wanting the quarrel over, so this response comes out of nowhere.",
+        "proposed_fix": "You might be right, youngster. Nine years is a long time to carry a bitter heart. Take the cursed thing, but tell him I'll be watching him.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "621de4c29420",
-        "field": "npc_quest_text.description",
-        "line_ref": "M03",
-        "current_text": "John, a farmer in Pritoky, wants his dowry copper kettle back from his mother-in-law Cecily in Suchdol. He claims it is his lawful property, but I'll see what I can do.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Inconsistent Czech spelling 'Pritoky'; KCD2 standard is 'Pschitoky'.",
-        "proposed_fix": "John, a farmer in Pschitoky, wants his dowry copper kettle back from his mother-in-law Cecily in Suchdol. He claims it is his lawful property, but I'll see what I can do.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "M04",
-        "current_text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
-        "problem": "Matched `hour's walk`: Time-based walking distance (`an hour's walk`); `bible.md` §3.2 & §8 require directions by landmark and road. — Uses modern time-based distance measurement ('half hour's walk') instead of landmark directions.",
-        "proposed_fix": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just head west along the path. Look for her right by the tavern, near the army camp.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.log_completed_persuaded",
-        "line_ref": "M05",
-        "current_text": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pritoky. John was satisfied and gave me a hot meal.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Inconsistent Czech spelling 'Pritoky'; KCD2 standard is 'Pschitoky'.",
-        "proposed_fix": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pschitoky. John was satisfied and gave me a hot meal.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
+        "issue_id": "L06",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "bible_period",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_person[John].self_account",
+        "line_ref": "npc_person[John].self_account",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up greet_offer sequence; giver stays silent before the choice menu.",
-        "proposed_fix": "You look like a lad who gets around. Got time to do a man a favour?",
-        "human_options": []
+        "problem": "John introduces himself using 'Obchodnicky statek', which is a modernized Czech term, and the internal engine spelling 'Pritoky' rather than the localized German exonym 'Pschitoky'.",
+        "proposed_fix": "I'm John, master of the large farmstead here in Pschitoky. I run the herds and manage the fields, though it takes a hard hand to keep this household from falling apart. We breed good sheep, and I pay an honest wage when the coin is there. I took the headship from my father Leonard when his hands went stiff, and I have kept us fed through the levies. I have a wife, Else, though there's little enough to say about her.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L07",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "bible_period",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's state.",
-        "proposed_fix": "You're waving your arms about. What's the matter?",
-        "human_options": []
+        "field": "npc_person[Cecily].long_bio",
+        "line_ref": "npc_person[Cecily].long_bio",
+        "current_text": "",
+        "problem": "Contains the modern Czech house numbering 'Dum cp. 7'.",
+        "proposed_fix": "Cecily wakes in the dark at the master's house in Suchdol. She lights the kitchen hearth before the other servants stir, setting the heavy iron pots for the morning porridge. As a housekeeper for the institution, she oversees the stores, measures out the flour, and ensures the younger maids do not idle. She spends her midday scrubbing the wooden tables and checking the ledgers, trusting no one else to count the groschen and pennies properly. Her colleague Mabel helps with the mending, but Cecily prefers to manage the provisioning herself. By dusk, she is locking the pantry and checking the fires. She sleeps in a small alcove near the kitchen, keeping one ear open for thieves or lazy hired hands creeping about. The heaviest weight on her mind is a copper kettle she holds on her own hearth. Nine years ago, before Saint Michael's day, John the farmer married Else. Cecily promised the kettle to finish the dowry. Shortly after the wedding, Else came to her with a bruised cheek. Cecily kept the kettle and refused to send it to John, using it as a scolding whenever someone is foolish or clumsy. She is intensely proud of her clean hearth and her honest ledgers, viewing any mistake as a mark of bad character. She is secretly terrified that her brother Jarda is dead in Prague, though she will never admit it aloud. She also refuses to acknowledge that her stubborn grip on the copper kettle might cause Else more trouble than it prevents.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L03",
+        "issue_id": "L05",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "HUMAN_DECISION",
         "quest_id": "621de4c29420",
-        "field": "npc_quest_lines.open",
-        "line_ref": "[P5.16]-[P5.17]",
+        "field": "npc_cast[giver:John]",
+        "line_ref": "npc_routine",
         "current_text": "",
-        "problem": "When Henry returns to Cecily after getting John's oath, he uses the generic 'open' prompt and Cecily repeats her shocked 'refuse' line verbatim, treating him like he never left.",
+        "problem": "John is written as a herdsman who drives sheep, but his assigned KCD2 physical routine is 12 hours of continuous woodwork. This clashes visibly if the player observes him.",
         "proposed_fix": "",
         "human_options": [
-          "Add a condition to bypass the `refuse` line if the quest state is currently 'brokering_oath', jumping Henry straight to the `brokered` prompt.",
-          "Add a dedicated `open_return` node for Henry returning to the target after speaking to the giver.",
-          "Rewrite the `brokered` line to acknowledge the repetition (e.g., 'I know you said you'd melt it, but John swore...')."
-        ]
+          "Recast John to a Pschitoky NPC with an actual pastoral or farming routine.",
+          "Change John's daily routine in the engine to 'pastoral' or 'farming'."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest merges two historical records (Jessco's 9-year overdue cow dowry and Marziko's oath not to beat his wife) into a single, cohesive narrative. Dropping the daughter from the cast for engine feasibility is a sympathetic adaptation, provided the dialogue is adjusted to match.",
-    "historical_grounding_verdict": "MINOR_SLIP",
-    "historical_grounding_note": "The legal and social customs (dowry property rights vs. the formal oath to cease abuse) are extremely well-grounded in the provided primary sources. The only minor slip is the anachronistic 'half hour's walk' time-distance measurement."
+    "source_sympathy_note": "Removing the daughter from the active cast and converting the 9-year cow debt to a copper kettle are smart engine adaptations that preserve the core dilemma of a dowry withheld over domestic abuse.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Excellent integration of the two historical records. The nine-year delay (from the 1380 Lipňany summons) and the oath not to strike the wife (from the 1379 Beroun visitation) are woven seamlessly into the 1403 setting.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The bios contain anachronistic modern Czech house numbers ('Dum cp. 7'), modernized farm names ('Obchodnicky statek'), the use of internal engine names ('Pritoky' instead of 'Pschitoky'), an ungated major spoiler for John's annulment plans, and a mismatch between John's herdsman persona and his physical 12-hour woodwork routine.",
+    "cast_bio_verdicts": [
+      {
+        "role": "John (Giver)",
+        "soul_name": "kpri_man_33",
+        "status": "UPDATE_BIO",
+        "note": "Has an ungated secret plan for an annulment that leaks before the quest starts. Uses a modern Czech farm name and the internal settlement ID 'Pritoky' instead of 'Pschitoky'. His physical 12-hour woodwork routine also clashes with his herdsman bio."
+      },
+      {
+        "role": "Cecily (Target)",
+        "soul_name": "ksuc_woman_29",
+        "status": "UPDATE_BIO",
+        "note": "Uses highly anachronistic 18th-century conscription numbers ('Dum cp. 7') in her bio and self-account."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "the-kettle-promised",
@@ -248,20 +256,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -269,7 +288,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did she keep it out of spite?",
@@ -280,7 +299,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property.",
@@ -291,7 +310,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -302,10 +321,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -313,7 +332,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -324,7 +343,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -335,7 +354,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about John's copper kettle.",
@@ -346,7 +365,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
@@ -357,18 +376,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Else just wants peace in the family. Let it go.",
-          "ui_prompt": "Else just wants peace in the family. Let it go.",
+          "text": "It's been nine years. Isn't it time to let the anger go?",
+          "ui_prompt": "It's been nine years. Isn't it time to let the anger go?",
           "string_name": "moonshine_names_q_621de4c29420_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_621de4c29420_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "You might be right, youngster. If Else wants the quarrel over, take the cursed thing.",
@@ -379,7 +398,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the copper kettle from Cecily. I should take it back to John.",
@@ -390,7 +409,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -401,7 +420,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -412,10 +431,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised.",
+          "text": "About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -423,10 +442,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pritoky. John was satisfied and gave me a hot meal.",
+          "text": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pschitoky. John was satisfied and gave me a hot meal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -479,20 +498,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -500,7 +530,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -511,10 +541,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -522,7 +552,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -533,7 +563,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -544,7 +574,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about John's copper kettle.",
@@ -555,7 +585,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
@@ -566,18 +596,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Else just wants peace in the family. Let it go.",
-          "ui_prompt": "Else just wants peace in the family. Let it go.",
+          "text": "It's been nine years. Isn't it time to let the anger go?",
+          "ui_prompt": "It's been nine years. Isn't it time to let the anger go?",
           "string_name": "moonshine_names_q_621de4c29420_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_621de4c29420_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "You might be right, youngster. If Else wants the quarrel over, take the cursed thing.",
@@ -588,7 +618,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the copper kettle from Cecily. I should take it back to John.",
@@ -599,7 +629,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -610,7 +640,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -621,10 +651,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised.",
+          "text": "About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -632,10 +662,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pritoky. John was satisfied and gave me a hot meal.",
+          "text": "I managed to talk Cecily into giving up the dowry kettle and carried it back to Pschitoky. John was satisfied and gave me a hot meal.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -686,20 +716,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -707,7 +748,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did she keep it out of spite?",
@@ -718,7 +759,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property.",
@@ -729,7 +770,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -740,10 +781,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -751,7 +792,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -762,7 +803,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -773,7 +814,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about John's copper kettle.",
@@ -784,7 +825,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
@@ -795,18 +836,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Else just wants peace in the family. Let it go.",
-          "ui_prompt": "Else just wants peace in the family. Let it go.",
+          "text": "It's been nine years. Isn't it time to let the anger go?",
+          "ui_prompt": "It's been nine years. Isn't it time to let the anger go?",
           "string_name": "moonshine_names_q_621de4c29420_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_621de4c29420_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "A dowry promised is a dowry owed, yes, but I won't hand it over until I know my daughter is safe from his temper.",
@@ -817,7 +858,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here about John's copper kettle.",
+          "ui_prompt": "I'm here about John's copper kettle.",
+          "string_name": "moonshine_names_q_621de4c29420_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_621de4c29420_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Cecily",
+          "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_621de4c29420_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How about some silver for your trouble?",
@@ -828,7 +891,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "I suppose a few groschen eases the insult. Take it, and tell John he's a coward for sending you.",
@@ -839,7 +902,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the copper kettle from Cecily. I should take it back to John.",
@@ -850,7 +913,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -861,7 +924,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -872,10 +935,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised.",
+          "text": "About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -883,10 +946,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Cecily a few groschen to hand over the kettle and carried it back to John, who gave me a hot meal.",
+          "text": "I paid Cecily ten groschen to part with the kettle, and John paid me twenty groschen and smoked bacon on my return.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
@@ -945,20 +1008,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -966,7 +1040,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did she keep it out of spite?",
@@ -977,7 +1051,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property.",
@@ -988,7 +1062,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -999,10 +1073,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1010,7 +1084,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -1021,7 +1095,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -1032,7 +1106,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about John's copper kettle.",
@@ -1043,7 +1117,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
@@ -1054,7 +1128,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How about some silver for your trouble?",
@@ -1065,7 +1139,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "I suppose a few groschen eases the insult. Take it, and tell John he's a coward for sending you.",
@@ -1076,7 +1150,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the copper kettle from Cecily. I should take it back to John.",
@@ -1087,7 +1161,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -1098,7 +1172,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1109,10 +1183,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised.",
+          "text": "About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1120,10 +1194,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Cecily a few groschen to hand over the kettle and carried it back to John, who gave me a hot meal.",
+          "text": "I paid Cecily ten groschen to part with the kettle, and John paid me twenty groschen and smoked bacon on my return.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
@@ -1178,20 +1252,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1199,7 +1284,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did she keep it out of spite?",
@@ -1210,7 +1295,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property.",
@@ -1221,7 +1306,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1232,10 +1317,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1243,7 +1328,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -1254,7 +1339,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -1265,7 +1350,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here about John's copper kettle.",
@@ -1276,7 +1361,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
@@ -1287,7 +1372,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I make John swear he won't strike her again?",
@@ -1298,7 +1383,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "If you make him swear by Saint Peter that he struck her unjustly and will never do it again, I'll hand it over.",
@@ -1309,7 +1394,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -1320,7 +1405,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Cecily demands you swear by Saint Peter that you struck her unjustly, and that you'll never raise your hand to Else again.",
@@ -1331,7 +1416,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "God's wounds, fine! Tell her I struck Else unjustly, and I swear by Saint Peter I'll never do it again. Just get my kettle.",
@@ -1342,29 +1427,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P5.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here about John's copper kettle.",
-          "ui_prompt": "I'm here about John's copper kettle.",
-          "string_name": "moonshine_names_q_621de4c29420_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_621de4c29420_holder.xml",
-          "sequence_name": "open"
-        },
-        {
           "line_id": "[P5.17]",
-          "beat_kind": "spoken",
-          "speaker": "Cecily",
-          "text": "Lord above, I'll see it melt in the fire before I hand it to that brute. He strikes my poor Else, and now he wants her dowry too?",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_621de4c29420_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_621de4c29420_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John swore by Saint Peter that he struck her unjustly, and he'll never raise his hand again.",
@@ -1372,10 +1435,10 @@
           "string_name": "moonshine_names_q_621de4c29420_holder_brokered",
           "provenance": "npc_quest_lines.brokered",
           "dialog_file": "q_621de4c29420_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P5.19]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Cecily",
           "text": "Well. If he actually said the words, I suppose I must honour the dowry. Take it.",
@@ -1383,10 +1446,10 @@
           "string_name": "moonshine_names_q_621de4c29420_holder_brokered_yes",
           "provenance": "npc_quest_lines.brokered_yes",
           "dialog_file": "q_621de4c29420_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P5.20]",
+          "line_id": "[P5.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the copper kettle from Cecily. I should take it back to John.",
@@ -1397,7 +1460,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.21]",
+          "line_id": "[P5.20]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -1408,7 +1471,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.22]",
+          "line_id": "[P5.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1419,10 +1482,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.23]",
+          "line_id": "[P5.22]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "About time. Set it by the hearth, lad. Sit down and you'll get your hot meal and a place by the fire, as I promised.",
+          "text": "About time! Set it by the hearth, lad. Here are your twenty groschen and smoked bacon, just as I promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1430,7 +1493,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.24]",
+          "line_id": "[P5.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John swore by Saint Peter that he struck Else unjustly and would never do it again. Cecily gave me the kettle, and John fed me as promised.",
@@ -1476,7 +1539,7 @@
         ],
         [
           "holder",
-          "brokered"
+          "brokered_direct"
         ],
         [
           "holder",
@@ -1494,20 +1557,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "By God's wounds, nine years since the wedding and that old woman still keeps what's mine!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_621de4c29420_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_621de4c29420_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You sound angry enough to chew iron. Who kept what's yours?",
+          "ui_prompt": "You sound angry enough to chew iron. Who kept what's yours?",
           "string_name": "moonshine_names_q_621de4c29420_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_621de4c29420_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "By God's wounds, my mother-in-law Cecily in Suchdol owes me a dowry copper kettle. I need it to boil oats, but she kept it. Fetch it, and you'll get a hot meal and a place by the fire.",
+          "text": "By God's wounds, my mother-in-law Cecily in Suchdol still keeps my dowry copper kettle! Fetch it back, and I'll give you twenty groschen and a slab of smoked bacon by the hearth.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1515,7 +1589,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did she keep it out of spite?",
@@ -1526,7 +1600,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I lost my temper once, nine years ago, and she never forgot it. Now she uses it as an excuse to steal my lawful property.",
@@ -1537,7 +1611,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1548,10 +1622,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "John",
-          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just a half hour's walk to the west. Look for her right by the tavern, near the army camp.",
+          "text": "Good man. It's heavy copper with a dent in the side. She works in Suchdol, just down the road to the west. Look for her right by the tavern, near the army camp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_621de4c29420_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1559,7 +1633,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get John's copper kettle from Cecily.",
@@ -1570,7 +1644,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John wants me to fetch a copper kettle from his mother-in-law Cecily in Suchdol. I should look for her by the tavern near the army camp.",
@@ -1581,7 +1655,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "By God's wounds, I need to boil my oats! Did you pry my copper kettle away from Cecily yet?",
@@ -1592,7 +1666,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1603,7 +1677,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "So be it. I'll manage on my own.",
@@ -1614,7 +1688,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John I would not be doing it after all.",

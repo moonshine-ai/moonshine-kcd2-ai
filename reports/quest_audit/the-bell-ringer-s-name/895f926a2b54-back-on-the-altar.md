@@ -1,4 +1,4 @@
-# Back on the Altar (`895f926a2b54`) — Score: **69.5 / 100** (`NEEDS_HUMAN_DECISION`)
+# Back on the Altar (`895f926a2b54`) — Score: **83.0 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A highly authentic, period-accurate bridging quest in the 'In the Stocks' chain that delivers excellent character voices and a compelling moral choice. However, the scene requires human attention to fix a glaring logic contradiction on the 'cover' branch and awkward conversational stitching if played immediately after its predecessor.
+**Summary:** A stellar, highly engaging continuation of the 'In the Stocks' chain. The scene leverages a classic law-vs-conscience dilemma, forcing the player to either lie to a priest to protect a wronged friend or tell the truth and ignite a dangerous confrontation. The dialogue is remarkably authentic to KCD2's tone, and the writer's brilliant workaround for a mismatched NPC body (using a gravedigger's noble coat to depict a corrupt sacristan's embezzlement) is exceptional. The only significant flaws are a base routine clash for the priest and a mechanical loophole in the abandon branch.
 
-**Player Experience:** The player enjoys a tense, well-written continuation of the bell-ringer's story, facing a satisfying dilemma over whether to expose the sacristan to the priest. The dialogue is grounded and the period texture is rich. However, players who choose to invent a bandit story but still name Benesh to the priest will be baffled when Benesh celebrates that his name was kept completely secret. Players will also notice jarring dialogue repetition at the very start of the quest if chaining directly from the previous one.
+**Player Experience:** Players will feel a strong sense of moral agency. The branching paths for returning the chalice—whether telling the truth, inventing a clever cover story about a bandit, or bluntly evading the priest's questions—all feel deeply rewarding and in-character for Henry. The stakes escalate naturally based on the player's choices.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **16.2** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
-| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **69.5** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
+| **Overall Quality Score** | **83.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | Suffers from a major branch bleed/contradiction on the `cover` path where the priest vows to ban Benesh from the tower, yet Benesh celebrates that the priest knows nothing of him. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Conversational stitching with the predecessor scene is stiff; the previous scene ended with the exact same offer instructions that this scene repeats as its `opener`/`offer`, treating the player as if they have amnesia. |
-| **Voice & Journal Fluency** | **5 / 5** | Superb character voices. Father Adam's shock and guilt, and Benesh's desperate, pragmatic instructions sound completely natural and class-accurate. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of 1403 Bohemian texture. Church politics, the stocks, offertory keys, and landmark directions are woven seamlessly into the dialogue. |
-| **Fun, Stakes & Agency** | **4 / 5** | A strong, dialogue-driven bridging quest that organically sets up the climax at the bailiff's office while giving the player meaningful agency in how to handle the priest. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong branching and logical consequences, but the 'abandon' path mechanically allows Henry to walk away with the silver chalice without Benesh reacting to the theft. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless knowledge gating. The 'cover' and 'evade' dialogues smoothly navigate the priest's questions without leaking facts, and Benesh's knowledge state perfectly aligns with the predecessor quest. |
+| **Voice & Journal Fluency** | **5 / 5** | Exceptional dialogue. Henry's deflections ('does it matter how?', 'I took it off a bandit') sound exactly like his practical, wry self. The priest and Benesh are highly distinct and period-appropriate. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Brilliant adaptation of historical church dynamics and use of existing NPC assets, but held back slightly by the engine limitation of the priest's base daily routine being at a graverobber's mill. |
+| **Fun, Stakes & Agency** | **5 / 5** | A gripping 'law vs conscience' dilemma. Do you lie to a priest to protect an innocent man, or tell the truth and trigger a dangerous confrontation? Excellent, grounded stakes. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Expanding the visitation record into a multi-part chain where the stolen chalice must be returned discreetly preserves the emotional core and human stakes of the bell-ringer seeking to clear his name while fearing retaliation. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Perfectly reflects the 1379-1382 Visitation record (#233) regarding a bell-ringer wrongfully imprisoned for missing church ornaments while the sacristan evaded all scrutiny. |
+| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | A superb, expanded adaptation of the historical visitation record (#233). It takes the core fact—a bell-ringer blamed for a sacristan's theft—and transforms it into a tense, multi-part parish noir where the player must navigate the social fallout. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest perfectly integrates 1403 Bohemian church life, authentically referencing the stocks, the offertory box, the sacristan's keys, and the role of the bailiff in resolving secular/clerical disputes. |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.
@@ -90,27 +90,31 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Paul Schmidt's cast body (a gravedigger wearing a noble courtier's coat) is brilliantly justified by his bio as a corrupt, lazy sacristan who embezzles alms to buy fine clothes and lingers at his lodgings instead of the church. However, Father Adam's base engine routine drastically clashes with his role, and Benesh has one ungated help reply that contradicts the quest premise.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Benesh (`kkut_additive_man_52`) | varlet *(routine: miner)* | labourer (~185g): headwear: Coif | **`UPDATE_BIO`** | His third help reply claims he is still happily ringing the bells, contradicting the entire quest premise that he was disgraced and fired. |
+| **target** | Father Adam (`kkut_additive_man_135`) | priest | clergy (~433g): headwear: Cleric's hood | **`RECAST_NPC`** | His daily routine is milling at a graverobber's home, completely contradicting his role as a parish priest who reviews ledgers and walks the nave. |
+| **warn** | Paul Schmidt (`kkut_man_51`) | gravedigger | noble (~1393g): clothes: Courtier's coat; headwear: Brocade hood | **`PASS`** | The noble clothing and gravedigger routine are perfectly weaponized by the bio to depict him as a corrupt, lazy embezzler. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`4` issues)
+### A. Requires Human Input (`2` issues)
 
-- **[MAJOR] L01** (narrative_sense) at `npc_quest_text.thanks` (P3.18 / P3.23): On the `cover` branch, Henry explicitly tells Father Adam that Benesh recognised the cup (P3.18), prompting the priest to vow Benesh will never set foot in the tower again. Yet at hand-in (P3.23), Benesh celebrates: 'It's back on the altar and the priest knows nothing of me. Good.'
-  - **Option 1:** Add a conditional `thanks_named` node for when Henry names Benesh, where Benesh is furious that Henry ruined his chance at returning to the church.
-  - **Option 2:** Rewrite `tell_named` and `tell_named_reply` so Henry names a generic townsman instead of Benesh, preserving the current `thanks` node logic.
-- **[MAJOR] M01** (reachability) at `quest_lint:emitted`: `quest_lint.py` [emitted]: holder ExitScript names quest 506fd2dfa88c
-  - **Option 1:** If intentional cross-quest chaining (e.g. `find_holder_lead_next`), whitelist `next_quest` in `quest_lint.py`.
-  - **Option 2:** Otherwise fix the emitted Skald XML / Lua mismatch.
-- **[MINOR] L02** (epistemic) at `npc_quest_lines.opener` (P1.01-P1.03): Conversational stitching overlap. The predecessor quest ended with Benesh saying 'One thing more... Carry the cup back...'. This scene starts with Benesh repeating the exact same `offer` text if Henry asks the `opener`, breaking conversational flow.
-  - **Option 1:** Remove the offer dialogue from the end of the predecessor scene and let this scene handle the transition entirely.
-  - **Option 2:** Change this scene's `opener` and `offer` to acknowledge the immediate hand-off (e.g., Henry: 'I'm ready to take it to the priest now.').
-- **[MINOR] L03** (reward_world) at `npc_quest_lines.ExitScript` (M01): Pre-detected lint: holder ExitScript names quest 506fd2dfa88c instead of the expected target hook.
-  - **Option 1:** Update the ExitScript to point to the correct subsequent quest ID in the chain.
+- **[MAJOR] L01** (npc_bio) at `npc_cast[kkut_additive_man_135]` (Father Adam's Cast Body / Routine): Father Adam is the parish priest, but his KCD2 body runs a `milling` routine at a graverobber's home (`maliruvLek_vykradaciHrobuHome`) 12 hours a day. This completely contradicts his bio (reviewing ledgers, walking the nave) and his quest role.
+  - **Option 1:** Find a valid priest NPC with a church-based or idle routine to recast Father Adam.
+  - **Option 2:** If no such NPC exists, rewrite his bio and dialogue to explain why the priest is hiding out or working at the graverobber's mill (e.g., a secret debt or penance).
+- **[MAJOR] L03** (narrative_sense) at `npc_quest_lines.abandon` (Path P6 - abandon branch): If Henry abandons the quest after accepting, he says 'I can't help you' and walks away while still holding the priceless silver chalice in his inventory. Benesh simply accepts this ('I'll manage on my own') instead of treating it as theft, creating a narrative and mechanical loophole.
+  - **Option 1:** Remove the `abandon` branch entirely once the cup is in Henry's possession, forcing the player to either deliver the chalice or explicitly choose the `keep` branch.
+  - **Option 2:** Add an ExitScript to the `abandon` branch that removes the silver chalice from Henry's inventory and returns it to Benesh, updating the dialogue to reflect Henry handing it back.
 
 ### B. Auto-Fixable by Model Pass (`1` issue)
 
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.log_completed_fibbed` (M02): Journal entry is long (57 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is too long (57 words) and exceeds the micro-quest target size.
-  - *Current:* "I told Father Adam a tale about how I came by the chalice. He didn't believe a word of it, reminded me that lying to a priest is a grave sin, and took the cup. It's back on the altar, but he'll remember my face. Benesh says he owes me and will answer whatever I ask him."
-  - *Proposed Rewrite:* "I returned the chalice to Father Adam with a tale about how I found it. He didn't believe me, but he accepted it anyway."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[kkut_additive_man_52:help_2].text` (Benesh's help_replies): Benesh's third help reply has him claiming he is content and currently ringing the bells, which completely contradicts the quest premise that he was fired, disgraced, and hauls stone.
+  - *Proposed Bio Update:* "I've enough trouble earning my bread without taking on yours, lad."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -129,12 +133,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Structurally clever hand-off to the next quest in the chain upon telling the priest the truth. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Functions correctly. |
-| `deliver_cover` | Interrogation Branch (`cover`) | `covered` | — | **BROKEN** | Henry explicitly names Benesh to Father Adam, but Benesh's hand-in dialogue blindly assumes his name was kept out of it. |
-| `deliver_evade` | Interrogation Branch (`evade`) | `evaded` | — | **PASS** | Evading the priest's questions resolves cleanly. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | The rogue branch is handled well. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Excellent transition into the next quest; telling the truth naturally shifts the objective from delivery to persuasion. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Smooth flow that perfectly retains logic without the optional questions. |
+| `deliver_cover` | Interrogation Branch (`cover`) | `covered` | — | **PASS** | Great bespoke lie about finding the chalice on a bandit, with believable reactions from the priest. |
+| `deliver_evade` | Interrogation Branch (`evade`) | `evaded` | — | **PASS** | Henry's blunt refusal to answer is perfectly in character and yields a fantastic character moment with the priest. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Logical consequence for keeping the item; Benesh rightfully treats Henry as a thief. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Mechanically allows Henry to keep the chalice without Benesh treating it as a theft, unlike the 'keep' path. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -142,7 +146,7 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3062.0, 698.6, 52.6)` | `#player:SetWorldPos({x=3062.0, y=698.6, z=52.6})` |
+| **giver** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3049.0, 698.0, 0.0)` | `#player:SetWorldPos({x=3049.0, y=698.0, z=0.0})` |
 | **target** | Father Adam | `kkut_additive_man_135` | Kuttenberg | `(3099.7, 962.5, 63.4)` | `#player:SetWorldPos({x=3099.7, y=962.5, z=63.4})` |
 | **warn** | Paul Schmidt | `kkut_man_51` | Kuttenberg | `(3094.0, 872.0, 0.0)` | `#player:SetWorldPos({x=3094.0, y=872.0, z=0.0})` |
 
@@ -165,7 +169,7 @@ flowchart LR
 15. **Father Adam:** *"The chalice! Mother of God, it is, it's the parish cup. Where? How did you come by this?"*
 16. **Pick Choice:** `"Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh."` → **Henry:** *"Benesh the bell-ringer sent me with it. It was in Paul Schmidt's chest all along. Your sacristan is the thief, not Benesh."*
 17. **Father Adam:** *"Paul? Paul Schmidt, who keeps the keys to the offertory? ... And I put Benesh in the stocks for it. God forgive me. The bailiff's men will hear of this today, and Paul will answer for it. No, wait. Don't go yet. There is something I must ask of you."*
-18. **Father Adam:** *"Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers."*
+18. **Father Adam:** *"The bailiff won't take a priest's word alone against his sacristan, and Benesh won't come for my asking. Persuade him to stand with us at first light, and you'll have thirty groschen from the offertory."*
 19. **Pick Choice:** `"All right. I'll go to Benesh and bring him round, if he can be brought."` → **Henry:** *"All right. I'll go to Benesh and bring him round, if he can be brought."*
 20. **Father Adam:** *"Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us."*
 21. **Journal Entry:** *"I handed the silver chalice to Father Adam. Benesh will want to hear it."*
@@ -174,7 +178,7 @@ flowchart LR
 ### Alternate Branch Playtest Matrix
 
 - **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"What did you want me to do with the chalice?"` → `"All right. Give me the cup; I'll take it back to…"` → `"Father, I have something that belongs to your ch…"` → `"Benesh the bell-ringer sent me with it. It was i…"` → `"All right. I'll go to Benesh and bring him round…"`
-- **`deliver_cover`** (Interrogation Branch (`cover`)): `"What did you want me to do with the chalice?"` → `"Why can't you return it yourself?"` → `"Why shouldn't I tell him it came from Paul's che…"` → `"You want me to lie to a priest?"` → `"All right. Give me the cup; I'll take it back to…"` → `"Father, I have something that belongs to your ch…"` → `"I took it off a bandit on the road, with the res…"` → `"Benesh the bell-ringer recognised it. He told me…"` → `"The chalice is back with Father Adam."`
+- **`deliver_cover`** (Interrogation Branch (`cover`)): `"What did you want me to do with the chalice?"` → `"Why can't you return it yourself?"` → `"Why shouldn't I tell him it came from Paul's che…"` → `"You want me to lie to a priest?"` → `"All right. Give me the cup; I'll take it back to…"` → `"Father, I have something that belongs to your ch…"` → `"I took it off a bandit on the road, with the res…"` → `"I showed it to a silversmith in town. He recogni…"` → `"The chalice is back with Father Adam."`
 - **`deliver_evade`** (Interrogation Branch (`evade`)): `"What did you want me to do with the chalice?"` → `"Why can't you return it yourself?"` → `"Why shouldn't I tell him it came from Paul's che…"` → `"You want me to lie to a priest?"` → `"All right. Give me the cup; I'll take it back to…"` → `"Father, I have something that belongs to your ch…"` → `"Father, does it matter how? It's back. Be glad o…"` → `"The chalice is back with Father Adam."`
 - **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"What did you want me to do with the chalice?"` → `"Why can't you return it yourself?"` → `"Why shouldn't I tell him it came from Paul's che…"` → `"You want me to lie to a priest?"` → `"All right. Give me the cup; I'll take it back to…"` → `"I haven't taken it to him. I'm keeping it."`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"What did you want me to do with the chalice?"` → `"Why can't you return it yourself?"` → `"Why shouldn't I tell him it came from Paul's che…"` → `"You want me to lie to a priest?"` → `"All right. Give me the cup; I'll take it back to…"` → `"I can't help you with this after all."`

@@ -1,40 +1,40 @@
-# Holy Jest (`1b754e7e1163`) — Score: **91.5 / 100** (`AUTO_MEND_READY`)
+# Holy Jest (`1b754e7e1163`) — Score: **76.2 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Holy Jest* (`merry-salvation`) | **Kind**: `deliver` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `5` (`10/19` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`12/19` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest 'Holy Jest' is an excellent, highly authentic adaptation of the source story that deeply understands KCD2's theological and historical grounding. The dialogue perfectly captures Benesh Bell's dour piety and Brother Thomas's weary pragmatism, complete with a historically accurate citation of Thomas Aquinas on the sin of boorishness. Mechanical execution is very strong, utilizing a custom kneeling routine for Benesh that ties directly into Henry's contextual opener. Only a few minor polish issues and a missing reaction to a broken wax seal hold it back from absolute perfection.
+**Summary:** Holy Jest is a brilliantly written, historically grounded delivery quest that perfectly captures the dry, theological humor of the source material. The dialogue is sharp, and the citation of Aquinas is flawlessly executed. However, there is a major epistemic bug in the 'lie_soft' journal log, which assumes the letter was never delivered, contradicting the path where Henry lies about the Abbot's response after delivering it. Additionally, Benesh Bell's physical KCD2 body (a sword-wielding, wealthy townsman) severely clashes with his ascetic clerk persona, requiring a recast, and Brother Thomas's bio card contains a pre-quest spoiler.
 
-**Player Experience:** Players will appreciate the rich, grounded historical flavor of this quest. The tension between a joyful priest and a sour clerk feels authentically medieval, and the resolution—where a monk cites Aquinas to defend laughter—is both surprising and deeply satisfying. The pathing offers standard delivery and refusal options, and the dialogue seamlessly sets up the sequel quest without feeling heavy-handed.
+**Player Experience:** The player encounters Benesh Bell, a sour and rigid parish clerk, praying in the churchyard because he refuses to listen to his superior's jokes during mass. Henry is hired to deliver a formal complaint to the Sedletz monastery. Upon finding Brother Thomas at the beggars' camp, the monk laughs at the letter and sends back a ruling from Thomas Aquinas: a man who never jokes sins by defect. The player can deliver this theological burn to Benesh, lie to spare his feelings, or break the seal to read the letter themselves. The hand-in seamlessly hooks into the next quest in the chain.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **22.2** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **18.5** | 20.0 |
-| **Overall Quality Score** | **91.5** | **100.0** |
+| **Overall Quality Score** | **76.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Excellent overall, but the lack of consequence or even a single line of acknowledgment when Henry breaks the specifically-warned-about wax seal creates a minor narrative dead-end on the 'opened' path. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless. Henry only knows what he is told, relays information perfectly, and the custom kneeling routine matches the dialogue hook precisely. |
-| **Voice & Journal Fluency** | **5 / 5** | Benesh's priggish, formal tone contrasts wonderfully with Henry's practical, earthy worldview. Journals are concise and spot-on, especially the dry gallows humor of the dead log. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Exceptional. The theological dispute, accurate exonyms, correct address of church hierarchy, and use of landmark directions firmly anchor it in 1403 Bohemia. |
-| **Fun, Stakes & Agency** | **5 / 5** | A mundane fetch quest elevated by brilliant character writing and a genuinely engaging philosophical hook. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong plot and motivation, but the internal logic of the lie_soft journal contradicts the path events, and there is a slight mismatch in Benesh's directions regarding the Sedletz gates versus the meadow. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | A major epistemic clash occurs in the lie_soft journal, where Henry's internal monologue claims the letter is still in his pouch despite having just watched Thomas read it on screen. Brother Thomas's bio card also leaks the letter's existence pre-quest. |
+| **Voice & Journal Fluency** | **5 / 5** | Exceptional dialogue that flawlessly captures the formal, stiff indignation of Benesh Bell and the weary, amused superiority of Brother Thomas. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | The theological debate and historical grounding are superb. Minor deduction for the physical engine clashes and the routine misalignments. |
+| **Fun, Stakes & Agency** | **5 / 5** | A highly engaging premise with a genuinely funny theological punchline that offers the player agency in how brutal they want to be at hand-in. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Holy Jest*) | **`SYMPATHETIC`** | The adaptation intelligently compresses the sequence by having Brother Thomas act as the Abbot's gatekeeper, retaining the exact theological punchline and character dynamics of the original story while keeping the pathing outdoors and accessible. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest flawlessly quotes Aquinas (Summa Theologiae II-II q. 168) on the sin of defect in mirth, and accurately reflects the distinction between secular priests (parish clergy) and regular clergy (monks). |
+| **Source Story Adaptation** (`stories.md`: *Holy Jest*) | **`SYMPATHETIC`** | The quest beautifully captures the dour assistant and the theological punchline. Moving the interaction to Brother Thomas outside the abbey is a sympathetic engine adaptation that preserves the exact Aquinas ruling while keeping the quest accessible. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The citation of Thomas Aquinas (ST II-II q. 168) regarding eutrapelia and the sin of boorishness by defect is perfectly accurate to the primary source and period theology. |
 
 **Documented Scope / Pacing Adaptations:**
 - Split across two scenes ('Holy Jest' -> 'Letter of the Law') leading into 'A Beggar's Heart' and 'Blind Pride' as a four-part Kuttenberg–Sedletz–Bylany arc.
@@ -90,24 +90,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The bios are richly written and capture the characters well, but there are a few pre-quest epistemic leaks (Brother Thomas's card holding the letter before Henry arrives) and a severe physical body/routine clash for Benesh Bell (a wealthy townsman with a sword and miner's hat acting as an ascetic clerk).
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Benesh Bell (`kkut_additive_man_17`) | townsman | burgher (~352g): clothes: Merchant's coat; headwear: Miner's hat; weapons: Military sword (sword) | **`RECAST_NPC`** | His KCD2 body (wealthy townsman, miner's hat, military sword, milling routine) severely clashes with his role as an ascetic, pious parish clerk. His card also states he has already paid the 11 groschen before the quest begins. |
+| **target** | Brother Thomas (`ksed_man_1`) | monk | clergy (~315g): headwear: Cleric's hood | **`UPDATE_BIO`** | His card states he is already holding Benesh's sealed letter, which spoils the quest premise before Henry actually delivers it. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MINOR] L01** (narrative_sense) at `npc_quest_lines.hand_reply` (P3.12): Benesh explicitly warns Henry that the letter must reach Brother Thomas with its wax seal unbroken, or it is 'worth nothing.' However, if Henry breaks the seal (Path 3), Brother Thomas has no branch to notice or comment on the broken seal, making the `opened` state mechanically and narratively invisible.
-  - **Option 1:** Add a `hand_opened` node for Brother Thomas to chide Henry for breaking the seal before dismissing it ('The seal is broken. Do you make a habit of reading other men's inquiries? No matter, I open them anyway...').
-  - **Option 2:** Remove Benesh's strict warning about the unbroken seal in `agreed` so the player isn't waiting for a consequence that doesn't exist.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`4` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MINOR] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, meaning Benesh stares silently before Henry's prompt instead of vocalizing his frustration.
-  - *Proposed Rewrite:* "Lord, grant me patience... Treating the holy mass like a tavern comedy... It is a scandal..."
-- **[POLISH] L03** (voice_fluency) at `npc_quest_text.log_abandoned` (P5.12): The abandon log is a bit generic ('I told Benesh Bell I would not be doing it after all.') and lacks Henry's usual wry voice.
-  - *Proposed Rewrite:* "I agreed to carry Benesh's inquiry to Sedletz, but I changed my mind. I'm not walking all that way just to ruin a priest's jokes."
-- **[POLISH] L04** (voice_fluency) at `npc_quest_text.log_completed_kept` (P4.12): The log says 'I told Benesh I wouldn't deliver his letter', which sounds like an abandon log. In a `keep` path, Henry effectively steals/refuses to return the letter, which should be explicitly reflected.
-  - *Proposed Rewrite:* "I decided not to deliver Benesh's letter, and I didn't give it back to him either. He was furious, but the Abbot of Sedletz probably has better things to do anyway."
-- **[POLISH] L05** (voice_fluency) at `npc_quest_lines.give_up_reply` (P5.11): Benesh's response to Henry abandoning the quest is too generic ('So be it. I'll manage on my own.') and drops his sour, pious character voice.
-  - *Proposed Rewrite:* "Then I will wait for a courier who keeps his word. May God forgive your idleness."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.log_completed_lied` (npc_quest_text.log_completed_lied): The journal states "while it was still in my pouch", implying Henry never delivered the letter. However, the giver_lie_soft path shows Henry delivering the letter, hearing Brother Thomas's response, and then lying to Benesh that the Abbot is "looking into it" to spare his feelings.
+  - *Proposed Rewrite:* "I delivered the letter to Sedletz, but I lied to Benesh about the monk's response, telling him the Abbot was considering it. Better that than breaking his heart with the truth. He paid me and suspected nothing."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[ksed_man_1].card` (npc_person[ksed_man_1].card): The card states "You are also holding a sealed letter from Benesh Bell... you intend to answer it yourself", which spoils the quest premise before Henry even arrives to deliver the letter.
+  - *Proposed Bio Update:* "You sigh frequently and speak with a weary patience, keeping your hands tucked into the sleeves of your habit. You are terrified of the coming levy because the bailiff knows your secular name, and you pray the troops ignore the monastery. You keep the door for the abbot, but spend much of your time overseeing the beggars' camp. When someone asks what troubles you, you mention the fear of the bailiff and the levy."
+- **[MAJOR] L03** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_additive_man_17]` (npc_cast[giver:kkut_additive_man_17]): Benesh Bell is written as an ascetic, pious parish clerk who eats dry bread and sweeps the altar. However, his KCD2 body is a wealthy townsman wearing a Merchant's coat, a Miner's hat, and a Military sword, with a daily routine of milling at a shop. Even with quest-specific overrides, his base body and post-quest routine clash severely with his persona.
+  - *Recast / Bio Action:* "Recast to a poorer townsman or church-affiliated NPC (e.g., a scribe or poor clerk) who does not carry a military sword or wear a miner's hat, and whose daily routine involves the church or loitering rather than milling at a shop."
+- **[MINOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_17].card` (npc_person[kkut_additive_man_17].card): The card states "you have paid eleven groschen to send a formal letter", implying the transaction already happened, but in the quest he offers to pay Henry 11 groschen upon completion.
+  - *Proposed Bio Update:* "You speak quickly and tightly, rarely making eye contact with the person in front of you. You frequently cross yourself when irritated or offended. Your greatest trouble is Father Dominic's scandalous behaviour; you are willing to pay eleven groschen to anyone who will deliver a formal letter of inquiry to Sedletz, demanding a ruling on priests making jokes. You are also terrified of a barefoot vow you made and keep delaying. When asked what is wrong, you complain bitterly about Father Dominic's conduct."
+- **[MINOR] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.offer` (npc_quest_lines.offer): Benesh tells Henry to find Brother Thomas "at the Sedletz gates" in the offer, but in agreed gives directions to "the meadow beyond the gravedigger's" (the beggars' camp), which matches Thomas's actual engine routine.
+  - *Proposed Rewrite:* "Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas, who keeps the Abbot's ear at Sedletz. I can't leave the accounts. Put it in his hands, and I'll pay you."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -126,11 +135,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Perfect pacing, accurate relays, and strong setup for the companion arc. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Smooth skip of optional details with no logic gaps. |
-| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **MINOR_ISSUES** | The letter is read properly, but Brother Thomas does not react to the broken seal despite Benesh's earlier explicit warning. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | A bit rigid in the log description, but functionally works as Henry refusing to hand the letter back. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Mechanically sound, though the dialogue and logs are slightly generic. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth delivery with the full theological ruling passed flawlessly. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Safely skips the barefoot vow exposition without breaking flow. |
+| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **PASS** | Excellent worldly reaction from Brother Thomas when presented with a cracked seal. |
+| `giver_lie_soft` | Lie at Hand-In After Delivering (`lie_soft`) | `lied` | — | **MINOR_ISSUES** | The interaction works visually, but the log_completed_lied journal blatantly contradicts the path by claiming the letter was never delivered. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Functions correctly as a refusal to deliver. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandonment logic. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -143,30 +153,32 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Why are you out here praying in the churchyard, and not in the church?"` → **Henry:** *"Why are you out here praying in the churchyard, and not in the church?"*
-2. **Benesh Bell:** *"Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you."*
-3. **Pick Choice:** `"Why can't you go to Sedletz yourself?"` → **Henry:** *"Why can't you go to Sedletz yourself?"*
-4. **Benesh Bell:** *"I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Benesh Bell:** *"Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's."*
-7. **HUD Objective:** `Deliver Benesh Bell's letter to the Sedletz monastery.`
-8. **Journal Entry:** *"Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit."*
-9. **Pick Choice:** `"I have a letter for the Abbot, from Benesh Bell."` → **Henry:** *"I have a letter for the Abbot, from Benesh Bell."*
-10. **Brother Thomas:** *"Another parish grievance? Hand it here. I read everything before it wastes the Abbot's time. Let's see..."*
-11. **Brother Thomas:** *"Hah! Unless the jokes are indecent, your flock is lucky. This is for secular priests. Tell him Aquinas says a man who never makes others laugh sins by defect."*
-12. **Journal Entry:** *"I handed the letter to Brother Thomas. Benesh Bell will want to hear it."*
-13. **Opening Greeting (Benesh Bell):** *"Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait."*
-14. **Pick Choice:** `"He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect."` → **Henry:** *"He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect."*
-15. **Benesh Bell:** *"Sins by defect? Aquinas said no such thing. Well. Perhaps he did. Here is your coin. I shall have to pray on this."*
-16. **Benesh Bell:** *"And you, Henry? You've walked to Sedletz and back on this. What do you make of it? Has a priest any business making his flock laugh?"*
-17. **Pick Choice:** `"I think God likes laughter. He made us able to, didn't He?"` → **Henry:** *"I think God likes laughter. He made us able to, didn't He?"*
-18. **Benesh Bell:** *"He made us able to sin, too, and I don't hear anyone calling that a blessing. But... Aquinas. Hm. Go and tell Father Dominic what the monk said, if you like; he'll enjoy it more than I do, and he may have a use for a man who's walked to Sedletz and back."*
-19. **Journal Entry:** *"I delivered Benesh's letter, but the monk at the door just laughed. He sent back word that a man who never jokes is the one committing a sin."*
+1. **Opening Greeting (Benesh Bell):** *"Are you just going to stand there, or do you have business with the parish?"*
+2. **Pick Choice:** `"Why are you out here praying in the churchyard, and not in the church?"` → **Henry:** *"Why are you out here praying in the churchyard, and not in the church?"*
+3. **Benesh Bell:** *"Because in there Father Dominic makes the mass a tavern comedy, and I won't kneel to laughter. I have an urgent, sealed inquiry for Brother Thomas at the Sedletz gates. I can't leave the accounts. Put it in his hands, and I'll pay you."*
+4. **Pick Choice:** `"Why can't you go to Sedletz yourself?"` → **Henry:** *"Why can't you go to Sedletz yourself?"*
+5. **Benesh Bell:** *"I swore a holy vow to walk there barefoot in penance, and I... I am not yet spiritually prepared. Just mind your own business and take it."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Benesh Bell:** *"Praise the saints. Mind the seal: the cross pressed into the wax reaches Brother Thomas unbroken, or the inquiry is worth nothing. It is a question of church law, not for common eyes. Head east from here, out of the town and along the Sedletz road, past the beggars' camp at the vineyard. He'll be in the meadow beyond the gravedigger's."*
+8. **HUD Objective:** `Deliver Benesh Bell's letter to the Sedletz monastery.`
+9. **Journal Entry:** *"Benesh Bell gave me a sealed letter meant for the Abbot of Sedletz. He wants a formal ruling to stop Father Dominic from making jokes in the pulpit."*
+10. **Pick Choice:** `"I have a letter for the Abbot, from Benesh Bell."` → **Henry:** *"I have a letter for the Abbot, from Benesh Bell."*
+11. **Brother Thomas:** *"Another parish grievance? Hand it here. I read everything before it wastes the Abbot's time. Let's see..."*
+12. **Brother Thomas:** *"Hah! Unless the jokes are indecent, your flock is lucky. This is for secular priests. Tell him Aquinas says a man who never makes others laugh sins by defect."*
+13. **Journal Entry:** *"I handed the letter to Brother Thomas. Benesh Bell will want to hear it."*
+14. **Opening Greeting (Benesh Bell):** *"Have you taken that sealed inquiry to Sedletz yet? Brother Thomas keeps the Abbot's door; put it in his hands. The parish accounts won't balance themselves while I wait."*
+15. **Pick Choice:** `"He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect."` → **Henry:** *"He won't trouble the Abbot. He says Aquinas holds a man who never makes others laugh sins by defect."*
+16. **Benesh Bell:** *"Sins by defect? Aquinas said no such thing. Well. Perhaps he did. Here is your coin. I shall have to pray on this."*
+17. **Benesh Bell:** *"And you, Henry? You've walked to Sedletz and back on this. What do you make of it? Has a priest any business making his flock laugh?"*
+18. **Pick Choice:** `"I think God likes laughter. He made us able to, didn't He?"` → **Henry:** *"I think God likes laughter. He made us able to, didn't He?"*
+19. **Benesh Bell:** *"He made us able to sin, too, and I don't hear anyone calling that a blessing. But... Aquinas. Hm. Go and tell Father Dominic what the monk said, if you like; he'll enjoy it more than I do, and he may have a use for a man who's walked to Sedletz and back."*
+20. **Journal Entry:** *"I delivered Benesh's letter, but the monk at the door just laughed. He sent back word that a man who never jokes is the one committing a sin."*
 
 ### Alternate Branch Playtest Matrix
 
 - **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Why are you out here praying in the churchyard, …"` → `"I'll help you."` → `"I have a letter for the Abbot, from Benesh Bell."` → `"He won't trouble the Abbot. He says Aquinas hold…"` → `"I think God likes laughter. He made us able to, …"`
 - **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"Why are you out here praying in the churchyard, …"` → `"Why can't you go to Sedletz yourself?"` → `"I'll help you."` → `"I have a letter for the Abbot, from Benesh Bell."` → `"He won't trouble the Abbot. He says Aquinas hold…"` → `"I think God likes laughter. He made us able to, …"`
+- **`giver_lie_soft`** (Lie at Hand-In After Delivering (`lie_soft`)): `"Why are you out here praying in the churchyard, …"` → `"Why can't you go to Sedletz yourself?"` → `"I'll help you."` → `"I have a letter for the Abbot, from Benesh Bell."` → `"(Lie) He's looking into it. You'll hear from the…"`
 - **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"Why are you out here praying in the churchyard, …"` → `"Why can't you go to Sedletz yourself?"` → `"I'll help you."` → `"I'm not carrying your letter to Sedletz."`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Why are you out here praying in the churchyard, …"` → `"Why can't you go to Sedletz yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
 

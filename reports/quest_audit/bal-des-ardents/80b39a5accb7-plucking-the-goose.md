@@ -1,41 +1,41 @@
-# Plucking the Goose (`80b39a5accb7`) — Score: **78.0 / 100** (`AUTO_MEND_READY`)
+# Plucking the Goose (`80b39a5accb7`) — Score: **85.8 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *By the Horns* (`bal-des-ardents`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
 - **Follows**: `9284cd53f7fe` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The third fetch quest in the 'By the Horns' chain functions cleanly but suffers from a repetitive structure and a highly underwhelming 'lore' reward. The dialogue is mostly solid, but the promised gossip about local families is delivered as a vague, unnamed throwaway line. Rewriting the reward to reference the Marsh family from the metadata significantly improves the payoff.
+**Summary:** A highly authentic and well-stitched continuation of the 'Bal des Ardents' quest chain. The dialogue sparkles with aristocratic vanity and peasant grumbling, the 'lore' reward is flawlessly executed in the dialogue turn-in, and the quest mechanics align perfectly with the narrative. Only minor epistemic leaks in the freeform NPC bios require fixing.
 
-**Player Experience:** Players will find this a straightforward continuation of the costume-building chain. The interactions with Adam are standard but effective. However, the original lore reward feels like a placeholder, which might frustrate players expecting actual useful gossip. The updated text provides a much more satisfying and grounded piece of world-building.
+**Player Experience:** Players will enjoy the escalating absurdity of Thomas's masquerade demands and the grounded, practical reactions of the tradesmen he inconveniences. Earning a lore reward about the Ruthard family's debts feels like a valuable, uniquely Kuttenberg piece of gossip, and the dialogue options for dealing with Adam the huntsman (persuade, pay, threaten) all play out naturally.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
-| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **78.0** | **100.0** |
+| Mechanical, Graph & Parity Health | **21.8** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **85.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The logic of gathering materials in secret holds up, though the repetitive nature of the chain (fetch item, holder wants money, persuade/pay) is slightly tedious. The original lore reward was too vague to make sense as a real reward. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | No epistemic leaks. Henry only knows about the need for secrecy if he asks the optional 'more' question, and the journal logs accurately reflect the chosen resolution path. |
-| **Voice & Journal Fluency** | **4 / 5** | Voice is generally good, though some of Henry's lines ('I have what you asked for', 'I'm here for the sack') are a bit stiff and generic. Adam's dialogue fits his character well. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Excellent use of landmarks ('south-west out of town past the mill'), appropriate class dynamics between the huntsman and the nobleman, and accurate period swearing ('Sakra'). |
-| **Fun, Stakes & Agency** | **3 / 5** | As the third identical fetch quest in a row, the mechanical engagement is low. The primary motivation is seeing the final masquerade, but the immediate reward (gossip) needs to be strong to compensate for the repetitive task. |
+| **Narrative Sense & Causality** | **5 / 5** | Clear stakes (nobleman's secrecy vs. tradesman's unpaid labor) and a flawless mechanical delivery of a 'lore' reward embedded in dialogue. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | The Skald XML paths are completely airtight, but the freeform NPC bios leak stage-specific information to the player prematurely. |
+| **Voice & Journal Fluency** | **5 / 5** | Thomas's pompous yet broke aristocratic affectation contrasts brilliantly with Adam's blunt, weary peasant voice. Henry's lines and journals are perfectly calibrated. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Rich in period terminology (Ruthards, Freyung, bailiff, groschen) and strictly adheres to the mundane limits of the engine and the world. |
+| **Fun, Stakes & Agency** | **4 / 5** | While technically a standard fetch, the character interactions, the looming threat of the masquerade, and the satisfying lore reward make it highly engaging. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *By the Horns*) | **`SYMPATHETIC`** | The quest faithfully executes the writer brief's instruction to split the costume gathering into four distinct trips, maintaining the secrecy and the specific materials (pitch, feathers, flax) required for the wildman suits. |
-| **Primary Historical Grounding** (`1` linked source) | **`GROUNDED`** | The materials for the wildman costume (pitch and goose feathers) directly mirror the historical accounts of the Bal des Ardents (linen coated with pitch and frayed flax/feathers). |
+| **Source Story Adaptation** (`stories.md`: *By the Horns*) | **`SYMPATHETIC`** | Faithfully adapts the third fetch stage of the source story, pitting the nobles' bizarre Parisian fashion needs against the mundane labor required to fulfill them. |
+| **Primary Historical Grounding** (`1` linked source) | **`GROUNDED`** | Perfectly references the historical Bal des Ardents (1393) as a 'Parisian fashion' and correctly cites the Ruthard patrician family of Kuttenberg and the Freyung district. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Jean Froissart, Chronicles Book IV & Michel Pintoin, Chronique du Religieux de Saint-Denis — The Bal des Ardents (28 January 1393)** (*Primary Period Work / Event*, 28 January 1393 · Hôtel Saint-Pol, Paris): Direct historical source: King Charles VI of France and five noblemen danced disguised as 'wild men' (hommes sauvages) in linen suits coated with pitch and frayed flax/tow; despite orders banning torches, Duke Louis of Orléans brought a lighted torch too close, burning four nobles to death while one survived by leaping into a wine vat.
@@ -68,33 +68,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Both Thomas and Adam have minor temporal leaks in their freeform bios/cards, assuming completion of this or previous chain stages before the player has reached them. Thomas's card also hardcodes the winter season.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Thomas of Bohunowitz (`kkut_extras_man_150`) | nobleman | noble (~654g): clothes: Embroidered coat; headwear: Hemmed hood; weapons: Burgher's hunting sword (hunting_sword) | **`UPDATE_BIO`** | Card assumes he already has horns, pitch, and feathers, spoiling this quest. help_replies assumes the entire chain is complete. |
+| **target** | Adam (`kbyl_man_17`) | huntsman crime authority | burgher (~511g): clothes: Tunic, Merchant's coat; headwear: Pointy cap, Cleric's hood; weapons: Military sword (sword), Field crossbow (crossbow_medium) | **`UPDATE_BIO`** | Card explicitly mentions holding Thomas's feathers, and his knowledge topic about it is ungated, which could leak the masquerade plot before Henry even starts the chain. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`9` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[MAJOR] L01** (reward_world) at `npc_quest_text.thanks` (npc_quest_text.thanks): The promised 'lore' reward is a vague, unnamed throwaway line ('the elder brother holds the purse, but the younger has the gambling debts') that feels like a placeholder and provides no actual world texture.
-  - *Proposed Rewrite:* "Excellent work, lad! The ladies will swoon. Now, as promised: if you ever need a favour from the Marsh family, ignore old Nicholas. It's his son William who has the gambling debts—slip him a few groschen and he'll stamp any writ you like."
-- **[MINOR] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, causing the giver to stay silent before the choice menu.
-  - *Proposed Rewrite:* "Ah, my discreet friend! I have another task for you."
-- **[MINOR] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the ongoing costume-building context.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "What else do you need for this masquerade?"
-- **[POLISH] L04** (voice_fluency) at `npc_quest_lines.log_handed` (npc_quest_lines.log_handed): Grammar mismatch: 'I have the goose feathers... I should take it back' (plural noun, singular pronoun).
-  - *Proposed Rewrite:* "I have the goose feathers from Adam. I should take them back to Thomas of Bohunowitz."
-- **[POLISH] L05** (voice_fluency) at `npc_quest_lines.open` (npc_quest_lines.open): Henry's opening line to Adam is a bit stiff and robotic.
-  - *Proposed Rewrite:* "Lord Thomas sent me for that sack of goose feathers."
-- **[POLISH] L06** (voice_fluency) at `npc_quest_lines.report` (npc_quest_lines.report): Generic hand-in line.
-  - *Proposed Rewrite:* "I've brought the feathers."
-- **[POLISH] L07** (reward_world) at `npc_quest_lines.log_completed_persuaded` (npc_quest_lines.log_completed_persuaded): The completed logs do not mention that Henry received the promised gossip reward.
-  - *Proposed Rewrite:* "I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume. He paid me with some useful gossip about the local lords."
-- **[POLISH] L08** (reward_world) at `npc_quest_lines.log_completed_threatened` (npc_quest_lines.log_completed_threatened): The completed logs do not mention that Henry received the promised gossip reward.
-  - *Proposed Rewrite:* "I threatened to beat Adam black and blue, and he handed over the feathers. He wasn't happy about it, but I got what Thomas wanted, and Thomas paid me with some useful gossip."
-- **[POLISH] L09** (reward_world) at `npc_quest_lines.log_completed_paid` (npc_quest_lines.log_completed_paid): The completed logs do not mention that Henry received the promised gossip reward.
-  - *Proposed Rewrite:* "I paid Adam some silver for his trouble and he handed over the sack of goose feathers. Thomas was pleased and paid me with some useful gossip."
+- **[MAJOR] L04** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[kbyl_man_17:wildman_feathers].after_quest` (B01): Adam's knowledge about Thomas's feather order is UNGATED, meaning players can ask him about it before the chain reaches this stage.
+  - *Proposed Bio Update:* "9284cd53f7fe"
+- **[MINOR] B01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_extras_man_150].card` (B01): Thomas of Bohunowitz's freeform `card` fixes weather/season (`winter`), which fights the live game clock (`person-prompt.md`). — Thomas's freeform card hardcodes the 'winter' season and prematurely lists horns, pitch, and feathers as already acquired.
+  - *Current:* "You are buzzing with anticipation for the wildman masquerade. You have the horns, pitch, and feathers, and now you only need a bundle of long winter flax from Godfrey in Lorec to weave the suits. You are terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run to Lorec for some straw, promising them a costume of their own in return."
+  - *Proposed Bio Update:* "You are buzzing with anticipation for the upcoming wildman masquerade. You are secretly gathering supplies like horns, pitch, feathers, and flax from various tradesmen to weave the suits, terrified someone will discover the secret before the ball. If a stranger asks what you need, you whisper that you require an errand run, promising them a costume of their own in return."
+- **[MINOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kbyl_man_17].card` (B01): Adam's card explicitly names Thomas and the feathers, which is an epistemic leak if Henry speaks to him before Thomas.
+  - *Proposed Bio Update:* "You speak briefly and keep your hands tucked tightly into your belt, constantly checking your surroundings over your shoulder. You are irritated by the endless filthy labour of plucking fowl for the town lords' grand orders. You secretly hoard your coin to escape your brother William's nagging. You avoid swearing by the saints, preferring a muttered 'sakra', and you are very proud of your ability to move silently."
+- **[POLISH] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[kkut_extras_man_150:help_0].text` (B01): Help reply assumes the entire masquerade chain is fully completed and successful.
+  - *Proposed Bio Update:* "The masquerade requires many supplies, lad, but I have errands enough in motion already."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -114,12 +113,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean path. The lore reward in the thanks line needs fleshing out. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Clean. Henry doesn't magically know about the secrecy requirement. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to threaten works smoothly. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threaten path is functional and in character. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Pay path works well. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Abandon path is clean. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth transition from greeting to offer, and the follow-up chaining to the next quest is handled seamlessly via the 'But wait, we are not finished!' bridge. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Journal does not assume the secret of the servant gossip; works perfectly. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Adam's refusal holds strong on his pride in his own work. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Appropriate reaction from a huntsman yielding to raw force while tossing a final insult. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Clean economic resolution. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug logic. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -132,34 +131,36 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Thomas of Bohunowitz:** *"You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse."*
-3. **Pick Choice:** `"Why not send one of your own men for them?"` → **Henry:** *"Why not send one of your own men for them?"*
-4. **Thomas of Bohunowitz:** *"My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Thomas of Bohunowitz:** *"Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard."*
-7. **HUD Objective:** `Get the sack of goose feathers from Adam.`
-8. **Journal Entry:** *"Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam."*
-9. **Pick Choice:** `"I'm here for the sack of goose feathers for Thomas."` → **Henry:** *"I'm here for the sack of goose feathers for Thomas."*
-10. **Adam:** *"Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver."*
-11. **Pick Choice:** `"Thomas is a nobleman. You don't want to make an enemy of him over some feathers."` → **Henry:** *"Thomas is a nobleman. You don't want to make an enemy of him over some feathers."*
-12. **Adam:** *"Sakra. Fine. Take the bloody sack. I don't need the bailiff sniffing around my yard because some lord got his pride hurt."*
-13. **Journal Entry:** *"I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz."*
-14. **Opening Greeting (Thomas of Bohunowitz):** *"Speak up, man! Have you seen Adam the huntsman and secured my feathers?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Thomas of Bohunowitz:** *"Excellent work, lad! The ladies will swoon. Now, about those families, the elder brother holds the purse, but the younger has the gambling debts. Speak to him."*
-17. **Thomas of Bohunowitz:** *"You have the feathers! I need my winter flax from Godfrey at Lorec. I paid for a bundle to weave our masks! Fetch it before he uses it, and you'll get your own costume, pitch and tow, and a place at our rehearsal."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Thomas of Bohunowitz:** *"Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something."*
-20. **Journal Entry:** *"I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume."*
+1. **Opening Greeting (Thomas of Bohunowitz):** *"Henry! Come here! The masquerade requires the next piece of our disguise!"*
+2. **Pick Choice:** `"What do you need for this masquerade now?"` → **Henry:** *"What do you need for this masquerade now?"*
+3. **Thomas of Bohunowitz:** *"You handled that pitch well! Now I need a vast sack of goose feathers from Adam the huntsman in Bylany for our shag. Fetch them, and I'll teach you about the local families... whose debts are calling, and which brother holds the purse."*
+4. **Pick Choice:** `"Why not send one of your own men for them?"` → **Henry:** *"Why not send one of your own men for them?"*
+5. **Thomas of Bohunowitz:** *"My household gossips like fishwives! If I send my own servant, the whole town will know about our grand jest before vespers. This requires absolute secrecy."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Thomas of Bohunowitz:** *"Splendid! You'll find the lad at the big estate in Bylany. Just head south-west out of town past the mill and look for the largest yard."*
+8. **HUD Objective:** `Get the sack of goose feathers from Adam.`
+9. **Journal Entry:** *"Thomas of Bohunowitz wants a vast sack of goose feathers to stick to his costume. I have to go out to the estate in Bylany and get them from a young huntsman named Adam."*
+10. **Pick Choice:** `"I'm here for the sack of goose feathers for Thomas."` → **Henry:** *"I'm here for the sack of goose feathers for Thomas."*
+11. **Adam:** *"Aye, I have them, but I'm not handing them over for nothing. Plucking that many birds took hours of filthy labour, and I need the silver."*
+12. **Pick Choice:** `"Thomas is a nobleman. You don't want to make an enemy of him over some feathers."` → **Henry:** *"Thomas is a nobleman. You don't want to make an enemy of him over some feathers."*
+13. **Adam:** *"Sakra. Fine. Take the bloody sack. I don't need the bailiff sniffing around my yard because some lord got his pride hurt."*
+14. **Journal Entry:** *"I have the goose feathers from Adam. I should take it back to Thomas of Bohunowitz."*
+15. **Opening Greeting (Thomas of Bohunowitz):** *"Speak up, man! Have you seen Adam the huntsman and secured my feathers?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Thomas of Bohunowitz:** *"Excellent work, lad! The ladies will swoon. Now, as promised: the Ruthard family. The elder brother Wenceslas holds the purse, but Jan has the gambling debts at the Freyung. Speak to him if you need leverage. But wait, we are not finished!"*
+18. **Thomas of Bohunowitz:** *"You have the feathers! Now I need my winter flax from Godfrey at Lorec. We need a bundle of it to weave our masks! Fetch it before he uses it for his thatch, and you'll get your own costume, pitch and tow, and a place at our rehearsal."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Thomas of Bohunowitz:** *"Splendid! Head north to the Monastery Vineyard. You'll find him in the meadow just south of the well, probably complaining about something."*
+21. **Journal Entry:** *"I managed to talk Adam into handing over the sack of goose feathers without a fuss, so Thomas can finish his wildman costume."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `c5dbd14588c4` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Thomas is a nobleman. You don't want to make an …"` → `"I have what you asked for."` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Thomas is a nobleman. You don't want to make an …"` → `"Give me the sack right now, or I'll beat you bla…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Give me the sack right now, or I'll beat you bla…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"I'll pay for your trouble. Here's some silver."` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"What do you need for this masquerade now?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Thomas is a nobleman. You don't want to make an …"` → `"I have what you asked for."` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"What do you need for this masquerade now?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Thomas is a nobleman. You don't want to make an …"` → `"I'm here for the sack of goose feathers for Thom…"` → `"Give me the sack right now, or I'll beat you bla…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"What do you need for this masquerade now?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"Give me the sack right now, or I'll beat you bla…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"What do you need for this masquerade now?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I'm here for the sack of goose feathers for Thom…"` → `"I'll pay for your trouble. Here's some silver."` → `"I have what you asked for."` → `"I'll help you."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"What do you need for this masquerade now?"` → `"Why not send one of your own men for them?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

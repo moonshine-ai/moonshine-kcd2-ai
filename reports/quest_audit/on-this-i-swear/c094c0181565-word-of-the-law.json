@@ -1,7 +1,7 @@
 {
   "quest_id": "c094c0181565",
   "name": "Word of the Law",
-  "kind": "travel",
+  "kind": "ask",
   "story_id": "on-this-i-swear",
   "story_title": "Word of the Law",
   "is_enabled": false,
@@ -13,162 +13,176 @@
   "report_md": "on-this-i-swear/c094c0181565-word-of-the-law.md",
   "scorecard": {
     "quest_id": "c094c0181565",
-    "overall_score": 13.3,
-    "raw_score": 34.8,
-    "mechanical_subscore": 16.8,
-    "sense_epistemic_subscore": 3.6,
-    "voice_period_subscore": 12.3,
-    "engagement_subscore": 2.2,
+    "overall_score": 73.0,
+    "raw_score": 81.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 1,
-      "epistemic_hygiene": 1,
-      "voice_fluency": 3,
-      "period_bible_fit": 2,
-      "fun_and_engagement": 1
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 4,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "A complete non-sequitur. Observing a scribe walking alone does not answer the legal question of whether a missing phrase invalidates an oath.",
-      "epistemic_hygiene": "Severe leaks: The `log_started` states Hugh suspects John of bribing the scribe, but Hugh never mentions a bribe in his `offer` or `more_reply`. Hugh's `greet_owed` asks for a 'clear answer' that Henry was never equipped to get.",
-      "voice_fluency": "The core voices are passable, but Henry relies heavily on generic fallback lines ('Is there anything I can help you with?', 'I'll help you.').",
-      "period_bible_fit": "The historical texture of the oath dispute is present in the setup, but immediately abandoned for a completely ungrounded spying resolution. The missing physical reward also violates world consistency.",
-      "fun_and_engagement": "The broken mechanics and logic make the quest confusing and unsatisfying to play, stripping out all the interesting moral choices of the source material."
+      "narrative_sense": "Strong causality and motive. The only logical slip is Hugh complaining he'll have to pay a scribe 'twice over' if David Baker dies, despite never having paid him in the first place.",
+      "epistemic_hygiene": "Major bleed in the canonical completion log, where Henry writes that he told Hugh there was 'no sign of John', but Henry never actually says this in his spoken report. David Baker's bio also leaks John's visit prematurely.",
+      "voice_fluency": "Excellent use of KCD2 peasant and burgher voice ('chewing on a sour apple', 'void from the root'). A stray capitalization typo in the threaten branch is the only flaw.",
+      "period_bible_fit": "Perfect use of domestic stakes, period legalism, and wayside crosses. The slightly too-definitive legal ruling is the only minor historical deviation.",
+      "fun_and_engagement": "A compelling, highly specific dispute that gives Henry a chance to act as an impromptu legal investigator. The lie/quiet branches give good roleplay latitude."
     },
-    "executive_summary": "The quest is fundamentally broken by a severe mechanical mismatch. The writer attempted to adapt a story about getting a legal ruling on an oath using a `kind=travel` (silent observation) template. As a result, the dialogue asks Henry to 'bring back his word', but the mechanics only allow Henry to watch the scribe from afar. The quest then suffers a catastrophic epistemic collapse where the journal hallucinates a bribery plot that was never spoken, and the giver magically concludes the oath is void because Henry didn't see a bribe take place. Furthermore, the promised physical reward is missing from the data.",
-    "player_experience": "The player is asked to get a legal ruling from a scribe in Kuttenberg, but upon arriving, they only get a prompt to observe him. When they return, Henry reports that the scribe was walking alone, and the giver immediately declares the false oath invalid and gives the player invisible grain and bacon. The experience is baffling and completely detached from cause and effect.",
+    "executive_summary": "The quest successfully adapts a fascinating 1390 Moravian court record about a clipped oath into a grounded, highly authentic KCD2 micro-quest. The dialogue is wry, the stakes (a heifer and village pride) are perfectly scaled, and the legal dispute structure works well. However, there are a few epistemic leaks (Henry's journal claiming he mentioned John's absence when he didn't, and the scribe's ungated bio implying John already visited) as well as a visual mismatch where the 'destitute' scribe is wearing 850-groschen noble clothing.",
+    "player_experience": "Players will enjoy the authentic period legal flavor of disputing a clipped oath. They are given a solid hook, clear directions, and multiple ways to extract the ruling from the reluctant scribe (pay, persuade, threaten). Handing the truth back to Hugh, or lying to him for a laugh, feels appropriately petty and rewarding for a small village dispute.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Epistemic leaps, nonsensical resolution, and the promised physical reward is not delivered."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic bleed between the spoken report and the log_completed regarding John's absence."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Fails for the same logical and mechanical reasons as the full path."
+        "status": "MINOR_ISSUES",
+        "note": "Same epistemic bleed in the final turn-in."
+      },
+      {
+        "path_id": "persuade_fail_fallback",
+        "status": "PASS",
+        "note": "Good structural flow and fallback logic."
+      },
+      {
+        "path_id": "holder_threaten",
+        "status": "MINOR_ISSUES",
+        "note": "Contains a typo ('Nobody') in the middle of a sentence."
+      },
+      {
+        "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Mechanically and narratively sound."
       },
       {
         "path_id": "giver_lied",
-        "status": "BROKEN",
-        "note": "Henry lies about a bribe plot that the giver never actually articulated to him in the offer."
+        "status": "PASS",
+        "note": "Excellent rogue option with a great reaction from Hugh."
       },
       {
         "path_id": "giver_quiet",
-        "status": "BROKEN",
-        "note": "Henry says 'what he was doing is my business', which makes little sense since the player knows they were sent to get a legal ruling, not spy."
+        "status": "PASS",
+        "note": "Valid refusal to disclose."
+      },
+      {
+        "path_id": "target_dead_confess",
+        "status": "MINOR_ISSUES",
+        "note": "Hugh claims he has to pay 'twice over', which contradicts the fact he hadn't paid the scribe yet."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Ends cleanly, but suffers from the missing walk-up polish and generic opener."
+        "status": "PASS",
+        "note": "Standard clean break."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c094c0181565",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` is empty, causing the NPC to stay completely silent before the dialogue prompt opens.",
-        "proposed_fix": "Bloody John... I swear, if he thinks he can buy his way out of an oath...",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c094c0181565",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener rather than reacting to the giver's demeanour.",
-        "proposed_fix": "You look like you're ready to hit someone. What's the matter?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c094c0181565",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry uses the generic 'I'll help you' fallback instead of a specific acceptance suited to a travel/spy errand.",
-        "proposed_fix": "Alright, I'll go to Kuttenberg and see what I can find out.",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "c094c0181565",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
+        "field": "npc_quest_lines.report",
+        "line_ref": "npc_quest_lines.report",
         "current_text": "",
-        "problem": "Mechanical mismatch causing plot collapse: The quest is `kind=travel` (silent observation), but Hugh asks Henry to 'Bring me his word' (a verbal ruling). The journal then hallucinates a bribery plot that Hugh never mentioned, and the resolution pretends Henry proved the oath void by not seeing a bribe.",
-        "proposed_fix": "",
-        "human_options": [
-          "Change `kind` to `ask` so Henry can actually talk to David Baker and get the verbal legal ruling, restoring the original source story.",
-          "Keep `kind=travel` but completely rewrite Hugh's dialogue to remove the request for a ruling, making it explicitly clear in the `offer` that he only wants Henry to spy on Baker to catch a bribe."
-        ]
+        "problem": "Henry's log_completed explicitly says 'I told Hugh that I saw the scribe alone... with no sign of John', but Henry's spoken report never actually mentions John or his absence.",
+        "proposed_fix": "I found him alone, with no sign of John. He says the law is clear: leaving the last four words off an oath makes it completely void.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c094c0181565",
+        "field": "npc_opinion[kkut_extras_man_74->John].text",
+        "line_ref": "npc_opinion[kkut_extras_man_74->John].text",
+        "current_text": "",
+        "problem": "David Baker's ungated opinion on John states 'He played a trick... still tracks muck on my floor', implying John has already visited him. This spoils the tension of the quest and contradicts Henry's report that John wasn't there.",
+        "proposed_fix": "A Lorec farmer who thinks he's sharper than the rest. I've heard the labourers arguing about some trick he played at a wayside cross, but thankfully he hasn't brought his muck to my lodgings yet.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "major",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "c094c0181565",
-        "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
+        "field": "npc_quest_lines.dead_reply",
+        "line_ref": "npc_quest_lines.dead_reply",
         "current_text": "",
-        "problem": "The journal states 'Hugh thinks his neighbour John is in Kuttenberg bribing David Baker', but Hugh never mentions a bribe in his dialogue—he only asks Henry to get the scribe's 'word' on the oath.",
-        "proposed_fix": "",
-        "human_options": [
-          "Rewrite the `offer` dialogue so Hugh explicitly shares his suspicion of a bribe with Henry.",
-          "Rewrite the journal log to remove the mention of the bribe, focusing only on observing the scribe."
-        ]
+        "problem": "Hugh complains 'now I'll have to pay a town scribe twice over!', but he never paid David Baker (he only offered Henry bacon to go look).",
+        "proposed_fix": "Dead? God rest him. Sakra, now I'll have to find another scribe and probably pay through the nose just to get an answer!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "c094c0181565",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "God be praised! So John hasn't bought him off yet, and that false oath won't stand. Here's the grain and bacon, just as I said.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here's the ` — slate: 'a sack of good grain and a side of bacon at the killing'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Hugh says 'Here's the grain and bacon', and the logs confirm Henry received it, but `reward_class` is empty and `reward_groschen` is 0, meaning the player receives absolutely nothing.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign valid item GUIDs for a sack of grain and a side of bacon to `reward_class`.",
-          "Rewrite the `thanks` line and logs so Hugh pays in groschen, and set `reward_groschen` to a positive integer."
-        ]
+        "field": "npc_person[kkut_extras_man_74].long_bio",
+        "line_ref": "npc_person[kkut_extras_man_74].long_bio",
+        "current_text": "",
+        "problem": "David Baker's bio describes him as destitute, shivering under a thin blanket, and eating cheap meat pies. This severely clashes with his KCD2 engine body, which wears 850-groschen noble clothing (Burgher's hood).",
+        "proposed_fix": "David Baker is a well-dressed Kuttenberg scribe who lives beyond his means. He drafts charters for local merchants, but his expensive tastes and a grasping former landlady, Felice, drain his purse faster than he can fill it. Desperate to cover a sudden debt, he pawned a piece of war gear belonging to Andrew Newman. He rubs his ink-stained fingers together when nervous, terrified of being exposed as a fraud. He looks down on the common labourers of Lorec, yet happily takes their coin when they argue over heifers.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c094c0181565",
+        "field": "npc_quest_lines.threaten_yes",
+        "line_ref": "npc_quest_lines.threaten_yes",
+        "current_text": "",
+        "problem": "Capitalization typo after a comma: 'Bite your tongue, Nobody bribed me!'",
+        "proposed_fix": "Bite your tongue, nobody bribed me! Fine: under town law, leaving even one word off the formula voids the oath completely! Now leave me in peace.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "source_sympathy_verdict": "UNSYMPATHETIC",
-    "source_sympathy_note": "The original story hinges on the pedantic legal wording of an oath and the moral dilemma of passing a true ruling versus taking the swearer's counter-bribe. The mod completely Abandons this core tension, flattening it into a nonsensical 'spy from afar' mission that ignores the actual 'word of the law'.",
-    "historical_grounding_verdict": "CONTRADICTS_SOURCE",
-    "historical_grounding_note": "The 1390 Moravian record cited is entirely about whether omitting the phrase 'on this I swear' invalidates an oath. This quest resolves that deep legal question by having a farmer conclude the oath is void simply because he didn't see his neighbour talking to a scribe in an alley. It makes a mockery of the period legal dispute."
+    "human_decision_issues": [],
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "The quest beautifully captures the bizarre but genuine historical reality of the 1390 Moravian court summons (#4900). Trimming the swearer's on-road interception is an explicitly documented adaptation for engine scope, retaining the narrative core.",
+    "historical_grounding_verdict": "MINOR_SLIP",
+    "historical_grounding_note": "The primary source notes the 1390 court 'could not find whether he had proceeded well or badly' (ambiguous), whereas the quest has the scribe definitively state that Bohemian law renders the clipped oath completely void. This is a minor drift from the record to provide the player with a cleaner mechanical resolution.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "David Baker's physical KCD2 clothing implies wealth that clashes with his destitute bio, and his ungated freeform opinions leak information that undermines the quest's tension.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Hugh",
+        "soul_name": "klor_man_9",
+        "status": "PASS",
+        "note": "His bio, opinions, and clothing align perfectly with his role as an aggrieved, stubborn farmer."
+      },
+      {
+        "role": "David Baker",
+        "soul_name": "kkut_extras_man_74",
+        "status": "UPDATE_BIO",
+        "note": "His noble/burgher clothing (~850g) clashes with his 'thin blanket and cheap meat pie' backstory. More importantly, his ungated opinion on John implies John has already visited him, ruining the quest's premise."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "on-this-i-swear",
@@ -211,20 +225,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
           "string_name": "moonshine_names_q_c094c0181565_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon.",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -232,7 +257,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not just ask him yourself?",
@@ -243,7 +268,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
@@ -254,21 +279,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
           "string_name": "moonshine_names_q_c094c0181565_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back.",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -276,10 +301,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Observe David Baker in Kuttenberg.",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_objective",
           "provenance": "npc_quest_text.objective",
@@ -287,10 +312,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet.",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -298,32 +323,65 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
-          "beat_kind": "world_action",
-          "speaker": "World",
-          "text": "Walk within sight of David Baker (nervous).",
-          "ui_prompt": "",
-          "string_name": "",
-          "provenance": "",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
           "line_id": "[P1.10]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "I found David Baker wandering the streets of Kuttenberg. He looked very nervous and kept rubbing his fingers, but there was no sign of John.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c094c0181565_log_seen",
-          "provenance": "npc_quest_lines.log_seen",
-          "dialog_file": "",
-          "sequence_name": ""
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
         },
         {
           "line_id": "[P1.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P1.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "ui_prompt": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.13]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Well, since it's plain town custom: in Bohemian law, an oath stumbled or clipped of its closing invocation is void altogether. Tell Hugh his neighbour's oath won't stand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P1.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hugh",
-          "text": "Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold.",
+          "text": "Ay! Did you see them? Has John bought him off?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -331,21 +389,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him.",
-          "ui_prompt": "He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him.",
+          "text": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "ui_prompt": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
           "string_name": "moonshine_names_q_c094c0181565_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "God be praised! So John hasn't bought him off yet, and that false oath won't stand. Here's the grain and bacon, just as I said.",
+          "text": "God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -353,10 +411,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Hugh the word that an oath with its last words left off is no oath at all. He paid me the grain and bacon he promised.",
+          "text": "I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -388,6 +446,14 @@
         [
           "giver",
           "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
         ]
       ],
       "ending_how": "truth"
@@ -401,20 +467,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
           "string_name": "moonshine_names_q_c094c0181565_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon.",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -422,21 +499,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
           "string_name": "moonshine_names_q_c094c0181565_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back.",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -444,10 +521,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Observe David Baker in Kuttenberg.",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_objective",
           "provenance": "npc_quest_text.objective",
@@ -455,10 +532,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet.",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -466,32 +543,65 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
-          "beat_kind": "world_action",
-          "speaker": "World",
-          "text": "Walk within sight of David Baker (nervous).",
-          "ui_prompt": "",
-          "string_name": "",
-          "provenance": "",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
           "line_id": "[P2.08]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "I found David Baker wandering the streets of Kuttenberg. He looked very nervous and kept rubbing his fingers, but there was no sign of John.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c094c0181565_log_seen",
-          "provenance": "npc_quest_lines.log_seen",
-          "dialog_file": "",
-          "sequence_name": ""
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
         },
         {
           "line_id": "[P2.09]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P2.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "ui_prompt": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Well, since it's plain town custom: in Bohemian law, an oath stumbled or clipped of its closing invocation is void altogether. Tell Hugh his neighbour's oath won't stand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P2.12]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Hugh",
-          "text": "Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold.",
+          "text": "Ay! Did you see them? Has John bought him off?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -499,21 +609,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him.",
-          "ui_prompt": "He was wandering the streets alone and looking nervous. There was no sign of John anywhere near him.",
+          "text": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "ui_prompt": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
           "string_name": "moonshine_names_q_c094c0181565_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "God be praised! So John hasn't bought him off yet, and that false oath won't stand. Here's the grain and bacon, just as I said.",
+          "text": "God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -521,10 +631,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I brought Hugh the word that an oath with its last words left off is no oath at all. He paid me the grain and bacon he promised.",
+          "text": "I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -552,33 +662,54 @@
         [
           "giver",
           "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
         ]
       ],
       "ending_how": "truth"
     },
     {
-      "path_id": "giver_lied",
-      "title": "Lie to Giver Without Doing Errand (`lie`)",
-      "category": "rogue_ending",
+      "path_id": "persuade_fail_fallback",
+      "title": "Persuasion Check Fails -> Fallback Way",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [],
+      "preconditions": [
+        "Low Speech (check fails)"
+      ],
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
           "string_name": "moonshine_names_q_c094c0181565_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon.",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -586,7 +717,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not just ask him yourself?",
@@ -597,7 +728,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
@@ -608,21 +739,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
           "string_name": "moonshine_names_q_c094c0181565_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back.",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -630,10 +761,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Observe David Baker in Kuttenberg.",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_objective",
           "provenance": "npc_quest_text.objective",
@@ -641,10 +772,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet.",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -652,10 +783,109 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "ui_prompt": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Plain or not, a man's learning is his bread. Come back with clerk's silver or ask the bailiff yourself.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade_no",
+          "provenance": "npc_quest_lines.persuade_no",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Answer the question plainly, Master Baker, before folk wonder whether John already paid you to stay quiet.",
+          "ui_prompt": "Answer the question plainly, Master Baker, before folk wonder whether John already paid you to stay quiet.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.17]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Bite your tongue, Nobody bribed me! Fine: under town law, leaving even one word off the formula voids the oath completely! Now leave me in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Hugh",
-          "text": "Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold.",
+          "text": "Ay! Did you see them? Has John bought him off?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -663,21 +893,700 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "John was there. I saw him slip the scribe a heavy purse in the alley.",
-          "ui_prompt": "John was there. I saw him slip the scribe a heavy purse in the alley.",
+          "text": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "ui_prompt": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.21]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.22]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "truth"
+    },
+    {
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "High Coerce / Dread"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not just ask him yourself?",
+          "ui_prompt": "Why not just ask him yourself?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Answer the question plainly, Master Baker, before folk wonder whether John already paid you to stay quiet.",
+          "ui_prompt": "Answer the question plainly, Master Baker, before folk wonder whether John already paid you to stay quiet.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Bite your tongue, Nobody bribed me! Fine: under town law, leaving even one word off the formula voids the oath completely! Now leave me in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! Did you see them? Has John bought him off?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "ui_prompt": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 5 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not just ask him yourself?",
+          "ui_prompt": "Why not just ask him yourself?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P5.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here are five groschen for a clerk's consultation. Does a clipped oath stand or fail?",
+          "ui_prompt": "Here are five groschen for a clerk's consultation. Does a clipped oath stand or fail?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.13]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Five groschen pays the ink. Under Bohemian form, an oath missing its final four words fails outright, as if never sworn. Tell your farmer he has the law on his side.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P5.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! Did you see them? Has John bought him off?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "ui_prompt": "David Baker says the law is clear: leaving the last four words off an oath makes it completely void.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.17]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "God be praised! Void from the root, just as I knew! Here are the sack of grain and side of bacon I promised you, friend.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P5.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I told Hugh that I saw the scribe alone in Kuttenberg, with no sign of John. He was relieved that no bribe had taken place, and he gave me the grain and bacon he promised.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_completed",
+          "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "pay"
+        ]
+      ],
+      "ending_how": "pay"
+    },
+    {
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.03]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why not just ask him yourself?",
+          "ui_prompt": "Why not just ask him yourself?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.07]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P6.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P6.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! Did you see them? Has John bought him off?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P6.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "David Baker says once a man raises his fingers, even a clipped oath binds him.",
+          "ui_prompt": "David Baker says once a man raises his fingers, even a clipped oath binds him.",
           "string_name": "moonshine_names_q_c094c0181565_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "I knew it! The smirking bastard is paying for his false oath with my own money. Christ! Here, take your food, you earned it.",
+          "text": "Binds me?! Sakra, there's no justice left in this kingdom! Still, you brought the ruling, take the grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_lie_reply",
           "provenance": "npc_quest_lines.lie_reply",
@@ -685,10 +1594,10 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hugh I saw John handing the scribe a heavy purse. It wasn't true, but it earned me the grain and bacon.",
+          "text": "I lied to Hugh that the clipped oath still stood, and took his grain and bacon while he cursed the courts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_completed_lied",
           "provenance": "npc_quest_lines.log_completed_lied",
@@ -732,21 +1641,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P4.01]",
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
           "string_name": "moonshine_names_q_c094c0181565_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon.",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -754,7 +1674,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not just ask him yourself?",
@@ -765,7 +1685,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
@@ -776,21 +1696,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
           "string_name": "moonshine_names_q_c094c0181565_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back.",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -798,10 +1718,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Observe David Baker in Kuttenberg.",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_objective",
           "provenance": "npc_quest_text.objective",
@@ -809,10 +1729,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet.",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -820,32 +1740,65 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
-          "beat_kind": "world_action",
-          "speaker": "World",
-          "text": "Walk within sight of David Baker (nervous).",
-          "ui_prompt": "",
-          "string_name": "",
-          "provenance": "",
-          "dialog_file": "",
-          "sequence_name": ""
+          "line_id": "[P7.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "ui_prompt": "A vine-grower in Lorec named Hugh sent me. If a man leaves the last four words off a formal oath, does the oath still stand?",
+          "string_name": "moonshine_names_q_c094c0181565_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Court rulings cost clerk's fees, lad! Half of Lorec argues over heifers and fences, and I don't hand out free law in the street.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P7.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "ui_prompt": "You know the court custom by heart, Master Baker. Answering one plain question saves an honest vine-grower from a cheat before the bailiff.",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade",
+          "provenance": "npc_quest_lines.persuade",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.13]",
+          "beat_kind": "spoken",
+          "speaker": "David Baker",
+          "text": "Well, since it's plain town custom: in Bohemian law, an oath stumbled or clipped of its closing invocation is void altogether. Tell Hugh his neighbour's oath won't stand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_holder_persuade_yes",
+          "provenance": "npc_quest_lines.persuade_yes",
+          "dialog_file": "q_c094c0181565_holder.xml",
+          "sequence_name": "persuade"
+        },
+        {
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I found David Baker wandering the streets of Kuttenberg. He looked very nervous and kept rubbing his fingers, but there was no sign of John.",
+          "text": "David Baker confirmed that under Bohemian court custom, leaving the closing words off an oath renders it completely void. I should bring the ruling back to Hugh.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_c094c0181565_log_seen",
-          "provenance": "npc_quest_lines.log_seen",
+          "string_name": "moonshine_names_q_c094c0181565_log_told",
+          "provenance": "npc_quest_lines.log_told",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hugh",
-          "text": "Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold.",
+          "text": "Ay! Did you see them? Has John bought him off?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -853,7 +1806,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I saw him, but what he was doing is my business.",
@@ -864,7 +1817,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "You went all that way and won't say a bloody word? Keep your secrets then, but you're getting nothing from me.",
@@ -875,10 +1828,10 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I refused to tell Hugh what the scribe was doing in town. He kept his grain and bacon, and I went on my way.",
+          "text": "I kept David Baker's legal ruling to myself, so Hugh kept his grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_completed_quiet",
           "provenance": "npc_quest_lines.log_completed_quiet",
@@ -910,9 +1863,194 @@
         [
           "giver",
           "quiet"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "persuade"
         ]
       ],
       "ending_how": "quiet"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
+          "string_name": "moonshine_names_q_c094c0181565_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.03]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P8.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.05]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P8.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "David Baker dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker is dead, so I will never know what he was doing in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P8.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! Did you see them? Has John bought him off?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P8.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have bad news. David Baker is dead.",
+          "ui_prompt": "I have bad news. David Baker is dead.",
+          "string_name": "moonshine_names_q_c094c0181565_gv_confess",
+          "provenance": "npc_quest_lines.confess",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.12]",
+          "beat_kind": "spoken",
+          "speaker": "Hugh",
+          "text": "Dead? God rest him, though now I'll have to pay a town scribe twice over!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_dead_reply",
+          "provenance": "npc_quest_lines.dead_reply",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "confess"
+        },
+        {
+          "line_id": "[P8.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "David Baker died before I could get his ruling on the oath, leaving Hugh without his answer and me without the bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_log_completed_dead",
+          "provenance": "npc_quest_lines.log_completed_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "confess"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "dead"
     },
     {
       "path_id": "abandon",
@@ -922,21 +2060,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P5.01]",
+          "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hugh",
+          "text": "Ay! You there. You've got the look of a man who can walk where he pleases.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c094c0181565_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c094c0181565_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're chewing on a sour apple. What's the matter?",
+          "ui_prompt": "You look like you're chewing on a sour apple. What's the matter?",
           "string_name": "moonshine_names_q_c094c0181565_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "John left the last four words off his oath and says it still holds. David Baker in Kuttenberg sits where oaths are sworn; he knows the form. I can't leave these vines. Bring me his word, and I'll pay grain and bacon.",
+          "text": "John left the last four words off his oath, and I'm terrified he's gone to Kuttenberg to bribe David Baker, the scribe, to rule it valid. I can't leave these vines. Go and see if they're meeting, and I'll pay grain and bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -944,7 +2093,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why not just ask him yourself?",
@@ -955,7 +2104,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "If I walk into town looking for a ruling, the others will laugh me out of the yard. I won't give John the satisfaction of seeing me fret.",
@@ -966,21 +2115,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
+          "ui_prompt": "I'll ask David Baker in Kuttenberg whether a clipped oath holds in law.",
           "string_name": "moonshine_names_q_c094c0181565_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_c094c0181565_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
-          "text": "Thank God. You'll find him around Czech Street in Kuttenberg. From my door here, just follow the path south. See what he's up to and come straight back.",
+          "text": "Thank God! You'll find David Baker around Czech Street in Kuttenberg, south from my gate. Bring me his exact ruling.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -988,10 +2137,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Observe David Baker in Kuttenberg.",
+          "text": "Ask David Baker in Kuttenberg whether a clipped oath holds.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_objective",
           "provenance": "npc_quest_text.objective",
@@ -999,10 +2148,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Hugh thinks his neighbour John is in Kuttenberg bribing David Baker to make a broken oath legal. I'm to watch the scribe from a distance and see if they meet.",
+          "text": "Hugh in Lorec lost a heifer over an oath where his neighbour John left off the final four words. I'm to ask David Baker in Kuttenberg whether such an oath stands in court.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1010,10 +2159,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Hugh",
-          "text": "Did you get a clear answer out of David Baker yet? I can't rest easy until I know if John's false oath is going to hold.",
+          "text": "Ay! Did you see them? Has John bought him off?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c094c0181565_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1021,7 +2170,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1032,7 +2181,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Hugh",
           "text": "So be it. I'll manage on my own.",
@@ -1043,7 +2192,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Hugh I would not be doing it after all.",

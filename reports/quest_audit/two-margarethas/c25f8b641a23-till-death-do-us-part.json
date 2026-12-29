@@ -13,59 +13,94 @@
   "report_md": "two-margarethas/c25f8b641a23-till-death-do-us-part.md",
   "scorecard": {
     "quest_id": "c25f8b641a23",
-    "overall_score": 19.4,
-    "raw_score": 40.4,
-    "mechanical_subscore": 5.0,
-    "sense_epistemic_subscore": 10.5,
-    "voice_period_subscore": 18.1,
-    "engagement_subscore": 6.8,
+    "overall_score": 52.3,
+    "raw_score": 69.8,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 18.4,
+    "engagement_subscore": 11.7,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
+    "status_badge": "NEEDS_HUMAN_DECISION",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 2,
+      "narrative_sense": 3,
       "epistemic_hygiene": 2,
-      "voice_fluency": 3,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 2
+      "voice_fluency": 4,
+      "period_bible_fit": 3,
+      "fun_and_engagement": 3
     },
     "axis_rationales": {
-      "narrative_sense": "Alan's panicked reaction completely misaligns with the available quest endings. He pleads with Henry to report him dead, but Henry has no option to even address this, forcing a nonsensical, robotic hand-in. Additionally, the giver promises a shop discount despite not owning a shop.",
-      "epistemic_hygiene": "Major spatial hallucination: Marika tells Henry to find a 'greengrocer's house, just a little ways past the apothecary', but Alan lives at a peasant parcel in the rural farming village of Pschitoky, which has no apothecary. Henry's complete lack of reaction to breaking the letter's seal or Alan's bigamy confession breaks immersion.",
-      "voice_fluency": "NPC dialogue is generally acceptable, but Henry's journal logs and hand-in reports are distressingly flat, particularly passing over a husband fleeing his first wife with the line 'I put your letter in Alan's hands'.",
-      "period_bible_fit": "Texture is largely correct to 1403 Bohemia's rural environment and the chaos of the wars, despite the persistent spelling error of 'Pritoky' instead of the required English exonym 'Pschitoky'.",
-      "fun_and_engagement": "By gutting the 'truth vs lie' dilemma of the source material, the quest abandons what made the premise compelling, leaving a task with zero meaningful player choice or twist."
+      "narrative_sense": "The plot logic holds, but the reward mechanic completely misaligns with the narrative promise, and the removal of the bribe weakens the motive for the rogue branch.",
+      "epistemic_hygiene": "Major leaks on two paths: Henry knows about a 'fire' on the unread lie branch, and knows about 'another household' at hand-in despite Alan never mentioning Adleta.",
+      "voice_fluency": "Voices are grounded, dry, and accurate to class. Alan's gruff panic and Marika's pious desperation are well-written. The Giver-Dead log is perfectly calibrated.",
+      "period_bible_fit": "Generally strong, but directing the player past an 'apothecary' in a tiny farming hamlet like Pschitoky (Přítoky) breaks the settlement scale of 1403 Bohemia.",
+      "fun_and_engagement": "The stakes are genuinely heartbreaking and the player has a meaningful choice to make at the end, though the lack of the second wife (mentioned in feasibility notes) makes the confrontation slightly less dynamic."
     },
-    "executive_summary": "The quest 'Till Death Do Us Part' fundamentally flattens its excellent historical source story into a mechanical fetch-and-deliver errand, stripping the player of moral agency. While Alan begs Henry to lie to his first wife, the quest offers no mechanical branch to do so, forcing Henry to mundanely report successful delivery and ignore the very drama the scene sets up. Furthermore, the quest promises a dynamic vendor discount from a giver who has no shop, resulting in a broken, empty reward.",
-    "player_experience": "A promising setup is ruined by a railroaded conclusion. I meet a desperate refugee in Kuttenberg who wants me to find her lost husband. When I deliver the letter to him in the next village, he panics and begs me to tell her he's dead. But my only dialogue option with the wife afterward is 'I put your letter in his hands.' I have absolutely no way to lie, confront him, or take a bribe, making the entire dramatic beat pointless. Worse, my reward is a 'stall discount' from a woman who spends her days dicing and has no shop.",
+    "executive_summary": "The emotional core of this bigamy/refugee story translates well to the engine, offering a strong 'lesser evil' dilemma. However, the scene suffers from severe epistemic leaks (Henry referencing a fire and a second household he was never told about) and a major casting clash, where the destitute refugee giver is dressed as a noblewoman and spends her day dicing. Furthermore, the source story's financial bribe to lie was dropped, which flattens the moral choice, and the dialogue's reward promises a silver clasp while the engine grants a phantom shop discount.",
+    "player_experience": "Players will initially be drawn in by Marika's tragic situation, but immersion shatters immediately when they see her wearing an 800g noble gown while claiming to be starving. During the quest, if the player chooses the lie path without opening the letter, Henry magically knows to mention a fire. At hand-in, the promised 'silver clasp' reward vanishes into a meaningless shop discount UI prompt.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Ignores the target's dramatic plea and concludes with a fake, unredeemable reward."
+        "status": "MINOR_ISSUES",
+        "note": "Henry magically knows Alan has 'another household' despite Alan only saying he refuses to return."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Same flaws as canonical_full."
+        "status": "MINOR_ISSUES",
+        "note": "Same epistemic leak regarding the second household."
       },
       {
         "path_id": "deliver_opened",
+        "status": "MINOR_ISSUES",
+        "note": "Same epistemic leak regarding the second household."
+      },
+      {
+        "path_id": "giver_lie_soft",
         "status": "BROKEN",
-        "note": "Fails to acknowledge that Henry read the letter; Henry remains a robotic messenger."
+        "note": "Severe epistemic leak: Henry tells Marika her husband 'perished in the fire', but Henry has not read the letter and neither character has mentioned a fire aloud."
       },
       {
         "path_id": "giver_kept",
         "status": "PASS",
-        "note": "Refusal state is structurally sound, if emotionally empty."
+        "note": "The dialogue functions, but the overall quest reward mismatch still technically applies to the scene context."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Works as intended for dropping the quest."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c25f8b641a23",
+        "field": "npc_quest_lines.npc_cast",
+        "line_ref": "npc_cast[giver:kkut_extras_woman_150]",
+        "current_text": "",
+        "problem": "Marika is dressed in an 823g Noblewoman's cotehardie and her schedule is set to dice and drink all day, completely ruining her persona as a starving, hardworking refugee.",
+        "proposed_fix": "Recast to kkut_woman_16 (Alice Miller) or kkut_woman_231 (Gerta Vetter) to ensure 'poor' or 'villager' dress_tier and an indoor working routine.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c25f8b641a23",
+        "field": "npc_knowledge[Alan:the_old_debt].after_quest",
+        "line_ref": "npc_knowledge[Alan:the_old_debt]",
+        "current_text": "",
+        "problem": "Alan's knowledge topic about the letter ruining his life is ungated, meaning players can hear him complain about the letter before Henry even accepts the quest.",
+        "proposed_fix": "c25f8b641a23",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
       {
         "issue_id": "L03",
         "source": "llm_judge",
@@ -73,170 +108,103 @@
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "c25f8b641a23",
+        "field": "npc_quest_lines.lie_soft",
+        "line_ref": "npc_quest_lines.lie_soft",
+        "current_text": "",
+        "problem": "Henry confirms the husband 'perished in the fire' on the lie path, but unless he opened the letter, Henry has never heard of the fire from Marika or Alan during the quest.",
+        "proposed_fix": "I gave him your letter, Marika, though it's another Alan altogether. He had no idea who you were.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c25f8b641a23",
+        "field": "npc_quest_lines.told",
+        "line_ref": "npc_quest_lines.told",
+        "current_text": "",
+        "problem": "Henry tells Marika that Alan is alive 'with another household'. Alan never mentions his new wife or household to Henry; he only says he isn't going back.",
+        "proposed_fix": "It is your husband, Marika. He is alive in Pschitoky, but he begged me to say he was dead. He refuses to return.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "c25f8b641a23",
         "field": "npc_quest_lines.agreed",
         "line_ref": "npc_quest_lines.agreed",
         "current_text": "",
-        "problem": "Marika gives directions mentioning an 'apothecary' and 'greengrocer's house', but the target is a farmer living at a peasant parcel in the rural village of Pschitoky.",
-        "proposed_fix": "God bless you. He's in Pschitoky, a short walk west from here. Just ask around the peasant houses, someone is bound to know him.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Pre-detected M01: Walk-up `greet_offer` sequence is completely empty, providing no hook for the player.",
-        "proposed_fix": "Please... is there a kind soul heading west? My leg won't carry me...",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Pre-detected M02: Uses a generic fallback opener rather than reacting to the giver's hook condition.",
-        "proposed_fix": "You said you have a bad leg. Do you need help?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_text.description",
-        "line_ref": "",
-        "current_text": "Marika Bell, a townswoman in Kuttenberg, believes her long-lost husband Alan is farming in Pritoky. She gave me a letter to put in his hands. Let's see if this farmer is really her ghost.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.",
-        "proposed_fix": "Use standard KCD2 English settlement/landmark naming.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
-        "current_text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Pre-detected M04: Misspelled 'Pritoky' instead of 'Pschitoky'.",
-        "proposed_fix": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_text.objective",
-        "line_ref": "npc_quest_text.objective",
-        "current_text": "Deliver Marika's letter to Alan in Pritoky.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Pre-detected M05: The settlement 'Pritoky' is improperly spelled under KCD2 exonym standard; should be 'Pschitoky'.",
-        "proposed_fix": "Deliver Marika's letter to Alan in Pschitoky.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M06",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_lines.greet_owed",
-        "line_ref": "",
-        "current_text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.",
-        "proposed_fix": "Use standard KCD2 English settlement/landmark naming.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M07",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_lines.letter",
-        "line_ref": "",
-        "current_text": "My dearest Alan. If this finds you, know that your Marika did not perish in the church fire. I hid in the woods and dragged myself to Kuttenberg with Benesh and the others. My leg is badly healed and we live poorly under a ruined roof, but I have never stopped asking for you. They say a farmer with your face lives in Pritoky. If it is you, I beg you to come to the silver town. Your devoted wife, Marika.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.",
-        "proposed_fix": "Use standard KCD2 English settlement/landmark naming.",
-        "human_options": []
+        "problem": "Marika directs Henry past an 'apothecary' in Pschitoky. Pschitoky is a tiny farming hamlet that would not host an apothecary.",
+        "proposed_fix": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, past the village well.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L05",
         "source": "llm_judge",
-        "severity": "blocker",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "c25f8b641a23",
+        "field": "npc_quest_lines.reward_class",
+        "line_ref": "reward_class",
+        "current_text": "",
+        "problem": "Marika promises 'my mother's silver clasp', but the engine reward is a standing discount at her shop (which she doesn't have, being a poor lodger).",
+        "proposed_fix": "",
+        "human_options": [
+          "Change reward_kind to 'item' and assign a silver clasp GUID to reward_class.",
+          "Rewrite dialogue to offer mending services instead of a clasp, and fix the slate text to remove 'shop'."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
         "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "c25f8b641a23",
         "field": "npc_quest_lines.hand_read",
         "line_ref": "npc_quest_lines.hand_read",
         "current_text": "",
-        "problem": "The quest railroads Henry into telling the truth despite Alan begging him to lie. The complete absence of a 'lie' dialogue branch or bribe strips the drama and renders Alan's reaction pointless.",
+        "problem": "The source story relies on the husband paying Henry to lie ('He'll pay for it'), creating a moral/money dilemma. Here, Alan just demands the lie for free, stripping the incentive for the rogue path.",
         "proposed_fix": "",
         "human_options": [
-          "Add a 'lie' dialogue branch where Henry can take a bribe from Alan and tell Marika he was dead.",
-          "Add an 'extort' option where Henry demands money from Alan in exchange for keeping his secret, aligning with the source story."
-        ]
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
-        "current_text": "",
-        "problem": "Marika promises a 'standing price on my goods' as a reward (M08), but her metadata reveals she is an unemployed loiterer/dicer without a shop stall. The game engine resolves her reward class as empty, leaving the player unrewarded.",
-        "proposed_fix": "",
-        "human_options": [
-          "Change Marika's reward promise to her 'last hidden few groschen' and grant tangible `reward_groschen`.",
-          "Equip Marika with an heirloom piece of jewelry she offers as physical payment."
-        ]
-      },
-      {
-        "issue_id": "M08",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "c25f8b641a23",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "God bless you. Here is the standing price I promised, for as long as I keep this stall.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: 'a standing price at her stall or shop, below what strangers pay, for as long as she keeps it'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory!",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now."
-        ]
+          "Add a bribe line to hand_read ('Take this coin and tell her I died') and set up a Moonshine.PayMoney mechanic for the lie path.",
+          "Leave it as a free lie, but rewrite Alan's line so he begs pitifully rather than commanding Henry."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "UNSYMPATHETIC",
-    "source_sympathy_note": "The quest betrays the core dilemma of the `generated-stories.md` source story. The original narrative thrives on the husband asking Henry to go back and lie, presenting the player with a choice to accept a bribe or tell the truth (and deal with the second wife). This implementation cuts the lie, the bribe, and the second wife entirely, collapsing a moral quandary into a static 'deliver one item' task with no player agency.",
-    "historical_grounding_verdict": "MINOR_SLIP",
-    "historical_grounding_note": "While village burning and refugee displacement grounded the initial setup well, removing the bigamy angle strips the quest of its connection to the 1379-82 Visitation primary sources (Swacho the brewer / Pesko the herdsman) that inspired the prompt."
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The quest successfully adapts the human tragedy of the bigamous brewer/farmer, but drops the crucial mechanical element from 'generated-stories.md': the husband is supposed to pay Henry to lie ('He'll pay for it'). By making the lie a free demand, the quest loses the classic 'conscience vs. coin' tension.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "The bigamy premise draws heavily from authentic 1379-1382 visitation records (Swacho the brewer and Pesko the herdsman) and grounds the separation perfectly in the 1397 Cuman/Hungarian raids in the region.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Marika's physical KCD2 body and daily schedule violently contradict her persona as a destitute refugee sharing a single leaky room. Furthermore, Alan's freeform knowledge leaks his reaction to the letter before Henry even starts the quest.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Marika Bell",
+        "status": "RECAST_NPC",
+        "note": "Wears a Noblewoman's cotehardie (~823g) and her schedule consists entirely of dicing, drinking, and loitering, which destroys her bio premise of being a poor refugee who mends clothes indoors."
+      },
+      {
+        "role": "target",
+        "soul_name": "Alan",
+        "status": "UPDATE_BIO",
+        "note": "His knowledge topic 'the_old_debt' (complaining about the letter arriving from Kuttenberg) is completely ungated."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "two-margarethas",
@@ -291,20 +259,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
-          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods.",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -312,7 +291,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if he isn't your husband?",
@@ -323,7 +302,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time.",
@@ -334,7 +313,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -345,7 +324,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
@@ -356,10 +335,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Deliver Marika's letter to Alan in Pritoky.",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_objective",
           "provenance": "npc_quest_text.objective",
@@ -367,10 +346,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -378,7 +357,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you, from Marika Bell.",
@@ -389,7 +368,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Marika? What is this nonsense? Give it here.",
@@ -400,7 +379,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg.",
@@ -411,7 +390,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Alan. Marika Bell will want to hear it.",
@@ -422,10 +401,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "Marika Bell",
-          "text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -433,32 +412,32 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I put your letter in Alan's hands.",
-          "ui_prompt": "I put your letter in Alan's hands.",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_turnin",
-          "provenance": "npc_quest_lines.report",
-          "dialog_file": "q_c25f8b641a23_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
           "line_id": "[P1.15]",
           "beat_kind": "spoken",
-          "speaker": "Marika Bell",
-          "text": "God bless you. Here is the standing price I promised, for as long as I keep this stall.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_thanks",
-          "provenance": "npc_quest_text.thanks",
+          "speaker": "Henry",
+          "text": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "ui_prompt": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told",
+          "provenance": "npc_quest_lines.told",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "turnin"
         },
         {
           "line_id": "[P1.16]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "Alive... and begged you to call him dead? Six years of prayers, and I'm only a ghost he wishes stayed in the ashes. Thank you for not lying to me, lad. Take my silver clasp; I have no more need of keepsakes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I gave the letter to Alan, and Marika granted me a standing price at her stall just as she promised.",
+          "text": "I told Marika the hard truth that Alan was alive in Pschitoky and refused to return. Heartbroken, she thanked me for my honesty and gave me her silver clasp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -507,20 +486,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
-          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods.",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -528,7 +518,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -539,7 +529,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
@@ -550,10 +540,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Deliver Marika's letter to Alan in Pritoky.",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_objective",
           "provenance": "npc_quest_text.objective",
@@ -561,10 +551,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -572,7 +562,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you, from Marika Bell.",
@@ -583,7 +573,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Marika? What is this nonsense? Give it here.",
@@ -594,7 +584,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg.",
@@ -605,7 +595,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Alan. Marika Bell will want to hear it.",
@@ -616,10 +606,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "Marika Bell",
-          "text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -627,32 +617,32 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I put your letter in Alan's hands.",
-          "ui_prompt": "I put your letter in Alan's hands.",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_turnin",
-          "provenance": "npc_quest_lines.report",
-          "dialog_file": "q_c25f8b641a23_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
           "line_id": "[P2.13]",
           "beat_kind": "spoken",
-          "speaker": "Marika Bell",
-          "text": "God bless you. Here is the standing price I promised, for as long as I keep this stall.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_thanks",
-          "provenance": "npc_quest_text.thanks",
+          "speaker": "Henry",
+          "text": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "ui_prompt": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told",
+          "provenance": "npc_quest_lines.told",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "turnin"
         },
         {
           "line_id": "[P2.14]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "Alive... and begged you to call him dead? Six years of prayers, and I'm only a ghost he wishes stayed in the ashes. Thank you for not lying to me, lad. Take my silver clasp; I have no more need of keepsakes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I gave the letter to Alan, and Marika granted me a standing price at her stall just as she promised.",
+          "text": "I told Marika the hard truth that Alan was alive in Pschitoky and refused to return. Heartbroken, she thanked me for my honesty and gave me her silver clasp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -697,20 +687,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
-          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods.",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -718,7 +719,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if he isn't your husband?",
@@ -729,7 +730,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time.",
@@ -740,7 +741,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -751,7 +752,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
@@ -762,10 +763,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Deliver Marika's letter to Alan in Pritoky.",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_objective",
           "provenance": "npc_quest_text.objective",
@@ -773,10 +774,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -784,10 +785,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "world_action",
           "speaker": "World (Letter Read)",
-          "text": "My dearest Alan. If this finds you, know that your Marika did not perish in the church fire. I hid in the woods and dragged myself to Kuttenberg with Benesh and the others. My leg is badly healed and we live poorly under a ruined roof, but I have never stopped asking for you. They say a farmer with your face lives in Pritoky. If it is you, I beg you to come to the silver town. Your devoted wife, Marika.",
+          "text": "My dearest Alan. If this finds you, know that your Marika did not perish in the church fire. I hid in the woods and dragged myself to Kuttenberg with Benesh and the others. My leg is badly healed and we live poorly under a ruined roof, but I have never stopped asking for you. They say a farmer with your face lives in Pschitoky. If it is you, I beg you to come to the silver town. Your devoted wife, Marika.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "npc_quest_lines.letter",
@@ -795,7 +796,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I broke the wax seal and read Marika's letter. She wrote about surviving the fire and begged Alan to come find her.",
@@ -806,7 +807,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you, from Marika Bell.",
@@ -817,7 +818,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Marika? What is this nonsense? Give it here.",
@@ -828,7 +829,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg.",
@@ -839,7 +840,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Alan. Marika Bell will want to hear it.",
@@ -850,10 +851,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "npc_greet",
           "speaker": "Marika Bell",
-          "text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -861,32 +862,32 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I put your letter in Alan's hands.",
-          "ui_prompt": "I put your letter in Alan's hands.",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_turnin",
-          "provenance": "npc_quest_lines.report",
-          "dialog_file": "q_c25f8b641a23_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
           "line_id": "[P3.17]",
           "beat_kind": "spoken",
-          "speaker": "Marika Bell",
-          "text": "God bless you. Here is the standing price I promised, for as long as I keep this stall.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c25f8b641a23_gv_thanks",
-          "provenance": "npc_quest_text.thanks",
+          "speaker": "Henry",
+          "text": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "ui_prompt": "It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died.",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told",
+          "provenance": "npc_quest_lines.told",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "turnin"
         },
         {
           "line_id": "[P3.18]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "Alive... and begged you to call him dead? Six years of prayers, and I'm only a ghost he wishes stayed in the ashes. Thank you for not lying to me, lad. Take my silver clasp; I have no more need of keepsakes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_told_reply",
+          "provenance": "npc_quest_lines.told_reply",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P3.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I gave the letter to Alan, and Marika granted me a standing price at her stall just as she promised.",
+          "text": "I told Marika the hard truth that Alan was alive in Pschitoky and refused to return. Heartbroken, she thanked me for my honesty and gave me her silver clasp.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -927,28 +928,39 @@
       "ending_how": "truth"
     },
     {
-      "path_id": "giver_kept",
-      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "path_id": "giver_lie_soft",
+      "title": "Lie at Hand-In After Delivering (`lie_soft`)",
       "category": "rogue_ending",
       "is_canonical": false,
       "preconditions": [],
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
-          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods.",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -956,7 +968,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if he isn't your husband?",
@@ -967,7 +979,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time.",
@@ -978,7 +990,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -989,7 +1001,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
@@ -1000,10 +1012,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Deliver Marika's letter to Alan in Pritoky.",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_objective",
           "provenance": "npc_quest_text.objective",
@@ -1011,10 +1023,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1022,10 +1034,54 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I have a letter for you, from Marika Bell.",
+          "ui_prompt": "I have a letter for you, from Marika Bell.",
+          "string_name": "moonshine_names_q_c25f8b641a23_holder_hand",
+          "provenance": "npc_quest_lines.hand",
+          "dialog_file": "q_c25f8b641a23_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Marika? What is this nonsense? Give it here.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_holder_hand_reply",
+          "provenance": "npc_quest_lines.hand_reply",
+          "dialog_file": "q_c25f8b641a23_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_holder_hand_read",
+          "provenance": "npc_quest_lines.hand_read",
+          "dialog_file": "q_c25f8b641a23_holder.xml",
+          "sequence_name": "hand"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I handed the letter to Alan. Marika Bell will want to hear it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Marika Bell",
-          "text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1033,7 +1089,190 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.15]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I gave him your letter, Marika, though it's another Alan altogether. Your husband truly perished in the fire.",
+          "ui_prompt": "(Lie) I gave him your letter, Marika, though it's another Alan altogether. Your husband truly perished in the fire.",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_lie_soft",
+          "provenance": "npc_quest_lines.lie_soft",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "lie_soft"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "A stranger of the same name... God rest my poor Alan's soul, then; at least I can stop watching the road and light a candle for the dead in peace. Take this silver clasp for your kindness, friend.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_lie_soft_reply",
+          "provenance": "npc_quest_lines.lie_soft_reply",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "lie_soft"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Granting Alan's plea, I told Marika the farmer in Pschitoky was only a stranger of the same name. She wept quietly, found peace at last, and gave me her silver clasp.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie_soft"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "holder",
+          "hand"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "What if he isn't your husband?",
+          "ui_prompt": "What if he isn't your husband?",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Marika Bell",
+          "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm sorry, but I lost your letter.",
@@ -1044,7 +1283,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "You lost it? God in heaven, my only hope, and you threw it away like rubbish!",
@@ -1055,7 +1294,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Marika I lost her letter and wouldn't deliver it. She was devastated, and I'm left with nothing to show for it.",
@@ -1102,21 +1341,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P5.01]",
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Marika Bell",
+          "text": "You there, lad... Are you heading west anytime soon? I need a kind soul for an errand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_c25f8b641a23_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. Is there something you need?",
+          "ui_prompt": "You look like you're in a bad way. Is there something you need?",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_c25f8b641a23_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
-          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods.",
+          "text": "God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1124,7 +1374,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if he isn't your husband?",
@@ -1135,7 +1385,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time.",
@@ -1146,7 +1396,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1157,7 +1407,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary.",
@@ -1168,10 +1418,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Deliver Marika's letter to Alan in Pritoky.",
+          "text": "Deliver Marika's letter to Alan in Pschitoky.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_objective",
           "provenance": "npc_quest_text.objective",
@@ -1179,10 +1429,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him.",
+          "text": "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1190,10 +1440,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Marika Bell",
-          "text": "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
+          "text": "Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c25f8b641a23_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1201,7 +1451,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1212,7 +1462,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Marika Bell",
           "text": "So be it. I'll manage on my own.",
@@ -1223,7 +1473,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Marika Bell I would not be doing it after all.",

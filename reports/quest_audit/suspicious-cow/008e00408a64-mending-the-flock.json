@@ -13,143 +13,156 @@
   "report_md": "suspicious-cow/008e00408a64-mending-the-flock.md",
   "scorecard": {
     "quest_id": "008e00408a64",
-    "overall_score": 78.0,
-    "raw_score": 86.0,
-    "mechanical_subscore": 17.5,
+    "overall_score": 93.7,
+    "raw_score": 96.4,
+    "mechanical_subscore": 25.0,
     "sense_epistemic_subscore": 30.0,
     "voice_period_subscore": 22.9,
-    "engagement_subscore": 15.6,
-    "cap_applied": "Capped at 78 (Promised physical item has empty `reward_class`)",
-    "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "engagement_subscore": 18.5,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
       "narrative_sense": 5,
       "epistemic_hygiene": 5,
       "voice_fluency": 4,
       "period_bible_fit": 5,
-      "fun_and_engagement": 4
+      "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "The plot flows logically as a direct consequence of the previous quest. The letter's text bridges the gap between the priest and the stubborn farmer perfectly.",
-      "epistemic_hygiene": "Flawless epistemic gating. Minimal exposition does not leak unearned knowledge, and the journal updates gracefully when the seal is broken.",
-      "voice_fluency": "Voice is excellent across the board, particularly the letter itself and Andrew's gruff response. Minor conversational stitching issues exist with the generic opener and the logic of keeping/abandoning the item.",
-      "period_bible_fit": "Superb 1403 texture. The use of a 'pilgrim's badge', Andrew's illiteracy, the parish politics, and the '100 paces' directions all perfectly align with KCD2 standards.",
-      "fun_and_engagement": "While mechanically just a 'deliver' quest, the emotional stakes are high. The player feels the weight of resolving a 7-year-old injustice, making the simple walk highly rewarding."
+      "narrative_sense": "Flawless causal logic closing out the 3-part chain. The letter delivery mechanic perfectly fits the priest's inability to face the farmer himself.",
+      "epistemic_hygiene": "Impeccable. The letter text is appropriately vague ('your kin', 'the new beast') just in case it is intercepted, and Andrew's reaction ('I'll have someone read it to me') respects period literacy constraints.",
+      "voice_fluency": "Dialogue is a 5/5, but the score drops slightly due to the LLM forcing 'God willing' into past-tense bio sentences, betraying a slight lack of idiomatic understanding.",
+      "period_bible_fit": "Excellent use of landmark directions, period-appropriate rewards (pilgrim's badge), and a dry, gallows-humour death log for the priest.",
+      "fun_and_engagement": "Provides a very satisfying, emotionally grounded conclusion to the 'cow in the dark' mystery with genuine human stakes."
     },
-    "executive_summary": "Quest 008e00408a64 is a strong, emotional capstone to the 'Words at the Well' storyline. It executes a simple delivery mechanic flawlessly while delivering a touching payoff for the previous investigation. The letter's contents and Andrew's illiterate but suspicious reaction ground the quest beautifully in the 1403 setting. Only minor conversational stitching and a missing reward item hold it back from being perfectly polished.",
-    "player_experience": "The player experiences a satisfying denouement to the mystery of Andrew's cow. Having the option to break the seal and read the priest's apology provides a great window into the church's guilt and the farmer's 7-year burden. The writing is restrained and period-appropriate, avoiding modern sentimentality while offering genuine closure.",
+    "executive_summary": "The third and final scene of the 'Words at the Well' arc is an outstanding, emotionally resonant 'deliver' quest that perfectly nails the KCD2 tone. The dialog is beautifully written, showing real humanity and low-stakes redemption without over-sentimentalising. Epistemic hygiene is strictly maintained (e.g., Andrew needing the letter read to him, Gregory accurately knowing about the past exile but not the current cow). The only flaws are minor generation glitches (truncations in the long bios) and a slight lexical misunderstanding by the LLM of how the phrase 'God willing' applies to time.",
+    "player_experience": "Players will find this a satisfying, quiet conclusion to the 3-part chain. Delivering the priest's apology letter to the gruff, defensive farmer feels earned, and the reward (an old pilgrim's badge) is a suitably modest, personal token. The option to break the seal and read the letter provides a lovely moment of character depth for Father Gregory without breaking immersion.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean and emotional core path."
+        "note": "Smooth, poignant, and mechanically sound."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Epistemically sound; the journal's mention of an 'old wrong' is supported by the offer line."
+        "note": "The log and dialog update cleanly without relying on skipped exposition."
       },
       {
         "path_id": "deliver_opened",
         "status": "PASS",
-        "note": "Letter contents are beautifully written and the journal reflects the snooping appropriately."
+        "note": "The custom letter text is excellent, and the log accurately describes its contents."
       },
       {
         "path_id": "giver_kept",
-        "status": "MINOR_ISSUES",
-        "note": "Gregory demands the letter back ('give it back and be gone'), but on the 'keep' path Henry retains the item in his inventory."
+        "status": "PASS",
+        "note": "Gregory's rebuke for keeping the letter is well-written, and the log cleanly documents the failure state."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Henry abandons the errand but Gregory does not explicitly ask for the letter back in his dialogue, creating a slight logical gap when the item is removed from inventory."
+        "status": "PASS",
+        "note": "Standard clean abort."
       }
     ],
     "auto_fixable_issues": [
       {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "008e00408a64",
+        "field": "npc_person[ksta_man_1].long_bio",
+        "line_ref": "npc_person[ksta_man_1].long_bio",
+        "current_text": "",
+        "problem": "The LLM suffered a severe string truncation/glitch in the middle of the bio, outputting: 'The root of his isolation goes back seven years. His younger ... and 'shit' whenever he strikes a stone with his hoe.'",
+        "proposed_fix": "Andrew wakes before the sun touches the hills around Old Kutna. He sleeps on a hard straw pallet in the draughty corner of the third house, rising while the air is still biting. His first act of the day is to kick the ashes in the hearth and shout for his hired man, Havel, to fetch water. They eat a thin oat gruel in silence. By first light, Andrew is out in his fields. The soil on his parcel is heavy and choked with stones. He spends the morning bent over a hoe or wrestling with a stubborn plough, sweating heavily and swearing at the earth. He takes no midday rest, only stopping to drink from a wooden flask and eat a wedge of hard cheese. At dusk, he tends to his new cow, brushing her hide and ensuring the barn is barred tight. He rarely leaves his holding. He does not go to the tavern, he does not speak to his neighbours, and he avoids the church entirely. The root of his isolation goes back seven years. His younger sister was driven from the village, and he holds a bitter grudge. He says 'kurva' and 'shit' whenever he strikes a stone with his hoe. He spits on the ground when the church is mentioned. He is vain about his endurance and his ability to survive without the village's help. He is terrified that his secret will be exposed, bringing the law down on his sister's boy. He will never admit that the isolation has nearly broken his spirit, or that he misses Hedvika fiercely.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "008e00408a64",
-        "field": "npc_quest_lines.kept_reply",
-        "line_ref": "npc_quest_lines.kept_reply",
+        "field": "npc_person[ksta_additive_man_16].long_bio",
+        "line_ref": "npc_person[ksta_additive_man_16].long_bio",
         "current_text": "",
-        "problem": "On the `keep` path, Gregory says 'Then give it back and be gone.' However, Henry actually keeps the item. Gregory should acknowledge Henry's refusal to return it.",
-        "proposed_fix": "Lord preserve us! You would deny a man his rightful peace, and steal from the church to boot? Get out of my sight!",
-        "human_options": []
+        "problem": "A truncation glitch occurs in Gregory's bio as well: '...Gregory tries to lead by ... when he does not know what else to say.'",
+        "proposed_fix": "Father Gregory wakes before first light in the small, draughty room behind the church in Old Kutna. He begins his day with the offices, praying alone before the altar. By mid-morning, he is usually out in the village, checking on the sick or trying to mediate small disputes, rubbing his forehead with a thumb and forefinger when the bickering grows too loud. He returns to the church at midday for prayer, then spends the afternoon going over the parish accounts or attempting to dictate letters to his clerk. In the evening, he shares a meager supper of bread and whatever pottage the older women of the parish have left for him, before reading by candlelight and going to sleep on a hard pallet. His hands are soft for a Kuttenberg man, though he often wrings them together when anxious. He arrived in Old Kutna just before Lent last year, taking over a parish that had grown sullen and fearful under his predecessor, Father Edmund. Edmund was a harsh man who ruled with a rod, and Gregory tries to lead by gentleness, often falling silent when he does not know what else to say. He completely avoids profanity, finding it unbecoming of his station, though he is occasionally exasperated by the stubbornness of his flock. He is slightly vain about his patience, believing it makes him a better shepherd than Edmund, but he is deeply frightened of conflict and authority, terrified that the bishop's men or the bailiff will find fault with his gentle approach.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L05",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "008e00408a64",
-        "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "npc_quest_lines.give_up_reply",
-        "current_text": "",
-        "problem": "On the `abandon` path, Henry hands the letter back (it is removed from inventory), but Gregory's line 'So be it. I'll manage on my own.' doesn't acknowledge retrieving the item.",
-        "proposed_fix": "So be it. Hand it back, then. I suppose I will have to brave his door myself.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "008e00408a64",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_person[ksta_additive_man_16].self_account",
+        "line_ref": "npc_person[ksta_additive_man_16].self_account",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, meaning the giver stays silent before opening the choice menu.",
-        "proposed_fix": "God bless you, lad. A moment of your time? I have a burden I must pass on.",
-        "human_options": []
+        "problem": "Father Gregory uses 'God willing' (which implies a future conditional) to describe an event that already happened ('I arrived just before Lent last year to take up the church, God willing.').",
+        "proposed_fix": "I'm the parish priest here in Old Kutna. I arrived just before Lent last year to take up the church, by the grace of God. It isn't an easy posting, for the people here work hard and have little to show for it, and the war has made everyone fearful. I try to guide them gently, to offer the solace of the Almighty rather than the rod of punishment. I spend my days tending to the sick, saying mass, and praying for those who are lost in these dark times.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "008e00408a64",
+        "field": "npc_opinion[ksta_additive_man_16->ksta_additive_man_17].text",
+        "line_ref": "npc_opinion[ksta_additive_man_16->ksta_additive_man_17].text",
+        "current_text": "",
+        "problem": "Similar to the self_account, Gregory uses 'God willing' inappropriately for a present/past burden state ('It's a heavy burden to bear, God willing.').",
+        "proposed_fix": "Anthony is a difficult matter. I trusted him with some of the parish silver, and he betrayed that trust to settle his own debts. It's a heavy burden to bear, Lord have mercy.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "008e00408a64",
         "field": "npc_quest_lines.opener",
         "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener ('Is there anything I can help you with?') which feels disconnected if this quest directly follows the predecessor scene in a chain.",
-        "proposed_fix": "You mentioned a letter of apology for Andrew?",
-        "human_options": []
+        "current_text": "",
+        "problem": "Henry calls it 'that apology letter' in the opener, making Gregory's immediate response 'so I've written this apology' sound slightly repetitive.",
+        "proposed_fix": "I'm ready to take that letter to Andrew now.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "human_decision_issues": [
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "008e00408a64",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "God bless you, friend. A small step, but a necessary one. Here is the badge I promised you, may it keep you safe on the roads.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: \"a pilgrim's badge from a shrine he walked to as a young man, and has kept since\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The quest promises and logs an immediate physical reward ('pilgrim's badge'), but `reward_class` is empty and `reward_groschen` is 0, so nothing is transferred to Henry's inventory.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign an appropriate miscellaneous item GUID (e.g., a generic holy medal or ring) to `reward_class`.",
-          "Rewrite the dialogue to reward groschen and set `reward_groschen = 15`.",
-          "Rewrite the dialogue so Gregory only offers a blessing and goodwill, removing the badge reference."
-        ]
-      }
-    ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest perfectly captures the emotional resolution of the source story, giving closure to the unwed mother stigma and the church's guilt without forcing an unrealistic on-screen reconciliation.",
+    "source_sympathy_note": "A beautifully sympathetic conclusion to the authored story that resolves the tension created by the previous scenes with a quiet, grace-filled apology.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The situation aligns perfectly with the 1379 Archidiaconal Visitations (refusing communion locally due to parish conflict, and the stigma of unwed pregnancy). Pilgrim badges were common 14th-century keepsakes, and Andrew needing the letter read to him is a superb period detail."
+    "historical_grounding_note": "Perfectly grounded. The letter's contents, the parish dynamics, and the avoidance of church correspond nicely to the 1379 Prague archidiaconal visitation records concerning parish boycotts over personal grievances.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The cast bios contain a few LLM-induced glitches, including a misuse of the phrase 'God willing' for past events, and literal string truncations in the long_bio fields.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Father Gregory",
+        "soul_name": "ksta_additive_man_16",
+        "status": "UPDATE_BIO",
+        "note": "Uses 'God willing' (Deo volente) incorrectly to describe events that have already happened. His long_bio contains a glitched truncation ('lead by ... when')."
+      },
+      {
+        "role": "Andrew",
+        "soul_name": "ksta_man_1",
+        "status": "UPDATE_BIO",
+        "note": "His long_bio contains a severe string truncation glitch in the middle ('His younger ... and 'shit' whenever'). Otherwise excellent."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "suspicious-cow",
@@ -202,17 +215,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God bless you, my son. Could you do one more kindness for me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_008e00408a64_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I can take that apology letter to Andrew now.",
+          "ui_prompt": "I can take that apology letter to Andrew now.",
           "string_name": "moonshine_names_q_008e00408a64_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_008e00408a64_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
@@ -223,7 +247,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he shut the door in your face?",
@@ -234,7 +258,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. The poor man has hated the church, and anyone wearing a cassock, ever since.",
@@ -245,7 +269,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -256,7 +280,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
@@ -267,7 +291,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver Father Gregory's letter to Andrew.",
@@ -278,7 +302,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory gave me a sealed letter for Andrew at the third house. It seems the priest wants to make amends for an old wrong.",
@@ -289,7 +313,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you. From Father Gregory.",
@@ -300,7 +324,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "The priest? Kurva, what does he want with me? Give it here. I'll have someone read it to me, but I expect nothing but lies.",
@@ -311,7 +335,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew. Father Gregory will want to hear it.",
@@ -322,7 +346,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Bless yourself, my son. Has my letter of apology found its way into Andrew's hands yet?",
@@ -333,7 +357,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I gave your letter to Andrew.",
@@ -344,7 +368,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "God bless you, friend. A small step, but a necessary one. Here is the badge I promised you, may it keep you safe on the roads.",
@@ -355,7 +379,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew, and the priest gave me an old pilgrim's badge just as he promised.",
@@ -407,17 +431,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God bless you, my son. Could you do one more kindness for me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_008e00408a64_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I can take that apology letter to Andrew now.",
+          "ui_prompt": "I can take that apology letter to Andrew now.",
           "string_name": "moonshine_names_q_008e00408a64_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_008e00408a64_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
@@ -428,7 +463,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -439,7 +474,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
@@ -450,7 +485,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver Father Gregory's letter to Andrew.",
@@ -461,7 +496,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory gave me a sealed letter for Andrew at the third house. It seems the priest wants to make amends for an old wrong.",
@@ -472,7 +507,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you. From Father Gregory.",
@@ -483,7 +518,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "The priest? Kurva, what does he want with me? Give it here. I'll have someone read it to me, but I expect nothing but lies.",
@@ -494,7 +529,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew. Father Gregory will want to hear it.",
@@ -505,7 +540,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Bless yourself, my son. Has my letter of apology found its way into Andrew's hands yet?",
@@ -516,7 +551,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I gave your letter to Andrew.",
@@ -527,7 +562,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "God bless you, friend. A small step, but a necessary one. Here is the badge I promised you, may it keep you safe on the roads.",
@@ -538,7 +573,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew, and the priest gave me an old pilgrim's badge just as he promised.",
@@ -586,17 +621,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God bless you, my son. Could you do one more kindness for me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_008e00408a64_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I can take that apology letter to Andrew now.",
+          "ui_prompt": "I can take that apology letter to Andrew now.",
           "string_name": "moonshine_names_q_008e00408a64_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_008e00408a64_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
@@ -607,7 +653,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he shut the door in your face?",
@@ -618,7 +664,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. The poor man has hated the church, and anyone wearing a cassock, ever since.",
@@ -629,7 +675,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -640,7 +686,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
@@ -651,7 +697,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver Father Gregory's letter to Andrew.",
@@ -662,7 +708,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory gave me a sealed letter for Andrew at the third house. It seems the priest wants to make amends for an old wrong.",
@@ -673,10 +719,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "world_action",
           "speaker": "World (Letter Read)",
-          "text": "To Andrew at the third house. I write this because I know I am the last man you wish to see at your door. I know the truth of the cow, and I know of your nephew Stephen and your sister Hedvika. The church under my predecessor committed a grave sin against your family, and I will not compound it. The beast is yours, and no one from the parish will trouble you over it, nor will the bailiff hear a word from my lips. You have carried this burden alone for seven years. If you can find it in your heart, the door to the church is open to you. Father Gregory.",
+          "text": "To Andrew at the third house.\n\nI write this because I know I am the last man you wish to see at your door. I know the truth of the new beast in your shed, and I know your kin was gravely wronged under my predecessor. I will not compound that sin. What stands under your roof is yours, and neither the parish nor the bailiff will hear a word from my lips. You have carried that burden alone for seven years. Whenever you can find it in your heart, the church door stands open to you.\n\nFather Gregory",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "npc_quest_lines.letter",
@@ -684,10 +730,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I broke the seal on the priest's letter. He apologised to Andrew for how the old priest treated his sister and promised to keep quiet about the cow.",
+          "text": "I broke the seal on Father Gregory's letter. Without naming names in case a neighbour reads it aloud, he assures Andrew the secret of his new beast is safe and apologises for an old wrong.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_log_opened",
           "provenance": "npc_quest_lines.log_opened",
@@ -695,7 +741,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have a letter for you. From Father Gregory.",
@@ -706,7 +752,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "The priest? Kurva, what does he want with me? Give it here. I'll have someone read it to me, but I expect nothing but lies.",
@@ -717,7 +763,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew. Father Gregory will want to hear it.",
@@ -728,7 +774,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Bless yourself, my son. Has my letter of apology found its way into Andrew's hands yet?",
@@ -739,7 +785,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I gave your letter to Andrew.",
@@ -750,7 +796,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "God bless you, friend. A small step, but a necessary one. Here is the badge I promised you, may it keep you safe on the roads.",
@@ -761,7 +807,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Andrew, and the priest gave me an old pilgrim's badge just as he promised.",
@@ -813,17 +859,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God bless you, my son. Could you do one more kindness for me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_008e00408a64_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I can take that apology letter to Andrew now.",
+          "ui_prompt": "I can take that apology letter to Andrew now.",
           "string_name": "moonshine_names_q_008e00408a64_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_008e00408a64_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
@@ -834,7 +891,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he shut the door in your face?",
@@ -845,7 +902,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. The poor man has hated the church, and anyone wearing a cassock, ever since.",
@@ -856,7 +913,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -867,7 +924,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
@@ -878,7 +935,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver Father Gregory's letter to Andrew.",
@@ -889,7 +946,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory gave me a sealed letter for Andrew at the third house. It seems the priest wants to make amends for an old wrong.",
@@ -900,7 +957,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Bless yourself, my son. Has my letter of apology found its way into Andrew's hands yet?",
@@ -911,7 +968,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've changed my mind. I won't deliver your letter.",
@@ -922,7 +979,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Lord preserve us! Then give it back and be gone. The church owes that man a terrible debt, and you stand in the way of making amends.",
@@ -933,7 +990,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Father Gregory I wouldn't deliver his letter, so I walked away without the pilgrim's badge.",
@@ -981,17 +1038,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God bless you, my son. Could you do one more kindness for me?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_008e00408a64_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I can take that apology letter to Andrew now.",
+          "ui_prompt": "I can take that apology letter to Andrew now.",
           "string_name": "moonshine_names_q_008e00408a64_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_008e00408a64_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
@@ -1002,7 +1070,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he shut the door in your face?",
@@ -1013,7 +1081,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. The poor man has hated the church, and anyone wearing a cassock, ever since.",
@@ -1024,7 +1092,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1035,7 +1103,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
@@ -1046,7 +1114,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver Father Gregory's letter to Andrew.",
@@ -1057,7 +1125,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory gave me a sealed letter for Andrew at the third house. It seems the priest wants to make amends for an old wrong.",
@@ -1068,7 +1136,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Bless yourself, my son. Has my letter of apology found its way into Andrew's hands yet?",
@@ -1079,7 +1147,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1090,7 +1158,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "So be it. I'll manage on my own.",
@@ -1101,7 +1169,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Father Gregory I would not be doing it after all.",

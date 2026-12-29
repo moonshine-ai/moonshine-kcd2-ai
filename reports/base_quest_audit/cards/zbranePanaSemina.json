@@ -1,0 +1,48 @@
+{
+  "quest_id": "zbranePanaSemina",
+  "title": "The Jaunt",
+  "quest_type": "Side",
+  "level": "trosecko",
+  "strict_score": 45.0,
+  "normalized_score": 92.3,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 18.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Flawless causal links. The resolution where the noble thief is hired and the commoner is hanged is a brilliant payoff.",
+    "epistemic_hygiene": "Branching accounts for alive/dead states properly. The transition from the chase sequence to the aftermath handles the passage of time well.",
+    "voice_fluency": "Exceptional class-based voice. Gnarly sounds like a veteran, Ventza is authentically desperate, and the Tachov blacksmith's swearing ('Bugger and bollocks...!') is spot-on.",
+    "period_bible_fit": "Perfect implementation of the moral latitude without moralising rule, combined with an unflinching look at period class disparity.",
+    "fun_and_engagement": "Real stakes, excellent dialogue, a fake miracle joke, and a resonant, slightly bitter ending make this a highly memorable quest."
+  },
+  "executive_summary": "The Jaunt is an exceptionally strong, historically grounded side quest that flawlessly illustrates 1403 Bohemian class disparities. Henry investigates a missing cart, culminating in a bandit camp raid and a negotiation with a fleeing thief. The aftermath delivers a brilliant, historically authentic gut-punch: the noble bandit leader is pardoned and taken into service, while the peasant hand is hanged. The writing is sharp, wry, and fully compliant with the narrative bible.",
+  "player_experience": "Players will enjoy the dynamic pacing, moving from investigation to combat, and finally to a tense footchase where they must decide whether to promise a desperate thief leniency. The true standout is the post-quest dialogue with Captain Gnarly, which provides a deeply satisfying, cynical commentary on noble privilege that perfectly grounds the player in the medieval setting.",
+  "stats": {
+    "quest_id": "zbranePanaSemina",
+    "quest_type": "Side",
+    "level": "trosecko",
+    "title": "The Jaunt",
+    "fader_dialog_count": 31,
+    "bark_dialog_count": 40,
+    "total_decisions": 122,
+    "total_sequences": 234,
+    "spoken_turn_count": 631,
+    "silent_camera_turn_count": 19,
+    "parenthetical_count": 36,
+    "unique_speaker_count": 20,
+    "objective_count": 27,
+    "journal_log_count": 55,
+    "avg_journal_words": 30.9,
+    "max_journal_words": 66,
+    "avg_prompt_chars": 21.8,
+    "max_prompt_chars": 48
+  },
+  "llm_issues": [],
+  "strict_caps": "Capped at 45 (Hard mechanical blocker or broken core premise)"
+}

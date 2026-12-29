@@ -1,4 +1,4 @@
-# Bread and Penance (`2d747c63d9d0`) — Score: **18.0 / 100** (`BLOCKED`)
+# Bread and Penance (`2d747c63d9d0`) — Score: **30.3 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -7,34 +7,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest completely misses the heart and stakes of its historical source material, flattening a complex legal and moral dispute about guardianship into a repetitive 3-step 'look in on my wife' clicking chore. The geographic stakes are broken, treating a local walk to Sedletz as a perilous, 'might not return' pilgrimage. The premise also contradicts the in-game mechanics: Vitek asks Henry to watch his wife 'while he is away,' but Vitek remains standing in town waiting for Henry's final report. Finally, the narrative makes an epistemic error by having Joan assume Henry saw a character (Julian) who doesn't exist in the scene.
+**Summary:** The quest 'Bread and Penance' adapts a historical Jihlava Oberhof record about a pilgrimage and a guardianship dispute, but it completely strips out the human core of the source story. The brother Julian, who should present a moral vs. legal dilemma, is mentioned but never appears. Instead, the quest is flattened into a repetitive `mind` mechanic where Henry simply interacts with the wife three times in a row, repeating the exact same dialogue prompt, only to be yelled at. Compounding this, the NPC bios are written for a different quest premise (intimidating Julian), and several knowledge topics leak the quest before it starts. The quest requires a design intervention to restore the brother's claim and player agency.
 
-**Player Experience:** The player talks to Vitek, who asks them to look in on his wife. The player walks to the bakery and clicks on Joan three times. She yells at them each time and mentions a brother-in-law the player never sees. The player returns to Vitek, tells him she is fine, and receives a promised 'hot meal' that grants zero actual items or groschen. The lack of an actual dispute or choices makes the quest feel like an unfinished placeholder.
+**Player Experience:** The player meets Vitek, who asks them to check on his wife Joan at the market. The player walks over to Joan and is forced to select the exact same dialogue option ('Your husband Vitek asked me to see how you were doing') three times in a row. Each time, Joan yells a different angry response. The player then returns to Vitek to complete the quest. There is no real gameplay, no twist, and the robotic repetition of the check line feels highly unnatural and immersion-breaking.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **22.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **6.8** | 30.0 |
-| Character Voice & 1403 Period Craft | **12.3** | 25.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **2.2** | 20.0 |
-| **Overall Quality Score** | **18.0** | **100.0** |
+| **Overall Quality Score** | **30.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **1 / 5** | Geographic absurdity (treating local Sedletz as a perilous long-term absence) and timeline contradiction (Vitek waiting in town for Henry to report on his wife while he is supposedly 'away'). |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Joan hallucinates that Henry saw Julian loitering, and Henry repeats the exact same check-in line three times in a row. |
-| **Voice & Journal Fluency** | **3 / 5** | Individual lines are okay, but the stitched conversation feels repetitive and Henry's generic accept/opener lines lack character. |
-| **1403 Bohemia & Bible Fit** | **2 / 5** | The scale of pilgrimage is entirely wrong for a 1403 Bohemian setting, and the promised 'hot meal' reward is mechanically empty. |
-| **Fun, Stakes & Agency** | **1 / 5** | The quest drops the compelling legal dispute from the source material, reducing the experience to clicking on a static NPC three times with zero player agency. |
+| **Narrative Sense & Causality** | **2 / 5** | Plot causality is weak since Henry just stands there repeating the same line three times. The lack of the promised Julian dispute makes the narrative feel hollow. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Massive ungated knowledge leaks in the bios. Henry magically knows Vitek's name on the dead path. Severe conversational stitching violation with the robotic triple-repetition of the check line. |
+| **Voice & Journal Fluency** | **3 / 5** | Joan's angry commoner voice and Vitek's pious avoidance are well-written individually, but Henry's repetitive prompt ruins the conversational flow. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | The texture of Easter baking, the Sedletz monastery vow, and the sweating sickness are authentic to 1403 Bohemia. |
+| **Fun, Stakes & Agency** | **1 / 5** | There are zero stakes, no twist, no choices, and no real agency. The player is simply a camera watching Joan complain three times. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Bread and Penance*) | **`UNSYMPATHETIC`** | The core of the source story is a legal challenge by the brother over the wife/orphans, forcing a law-vs-conscience choice. The quest drops the brother entirely, removing all player agency and stakes. |
-| **Primary Historical Grounding** (`9` linked sources) | **`CONTRADICTS_SOURCE`** | Sedletz is treated as a long, dangerous journey where a man must settle his affairs. The real record explicitly cites Rome and the jubilee year, which justifies the long absence and the guardianship challenge. |
+| **Source Story Adaptation** (`generated-stories.md`: *Bread and Penance*) | **`UNSYMPATHETIC`** | The generated quest completely flattens the human core and stakes of the source story. The original featured a brother contesting the wife's guardianship, presenting a real legal vs. moral choice for the player. Here, the brother never appears, and the quest is reduced to a non-interactive checking loop. |
+| **Primary Historical Grounding** (`9` linked sources) | **`GROUNDED`** | The adaptation substitutes the Roman Jubilee for a local penance walk to Sedletz following a vow made during the sweating sickness. This is historically plausible and well-textured for 1403 Bohemia, though the specific Jubilee context is lost. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `mind` (look in on a soul N times) with a staged conversation on one of the visits. The pilgrim leaves the map in his card only; his routine does not change, so the quest is told from the wife's door and he is "away" in the journal. Whether he returns is decided at generation and lives in the completed log.
@@ -135,39 +135,41 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Joan's long bio describes a completely different quest where she desperately needs Henry to beat or frighten Julian, which contradicts the implemented quest. Both Joan and Vitek possess ungated knowledge topics that spoil the quest premise before the player accepts it. Vitek's routine places him at home, contradicting the description stating he is at the tavern.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Vitek Mercer (`kkut_extras_man_126`) | townsman | burgher (~431g): headwear: Master huntsman's hat | **`UPDATE_BIO`** | Ungated errand_mind knowledge spoils the quest prematurely. |
+| **target** | Joan Mercer (`kkut_woman_249`) | baker | villager_or_trade (~391g): clothes: Frilled dress; headwear: Embroidered bonnet | **`UPDATE_BIO`** | Bio describes an unyielding/beat quest against Julian that does not exist. Ungated errand_beat knowledge leaks. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`4` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (bible_period) at `npc_quest_text.offer` (npc_quest_text.offer): Vitek treats a trip to Sedletz (a suburb of Kuttenberg, a few minutes' walk) as a perilous, long-term pilgrimage where he might not return and needs someone to watch his wife. This is geographically absurd.
-  - **Option 1:** Change the destination to Rome (or Santiago/Aachen) to justify the severe stakes and fear of not returning.
-  - **Option 2:** If the destination must be local, rewrite the premise so he is leaving to join the King's army or a dangerous mercenary band rather than a pilgrimage.
-- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.greet_owed` (npc_quest_lines.greet_owed): Vitek asks Henry to watch Joan 'while I am away,' but Vitek remains in Kuttenberg waiting for Henry's final report. The timeline of him being 'away' contradicts the gameplay loop where he is still there.
-  - **Option 1:** Rewrite Vitek's offer so he asks Henry to check if Joan can handle the bakery alone *before* he commits to leaving.
-  - **Option 2:** Have Henry report to someone else (like a local priest) who is acting as Vitek's agent after Vitek has departed.
-- **[MAJOR] L03** (source_fidelity) at `npc_quest_text.description` (npc_quest_text.description): The core of the historical source (the brother-in-law challenging for the property/guardianship) has been flattened. Julian is relegated to an offscreen mention, removing the law-vs-conscience choice.
-  - **Option 1:** Promote Julian Horner to an on-screen NPC whom Henry meets during the visits, allowing Henry to mediate or choose sides.
-  - **Option 2:** Add a branch where Henry can investigate Julian's claims at the town hall or with the Bailiff to decide who gets the bakery.
-- **[MAJOR] L04** (reward_world) at `npc_quest_text.thanks` (npc_quest_text.thanks): Vitek promises and 'delivers' a hot meal, but `reward_class` is empty and `reward_groschen` is 0. Henry receives literally nothing.
-  - **Option 1:** Populate `reward_class` with concrete food items (e.g., bread, roast duck, beer).
-  - **Option 2:** Change the reward to a small sum of groschen (e.g., 15) as 'alms for your time'.
+- **[BLOCKER] L01** (engagement) at `npc_quest_lines.kind` (N/A): The quest drops the core conflict of the source story (the brother Julian contesting guardianship) and flattens the experience into repeatedly clicking on Joan three times while she yells, offering zero player agency, stakes, or narrative payoff.
+  - **Option 1:** Redesign the quest to actually feature Julian interrupting the second visit and presenting his legal claim to the bakery, forcing a player choice between law and conscience.
+  - **Option 2:** Change the quest kind to `unyielding` or `debate` where Henry must resolve the standoff between Joan and Julian to secure the bakery.
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`7` issues)
 
-- **[MAJOR] L05** (epistemic) at `npc_quest_lines.check_reply_2` (npc_quest_lines.check_reply_2): Joan claims Henry saw Julian Horner loitering, but Julian is an unmeetable absentee character whom Henry never encounters.
-  - *Proposed Rewrite:* "My wretched brother-in-law Julian was just loitering outside, eyeing my bakery! My head is spinning from the heat, but I won't hand him my kitchen. Go away."
-- **[MINOR] L06** (voice_fluency) at `npc_quest_lines.check` (npc_quest_lines.check): Henry repeats the exact same line ('Your husband Vitek asked me to see how you were doing') on all three sequential visits, which feels robotic.
-  - *Proposed Rewrite:* "I'm just checking in on you again for Vitek."
-- **[POLISH] L10** (voice_fluency) at `npc_quest_lines.log_check_2` (npc_quest_lines.log_check_2): The journal log for the second visit fails to mention Joan's complaint about her brother-in-law Julian, which is the main point of her dialogue.
-  - *Proposed Rewrite:* "I checked on Joan again. She was dizzy from the heat, but stubbornly refused to stop baking, muttering about her brother-in-law eyeing the property."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing greet_offer. Walk-up sequence has an empty response.
-  - *Proposed Rewrite:* "Praise God you've come along, lad! Could you do a Christian a kindness before I depart?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback opener instead of reacting to the giver's hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look worried. Where are you departing to?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (npc_quest_lines.accept): `mind` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses generic 'I'll help you.'
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "Go make your pilgrimage. I'll make sure your wife is alright."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_woman_249].long_bio` (npc_person[kkut_woman_249].long_bio): Joan's bio describes a different quest entirely involving Henry beating or frightening Julian, which contradicts the implemented quest.
+  - *Proposed Bio Update:* "Joan Mercer wakes well before the first bells ring, already tying her apron and shouting for the fire to be built up. She is a master baker in Kuttenberg, and her days are measured in sacks of flour, the fierce heat of the ovens, and the heavy thud of the wooden peel. By midday, her arms are white to the elbows, and she is selling fine white bread to the Easter market crowds, keeping a sharp eye on the cashbox. At dusk, she sweeps the bakehouse and locks the flour bins, though lately she barely has the strength to drag herself to her own bed. The relentless heat and the screaming arguments with her daughter have left her trembling, suffering from sudden fainting spells that she stubbornly ignores.
+
+Her household is currently a battlefield. Three winters ago, during a terrible sweating sickness that took half the lower parish, her husband Vitek swore a solemn vow to God. He promised a forty-day vigil at the Cistercian monastery in Sedletz if his family was spared. God kept his end of the bargain, but Vitek delayed. Now, during the Easter rush, he is using his vow as a cowardly excuse to avoid the bakery's heat. Joan is utterly furious, possessing absolutely no patience for fools, lazy men, or the strangers her husband sends to check on her while she does all the work."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_woman_249:errand_beat].after_quest` (npc_knowledge[kkut_woman_249:errand_beat].after_quest): Joan's `errand_beat` knowledge is UNGATED, meaning she will preemptively tell Henry about the stranger her husband sent to check on her before the quest even starts.
+  - *Proposed Bio Update:* "2d747c63d9d0"
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_extras_man_126:errand_mind].after_quest` (npc_knowledge[kkut_extras_man_126:errand_mind].after_quest): Vitek's `errand_mind` knowledge is UNGATED, allowing him to prematurely explain his need for a stranger to look in on his wife outside of the actual quest offer sequence.
+  - *Proposed Bio Update:* "2d747c63d9d0"
+- **[MINOR] L05** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_text.description` (npc_quest_text.description): The description claims Vitek is 'hiding at the tavern', but his daily routine places him at his own home. He is hiding from his wife because she is at the market working the ovens.
+  - *Proposed Rewrite:* "Vitek Mercer claims he is preparing for a penance walk to Sedletz, though for now he is keeping out of his wife Joan's way while she works the ovens. I agreed to check on her a few times."
+- **[MINOR] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.check` (npc_quest_lines.check): Because this is a `mind` quest requiring three visits, Henry repeats the exact same lengthy expositional line ('Your husband Vitek asked me to see how you were doing.') three times in a row, violating the stitching rule against repeating identical dialogue.
+  - *Proposed Rewrite:* "Just looking in on you again."
+- **[MINOR] L07** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.confess` (npc_quest_lines.confess): Henry magically knows Vitek's name ('Joan is dead, Vitek') despite Vitek never introducing himself in the `greet_offer` or `opener`.
+  - *Proposed Rewrite:* "Your wife Joan is dead."
+- **[MINOR] L08** (reward_world) `[fix:QUEST_TEXT]` at `npc_quest_lines.slate_reward_text` (npc_quest_text.slate_reward_text): The slate reward promises 'a place by the fire for a night', but the quest does not (and mechanically cannot) grant Henry a permanent free bed at Vitek's house.
+  - *Proposed Rewrite:* "a hot meal when Henry wants one"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -185,10 +187,10 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Geographic absurdity, timeline logic break, and epistemic hallucination of Julian. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Same core structural and epistemic issues. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Functions correctly mechanically if Joan dies, but is built on the same broken premise. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Escapes the broken logic safely. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry repeats the exact same 'check' line three times in a row, violating conversational stitching rules, and the path lacks any meaningful agency. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same as full path: robotic repetition of the check line and no player agency. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Henry magically knows Vitek's name when confessing Joan's death. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Flows smoothly with no obvious logic gaps. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -201,33 +203,34 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Vitek Mercer:** *"I must walk to Sedletz for a holy vow. My wife Joan suffers fainting spells from arguing with our daughter. Look in on her by the ovens a few times, God willing? I'll offer a hot meal and a place by the fire."*
-3. **Pick Choice:** `"Why are you leaving during her busiest season?"` → **Henry:** *"Why are you leaving during her busiest season?"*
-4. **Vitek Mercer:** *"I swore a holy vow during the sweating sickness to save my family. A visiting preacher reminded me of the curse that falls on broken oaths."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Vitek Mercer:** *"God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far."*
-7. **HUD Objective:** `Look in on Joan Mercer.`
-8. **Journal Entry:** *"Vitek Mercer is preparing to leave for Sedletz and wants his wife Joan checked on a few times at the bakery."*
-9. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
-10. **Joan Mercer:** *"That coward sent a stranger to watch me instead of working the ovens himself? I have bread to bake, so get out of my way."*
-11. **Journal Entry:** *"Joan was at the ovens and made it clear what she thought of her husband leaving her alone with the baking."*
-12. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
-13. **Joan Mercer:** *"You saw Julian Horner loitering at my door just now, didn't you? My head is spinning from the heat, but I won't hand him my kitchen. Go away."*
-14. **Journal Entry:** *"I found Joan still working the dough by the hot ovens. She complained of a dizzy spell, but stubbornly refused to stop baking."*
-15. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
-16. **Joan Mercer:** *"I'm still standing, no thanks to Vitek. Go tell him his wife hasn't collapsed yet, and mind you don't track flour out the door."*
-17. **Journal Entry:** *"Joan told me to leave her alone and go tell Vitek she hasn't dropped dead yet."*
-18. **Opening Greeting (Vitek Mercer):** *"Have you been to the bakery to check on Joan? I won't have a moment's peace on this pilgrimage until I know she's alright."*
-19. **Pick Choice:** `"I looked in on Joan, and she's still on her feet by the ovens."` → **Henry:** *"I looked in on Joan, and she's still on her feet by the ovens."*
-20. **Vitek Mercer:** *"God be praised she is standing. Thank you for this mercy, lad, you may sit by the hearth and eat your fill."*
-21. **Journal Entry:** *"I brought Vitek word that Joan was still on her feet by the ovens, and he let me eat by the hearth as we agreed."*
+1. **Opening Greeting (Vitek Mercer):** *"The Lord preserves... Stranger, do you have a moment? I need a Christian favour before I take to the road."*
+2. **Pick Choice:** `"You look like you're preparing for a long journey. Need some help?"` → **Henry:** *"You look like you're preparing for a long journey. Need some help?"*
+3. **Vitek Mercer:** *"Before I dare set out on my penance walk to Sedletz, I must know my wife Joan hasn't fainted by the ovens or torn the roof down in her fury! Look in on her a few times while I bide here, and I'll stand you a hot meal."*
+4. **Pick Choice:** `"Why are you leaving during her busiest season?"` → **Henry:** *"Why are you leaving during her busiest season?"*
+5. **Vitek Mercer:** *"I swore a holy vow during the sweating sickness to save my family. A visiting preacher reminded me of the curse that falls on broken oaths."*
+6. **Pick Choice:** `"I can look in on her for you."` → **Henry:** *"I can look in on her for you."*
+7. **Vitek Mercer:** *"God reward you, lad. You'll find her working the ovens by the pillory in the marketplace. Just walk east from here, it isn't far."*
+8. **HUD Objective:** `Look in on Joan Mercer.`
+9. **Journal Entry:** *"Vitek Mercer is keeping his head down away from home before setting out for Sedletz, and asked me to check on his wife Joan by the bakery ovens a few times."*
+10. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
+11. **Joan Mercer:** *"That coward sent a stranger to watch me instead of working the ovens himself? I have bread to bake, so get out of my way."*
+12. **Journal Entry:** *"Joan was at the ovens and made it clear what she thought of her husband leaving her alone with the baking."*
+13. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
+14. **Joan Mercer:** *"That lazy bastard Julian is hovering around waiting for my husband to leave, but I won't hand him my kitchen. My head is spinning from the heat, but I'm staying right here. Go away."*
+15. **Journal Entry:** *"I found Joan still working the dough by the hot ovens. She complained of a dizzy spell, but stubbornly refused to stop baking."*
+16. **Pick Choice:** `"Your husband Vitek asked me to see how you were doing."` → **Henry:** *"Your husband Vitek asked me to see how you were doing."*
+17. **Joan Mercer:** *"I'm still standing, no thanks to Vitek. Go tell him his wife hasn't collapsed yet, and mind you don't track flour out the door."*
+18. **Journal Entry:** *"Joan told me to leave her alone and go tell Vitek she hasn't dropped dead yet."*
+19. **Opening Greeting (Vitek Mercer):** *"Have you looked in on Joan at the bakery yet? I dare not set foot on the Sedletz road or cross our threshold till I know how she fares."*
+20. **Pick Choice:** `"I looked in on Joan, and she's still on her feet by the ovens."` → **Henry:** *"I looked in on Joan, and she's still on her feet by the ovens."*
+21. **Vitek Mercer:** *"God be praised she is still on her feet! Now I can finally set out on my vow with a clear conscience. Come eat your fill first, lad."*
+22. **Journal Entry:** *"I brought Vitek word that Joan was still standing firm by the ovens. Relieved enough to finally set out on his vow, he stood me a hot meal as promised."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Your husband Vitek asked me to see how you were …"` → `"Your husband Vitek asked me to see how you were …"` → `"Your husband Vitek asked me to see how you were …"` → `"I looked in on Joan, and she's still on her feet…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Joan is dead, Vitek."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why are you leaving during her busiest season?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're preparing for a long journe…"` → `"I can look in on her for you."` → `"Your husband Vitek asked me to see how you were …"` → `"Your husband Vitek asked me to see how you were …"` → `"Your husband Vitek asked me to see how you were …"` → `"I looked in on Joan, and she's still on her feet…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're preparing for a long journe…"` → `"I can look in on her for you."` → `"Joan is dead, Vitek."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're preparing for a long journe…"` → `"Why are you leaving during her busiest season?"` → `"I can look in on her for you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

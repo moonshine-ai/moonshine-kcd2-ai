@@ -1,41 +1,41 @@
-# Pearls Before Swine (`7f9b10570ff1`) — Score: **80.4 / 100** (`AUTO_MEND_READY`)
+# Pearls Before Swine (`7f9b10570ff1`) — Score: **67.0 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Silver Linings* (`thieving-from-thieves`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `5` (`11/21` scripted sequences covered)
+- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
 - **Follows**: `f714312ba1c8` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A solid, well-voiced second link in the 'Silver Linings' chain. Henry posing as a buyer to con a thief out of stolen goods works well, and John Goathead's dialogue is suitably indignant. The main issues are a missing `log_completed_stolen` (causing the journal to claim Henry 'scared it out of him' when stealing after a failed threaten) and an out-of-character reward promise in the chained offer for the next quest.
+**Summary:** The quest functions as a logical middle link in the 'Silver Linings' fencing chain, but suffers from several narrative and epistemic oversights. Henry's journal magically hallucinates the exact 25 groschen reward amount, Eberhard promises a reward from a chest he currently doesn't possess, and Henry's undercover dialogue sounds more like a town guard investigating a crime than a discreet fence. Furthermore, the target NPC's physical model fundamentally contradicts his written bio.
 
-**Player Experience:** The player enjoys a smooth continuation of the chain. Confronting John Goathead is satisfying, especially if threatening him, which yields a great KCD-style complaint. However, if the player fails the checks and pickpockets the necklace, the journal lies about how they got it. The transition to the third quest is seamless, though Eberhard's sudden ambition to join a guild feels odd for a cellar-dwelling fence.
+**Player Experience:** The core gameplay loop of posing as a fence to buy stolen goods from suspicious thieves is engaging and works well. However, players paying attention will be confused when Eberhard promises them a book from a chest that was stolen and is still missing, and the immersion breaks slightly when Henry's dialogue lacks the subtlety of an actual fence.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
-| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **80.4** | **100.0** |
+| **Overall Quality Score** | **67.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Clear plot and causality. The only narrative hiccup is the chained offer for the next quest, where a cellar-dwelling fence claims he's going to use a single stolen brooch to buy into a Kuttenberg guild and offers hospitality from a 'table' he doesn't own. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Zero unearned knowledge in dialogue, but the fallback journal logic causes a bleed: if the player fails to threaten John and steals the necklace instead, the journal logs `log_completed_threatened`, claiming Henry 'scared it out of him'. |
-| **Voice & Journal Fluency** | **5 / 5** | Excellent voice work. John Goathead's 'Sakra, a man tries to make a little silver and gets robbed in broad daylight!' is perfect KCD2 flavor. Henry's pushback and Eberhard's dry transactional tone are spot-on. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Very strong adherence to the 1403 setting and tone. The minor deduction is for Eberhard's guild ambitions and 'my table' hospitality, which clash with his ruffian class and daily routine. |
-| **Fun, Stakes & Agency** | **4 / 5** | A straightforward but fun retrieve quest. The multiple dialogue approaches (persuade, threaten) offer good roleplaying flavor, though a dedicated 'pay/buy' branch would have elevated the 'pose as a buyer' premise. |
+| **Narrative Sense & Causality** | **3 / 5** | Eberhard promises a book from his stolen chest in the follow-up hook, which is logically impossible since Divish still has the chest. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | The journal on the pay branch magically records returning the necklace 'for twenty-five' groschen, a sum Eberhard never stated in dialogue. |
+| **Voice & Journal Fluency** | **4 / 5** | Mostly solid, but Henry's opener ('I hear you have a pearl necklace you're looking to sell') is too blunt for an undercover fence, sounding more like an investigator. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Good street-level criminal texture, though phrases like 'I'll pay you' and 'I'm ruined' feel slightly modern or melodramatic. |
+| **Fun, Stakes & Agency** | **4 / 5** | The premise of playing a fence to trick thieves is highly engaging and well-supported by the multiple resolution paths. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Silver Linings*) | **`SYMPATHETIC`** | Breaking the source story's complex group ambush into three individual, sequential retrieves (where Henry poses as a buyer to flush out the stolen goods) perfectly preserves the 'thieving from thieves' theme while adapting it into a highly playable, engine-friendly quest chain. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest's portrayal of fences, stolen silver, and internal gang disputes aligns well with the Rožmberk execution book parallels. The dialogue is authentic to the period with no anachronisms. |
+| **Source Story Adaptation** (`stories.md`: *Silver Linings*) | **`SYMPATHETIC`** | The scene accurately adapts the second phase of the source story, successfully forcing Henry to trick the gang members one by one to confirm the inside job. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The dynamics of fencing, stolen goods, and gang betrayal align perfectly with the 1389 and 1401 Rožmberk execution records documenting receivers who double-crossed thieves. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Rožmberk execution book (#78)** (*14th-c. Bohemian Archival Parallel*, 1389 · Netolice (Jezvin, Netolic)): 1389 Rožmberk execution confession showing Bohemian thieves stashing stolen bolts and goods with receivers who sometimes double-crossed the gang. (Archival summary: Under torture, Diviš says that Viduna stored cloth with Hlávka from Jezviny, which he had stolen near Netolice.)
@@ -86,23 +86,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+John Goathead's entire persona and dialogue revolve around his fury at Menhard for pawning his gambeson, yet his 3D model is visibly wearing a gambeson. Additionally, his combat level is set to 'none', which breaks the intended arc climax where the gang fights Henry to the death.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Eberhard the Hook (`kkut_additive_man_59`) | ruffian | armed (~1274g): armour: Short gambeson; clothes: Ordinary coat; headwear: Steel skullcap, Simple hood | **`PASS`** | Bio and routine align adequately for a fence. |
+| **target** | John Goathead (`kkut_additive_man_60`) | ruffian | armed (~1419g): armour: Gambeson short, Couters; clothes: Ordinary coat; headwear: Steel skullcap, Wanderer's hood | **`RECAST_NPC`** | Wearing a gambeson while complaining it was pawned; combat_level=none prevents him from participating in the lethal climax. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MINOR] L02** (bible_period) at `npc_quest_text.offer_next` (P1.17): In the chained offer for the next quest, Eberhard claims he needs the brooch to buy into the guild and offers bread from his table. Eberhard is a ruffian renting a damp cellar; he lacks a 'table' for hospitality and cannot buy into Kuttenberg's strict guilds with a stolen brooch.
-  - **Option 1:** Rewrite the chained offer in Quest 3 to: 'Denis took my chest and kept the silver hunting horn brooch. He's the last of them. Get it back, and I'll owe you a proper favour.'
-  - **Option 2:** Change the reward promise to standard silver/groschen, fitting a street-level fence.
+- **[MAJOR] L03** (npc_bio) at `npc_cast[target:kkut_additive_man_60]` (npc_person[kkut_additive_man_60].card): John Goathead's KCD2 model is wearing a 'Gambeson short', which visibly contradicts his bio, opinions, and knowledge that all complain about Menhard pawning his gambeson. Furthermore, he has combat_level=none, which breaks the story's climax where he must fight Henry.
+  - **Option 1:** Recast John Goathead to a ruffian soul who does not wear a gambeson and has a combat level greater than none.
+  - **Option 2:** Rewrite John's bio, card, and opinions to complain about a pawned sword instead of a gambeson, and adjust the story climax to account for his inability to fight.
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_text.log_completed_stolen` (P3.22): When the player fails both persuasion and threatening (Path 3) and steals the necklace via gameplay, the quest falls back to `log_completed_threatened` ('I scared it out of him'), contradicting the failed threaten attempt.
-  - *Proposed Rewrite:* "John Goathead wouldn't hand over the pearl necklace, so I had to lighten his pockets myself. I took it back to Eberhard."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, leaving the giver silent before the choice menu if the player walks away and returns.
-  - *Proposed Rewrite:* "We're not done yet, lad. We've got more silver to recover if I'm not to be ruined."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` ('Is there anything I can help you with?') instead of acknowledging that this is a continuation of the previous retrieve.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "Tell me about John Goathead and the necklace."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_paid` (npc_quest_lines.log_completed_paid): The journal states Henry returned the necklace 'for twenty-five' groschen, but Eberhard only ever said 'I'll pay you' and 'Here's a few groschen' in dialogue.
+  - *Proposed Rewrite:* "Playing the quiet buyer, I paid John Goathead fifteen groschen for the pearl necklace and returned it to Eberhard for a reward."
+- **[MAJOR] L02** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (4a1d0558ccd6:npc_quest_text.offer): Eberhard promises to give Henry a book 'from that same chest' if Henry recovers the brooch from Divish. However, Divish still has the stolen chest, so Eberhard cannot give Henry items from it.
+  - *Proposed Rewrite:* "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you the key to the chest so you can take the rest."
+- **[MINOR] L04** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.open` (npc_quest_lines.open): Henry's opener 'I hear you have a pearl necklace you're looking to sell' is too blunt and sounds like a town guard investigating a theft, rather than a fence making a discreet offer.
+  - *Proposed Rewrite:* "Word is you've got something pretty you want to turn into silver."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (npc_quest_text.offer): Eberhard's 'Without those pieces I'm ruined' is slightly melodramatic for a hardened fence, and 'I'll pay you' is a bit modern.
+  - *Proposed Rewrite:* "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Go act like a buyer again and get it back. There's good silver in it for you."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -115,17 +125,19 @@ flowchart LR
     Active --> Target["John Goathead"]
     Target -- "persuade" --> TurnIn["Return to Eberhard the Hook"]
     Target -- "threaten" --> TurnIn["Return to Eberhard the Hook"]
+    Target -- "pay" --> TurnIn["Return to Eberhard the Hook"]
     TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
     Active -- "abandon" --> EndAbandon(["Canceled (Abandoned)"])
 ```
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows smoothly with good voice and logical turn-ins. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | No epistemic leaks; Eberhard explains just enough for the quest to make sense. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | When both checks fail and the player steals the item, the quest logs 'log_completed_threatened' instead of a stolen log, creating a journal contradiction. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Great character reaction from John Goathead when threatened. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard and functional. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Follow-up hook contains a logic error regarding the stolen chest. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Follow-up hook contains a logic error regarding the stolen chest. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Follow-up hook contains a logic error regarding the stolen chest. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Follow-up hook contains a logic error regarding the stolen chest. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 15 groschen | **MINOR_ISSUES** | Journal magically records the exact 25 groschen reward amount. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -138,33 +150,36 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Eberhard the Hook:** *"Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you."*
-3. **Pick Choice:** `"Why are you so sure he was in on it?"` → **Henry:** *"Why are you so sure he was in on it?"*
-4. **Eberhard the Hook:** *"He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Eberhard the Hook:** *"Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles."*
-7. **HUD Objective:** `Get Eberhard's pearl necklace from John Goathead.`
-8. **Journal Entry:** *"Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court."*
-9. **Pick Choice:** `"I hear you have a pearl necklace you're looking to sell."` → **Henry:** *"I hear you have a pearl necklace you're looking to sell."*
-10. **John Goathead:** *"Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it."*
-11. **Pick Choice:** `"You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions."` → **Henry:** *"You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions."*
-12. **John Goathead:** *"Fine, take the cursed thing. Better to be rid of it than risk the guards asking after it."*
-13. **Journal Entry:** *"I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook."*
-14. **Opening Greeting (Eberhard the Hook):** *"Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Eberhard the Hook:** *"You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt."*
-17. **Eberhard the Hook:** *"Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Eberhard the Hook:** *"Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it."*
-20. **Journal Entry:** *"I managed to talk John Goathead into handing over the pearl necklace, and I gave it back to Eberhard."*
+1. **Opening Greeting (Eberhard the Hook):** *"You handled Richard well. Now I need you to do the same for the next piece."*
+2. **Pick Choice:** `"You said you needed another piece recovered?"` → **Henry:** *"You said you needed another piece recovered?"*
+3. **Eberhard the Hook:** *"Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you."*
+4. **Pick Choice:** `"Why are you so sure he was in on it?"` → **Henry:** *"Why are you so sure he was in on it?"*
+5. **Eberhard the Hook:** *"He sleeps in a damp cellar while I have a proper room. He resents my silver, so he split my chest to buy his ale."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Eberhard the Hook:** *"Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles."*
+8. **HUD Objective:** `Get Eberhard's pearl necklace from John Goathead.`
+9. **Journal Entry:** *"Eberhard the Hook wants his pearl necklace back. He reckons John Goathead took it and will try to sell it to a stranger by the Italian Court."*
+10. **Pick Choice:** `"I hear you have a pearl necklace you're looking to sell."` → **Henry:** *"I hear you have a pearl necklace you're looking to sell."*
+11. **John Goathead:** *"Maybe I do. Found it abandoned, so it's mine now. But I'm waiting for a proper merchant who can give me real silver for it."*
+12. **Pick Choice:** `"You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions."` → **Henry:** *"You don't want a real merchant asking where it came from. Hand it over, and nobody asks questions."*
+13. **John Goathead:** *"Fine, take the cursed thing. Better to be rid of it than risk the guards asking after it."*
+14. **Journal Entry:** *"I have the pearl necklace from John Goathead. I should take it back to Eberhard the Hook."*
+15. **Opening Greeting (Eberhard the Hook):** *"Have you seen John Goathead yet? He's bound to have my pearl necklace stashed away somewhere."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Eberhard the Hook:** *"You have it. Good. Here's a few groschen. A man who lets his wares be taken is a man who will soon be begging in the dirt."*
+18. **Eberhard the Hook:** *"Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Eberhard the Hook:** *"Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it."*
+21. **Journal Entry:** *"I managed to talk John Goathead into handing over the pearl necklace, and I gave it back to Eberhard."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `4a1d0558ccd6` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"You don't want a real merchant asking where it c…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"You don't want a real merchant asking where it c…"` → `"Give me the necklace before I thrash you and tak…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"Give me the necklace before I thrash you and tak…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You said you needed another piece recovered?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"You don't want a real merchant asking where it c…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You said you needed another piece recovered?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"You don't want a real merchant asking where it c…"` → `"I hear you have a pearl necklace you're looking …"` → `"Give me the necklace before I thrash you and tak…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You said you needed another piece recovered?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"Give me the necklace before I thrash you and tak…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 15 groschen)*: `"You said you needed another piece recovered?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I hear you have a pearl necklace you're looking …"` → `"I'm buying, lad. Fifteen groschen in clean silve…"` → `"I have what you asked for."` → `"I'll help you."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You said you needed another piece recovered?"` → `"Why are you so sure he was in on it?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

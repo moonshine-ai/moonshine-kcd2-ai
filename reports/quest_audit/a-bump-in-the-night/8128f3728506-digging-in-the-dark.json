@@ -13,66 +13,66 @@
   "report_md": "a-bump-in-the-night/8128f3728506-digging-in-the-dark.md",
   "scorecard": {
     "quest_id": "8128f3728506",
-    "overall_score": 48.0,
-    "raw_score": 68.0,
-    "mechanical_subscore": 19.0,
-    "sense_epistemic_subscore": 14.8,
+    "overall_score": 52.8,
+    "raw_score": 73.3,
+    "mechanical_subscore": 20.5,
+    "sense_epistemic_subscore": 18.6,
     "voice_period_subscore": 18.4,
     "engagement_subscore": 15.8,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
+    "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
       "narrative_sense": 3,
-      "epistemic_hygiene": 2,
+      "epistemic_hygiene": 3,
       "voice_fluency": 4,
       "period_bible_fit": 3,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The stakeout sequence is mechanically solid, but the central explanation of the smuggling ring is completely backward. Henry lying about a 'passage door' without ever entering the cellar is also a notable plot hole.",
-      "epistemic_hygiene": "Multiple major bleeds: Henry knows Andrew is the suspect if he dies despite Kunz never naming him; Henry knows about the chair in the journal on the minimal path; and Henry knows about the 'passage door' in the lie path without checking the cellar.",
-      "voice_fluency": "Henry's and Andrew's voices are strong. Kunz is appropriately haughty. The dry humor in the logs (especially the giver-dead log) fits the KCD2 idiom perfectly.",
-      "period_bible_fit": "The broader 1403 Kuttenberg mining context is excellent, but reversing the silver flow (coins instead of ore) is a noticeable slip. Additionally, the giver's daily routine places him in a trespass zone.",
-      "fun_and_engagement": "The midnight confrontation is a highly engaging payoff to the demon rumors. The choices to arrest, bribe, or keep quiet offer solid player agency and consequence."
+      "narrative_sense": "The core plot works well, but a leftover 'town official' line severely breaks Kunz's baker persona, and Henry's report referring to 'their man' implies Andrew was just an accomplice rather than the miner himself.",
+      "epistemic_hygiene": "A major epistemic leak occurs on the giver_lied path, where Henry's journal mentions the cellar's hidden passage door despite Henry never entering the cellar or discovering it.",
+      "voice_fluency": "Henry's journals are mostly dry and practical, and the NPC voices fit their class well, but the 'official' leftover and the clunky mint explanation stumble slightly.",
+      "period_bible_fit": "Confusing the mining of ore with the minting of coins is a significant historical world-building slip for a Kuttenberg quest. Additionally, the giver spends his day in a trespass zone.",
+      "fun_and_engagement": "The stakeout mechanic is highly engaging, and the ultimate choice between turning in a desperate miner or taking a bribe for silence provides excellent moral texture."
     },
-    "executive_summary": "The quest effectively adapts the second half of the 'A Bump in the Night' source story, capturing the tension of a midnight cellar stakeout and giving a satisfying, grounded resolution to the demon rumors. However, it suffers from significant epistemic and narrative breaks. Several paths have Henry magically knowing about the cellar door or Kunz's unvoiced suspicions of Andrew, and the minimal-exposition path assumes Henry was told about a cellar chair. Crucially, the explanation of the smuggling ring in Andrew's dialogue reverses the actual crime (stealing minted coins out of crates instead of leaving mined silver in them), contradicting both the source story and the historical realities of Kuttenberg's mining urbura.",
-    "player_experience": "Taking on the cellar stakeout provides a fun 'Scooby-Doo' reveal, turning the maid's ghost story into a grounded tale of desperate miners. The confrontation dialogue is tense and well-written. However, players who skip optional questions, attempt to lie immediately, or encounter Andrew's premature death will hear Henry speak of clues and names he has not yet learned. Furthermore, attentive players will be confused by Andrew's illogical claim that he is hauling minted coins back into the mine.",
+    "executive_summary": "The quest delivers a compelling midnight stakeout and a classic law-vs-conscience dilemma involving a desperate miner. However, it suffers from a few significant narrative and historical slips. A leftover dialogue line from the source prompt has the baker bizarrely claim to be a 'town official', and the miner's explanation mistakenly claims he smuggles minted coins from the Italian Court rather than unassayed silver ore from the shafts. Additionally, there is a clear epistemic breach on the 'Lie' path where Henry's journal references a hidden door he never saw.",
+    "player_experience": "Players will enjoy the suspenseful setup and the moral latitude provided by the multiple resolutions (bribe, turn in, stay quiet, or lie). The transition from a supernatural fear to a mundane smuggling operation is very much in the spirit of KCD2. However, players exploring the Lie or Quiet paths will encounter immersion-breaking dialogue and journal leaks, and observant players will notice the discrepancy of a hewer stealing mint coins instead of digging ore.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Stakeout flows well, but Andrew's explanation of the smuggling operation is logically reversed."
+        "note": "Andrew's explanation of smuggling mint coins instead of ore contradicts the setting; Henry's report awkwardly refers to 'their man'."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Epistemic bleed in the journal (Henry knows about the chair) and the same reversed smuggling logic."
+        "status": "MINOR_ISSUES",
+        "note": "Same historical and narrative phrasing issues as canonical_full."
       },
       {
         "path_id": "stakeout_bribe",
         "status": "MINOR_ISSUES",
-        "note": "Bribe mechanics work correctly, but suffers from the reversed smuggling logic."
+        "note": "Mechanically sound, though the lore error regarding mint coins still applies during the confrontation."
       },
       {
         "path_id": "giver_lied",
         "status": "BROKEN",
-        "note": "Major epistemic bleed: Henry mentions a passage door he has never seen."
+        "note": "Epistemic breach: Henry's completed journal references the passage door not being secure, but on this path, Henry never entered the cellar or discovered the door."
       },
       {
         "path_id": "giver_quiet",
-        "status": "MINOR_ISSUES",
-        "note": "Quiet resolution functions as intended, barring the smuggling logic error."
+        "status": "BROKEN",
+        "note": "Kunz's reply includes the line 'I was an official of this town!', a leftover from the source prompt that completely contradicts his current character as a baker."
       },
       {
         "path_id": "target_dead_confess",
-        "status": "BROKEN",
-        "note": "Major epistemic bleed: Henry magically knows Andrew was the culprit even though Kunz never brought him up."
+        "status": "PASS",
+        "note": "Cleanly handles the target dying before the stakeout."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean exit."
+        "note": "Standard and clean."
       }
     ],
     "auto_fixable_issues": [
@@ -80,119 +80,94 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "source_fidelity",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.confront_yes",
-        "line_ref": "npc_quest_lines.confront_yes",
+        "field": "npc_quest_lines.log_completed_lied",
+        "line_ref": "P4.13",
         "current_text": "",
-        "problem": "Andrew claims a man in the mint slips minted silver coins into cabbage crates, which Andrew hauls OUT of the cellar into the tunnel. This makes no sense (miners mine ore) and reverses the source story (miners smuggle raw silver OUT of the mine for the vegetable trader to take).",
-        "proposed_fix": "Sakra, keep your voice down! Alright, you win. The name's Andrew, Andrew the Hophead. My boots get caked in mud down in the shafts, that's why they thud so loud, and I never even noticed any salt lines! Sigismund bleeds Kuttenberg dry while the masters starve us, so me and the lads smuggle unassayed silver up through this door. Wilhelm the grocer hauls it away in his cabbage crates when he makes deliveries. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
-        "human_options": []
+        "problem": "Henry's log claims he warned Kunz about the passage door not being secure, but on the Lie path, Henry never entered the cellar and never learned about the passage door.",
+        "proposed_fix": "I told Kunz the noises were just the old house settling and rats scratching beneath the floorboards. Relieved it was no demon, he promised to set traps and sell me his bread at half price.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "npc_quest_lines.lie",
+        "field": "npc_quest_lines.quiet_reply",
+        "line_ref": "P5.25",
         "current_text": "",
-        "problem": "If Henry lies without doing the stakeout, he mentions 'that passage door isn't as secure as you think.' But Henry was never told about a door and didn't go down to see one.",
-        "proposed_fix": "It's just old mine workings shifting right beneath your floorboards, echoing up to sound like footsteps.",
-        "human_options": []
+        "problem": "Kunz says 'I was an official of this town!', which is a leftover from the original stories.md prompt. In this adaptation, Kunz is a master baker who inherited the bakery from his father.",
+        "proposed_fix": "What do you mean you won't say? It's my own house! Get out of my sight before I call the watch on you myself!",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "bible_period",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8128f3728506",
+        "field": "npc_quest_lines.confront_yes",
+        "line_ref": "P1.20",
+        "current_text": "",
+        "problem": "Andrew claims their man inside the Italian Court mint slips silver coins into cabbage crates. But Andrew is a hewer in the deep shafts; historically and logically, he would be smuggling unassayed silver ore from the mine, not minted coins from the Italian Court.",
+        "proposed_fix": "Sakra, keep your voice down! Alright, you win. The name's Andrew. My boots get caked in mud down in the shafts, that's why they thud so loud. The masters starve us, so we haul unassayed silver ore out through this tunnel at night and hide it in the grocer's crates. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "8128f3728506",
+        "field": "npc_knowledge[kkut_man_15:true_fear].after_quest",
+        "line_ref": "Bio/npc_knowledge",
+        "current_text": "",
+        "problem": "Kunz openly confesses his terror of the house being cursed to a stranger before the quest even begins, contradicting his long_bio which states he 'will never admit to a living soul that his own house frightens him'.",
+        "proposed_fix": "8128f3728506",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "8128f3728506",
-        "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
+        "field": "npc_cast[target:kkut_additive_man_214]",
+        "line_ref": "Bio/Andrew",
         "current_text": "",
-        "problem": "The log says 'wait on the old chair until midnight', but Henry only learns about the chair if he asks the optional 'more' question.",
-        "proposed_fix": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait for whatever comes until midnight.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L03",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.lie_reply",
-        "line_ref": "npc_quest_lines.lie_reply",
-        "current_text": "",
-        "problem": "Kunz replies by referencing the passage doors that never opened. Because the fix above removes Henry's mention of the door, Kunz's reply needs adjustment.",
-        "proposed_fix": "Old mine workings shifting beneath the house, eh? Well, the earth is riddled with shafts, but I never thought they ran so shallow here! Thank Christ it's no devil. I'll sleep easier tonight. Come by my stall anytime and you'll have my bread at half price, lad.",
-        "human_options": []
+        "problem": "Andrew the Hophead's KCD2 body has a 'milling' routine, which contradicts his core identity and schedule as a miner working the deep shafts.",
+        "proposed_fix": "Recast target from kkut_additive_man_214 to havirskyTurnaj_animchar_22 to ensure he runs a valid mining routine.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "epistemic",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "8128f3728506",
-        "field": "npc_quest_text.log_completed_lied",
-        "line_ref": "npc_quest_text.log_completed_lied",
+        "field": "npc_quest_lines.report",
+        "line_ref": "P1.24",
         "current_text": "",
-        "problem": "The journal for lying mentions the passage door, which Henry should not know about.",
-        "proposed_fix": "I told Kunz the noises simply came from old mine workings shifting beneath his cellar. Relieved it was no demon, he promised to sell me his bread at half price.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is empty, leaving Kunz awkwardly silent before the UI prompt opens.",
-        "proposed_fix": "Are you the sort who doesn't frighten easily? I need someone with steady nerves.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener rather than reacting to Kunz's hook.",
-        "proposed_fix": "You look like a man who hasn't slept. What's the trouble?",
-        "human_options": []
+        "problem": "Henry says 'Their man ran for the tunnels and fought me', implying Andrew was just an accomplice and not the miner Henry just spoke to.",
+        "proposed_fix": "A miner was using your cellar passage to smuggle silver out of the shafts. He ran for the tunnels and fought me, leaving me no choice.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "8128f3728506",
-        "field": "npc_quest_lines.confess",
-        "line_ref": "npc_quest_lines.confess",
-        "current_text": "",
-        "problem": "If Andrew dies before the quest completes, Henry tells Kunz 'Andrew the Hophead is dead...' But Kunz never mentioned his suspicions of Andrew in the offer dialogue, so Henry has no way of knowing Andrew is the target.",
-        "proposed_fix": "",
-        "human_options": [
-          "Rewrite `confess` and its associated log so Henry simply says the noises have stopped and the trail went cold, without ever naming Andrew.",
-          "Add a line to Kunz's `offer` or `more_reply` where he explicitly shares his suspicion that Andrew the Hophead is trying to tunnel into his cellar."
-        ]
-      },
       {
         "issue_id": "M01",
         "source": "quest_lint",
@@ -203,20 +178,37 @@
         "field": "npc_quest_lines.routine_day",
         "line_ref": "",
         "current_text": "",
-        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kkut_man_15 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Kunz Klein spends his day (08:00-20:00) drinking at 'tarmark parcel06', which is flagged as a private/trespass area, making him inaccessible and hiding the quest marker.)",
+        "problem": "Quest giver spends daytime inside a private/trespass zone (`giver kkut_man_15 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Quest giver Kunz Klein spends daytime inside a private/trespass zone, hiding his quest marker and forcing Henry to trespass to start or hand in the quest.)",
         "proposed_fix": "",
         "human_options": [
           "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
           "Add an outdoor `hail` bark + `welcome=1` household trespass exemption.",
-          "Move Kunz's daytime drinking to a public tavern.",
-          "Change his daytime routine to work at a public bakery stall or shopfront."
-        ]
+          "Give Kunz a shopkeeper or accessible stall routine instead of woodwork@staff.",
+          "Move his loitering and drinking routine markers to the public street outside his bakery."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Splitting the story into two halves (investigation of Alice's clues and the midnight cellar stakeout) is a smart, sympathetic adaptation to engine constraints. The midnight stakeout utilizing the chair mechanic perfectly captures the intended climax of the original story.",
+    "source_sympathy_note": "Splitting the original multi-stage quest into two separate scenes (one for the maid's dancing, one for the cellar stakeout) is a sympathetic and practical pacing adaptation, preserving the core smuggling dilemma.",
     "historical_grounding_verdict": "CONTRADICTS_SOURCE",
-    "historical_grounding_note": "In his confrontation dialogue, Andrew describes the miners hauling minted coins OUT of cabbage crates and back into the mine, rather than smuggling raw unassayed silver out of the workings into the cellar to evade the royal urbura. This reverses both the historical reality of Kuttenberg mining theft and the internal logic of the source story."
+    "historical_grounding_note": "The dialogue has Andrew the miner explicitly claiming to smuggle 'silver coins' slipped into crates by a man inside the 'Italian Court mint'. This contradicts the cited primary source (Ius regale montanorum) and the fundamental reality of Kuttenberg: miners in the deep shafts smuggled unassayed silver ore, while the mint was a separate, heavily guarded royal facility. A hewer at the rock face would not be hauling minted coins out through old mine workings.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Kunz's freeform knowledge openly leaks his deep terror of demons before the quest, contradicting his long_bio which insists he is too proud to ever admit it. Additionally, Andrew the Hophead is assigned a milling routine despite being a hewer, which breaks immersion if the player observes his daily schedule.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Kunz Klein",
+        "status": "UPDATE_BIO",
+        "note": "Ungated 'true_fear' knowledge topic reveals his secret terror before the quest even starts."
+      },
+      {
+        "role": "target",
+        "soul_name": "Andrew the Hophead",
+        "status": "RECAST_NPC",
+        "note": "Target is assigned a 'milling' routine instead of a 'mining' routine, contradicting his identity as a hewer."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "a-bump-in-the-night",
@@ -280,17 +272,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -301,7 +304,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Do you know where in the cellar the noises come from?",
@@ -312,7 +315,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "God only knows. The footsteps echo right up through the floorboards from somewhere down there, and when I look there is never a soul to be seen. There's an old wooden chair down in the cellar if you mean to wait it out.",
@@ -323,7 +326,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -334,7 +337,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -345,7 +348,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -356,10 +359,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -367,7 +370,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Chalk tally marks scratched onto the stone wall, the kind miners and traders use to keep count. I can't make out what sum they mean, though.",
@@ -378,7 +381,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Wait, what was that? Heavy footsteps coming from behind the cellar door!",
@@ -389,7 +392,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "npc_greet",
           "speaker": "Andrew the Hophead",
           "text": "Sakra! Who's sitting there in the dark?!",
@@ -400,7 +403,7 @@
           "sequence_name": "dec1"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hold it right there! So you're what's been waking this house at night. What are you doing in this cellar?",
@@ -411,7 +414,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Easy, easy! Stay your hand! I'm just a miner who took a wrong turn down in the old workings. Must've wandered straight up into somebody's cellar by mistake.",
@@ -422,7 +425,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Lost? You just unlocked that iron-bound door with a key. Nobody wanders in by accident with a key in his pocket.",
@@ -433,7 +436,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Alright, alright, so I found an old key down in the shafts! Sometimes when the rain's foul and the workings flood I slip in here for a dry corner to sleep out of the weather. No harm done!",
@@ -444,7 +447,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Sleeping here? There's no blanket, no straw pallet, not a mark of a bed down here, and nobody in this house has ever laid eyes on you. Try again.",
@@ -455,7 +458,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Believe what you like, lad! I've got nothing more to say to you, now let me go back down the way I came.",
@@ -466,7 +469,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Drop the lies. Chalk tallies on the wall, mud-heavy boots, and a key to a sealed tunnel. Tell me what you're really up to down here.",
@@ -477,7 +480,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P1.19]",
+          "line_id": "[P1.20]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Sakra, keep your voice down! Alright, you win. The name's Andrew, Andrew the Hophead. My boots get caked in mud down in the shafts, that's why they thud so loud, and I never even noticed any salt lines! Our man inside the Italian Court mint slips silver coins into the grocer's cabbage crates on his delivery route, and I come through the tunnel at night to haul them out, except Mondays since there's no Sunday delivery. Sigismund bleeds Kuttenberg dry while the masters starve us. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
@@ -488,7 +491,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P1.20]",
+          "line_id": "[P1.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're coming with me to the bailiff, Andrew. Smuggling mint silver under a baker's house ends tonight.",
@@ -499,7 +502,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P1.21]",
+          "line_id": "[P1.22]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Hang for Sigismund's silver? Like hell! Catch me if you can!",
@@ -510,7 +513,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P1.22]",
+          "line_id": "[P1.23]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -521,7 +524,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.23]",
+          "line_id": "[P1.24]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Miners were smuggling silver through your cellar. Their man ran for the tunnels and fought me, leaving me no choice.",
@@ -532,7 +535,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.24]",
+          "line_id": "[P1.25]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Miners smuggling silver from the royal mint through my cellar?! Those passage doors never opened even in my grandfather's day, I never imagined anyone could get in that way! Thank God you stopped the bastard for good. I'll have that door bricked shut tomorrow, and you'll have my bread at half price whenever you pass my stall, lad.",
@@ -543,7 +546,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.25]",
+          "line_id": "[P1.26]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I caught a miner sneaking through Kunz's cellar passage and had no choice but to stop him when he fled into the tunnels and fought me. Kunz swore to have the passage bricked shut and promised me his bread at half price.",
@@ -611,17 +614,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -632,7 +646,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -643,7 +657,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -654,7 +668,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -665,10 +679,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -676,7 +690,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Chalk tally marks scratched onto the stone wall, the kind miners and traders use to keep count. I can't make out what sum they mean, though.",
@@ -687,7 +701,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Wait, what was that? Heavy footsteps coming from behind the cellar door!",
@@ -698,7 +712,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "npc_greet",
           "speaker": "Andrew the Hophead",
           "text": "Sakra! Who's sitting there in the dark?!",
@@ -709,7 +723,7 @@
           "sequence_name": "dec1"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hold it right there! So you're what's been waking this house at night. What are you doing in this cellar?",
@@ -720,7 +734,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Easy, easy! Stay your hand! I'm just a miner who took a wrong turn down in the old workings. Must've wandered straight up into somebody's cellar by mistake.",
@@ -731,7 +745,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Lost? You just unlocked that iron-bound door with a key. Nobody wanders in by accident with a key in his pocket.",
@@ -742,7 +756,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Alright, alright, so I found an old key down in the shafts! Sometimes when the rain's foul and the workings flood I slip in here for a dry corner to sleep out of the weather. No harm done!",
@@ -753,7 +767,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Sleeping here? There's no blanket, no straw pallet, not a mark of a bed down here, and nobody in this house has ever laid eyes on you. Try again.",
@@ -764,7 +778,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Believe what you like, lad! I've got nothing more to say to you, now let me go back down the way I came.",
@@ -775,7 +789,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Drop the lies. Chalk tallies on the wall, mud-heavy boots, and a key to a sealed tunnel. Tell me what you're really up to down here.",
@@ -786,7 +800,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P2.17]",
+          "line_id": "[P2.18]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Sakra, keep your voice down! Alright, you win. The name's Andrew, Andrew the Hophead. My boots get caked in mud down in the shafts, that's why they thud so loud, and I never even noticed any salt lines! Our man inside the Italian Court mint slips silver coins into the grocer's cabbage crates on his delivery route, and I come through the tunnel at night to haul them out, except Mondays since there's no Sunday delivery. Sigismund bleeds Kuttenberg dry while the masters starve us. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
@@ -797,7 +811,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P2.18]",
+          "line_id": "[P2.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're coming with me to the bailiff, Andrew. Smuggling mint silver under a baker's house ends tonight.",
@@ -808,7 +822,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P2.19]",
+          "line_id": "[P2.20]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Hang for Sigismund's silver? Like hell! Catch me if you can!",
@@ -819,7 +833,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P2.20]",
+          "line_id": "[P2.21]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -830,7 +844,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.21]",
+          "line_id": "[P2.22]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Miners were smuggling silver through your cellar. Their man ran for the tunnels and fought me, leaving me no choice.",
@@ -841,7 +855,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.22]",
+          "line_id": "[P2.23]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Miners smuggling silver from the royal mint through my cellar?! Those passage doors never opened even in my grandfather's day, I never imagined anyone could get in that way! Thank God you stopped the bastard for good. I'll have that door bricked shut tomorrow, and you'll have my bread at half price whenever you pass my stall, lad.",
@@ -852,7 +866,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.23]",
+          "line_id": "[P2.24]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I caught a miner sneaking through Kunz's cellar passage and had no choice but to stop him when he fled into the tunnels and fought me. Kunz swore to have the passage bricked shut and promised me his bread at half price.",
@@ -916,17 +930,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -937,7 +962,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Do you know where in the cellar the noises come from?",
@@ -948,7 +973,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "God only knows. The footsteps echo right up through the floorboards from somewhere down there, and when I look there is never a soul to be seen. There's an old wooden chair down in the cellar if you mean to wait it out.",
@@ -959,7 +984,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -970,7 +995,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -981,7 +1006,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -992,10 +1017,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1003,7 +1028,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Chalk tally marks scratched onto the stone wall, the kind miners and traders use to keep count. I can't make out what sum they mean, though.",
@@ -1014,7 +1039,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Wait, what was that? Heavy footsteps coming from behind the cellar door!",
@@ -1025,7 +1050,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "npc_greet",
           "speaker": "Andrew the Hophead",
           "text": "Sakra! Who's sitting there in the dark?!",
@@ -1036,7 +1061,7 @@
           "sequence_name": "dec1"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hold it right there! So you're what's been waking this house at night. What are you doing in this cellar?",
@@ -1047,7 +1072,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Easy, easy! Stay your hand! I'm just a miner who took a wrong turn down in the old workings. Must've wandered straight up into somebody's cellar by mistake.",
@@ -1058,7 +1083,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Lost? You just unlocked that iron-bound door with a key. Nobody wanders in by accident with a key in his pocket.",
@@ -1069,7 +1094,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Alright, alright, so I found an old key down in the shafts! Sometimes when the rain's foul and the workings flood I slip in here for a dry corner to sleep out of the weather. No harm done!",
@@ -1080,7 +1105,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Sleeping here? There's no blanket, no straw pallet, not a mark of a bed down here, and nobody in this house has ever laid eyes on you. Try again.",
@@ -1091,7 +1116,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Believe what you like, lad! I've got nothing more to say to you, now let me go back down the way I came.",
@@ -1102,7 +1127,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Drop the lies. Chalk tallies on the wall, mud-heavy boots, and a key to a sealed tunnel. Tell me what you're really up to down here.",
@@ -1113,7 +1138,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Sakra, keep your voice down! Alright, you win. The name's Andrew, Andrew the Hophead. My boots get caked in mud down in the shafts, that's why they thud so loud, and I never even noticed any salt lines! Our man inside the Italian Court mint slips silver coins into the grocer's cabbage crates on his delivery route, and I come through the tunnel at night to haul them out, except Mondays since there's no Sunday delivery. Sigismund bleeds Kuttenberg dry while the masters starve us. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
@@ -1124,7 +1149,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the cellar key and thirty groschen. Get back down that tunnel and stay out of Kunz's cellar.",
@@ -1135,7 +1160,7 @@
           "sequence_name": "p_bribe"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Smart lad. Take the key and your thirty groschen. Keep your mouth shut and Kunz will never hear another peep under his floor.",
@@ -1146,7 +1171,7 @@
           "sequence_name": "p_bribe"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.23]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -1157,7 +1182,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.23]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Miners were smuggling silver through your cellar passage. I took their man's key and ran him off so he won't return.",
@@ -1168,7 +1193,7 @@
           "sequence_name": "turnin_angry"
         },
         {
-          "line_id": "[P3.24]",
+          "line_id": "[P3.25]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Miners smuggling silver from the royal mint right under my floorboards, through doors that never opened even in my grandfather's day, and you just let the bastard walk away?! You had a silver thief in your hands and didn't haul him to the bailiff! I'll have that door bricked up myself, and don't expect cheap loaves from me!",
@@ -1179,7 +1204,7 @@
           "sequence_name": "turnin_angry"
         },
         {
-          "line_id": "[P3.25]",
+          "line_id": "[P3.26]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Kunz was furious that I let the intruder walk away from his cellar instead of stopping him or refused to say what I found, and gave me no discount on his bread.",
@@ -1247,17 +1272,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -1268,7 +1304,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Do you know where in the cellar the noises come from?",
@@ -1279,7 +1315,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "God only knows. The footsteps echo right up through the floorboards from somewhere down there, and when I look there is never a soul to be seen. There's an old wooden chair down in the cellar if you mean to wait it out.",
@@ -1290,7 +1326,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -1301,7 +1337,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -1312,7 +1348,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -1323,10 +1359,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1334,7 +1370,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -1345,21 +1381,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "It's just old mine workings shifting under the cellar, and that passage door isn't as secure as you think.",
-          "ui_prompt": "It's just old mine workings shifting under the cellar, and that passage door isn't as secure as you think.",
+          "text": "It's just the old house settling in the night, and rats scratching under the floorboards.",
+          "ui_prompt": "It's just the old house settling in the night, and rats scratching under the floorboards.",
           "string_name": "moonshine_names_q_8128f3728506_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
-          "text": "Old mine workings shifting beneath the house, eh? Those passage doors never opened even in my grandfather's day, I never thought anyone or anything could rattle them loose! Thank Christ it's no devil. I'll have an iron bar put across it in the morning. Come by my stall anytime and you'll have my bread at half price, lad.",
+          "text": "Rats and settling timber, eh? Thank Christ it's no devil. I suppose a few traps will sort it out. Come by my stall anytime and you'll have my bread at half price, lad.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_gv_lie_reply",
           "provenance": "npc_quest_lines.lie_reply",
@@ -1367,7 +1403,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Kunz the noises came from old mine workings shifting beneath his cellar and warned him the passage door wasn't as secure as he thought. Relieved it was no demon, he promised to bar the door and sell me his bread at half price.",
@@ -1415,17 +1451,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -1436,7 +1483,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Do you know where in the cellar the noises come from?",
@@ -1447,7 +1494,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "God only knows. The footsteps echo right up through the floorboards from somewhere down there, and when I look there is never a soul to be seen. There's an old wooden chair down in the cellar if you mean to wait it out.",
@@ -1458,7 +1505,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -1469,7 +1516,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -1480,7 +1527,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -1491,10 +1538,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1502,7 +1549,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Chalk tally marks scratched onto the stone wall, the kind miners and traders use to keep count. I can't make out what sum they mean, though.",
@@ -1513,7 +1560,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Wait, what was that? Heavy footsteps coming from behind the cellar door!",
@@ -1524,7 +1571,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "npc_greet",
           "speaker": "Andrew the Hophead",
           "text": "Sakra! Who's sitting there in the dark?!",
@@ -1535,7 +1582,7 @@
           "sequence_name": "dec1"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hold it right there! So you're what's been waking this house at night. What are you doing in this cellar?",
@@ -1546,7 +1593,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Easy, easy! Stay your hand! I'm just a miner who took a wrong turn down in the old workings. Must've wandered straight up into somebody's cellar by mistake.",
@@ -1557,7 +1604,7 @@
           "sequence_name": "confront"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Lost? You just unlocked that iron-bound door with a key. Nobody wanders in by accident with a key in his pocket.",
@@ -1568,7 +1615,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Alright, alright, so I found an old key down in the shafts! Sometimes when the rain's foul and the workings flood I slip in here for a dry corner to sleep out of the weather. No harm done!",
@@ -1579,7 +1626,7 @@
           "sequence_name": "key_call"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Sleeping here? There's no blanket, no straw pallet, not a mark of a bed down here, and nobody in this house has ever laid eyes on you. Try again.",
@@ -1590,7 +1637,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Believe what you like, lad! I've got nothing more to say to you, now let me go back down the way I came.",
@@ -1601,7 +1648,7 @@
           "sequence_name": "sleep_call"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Drop the lies. Chalk tallies on the wall, mud-heavy boots, and a key to a sealed tunnel. Tell me what you're really up to down here.",
@@ -1612,7 +1659,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P5.19]",
+          "line_id": "[P5.20]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Sakra, keep your voice down! Alright, you win. The name's Andrew, Andrew the Hophead. My boots get caked in mud down in the shafts, that's why they thud so loud, and I never even noticed any salt lines! Our man inside the Italian Court mint slips silver coins into the grocer's cabbage crates on his delivery route, and I come through the tunnel at night to haul them out, except Mondays since there's no Sunday delivery. Sigismund bleeds Kuttenberg dry while the masters starve us. We'll swear off Kunz's cellar for good. Take thirty groschen and keep your mouth shut, or what's it to be?",
@@ -1623,7 +1670,7 @@
           "sequence_name": "sp_persuade"
         },
         {
-          "line_id": "[P5.20]",
+          "line_id": "[P5.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're coming with me to the bailiff, Andrew. Smuggling mint silver under a baker's house ends tonight.",
@@ -1634,7 +1681,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P5.21]",
+          "line_id": "[P5.22]",
           "beat_kind": "spoken",
           "speaker": "Andrew the Hophead",
           "text": "Hang for Sigismund's silver? Like hell! Catch me if you can!",
@@ -1645,7 +1692,7 @@
           "sequence_name": "p_watch"
         },
         {
-          "line_id": "[P5.22]",
+          "line_id": "[P5.23]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -1656,7 +1703,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.23]",
+          "line_id": "[P5.24]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I found out what he is doing, but I have decided to keep it to myself.",
@@ -1667,7 +1714,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P5.24]",
+          "line_id": "[P5.25]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "What do you mean you won't say? I was an official of this town! Get out of my sight before I have you clapped in irons!",
@@ -1678,7 +1725,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P5.25]",
+          "line_id": "[P5.26]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Kunz was furious that I let the intruder walk away from his cellar instead of stopping him or refused to say what I found, and gave me no discount on his bread.",
@@ -1748,17 +1795,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -1769,7 +1827,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -1780,7 +1838,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -1791,7 +1849,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -1802,10 +1860,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1813,7 +1871,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Andrew the Hophead dies before errand completes.",
@@ -1824,7 +1882,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew the Hophead passed away, so I will have to go back and tell Kunz the trail is cold.",
@@ -1835,7 +1893,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -1846,18 +1904,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Andrew the Hophead is dead. You aren't going to get any answers out of him.",
-          "ui_prompt": "Andrew the Hophead is dead. You aren't going to get any answers out of him.",
+          "text": "You won't have more trouble. A miner skulking around here died recently, and the noises have stopped.",
+          "ui_prompt": "You won't have more trouble. A miner skulking around here died recently, and the noises have stopped.",
           "string_name": "moonshine_names_q_8128f3728506_gv_confess",
           "provenance": "npc_quest_lines.confess",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Dead? Bloody hell. I suppose the devil finally came for his own, but now I'll never know what he was doing down there.",
@@ -1868,7 +1926,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew the Hophead died before I could question him, so I had to tell Kunz the bad news and go without my reward.",
@@ -1912,17 +1970,28 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Kunz Klein",
+          "text": "Sakra, my cellar is still locked tight and the thuds under those stones haven't let up.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_8128f3728506_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_8128f3728506_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "I'm ready to keep watch in your cellar tonight.",
+          "ui_prompt": "I'm ready to keep watch in your cellar tonight.",
           "string_name": "moonshine_names_q_8128f3728506_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_8128f3728506_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "If you have the nerve to sit down there until midnight and catch whatever haunts it, be my guest. Put an end to those noises, and I'll let you have my bread at half price whenever you come by.",
@@ -1933,7 +2002,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Do you know where in the cellar the noises come from?",
@@ -1944,7 +2013,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "God only knows. The footsteps echo right up through the floorboards from somewhere down there, and when I look there is never a soul to be seen. There's an old wooden chair down in the cellar if you mean to wait it out.",
@@ -1955,7 +2024,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll keep vigil down there tonight. Let's see what comes crawling under your floorboards.",
@@ -1966,7 +2035,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "Good luck down there. Head into the cellar and wait until midnight, and keep your wits about you.",
@@ -1977,7 +2046,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Keep watch in Kunz Klein's cellar until midnight.",
@@ -1988,10 +2057,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait on the old chair until midnight.",
+          "text": "I convinced Kunz to let me keep watch in his cellar after dark. I should head down and wait until midnight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_8128f3728506_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1999,7 +2068,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "npc_greet",
           "speaker": "Kunz Klein",
           "text": "Well? Did you find out what's been walking under my floorboards? I cannot rest until I know!",
@@ -2010,7 +2079,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2021,7 +2090,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Kunz Klein",
           "text": "So be it. I'll manage on my own.",
@@ -2032,7 +2101,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Kunz Klein I would not be doing it after all.",

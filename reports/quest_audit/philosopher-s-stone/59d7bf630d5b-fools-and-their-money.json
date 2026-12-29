@@ -13,66 +13,61 @@
   "report_md": "philosopher-s-stone/59d7bf630d5b-fools-and-their-money.md",
   "scorecard": {
     "quest_id": "59d7bf630d5b",
-    "overall_score": 45.9,
-    "raw_score": 71.9,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 14.3,
+    "overall_score": 51.7,
+    "raw_score": 77.7,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 18.6,
     "voice_period_subscore": 21.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
-      "narrative_sense": 2,
+      "narrative_sense": 3,
       "epistemic_hygiene": 3,
       "voice_fluency": 4,
       "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The core premise is broken in the offer: Basil claims Alan 'gave it straight back' but still demands the purse, which makes no sense. Furthermore, the `pay` branch has Henry paying 25 groschen to receive a smaller purse of groschen back, and Basil promises an altar mass despite being exiled.",
-      "epistemic_hygiene": "No unearned knowledge is assumed on minimal paths, but the `broker` branch suffers from severe conversational stitching issues, forcing Henry to repeat his initial `open` line and Alan to repeat his refusal verbatim before the confession can be delivered.",
-      "voice_fluency": "Alan's haughty nobleman voice and Basil's desperate monk persona are well-written. However, the generic opener and missing greet_offer weaken the hook, and Basil's promise of an altar mass contradicts his exiled status.",
-      "period_bible_fit": "The alchemical fraud perfectly grounds the superstition in mundane reality. However, 'Tarmark' is a hallucinated location, and 'half an hour's walk' borders on anachronistic timekeeping.",
-      "fun_and_engagement": "The setup of a disgraced monk and an arrogant, skeptical nobleman provides a strong, grounded conflict. The multiple resolution paths (persuade, threaten, pay, broker) offer excellent player agency once the mechanical logic is fixed."
+      "narrative_sense": "The plot causality stumbles at the finish line because Henry never retrieves the wooden box in dialogue, breaking the mandatory bridge into the follow-up quest where he must use the box as leverage.",
+      "epistemic_hygiene": "Basil's freeform 'Tobias' opinion leaks the next quest's secret. Furthermore, the hand-in journals state Henry should take the purse back, omitting the box entirely.",
+      "voice_fluency": "Alan's cold, drawling insults and Basil's desperate whisperings read very well. The transition from the 'thanks' node to the chained 'offer' is slightly abrupt and requires a smoother pivot.",
+      "period_bible_fit": "The social and ecclesiastical dynamics are excellent, but Basil directs Henry to 'the Tarmark', a hallucinated/non-canonical landmark name for the town square.",
+      "fun_and_engagement": "The 'broker' path, where Henry effectively acts as a messenger of humiliation, is a delightfully petty and very KCD resolution to a low-stakes dispute."
     },
-    "executive_summary": "The quest features a strong, historically grounded premise involving alchemical fraud, but suffers from critical narrative and mechanical logic errors. The giver's offer contradicts the core conflict by claiming the nobleman already returned the device, turning the demand for payment into illogical extortion. Additionally, the `pay` branch creates an absurd economic exchange, and the `broker` branch has a glaring conversational loop.",
-    "player_experience": "Players will enjoy the grounded conflict between a desperate, disgraced monk and an arrogant nobleman. However, they will be confused by the monk demanding payment for a returned item, baffled by the option to pay 25 groschen to receive a smaller purse in return, and jarred by the nobleman repeating his initial refusal verbatim when returning with the monk's confession.",
+    "executive_summary": "The quest effectively adapts the first half of the 'Fools and their Money' source story into a grounded, multi-branch retrieval errand. The alchemical fraud premise is historically authentic and the dialogue has strong class texture. However, the script completely forgets to execute the critical 'hand back the hoax device in words' mandate from the writer brief, which leaves the chained follow-up quest (where Henry trades the device) nonsensical. There is also an ungated NPC opinion that leaks the plot twist of the next quest, and an immersion-breaking hallucinated location name ('Tarmark').",
+    "player_experience": "Players will enjoy dealing with an arrogant nobleman who demands a public humiliation before paying up. The options to persuade, threaten, or broker a confession provide solid agency. The 'monk duped by an alchemist' setup feels very much like a classic 1403 Bohemia street tale. A few missing lines at hand-in will confuse players who immediately start the chained quest, as they are never told they actually retrieved the wooden box alongside the purse.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Basil's offer claims Alan already returned the device, making the demand for the purse illogical."
+        "status": "MINOR_ISSUES",
+        "note": "Missing the 'box hand-back' text in Alan's success line and Henry's journal."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Inherits the broken premise from the offer."
+        "status": "MINOR_ISSUES",
+        "note": "Missing the 'box hand-back' text."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Inherits the broken premise from the offer."
+        "status": "MINOR_ISSUES",
+        "note": "Missing the 'box hand-back' text in the threaten resolution."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Inherits the broken premise from the offer."
-      },
-      {
-        "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Henry pays 25 groschen to Alan just to receive a smaller purse of groschen back, which is economically absurd."
+        "status": "MINOR_ISSUES",
+        "note": "Missing the 'box hand-back' text."
       },
       {
         "path_id": "holder_broker",
-        "status": "BROKEN",
-        "note": "Returning to Alan forces Henry to repeat the `open` line, causing Alan to repeat his initial refusal verbatim."
+        "status": "MINOR_ISSUES",
+        "note": "Missing the 'box hand-back' text."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Abandons cleanly before the logic issues manifest."
+        "note": "Cleanly exits with a natural shrug."
       }
     ],
     "auto_fixable_issues": [
@@ -83,12 +78,13 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.02",
+        "field": "npc_quest_lines.persuade_yes",
+        "line_ref": "npc_quest_lines.persuade_yes",
         "current_text": "",
-        "problem": "Basil says Alan 'gave it straight back'. If Alan already returned the goods, Basil has no logical claim to payment, turning the quest into extortion and contradicting the source.",
-        "proposed_fix": "A nobleman, Alan of Old Kutna, took my alchemical device, called it a hoax, and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
-        "human_options": []
+        "problem": "The writer brief mandates that the 'device itself is spoken of and handed back in words', which is structurally required for the chained quest. Alan never hands back the box in any of his success lines.",
+        "proposed_fix": "A tedious point, but fair. Take these few groschen, and you can take his wretched box too. Tell the idiot to stay out of my sight.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
@@ -97,26 +93,28 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_text.thanks",
-        "line_ref": "P1.16",
+        "field": "npc_quest_lines.threaten_yes",
+        "line_ref": "npc_quest_lines.threaten_yes",
         "current_text": "",
-        "problem": "Basil says he will say a mass 'tomorrow morning when I have the altar.' But he is disgraced, exiled, and explicitly forbidden from entering the monastery.",
-        "proposed_fix": "Oh, praise be! It's less than we agreed on, but better than nothing. I will pray for your dead tonight. The Lord still hears me out here in the cold.",
-        "human_options": []
+        "problem": "Alan's threaten success line fails to mention handing back the wooden box in words.",
+        "proposed_fix": "Have you lost your mind? Ugh, take the wretched coin and his stupid box before you soil my clothes.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "major",
+        "severity": "blocker",
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "P5.11",
+        "field": "npc_quest_lines.brokered_yes",
+        "line_ref": "npc_quest_lines.brokered_yes",
         "current_text": "",
-        "problem": "Henry pays Alan 25 groschen out of his pocket, but asks Alan to give him a smaller purse of groschen to take to the monk. This is economically absurd unless Henry is buying the fake device off Alan.",
-        "proposed_fix": "I'll buy that fake device off you right now for twenty-five groschen. Just give me a token purse I can take back to the monk to settle his pride.",
-        "human_options": []
+        "problem": "Alan's brokered success line fails to mention handing back the wooden box in words.",
+        "proposed_fix": "Ha! His humiliation is worth a few groschen. Take the coin, and his worthless box, and tell him to stay out of my sight.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L04",
@@ -125,12 +123,28 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.pay_yes",
-        "line_ref": "P5.12",
+        "field": "npc_quest_lines.log_handed",
+        "line_ref": "npc_quest_lines.log_handed",
         "current_text": "",
-        "problem": "Response needs to match the corrected `pay` line where Henry buys the device.",
-        "proposed_fix": "Ha! You want to buy a box of lead? You're as mad as he is. Very well, take the junk, and here's a few groschen to shut him up.",
-        "human_options": []
+        "problem": "Henry's journal only mentions retrieving the purse, failing to acknowledge that he also retrieved the hoax device in words.",
+        "proposed_fix": "I have the purse and the wooden box from Alan of Old Kutna. I should take them back to Brother Basil.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "59d7bf630d5b",
+        "field": "npc_opinion[ksed_man_2->Tobias].text",
+        "line_ref": "npc_opinion[ksed_man_2->Tobias].text",
+        "current_text": "",
+        "problem": "Basil's ungated opinion about Tobias leaks the plot twist of the subsequent quest (that Tobias bought the chalice from the apothecary), contradicting Basil's own lack of knowledge at this point in the timeline.",
+        "proposed_fix": "I know nothing of this merchant. I am a penitent monk, forbidden from entering Kuttenberg or dealing with town traders.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
@@ -140,78 +154,80 @@
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
         "field": "npc_quest_lines.agreed",
-        "line_ref": "P1.06",
+        "line_ref": "npc_quest_lines.agreed",
         "current_text": "",
-        "problem": "'Tarmark' is a hallucinated location name, and Kuttenberg has no such place.",
-        "proposed_fix": "Praise the Lord. You can find him in Kuttenberg, usually lingering by the town square. It's just a short walk past the church from here.",
-        "human_options": []
+        "problem": "The phrase 'lingering by the Tarmark' uses a hallucinated out-of-universe landmark name.",
+        "proposed_fix": "Praise the Lord. You can find him in Kuttenberg, lingering in the town square. It's just a short walk past the church from here.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "59d7bf630d5b",
+        "field": "32ae2d3192e8:npc_quest_text.offer",
+        "line_ref": "32ae2d3192e8:npc_quest_text.offer",
+        "current_text": "",
+        "problem": "The chained offer jumps abruptly from thanking Henry to stating 'Joseph took our silver chalice', requiring a connective phrase.",
+        "proposed_fix": "Now I must recover what I stole. Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L08",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "59d7bf630d5b",
+        "field": "npc_quest_text.offer",
+        "line_ref": "npc_quest_text.offer",
+        "current_text": "",
+        "problem": "Contains an exclamation mark, which is slightly too excitable/modern for the standard KCD2 journal/offer tone.",
+        "proposed_fix": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L09",
         "source": "llm_judge",
         "severity": "polish",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.log_completed_paid",
-        "line_ref": "P5.20",
-        "current_text": "",
-        "problem": "Needs to match the rewritten `pay` economic logic where Henry buys the device.",
-        "proposed_fix": "I bought the fake device from Alan of Old Kutna with my own silver, just so he'd hand over a purse to satisfy the monk.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_quest_lines.broker_reply",
+        "line_ref": "npc_quest_lines.broker_reply",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up `greet_offer` string. Basil will stand silently looking at Henry before the dialog menu appears.",
-        "proposed_fix": "Please, good Christian! Could you spare a moment for a ruined man?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of responding naturally to Basil's distress and cradled, ruined hand.",
-        "proposed_fix": "What happened to your hand? And what are you doing out here?",
-        "human_options": []
+        "problem": "Alan says 'and the purse is his' when speaking to Henry about the monk, which is slightly clunky since he is handing it to Henry.",
+        "proposed_fix": "Tell him to admit it, and I'll hand over the purse.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "human_decision_issues": [
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "59d7bf630d5b",
-        "field": "npc_quest_lines.open",
-        "line_ref": "P6.16",
-        "current_text": "",
-        "problem": "When returning to Alan with the monk's confession, Henry is forced to use the `open` line again, making Alan repeat his initial refusal verbatim before Henry can say the monk confessed.",
-        "proposed_fix": "",
-        "human_options": [
-          "Elevate the `brokered` prompt to the root of Alan's dialog graph once the confession is obtained, bypassing the `open` node.",
-          "Make the `open` line conditional, so if Henry has the confession, the text changes and skips Alan's default refusal."
-        ]
-      }
-    ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The adaptation successfully compresses the source story's multi-stage alchemist hunt into a tight, character-driven confrontation between the monk and the nobleman, preserving the moral tension and the follow-up hook.",
+    "source_sympathy_note": "The quest accurately preserves the initial conflict of the original 'stories.md' arc. Relying on an engine 'purse' token and offloading the wooden hoax box to spoken dialogue (per the brief) is a smart, sympathetic way to bypass inventory bloat, provided the text actually mentions it.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The use of a 'crude trick of gilded lead' perfectly aligns with the historical reality of 14th-century alchemical fraud cited in Pope John XXII's 1317 decretal and Chaucer's Canon's Yeoman's Tale."
+    "historical_grounding_note": "The narrative perfectly aligns with the historical realities outlined in Pope John XXII's 1317 decretal 'Spondent quas non exhibent', authentically portraying the late-medieval plague of fake alchemical transmutations preying on clerics.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The physical bodies and daily routines match the quest roles perfectly. However, Brother Basil has an ungated freeform opinion about the merchant Tobias that leaks the entire plot twist of the chained follow-up quest before it even begins.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Brother Basil",
+        "soul_name": "ksed_man_2",
+        "status": "UPDATE_BIO",
+        "note": "His ungated opinion about 'Tobias' reveals that Tobias bought the chalice from the apothecary, which he should not know yet (his next quest offer specifically asks Henry to find out if the apothecary still has it)."
+      },
+      {
+        "role": "Alan of Old Kutna",
+        "soul_name": "kkut_extras_man_149",
+        "status": "PASS",
+        "note": "Noble attire and loitering routines around the Italian Court area fit his wealthy, bored persona seamlessly."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "philosopher-s-stone",
@@ -261,20 +277,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -282,7 +309,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you forbidden from entering the town?",
@@ -293,7 +320,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
@@ -304,7 +331,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -315,7 +342,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -326,7 +353,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -337,7 +364,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -348,7 +375,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the purse you owe Brother Basil.",
@@ -359,7 +386,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
@@ -370,7 +397,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk.",
@@ -381,7 +408,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "A tedious point, but fair. Take these few groschen, and tell the idiot to stay out of my sight.",
@@ -392,7 +419,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
@@ -403,7 +430,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -414,7 +441,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -425,10 +452,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
+          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -436,46 +463,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "32ae2d3192e8:npc_quest_text.offer",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P1.19]",
           "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
+          "provenance": "32ae2d3192e8:npc_quest_lines.accept",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
+          "provenance": "32ae2d3192e8:npc_quest_lines.agreed",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Alan of Old Kutna into handing over the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -529,20 +567,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -550,7 +599,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -561,7 +610,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -572,7 +621,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -583,7 +632,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -594,7 +643,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the purse you owe Brother Basil.",
@@ -605,7 +654,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
@@ -616,7 +665,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk.",
@@ -627,7 +676,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "A tedious point, but fair. Take these few groschen, and tell the idiot to stay out of my sight.",
@@ -638,7 +687,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
@@ -649,7 +698,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -660,7 +709,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -671,10 +720,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
+          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -682,46 +731,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "32ae2d3192e8:npc_quest_text.offer",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P2.17]",
           "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
+          "provenance": "32ae2d3192e8:npc_quest_lines.accept",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
+          "provenance": "32ae2d3192e8:npc_quest_lines.agreed",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I managed to talk Alan of Old Kutna into handing over the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -773,20 +833,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -794,7 +865,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you forbidden from entering the town?",
@@ -805,7 +876,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
@@ -816,7 +887,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -827,7 +898,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -838,7 +909,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -849,7 +920,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -860,7 +931,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the purse you owe Brother Basil.",
@@ -871,7 +942,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
@@ -882,7 +953,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk.",
@@ -893,7 +964,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "My word is reserved for men of honour, not peddlers of fake miracles. He gets nothing.",
@@ -904,7 +975,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here for the purse you owe Brother Basil.",
+          "ui_prompt": "I'm here for the purse you owe Brother Basil.",
+          "string_name": "moonshine_names_q_59d7bf630d5b_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_59d7bf630d5b_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Alan of Old Kutna",
+          "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_59d7bf630d5b_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the purse, or I'll drag you out here and beat it out of you.",
@@ -915,18 +1008,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
-          "text": "Lay a hand on me and I'll have my hired men beat you until you can't walk.",
+          "text": "Have you lost your mind? Ugh, take the wretched coin before you soil my clothes.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_59d7bf630d5b_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_59d7bf630d5b_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
@@ -937,7 +1030,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -948,7 +1041,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -959,10 +1052,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
+          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -970,46 +1063,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "32ae2d3192e8:npc_quest_text.offer",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "32ae2d3192e8:npc_quest_lines.accept",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "32ae2d3192e8:npc_quest_lines.agreed",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Alan of Old Kutna a little, and he gave me the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1069,20 +1173,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1090,7 +1205,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you forbidden from entering the town?",
@@ -1101,7 +1216,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
@@ -1112,7 +1227,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1123,7 +1238,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -1134,7 +1249,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -1145,7 +1260,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -1156,7 +1271,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the purse you owe Brother Basil.",
@@ -1167,7 +1282,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
@@ -1178,7 +1293,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the purse, or I'll drag you out here and beat it out of you.",
@@ -1189,7 +1304,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "Have you lost your mind? Ugh, take the wretched coin before you soil my clothes.",
@@ -1200,7 +1315,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
@@ -1211,7 +1326,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -1222,7 +1337,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1233,10 +1348,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
+          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1244,46 +1359,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "32ae2d3192e8:npc_quest_text.offer",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P4.19]",
           "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
+          "provenance": "32ae2d3192e8:npc_quest_lines.accept",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
+          "provenance": "32ae2d3192e8:npc_quest_lines.agreed",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Alan of Old Kutna a little, and he gave me the purse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1329,30 +1455,41 @@
       "ending_how": "threaten"
     },
     {
-      "path_id": "holder_pay",
-      "title": "Win Holder via `pay`",
+      "path_id": "holder_broker",
+      "title": "Win Holder via `broker`",
       "category": "alt_way",
       "is_canonical": false,
       "preconditions": [
-        "Player has >= 25 groschen"
+        "Dispute mediation"
       ],
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1360,7 +1497,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you forbidden from entering the town?",
@@ -1371,7 +1508,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
@@ -1382,7 +1519,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1393,7 +1530,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -1404,7 +1541,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -1415,7 +1552,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -1426,7 +1563,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for the purse you owe Brother Basil.",
@@ -1437,7 +1574,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
@@ -1448,37 +1585,26 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Here is some silver for your trouble. Just give me a few groschen to take back to the monk so he'll leave you alone.",
-          "ui_prompt": "Here is some silver for your trouble. Just give me a few groschen to take back to the monk so he'll leave you alone.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_pay",
-          "provenance": "npc_quest_lines.pay",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "pay"
-        },
-        {
           "line_id": "[P5.12]",
           "beat_kind": "spoken",
-          "speaker": "Alan of Old Kutna",
-          "text": "Ha! Now this is amusing. Very well, give me the silver and you can tell him whatever you like.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_pay_yes",
-          "provenance": "npc_quest_lines.pay_yes",
+          "speaker": "Henry",
+          "text": "I'll go tell the monk to confess he's a fraud, if that's what it takes to get some coin out of you.",
+          "ui_prompt": "I'll go tell the monk to confess he's a fraud, if that's what it takes to get some coin out of you.",
+          "string_name": "moonshine_names_q_59d7bf630d5b_holder_broker",
+          "provenance": "npc_quest_lines.broker",
           "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "pay"
+          "sequence_name": "broker"
         },
         {
           "line_id": "[P5.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
+          "beat_kind": "spoken",
+          "speaker": "Alan of Old Kutna",
+          "text": "Tell him to say it, and the purse is his.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_log_handed",
-          "provenance": "npc_quest_lines.log_handed",
-          "dialog_file": "",
-          "sequence_name": ""
+          "string_name": "moonshine_names_q_59d7bf630d5b_holder_broker_reply",
+          "provenance": "npc_quest_lines.broker_reply",
+          "dialog_file": "q_59d7bf630d5b_holder.xml",
+          "sequence_name": "broker"
         },
         {
           "line_id": "[P5.14]",
@@ -1495,265 +1621,6 @@
           "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I have what you asked for.",
-          "ui_prompt": "I have what you asked for.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_turnin",
-          "provenance": "npc_quest_lines.report",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.16]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
-          "provenance": "npc_quest_text.thanks",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.17]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.20]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "I gave Alan of Old Kutna some of my own silver to let the purse go.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_paid",
-          "provenance": "npc_quest_lines.log_completed_paid",
-          "dialog_file": "",
-          "sequence_name": ""
-        }
-      ],
-      "visited_sequences": [
-        [
-          "giver",
-          "accept"
-        ],
-        [
-          "giver",
-          "greet_offer"
-        ],
-        [
-          "giver",
-          "greet_owed"
-        ],
-        [
-          "giver",
-          "more"
-        ],
-        [
-          "giver",
-          "next_accept"
-        ],
-        [
-          "giver",
-          "offer"
-        ],
-        [
-          "giver",
-          "turnin"
-        ],
-        [
-          "holder",
-          "open"
-        ],
-        [
-          "holder",
-          "pay"
-        ]
-      ],
-      "ending_how": "pay"
-    },
-    {
-      "path_id": "holder_broker",
-      "title": "Win Holder via `broker`",
-      "category": "alt_way",
-      "is_canonical": false,
-      "preconditions": [
-        "Dispute mediation"
-      ],
-      "lines": [
-        {
-          "line_id": "[P6.01]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
-          "provenance": "npc_quest_lines.opener",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "offer"
-        },
-        {
-          "line_id": "[P6.02]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
-          "provenance": "npc_quest_text.offer",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "offer"
-        },
-        {
-          "line_id": "[P6.03]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Why are you forbidden from entering the town?",
-          "ui_prompt": "Why are you forbidden from entering the town?",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_more",
-          "provenance": "npc_quest_lines.more",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "more"
-        },
-        {
-          "line_id": "[P6.04]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_more_reply",
-          "provenance": "npc_quest_lines.more_reply",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "more"
-        },
-        {
-          "line_id": "[P6.05]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "accept"
-        },
-        {
-          "line_id": "[P6.06]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "accept"
-        },
-        {
-          "line_id": "[P6.07]",
-          "beat_kind": "objective",
-          "speaker": "Objective",
-          "text": "Get the purse from Alan of Old Kutna.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_objective",
-          "provenance": "npc_quest_text.objective",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P6.08]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_log_started",
-          "provenance": "npc_quest_text.log_started",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P6.09]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here for the purse you owe Brother Basil.",
-          "ui_prompt": "I'm here for the purse you owe Brother Basil.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.10]",
-          "beat_kind": "spoken",
-          "speaker": "Alan of Old Kutna",
-          "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.11]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll go tell the monk to confess he's a fraud, if that's what it takes to get some coin out of you.",
-          "ui_prompt": "I'll go tell the monk to confess he's a fraud, if that's what it takes to get some coin out of you.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_broker",
-          "provenance": "npc_quest_lines.broker",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "broker"
-        },
-        {
-          "line_id": "[P6.12]",
-          "beat_kind": "spoken",
-          "speaker": "Alan of Old Kutna",
-          "text": "Tell him to say it, and the purse is his.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_broker_reply",
-          "provenance": "npc_quest_lines.broker_reply",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "broker"
-        },
-        {
-          "line_id": "[P6.13]",
-          "beat_kind": "npc_greet",
-          "speaker": "Brother Basil",
-          "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_owed",
-          "provenance": "npc_quest_lines.greet_owed",
-          "dialog_file": "q_59d7bf630d5b_giver.xml",
-          "sequence_name": "greet_owed"
-        },
-        {
-          "line_id": "[P6.14]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
           "text": "Alan of Old Kutna wants you to confess you're a charlatan before he pays.",
           "ui_prompt": "Alan of Old Kutna wants you to confess you're a charlatan before he pays.",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_apologise",
@@ -1762,7 +1629,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Fine. If that is the only way to get the silver back, tell the arrogant ass I lied and I am a fraud. May God forgive me.",
@@ -1773,29 +1640,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here for the purse you owe Brother Basil.",
-          "ui_prompt": "I'm here for the purse you owe Brother Basil.",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.17]",
-          "beat_kind": "spoken",
-          "speaker": "Alan of Old Kutna",
-          "text": "That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_59d7bf630d5b_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.18]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The monk confesses. He says he's a charlatan and a fraud, just as you wanted.",
@@ -1803,10 +1648,10 @@
           "string_name": "moonshine_names_q_59d7bf630d5b_holder_brokered",
           "provenance": "npc_quest_lines.brokered",
           "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.19]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Alan of Old Kutna",
           "text": "Ha! His humiliation is worth a few groschen. Take the coin and tell him to stay out of my sight.",
@@ -1814,10 +1659,10 @@
           "string_name": "moonshine_names_q_59d7bf630d5b_holder_brokered_yes",
           "provenance": "npc_quest_lines.brokered_yes",
           "dialog_file": "q_59d7bf630d5b_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.20]",
+          "line_id": "[P5.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the purse from Alan of Old Kutna. I should take it back to Brother Basil.",
@@ -1828,7 +1673,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.21]",
+          "line_id": "[P5.20]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -1839,7 +1684,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.22]",
+          "line_id": "[P5.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1850,10 +1695,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.23]",
+          "line_id": "[P5.22]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar.",
+          "text": "Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1861,46 +1706,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.24]",
+          "line_id": "[P5.23]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "32ae2d3192e8:npc_quest_text.offer",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.25]",
+          "line_id": "[P5.24]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "32ae2d3192e8:npc_quest_lines.accept",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P6.26]",
+          "line_id": "[P5.25]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "32ae2d3192e8:npc_quest_lines.agreed",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P6.27]",
+          "line_id": "[P5.26]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Alan of Old Kutna the monk's confession, and he surrendered the coin.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_log_completed_brokered",
           "provenance": "npc_quest_lines.log_completed_brokered",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.27]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1944,7 +1800,7 @@
         ],
         [
           "holder",
-          "brokered"
+          "brokered_direct"
         ],
         [
           "holder",
@@ -1961,21 +1817,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "God be with you, stranger. Could you spare a moment for a wretched brother?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_59d7bf630d5b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_59d7bf630d5b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way, Brother. Is there something I can do?",
+          "ui_prompt": "You look like you're in a bad way, Brother. Is there something I can do?",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_59d7bf630d5b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead.",
+          "text": "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_59d7bf630d5b_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1983,7 +1850,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why are you forbidden from entering the town?",
@@ -1994,7 +1861,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it.",
@@ -2005,7 +1872,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -2016,7 +1883,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here.",
@@ -2027,7 +1894,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the purse from Alan of Old Kutna.",
@@ -2038,7 +1905,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square.",
@@ -2049,7 +1916,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "God be with you. Have you retrieved my purse from Alan of Old Kutna yet?",
@@ -2060,7 +1927,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2071,7 +1938,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "So be it. I'll manage on my own.",
@@ -2082,7 +1949,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil I would not be doing it after all.",

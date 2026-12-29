@@ -1,0 +1,48 @@
+{
+  "quest_id": "masterstrike_tutorial_kh",
+  "title": "Combat Training II",
+  "quest_type": "Side",
+  "level": "kutnohorsko",
+  "strict_score": 94.9,
+  "normalized_score": 96.4,
+  "strict_mech_subscore": 23.5,
+  "normalized_mech_subscore": 25.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 4
+  },
+  "axis_rationales": {
+    "narrative_sense": "Perfectly integrates a mandatory mechanical tutorial into the ongoing narrative reality of the characters (Dry Devil needing to stretch his legs after an injury).",
+    "epistemic_hygiene": "Information flows logically. Tipsters know Dry Devil is recovering and practicing; Henry asks context-appropriate questions.",
+    "voice_fluency": "Excellent blending of character voice with system terminology. Dry Devil sounds like a veteran mercenary explaining swordplay, even when using terms like 'combo' or 'perfect block'.",
+    "period_bible_fit": "Contextualizes combat mechanics within the grounded, physical reality of historical sword fighting.",
+    "fun_and_engagement": "It is a mechanical tutorial, so the 'fun' is inherently instructional, but it is elevated by the charmingly gruff dialogue and the continuity of the arse-injury joke."
+  },
+  "executive_summary": "This is a shipped base-game tutorial quest where the historical character Hynek Suchy Cert (Dry Devil) teaches Henry the Masterstrike combat technique while recovering from an injury.",
+  "player_experience": "The player learns about Dry Devil's recovery from Kubyenka or Zizka, approaches him at a ruined house, and engages in a detailed, mechanics-heavy dialogue about combat theory (perfect blocks, masterstrikes, and combos) before launching into a practical sparring tutorial.",
+  "stats": {
+    "quest_id": "masterstrike_tutorial_kh",
+    "quest_type": "Side",
+    "level": "kutnohorsko",
+    "title": "Combat Training II",
+    "fader_dialog_count": 8,
+    "bark_dialog_count": 11,
+    "total_decisions": 20,
+    "total_sequences": 38,
+    "spoken_turn_count": 97,
+    "silent_camera_turn_count": 5,
+    "parenthetical_count": 8,
+    "unique_speaker_count": 12,
+    "objective_count": 5,
+    "journal_log_count": 2,
+    "avg_journal_words": 27.0,
+    "max_journal_words": 28,
+    "avg_prompt_chars": 24.9,
+    "max_prompt_chars": 39
+  },
+  "llm_issues": [],
+  "strict_caps": ""
+}

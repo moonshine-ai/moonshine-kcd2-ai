@@ -1,41 +1,41 @@
-# A Witness Before the Bailiff (`506fd2dfa88c`) — Score: **90.0 / 100** (`NEEDS_HUMAN_DECISION`)
+# A Witness Before the Bailiff (`506fd2dfa88c`) — Score: **79.4 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *In the Stocks* (`the-bell-ringer-s-name`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`12/21` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
 - **Follows**: `895f926a2b54` (on `truth`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A superb, highly authentic continuation of the 'In the Stocks' chain. The dialogue is tense, grounded, and flawlessly captures the paranoia of a wrongly convicted man and the shame of a priest who made an unjust accusation. The scene perfectly sets up the climax of the chain. Minor polish is needed for journal lengths and a generic opener, plus a missing `pay` branch.
+**Summary:** A masterfully written continuation of the 'In the Stocks' storyline with exceptional period voice, epistemic hygiene, and historical grounding extracted straight from 1379-82 Visitation records. The dialogue is tight and grounded. The only flaws are a minor mechanical mismatch where the journal misleads the player into waiting for dawn instead of reporting back to the priest immediately, and a few static bio inconsistencies for Father Adam (including a bizarre vanilla routine of milling grain at a grave robber's house) that require patching.
 
-**Player Experience:** The player feels the weight of the parish politics and Benesh's genuine fear of retaliation. The option to lie and pocket the coin, or stay out of it entirely, gives great moral latitude. The promise of a morning rendezvous at the church builds excellent anticipation for the next part of the chain.
+**Player Experience:** The player experiences a tense, grounded slice of parish noir. Henry must convince a terrified and wronged bell-ringer to testify against a corrupt, well-connected sacristan. The player feels the weight of Benesh's unjust punishment and Father Adam's guilt. The conversational flow is excellent, and the moral stakes are deeply felt, although players might be left standing at the church at dawn if they follow the journal literally instead of handing the quest in to the priest first.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
 | Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **90.0** | **100.0** |
+| **Overall Quality Score** | **79.4** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | Causality from the predecessor quest is flawless. Benesh's demand for Henry to stand as his bodyguard makes perfect sense given his fear of the watch. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Zero epistemic leaks. Henry correctly carries over knowledge of Paul's drinking with the watch from the predecessor scene. |
-| **Voice & Journal Fluency** | **5 / 5** | Stellar dialogue all around. Benesh's grudging 'One time. I'll say it once...' and Father Adam's guilt are perfectly voiced. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Deeply embedded in the period reality of parish life, offertory coins, and the real social power of a sacristan versus a stonemason. |
-| **Fun, Stakes & Agency** | **5 / 5** | High emotional stakes, multiple satisfying failure/rogue states (like lying to the priest), and an intense setup for the chain's finale. |
+| **Narrative Sense & Causality** | **4 / 5** | High logical consistency, but log_told implies the player's immediate objective is to wait until dawn to escort Benesh, when mechanically they must simply turn the quest in to Father Adam. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless. Information flows perfectly across the predecessor quest and this one. Henry gracefully integrates prior knowledge to persuade Benesh without making blind leaps. |
+| **Voice & Journal Fluency** | **5 / 5** | Top-tier KCD2 dialogue. Father Adam's guilt ('my word has been worth little...'), and Benesh's bitter reluctance ('I'll say it once... That's my price') are superbly written. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Highly authentic 1403 texture. Mentions groschen from the offertory, the stocks, church gates, and accurately positions the bailiff as the legal arbiter. |
+| **Fun, Stakes & Agency** | **5 / 5** | Excellent tension and stakes. Benesh isn't just a quest marker; he is a terrified, alienated man demanding Henry's presence as a condition for his testimony. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Brilliantly adapts the 1379 Visitation record into a living parish drama, expanding the bare fact of the bell-ringer's imprisonment into a tense standoff involving the bailiff and the watch. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Perfectly accurate to the civic and ecclesiastical justice system of 1403, where a sacristan's social standing with the watch outweighs a disgraced bell-ringer without the priest's backing. |
+| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Perfectly captures the essence of the historical bell-ringer from the Visitation records who was unjustly imprisoned while the corrupt sacristan thrived. It expands a simple retrieval into a tense, human build-up to a trial. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects the Prague Archdeaconry Visitation 1379-82 records concerning the bell-ringer and sacristan Duchco. The dialogue effortlessly weaves in period legal constraints (a priest's word vs. a well-connected sacristan, the bailiff, the stocks). |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.
@@ -90,24 +90,37 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Father Adam has several static bio fields (self_account, ungated knowledge, and opinions) that heavily praise Paul Schmidt, creating glaring contradictions after he discovers Paul is the thief. Additionally, his KCD2 physical body routine has him milling grain at a grave robber's house all day, which makes no sense for a parish priest.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Father Adam (`kkut_additive_man_135`) | priest | clergy (~433g): headwear: Cleric's hood | **`RECAST_NPC`** | Needs a recast due to a completely mismatched daily routine (milling grain at maliruvLek_vykradaciHrobuHome). Static bios praising Paul Schmidt also need updating. |
+| **target** | Benesh (`kkut_additive_man_52`) | varlet *(routine: miner)* | labourer (~185g): headwear: Coif | **`PASS`** | Bio and routine (laborer/miner hauling stone in Kutna) perfectly match his tragic fall from respected church stonemason to day laborer. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MAJOR] L04** (narrative_sense) at `npc_quest_lines.pay` (mechanics vs dialogue): Mechanics define `pay_groschen=10`, and Benesh's metadata notes he is in deep debt from pawning his friend's gear, but no `pay` dialogue branch is available for Henry to bribe him to testify.
-  - **Option 1:** Add a `pay` branch where Henry offers 10 groschen to help with Benesh's debts in exchange for his testimony.
-  - **Option 2:** Remove `pay_groschen=10` from the quest mechanics if persuasion is intended to be the only path.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`7` issues)
 
-- **[MINOR] L03** (narrative_sense) at `npc_quest_text.log_completed` (npc_quest_text.log_completed): The completed log implies Henry's involvement is entirely over, which contradicts both Benesh's explicit demand ('with the priest on one side of me and you on the other') and Father Adam's instruction ('First light... the three of us'). The journal needs to reflect the planned rendezvous.
-  - *Proposed Rewrite:* "Benesh agreed to stand witness, as long as I stand with him. I told Father Adam and got my coin. Now I just need to meet them at first light."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic fallback opener ('Is there anything I can help you with?') ignores the specific hook about the bailiff and the chest.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You need a witness?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_text.log_started` (npc_quest_text.log_started): Journal entry is long (64 words; `bible.md` §3.2 micro-quest target is 13–33 words). — Journal entry is 64 words, well over the 13-33 word micro-quest target, and contains slightly redundant phrasing.
-  - *Current:* "Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either."
-  - *Proposed Rewrite:* "Father Adam wants me to bring Benesh to the bailiff tomorrow to testify against Paul Schmidt. Benesh is terrified of Paul's friends, and has no reason to love the priest either."
+- **[MAJOR] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_told` ([P1.14]): The journal tells the player 'Tomorrow, once it's light, I'm to go with him', which strongly implies the current objective is to wait until dawn. However, mechanically, the quest requires the player to return to Father Adam immediately to report success.
+  - *Proposed Rewrite:* "Benesh agreed to stand witness against Paul Schmidt before the bailiff, on condition that I walk there beside him. I should return to Father Adam and tell him the bell-ringer is willing."
+- **[MAJOR] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_additive_man_135]` (npc_cast): Father Adam is the parish priest who supposedly paces by his house behind the church. However, his daily routine is milling@maliruvLek_vykradaciHrobuHome, meaning he spends 12 hours a day grinding grain at a grave robber's house. This severely breaks immersion.
+  - *Recast / Bio Action:* "Recast Father Adam to a priest soul with a daily routine that stays at the Kuttenberg church or presbytery, rather than milling grain at a grave robber's house for 12 hours a day."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_135].self_account` (self_account): Father Adam's self account statically says 'I rely heavily on my sacristan, Paul, to keep the church orderly.' Since self_account is spoken even after the quest, he will continue to praise Paul after learning he is a thief.
+  - *Proposed Bio Update:* "I'm the parish priest here, though I confess it is a heavy burden. I took up the flock last year after old Father Bartel passed away. The townsfolk are unruly, and with the war, everyone is fearful. I'm a scholar by nature, not a manager of men, so keeping the church orderly is a constant struggle. God provides, of course, but the ledgers are a constant worry."
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_135:the_parish].text` (npc_knowledge): The ungated 'the_parish' topic has Father Adam saying 'I rely on Paul Schmidt to keep the day-to-day work going.' He will continue saying this even after discovering Paul stole the chalice.
+  - *Proposed Bio Update:* "I have been the parish priest since old Bartel died last year. It's a heavy burden, mostly because the townsfolk are unruly and the war makes everyone fearful. Running the church day-to-day is a constant struggle for me."
+- **[MINOR] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.thanks` ([P1.17]): Father Adam says 'Paul Schmidt will answer for it before the week is out', which contradicts his earlier instruction to meet 'at first light, here at the church'. This makes the hand-in feel slightly disjointed from the setup.
+  - *Proposed Rewrite:* "He will? God be praised, and God forgive me for what I did to him. Here, the coin I promised. Rest tonight, and meet us here at first light. Paul Schmidt will answer for it tomorrow."
+- **[MINOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_additive_man_135->kkut_additive_man_52].text` (npc_opinion): Father Adam statically calls Benesh a 'wayward hired hand' and says he had to ban him. Since this opinion is ungated, it fails to reflect his deep remorse after learning Benesh is innocent. It should be rephrased to work in both states.
+  - *Proposed Bio Update:* "Benesh used to ring our bells, but I banned him from the grounds after the Easter theft. It is a heavy thing to judge a man, and I pray God guides me to the truth of it."
+- **[MINOR] L07** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_additive_man_135->Paul Schmidt].text` (npc_opinion): Father Adam statically calls Paul the 'backbone of this parish'. It should be made neutral so it doesn't contradict his discovery of Paul's theft.
+  - *Proposed Bio Update:* "Paul has kept the keys for eleven years. He is a capable sacristan, but I confess I don't always know what goes on in his mind."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -127,12 +140,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Excellent flow and characterization. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Works perfectly; relies on knowledge validly gained in the previous quest. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | A perfectly wry and plausible rogue resolution. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | A great 'not my problem' exit. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Father Adam's response to Benesh's death is brilliant. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functionally sound. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Journal update promises an escort at dawn but the mechanics require immediate hand-in. Otherwise flawless. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Smoothly handles the skipped exposition; Henry uses Benesh's own dialogue and the prior quest's context to bridge the gap. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Adam sending to the bailiff 'tonight' beautifully sets up the catastrophic fallout of Henry's lie. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Correctly executes the 'walk away without taking credit' KCD2 archetype. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Dry and succinct. 'God has judged us both, and Paul walks free' is wonderfully in tone. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard, clean abandonment flow. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -141,19 +154,19 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Father Adam | `kkut_additive_man_135` | Kuttenberg | `(3099.7, 962.5, 63.4)` | `#player:SetWorldPos({x=3099.7, y=962.5, z=63.4})` |
-| **target** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3062.0, 698.6, 52.6)` | `#player:SetWorldPos({x=3062.0, y=698.6, z=52.6})` |
+| **target** | Benesh | `kkut_additive_man_52` | Kuttenberg | `(3049.0, 698.0, 0.0)` | `#player:SetWorldPos({x=3049.0, y=698.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
 1. **Opening Greeting (Father Adam):** *"A cup in a chest is one man's word against another's, and mine has been worth little in this town since Easter. The bailiff will not take a priest's say-so against his own sacristan."*
-2. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-3. **Father Adam:** *"Come with me to the bailiff tomorrow, at first light, and bring Benesh. A priest's word against his own sacristan is one man's grudge; the bailiff will want to hear it from the man Paul had put in the stocks for it, and Benesh will not come for my asking. Go to him. Get him to stand before the bailiff beside us and say what was done to him. There is coin from the offertory in it for you, and my prayers."*
+2. **Pick Choice:** `"What's wrong with your word?"` → **Henry:** *"What's wrong with your word?"*
+3. **Father Adam:** *"The bailiff won't take a priest's word alone against his sacristan, and Benesh won't come for my asking. Persuade him to stand with us at first light, and you'll have thirty groschen from the offertory."*
 4. **Pick Choice:** `"Why won't the bailiff take your word?"` → **Henry:** *"Why won't the bailiff take your word?"*
 5. **Father Adam:** *"Because Paul Schmidt is sacristan and drinks with half the watch, and because I am the priest who put the wrong man in the stocks. My word is worth less in this town than it was at Easter. Benesh saw where the cup came from; the bailiff will hear him."*
 6. **Pick Choice:** `"All right. I'll go to Benesh and bring him round, if he can be brought."` → **Henry:** *"All right. I'll go to Benesh and bring him round, if he can be brought."*
 7. **Father Adam:** *"Thank you. He'll not want to hear my name, so say it gently. First light, here at the church, the three of us."*
 8. **HUD Objective:** `Persuade Benesh to stand witness against Paul Schmidt.`
-9. **Journal Entry:** *"Father Adam asked me to come with him to the bailiff at first light tomorrow and to bring Benesh: a priest's word against his own sacristan is one man's grudge, but the bailiff will listen to the man Paul had put in the stocks for it. Benesh is afraid of Paul and his friends, and he has no reason to love the priest either."*
+9. **Journal Entry:** *"Father Adam wants me to bring Benesh before the bailiff tomorrow at first light. The priest's word against his sacristan isn't enough, but the bailiff will listen to the man who stood in the stocks."*
 10. **Pick Choice:** `"Father Adam wants you to stand before the bailiff and say where the cup was found."` → **Henry:** *"Father Adam wants you to stand before the bailiff and say where the cup was found."*
 11. **Benesh:** *"Does he. He wanted me in the stocks last Easter and got that too. Paul Schmidt swore he'd see me hang, and he drinks with the watch. I'm not standing up in front of anybody."*
 12. **Pick Choice:** `"Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again."` → **Henry:** *"Paul's threats are all he has left. The priest knows the truth now, and the bailiff will too, once you say it. Stand up once and you'll never have to look at the stocks again."*
@@ -166,11 +179,11 @@ flowchart LR
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Father Adam wants you to stand before the bailif…"` → `"Paul's threats are all he has left. The priest k…"` → `"It's done."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"He'll do it."`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Father Adam wants you to stand before the bailif…"` → `"Paul's threats are all he has left. The priest k…"` → `"I spoke to him. What he decides is his business,…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Benesh is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"What's wrong with your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Father Adam wants you to stand before the bailif…"` → `"Paul's threats are all he has left. The priest k…"` → `"It's done."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"What's wrong with your word?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"He'll do it."`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"What's wrong with your word?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Father Adam wants you to stand before the bailif…"` → `"Paul's threats are all he has left. The priest k…"` → `"I spoke to him. What he decides is his business,…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"What's wrong with your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"Benesh is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"What's wrong with your word?"` → `"Why won't the bailiff take your word?"` → `"All right. I'll go to Benesh and bring him round…"` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -13,92 +13,153 @@
   "report_md": "angry-birds/9472d1cf3080-the-cursed-coat.md",
   "scorecard": {
     "quest_id": "9472d1cf3080",
-    "overall_score": 78.0,
-    "raw_score": 83.1,
-    "mechanical_subscore": 14.8,
-    "sense_epistemic_subscore": 27.4,
-    "voice_period_subscore": 22.9,
-    "engagement_subscore": 18.0,
-    "cap_applied": "Capped at 78 (Promised physical item has empty `reward_class`)",
-    "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "overall_score": 73.3,
+    "raw_score": 87.8,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 24.7,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 15.1,
+    "cap_applied": "",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 4,
-      "epistemic_hygiene": 5,
-      "voice_fluency": 4,
+      "narrative_sense": 5,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
-      "fun_and_engagement": 5
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Logical and grounded motives throughout. Only held back from a perfect score by a minor contradiction in the `more_reply` branch regarding whether the coat was inherited directly or bought by John's father, and the missing reward item.",
-      "epistemic_hygiene": "Clean execution. Henry never magically knows the truth if he skipped the conversation, and his fabricated lie in the `giver_lied` branch is completely believable.",
-      "voice_fluency": "Both John and William sound authentic. The threats Henry delivers are excellently voiced. A slight deduction for generic placeholder text in the opener and abandon lines.",
-      "period_bible_fit": "Flawless adherence to the narrative bible. Replaces magic with a mundane truth, uses great period stakes (the bailiff's muster, parish debt), and leverages landmark directions.",
-      "fun_and_engagement": "High. The premise is genuinely funny, backing up human stakes (John's fear of the muster) with a highly memorable twist that rewards the player for investigating."
+      "narrative_sense": "Outstanding causal logic. Using the engine's shop schedule to justify a 'huntsman' who never gets to hunt, combined with the real threat of a militia levy, gives a trivial errand genuine weight.",
+      "epistemic_hygiene": "The Skald paths themselves are perfectly hygienic, but the out-of-band freeform bio tables contain massive ungated spoilers that break the mystery before the quest starts.",
+      "voice_fluency": "Flawless KCD commoner voice. 'Bloody birds ruin my stalk', 'Sakra, keep your hands off me', and Henry's deadpan lie about 'boar fat and rotten berries' read identically to the shipped game.",
+      "period_bible_fit": "The superstition is believed straight and deflated completely by mundane facts. The gallows-humor death logs and class-appropriate oaths hit the bible standards perfectly.",
+      "fun_and_engagement": "A charming, low-stakes domestic investigation with a satisfying twist and good branch variety."
     },
-    "executive_summary": "The quest is a charming, highly 1403 Bohemia-appropriate adaptation of an engaging premise (a 'cursed' loud coat that actually just belongs to an old hunter who fed birds). The tone perfectly matches KCD2's 'mundane truth behind superstition' rule, offering a wry, grounded resolution to a supernatural fear. Polish is primarily required for the missing physical reward mechanic and a minor narrative contradiction regarding how the coat was acquired.",
-    "player_experience": "Players will appreciate the comedic misdirection: a young hunter fearing a mysterious curse, only to uncover that a pensioner spent a decade feeding birds grain from the pockets. The progression from superstitious fear to a grumpy veteran's mundane confession feels very natural to the Kingdom Come world, featuring correctly adjusted threat and bribery responses.",
+    "executive_summary": "This is an excellently written, heavily grounded micro-quest that perfectly translates its historical source material (hunting birds and grain) into a mundane explanation for a 'curse.' The writer brilliantly leans into an engine discrepancy (a 'huntsman' whose routine forces him to sell meat in the market all day) to fuel the giver's core motivation and angst. The dialogue stitching and voice are top-tier KCD2. However, the quest suffers from severe epistemic leaks in the out-of-band freeform bio tables: John's knowledge topics and both characters' persona cards are written from a post-quest perspective, heavily spoiling the twist before the quest even begins.",
+    "player_experience": "The player is drawn in by a frustrated young man who fears being sent to war because he can't hunt. The mundane reveal—that the old owner of his coat just fed birds from the pockets—lands perfectly as a dry, deflationary KCD2 punchline. The branches (pay, threaten, persuade, lie) all weave together seamlessly.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Flows well, except the reward_class is empty."
+        "status": "MINOR_ISSUES",
+        "note": "Slight conversational repetition regarding William being in Suchdol."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "PASS",
-        "note": "No unearned knowledge leaks."
+        "status": "MINOR_ISSUES",
+        "note": "Slight conversational repetition regarding William being in Suchdol."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "PASS",
-        "note": "Threat escalations are great."
+        "note": "Clean pivot from failed persuasion to physical threat."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Works beautifully."
+        "note": "William folds instantly, perfectly matching his bad knees and lack of combat skill."
       },
       {
         "path_id": "holder_pay",
         "status": "PASS",
-        "note": "Natural inclusion of William's parish debt is excellent flavour."
+        "note": "Nice narrative tie-in to William's arrears with the parish priest."
       },
       {
         "path_id": "giver_lied",
         "status": "PASS",
-        "note": "Henry invents a brilliant lie about boar fat and rotten berries."
+        "note": "Great Henry lie that resolves the giver's worry without revealing the actual truth."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "Solid lesser-evil/spiteful ending."
+        "note": "Clean spiteful refusal."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Properly tracks the lost secret."
+        "note": "Appropriately grim resolution."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Reply is slightly robotic and generic."
+        "status": "PASS",
+        "note": "Standard shrug."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L02",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
+        "severity": "blocker",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "npc_quest_lines.more_reply",
+        "field": "npc_knowledge[krab_man_30:william_the_old].after_quest",
+        "line_ref": "John's knowledge topics",
         "current_text": "",
-        "problem": "John says his father bought the coat, contradicting the core premise/lore that John inherited it from William. Modifying the line to clarify his father bought it *from* William resolves this instantly.",
-        "proposed_fix": "A good leather coat costs more than I earn in a season! My father bought it off old William for me when he retired, and he'd have my hide if I threw it away.",
-        "human_options": []
+        "problem": "John's knowledge topic explicitly reveals the grain twist and that the coat is not cursed. It is currently ungated, meaning the player can extract the twist from him before the quest even begins.",
+        "proposed_fix": "9472d1cf3080",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9472d1cf3080",
+        "field": "npc_knowledge[krab_man_30:ask_william_favour].after_quest",
+        "line_ref": "John's knowledge topics",
+        "current_text": "",
+        "problem": "John's 'ask_william_favour' topic discusses the resolution of the quest (feeling foolish about the grain). It is currently ungated and will spoil the quest.",
+        "proposed_fix": "9472d1cf3080",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9472d1cf3080",
+        "field": "npc_person[krab_man_30].card",
+        "line_ref": "John's card",
+        "current_text": "",
+        "problem": "John's persona card is written from a post-quest perspective ('Henry recently told you that old William used to feed birds...'). Cards must represent the NPC's active pre-quest state.",
+        "proposed_fix": "You speak quickly, always looking over your shoulder, and throw 'bloody' and 'Sakra' into your sentences. You are terrified the bailiff will conscript you and think your old hunting coat is cursed because birds constantly flock to it. You constantly pull at the stiff collar of the coat. If asked how the hunting is going, you complain about the noise.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9472d1cf3080",
+        "field": "npc_person[ksuc_man_63].card",
+        "line_ref": "William's card",
+        "current_text": "",
+        "problem": "William's persona card is written from a post-quest perspective ('Henry already dragged the truth out of you...'). It should represent his starting state.",
+        "proposed_fix": "You speak slowly, pointing with the stem of your pipe, and address younger men as 'lad'. You are a retired huntsman with bad knees. You owe fifteen groschen to the priest and are terrified of the public shame. You secretly fed birds from your old coat for ten years, but you refuse to admit it because you think young John is just making excuses for being clumsy.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "9472d1cf3080",
+        "field": "npc_seed_answer[krab_man_30:help_0].text",
+        "line_ref": "John's help replies",
+        "current_text": "",
+        "problem": "John's first help reply states 'the birds are quiet now, thanks to you. Bloody strange trick', but Henry never tells him a trick to quiet them in this quest (only the grain fact).",
+        "proposed_fix": "No, I'm just trying to figure out how to hunt with these bloody birds still thinking I'm a walking trough.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L06",
@@ -107,83 +168,51 @@
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "npc_quest_lines.give_up_reply",
+        "field": "npc_quest_lines.agreed",
+        "line_ref": "P1.07",
         "current_text": "",
-        "problem": "The abandon response ('So be it. I'll manage on my own.') sounds a bit flat and modern.",
-        "proposed_fix": "Suit yourself. I suppose I'll just wait for the bailiff to march me off to get a spear in my guts.",
-        "human_options": []
+        "problem": "Henry explicitly says 'I'll go to Suchdol' in his accept node, making John's immediate reply 'He's up in Suchdol' awkwardly repetitive.",
+        "proposed_fix": "Bloody hell, thanks. You'll find him at his son's house, right by the tavern near the army camp.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
+        "issue_id": "L07",
+        "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_quest_lines.pay_yes",
+        "line_ref": "P5.13",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is currently completely empty.",
-        "proposed_fix": "Sakra, not another one... Are you going to laugh at me too, or do you want to buy some meat?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback instead of a scene-specific contextual hook based on John nervously pulling at his stiff collar.",
-        "proposed_fix": "You keep looking over your shoulder. Are you expecting someone?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses the generic 'I'll help you.'",
-        "proposed_fix": "Alright, I have to hear this for myself. I'll go talk to William for you.",
-        "human_options": []
+        "problem": "Henry pays 10 groschen, but William owes 15. Saying it 'will certainly settle my dues' implies it pays it entirely off.",
+        "proposed_fix": "Well, this will certainly help settle my dues with Father Edmund. The truth is, I carried grain in those pockets for a decade. The birds remember.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "human_decision_issues": [
-      {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "9472d1cf3080",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here's the ` — slate: 'a haunch of venison, quietly, and the next one too'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The quest text promises physical meat ('Here's the meat I promised'), but `reward_class` is empty and `reward_groschen` is 0. The player gets absolutely nothing.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Add a raw meat or haunch of venison GUID to `reward_class`.",
-          "Rewrite the hand-in dialogue so John pays cash instead (`reward_groschen`).",
-          "Rewrite John's hand-in to promise a future favour instead of an immediate item hand-over."
-        ]
-      }
-    ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Captures the core premise perfectly: a young huntsman hindered by friendly birds recognizing the old huntsman's coat, with a fitting KCD twist (John thinks it's a curse, old William fed them grain). The source story's ending where the old man happily teaches the new hunter is adapted into William being a grumpy pensioner with a parish debt, which fits the world's tone excellently without breaking the story's spirit.",
+    "source_sympathy_note": "The quest faithfully adapts the core mechanism of the source story. Deferring the actual 'teaching how to use the birds' portion to a later letter-delivery quest (referenced in William's offscreen knowledge) is a smart structural decision that keeps this individual quest bite-sized.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Accurately reflects medieval hunting realities. Songbirds and corvids tracking human movement were a known hazard in stalking game, and the mundane detail of habituating them with grain tracks seamlessly with period husbandry practicalities."
+    "historical_grounding_note": "The premise closely mirrors 14th-century hunting practicalities (like Gaston Phoebus) where birds give away a stalker's position, and grounds it entirely in mundane animal behavior rather than magic.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The integration of physical KCD2 engine routines with the narrative is brilliant, explicitly acknowledging John's market-stall butchery loop as the source of his misery. However, the freeform text layers are severely flawed: John's knowledge topics lack their `after_quest` gates, and both characters' `card` prompts are written in the past tense as if the quest has already concluded.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "krab_man_30",
+        "status": "UPDATE_BIO",
+        "note": "Needs `after_quest` gates added to `william_the_old` and `ask_william_favour`. `card` and `help_replies` must be rewritten to reflect his pre-quest state, not his post-quest success."
+      },
+      {
+        "role": "Target",
+        "soul_name": "ksuc_man_63",
+        "status": "UPDATE_BIO",
+        "note": "Needs a pre-quest rewrite of his `card`. His knowledge gates are correctly configured."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "angry-birds",
@@ -233,17 +262,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -254,7 +294,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -265,7 +305,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -276,18 +316,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -298,7 +338,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -309,7 +349,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -320,7 +360,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -331,7 +371,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -342,7 +382,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The lad is terrified the bailiff will drag him off to the lord's muster if he can't hunt. The coat is his only chance to stay out of it.",
@@ -353,7 +393,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Christ, I didn't mean to send him to war. I fed the birds grain from those pockets for ten years. They just want their breakfast.",
@@ -364,7 +404,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -375,7 +415,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -386,7 +426,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He used to keep grain in the pockets for ten years. The birds just want to be fed.",
@@ -397,7 +437,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
@@ -408,7 +448,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the truth about the coat and he gave me a haunch of venison.",
@@ -464,17 +504,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -485,18 +536,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -507,7 +558,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -518,7 +569,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -529,7 +580,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -540,7 +591,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -551,7 +602,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The lad is terrified the bailiff will drag him off to the lord's muster if he can't hunt. The coat is his only chance to stay out of it.",
@@ -562,7 +613,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Christ, I didn't mean to send him to war. I fed the birds grain from those pockets for ten years. They just want their breakfast.",
@@ -573,7 +624,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -584,7 +635,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -595,7 +646,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He used to keep grain in the pockets for ten years. The birds just want to be fed.",
@@ -606,7 +657,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
@@ -617,7 +668,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the truth about the coat and he gave me a haunch of venison.",
@@ -671,17 +722,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -692,7 +754,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -703,7 +765,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -714,18 +776,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -736,7 +798,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -747,7 +809,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -758,7 +820,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -769,7 +831,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -780,7 +842,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The lad is terrified the bailiff will drag him off to the lord's muster if he can't hunt. The coat is his only chance to stay out of it.",
@@ -791,7 +853,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "The bailiff's list is his problem, not mine. Maybe a bit of marching will put some iron in his spine.",
@@ -802,7 +864,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
+          "ui_prompt": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
+          "string_name": "moonshine_names_q_9472d1cf3080_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_9472d1cf3080_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "William",
+          "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_9472d1cf3080_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Stop playing games. Tell me what you did to the leather, or I'll drag you out into the mud and loosen those stiff joints myself.",
@@ -813,18 +897,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "William",
-          "text": "You think a few hard words frighten a man who's stared down angry boars? Get out of my son's house.",
+          "text": "Sakra, keep your hands off me! I used to keep grain in the pockets, that's all. The birds remember the coat and want feeding.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_9472d1cf3080_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_9472d1cf3080_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_9472d1cf3080_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -835,7 +919,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -846,7 +930,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He used to keep grain in the pockets for ten years. The birds just want to be fed.",
@@ -857,7 +941,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
@@ -868,7 +952,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the truth about the coat and he gave me a haunch of venison.",
@@ -930,17 +1014,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -951,7 +1046,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -962,7 +1057,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -973,18 +1068,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -995,7 +1090,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -1006,7 +1101,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -1017,7 +1112,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -1028,7 +1123,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -1039,7 +1134,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Stop playing games. Tell me what you did to the leather, or I'll drag you out into the mud and loosen those stiff joints myself.",
@@ -1050,7 +1145,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Sakra, keep your hands off me! I used to keep grain in the pockets, that's all. The birds remember the coat and want feeding.",
@@ -1061,7 +1156,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -1072,7 +1167,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -1083,7 +1178,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He used to keep grain in the pockets for ten years. The birds just want to be fed.",
@@ -1094,7 +1189,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
@@ -1105,7 +1200,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the truth about the coat and he gave me a haunch of venison.",
@@ -1163,17 +1258,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -1184,7 +1290,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -1195,7 +1301,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -1206,18 +1312,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -1228,7 +1334,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -1239,7 +1345,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -1250,7 +1356,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -1261,7 +1367,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -1272,7 +1378,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Maybe a heavy purse would jog your memory about those birds?",
@@ -1283,7 +1389,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Well, this will certainly settle my dues with Father Edmund. The truth is, I carried grain in those pockets for a decade. The birds remember.",
@@ -1294,7 +1400,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -1305,7 +1411,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -1316,7 +1422,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He used to keep grain in the pockets for ten years. The birds just want to be fed.",
@@ -1327,7 +1433,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Grain? The old bastard was feeding them? Bloody hell, I feel like a fool, but at least it's not a curse. Here's the meat I promised.",
@@ -1338,7 +1444,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the truth about the coat and he gave me a haunch of venison.",
@@ -1394,17 +1500,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -1415,7 +1532,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -1426,7 +1543,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -1437,18 +1554,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -1459,7 +1576,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -1470,7 +1587,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -1481,7 +1598,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -1492,7 +1609,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He rubbed boar fat and rotten berries into the seams to attract crows out of spite.",
@@ -1503,7 +1620,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "I knew it! The miserable old sod ruined it on purpose just to spite me. Sakra, I'll have to burn it. Here, take the venison.",
@@ -1514,7 +1631,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John the coat was cursed with boar fat and he gave me some meat for my trouble.",
@@ -1562,17 +1679,28 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -1583,7 +1711,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -1594,7 +1722,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -1605,18 +1733,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -1627,7 +1755,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -1638,7 +1766,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -1649,7 +1777,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "John sent me. He wants to know what you did to his heavy leather coat to make the birds flock to him.",
@@ -1660,7 +1788,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Tell John I don't know a thing about any birds. The lad is just making up excuses because he's clumsy in the brush.",
@@ -1671,7 +1799,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The lad is terrified the bailiff will drag him off to the lord's muster if he can't hunt. The coat is his only chance to stay out of it.",
@@ -1682,7 +1810,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "William",
           "text": "Christ, I didn't mean to send him to war. I fed the birds grain from those pockets for ten years. They just want their breakfast.",
@@ -1693,7 +1821,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William admitted he fed the birds grain from those pockets for ten years.",
@@ -1704,7 +1832,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -1715,7 +1843,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I know what he did, but I'm not going to tell you.",
@@ -1726,7 +1854,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "You went all the way there and won't even tell me? You're as bad as the old man. Get out of my sight!",
@@ -1737,7 +1865,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I decided to keep William's secret to myself and left John completely in the dark.",
@@ -1795,17 +1923,28 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -1816,18 +1955,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -1838,7 +1977,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -1849,7 +1988,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -1860,7 +1999,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "William dies before errand completes.",
@@ -1871,7 +2010,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William died before I got the truth out of him about the leather coat.",
@@ -1882,7 +2021,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -1893,7 +2032,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "William is dead. He took the secret of the coat with him.",
@@ -1904,7 +2043,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Dead? Christ almighty. I suppose I'll never know what's wrong with this bloody coat now. I'm keeping my meat.",
@@ -1915,7 +2054,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "William died before I could ask him about the birds, leaving the coat a mystery.",
@@ -1959,17 +2098,28 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "John",
+          "text": "Sakra, why won't this bloody smell wash out? The birds are going to ruin me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_9472d1cf3080_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_9472d1cf3080_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You keep pulling at that collar. Is something wrong with the coat?",
+          "ui_prompt": "You keep pulling at that collar. Is something wrong with the coat?",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody birds ruin my stalk whenever I wear William's coat! Without meat, the bailiff will send me to war. Go to his son's house in Suchdol and ask what he did to it. I can't, he'd laugh. I'll give you a haunch of venison.",
@@ -1980,7 +2130,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why don't you just wear a different coat?",
@@ -1991,7 +2141,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "A good leather coat costs more than I earn in a season! My father bought it for me, and he'd have my hide if I threw it away.",
@@ -2002,18 +2152,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to Suchdol and ask him for you.",
+          "ui_prompt": "I'll go to Suchdol and ask him for you.",
           "string_name": "moonshine_names_q_9472d1cf3080_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_9472d1cf3080_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "Bloody hell, thanks. He's up in Suchdol. You'll find him at his son's house, right by the tavern near the army camp.",
@@ -2024,7 +2174,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask William about the coat.",
@@ -2035,7 +2185,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "John thinks the heavy leather coat he inherited is cursed to attract noisy birds. I need to go to Suchdol and ask William about it.",
@@ -2046,7 +2196,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "John",
           "text": "Bloody hell, have you asked William about this coat yet? I can't hunt with these birds flapping about!",
@@ -2057,7 +2207,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2068,7 +2218,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "John",
           "text": "So be it. I'll manage on my own.",
@@ -2079,7 +2229,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told John I would not be doing it after all.",

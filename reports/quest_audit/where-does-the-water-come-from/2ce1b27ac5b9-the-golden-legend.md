@@ -1,41 +1,41 @@
-# The Golden Legend (`2ce1b27ac5b9`) — Score: **71.5 / 100** (`NEEDS_HUMAN_DECISION`)
+# The Golden Legend (`2ce1b27ac5b9`) — Score: **53.4 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Water From a Stone* (`where-does-the-water-come-from`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`12/22` scripted sequences covered)
 - **Follows**: `5fca71286f7c` (on `truth`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully adapts the historical Golden Legend dispute into a solid retrieve mission with good 1403 Kuttenberg flavor. The main issues are mechanical (a 'goods' reward with an empty reward class) and conversational (a robotic proposition from Kunz and a disjointed fail state for persuasion, plus a temporal gap between receiving the plans and immediately knowing what they show).
+**Summary:** A historically rich retrieve quest featuring a brilliant theological debate, but marred by major conversational stitching errors at the hand-off and a narrative plot hole regarding the pipe's location.
 
-**Player Experience:** Players will enjoy the theological squabble as a fun obstacle to a mundane plumbing problem. However, Kunz outright stating 'Agree with me and I'll give you the item' breaks immersion, and Henry receiving an 'instant' copy of a manuscript on the pay branch is jarring. The reward promised (a hot meal) won't materialize mechanically unless fixed.
+**Player Experience:** Players will highly enjoy adjudicating the dispute over the Golden Legend, which grounds the world beautifully in 1403 Bohemian realities. However, they will be jarred when Hannes Fuchs greets them as a stranger and repeats his realization about Bylany, completely ignoring that Henry just solved that mystery for him in the previous quest. The 'pay' path also leaves Henry unrewarded for a 20-groschen bribe out of his own pocket.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
 | Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **71.5** | **100.0** |
+| **Overall Quality Score** | **53.4** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The progression is logical, though Hannes deduces the missing pipe sections slightly too fast at hand-in, and Kunz's demand for agreement is unnaturally blunt. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Kunz's 'persuade_no' completely ignores Henry's conversational input, and the 'pay' branch implies instant copying of a manuscript. Hannes also knows about the missing pipes in the woods a moment before he theoretically looks at the map. |
-| **Voice & Journal Fluency** | **4 / 5** | Henry's journal and the giver's dialogue are excellent, but Henry's 'opener' is a generic fallback, and the 'refuse' prompt is extremely gamey. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Nailed the Kuttenberg setting, theological disputes, and the mechanics of the town's water supply. |
-| **Fun, Stakes & Agency** | **4 / 5** | The stakes are clear (the bailiff will take the Master if he fails), and the theological detour is a fun KCD2-style hurdle. |
+| **Narrative Sense & Causality** | **3 / 5** | Plot continuity suffers from Hannes acting like he's meeting Henry for the first time despite continuing the chain, and his claim of seeing the splintered wood yesterday contradicts his total ignorance of the pipes' location prior to Henry's investigation. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Major stitching issue where the giver repeats the exact same offer from the predecessor quest's hand-in. Kunz Neumann also leaks the Bylany water source via ungated knowledge before the chain starts. |
+| **Voice & Journal Fluency** | **4 / 5** | Strong dialogue capturing Henry's dry pragmatism and the procurator's educated arrogance. The logs are appropriately concise and wry. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of 1403 Bohemian water conduit history (roury) and a highly accurate theological dispute over St. Anne's trinubium in the Golden Legend vs. Charles IV's Pasionál. |
+| **Fun, Stakes & Agency** | **4 / 5** | Adjudicating a theological debate to get town infrastructure plans is a creative and engaging premise that fits the world perfectly. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Water From a Stone*) | **`SYMPATHETIC`** | Captures the theological dispute from the source story well, adapting the Charles IV/Pasionál context into a direct obstacle for Henry. Skipping the second monk to streamline the encounter is a reasonable engine adaptation. |
-| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Excellent use of the real 1403 Bohemian dispute regarding St. Anne's trinubium, Gratian, and Charles IV's Pasionál. The details about Kuttenberg's wooden water conduits (roury) and Bylany springs are perfectly period-accurate. |
+| **Source Story Adaptation** (`stories.md`: *Water From a Stone*) | **`SYMPATHETIC`** | Successfully adapts the Golden Legend debate from the source story. Streamlines the acquisition of the map by skipping the two-day wait time for a copy, which is a sensible engine adaptation for a minor side quest. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Excellent integration of the Legenda Aurea, Charles IV's Pasionál, and the 14th-century Kutná Hora wooden water conduits (roury). The debate between the procurator and the clerk accurately reflects contemporary Bohemian theological and canonical disputes. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Jacobus de Voragine, Legenda Aurea (c. 1260), Old Czech Pasionál (c. 1357), & Gratian, Decretum D. 15 c. 3 (Gelasian Decree)** (*Primary Period Work / Event*, c. 1260–1400 · Charles IV's Prague court & Sedlec Abbey): Captures a real, live debate among educated Bohemian clergy around 1400: a canon-law purist armed with Gratian's Gelasian list and Aquinas could reject St. Anne's three marriages as apocryphal, while his colleague could point out that Charles IV's own Czech Pasionál and half the side-altars in the diocese honoured it.
@@ -114,32 +114,38 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Kunz Neumann's freeform card falsely claims he is missing the pipe plans (which he actually holds), and his knowledge topic about the Bylany plans is ungated, leaking the water source before the prequel quest reveals it.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Hannes Fuchs (`kkut_additive_man_84`) | townsman | burgher (~882g): clothes: Embroidered coat; headwear: Embroidered hood | **`PASS`** | Hannes Fuchs's bio and schedule fit his role perfectly. His gated knowledge is correct. |
+| **target** | Kunz Neumann (`kkut_additive_man_103`) | townsman | noble (~1187g): clothes: Fitted coat; headwear: Coif, Hemmed hood; weapons: Military sword (sword) | **`UPDATE_BIO`** | Card misstates that he is missing the plans (he holds them), and his bylany_plans knowledge needs an after_quest gate to prevent early spoilers. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L01** (reward_world) at `npc_quest_lines.reward_class` (reward_class): The quest is configured with `reward_kind=goods` but `reward_class=(empty)`. Since the narrative reward is purely offscreen hospitality ('a hot meal'), this mismatch will either fail to give an item or throw an error.
-  - **Option 1:** Change `reward_kind` to `none` (or `flavor`) to rely entirely on the narrative offscreen hospitality.
-  - **Option 2:** Keep `goods` and assign a food item GUID (e.g., bread or stew) to `reward_class`.
-- **[MINOR] L05** (narrative_sense) at `npc_quest_text.thanks` (P1.16): Hannes says 'Now I can finally trace the conduits', but in the very next line (P1.17, the offer for the next quest) he already asserts as fact that 'Sections of the wooden pipe in the woods are missing.' He should deduce the location by looking at the plan right then.
-  - **Option 1:** Rewrite `thanks` to include the deduction: 'Let me look... The route goes straight through the woods! Come sit by the hearth...'
-  - **Option 2:** Rewrite the subsequent quest's `offer` so Hannes suspects a leak rather than stating broken pipes as an established fact.
+- **[MAJOR] L05** (reward_world) at `npc_quest_lines.pay` (P5.12-P5.21): Henry pays 20 groschen out of pocket to borrow the plan, but Hannes provides reward_groschen=0 (only promising a meal). Henry takes a 20-groschen loss on a job he took for work, violating his mercenary nature. Additionally, the journal misaligns by stating Henry bought a 'copy'.
+  - **Option 1:** Add reward_groschen=20 (or more) to the quest to reimburse Henry.
+  - **Option 2:** Remove the 'pay' branch entirely so Henry isn't out of pocket.
+  - **Option 3:** Change Kunz's pay_yes to sell Henry an old copy for a trivial amount (e.g., 2 groschen) so the loss is negligible.
 
 ### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.persuade_no` (P3.12): Kunz completely ignores Henry agreeing with him about St. Anne's marriages, responding with an abrupt non sequitur about miners digging up cellars.
-  - *Proposed Rewrite:* "You say that, but you have the unlettered look of a miner about you. I won't hand the abbey's deeds over to just anyone who nods at my words."
-- **[MINOR] L03** (voice_fluency) at `npc_quest_lines.refuse` (P1.10): Kunz sounds like a quest prompt rather than a person ('Agree that the Emperor's book is pious truth, and I'll lend you the plan.').
-  - *Proposed Rewrite:* "Wait. You look like a man of the world. My clerk claims Saint Anne's three marriages are a scandalous fiction, ignoring the Emperor's own book! Tell me, is an aged widow remarrying not perfectly pious?"
-- **[MINOR] L04** (epistemic) at `npc_quest_lines.pay_yes` (P5.12): Kunz says he will have his clerk draft a copy right then, which would take hours or days, yet Henry receives it instantly in gameplay.
-  - *Proposed Rewrite:* "Silver speaks louder than my clerk's prattle. I have an older copy he drafted last year. Take it, and don't smudge the ink."
-- **[POLISH] L06** (voice_fluency) at `npc_quest_lines.persuade` (P1.11): Henry's agreement sounds slightly stiff and robotic.
-  - *Proposed Rewrite:* "If the Emperor's book says they were pious, who am I to argue?"
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing a contextual walk-up greeting for the quest offer.
-  - *Proposed Rewrite:* "Please, lad! Will you go to Kunz Neumann for the plan?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of referencing the ongoing chain.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "About the abbey's plan of the water pipes."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.greet_offer` (P1.01): Hannes greets Henry as a stranger asking if he's from the bailiff, ignoring that Henry literally just finished the predecessor quest to discover the Bylany secret for him.
+  - *Proposed Rewrite:* "Have you gone to see the procurator yet? The bailiff will be here any minute!"
+- **[MAJOR] L02** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (P1.02): Henry asks for work generically, despite already being on the chained task.
+  - *Proposed Rewrite:* "Remind me about the abbey's plans."
+- **[MAJOR] L03** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (P1.03): Hannes repeats his realization that the water comes from Bylany as if he's having it for the first time, pointlessly duplicating the previous quest's hand-in.
+  - *Proposed Rewrite:* "Kunz Neumann holds the abbey's parchment for the Bylany conduits. I can't find the leak without it, and the bailiff will take me for the levy. Bring the plan to me, and my Lene will fix you a hot meal and a place by the fire."
+- **[MAJOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.thanks` (P1.17): Hannes claims he saw the broken pipe 'exactly there yesterday', which contradicts the fact that he didn't even know the town's water came from Bylany until Henry told him today.
+  - *Proposed Rewrite:* "You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. I walked that exact path yesterday and saw splintered wood, but I had no idea the town's pipes were buried beneath it! Come sit by the hearth, lad, Lene has a hot meal ready for you."
+- **[MAJOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_103].card` (Bio): Kunz's freeform card falsely states that he is missing the water pipe plans, when in fact he holds them securely in his chest and is refusing to hand them over.
+  - *Proposed Bio Update:* "You hold the parchment plans for the town's wooden pipes, and you refuse to hand them over to the new Prague master until he shows proper respect. You are educated, proud, and easily irritated by the unlettered men of this town. You speak slowly, using long words, and you rub your temples with your index fingers when you are annoyed by a fool. When asked what is troubling you, you complain about your clerk's scandalous reading of the Golden Legend, and state that the weeping Pipe Master will get nothing from you."
+- **[MAJOR] L07** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_103:bylany_plans].after_quest` (Bio): Kunz's knowledge about the Bylany plans is ungated, meaning players can ask him about it before the chain starts, prematurely leaking the secret that the town's water comes from Bylany.
+  - *Proposed Bio Update:* "5fca71286f7c"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -159,12 +165,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Robotic 'refuse' condition and epistemic gap between thanks and the next quest's offer. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same conversational issues as full path. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Kunz's 'persuade_no' completely ignores Henry's attempt to agree about theology and abruptly talks about miners. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | A bit blunt but functionally complete. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | Kunz offers an instant copy of a heavy parchment plan, breaking realism. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandon. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Great dialogue, but marred by the broken conversational stitching in the opener and the plot hole in the thanks line. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same stitching and narrative issues as canonical_full. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Works functionally, though Henry repeats 'I've come for the plan' in the loop. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Fun interaction and great journal entry ('It wasn't very Christian of me'). |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **BROKEN** | Henry pays 20 groschen to borrow the plan but receives no monetary reimbursement from Hannes, violating economic plausibility. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug abandon log. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -177,34 +183,36 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Hannes Fuchs:** *"The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire."*
-3. **Pick Choice:** `"Why don't you just ask him yourself?"` → **Henry:** *"Why don't you just ask him yourself?"*
-4. **Hannes Fuchs:** *"He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!"*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Hannes Fuchs:** *"Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!"*
-7. **HUD Objective:** `Get the plan of the pipes from Kunz.`
-8. **Journal Entry:** *"Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging."*
-9. **Pick Choice:** `"I've come for the plan of the water pipes."` → **Henry:** *"I've come for the plan of the water pipes."*
-10. **Kunz Neumann:** *"I am busy defending Saint Anne's marriages against my clerk's scandalous claims. Agree that the Emperor's book is pious truth, and I'll lend you the plan."*
-11. **Pick Choice:** `"Saint Anne's marriages were pious, just as you say."` → **Henry:** *"Saint Anne's marriages were pious, just as you say."*
-12. **Kunz Neumann:** *"Finally, a man of sense! My clerk is a fool. Take the plan, but mind you don't ruin the edges."*
-13. **Journal Entry:** *"I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs."*
-14. **Opening Greeting (Hannes Fuchs):** *"Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Hannes Fuchs:** *"You have the plan! Now I can finally trace the conduits. Come sit by the hearth, lad, Lene has a hot meal ready for you."*
-17. **Hannes Fuchs:** *"Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Hannes Fuchs:** *"Thank Christ! You'll find him at Zelinarkin dum by the well in Bylany. Just follow the path south-west from here and you can't miss it."*
-20. **Journal Entry:** *"I talked Kunz Neumann into handing over the plan of the pipes by agreeing with his theology. He was delighted to be proven right."*
+1. **Opening Greeting (Hannes Fuchs):** *"God's wounds, this is a disaster... Oh! Are you here from the bailiff?"*
+2. **Pick Choice:** `"No, I'm just looking for work. What's the matter?"` → **Henry:** *"No, I'm just looking for work. What's the matter?"*
+3. **Hannes Fuchs:** *"The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire."*
+4. **Pick Choice:** `"Why don't you just ask him yourself?"` → **Henry:** *"Why don't you just ask him yourself?"*
+5. **Hannes Fuchs:** *"He's an arrogant scholar who despises tradesmen. If I go, he'll just make me beg for it, and the bailiff is already watching me!"*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Hannes Fuchs:** *"Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!"*
+8. **HUD Objective:** `Get the plan of the pipes from Kunz.`
+9. **Journal Entry:** *"Hannes needs the abbey's plan of the water conduits to find the leak. I have to get it from Kunz Neumann at his lodging."*
+10. **Pick Choice:** `"I've come for the plan of the water pipes."` → **Henry:** *"I've come for the plan of the water pipes."*
+11. **Kunz Neumann:** *"I have no time for council business. I am trying to explain to my clerk that Saint Anne's three marriages are pious truth, set down in the Emperor's own book, but the boy insists on calling it a scandal! Tell him he's a fool, and perhaps I'll feel generous enough to lend you the abbey's parchment."*
+12. **Pick Choice:** `"Any fool can see the Emperor's book is pious truth. The boy is talking nonsense."` → **Henry:** *"Any fool can see the Emperor's book is pious truth. The boy is talking nonsense."*
+13. **Kunz Neumann:** *"Finally, a man of sense! My clerk is a fool. Take the plan, but mind you don't ruin the edges."*
+14. **Journal Entry:** *"I have the plan of the pipes from Kunz Neumann. I should take it back to Hannes Fuchs."*
+15. **Opening Greeting (Hannes Fuchs):** *"Have you been to see Kunz Neumann? The bailiff is breathing down my neck, and I can't fix a thing without the abbey's plan."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Hannes Fuchs:** *"You have the plan! Let me see... yes, here. The main conduit runs straight through the woods past Bylany. Christ almighty, that's exactly where I saw the splintered wood yesterday! Come sit by the hearth, lad, Lene has a hot meal ready for you."*
+18. **Hannes Fuchs:** *"Sections of the wooden pipe in the woods are missing. It must be those rough Bylany farmers, but I dare not go near them. Ask Robert in the village what he knows, and I'll pay you a fair purse."*
+19. **Pick Choice:** `"Alright, I'll go to Bylany and see what he has to say."` → **Henry:** *"Alright, I'll go to Bylany and see what he has to say."*
+20. **Hannes Fuchs:** *"Thank Christ! You'll find him by the well in Bylany. Just follow the path south-west from here and you can't miss it."*
+21. **Journal Entry:** *"I talked Kunz Neumann into handing over the plan of the pipes by agreeing with his theology. He was delighted to be proven right."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `d1af27512095` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Saint Anne's marriages were pious, just as you s…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Saint Anne's marriages were pious, just as you s…"` → `"Hand over the parchment, or I'll knock some sens…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Hand over the parchment, or I'll knock some sens…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"There's silver in it for you if you'll let me bo…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"No, I'm just looking for work. What's the matter…"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Any fool can see the Emperor's book is pious tru…"` → `"I have what you asked for."` → `"Alright, I'll go to Bylany and see what he has t…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"No, I'm just looking for work. What's the matter…"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Any fool can see the Emperor's book is pious tru…"` → `"I've come for the plan of the water pipes."` → `"Hand over the parchment, or I'll knock some sens…"` → `"I have what you asked for."` → `"Alright, I'll go to Bylany and see what he has t…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"No, I'm just looking for work. What's the matter…"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"Hand over the parchment, or I'll knock some sens…"` → `"I have what you asked for."` → `"Alright, I'll go to Bylany and see what he has t…"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"No, I'm just looking for work. What's the matter…"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I've come for the plan of the water pipes."` → `"There's silver in it for you if you'll let me bo…"` → `"I have what you asked for."` → `"Alright, I'll go to Bylany and see what he has t…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"No, I'm just looking for work. What's the matter…"` → `"Why don't you just ask him yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -13,191 +13,193 @@
   "report_md": "spirit-voices/42b8784a319b-liquid-silver.md",
   "scorecard": {
     "quest_id": "42b8784a319b",
-    "overall_score": 83.3,
-    "raw_score": 83.8,
-    "mechanical_subscore": 10.8,
-    "sense_epistemic_subscore": 30.0,
+    "overall_score": 68.2,
+    "raw_score": 85.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
     "voice_period_subscore": 25.0,
-    "engagement_subscore": 18.0,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P1_QUICK_PROMOTE",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 5,
-      "epistemic_hygiene": 5,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
       "voice_fluency": 5,
       "period_bible_fit": 5,
-      "fun_and_engagement": 5
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Faultless causality and motive. The offscreen twist of Amice actually having stolen silver (making her nervous) while Jan imagines supernatural silver is a brilliant narrative coincidence. The chain linkage flows naturally.",
-      "epistemic_hygiene": "Strictly policed. Henry's journals accurately reflect whether he observed the inn, lied without visiting, or withheld information. Jan's referral to Thomas is gracefully adapted if the player skips the optional exposition.",
-      "voice_fluency": "Jan's commoner tics ('Praise be', 'Ay ay, fellah', 'heh heh') and Henry's practical, deadpan responses ('I watched her drawing the ale. There was no silver at all...') are authentic. First-person logs are wry and concise.",
-      "period_bible_fit": "Excellent use of landmark directions ('follow the cart track past the shrine') and local mining politics ('the German master at the upper shafts'). The non-monetary 'rumour' reward is well-integrated.",
-      "fun_and_engagement": "A low-stakes but highly flavorful errand. The ability to maliciously lie and confirm the superstition—terrifying the giver into abandoning the tavern—provides great player agency."
+      "narrative_sense": "The narrative structure and branching consequences (especially the lie cutting off the follow-up quest) are strong. The only flaw is Jan's jarring pivot from concluding the false prophecy is 'a trick of the devil' to immediately suspecting his mortal bullies.",
+      "epistemic_hygiene": "The scripted quest paths are exceptionally clean (skipping the optional 'more' node does not cause continuity errors). However, the UNGATED freeform bio cards bleed massive spoilers, destroying the epistemic integrity of the premise.",
+      "voice_fluency": "Dialogue is wry, grounded, and fits the peasant/tavern register beautifully. Henry's literal responses and dry journal entries match the KCD2 bible perfectly.",
+      "period_bible_fit": "Strictly adheres to the 'superstition is sincere, explanation is mundane' rule. Utilizes geographic landmarks and period-appropriate rewards (a valuable rumour about a sympathetic master) seamlessly.",
+      "fun_and_engagement": "A highly engaging setup that rewards the player for paying attention to mundane details. The 'travel' mechanic is used smartly to allow passive observation without forcing a confrontation."
     },
-    "executive_summary": "The scene is an exceptionally strong, engine-aware adaptation of the source story. It brilliantly isolates one of the 'spirit prophecies' from the larger prank narrative into a standalone observation (`travel`) quest. This sets up a highly authentic sequential quest chain. The character voices are spot-on, epistemic gating is flawless (especially how the `lie` branch sensibly concludes the arc without triggering the referral), and the subtextual irony of Amice acting nervous because of *actual* stolen silver while Jan investigates *magical* liquid silver is top-tier writing.",
-    "player_experience": "Players will encounter a credulous, stuttering herdsman who tasks them with a simple observation errand to save him from village mockery. The execution is rich with KCD2 charm: Henry watches the tapmaid from afar, sees a mundane but suspicious reality, and can choose to report honestly, keep quiet, or maliciously confirm the delusion. Returning the honest truth naturally unlocks the next link in the quest chain.",
+    "executive_summary": "This quest serves as an excellent, grounded first link in a multi-part chain, adapting the 'Liquid Silver' source story by having Henry act as a scout to test one of the midnight prophecies. The mundane explanation (a cruel prank by local miners) and the off-screen stakes are handled well. However, the scene suffers from two severe epistemic blockers in the NPC metadata: both Jan and Amice's freeform `card` personas prematurely reveal their secrets, completely spoiling the quest premise and the twist before the player even begins. Additionally, there is a minor narrative gap during hand-in where Jan blames the devil but then immediately pivots to suspecting his mortal bullies.",
+    "player_experience": "Players will enjoy the creepy but grounded premise of a superstitious shepherd hearing voices. The task is a simple, frictionless observation loop that pays off the 'mundane truth behind superstition' rule: Amice is indeed acting nervously, but it is due to hidden loot rather than magic barrels. The divergent path where lying to Jan terrifies him and correctly truncates the quest chain is a great touch of agency.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Flows flawlessly, delivering the observation beat and seamlessly bridging into the next quest in the chain."
+        "status": "MINOR_ISSUES",
+        "note": "Clean execution, but Jan's logic leap from 'it's the devil' to 'Thomas did it' in the final thanks node is slightly jarring."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "PASS",
-        "note": "Jan's introduction of Thomas acts as a natural bridge even if the player skipped asking why he's being targeted."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemically sound; Henry learns of Thomas organically at the end even if he skipped the initial questions."
       },
       {
         "path_id": "giver_lied",
         "status": "PASS",
-        "note": "Excellent. Lying confirms the supernatural, meaning Jan doesn't suspect a prank and doesn't point Henry to Thomas, sensibly branching the narrative."
+        "note": "A highly satisfying consequence: Henry's lie terrifies Jan into believing she is a witch, naturally aborting the chain to investigate Thomas."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "Stingy but fair outcome. Henry refuses to elaborate, and Jan rightfully withholds his rumor reward."
+        "note": "Henry keeps his findings to himself and logically loses the rumour reward."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean exit with no continuity issues."
+        "note": "Clean, standard exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "42b8784a319b",
-        "field": "npc_quest_text.description",
-        "line_ref": "npc_quest_text.description",
-        "current_text": "Jan the herdsman in Miskowitz hears voices telling him his cousin Amice pours liquid silver from her ale barrels in Pritoky. I said I'd go watch her taps so he doesn't have to face the village's mockery.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — The text cuts off and uses the inconsistent Czech spelling 'Pritoky' instead of the KCD2 English exonym 'Pschitoky'.",
-        "proposed_fix": "Jan the herdsman in Miskowitz hears voices telling him his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I said I'd go watch her taps so he doesn't have to face the village's mockery.",
-        "human_options": []
+        "field": "npc_person[kmis_man_31].card",
+        "line_ref": "npc_person[kmis_man_31].card",
+        "current_text": "",
+        "problem": "Jan's card states he already knows the prophecies are false and suspects Thomas, entirely ruining the quest premise where he believes they are real spirits and wants Henry to check.",
+        "proposed_fix": "You stutter slightly when strangers speak to you, and you wring your hands together, staring at your boots. You hear voices whispering outside your hut at night, prophesying strange things. You are terrified they might be devils, but you hope they are angels. One voice said your cousin Amice's ale barrels pour liquid silver. If someone asks what is wrong, you beg them to go watch Amice's taps to see if the prophecy is true, because you are too afraid of the village lads mocking you to go yourself.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "42b8784a319b",
-        "field": "npc_quest_text.log_started",
-        "line_ref": "npc_quest_text.log_started",
-        "current_text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Uses the inconsistent spelling 'Pritoky' instead of the KCD2 exonym 'Pschitoky', and cuts off at the end.",
-        "proposed_fix": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
-        "human_options": []
+        "field": "npc_person[kpri_woman_10].card",
+        "line_ref": "npc_person[kpri_woman_10].card",
+        "current_text": "",
+        "problem": "Amice's card tells her to explicitly refuse to answer questions 'about silver'. This tells the player she is hiding real silver, spoiling the mundane twist that she is nervous about stolen loot rather than liquid silver.",
+        "proposed_fix": "You speak loudly, as if trying to be heard over a tavern crowd, and you swear like a camp follower. You wipe your hands on your apron when you talk. You are terrified of the bailiff finding out what you did on the campaign trail, and are always looking nervously over your shoulder. You want nothing to do with your loud cousins in Miskowitz. If someone asks what is wrong, you tell them to mind their own business and aggressively shut down any questions.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M06",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.greet_owed",
-        "line_ref": "npc_quest_lines.greet_owed",
-        "current_text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Uses the inconsistent spelling 'Pritoky' instead of 'Pschitoky'.",
-        "proposed_fix": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
-        "human_options": []
+        "field": "npc_quest_text.thanks",
+        "line_ref": "P1.14",
+        "current_text": "",
+        "problem": "When Henry reports there is no liquid silver, Jan concludes it's 'a trick of the devil'—but then immediately pivots to suspecting Thomas the miner in the next breath. He needs to realize it's a mortal trick to justify suspecting Thomas.",
+        "proposed_fix": "No silver? Then the voices were lying! Christ, if they aren't angels or devils, maybe it's just someone playing a cruel trick... Thank you, friend. Go see the German master at the upper shafts, he takes anyone.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M07",
-        "source": "mechanical",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.log_completed_quiet",
-        "line_ref": "npc_quest_lines.log_completed_quiet",
-        "current_text": "I went to Pritoky but decided to keep what I saw to myself. Jan refused to tell me about the master, which I suppose is fair enough.",
-        "problem": "Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Uses the inconsistent spelling 'Pritoky' instead of 'Pschitoky', and is slightly truncated.",
-        "proposed_fix": "I went to Pschitoky but decided to keep what I saw to myself. Jan refused to tell me about the master, which I suppose is fair enough.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L08",
+        "issue_id": "L06",
         "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "42b8784a319b",
-        "field": "npc_quest_text.log_giver_dead",
-        "line_ref": "npc_quest_text.log_giver_dead",
+        "field": "npc_knowledge[kmis_man_31:amice_barrels].text",
+        "line_ref": "npc_knowledge[kmis_man_31:amice_barrels].text",
         "current_text": "",
-        "problem": "The giver dead log is a bit dry and could use a touch of the signature gallows humor requested by the narrative bible.",
-        "proposed_fix": "Jan the herdsman is dead, so he doesn't need anyone to watch his cousin's ale barrels anymore. At least he won't be hearing any more spirit voices.",
-        "human_options": []
+        "problem": "Jan's knowledge text uses the id-literal 'Pritoky' instead of the correctly anglicized 'Pschitoky' used in the main quest text.",
+        "proposed_fix": "One of the spirits said Amice Tanner's ale barrels pour liquid silver, over in Pschitoky! I need to know if it's true. If it is, I'm not mad. But I can't go. If they see me, they'll laugh even harder.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "L09",
+        "issue_id": "L07",
         "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.log_abandoned",
-        "line_ref": "npc_quest_lines.log_abandoned",
+        "field": "npc_opinion[kmis_man_31->kpri_woman_10].text",
+        "line_ref": "npc_opinion[kmis_man_31->kpri_woman_10].text",
         "current_text": "",
-        "problem": "The abandoned log is extremely brief; Henry could use a slightly more dismissive shrug to cap it off.",
-        "proposed_fix": "I told Jan I wouldn't be watching any ale barrels for him. I have better things to do.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, meaning the giver stays silent before the menu opens.",
-        "proposed_fix": "You don't look like you're from around here! Could... could you do a favour for a man who's at his wit's end? Heh heh.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's nervous demeanor.",
-        "proposed_fix": "You seem troubled. What's the matter?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "42b8784a319b",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "npc_quest_lines.accept",
-        "current_text": "I'll help you.",
-        "problem": "`travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — `travel` quest relies on a generic Henry accept line rather than making a literal statement of intent.",
-        "proposed_fix": "I can go watch her barrels for you.",
-        "human_options": []
+        "problem": "Jan's opinion text uses 'Pritoky' instead of the properly localized 'Pschitoky'.",
+        "proposed_fix": "She's our cousin, over in Pschitoky. I haven't seen her in years, but she works the taps at the inn there.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
-    "human_decision_issues": [],
+    "human_decision_issues": [
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "42b8784a319b",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "Amice_Daily_Schedule",
+        "current_text": "",
+        "problem": "Amice Tanner only has AI routines scheduled from 07:00 to 08:00. For the remaining 23 hours of the day, she has no schedule and will likely break or stand idle.",
+        "proposed_fix": "",
+        "human_options": [
+          "Update Amice's routine in the database to cover the full tavern shift (e.g., 08:00-24:00 serving, 00:00-07:00 sleeping).",
+          "Recast Amice to a different tavern maid with a complete working schedule."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "42b8784a319b",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "Jan_Daily_Schedule",
+        "current_text": "",
+        "problem": "Jan is a herdsman whose bio explicitly states he takes sheep up the hill from dawn till dusk, but his scheduled routines are woodwork and farming at a peasant parcel.",
+        "proposed_fix": "",
+        "human_options": [
+          "Add a sheep-tending routine for Jan on a nearby Miskowitz pasture node.",
+          "Adjust his bio and dialogue to reflect that he tends the butcher's farmyard animals locally rather than taking a flock up the hill."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      }
+    ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest expertly unpacks a large, multi-beat source story into a sequential chain, isolating the 'liquid silver' prophecy into a standalone observation step. This is a highly sympathetic, engine-aware adaptation that preserves the humor and stakes of the original.",
+    "source_sympathy_note": "A superb example of sympathetic scope compression. Rather than compressing the entire 'fake prophecy / dog tracking / stakeout' arc into one dense scene, the writer has cleanly split it: this quest handles the scouting of the prophecy, naturally hooking into a separate quest to confront Thomas the miner.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The premise of local youths feigning nocturnal spirit voices to prank a credulous neighbor aligns perfectly with the cited Kaufringer poems and European fabliau tradition, anchoring the quest firmly in period folklore."
+    "historical_grounding_note": "The nocturnal voices prank perfectly mirrors late medieval comic fabliaux (like the poems of Heinrich Kaufringer and Decameron tales) and Bohemian sermons lamenting credulous peasant belief in such nightly portents.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both cast members suffer from major freeform persona leaks and broken daily schedules. Jan's card reveals he already knows the voices are a prank, contradicting his terrified quest dialogue. Amice's card unconditionally exposes her stolen Hungarian silver. Furthermore, Amice is missing AI routines for 23 hours of the day, and Jan's farming routine clashes with his herdsman bio.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "Jan",
+        "status": "UPDATE_BIO",
+        "note": "Freeform card spoils the fact that he knows the prophecies are fake. Daily routine involves farming at a parcel rather than tending sheep."
+      },
+      {
+        "role": "Target",
+        "soul_name": "Amice Tanner",
+        "status": "UPDATE_BIO",
+        "note": "Freeform card unconditionally reveals her stolen silver to strangers, spoiling the mundane twist. Missing 23 hours of AI scheduling."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "spirit-voices",
@@ -247,17 +249,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Ay, stranger! Could you do a favour for a desperate man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42b8784a319b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you haven't slept in a week. What's wrong?",
+          "ui_prompt": "You look like you haven't slept in a week. What's wrong?",
           "string_name": "moonshine_names_q_42b8784a319b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Voices in the dark said my cousin Amice pours liquid silver from her ale barrels in Pschitoky! I can't go look without the lads mocking me, but if you watch her taps for me, I'll make it worth your while.",
@@ -268,7 +281,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think these spirits chose to speak to you?",
@@ -279,7 +292,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "I don't know! I'm just a simple herdsman. But Thomas and the young miners call me a seer and laugh at me, and I can't bear it anymore.",
@@ -290,18 +303,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go watch her taps for you.",
+          "ui_prompt": "I'll go watch her taps for you.",
           "string_name": "moonshine_names_q_42b8784a319b_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be. Thank you, friend. When you get back, I'll tell you which master takes on strangers. You'll find her over at the Wagoners' Inn in Pschitoky, just follow the cart track past the shrine.",
@@ -312,7 +325,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Watch Amice Tanner at the inn in Pschitoky.",
@@ -323,10 +336,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
+          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -334,7 +347,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Amice Tanner (nervous).",
@@ -345,7 +358,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I watched Amice working the taps at the inn. She was pouring ordinary ale and looking nervously over her shoulder, but there was no silver to be seen.",
@@ -356,10 +369,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "npc_greet",
           "speaker": "Jan",
-          "text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
+          "text": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -367,7 +380,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I watched her drawing the ale. There was no silver at all, Jan, just ordinary ale.",
@@ -378,7 +391,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be, so it's just a trick of the devil after all. Thank you, friend. Go see the German master at the upper shafts, he takes anyone.",
@@ -389,46 +402,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "0d0389c3a063:npc_quest_text.offer",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_42b8784a319b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P1.16]",
           "beat_kind": "spoken",
-          "speaker": "Jan",
-          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll find Thomas at the tavern and ask what he knows about those voices.",
+          "ui_prompt": "I'll find Thomas at the tavern and ask what he knows about those voices.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "0d0389c3a063:npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.17]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "0d0389c3a063:npc_quest_lines.agreed",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Jan his cousin was only pouring weak beer. He gave me the name of a master who hires strangers without asking questions, just as he promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.19]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `0d0389c3a063` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -474,17 +498,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Ay, stranger! Could you do a favour for a desperate man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42b8784a319b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you haven't slept in a week. What's wrong?",
+          "ui_prompt": "You look like you haven't slept in a week. What's wrong?",
           "string_name": "moonshine_names_q_42b8784a319b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Voices in the dark said my cousin Amice pours liquid silver from her ale barrels in Pschitoky! I can't go look without the lads mocking me, but if you watch her taps for me, I'll make it worth your while.",
@@ -495,18 +530,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go watch her taps for you.",
+          "ui_prompt": "I'll go watch her taps for you.",
           "string_name": "moonshine_names_q_42b8784a319b_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be. Thank you, friend. When you get back, I'll tell you which master takes on strangers. You'll find her over at the Wagoners' Inn in Pschitoky, just follow the cart track past the shrine.",
@@ -517,7 +552,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Watch Amice Tanner at the inn in Pschitoky.",
@@ -528,10 +563,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
+          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -539,7 +574,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Amice Tanner (nervous).",
@@ -550,7 +585,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I watched Amice working the taps at the inn. She was pouring ordinary ale and looking nervously over her shoulder, but there was no silver to be seen.",
@@ -561,10 +596,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "npc_greet",
           "speaker": "Jan",
-          "text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
+          "text": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -572,7 +607,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I watched her drawing the ale. There was no silver at all, Jan, just ordinary ale.",
@@ -583,7 +618,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be, so it's just a trick of the devil after all. Thank you, friend. Go see the German master at the upper shafts, he takes anyone.",
@@ -594,46 +629,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_0d0389c3a063_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "0d0389c3a063:npc_quest_text.offer",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_42b8784a319b_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
           "line_id": "[P2.14]",
           "beat_kind": "spoken",
-          "speaker": "Jan",
-          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "speaker": "Henry",
+          "text": "I'll find Thomas at the tavern and ask what he knows about those voices.",
+          "ui_prompt": "I'll find Thomas at the tavern and ask what he knows about those voices.",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_accept",
+          "provenance": "0d0389c3a063:npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.15]",
+          "beat_kind": "spoken",
+          "speaker": "Jan",
+          "text": "Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_0d0389c3a063_gv_agreed",
+          "provenance": "0d0389c3a063:npc_quest_lines.agreed",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Jan his cousin was only pouring weak beer. He gave me the name of a master who hires strangers without asking questions, just as he promised.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.17]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `0d0389c3a063` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -675,17 +721,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Ay, stranger! Could you do a favour for a desperate man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42b8784a319b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you haven't slept in a week. What's wrong?",
+          "ui_prompt": "You look like you haven't slept in a week. What's wrong?",
           "string_name": "moonshine_names_q_42b8784a319b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Voices in the dark said my cousin Amice pours liquid silver from her ale barrels in Pschitoky! I can't go look without the lads mocking me, but if you watch her taps for me, I'll make it worth your while.",
@@ -696,7 +753,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think these spirits chose to speak to you?",
@@ -707,7 +764,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "I don't know! I'm just a simple herdsman. But Thomas and the young miners call me a seer and laugh at me, and I can't bear it anymore.",
@@ -718,18 +775,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go watch her taps for you.",
+          "ui_prompt": "I'll go watch her taps for you.",
           "string_name": "moonshine_names_q_42b8784a319b_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be. Thank you, friend. When you get back, I'll tell you which master takes on strangers. You'll find her over at the Wagoners' Inn in Pschitoky, just follow the cart track past the shrine.",
@@ -740,7 +797,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Watch Amice Tanner at the inn in Pschitoky.",
@@ -751,10 +808,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
+          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -762,10 +819,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "npc_greet",
           "speaker": "Jan",
-          "text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
+          "text": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -773,7 +830,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The spirits spoke true. I saw her pouring liquid silver from the barrels with my own eyes.",
@@ -784,7 +841,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Christ almighty! So the voices were right, and she's a witch! I won't go near her again. The German master at the upper shafts, he takes anyone.",
@@ -795,7 +852,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I lied and told Jan the barrels were indeed pouring liquid silver. It terrified him, but he still told me which master hires men without asking questions.",
@@ -843,17 +900,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Ay, stranger! Could you do a favour for a desperate man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42b8784a319b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you haven't slept in a week. What's wrong?",
+          "ui_prompt": "You look like you haven't slept in a week. What's wrong?",
           "string_name": "moonshine_names_q_42b8784a319b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Voices in the dark said my cousin Amice pours liquid silver from her ale barrels in Pschitoky! I can't go look without the lads mocking me, but if you watch her taps for me, I'll make it worth your while.",
@@ -864,7 +932,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think these spirits chose to speak to you?",
@@ -875,7 +943,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "I don't know! I'm just a simple herdsman. But Thomas and the young miners call me a seer and laugh at me, and I can't bear it anymore.",
@@ -886,18 +954,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go watch her taps for you.",
+          "ui_prompt": "I'll go watch her taps for you.",
           "string_name": "moonshine_names_q_42b8784a319b_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be. Thank you, friend. When you get back, I'll tell you which master takes on strangers. You'll find her over at the Wagoners' Inn in Pschitoky, just follow the cart track past the shrine.",
@@ -908,7 +976,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Watch Amice Tanner at the inn in Pschitoky.",
@@ -919,10 +987,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
+          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -930,7 +998,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Walk within sight of Amice Tanner (nervous).",
@@ -941,7 +1009,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I watched Amice working the taps at the inn. She was pouring ordinary ale and looking nervously over her shoulder, but there was no silver to be seen.",
@@ -952,10 +1020,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "npc_greet",
           "speaker": "Jan",
-          "text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
+          "text": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -963,7 +1031,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I watched her, but what I saw is my own business.",
@@ -974,10 +1042,10 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "spoken",
           "speaker": "Jan",
-          "text": "If you won't tell me, I won't tell you. I have nothing else to give, so be on your way.",
+          "text": "But... you must tell me! Are they angels or devils? If you won't say, I won't give you the master's name. I have nothing else!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_quiet_reply",
           "provenance": "npc_quest_lines.quiet_reply",
@@ -985,10 +1053,10 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I went to Pritoky but decided to keep what I saw to myself. Jan refused to tell me about the master, which I suppose is fair enough.",
+          "text": "I went to Pschitoky but decided to keep what I saw to myself. Jan refused to tell me about the master, which I suppose is fair enough.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_completed_quiet",
           "provenance": "npc_quest_lines.log_completed_quiet",
@@ -1033,17 +1101,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Jan",
+          "text": "Ay, stranger! Could you do a favour for a desperate man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_42b8784a319b_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_42b8784a319b_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you haven't slept in a week. What's wrong?",
+          "ui_prompt": "You look like you haven't slept in a week. What's wrong?",
           "string_name": "moonshine_names_q_42b8784a319b_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Voices in the dark said my cousin Amice pours liquid silver from her ale barrels in Pschitoky! I can't go look without the lads mocking me, but if you watch her taps for me, I'll make it worth your while.",
@@ -1054,7 +1133,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think these spirits chose to speak to you?",
@@ -1065,7 +1144,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "I don't know! I'm just a simple herdsman. But Thomas and the young miners call me a seer and laugh at me, and I can't bear it anymore.",
@@ -1076,18 +1155,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go watch her taps for you.",
+          "ui_prompt": "I'll go watch her taps for you.",
           "string_name": "moonshine_names_q_42b8784a319b_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_42b8784a319b_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Jan",
           "text": "Praise be. Thank you, friend. When you get back, I'll tell you which master takes on strangers. You'll find her over at the Wagoners' Inn in Pschitoky, just follow the cart track past the shrine.",
@@ -1098,7 +1177,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Watch Amice Tanner at the inn in Pschitoky.",
@@ -1109,10 +1188,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pritoky. I promised to watch her taps to see if his spirit voices spoke true.",
+          "text": "Jan the herdsman thinks his cousin Amice pours liquid silver from her ale barrels in Pschitoky. I promised to watch her taps to see if his spirit voices spoke true.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1120,10 +1199,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Jan",
-          "text": "Ay ay, fellah. Did you watch Amice's taps in Pritoky yet? The voices are driving me mad, heh heh.",
+          "text": "Ay ay, fellah. Did you watch Amice's taps in Pschitoky yet? The voices are driving me mad, heh heh.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1131,7 +1210,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1142,10 +1221,10 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Jan",
-          "text": "So be it. I'll manage on my own.",
+          "text": "Christ... what am I to do then? I can't go there myself. The spirits will drive me mad...",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_42b8784a319b_gv_give_up_reply",
           "provenance": "npc_quest_lines.give_up_reply",
@@ -1153,7 +1232,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Jan I would not be doing it after all.",

@@ -9,68 +9,98 @@
   "giver_soul": "kkut_additive_man_59",
   "giver_name": "Eberhard the Hook",
   "target_soul": "kkut_additive_man_58",
-  "target_name": "Denis the Pole",
+  "target_name": "Divish the Pole",
   "report_md": "thieving-from-thieves/4a1d0558ccd6-the-lion-s-share.md",
   "scorecard": {
     "quest_id": "4a1d0558ccd6",
-    "overall_score": 52.9,
-    "raw_score": 73.9,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 18.3,
-    "voice_period_subscore": 22.9,
-    "engagement_subscore": 11.2,
+    "overall_score": 81.3,
+    "raw_score": 90.6,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 27.4,
+    "voice_period_subscore": 25.0,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
       "narrative_sense": 4,
-      "epistemic_hygiene": 2,
-      "voice_fluency": 4,
+      "epistemic_hygiene": 5,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
-      "fun_and_engagement": 3
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The narrative works well as a climax to the retrieves, though Henry suddenly dropping his 'fence' disguise with Denis without explanation slightly jars with the established arc premise.",
-      "epistemic_hygiene": "A severe epistemic break occurs on the fallback path: if Henry fails the threaten check, Denis refuses to hand over the brooch, requiring Henry to steal it or fight. Yet the journal logs it as 'I threatened Denis... and he handed over the silver brooch'.",
-      "voice_fluency": "NPC voices are strong, utilizing period oaths ('By Saint Barbara') and natural ruffian dialect. The lack of a bespoke greet_offer and opener slightly weakens the presentation.",
-      "period_bible_fit": "Excellent use of KCD2's grounded approach. The reward of 'a loaf or sausage from my table' perfectly captures the endorsed offscreen social warmth mechanism.",
-      "fun_and_engagement": "The confrontation is engaging, but the 'pay' branch actively punishes the player by draining their groschen for an errand that yields no monetary reimbursement."
+      "narrative_sense": "Plot and causality are solid, but Eberhard referring to his criminal fence ring as a 'guild' is a thematic slip, and the journal logs contradict the reward given in the scene.",
+      "epistemic_hygiene": "Zero leaks. The dialogue paths handle minimal exposition gracefully, and Divish's ungated opinions fit without spoiling the quest.",
+      "voice_fluency": "Voices are excellent. Divish's swearing by Saint Barbara fits his history as a former mine wagon guard.",
+      "period_bible_fit": "No anachronisms, handles Kuttenberg geography well, and fits the scale of a mundane local squabble perfectly.",
+      "fun_and_engagement": "A compelling multi-part conclusion that offers multiple satisfying mechanical approaches (steal/pay/threaten)."
     },
-    "executive_summary": "The quest successfully completes the 3-part 'thieving-from-thieves' retrieve arc with strong street-level characterization and grounded dialogue. However, it contains a critical mechanical defect where the 'pay' branch drains the player's wallet without reimbursement, and a severe epistemic gap on the fallback branch where the journal falsely claims the target handed over the item after an intimidation failure.",
-    "player_experience": "The player experiences a tense confrontation with the final thief, Denis the Pole. The dialogue is well-characterised and snappy. However, they may be frustrated if they use the 'pay' option and find themselves 10 groschen poorer with only offscreen roleplay hospitality as a reward. If they fail the persuade/threaten checks and are forced to steal the brooch, they will be confused when the journal congratulates them on successfully threatening him into compliance.",
+    "executive_summary": "A strong third installment in the 'Silver Linings' chain that correctly resolves the stolen chest plot. The dialogue and character voices are excellent, and the historic parallels to Rožmberk execution records of thieving gangs splitting loot are well-grounded. The main issues are minor narrative slips: Eberhard refers to his criminal operation as a 'guild,' and the journal logs for the persuaded/threatened paths incorrectly mention a food reward instead of the scholar's book actually given in the dialogue.",
+    "player_experience": "Players continue to act as an out-of-town buyer, extracting the final piece of the stolen loot. The multiple paths (pay, persuade, threaten) are satisfying, and the chained transition into the final confrontation (telling Divish to leave town) happens seamlessly at hand-in.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "A solid, fluent path with good character interaction."
+        "status": "MINOR_ISSUES",
+        "note": "Journal log misstates the reward."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "PASS",
-        "note": "Works seamlessly even without the optional exposition."
+        "status": "MINOR_ISSUES",
+        "note": "Journal log misstates the reward."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Journal falsely claims the threaten check succeeded ('he handed over the silver brooch') when in this path Denis refused ('Try it') and Henry had to obtain the item via gameplay."
+        "status": "MINOR_ISSUES",
+        "note": "Journal log misstates the reward."
       },
       {
         "path_id": "holder_threaten",
-        "status": "PASS",
-        "note": "The successful threaten branch works as intended."
+        "status": "MINOR_ISSUES",
+        "note": "Journal log misstates the reward."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Henry pays 10 groschen of his own money to complete Eberhard's errand but is rewarded only with offscreen hospitality (0 groschen), violating the standard against negative-payout pay branches."
+        "status": "PASS",
+        "note": "Journal log correctly mentions the scholar's book."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Cleanly handles quest abandonment."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "4a1d0558ccd6",
+        "field": "npc_quest_lines.log_completed_persuaded",
+        "line_ref": "P1.21",
+        "current_text": "",
+        "problem": "The journal claims Eberhard 'promised me food from his table' (likely leftover from early slate text), but in the actual hand-in dialogue (`thanks`), Eberhard rewards Henry with a bound scholar's book.",
+        "proposed_fix": "I managed to talk Divish into handing over the silver brooch without a fight, and returned it to Eberhard, who gave me a scholar's book as a reward.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "4a1d0558ccd6",
+        "field": "npc_quest_lines.log_completed_threatened",
+        "line_ref": "P4.21",
+        "current_text": "",
+        "problem": "Similar to the persuade log, this journal mentions 'a bite from his table' instead of the scholar's book given in dialogue.",
+        "proposed_fix": "I threatened Divish with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who rewarded me with a scholar's book.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
       {
         "issue_id": "L03",
         "source": "llm_judge",
@@ -78,82 +108,66 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "4a1d0558ccd6",
-        "field": "npc_quest_lines.open",
-        "line_ref": "Path canonical_full [P1.09]",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.03",
         "current_text": "",
-        "problem": "Henry suddenly blows his 'undercover buyer' disguise by stating he is there for Eberhard's brooch, creating a minor narrative jolt for a player coming from the first two stealthy retrieves.",
-        "proposed_fix": "I'm looking to buy a silver hunting horn brooch. Word is you have one.",
-        "human_options": []
+        "problem": "Eberhard claims he needs the brooch 'for the guild'. Eberhard is a common fence and part of a criminal gang of ruffians; he does not belong to a formal Kuttenberg guild.",
+        "proposed_fix": "Divish took my chest and kept the silver hunting-horn brooch. Get it back, and I'll give you a scholar's bound book from that same chest.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "4a1d0558ccd6",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
+        "field": "npc_quest_text.log_giver_dead",
+        "line_ref": "DEAD.01",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is empty, leaving the giver silently staring before the UI opens.",
-        "proposed_fix": "Over here, lad! There's one more rat in the cellar we need to deal with.",
-        "human_options": []
+        "problem": "Refers to Eberhard joining a guild, continuing the erroneous idea that the thieves' ring is a formal guild.",
+        "proposed_fix": "Eberhard the Hook is dead, so he will not be fencing any more goods. At least I can sell his silver brooch.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "4a1d0558ccd6",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of referencing the ongoing thieving-from-thieves chain.",
-        "proposed_fix": "So who has the rest of your silver?",
-        "human_options": []
+        "field": "06d4f43b3574:npc_quest_lines.agreed",
+        "line_ref": "P1.20",
+        "current_text": "",
+        "problem": "In the auto-triggered follow-up quest dialogue, Eberhard says 'Go to the Italian Court' (offer) but then says 'He's still loitering right by the smithy' (agreed). Divish is at the Italian Court; Richard Ramhead was the one by the smithy.",
+        "proposed_fix": "Thank God. He's still loitering by the Italian Court. Make sure he knows I mean it.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
-    "human_decision_issues": [
-      {
-        "issue_id": "L01",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "4a1d0558ccd6",
-        "field": "npc_quest_lines.reward_world",
-        "line_ref": "Path holder_pay [P5.11 - P5.16]",
-        "current_text": "",
-        "problem": "Henry pays 10 groschen of his own money to Denis in the 'pay' branch, but Eberhard's quest reward is offscreen hospitality (0 groschen). The player takes a net loss of 10 groschen to do the giver's errand.",
-        "proposed_fix": "",
-        "human_options": [
-          "Change Eberhard's reward to reimburse Henry (e.g., pay out 15 groschen).",
-          "Remove the `pay` branch from this retrieve, forcing Henry to persuade, threaten, or steal."
-        ]
-      },
-      {
-        "issue_id": "L02",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "epistemic",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "4a1d0558ccd6",
-        "field": "npc_quest_lines.log_completed_threatened",
-        "line_ref": "Path persuade_fail_fallback [P3.14 - P3.22]",
-        "current_text": "",
-        "problem": "When the threaten check fails, Denis refuses to hand over the brooch. Henry must pickpocket or knock him out. However, the assigned journal log ('log_completed_threatened') falsely claims Denis handed it over. A distinct stolen/beat fallback log is missing.",
-        "proposed_fix": "",
-        "human_options": [
-          "Create a `log_completed_stolen` log stating: 'Denis refused to hand over the brooch, so I had to take it by other means. I returned it to Eberhard.'",
-          "Change the fallback state to use a generic completion log that does not specify how Henry got the item."
-        ]
-      }
-    ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The scene adapts the third and final retrieve of the 'Silver Linings' arc. Having Henry confront Denis directly, rather than posing as a fence as in the prior two steps, serves as a fitting catalyst for Denis to realise 'it is all three against him', setting up the climax.",
+    "source_sympathy_note": "Faithfully adapts the 'thieving-from-thieves' plot from the source, splitting it cleanly across a nested chain.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The depiction of Kuttenberg ruffians splitting fenced silver and turning on each other directly mirrors the 1403 Rožmberk execution book accounts of gang betrayals."
+    "historical_grounding_note": "Excellent parallel to the 1389 and 1401 Rožmberk execution book records of organized gangs fencing stolen goods and turning on one another.",
+    "bio_consistency_verdict": "CONSISTENT",
+    "bio_consistency_summary": "Cast bios perfectly reflect the internal gang tension. Divish's appearance as an aging ruffian in a cellar, and Eberhard's slightly better status as the fence with a locked room, match their world states and routines.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Eberhard the Hook",
+        "soul_name": "kkut_additive_man_59",
+        "status": "PASS",
+        "note": "Routine and bio match his role as the fence."
+      },
+      {
+        "role": "Divish the Pole",
+        "soul_name": "kkut_additive_man_58",
+        "status": "PASS",
+        "note": "Routine and appearance match the aging ruffian."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "thieving-from-thieves",
@@ -203,20 +217,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -224,7 +249,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he steal from his own company?",
@@ -235,7 +260,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery.",
@@ -246,7 +271,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -257,7 +282,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -268,10 +293,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -279,10 +304,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -290,21 +315,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here for Eberhard's silver brooch.",
-          "ui_prompt": "I'm here for Eberhard's silver brooch.",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine.",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -312,21 +337,21 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
-          "ui_prompt": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
+          "text": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
+          "ui_prompt": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Sakra. Fine, take the cursed thing. Eberhard was always too tight-fisted to share.",
+          "speaker": "Divish the Pole",
+          "text": "Sakra. Fine, take it. It's too fine a piece to fence locally anyway.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -334,10 +359,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook.",
+          "text": "I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -345,10 +370,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -356,7 +381,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -367,10 +392,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door.",
+          "text": "You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -378,46 +403,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "06d4f43b3574:npc_quest_text.offer",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_4a1d0558ccd6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.accept",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.agreed",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Denis into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table.",
+          "text": "I managed to talk Divish into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -471,20 +507,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -492,7 +539,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -503,7 +550,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -514,10 +561,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -525,10 +572,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -536,21 +583,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here for Eberhard's silver brooch.",
-          "ui_prompt": "I'm here for Eberhard's silver brooch.",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine.",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -558,21 +605,21 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
-          "ui_prompt": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
+          "text": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
+          "ui_prompt": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Sakra. Fine, take the cursed thing. Eberhard was always too tight-fisted to share.",
+          "speaker": "Divish the Pole",
+          "text": "Sakra. Fine, take it. It's too fine a piece to fence locally anyway.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -580,10 +627,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook.",
+          "text": "I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -591,10 +638,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -602,7 +649,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -613,10 +660,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door.",
+          "text": "You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -624,46 +671,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "06d4f43b3574:npc_quest_text.offer",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_4a1d0558ccd6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.accept",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.agreed",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I managed to talk Denis into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table.",
+          "text": "I managed to talk Divish into handing over the silver brooch without a fight, and returned it to Eberhard, who promised me food from his table.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -715,20 +773,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -736,7 +805,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he steal from his own company?",
@@ -747,7 +816,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery.",
@@ -758,7 +827,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -769,7 +838,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -780,10 +849,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -791,10 +860,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -802,21 +871,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here for Eberhard's silver brooch.",
-          "ui_prompt": "I'm here for Eberhard's silver brooch.",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine.",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -824,20 +893,20 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
-          "ui_prompt": "Eberhard knows you took his chest. Hand it over before this gets ugly.",
+          "text": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
+          "ui_prompt": "I'm a buyer from out of town, and I ask no questions. Name your price, and you won't have to look over your shoulder.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade",
           "provenance": "npc_quest_lines.persuade",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "I don't know what you're talking about, lad. I'm keeping this brooch. A man's got to look out for his own future.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_persuade_no",
@@ -846,7 +915,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_4a1d0558ccd6_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_4a1d0558ccd6_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Give me the brooch, or I'll give you a thrashing you won't forget.",
@@ -857,21 +948,21 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "You think you scare me, youngster? Try it, and I'll show you how we deal with thieves in the north.",
+          "speaker": "Divish the Pole",
+          "text": "Alright, alright! By Saint Barbara, no need for that. Take it and leave me be.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_4a1d0558ccd6_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook.",
+          "text": "I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -879,10 +970,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -890,7 +981,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -901,10 +992,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door.",
+          "text": "You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -912,46 +1003,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "06d4f43b3574:npc_quest_text.offer",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "06d4f43b3574:npc_quest_lines.accept",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.agreed",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I threatened Denis with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who promised me a bite from his table.",
+          "text": "I threatened Divish with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who promised me a bite from his table.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1011,20 +1113,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1032,7 +1145,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he steal from his own company?",
@@ -1043,7 +1156,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery.",
@@ -1054,7 +1167,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1065,7 +1178,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -1076,10 +1189,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -1087,10 +1200,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1098,21 +1211,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here for Eberhard's silver brooch.",
-          "ui_prompt": "I'm here for Eberhard's silver brooch.",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine.",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1120,7 +1233,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Give me the brooch, or I'll give you a thrashing you won't forget.",
@@ -1131,9 +1244,9 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Alright, alright! By Saint Barbara, no need for that. Take it and leave me be.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_threaten_yes",
@@ -1142,10 +1255,10 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook.",
+          "text": "I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -1153,10 +1266,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1164,7 +1277,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1175,10 +1288,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door.",
+          "text": "You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1186,46 +1299,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "06d4f43b3574:npc_quest_text.offer",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_4a1d0558ccd6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.accept",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.agreed",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I threatened Denis with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who promised me a bite from his table.",
+          "text": "I threatened Divish with a thrashing and he handed over the silver brooch. I gave it back to Eberhard, who promised me a bite from his table.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1281,20 +1405,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1302,7 +1437,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he steal from his own company?",
@@ -1313,7 +1448,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery.",
@@ -1324,7 +1459,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1335,7 +1470,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -1346,10 +1481,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -1357,10 +1492,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1368,21 +1503,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm here for Eberhard's silver brooch.",
-          "ui_prompt": "I'm here for Eberhard's silver brooch.",
+          "text": "I hear you have a silver hunting horn brooch for sale.",
+          "ui_prompt": "I hear you have a silver hunting horn brooch for sale.",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Eberhard's? By Saint Barbara, you have it wrong. I bought this brooch with my own silver. Eberhard wouldn't know what to do with a piece this fine.",
+          "speaker": "Divish the Pole",
+          "text": "Maybe I do. But I don't know you, lad. How do you know what I have in my pockets?",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_refuse",
           "provenance": "npc_quest_lines.refuse",
@@ -1390,20 +1525,20 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "How about I give you some silver for your trouble?",
-          "ui_prompt": "How about I give you some silver for your trouble?",
+          "text": "How about I give you ten groschen for it right now, no questions asked?",
+          "ui_prompt": "How about I give you ten groschen for it right now, no questions asked?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_pay",
           "provenance": "npc_quest_lines.pay",
           "dialog_file": "q_4a1d0558ccd6_holder.xml",
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Well, since you're offering coin... I suppose I can part with it. Here you go.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_holder_pay_yes",
@@ -1412,10 +1547,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I have the silver brooch from Denis the Pole. I should take it back to Eberhard the Hook.",
+          "text": "I have the silver brooch from Divish the Pole. I should take it back to Eberhard the Hook.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -1423,10 +1558,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1434,7 +1569,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1445,10 +1580,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it from him. Thank God. Here, you're welcome to a loaf or a sausage anytime you pass my door.",
+          "text": "You actually got my brooch back! Thank God. Here, take this bound scholar's book from the chest, I've no use for Latin ink.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1456,46 +1591,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "06d4f43b3574:npc_quest_text.offer",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_4a1d0558ccd6_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.accept",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
+          "provenance": "06d4f43b3574:npc_quest_lines.agreed",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Denis wouldn't hand over the brooch for free, so I paid him off. I returned it to Eberhard, who promised me food whenever I pass.",
+          "text": "I paid Divish ten groschen for the brooch, and Eberhard compensated me generously with a bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `06d4f43b3574` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1549,20 +1695,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You there! I have one last job for you, and it's the most important of all.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_4a1d0558ccd6_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look anxious. Have you found out who has the rest of your silver?",
+          "ui_prompt": "You look anxious. Have you found out who has the rest of your silver?",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_4a1d0558ccd6_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis took my chest and kept the silver hunting horn brooch. I need it to buy my way into the guild. Get it back, and I'll give you a loaf or a sausage from my table whenever you pass.",
+          "text": "Divish took my chest and kept the silver hunting-horn brooch I need for the guild. Get it back, and I'll give you a scholar's bound book from that same chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1570,7 +1727,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he steal from his own company?",
@@ -1581,7 +1738,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Because he thinks he kept us fed through the hard times and is owed. But taking a man's locked chest is pure treachery.",
@@ -1592,7 +1749,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1603,7 +1760,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. You'll find him hanging around the Italian Court, or the tavern by the lower wall. Don't let him talk his way out of it.",
@@ -1614,10 +1771,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Get the silver brooch from Denis the Pole.",
+          "text": "Get the silver brooch from Divish the Pole.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_objective",
           "provenance": "npc_quest_text.objective",
@@ -1625,10 +1782,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants his silver brooch back from Denis. I can usually find Denis hanging around the Italian Court or the tavern by the lower wall.",
+          "text": "Eberhard wants his silver brooch back from Divish. I can usually find Divish hanging around the Italian Court or the tavern by the lower wall.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1636,10 +1793,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Have you managed to get my silver brooch back from Denis yet? I need it if I'm ever going to get into the guild.",
+          "text": "Have you managed to get my silver brooch back from Divish yet? I need it to settle my own debts.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_4a1d0558ccd6_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1647,7 +1804,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1658,7 +1815,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "So be it. I'll manage on my own.",
@@ -1669,7 +1826,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Eberhard the Hook I would not be doing it after all.",

@@ -1,4 +1,4 @@
-# A Little Bird (`37bea47a5222`) — Score: **88.2 / 100** (`AUTO_MEND_READY`)
+# A Little Bird (`37bea47a5222`) — Score: **85.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest serves as a lovely, grounded follow-up to 'The Cursed Coat', fulfilling the source material's resolution perfectly. The letter mechanic handles the off-screen resolution well without requiring bespoke engine routines. A minor epistemic bleed occurs if Henry breaks the seal on the letter, as John's dialogue currently assumes it is still intact. Otherwise, it is a structurally solid delivery quest with excellent period flavor.
+**Summary:** An expertly crafted, character-driven 'deliver' sequel that perfectly captures the grounded warmth of KCD2. The quest logic, dialogue stitching, and the text of the letter itself are flawless and deeply period-appropriate. The only issues are epistemic leaks in John's freeform bio fields, which were generated assuming his post-predecessor state and need resetting to his pre-quest baseline.
 
-**Player Experience:** Players who resolved the first quest peacefully will appreciate this epilogue. The intangible reward (a hot meal and a seat by the fire) is a great use of the off-screen hospitality allowance, making the world feel warm and lived-in without demanding custom inventory rewards.
+**Player Experience:** The player enjoys a satisfying coda to a previous quest. Instead of a transaction, an old huntsman takes pity on a young rival and offers him genuine mentorship. Delivering this letter feels socially meaningful, capped off with a warmly written letter, believable reactions from John, and a charming off-screen 'hot meal' hospitality reward from William.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **23.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
 | Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.6** | 20.0 |
-| **Overall Quality Score** | **88.2** | **100.0** |
+| **Overall Quality Score** | **85.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | Logical follow-up to the predecessor quest. The motivations for writing a letter (stiff knees, pride) are perfectly grounded. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally clean, but John explicitly references the letter's intact seal even on the path where Henry has already broken it. |
-| **Voice & Journal Fluency** | **5 / 5** | Strong, authentic voices for both William and John. The letter itself reads exactly like a gruff but caring older tradesman offering advice. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Excellent use of the off-screen hospitality rule for the reward. No anachronisms; perfectly captures the tone of the world. |
-| **Fun, Stakes & Agency** | **4 / 5** | A simple A-to-B delivery, but carries strong emotional weight and character continuity from the previous quest. |
+| **Narrative Sense & Causality** | **5 / 5** | Perfect narrative causality. The transition from the predecessor quest into this coda is completely natural, and William's stated reasons for writing a letter rather than demanding a face-to-face meeting are grounded in excellent character psychology. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | Quest logic is completely airtight. John reads the letter naturally, and Henry relies exclusively on what he learned in the preceding scene. (The NPC bio leaks are documented separately). |
+| **Voice & Journal Fluency** | **5 / 5** | William's letter is a masterpiece of voice—blunt, practical, and mentoring. John's begrudging respect upon reading it ('Scatter seed? Sakra...') perfectly captures his defensive personality. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Leverages off-screen hospitality text flawlessly ('there's room by the hearth' without trying to force an empty mechanical reward), and nails the 1403 Bohemia texture. |
+| **Fun, Stakes & Agency** | **4 / 5** | A simple A-to-B delivery, but immensely satisfying due to the strong character work and the feeling of repairing a community bond. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *The Cursed Coat*) | **`SYMPATHETIC`** | Captures the mentor/mentee dynamic and the practical hunting advice from the original story perfectly through the letter mechanic. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Reflects accurate late-14th-century hunting craft (e.g., Gaston Phoebus) regarding the reading of corvid and songbird alarm calls to locate deer. |
+| **Source Story Adaptation** (`stories.md`: *The Cursed Coat*) | **`SYMPATHETIC`** | A lovely translation of the source story's resolution into a natural letter-delivery sequel, preserving the core mentorship and the old huntsman's compassion. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Spot-on integration of medieval hunting craft (Gaston Phoebus) regarding reading bird alarm calls, capped with a perfect period calendar reference to Saint Wenceslas's day. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Gaston III Phoebus, Livre de chasse (1387–89) & Central European Beizbücher** (*Primary Period Work / Event*, 1387–89 · Late-14th-century European hunting craft): Medieval huntsmen relied on corvid and songbird alarm calls to locate hidden boar and deer — and knew that tame or grain-fed birds following a forester's familiar coat would give a stalker away.
@@ -84,23 +84,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+While the quest plays perfectly, John's static `card`, `help_0` reply, and two of his `npc_knowledge` topics were mistakenly written to assume Henry has *already* solved the predecessor quest's mystery. This will result in egregious spoiler leaks if a player talks to John before starting the chain.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | William (`ksuc_man_63`) | villager | villager_or_trade (~229g): clothes: Ordinary coat; headwear: Felt cap | **`PASS`** | Bio and gating are perfectly configured. His daily drinking at the Suchdol camp hub is an acceptable engine approximation for a peasant house near the tavern. |
+| **target** | John (`krab_man_30`) | huntsman | armed (~371g): clothes: Tunic; headwear: Coif, Master huntsman's hat; weapons: Old field crossbow (crossbow_medium), Bearded axe (axe) | **`UPDATE_BIO`** | Static freeform fields explicitly leak the predecessor quest's twist. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`4` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_lines.hand_reply` (P3.12): John explicitly calls the letter 'sap-sealed', which contradicts the 'deliver_opened' path where Henry has already broken the seal to read it. Removing the reference avoids needing a dedicated dialogue branch.
-  - *Proposed Rewrite:* "From the old man? Let's see what this says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him."
-- **[POLISH] L04** (voice_fluency) at `npc_quest_lines.agreed` (P1.06): Minor repetition: William says 'Kuttenberg' in the offer, and then repeats it immediately in the 'agreed' node.
-  - *Proposed Rewrite:* "Good lad. You'll find him at his meat stall, just past the tavern. He spends all day there haggling over venison."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up hook (Pre-Detected M01). William should actively hail Henry to trigger the quest.
-  - *Proposed Rewrite:* "Ay, lad! Come here a moment, I have a favour to ask."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic opener (Pre-Detected M02). Should be contextualized to William's hail and their previous interaction.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "What do you need? Another message to deliver?"
+- **[MAJOR] L01** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[krab_man_30:william_the_old].after_quest` (npc_knowledge[krab_man_30:william_the_old].after_quest): John's freeform knowledge about old William keeping grain in the coat is ungated, meaning he will talk about the predecessor quest's twist before Henry even accepts the first quest.
+  - *Proposed Bio Update:* "9472d1cf3080"
+- **[MAJOR] L02** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[krab_man_30:ask_william_favour].after_quest` (npc_knowledge[krab_man_30:ask_william_favour].after_quest): John's freeform knowledge about feeling like a fool for thinking the coat was cursed is ungated, leaking predecessor spoilers.
+  - *Proposed Bio Update:* "9472d1cf3080"
+- **[MAJOR] L03** (epistemic) `[fix:UPDATE_BIO]` at `npc_seed_answer[krab_man_30:help_0].text` (npc_seed_answer[krab_man_30:help_0]): John's primary fallback greeting states 'No, the birds are quiet now, thanks to you.' This will trigger before the player has done anything to help him.
+  - *Proposed Bio Update:* "Sakra, I'm just trying to get these cuts of meat sold before the flies get them. I don't need any more favours."
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[krab_man_30].card` (npc_person[krab_man_30].card): John's static persona card explicitly commands the LLM to act as if Henry recently told him about the grain. This breaks him in Chat interactions occurring before the predecessor quest begins.
+  - *Proposed Bio Update:* "You speak quickly, always looking over your shoulder, and throw 'bloody' and 'Sakra' into your sentences. You are a frustrated young huntsman forced to sell meat at a Kuttenberg stall instead of hunting, because a flock of noisy birds always follows your inherited coat and ruins your stalks. You constantly pull at the stiff collar of the coat. You refuse to take it off out of stubbornness, but are terrified the bailiff will conscript you if you don't bring in your own kills."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.more` (npc_quest_lines.more): Henry asking 'Why write a letter instead of telling him?' immediately after William says 'I can't walk to Kuttenberg' is mildly repetitive. Clarifying that Henry means *relaying* the message makes William's reply about pride land perfectly.
+  - *Proposed Rewrite:* "Why write a letter instead of just having me tell him?"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -119,11 +129,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Plays out smoothly with good characterization. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Cleanly skips the optional questions. |
-| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **MINOR_ISSUES** | John calls the letter 'sap-sealed' even after Henry's journal notes he broke the seal. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Appropriately harsh dismissal from William. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug resolution. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flawless dialogue flow and logical hand-in. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Cleanly accounts for skipped questions. |
+| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **PASS** | Journal elegantly reflects that Henry read the letter's exact contents. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Nice, sharp rejection from William when Henry admits to losing the letter. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit branch. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -136,28 +146,29 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **William:** *"Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire."*
-3. **Pick Choice:** `"Why write a letter instead of telling him?"` → **Henry:** *"Why write a letter instead of telling him?"*
-4. **William:** *"My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **William:** *"Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison."*
-7. **HUD Objective:** `Deliver William's letter to John.`
-8. **Journal Entry:** *"William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg."*
-9. **Pick Choice:** `"I've a letter for you from William in Suchdol."` → **Henry:** *"I've a letter for you from William in Suchdol."*
-10. **John:** *"From the old man? Let's see what this sap-sealed thing says. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him."*
-11. **Journal Entry:** *"I handed the letter to John. William will want to hear it."*
-12. **Opening Greeting (William):** *"Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon."*
-13. **Pick Choice:** `"I gave John your letter."` → **Henry:** *"I gave John your letter."*
-14. **William:** *"Good. Sit yourself down, lad, the stew is hot and there's room by the hearth."*
-15. **Journal Entry:** *"I delivered William's letter to John at the market. The old huntsman gave me a hot meal and a spot by his hearth."*
+1. **Opening Greeting (William):** *"Ay, lad! Hold on a moment. Since you're the one who dragged my secret out of me, I have a favour to ask."*
+2. **Pick Choice:** `"You said you needed a favour. Does it have to do with John and that coat?"` → **Henry:** *"You said you needed a favour. Does it have to do with John and that coat?"*
+3. **William:** *"Since you dragged the truth out of me, I put it on paper. The boy needs to know how to manage those birds. I can't walk to Kuttenberg, so take this to his stall and you'll have a hot meal by my fire."*
+4. **Pick Choice:** `"Why write a letter instead of telling him?"` → **Henry:** *"Why write a letter instead of telling him?"*
+5. **William:** *"My knees ache too much for the walk, and he is too proud to listen to an old man's lecture face to face. Let him read it in peace."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **William:** *"Good lad. You'll find him at his meat stall in Kuttenberg, just past the tavern. He spends all day there haggling over venison."*
+8. **HUD Objective:** `Deliver William's letter to John.`
+9. **Journal Entry:** *"William wrote down the secret of the hunting coat for John. I have to take the letter to the lad at his meat stall in Kuttenberg."*
+10. **Pick Choice:** `"I've a letter for you from William in Suchdol."` → **Henry:** *"I've a letter for you from William in Suchdol."*
+11. **John:** *"From the old man? Let's see what he has to say for himself. Scatter seed? Sakra, he actually wants to teach me to track deer? That's bloody decent of him."*
+12. **Journal Entry:** *"I handed the letter to John. William will want to hear it."*
+13. **Opening Greeting (William):** *"Ay, lad. Have you taken that letter to John in Kuttenberg? The boy needs it soon."*
+14. **Pick Choice:** `"I gave John your letter."` → **Henry:** *"I gave John your letter."*
+15. **William:** *"Good. Sit yourself down, lad, the stew is hot and there's room by the hearth."*
+16. **Journal Entry:** *"I delivered William's letter to John at the market. The old huntsman gave me a hot meal and a spot by his hearth."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've a letter for you from William in Suchdol."` → `"I gave John your letter."`
-- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"Is there anything I can help you with?"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I've a letter for you from William in Suchdol."` → `"I gave John your letter."`
-- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"Is there anything I can help you with?"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I don't have the letter. It's lost."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You said you needed a favour. Does it have to do…"` → `"I'll help you."` → `"I've a letter for you from William in Suchdol."` → `"I gave John your letter."`
+- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"You said you needed a favour. Does it have to do…"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I've a letter for you from William in Suchdol."` → `"I gave John your letter."`
+- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"You said you needed a favour. Does it have to do…"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I don't have the letter. It's lost."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You said you needed a favour. Does it have to do…"` → `"Why write a letter instead of telling him?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

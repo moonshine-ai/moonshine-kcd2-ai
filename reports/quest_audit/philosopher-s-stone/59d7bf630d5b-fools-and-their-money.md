@@ -1,40 +1,40 @@
-# Fools and their Money (`59d7bf630d5b`) — Score: **45.9 / 100** (`BLOCKED`)
+# Fools and their Money (`59d7bf630d5b`) — Score: **51.7 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Fools and their Money* (`philosopher-s-stone`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`15/25` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`14/25` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest features a strong, historically grounded premise involving alchemical fraud, but suffers from critical narrative and mechanical logic errors. The giver's offer contradicts the core conflict by claiming the nobleman already returned the device, turning the demand for payment into illogical extortion. Additionally, the `pay` branch creates an absurd economic exchange, and the `broker` branch has a glaring conversational loop.
+**Summary:** The quest effectively adapts the first half of the 'Fools and their Money' source story into a grounded, multi-branch retrieval errand. The alchemical fraud premise is historically authentic and the dialogue has strong class texture. However, the script completely forgets to execute the critical 'hand back the hoax device in words' mandate from the writer brief, which leaves the chained follow-up quest (where Henry trades the device) nonsensical. There is also an ungated NPC opinion that leaks the plot twist of the next quest, and an immersion-breaking hallucinated location name ('Tarmark').
 
-**Player Experience:** Players will enjoy the grounded conflict between a desperate, disgraced monk and an arrogant nobleman. However, they will be confused by the monk demanding payment for a returned item, baffled by the option to pay 25 groschen to receive a smaller purse in return, and jarred by the nobleman repeating his initial refusal verbatim when returning with the monk's confession.
+**Player Experience:** Players will enjoy dealing with an arrogant nobleman who demands a public humiliation before paying up. The options to persuade, threaten, or broker a confession provide solid agency. The 'monk duped by an alchemist' setup feels very much like a classic 1403 Bohemia street tale. A few missing lines at hand-in will confuse players who immediately start the chained quest, as they are never told they actually retrieved the wooden box alongside the purse.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **14.3** | 30.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
 | Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **45.9** | **100.0** |
+| **Overall Quality Score** | **51.7** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The core premise is broken in the offer: Basil claims Alan 'gave it straight back' but still demands the purse, which makes no sense. Furthermore, the `pay` branch has Henry paying 25 groschen to receive a smaller purse of groschen back, and Basil promises an altar mass despite being exiled. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | No unearned knowledge is assumed on minimal paths, but the `broker` branch suffers from severe conversational stitching issues, forcing Henry to repeat his initial `open` line and Alan to repeat his refusal verbatim before the confession can be delivered. |
-| **Voice & Journal Fluency** | **4 / 5** | Alan's haughty nobleman voice and Basil's desperate monk persona are well-written. However, the generic opener and missing greet_offer weaken the hook, and Basil's promise of an altar mass contradicts his exiled status. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | The alchemical fraud perfectly grounds the superstition in mundane reality. However, 'Tarmark' is a hallucinated location, and 'half an hour's walk' borders on anachronistic timekeeping. |
-| **Fun, Stakes & Agency** | **4 / 5** | The setup of a disgraced monk and an arrogant, skeptical nobleman provides a strong, grounded conflict. The multiple resolution paths (persuade, threaten, pay, broker) offer excellent player agency once the mechanical logic is fixed. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot causality stumbles at the finish line because Henry never retrieves the wooden box in dialogue, breaking the mandatory bridge into the follow-up quest where he must use the box as leverage. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Basil's freeform 'Tobias' opinion leaks the next quest's secret. Furthermore, the hand-in journals state Henry should take the purse back, omitting the box entirely. |
+| **Voice & Journal Fluency** | **4 / 5** | Alan's cold, drawling insults and Basil's desperate whisperings read very well. The transition from the 'thanks' node to the chained 'offer' is slightly abrupt and requires a smoother pivot. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | The social and ecclesiastical dynamics are excellent, but Basil directs Henry to 'the Tarmark', a hallucinated/non-canonical landmark name for the town square. |
+| **Fun, Stakes & Agency** | **4 / 5** | The 'broker' path, where Henry effectively acts as a messenger of humiliation, is a delightfully petty and very KCD resolution to a low-stakes dispute. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`SYMPATHETIC`** | The adaptation successfully compresses the source story's multi-stage alchemist hunt into a tight, character-driven confrontation between the monk and the nobleman, preserving the moral tension and the follow-up hook. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The use of a 'crude trick of gilded lead' perfectly aligns with the historical reality of 14th-century alchemical fraud cited in Pope John XXII's 1317 decretal and Chaucer's Canon's Yeoman's Tale. |
+| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`SYMPATHETIC`** | The quest accurately preserves the initial conflict of the original 'stories.md' arc. Relying on an engine 'purse' token and offloading the wooden hoax box to spoken dialogue (per the brief) is a smart, sympathetic way to bypass inventory bloat, provided the text actually mentions it. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The narrative perfectly aligns with the historical realities outlined in Pope John XXII's 1317 decretal 'Spondent quas non exhibent', authentically portraying the late-medieval plague of fake alchemical transmutations preying on clerics. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Pope John XXII, Extravagantes 'Spondent quas non exhibent' (1317) & Chaucer, The Canon's Yeoman's Tale (c. 1390s)** (*Primary Period Work / Event*, 1317 & c. 1390s · Papal canon law & Anglo-Bohemian court era): Both canon law and late-14th-century satire describe destitute alchemists staging rigged transmutation demonstrations with pre-hidden gold/silver to gull clerics into parting with church or personal silver.
@@ -83,33 +83,41 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The physical bodies and daily routines match the quest roles perfectly. However, Brother Basil has an ungated freeform opinion about the merchant Tobias that leaks the entire plot twist of the chained follow-up quest before it even begins.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Brother Basil (`ksed_man_2`) | monk | clergy (~315g): headwear: Cleric's hood | **`UPDATE_BIO`** | His ungated opinion about 'Tobias' reveals that Tobias bought the chalice from the apothecary, which he should not know yet (his next quest offer specifically asks Henry to find out if the apothecary still has it). |
+| **target** | Alan of Old Kutna (`kkut_extras_man_149`) | nobleman | noble (~793g): clothes: Fitted coat; headwear: Courtier's hat, Hemmed hood; weapons: Common longsword (longsword) | **`PASS`** | Noble attire and loitering routines around the Italian Court area fit his wealthy, bored persona seamlessly. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MAJOR] L05** (epistemic) at `npc_quest_lines.open` (P6.16): When returning to Alan with the monk's confession, Henry is forced to use the `open` line again, making Alan repeat his initial refusal verbatim before Henry can say the monk confessed.
-  - **Option 1:** Elevate the `brokered` prompt to the root of Alan's dialog graph once the confession is obtained, bypassing the `open` node.
-  - **Option 2:** Make the `open` line conditional, so if Henry has the confession, the text changes and skips Alan's default refusal.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`8` issues)
+### B. Auto-Fixable by Model Pass (`9` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_text.offer` (P1.02): Basil says Alan 'gave it straight back'. If Alan already returned the goods, Basil has no logical claim to payment, turning the quest into extortion and contradicting the source.
-  - *Proposed Rewrite:* "A nobleman, Alan of Old Kutna, took my alchemical device, called it a hoax, and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead."
-- **[BLOCKER] L02** (narrative_sense) at `npc_quest_text.thanks` (P1.16): Basil says he will say a mass 'tomorrow morning when I have the altar.' But he is disgraced, exiled, and explicitly forbidden from entering the monastery.
-  - *Proposed Rewrite:* "Oh, praise be! It's less than we agreed on, but better than nothing. I will pray for your dead tonight. The Lord still hears me out here in the cold."
-- **[MAJOR] L03** (narrative_sense) at `npc_quest_lines.pay` (P5.11): Henry pays Alan 25 groschen out of his pocket, but asks Alan to give him a smaller purse of groschen to take to the monk. This is economically absurd unless Henry is buying the fake device off Alan.
-  - *Proposed Rewrite:* "I'll buy that fake device off you right now for twenty-five groschen. Just give me a token purse I can take back to the monk to settle his pride."
-- **[MAJOR] L04** (narrative_sense) at `npc_quest_lines.pay_yes` (P5.12): Response needs to match the corrected `pay` line where Henry buys the device.
-  - *Proposed Rewrite:* "Ha! You want to buy a box of lead? You're as mad as he is. Very well, take the junk, and here's a few groschen to shut him up."
-- **[MINOR] L06** (bible_period) at `npc_quest_lines.agreed` (P1.06): 'Tarmark' is a hallucinated location name, and Kuttenberg has no such place.
-  - *Proposed Rewrite:* "Praise the Lord. You can find him in Kuttenberg, usually lingering by the town square. It's just a short walk past the church from here."
-- **[POLISH] L09** (narrative_sense) at `npc_quest_lines.log_completed_paid` (P5.20): Needs to match the rewritten `pay` economic logic where Henry buys the device.
-  - *Proposed Rewrite:* "I bought the fake device from Alan of Old Kutna with my own silver, just so he'd hand over a purse to satisfy the monk."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up `greet_offer` string. Basil will stand silently looking at Henry before the dialog menu appears.
-  - *Proposed Rewrite:* "Please, good Christian! Could you spare a moment for a ruined man?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of responding naturally to Basil's distress and cradled, ruined hand.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "What happened to your hand? And what are you doing out here?"
+- **[BLOCKER] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` (npc_quest_lines.persuade_yes): The writer brief mandates that the 'device itself is spoken of and handed back in words', which is structurally required for the chained quest. Alan never hands back the box in any of his success lines.
+  - *Proposed Rewrite:* "A tedious point, but fair. Take these few groschen, and you can take his wretched box too. Tell the idiot to stay out of my sight."
+- **[BLOCKER] L02** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.threaten_yes` (npc_quest_lines.threaten_yes): Alan's threaten success line fails to mention handing back the wooden box in words.
+  - *Proposed Rewrite:* "Have you lost your mind? Ugh, take the wretched coin and his stupid box before you soil my clothes."
+- **[BLOCKER] L03** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.brokered_yes` (npc_quest_lines.brokered_yes): Alan's brokered success line fails to mention handing back the wooden box in words.
+  - *Proposed Rewrite:* "Ha! His humiliation is worth a few groschen. Take the coin, and his worthless box, and tell him to stay out of my sight."
+- **[MAJOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_handed` (npc_quest_lines.log_handed): Henry's journal only mentions retrieving the purse, failing to acknowledge that he also retrieved the hoax device in words.
+  - *Proposed Rewrite:* "I have the purse and the wooden box from Alan of Old Kutna. I should take them back to Brother Basil."
+- **[MAJOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[ksed_man_2->Tobias].text` (npc_opinion[ksed_man_2->Tobias].text): Basil's ungated opinion about Tobias leaks the plot twist of the subsequent quest (that Tobias bought the chalice from the apothecary), contradicting Basil's own lack of knowledge at this point in the timeline.
+  - *Proposed Bio Update:* "I know nothing of this merchant. I am a penitent monk, forbidden from entering Kuttenberg or dealing with town traders."
+- **[MINOR] L06** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_lines.agreed` (npc_quest_lines.agreed): The phrase 'lingering by the Tarmark' uses a hallucinated out-of-universe landmark name.
+  - *Proposed Rewrite:* "Praise the Lord. You can find him in Kuttenberg, lingering in the town square. It's just a short walk past the church from here."
+- **[POLISH] L07** (voice_fluency) `[fix:QUEST_TEXT]` at `32ae2d3192e8:npc_quest_text.offer` (32ae2d3192e8:npc_quest_text.offer): The chained offer jumps abruptly from thanking Henry to stating 'Joseph took our silver chalice', requiring a connective phrase.
+  - *Proposed Rewrite:* "Now I must recover what I stole. Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine."
+- **[POLISH] L08** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (npc_quest_text.offer): Contains an exclamation mark, which is slightly too excitable/modern for the standard KCD2 journal/offer tone.
+  - *Proposed Rewrite:* "A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll pray for your dead."
+- **[POLISH] L09** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.broker_reply` (npc_quest_lines.broker_reply): Alan says 'and the purse is his' when speaking to Henry about the monk, which is slightly clunky since he is handing it to Henry.
+  - *Proposed Rewrite:* "Tell him to admit it, and I'll hand over the purse."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -122,7 +130,6 @@ flowchart LR
     Active --> Target["Alan of Old Kutna"]
     Target -- "persuade" --> TurnIn["Return to Brother Basil"]
     Target -- "threaten" --> TurnIn["Return to Brother Basil"]
-    Target -- "pay" --> TurnIn["Return to Brother Basil"]
     Target -- "broker" --> Apology["Brother Basil: Apology"] --> Target
     TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
     Active -- "abandon" --> EndAbandon(["Canceled (Abandoned)"])
@@ -130,13 +137,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Basil's offer claims Alan already returned the device, making the demand for the purse illogical. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Inherits the broken premise from the offer. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Inherits the broken premise from the offer. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Inherits the broken premise from the offer. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 25 groschen | **BROKEN** | Henry pays 25 groschen to Alan just to receive a smaller purse of groschen back, which is economically absurd. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **BROKEN** | Returning to Alan forces Henry to repeat the `open` line, causing Alan to repeat his initial refusal verbatim. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Abandons cleanly before the logic issues manifest. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Missing the 'box hand-back' text in Alan's success line and Henry's journal. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Missing the 'box hand-back' text. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Missing the 'box hand-back' text in the threaten resolution. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Missing the 'box hand-back' text. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Missing the 'box hand-back' text. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Cleanly exits with a natural shrug. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -149,35 +155,36 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Brother Basil:** *"A nobleman, Alan of Old Kutna, called my device a hoax. He gave it straight back but refused to pay the purse we agreed on. I need that coin to recover what I lost. Fetch it, and I'll say a mass for your dead."*
-3. **Pick Choice:** `"Why are you forbidden from entering the town?"` → **Henry:** *"Why are you forbidden from entering the town?"*
-4. **Brother Basil:** *"Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Brother Basil:** *"Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here."*
-7. **HUD Objective:** `Get the purse from Alan of Old Kutna.`
-8. **Journal Entry:** *"Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square."*
-9. **Pick Choice:** `"I'm here for the purse you owe Brother Basil."` → **Henry:** *"I'm here for the purse you owe Brother Basil."*
-10. **Alan of Old Kutna:** *"That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat."*
-11. **Pick Choice:** `"You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk."` → **Henry:** *"You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk."*
-12. **Alan of Old Kutna:** *"A tedious point, but fair. Take these few groschen, and tell the idiot to stay out of my sight."*
-13. **Journal Entry:** *"I have the purse from Alan of Old Kutna. I should take it back to Brother Basil."*
-14. **Opening Greeting (Brother Basil):** *"God be with you. Have you retrieved my purse from Alan of Old Kutna yet?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Brother Basil:** *"Oh, praise be! It's less than we agreed on, but better than nothing. I'll say a mass for your dead tomorrow morning when I have the altar."*
-17. **Brother Basil:** *"Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Brother Basil:** *"God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west."*
-20. **Journal Entry:** *"I managed to talk Alan of Old Kutna into handing over the purse."*
+1. **Opening Greeting (Brother Basil):** *"God be with you, stranger. Could you spare a moment for a wretched brother?"*
+2. **Pick Choice:** `"You look like you're in a bad way, Brother. Is there something I can do?"` → **Henry:** *"You look like you're in a bad way, Brother. Is there something I can do?"*
+3. **Brother Basil:** *"A nobleman, Alan of Old Kutna, bought my gold-making device. When he realised it was a hoax, he kept the box as a joke and refused to pay the purse we agreed on! I need that coin to recover what I lost. Fetch it, and I'll pray for your dead."*
+4. **Pick Choice:** `"Why are you forbidden from entering the town?"` → **Henry:** *"Why are you forbidden from entering the town?"*
+5. **Brother Basil:** *"Superior Bynyek discovered I took the monastery's silver to pay for the device. He cast me out into the dirt and forbade me to return without it."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Brother Basil:** *"Praise the Lord. You can find him in Kuttenberg, lingering by the Tarmark. It's just a short walk past the church from here."*
+8. **HUD Objective:** `Get the purse from Alan of Old Kutna.`
+9. **Journal Entry:** *"Brother Basil wants me to collect the purse Alan of Old Kutna owes him for some alchemical device. I can usually find the nobleman mingling in the town square."*
+10. **Pick Choice:** `"I'm here for the purse you owe Brother Basil."` → **Henry:** *"I'm here for the purse you owe Brother Basil."*
+11. **Alan of Old Kutna:** *"That sweaty little monk sold me a crude trick of gilded lead. I won't hand over a single penny until he admits aloud that he's a charlatan and a cheat."*
+12. **Pick Choice:** `"You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk."` → **Henry:** *"You agreed to a price, didn't you? A lord's word should mean something, even to a simple monk."*
+13. **Alan of Old Kutna:** *"A tedious point, but fair. Take these few groschen, and tell the idiot to stay out of my sight."*
+14. **Journal Entry:** *"I have the purse from Alan of Old Kutna. I should take it back to Brother Basil."*
+15. **Opening Greeting (Brother Basil):** *"God be with you. Have you retrieved my purse from Alan of Old Kutna yet?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Brother Basil:** *"Oh, praise be! It's less than we agreed on, but better than nothing. I cannot approach the altar, but I will kneel in the dirt and pray the Office of the Dead for your family tonight."*
+18. **Brother Basil:** *"Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine."*
+19. **Pick Choice:** `"I'll go to the bathhouse and ask him."` → **Henry:** *"I'll go to the bathhouse and ask him."*
+20. **Brother Basil:** *"God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west."*
+21. **Journal Entry:** *"I managed to talk Alan of Old Kutna into handing over the purse."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `32ae2d3192e8` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"You agreed to a price, didn't you? A lord's word…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"You agreed to a price, didn't you? A lord's word…"` → `"Hand over the purse, or I'll drag you out here a…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"Hand over the purse, or I'll drag you out here a…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 25 groschen)*: `"Is there anything I can help you with?"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"Here is some silver for your trouble. Just give …"` → `"I have what you asked for."` → `"I'll help you."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"I'll go tell the monk to confess he's a fraud, i…"` → `"Alan of Old Kutna wants you to confess you're a …"` → `"I'm here for the purse you owe Brother Basil."` → `"The monk confesses. He says he's a charlatan and…"` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're in a bad way, Brother. Is t…"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"You agreed to a price, didn't you? A lord's word…"` → `"I have what you asked for."` → `"I'll go to the bathhouse and ask him."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're in a bad way, Brother. Is t…"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"You agreed to a price, didn't you? A lord's word…"` → `"I'm here for the purse you owe Brother Basil."` → `"Hand over the purse, or I'll drag you out here a…"` → `"I have what you asked for."` → `"I'll go to the bathhouse and ask him."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're in a bad way, Brother. Is t…"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"Hand over the purse, or I'll drag you out here a…"` → `"I have what you asked for."` → `"I'll go to the bathhouse and ask him."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look like you're in a bad way, Brother. Is t…"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I'm here for the purse you owe Brother Basil."` → `"I'll go tell the monk to confess he's a fraud, i…"` → `"Alan of Old Kutna wants you to confess you're a …"` → `"The monk confesses. He says he's a charlatan and…"` → `"I have what you asked for."` → `"I'll go to the bathhouse and ask him."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're in a bad way, Brother. Is t…"` → `"Why are you forbidden from entering the town?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

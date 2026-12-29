@@ -1,0 +1,64 @@
+{
+  "quest_id": "kopie",
+  "title": "Absolver",
+  "quest_type": "Micro",
+  "level": "kutnohorsko",
+  "strict_score": 88.1,
+  "normalized_score": 91.6,
+  "strict_mech_subscore": 20.5,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The plot is a clever, multi-layered scam with logical consequences for every double-cross.",
+    "epistemic_hygiene": "Generally excellent, but the journal magically knows the exact location and appearance of Basan's tent without Thomas ever describing it in dialogue.",
+    "voice_fluency": "Basan's broken English mixed with Hungarian curses is fantastic, and Henry's wry pushback is spot-on.",
+    "period_bible_fit": "Perfectly captures the ethnic and religious tensions in Sigismund's camp, specifically the Bohemian view of Cumans.",
+    "fun_and_engagement": "High player agency with multiple ways to resolve the conflict, including forging, stealing, lying, and fighting."
+  },
+  "executive_summary": "The quest 'Absolver' (kopie) is a shipped KCD2 base-game micro-quest featuring a highly engaging double-cross plot between a soldier and a Cuman. The text is very strong, authentic to the period, and technically sound, with only a minor epistemic gap regarding the location of a tent and a missing giver-dead log.",
+  "player_experience": "Players will enjoy a classic KCD moral flexibility quest. They are asked by a soldier to steal a Cuman's sword and replace it with a forged replica. They can play it straight, or warn the Cuman and execute a double-cross, or even triple-cross by keeping the reward. The branching is robust and dialogue is rich with authentic period prejudice and Cuman phrases.",
+  "stats": {
+    "quest_id": "kopie",
+    "quest_type": "Micro",
+    "level": "kutnohorsko",
+    "title": "Absolver",
+    "fader_dialog_count": 11,
+    "bark_dialog_count": 7,
+    "total_decisions": 53,
+    "total_sequences": 100,
+    "spoken_turn_count": 197,
+    "silent_camera_turn_count": 12,
+    "parenthetical_count": 138,
+    "unique_speaker_count": 6,
+    "objective_count": 12,
+    "journal_log_count": 17,
+    "avg_journal_words": 17.3,
+    "max_journal_words": 44,
+    "avg_prompt_chars": 26.6,
+    "max_prompt_chars": 45
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "epistemic",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "kopie",
+      "field": "npc_quest_lines.dialog.zada_tomas_od__basan_jede_5id2",
+      "line_ref": "P1.18",
+      "current_text": "",
+      "problem": "The journal (P1.05) knows exactly where Basan's tent is ('To the left below the tournament enclosure... white tent with green trim'), but Thomas never actually gives these directions in the offer dialogue.",
+      "proposed_fix": "Basan, one of the Cuman dogs around here, has recently acquired a very lovely sword. It's called The Absolver. He keeps it in his tent—the white one with green trim, to the left below the tournament enclosure.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<database xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="barbora" xsi:noNamespaceSchemaLocation="item.xsd">
+	<ItemClasses version="8">
+		<Food HealthBenefit="5" RefreshBenefit="2" NutritionBenefit="0" ShortTermNutritionBenefitRatio="0" AlcoholContent="0" DecayTime="0" Type="8" BuffDefinitionId="c791e342-5a8b-5d14-9e27-4b6f8a1c3d09" UiSound="ui_consume_cake" IsDivisible="false" IconId="walnutCake" UIInfo="ui_in_moonshine_names_matilda_pie" UIName="ui_nm_moonshine_names_matilda_pie" Model="manmade/food/cake/cake_walnut.cgf" Weight="0.3" Price="450" FadeCoef="4.4444" VisibilityCoef="0.8062258" Id="e4a7c219-8b3d-5f61-9c42-7d1e3a9b5c08" Name="moonshine_matilda_pie" />
+	</ItemClasses>
+</database>

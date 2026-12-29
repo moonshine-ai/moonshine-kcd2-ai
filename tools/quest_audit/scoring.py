@@ -36,16 +36,43 @@ class QuestScorecard:
     source_sympathy_note: str = ""
     historical_grounding_verdict: str = "GROUNDED"
     historical_grounding_note: str = ""
+    bio_consistency_verdict: str = "CONSISTENT"
+    bio_consistency_summary: str = ""
+    cast_bio_verdicts: list[dict[str, str]] = dataclasses.field(default_factory=list)
 
 
-def merge_issues(mech_issues: list[AuditIssue], llm_verdict: dict[str, Any] | None, qid: str) -> list[AuditIssue]:
-    """Combine deterministic and LLM issues, enriching deterministic AUTO_FIXABLE items with LLM rewrites."""
-    merged: list[AuditIssue] = [dataclasses.replace(x) for x in mech_issues]
+def _infer_fix_mechanism(iss: AuditIssue) -> str:
+    if iss.fix_mechanism:
+        return iss.fix_mechanism
+    if iss.disposition == "HUMAN_DECISION":
+        return "DESIGN_CHOICE"
+    if iss.field.startswith("npc_cast["):
+        return "RECAST_NPC"
+    if iss.field.startswith(("npc_person[", "npc_opinion[", "npc_knowledge[", "npc_seed_answer[", "npc_life_sheet[", "npc_trade[")):
+        return "UPDATE_BIO"
+    return "QUEST_TEXT"
+
+
+def merge_issues(
+    mech_issues: list[AuditIssue],
+    llm_verdict: dict[str, Any] | None,
+    qid: str,
+    bio_issues: list[AuditIssue] | None = None,
+) -> list[AuditIssue]:
+    """Combine deterministic quest, deterministic bio, and LLM issues, enriching deterministic AUTO_FIXABLE items with LLM rewrites."""
+    merged: list[AuditIssue] = []
+    for x in list(mech_issues) + list(bio_issues or []):
+        cp = dataclasses.replace(x)
+        cp.fix_mechanism = _infer_fix_mechanism(cp)
+        merged.append(cp)
+
     if not llm_verdict:
         merged.sort(key=lambda i: (SEVERITY_RANK.get(i.severity, 9), i.issue_id))
         return merged
 
     def bare_field(f: str) -> str:
+        if f.startswith(("npc_person[", "npc_opinion[", "npc_knowledge[", "npc_seed_answer[", "npc_cast[")):
+            return f.strip()
         return f.rsplit(".", 1)[-1].strip() if f else ""
 
     by_field_auto: dict[str, AuditIssue] = {
@@ -67,6 +94,12 @@ def merge_issues(mech_issues: list[AuditIssue], llm_verdict: dict[str, Any] | No
         rw = (raw.get("proposed_rewrite") or "").strip()
         opts = [str(o).strip() for o in (raw.get("human_options") or []) if str(o).strip()]
         lref = (raw.get("line_ref") or "").strip()
+        fmech = (raw.get("fix_mechanism") or "").strip()
+
+        # Bio consistency issues are generally AUTO_FIXABLE via UPDATE_BIO or RECAST_NPC unless a true quest-kind redesign is required
+        if cat == "npc_bio" and disp == "HUMAN_DECISION" and fmech in ("UPDATE_BIO", "RECAST_NPC") and rw:
+            disp = "AUTO_FIXABLE"
+            opts = []
 
         # If a mechanical AUTO_FIXABLE issue already targets this exact field, upgrade its generic hint with the LLM's in-voice rewrite!
         if disp == "AUTO_FIXABLE" and bfld and bfld in by_field_auto and rw:
@@ -92,28 +125,29 @@ def merge_issues(mech_issues: list[AuditIssue], llm_verdict: dict[str, Any] | No
 
         # Normalize bare field names to `npc_quest_text.<col>` / `npc_quest_lines.<field>` when unambiguous
         norm_fld = fld
-        if fld and "." not in fld and ":" not in fld and not fld.startswith("("):
+        if fld and "." not in fld and ":" not in fld and "[" not in fld and not fld.startswith("("):
             if fld in ("name", "description", "objective", "log_started", "log_completed", "log_giver_dead", "offer", "thanks"):
                 norm_fld = f"npc_quest_text.{fld}"
             else:
                 norm_fld = f"npc_quest_lines.{fld}"
 
-        merged.append(
-            AuditIssue(
-                issue_id=f"L{llm_seq:02d}",
-                source="llm_judge",
-                severity=sev if sev in SEVERITY_RANK else "minor",
-                category=cat,
-                disposition="HUMAN_DECISION" if disp == "HUMAN_DECISION" else "AUTO_FIXABLE",
-                quest_id=qid,
-                field=norm_fld or "(scene_level)",
-                line_ref=lref,
-                current_text="",
-                problem=prob,
-                proposed_fix=rw,
-                human_options=opts,
-            )
+        new_iss = AuditIssue(
+            issue_id=f"L{llm_seq:02d}",
+            source="llm_judge",
+            severity=sev if sev in SEVERITY_RANK else "minor",
+            category=cat,
+            disposition="HUMAN_DECISION" if disp == "HUMAN_DECISION" else "AUTO_FIXABLE",
+            quest_id=qid,
+            field=norm_fld or "(scene_level)",
+            line_ref=lref,
+            current_text="",
+            problem=prob,
+            proposed_fix=rw,
+            human_options=opts,
+            fix_mechanism=fmech,
         )
+        new_iss.fix_mechanism = _infer_fix_mechanism(new_iss)
+        merged.append(new_iss)
 
     merged.sort(key=lambda i: (SEVERITY_RANK.get(i.severity, 9), 0 if i.disposition == "HUMAN_DECISION" else 1, i.issue_id))
     return merged
@@ -123,13 +157,17 @@ def score_quest(
     ctx: QuestAuditContext,
     mech_issues: list[AuditIssue],
     llm_verdict: dict[str, Any] | None,
+    bio_issues: list[AuditIssue] | None = None,
 ) -> QuestScorecard:
-    all_issues = merge_issues(mech_issues, llm_verdict, ctx.quest_id)
+    all_issues = merge_issues(mech_issues, llm_verdict, ctx.quest_id, bio_issues=bio_issues)
     auto_issues = [i for i in all_issues if i.disposition == "AUTO_FIXABLE"]
     human_issues = [i for i in all_issues if i.disposition == "HUMAN_DECISION"]
 
-    # 1. Mechanical & Graph Health Subscore (0..25)
-    deduct = sum(SEVERITY_DEDUCTION.get(i.severity, 1.0) for i in mech_issues)
+    # 1. Mechanical, Graph & Deterministic Bio Health Subscore (0..25)
+    bio_deduct_table = {"blocker": 8.0, "major": 3.0, "minor": 1.25, "polish": 0.4}
+    deduct = sum(SEVERITY_DEDUCTION.get(i.severity, 1.0) for i in mech_issues) + sum(
+        bio_deduct_table.get(i.severity, 0.75) for i in (bio_issues or [])
+    )
     cov_ratio = (
         ctx.covered_scripted_sequences / ctx.total_scripted_sequences
         if ctx.total_scripted_sequences > 0
@@ -183,17 +221,26 @@ def score_quest(
     hist_v = str(scc.get("historical_grounding_verdict") or "GROUNDED")
     hist_n = str(scc.get("historical_grounding_note") or "").strip()
 
+    bcc = (llm_verdict or {}).get("bio_consistency") or {}
+    bio_v = str(bcc.get("verdict") or ("MINOR_MISMATCH" if bio_issues else "CONSISTENT"))
+    bio_sum = str(bcc.get("summary") or "").strip()
+    cast_bv = list(bcc.get("cast_verdicts") or [])
+
     source_penalty = 0.0
     if sym_v == "UNSYMPATHETIC":
         source_penalty += 4.0
     if hist_v == "CONTRADICTS_SOURCE":
         source_penalty += 4.0
 
+    def issue_pen(iss: AuditIssue) -> float:
+        if iss.fix_mechanism in ("UPDATE_BIO", "RECAST_NPC") or iss.category == "npc_bio":
+            return {"blocker": 4.0, "major": 2.5, "minor": 1.0, "polish": 0.25}.get(iss.severity, 1.0)
+        return {"blocker": 10.0, "major": 3.5, "minor": 1.0, "polish": 0.25}.get(iss.severity, 1.0)
+
     llm_only = [i for i in all_issues if i.source == "llm_judge"]
     llm_penalty = min(
         26.0,
-        sum({"blocker": 10.0, "major": 3.5, "minor": 1.0, "polish": 0.25}.get(i.severity, 1.0) for i in llm_only)
-        + source_penalty,
+        sum(issue_pen(i) for i in llm_only) + source_penalty,
     )
     adjusted = max(5.0, round(raw_total - llm_penalty, 1))
 
@@ -219,11 +266,16 @@ def score_quest(
     overall = round(capped, 1)
 
     # Determine Status Badge & ROI Priority Queue
-    has_any_blocker = any(i.severity == "blocker" for i in all_issues) or axis_scores.get("narrative_sense", 5) == 1
+    # Auto-fixable bio/recast findings (`UPDATE_BIO` / `RECAST_NPC`) make a quest `AUTO_MEND_READY` (`P1_QUICK_PROMOTE`),
+    # not structurally `BLOCKED` (`P3_DEEP_REWORK`).
+    has_quest_blocker = (
+        any(i.severity == "blocker" and i.fix_mechanism not in ("UPDATE_BIO", "RECAST_NPC") for i in all_issues)
+        or axis_scores.get("narrative_sense", 5) == 1
+    )
     sig_human = [i for i in human_issues if i.severity in ("blocker", "major")]
     sig_auto = [i for i in auto_issues if i.severity in ("blocker", "major", "minor")]
 
-    if has_any_blocker or overall < 50.0:
+    if has_quest_blocker or overall < 50.0:
         badge = "BLOCKED"
     elif sig_human:
         badge = "NEEDS_HUMAN_DECISION"
@@ -236,17 +288,17 @@ def score_quest(
     sense_val = axis_scores.get("narrative_sense", 3)
 
     if ctx.is_enabled:
-        if has_any_blocker or sig_human or any(i.severity in ("blocker", "major") for i in auto_issues) or any(i.source == "mechanical" and i.severity == "minor" for i in auto_issues):
+        if has_quest_blocker or sig_human or any(i.severity in ("blocker", "major") for i in auto_issues) or any(i.source in ("mechanical", "bio_check") and i.severity == "minor" for i in auto_issues):
             queue = "P0_ENABLED_CANARY"
         else:
             queue = "P4_SHIP_READY"
     elif badge == "SHIP_READY" and overall >= 80.0:
         queue = "P4_SHIP_READY"
-    elif not sig_human and not has_any_blocker and fun_val >= 4 and sense_val >= 3 and overall >= 68.0:
+    elif not sig_human and not has_quest_blocker and fun_val >= 4 and sense_val >= 3 and overall >= 68.0:
         queue = "P1_QUICK_PROMOTE"
-    elif len(sig_human) <= 2 and not has_any_blocker and (fun_val >= 4 or (fun_val >= 3 and sense_val >= 4)) and overall >= 62.0:
+    elif len(sig_human) <= 2 and not has_quest_blocker and (fun_val >= 4 or (fun_val >= 3 and sense_val >= 4)) and overall >= 62.0:
         queue = "P2_HIGH_POTENTIAL_HUMAN_CALL"
-    elif not sig_human and not has_any_blocker and overall >= 70.0:
+    elif not sig_human and not has_quest_blocker and overall >= 70.0:
         queue = "P1_QUICK_PROMOTE"
     else:
         queue = "P3_DEEP_REWORK"
@@ -273,4 +325,7 @@ def score_quest(
         source_sympathy_note=sym_n,
         historical_grounding_verdict=hist_v,
         historical_grounding_note=hist_n,
+        bio_consistency_verdict=bio_v,
+        bio_consistency_summary=bio_sum,
+        cast_bio_verdicts=cast_bv,
     )

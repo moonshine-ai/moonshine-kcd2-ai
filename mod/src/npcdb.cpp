@@ -392,7 +392,7 @@ std::vector<GuardSoul> read_guard_souls(const std::string& db_path,
     std::set<std::string> excluded = {"tvez_kocour", "kkut_mikulas", "kzik_herold"};
     for (const Quest& q : quests) {
         for (const std::string* s :
-             {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul}) {
+             {&q.giver_soul, &q.target_soul, &q.onward_soul, &q.helper_soul, &q.counsel_soul, &q.alt_soul}) {
             if (!s->empty()) excluded.insert(*s);
         }
     }
@@ -883,6 +883,30 @@ void read_helper(sqlite3* db, std::vector<Quest>& quests, const std::set<std::st
                 continue;
             }
         }
+        if (!q.alt_soul.empty()) {
+            if (!q.has_holder()) {
+                throw std::runtime_error("quest " + q.id + " names alt_soul without a holder");
+            }
+            if (q.alt_soul == q.giver_soul || q.alt_soul == q.target_soul) {
+                throw std::runtime_error("quest " + q.id + " names one of its own parties as alt_soul");
+            }
+            if (q.alt_pay.empty() || q.alt_pay_yes.empty() || q.alt_groschen <= 0) {
+                throw std::runtime_error("quest " + q.id + " names alt_soul but lacks alt_pay, alt_pay_yes or alt_groschen");
+            }
+            if (q.alt_name.empty()) q.alt_name = q.alt_soul;
+            sqlite3_reset(stmt.get());
+            sqlite3_bind_text(stmt.get(), 1, q.alt_soul.c_str(), -1, SQLITE_TRANSIENT);
+            const int rc = sqlite3_step(stmt.get());
+            if (rc == SQLITE_DONE) {
+                throw std::runtime_error("quest " + q.id + " alt_soul names " + q.alt_soul + ", which npc does not have");
+            }
+            if (rc != SQLITE_ROW) fail(db, "reading alt soul failed");
+            const unsigned char* p = sqlite3_column_text(stmt.get(), 0);
+            q.alt_guid = p ? reinterpret_cast<const char*>(p) : "";
+            p = sqlite3_column_text(stmt.get(), 1);
+            q.alt_gender = p ? reinterpret_cast<const char*>(p) : "";
+            if (!renamed.count(q.alt_soul)) q.alt_guid.clear();
+        }
         // The disputation (debate_*): all of it or none, on a holder who can be talked round.
         if (q.debate_any()) {
             if (!q.has_holder() || q.is_unyielding()) {
@@ -1157,6 +1181,7 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "log_completed_evaded") return &q.log_completed_evaded;
         if (field == "log_completed_caught") return &q.log_completed_caught;
         if (field == "lie_have") return &q.giver_lie_have;
+        if (field == "lie_have_reply") return &q.giver_lie_have_reply;
         if (field == "tell") return &q.giver_tell;
         if (field == "lie") return &q.giver_lie;
         if (field == "quiet") return &q.giver_quiet;
@@ -1178,6 +1203,8 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "clue_text") return &q.clue_text;
         if (field == "hail") return &q.hail;
         if (field == "dress_target") return &q.dress_target;
+        if (field == "dress_giver") return &q.dress_giver;
+        if (field == "cost_kept") return &q.cost_kept;
         if (field == "inspect_pos") return &q.inspect_pos;
         if (field == "inspect_pos_2") return &q.inspect_pos_2;
         if (field == "inspect_model") return &q.inspect_model;
@@ -1363,6 +1390,24 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "thanks_angry") return &q.giver_thanks_angry;
         if (field == "tell_escaped") return &q.giver_tell_escaped;
         if (field == "thanks_escaped") return &q.giver_thanks_escaped;
+        if (field == "tell_secret") return &q.giver_tell_secret;
+        if (field == "thanks_secret" || field == "tell_secret_reply") return &q.giver_thanks_secret;
+        if (field == "report_unresolved") return &q.giver_report_unresolved;
+        if (field == "unresolved_reply") return &q.giver_unresolved_reply;
+        if (field == "log_completed_unresolved") return &q.log_completed_unresolved;
+        if (field == "alt_soul") return &q.alt_soul;
+        if (field == "alt_name") return &q.alt_name;
+        if (field == "alt_open") return &q.alt_open;
+        if (field == "alt_open_reply") return &q.alt_open_reply;
+        if (field == "alt_pay") return &q.alt_pay;
+        if (field == "alt_pay_yes") return &q.alt_pay_yes;
+        if (field == "alt_leave") return &q.alt_leave;
+        if (field == "alt_leave_reply") return &q.alt_leave_reply;
+        if (field == "objective_alt") return &q.objective_alt;
+        if (field == "log_alt") return &q.log_alt;
+        if (field == "log_completed_alt") return &q.log_completed_alt;
+        if (field == "told_alt") return &q.giver_told_alt;
+        if (field == "told_alt_reply") return &q.giver_told_alt_reply;
         if (field == "onward_soul") return &q.onward_soul;
         if (field == "onward_name") return &q.onward_name;
         if (field == "onward_hand") return &q.onward_hand;
@@ -1625,6 +1670,14 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
                 q.blackmail_groschen = std::max(0, std::atoi(words.c_str()));
             } else if (field == "bribe_groschen") {
                 q.bribe_groschen = std::max(0, std::atoi(words.c_str()));
+            } else if (field == "reward_count") {
+                q.reward_count = std::max(1, std::atoi(words.c_str()));
+            } else if (field == "alt_groschen") {
+                q.alt_groschen = std::max(0, std::atoi(words.c_str()));
+            } else if (field == "strip_weapons_giver") {
+                q.strip_weapons_giver = words == "1" || words == "yes" || words == "true";
+            } else if (field == "strip_weapons_target") {
+                q.strip_weapons_target = words == "1" || words == "yes" || words == "true";
             } else if (field == "stakeout_hour") {
                 double h = -1.0;
                 if (std::sscanf(words.c_str(), "%lf", &h) == 1 && h >= 0.0 && h < 24.0) {
@@ -2010,6 +2063,8 @@ std::vector<std::string> Quest::resolutions() const {
         if (!log_completed_fought.empty()) out.emplace_back("fought");
         if (!log_completed_lied.empty()) out.emplace_back("lied");
         if (!log_completed_dead.empty()) out.emplace_back("dead");
+        if (!log_completed_unresolved.empty()) out.emplace_back("unresolved");
+        if (has_alt() && !log_completed_alt.empty()) out.emplace_back("alt");
         return out;
     }
     if (is_pray()) {
@@ -2042,12 +2097,17 @@ std::vector<std::string> Quest::resolutions() const {
         if (has_fall()) out.emplace_back("fallen");
         // Henry turned from the asking to the man behind it (has_turn, has_offer_threat).
         if (is_ask() && (has_turn() || has_offer_threat())) out.emplace_back("threatened");
+        if (!log_completed_unresolved.empty()) out.emplace_back("unresolved");
+        if (has_alt() && !log_completed_alt.empty()) out.emplace_back("alt");
         return out;
     }
     if (is_buy()) {
         // The charm bought and brought is the plain completion; the price overstated has
         // its own, and so has the charm got off the holder some other way.
         if (!log_completed_paid.empty() && pay_groschen > 0) out.emplace_back("paid");
+        if (!holder_threaten.empty() && !holder_threaten_yes.empty() && !log_completed_threatened.empty()) {
+            out.emplace_back("threatened");
+        }
         if (!log_completed_stolen.empty()) out.emplace_back("stolen");
         if (!log_completed_lied.empty()) out.emplace_back("lied");
         return out;
@@ -2071,6 +2131,8 @@ std::vector<std::string> Quest::resolutions() const {
         // The bedside's two more (npcdb.hpp has_bedside).
         {"exposed_paid", &log_completed_exposed_paid, has_bedside()},
         {"denounced", &log_completed_denounced, has_bedside()},
+        {"unresolved", &log_completed_unresolved, true},
+        {"alt", &log_completed_alt, has_alt()},
     };
     for (const auto& way : ways) {
         if (way.possible && !way.log->empty()) out.emplace_back(way.how);
@@ -2542,6 +2604,79 @@ std::vector<DanceSoul> read_dance_souls(const std::string& db_path,
         if (sit != spouses.end()) ds.spouse_soul = sit->second;
         ds.silent_vanilla = (!in_persona && !is_vip && is_named);
         out.push_back(std::move(ds));
+    }
+    return out;
+}
+
+std::vector<std::pair<std::string, std::string>> read_ui_prompts(const std::string& db_path,
+                                                                 const std::string& modid) {
+    sqlite3* raw_db = nullptr;
+    if (sqlite3_open_v2(db_path.c_str(), &raw_db, SQLITE_OPEN_READONLY, nullptr) != SQLITE_OK) {
+        DbHandle doomed(raw_db, &sqlite3_close);
+        throw std::runtime_error("cannot open " + db_path + ": " +
+                                 (raw_db ? sqlite3_errmsg(raw_db) : "out of memory"));
+    }
+    DbHandle db_holder(raw_db, &sqlite3_close);
+    sqlite3* db = db_holder.get();
+
+    auto col_exists = [&](const char* tbl, const char* col) {
+        return sqlite3_table_column_metadata(db, nullptr, tbl, col, nullptr, nullptr, nullptr,
+                                             nullptr, nullptr) == SQLITE_OK;
+    };
+
+    std::map<std::string, std::string> by_key;
+    const std::string default_prefix = "moonshine_names_";
+
+    if (col_exists("npc_ui_prompt", "string_key") && col_exists("npc_ui_prompt", "prompt_text")) {
+        const char* sql =
+            "SELECT string_key, prompt_text FROM npc_ui_prompt "
+            "WHERE prompt_text <> '' ORDER BY string_key";
+        sqlite3_stmt* st = nullptr;
+        if (sqlite3_prepare_v2(db, sql, -1, &st, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(st) == SQLITE_ROW) {
+                const unsigned char* k0 = sqlite3_column_text(st, 0);
+                const unsigned char* t0 = sqlite3_column_text(st, 1);
+                if (!k0 || !t0) continue;
+                std::string k(reinterpret_cast<const char*>(k0));
+                std::string t(reinterpret_cast<const char*>(t0));
+                if (k.empty() || t.empty()) continue;
+                if (k.rfind(default_prefix, 0) == 0 && modid != "moonshine_names") {
+                    k = modid + "_" + k.substr(default_prefix.size());
+                }
+                by_key[std::move(k)] = std::move(t);
+            }
+            sqlite3_finalize(st);
+        }
+    }
+
+    if (col_exists("npc_quest_lines", "quest_id") && col_exists("npc_quest_lines", "field") &&
+        col_exists("npc_quest_lines", "text")) {
+        const char* qsql =
+            "SELECT quest_id, field, text FROM npc_quest_lines "
+            "WHERE field LIKE 'ui:%' AND text <> '' ORDER BY quest_id, field";
+        sqlite3_stmt* qst = nullptr;
+        if (sqlite3_prepare_v2(db, qsql, -1, &qst, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(qst) == SQLITE_ROW) {
+                const unsigned char* q0 = sqlite3_column_text(qst, 0);
+                const unsigned char* f0 = sqlite3_column_text(qst, 1);
+                const unsigned char* t0 = sqlite3_column_text(qst, 2);
+                if (!q0 || !f0 || !t0) continue;
+                const std::string qid(reinterpret_cast<const char*>(q0));
+                const std::string fld(reinterpret_cast<const char*>(f0));
+                std::string txt(reinterpret_cast<const char*>(t0));
+                if (qid.empty() || fld.rfind("ui:", 0) != 0 || fld.size() <= 3 || txt.empty()) {
+                    continue;
+                }
+                by_key[modid + "_q_" + qid + "_" + fld.substr(3)] = std::move(txt);
+            }
+            sqlite3_finalize(qst);
+        }
+    }
+
+    std::vector<std::pair<std::string, std::string>> out;
+    out.reserve(by_key.size());
+    for (auto& kv : by_key) {
+        out.emplace_back(kv.first, std::move(kv.second));
     }
     return out;
 }

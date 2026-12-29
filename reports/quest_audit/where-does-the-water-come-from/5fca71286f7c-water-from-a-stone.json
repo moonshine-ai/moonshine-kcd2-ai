@@ -13,216 +13,138 @@
   "report_md": "where-does-the-water-come-from/5fca71286f7c-water-from-a-stone.md",
   "scorecard": {
     "quest_id": "5fca71286f7c",
-    "overall_score": 68.0,
-    "raw_score": 84.0,
-    "mechanical_subscore": 20.8,
-    "sense_epistemic_subscore": 25.2,
-    "voice_period_subscore": 22.9,
+    "overall_score": 75.3,
+    "raw_score": 84.8,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 21.7,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 4,
+      "narrative_sense": 3,
       "epistemic_hygiene": 4,
-      "voice_fluency": 4,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Strong setup and character motives, but docked for the deficit 'pay' branch logic and the confusing reference to an unknown 'Lene' in the sequential offer.",
-      "epistemic_hygiene": "Conversational stitching is mostly excellent, though Henry guessing 'the old springs' in the lie branch without visiting Alan is a minor leak.",
-      "voice_fluency": "Alan's dialogue is superb ('Kurva, fine') and Henry's logs are crisp. Hannes' panic is good but undermined by a flat abandon reaction and odd 'to the mud' phrasing.",
-      "period_bible_fit": "Outstanding use of local landmarks like Jewish Street and Bylany. German/Czech code-switching fits perfectly with the Kuttenberg setting.",
-      "fun_and_engagement": "The stakes are clear and grounded in municipal consequences, and the 'bailiff will force a local to do it' persuade logic is very engaging. Needs the missing walk-up hook to sell the initial terror."
+      "narrative_sense": "Overall logical flow, but the lie branch suffers a major contradiction between the dialogue paying groschen and the journal claiming an information reward.",
+      "epistemic_hygiene": "No missing exposition in the strict paths, but Hannes's ungated help replies bleed post-quest state into the pre-quest world.",
+      "voice_fluency": "Excellent commoner and craftsman voice. Appropriate use of 'Kurva' and 'Sakra', and Henry's lines are practical and direct.",
+      "period_bible_fit": "Perfectly grounded in the town's geography, water politics, and the social friction between locals and council-hired outsiders.",
+      "fun_and_engagement": "Good human stakes for Hannes, clear animosity from Alan. The chaining directly into the follow-up quest is handled seamlessly."
     },
-    "executive_summary": "The scene is a highly sympathetic and historically grounded adaptation of the Kuttenberg water pipeline dilemma. It successfully captures the tension between the imported Prague expert and the resentful local miner, cleverly chaining the next step (the monk's map) into the hand-in. However, the quest currently contains a blocking economic mismatch on the 'pay' branch where Henry spends his own silver without reimbursement, and a few narrative oversights, including an epistemic leak about an unintroduced character named 'Lene'.",
-    "player_experience": "Players will enjoy the authentic world-building and Alan's colourful pushback against the 'Prague man'. The persuasion logic is particularly satisfying, grounding the stakes in the reality of the bailiff's wrath. If the 'pay' branch deficit is balanced and the generic walk-up hook is replaced with Hannes' intended panic, the scene will play flawlessly.",
+    "executive_summary": "The quest successfully sets up a chained narrative true to the 'Water From a Stone' source story. The dialogue is grounded, using accurate locations (Bylany, Sedletz monastery) and period anxieties (bailiff's levy). However, there is a major mechanical contradiction in the `giver_lied` branch regarding the reward (groschen vs. market credit info), an ungated `help_replies` spoiler from Hannes that ruins the quest premise, and the target Alan runs `farming` and `milling` routines despite being a miner.",
+    "player_experience": "The player encounters a stressed Pipe Master, navigates a stubborn miner, and is smoothly chained into the next quest regarding the monastery. The interaction is punchy, the stakes are clear, and the characters feel rooted in their Kuttenberg trades.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Smooth exposition, but features the generic opener/accept lines and the confusing 'Lene' reference at the end."
-      },
-      {
-        "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Survives without the 'more' exposition flawlessly, but shares the same minor issues as the full path."
-      },
-      {
-        "path_id": "persuade_fail_fallback",
-        "status": "MINOR_ISSUES",
-        "note": "Threatening Alan works well and produces excellent pushback dialogue."
-      },
-      {
-        "path_id": "holder_threaten",
-        "status": "MINOR_ISSUES",
-        "note": "Clean resolution that fits Alan's character."
-      },
-      {
-        "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Henry pays 10 groschen out of pocket but receives 0 groschen in reward, contradicting his mercenary nature."
+        "status": "PASS",
+        "note": "Smooth exposition and resolution with a clean chain to the next quest."
       },
       {
         "path_id": "giver_lied",
         "status": "MINOR_ISSUES",
-        "note": "Henry correctly lies, but his dialogue improperly assumes the water source is 'old springs'."
+        "note": "Dialogue pays groschen, but the journal claims Henry was paid in market credit information."
       },
       {
-        "path_id": "giver_quiet",
-        "status": "PASS",
-        "note": "Hannes' angry reaction to Henry's silence is perfectly in character."
-      },
-      {
-        "path_id": "target_dead_confess",
+        "path_id": "persuade_fail_fallback",
         "status": "MINOR_ISSUES",
-        "note": "Awkward phrasing ('send me to the mud') mars an otherwise clean fail state."
-      },
-      {
-        "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Hannes' reaction to being abandoned is too calm given his established terror of the bailiff."
+        "note": "When the check fails, Henry repeats his opening line verbatim upon re-entering the dialogue hub."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L02",
+        "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5fca71286f7c",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.17",
+        "field": "npc_seed_answer[Hannes Fuchs:help_0].text",
+        "line_ref": "npc_seed_answer[Hannes Fuchs:help_0].text",
         "current_text": "",
-        "problem": "Hannes promises that 'Lene will give you a hot meal'. The player has no idea who Lene is, and she is not mentioned in Hannes' bio. Offering someone else's hospitality without context is confusing.",
-        "proposed_fix": "The water's from Bylany, but without the abbey's plan to find the leak, the bailiff will send me to the muster. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it to me, and I'll find a few groschen for you.",
-        "human_options": []
+        "problem": "Hannes's first freeform help reply claims the water is flowing again, which is a post-quest resolution spoiler active even before the quest begins.",
+        "proposed_fix": "Please, leave me be. I must figure out how to keep the town's water flowing before the bailiff notices my dry fountain.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "P6.10",
+        "field": "npc_cast[target:kkut_additive_man_280]",
+        "line_ref": "Alan's Bio",
         "current_text": "",
-        "problem": "In the lie path, Henry tells Hannes that 'the old springs have dried up'. Henry should not know the water comes from springs unless he spoke to Alan, which he skipped on this path.",
-        "proposed_fix": "Alan said the water source has dried up completely.",
-        "human_options": []
+        "problem": "Alan is a miner but runs `farming` and `milling` routines at `sesivaniToniciFighters` (a fight club location).",
+        "proposed_fix": "Recast to `havirskyTurnaj_animchar_22` (Johannes the Bull) or another miner with appropriate mining or loitering/tavern routines.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "5fca71286f7c",
+        "field": "npc_quest_lines.lie_reply",
+        "line_ref": "P6.12 / P6.13",
+        "current_text": "",
+        "problem": "In P6.12 Hannes says 'Take your twenty groschen' (and mechanics pay 20 groschen), but the `log_completed_lied` says he paid Henry by telling him who in the market gives credit.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change the reward to 20 groschen in the journal to match the dialogue.",
+          "Change the reward_kind to `slate` and rewrite `lie_reply` to have Hannes give the market credit information instead of groschen."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "minor",
         "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_text.log_giver_dead",
-        "line_ref": "DEAD.01",
-        "current_text": "",
-        "problem": "The giver-dead log says 'The bailiff will have to find someone else for the muster.' Hannes was afraid of being sent to the muster as punishment; he wasn't hired for the muster. The bailiff needs someone else to fix the fountain.",
-        "proposed_fix": "Hannes Fuchs is dead, so he doesn't have to worry about his dry fountain anymore. The bailiff will have to find someone else to fix it.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "P9.11",
-        "current_text": "",
-        "problem": "Hannes is terrified throughout the quest, but his reaction to Henry abandoning him ('So be it. I'll manage on my own.') is completely flat and out of character.",
-        "proposed_fix": "Mein Gott, then I'm ruined! The bailiff will send me to the muster for sure!",
-        "human_options": []
-      },
-      {
-        "issue_id": "L09",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.dead_reply",
-        "line_ref": "P8.11",
-        "current_text": "",
-        "problem": "Hannes says the bailiff will 'send me to the mud for sure'. 'To the mud' is an awkward phrase; his established fear is being sent to the muster.",
-        "proposed_fix": "Dead? Then I'm truly lost. The bailiff will send me to the muster for sure!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty (M01). It needs a strong hook showing Hannes' panic before Henry speaks.",
-        "proposed_fix": "[wringing his hands] It's dry... ruined, absolutely ruined. The bailiff will have my head...",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses a generic fallback opener (M02) instead of reacting to Hannes' obvious terror.",
-        "proposed_fix": "You look like your world's about to end. What's wrong?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "P1.05",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Henry uses a generic fallback accept line (M03).",
-        "proposed_fix": "I'll talk to this Alan for you.",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
-        "issue_id": "L01",
-        "source": "llm_judge",
-        "severity": "blocker",
-        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "5fca71286f7c",
-        "field": "npc_quest_lines.pay_groschen / reward_world",
-        "line_ref": "P5.11",
+        "field": "npc_quest_lines.open",
+        "line_ref": "P3.14",
         "current_text": "",
-        "problem": "Henry pays 10 groschen to Alan out of pocket on the 'pay' branch, but Hannes only rewards him with a rumour (0 groschen). As a mercenary, Henry would not spend his own silver on a cowardly stranger's errand without reimbursement.",
+        "problem": "When failing the persuade check, the dialogue loops back to the `open` line, causing Henry to repeat 'Hannes Fuchs wants to know where the town's water comes from' verbatim, which sounds disjointed right after Alan's rejection.",
         "proposed_fix": "",
         "human_options": [
-          "Increase the quest's 'reward_groschen' to 15 to reimburse Henry and provide a small profit.",
-          "Change the 'pay' branch to a 'broker' branch (e.g., buying Alan a beer instead of a 10 groschen purse).",
-          "Remove the 'pay' branch entirely and force the player to use persuade or threaten."
-        ]
+          "Make `open` a one-time entry node and route fallback directly to the choice hub.",
+          "Add a `hub_reentry` line for Henry like 'We still need to talk about the water.'"
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The scene perfectly captures the premise of the frightened new Pipe Master, the missing plans, the resentful miner Alan, and the Bylany springs. Splitting the monk interaction into a chained follow-up quest is a smart structural adaptation that maintains the core tension of the original story.",
+    "source_sympathy_note": "Effectively adapts the first stage of the source story, translating the tavern brawl into standard engine branch solutions (threaten, pay, persuade) while capturing the core tension of the Prague outsider vs. local miner.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Excellent integration of Kutná Hora's real historical water infrastructure; identifying Bylany as the source of the bored wooden pipes aligns perfectly with the town's historical reliance on those distant springs."
+    "historical_grounding_note": "Correctly references the Kutná Hora timber pipe systems (roury) running from Bylany springs across monastery lands, aligning perfectly with period realities and geographical limits.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Alan's daily schedule has him farming and milling instead of mining. Hannes's freeform help replies contain an ungated post-quest spoiler.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "Hannes Fuchs",
+        "status": "UPDATE_BIO",
+        "note": "His first help reply spoils the resolution of the fountain before the quest even starts."
+      },
+      {
+        "role": "Target",
+        "soul_name": "Alan",
+        "status": "RECAST_NPC",
+        "note": "A miner whose routines consist of farming and milling at a fight club location."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "where-does-the-water-come-from",
@@ -296,20 +218,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -317,7 +250,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -328,7 +261,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -339,18 +272,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -361,7 +294,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -372,7 +305,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -383,7 +316,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -394,7 +327,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -405,7 +338,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If he fails, the bailiff will just force another local man to fix it. Do you want that?",
@@ -416,7 +349,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Kurva, fine. It's piped in from the springs at Bylany along the brook, on monastery land. Every miner knows it.",
@@ -427,7 +360,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -438,7 +371,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -449,7 +382,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's piped in from the springs at Bylany, on the monastery's land.",
@@ -460,10 +393,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Bylany? The monastery lands! That makes sense. Thank you, lad. As promised, avoid the butcher for credit, but the baker is generous.",
+          "text": "Bylany, on the monastery lands! That explains everything. Thank you, lad, here are your twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -471,46 +404,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2ce1b27ac5b9:npc_quest_text.offer",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5fca71286f7c_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.agreed",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hannes the water flows from Bylany, and he paid me with advice on who gives credit at the market.",
+          "text": "I told Hannes Fuchs the fountain water runs from springs at Bylany, and he paid me twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2ce1b27ac5b9` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -564,20 +508,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -585,18 +540,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -607,7 +562,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -618,7 +573,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -629,7 +584,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -640,7 +595,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -651,7 +606,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If he fails, the bailiff will just force another local man to fix it. Do you want that?",
@@ -662,7 +617,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Kurva, fine. It's piped in from the springs at Bylany along the brook, on monastery land. Every miner knows it.",
@@ -673,7 +628,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -684,7 +639,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -695,7 +650,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's piped in from the springs at Bylany, on the monastery's land.",
@@ -706,10 +661,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Bylany? The monastery lands! That makes sense. Thank you, lad. As promised, avoid the butcher for credit, but the baker is generous.",
+          "text": "Bylany, on the monastery lands! That explains everything. Thank you, lad, here are your twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -717,46 +672,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2ce1b27ac5b9:npc_quest_text.offer",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5fca71286f7c_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.agreed",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hannes the water flows from Bylany, and he paid me with advice on who gives credit at the market.",
+          "text": "I told Hannes Fuchs the fountain water runs from springs at Bylany, and he paid me twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2ce1b27ac5b9` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -808,20 +774,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -829,7 +806,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -840,7 +817,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -851,18 +828,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -873,7 +850,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -884,7 +861,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -895,7 +872,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -906,7 +883,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -917,7 +894,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If he fails, the bailiff will just force another local man to fix it. Do you want that?",
@@ -928,7 +905,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Let the bailiff take him! I'm not doing a Prague man's job for him.",
@@ -939,7 +916,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hannes Fuchs wants to know where the town's water comes from.",
+          "ui_prompt": "Hannes Fuchs wants to know where the town's water comes from.",
+          "string_name": "moonshine_names_q_5fca71286f7c_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_5fca71286f7c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Alan",
+          "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_5fca71286f7c_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me where it comes from, or I'll drag you outside and beat it out of you.",
@@ -950,18 +949,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Alan",
-          "text": "Try it, lad! I swing a pick all day, I'll happily break your nose!",
+          "text": "Sakra, alright! It comes from the springs at Bylany, on the abbey's land.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_5fca71286f7c_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_5fca71286f7c_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_5fca71286f7c_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -972,7 +971,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -983,7 +982,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's piped in from the springs at Bylany, on the monastery's land.",
@@ -994,10 +993,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Bylany? The monastery lands! That makes sense. Thank you, lad. As promised, avoid the butcher for credit, but the baker is generous.",
+          "text": "Bylany, on the monastery lands! That explains everything. Thank you, lad, here are your twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1005,46 +1004,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2ce1b27ac5b9:npc_quest_text.offer",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.agreed",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hannes the water flows from Bylany, and he paid me with advice on who gives credit at the market.",
+          "text": "I told Hannes Fuchs the fountain water runs from springs at Bylany, and he paid me twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2ce1b27ac5b9` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1104,20 +1114,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1125,7 +1146,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -1136,7 +1157,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -1147,18 +1168,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -1169,7 +1190,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -1180,7 +1201,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -1191,7 +1212,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -1202,7 +1223,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -1213,7 +1234,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me where it comes from, or I'll drag you outside and beat it out of you.",
@@ -1224,7 +1245,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Sakra, alright! It comes from the springs at Bylany, on the abbey's land.",
@@ -1235,7 +1256,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -1246,7 +1267,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -1257,7 +1278,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's piped in from the springs at Bylany, on the monastery's land.",
@@ -1268,10 +1289,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Bylany? The monastery lands! That makes sense. Thank you, lad. As promised, avoid the butcher for credit, but the baker is generous.",
+          "text": "Bylany, on the monastery lands! That explains everything. Thank you, lad, here are your twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1279,46 +1300,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2ce1b27ac5b9:npc_quest_text.offer",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5fca71286f7c_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.agreed",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hannes the water flows from Bylany, and he paid me with advice on who gives credit at the market.",
+          "text": "I told Hannes Fuchs the fountain water runs from springs at Bylany, and he paid me twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2ce1b27ac5b9` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1374,20 +1406,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1395,7 +1438,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -1406,7 +1449,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -1417,18 +1460,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -1439,7 +1482,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -1450,7 +1493,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -1461,7 +1504,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -1472,7 +1515,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -1483,7 +1526,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's a purse for your trouble. Just tell me where the water is.",
@@ -1494,7 +1537,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Now you're talking sense. The pipes run from the Bylany springs along the brook, on monastery land.",
@@ -1505,7 +1548,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -1516,7 +1559,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -1527,7 +1570,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's piped in from the springs at Bylany, on the monastery's land.",
@@ -1538,10 +1581,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Bylany? The monastery lands! That makes sense. Thank you, lad. As promised, avoid the butcher for credit, but the baker is generous.",
+          "text": "Bylany, on the monastery lands! That explains everything. Thank you, lad, here are your twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1549,46 +1592,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "The water's Bylany's, but without the abbey's plan to find the leak, the bailiff will take me. Kunz Neumann holds it. It's a heavy parchment with the Sedletz seal. Bring it, and Lene will give you a hot meal and a place by the fire.",
+          "text": "The water comes from Bylany! But without the abbey's plan to trace the conduits, I'll never find the leak, and the bailiff will take me for the levy. Kunz Neumann holds the parchment. Bring it to me, and my Lene will fix you a hot meal and a place by the fire.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "2ce1b27ac5b9:npc_quest_text.offer",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_5fca71286f7c_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Hannes Fuchs",
-          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Hannes Fuchs",
+          "text": "Thank the saints! He lodges right by Jewish Street. Just head north-east from here, past the baker's and the old well. Please, don't let him turn you away!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2ce1b27ac5b9_gv_agreed",
+          "provenance": "2ce1b27ac5b9:npc_quest_lines.agreed",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Hannes the water flows from Bylany, and he paid me with advice on who gives credit at the market.",
+          "text": "I told Hannes Fuchs the fountain water runs from springs at Bylany, and he paid me twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `2ce1b27ac5b9` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1642,20 +1696,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1663,7 +1728,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -1674,7 +1739,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -1685,18 +1750,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -1707,7 +1772,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -1718,7 +1783,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -1729,7 +1794,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -1740,7 +1805,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alan said the old springs have dried up completely.",
@@ -1751,10 +1816,10 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Dried up? No, that means I'm ruined! The bailiff will have me sent off to the muster for sure. The baker gives credit, but avoid the butcher. Leave me to weep.",
+          "text": "Dried up completely? God help me, I'm ruined! Take your twenty groschen and leave me to weep.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_lie_reply",
           "provenance": "npc_quest_lines.lie_reply",
@@ -1762,7 +1827,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Hannes the springs had dried up completely. He swallowed the lie without question and paid me by telling me who in the market gives credit.",
@@ -1810,20 +1875,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1831,7 +1907,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -1842,7 +1918,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -1853,18 +1929,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -1875,7 +1951,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -1886,7 +1962,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -1897,7 +1973,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hannes Fuchs wants to know where the town's water comes from.",
@@ -1908,7 +1984,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Tell the Prague man he's paid a council wage to know his trade, and he can go find it himself!",
@@ -1919,7 +1995,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If he fails, the bailiff will just force another local man to fix it. Do you want that?",
@@ -1930,7 +2006,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Alan",
           "text": "Kurva, fine. It's piped in from the springs at Bylany along the brook, on monastery land. Every miner knows it.",
@@ -1941,7 +2017,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan told me the town gets its water from the springs at Bylany.",
@@ -1952,7 +2028,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -1963,7 +2039,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I know the answer, but I'm keeping it to myself.",
@@ -1974,7 +2050,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "You went all that way and won't speak? Go to hell! I have a dry fountain to fix and no time for games.",
@@ -1985,7 +2061,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I refused to tell Hannes what Alan said about the water, so he gave me nothing.",
@@ -2043,20 +2119,31 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2064,18 +2151,18 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -2086,7 +2173,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -2097,7 +2184,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -2108,7 +2195,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Alan dies before errand completes.",
@@ -2119,7 +2206,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan is dead. I should go back and tell Hannes that his secret died with the miner.",
@@ -2130,7 +2217,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -2141,7 +2228,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alan is dead, so he won't be telling anyone.",
@@ -2152,7 +2239,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Dead? Then I'm truly lost. The bailiff will send me to the mud for sure. Get out of here!",
@@ -2163,7 +2250,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alan died, taking the secret of the water with him. I went back and broke the bad news to Hannes.",
@@ -2207,20 +2294,31 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Hannes Fuchs",
+          "text": "<weeping> What am I going to do? The fountain is dry and I have no map!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5fca71286f7c_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5fca71286f7c_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "Why are you sitting by a dry fountain crying?",
+          "ui_prompt": "Why are you sitting by a dry fountain crying?",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
-          "text": "Please, you must help me! The apprentice stole the plans, and I don't know where the fountain water comes from! Alan at the tavern knows, but he hates Prague men. Ask him, and I'll tell you who gives credit at the market.",
+          "text": "Please, the apprentice fled with every map and I don't know where the fountain water comes from! Alan the miner knows, but he hates Prague men. Get the answer from him, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -2228,7 +2326,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did the apprentice take the plans?",
@@ -2239,7 +2337,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "He was owed back wages when the old master was murdered! He panicked, packed every scrap of parchment in the chest and fled into the night.",
@@ -2250,18 +2348,18 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go talk to Alan for you.",
+          "ui_prompt": "I'll go talk to Alan for you.",
           "string_name": "moonshine_names_q_5fca71286f7c_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_5fca71286f7c_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "Thank the Lord! You'll find Alan sitting at the tavern during the day. Just head down the street and see what you can get out of him.",
@@ -2272,7 +2370,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Ask Alan about the water.",
@@ -2283,7 +2381,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Hannes Fuchs needs to know where the town's water comes from. He sent me to the tavern to ask a miner named Alan, who hates him.",
@@ -2294,7 +2392,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Hannes Fuchs",
           "text": "Mein Gott, the bailiff will be making his rounds soon! Did you manage to get anything out of Alan at the tavern?",
@@ -2305,7 +2403,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2316,7 +2414,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Hannes Fuchs",
           "text": "So be it. I'll manage on my own.",
@@ -2327,7 +2425,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Hannes Fuchs I would not be doing it after all.",

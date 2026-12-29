@@ -54,6 +54,8 @@ MALE_CTRLDEFS = "Animations/Mannequin/ADB/kcd_male_controllerdefs.xml"
 
 CLIP_DIR = "Animations/humans/facials/moonshine"
 MALE_DANCE_DIR = "Animations/humans/male/moonshine"
+BFLY_CLIP_DIR = "Animations/animals/moonshine_butterfly"
+BFLY_HAND_CLIP = "Animations/humans/male/moonshine/mn_bfly_hand_loop.caf"
 
 CAF_VERSION = 0x746
 CHUNK_MOTION_PARAMS = 0x3002
@@ -75,6 +77,10 @@ COUPLE_DANCE_MAP = (
     ("quest_wedding_dance_couple_a_player_s", "mn_couple_a_partner_m"),
     ("quest_wedding_dance_couple_b_player_s", "mn_couple_b_partner_m"),
     ("quest_wedding_dance_couple_out_player_s", "mn_couple_out_partner_m"),
+)
+COUPLE_HUG_MAP = (
+    ("quest_hug_short_m", "mn_hug_short_partner_m"),
+    ("quest_hug_long_m", "mn_hug_long_partner_m"),
 )
 
 
@@ -824,6 +830,83 @@ def patch_tests_male_adb(adb_bytes: bytes) -> bytes:
             text,
             count=1,
         )
+
+    def hug_tag_block(tag_name: str, guid_body: str, guid_look: str, clip: str, blend_in: str) -> str:
+        return (
+            f"<{tag_name}>{nl}"
+            f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="{guid_look}" Tags="Scope_Looking">{nl}'
+            f"\t\t\t\t<ProcLayer>{nl}"
+            f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.2" />{nl}'
+            f'\t\t\t\t\t<Procedural type="" />{nl}'
+            f"\t\t\t\t</ProcLayer>{nl}"
+            f"\t\t\t</Fragment>{nl}"
+            f'\t\t\t<Fragment BlendOutDuration="0.2" GUID="{guid_body}" Tags="">{nl}'
+            f"\t\t\t\t<AnimLayer>{nl}"
+            f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="{blend_in}" />{nl}'
+            f'\t\t\t\t\t<Animation name="{clip}" />{nl}'
+            f"\t\t\t\t</AnimLayer>{nl}"
+            f"\t\t\t\t<ProcLayer>{nl}"
+            f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+            f'\t\t\t\t\t<Procedural type="ColliderMode">{nl}'
+            f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+            f'\t\t\t\t\t\t\t<ColliderMode value="Interactive" />{nl}'
+            f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+            f"\t\t\t\t\t</Procedural>{nl}"
+            f"\t\t\t\t</ProcLayer>{nl}"
+            f"\t\t\t\t<ProcLayer>{nl}"
+            f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+            f'\t\t\t\t\t<Procedural type="MovementControlMethod">{nl}'
+            f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+            f'\t\t\t\t\t\t\t<Horizontal value="2" />{nl}'
+            f'\t\t\t\t\t\t\t<Vertical value="0" />{nl}'
+            f'\t\t\t\t\t\t\t<XyMove value="0" />{nl}'
+            f'\t\t\t\t\t\t\t<ZMove value="0" />{nl}'
+            f'\t\t\t\t\t\t\t<Rotate value="0" />{nl}'
+            f'\t\t\t\t\t\t\t<Velocity value="0" />{nl}'
+            f'\t\t\t\t\t\t\t<Inertia value="0" />{nl}'
+            f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+            f"\t\t\t\t\t</Procedural>{nl}"
+            f"\t\t\t\t</ProcLayer>{nl}"
+            f"\t\t\t\t<ProcLayer>{nl}"
+            f'\t\t\t\t\t<Blend ExitTime="0" StartTime="0" Duration="0.3" />{nl}'
+            f'\t\t\t\t\t<Procedural type="PositionAdjustAlignBone">{nl}'
+            f"\t\t\t\t\t\t<ProceduralParams>{nl}"
+            f'\t\t\t\t\t\t\t<UseZAxis value="false" />{nl}'
+            f'\t\t\t\t\t\t\t<RotateInAll value="false" />{nl}'
+            f'\t\t\t\t\t\t\t<AlignWOBone value="false" />{nl}'
+            f'\t\t\t\t\t\t\t<ForceAfterBlendIn value="false" />{nl}'
+            f"\t\t\t\t\t\t</ProceduralParams>{nl}"
+            f"\t\t\t\t\t</Procedural>{nl}"
+            f"\t\t\t\t</ProcLayer>{nl}"
+            f"\t\t\t</Fragment>{nl}"
+            f"\t\t</{tag_name}>"
+        )
+
+    hug_replacements = (
+        (
+            "Test_SynchroWalk_Fail_Capon",
+            "7de88b6f-8789-4a84-8184-615cd8ea3dbc",
+            "c231a101-55de-4d92-b2a0-6388a27d5d65",
+            "mn_hug_short_partner_m",
+            "0.3",
+        ),
+        (
+            "Test_SynchroWalk_V3_Fail_Capon",
+            "8b733d3e-0af7-44e2-807c-c539bfc501aa",
+            "c231a102-55de-4d92-b2a0-6388a27d5d65",
+            "mn_hug_long_partner_m",
+            "0.4",
+        ),
+    )
+    for tag_name, guid_body, guid_look, clip, blend_in in hug_replacements:
+        pat = re.compile(rf"<{tag_name}>.*?</{tag_name}>", re.DOTALL)
+        if not pat.search(text):
+            raise SystemExit(f"<{tag_name}> not found in {TESTS_MALE_ADB}")
+        text = pat.sub(
+            hug_tag_block(tag_name, guid_body, guid_look, clip, blend_in),
+            text,
+            count=1,
+        )
     return text.encode("utf-8")
 
 
@@ -1031,36 +1114,162 @@ def write_pak(path: Path, members: dict[str, bytes]) -> None:
             z.writestr(info, members[name], compress_type=zipfile.ZIP_STORED)
 
 
+def synthesize_male_hand_hold_clip(male_chr_bytes: bytes) -> bytes:
+    """Synthesize a gentle 60-frame looping upper-arm/finger clip `mn_bfly_hand_loop.caf` on `male.chr`
+    that raises Henry's right hand ~0.37 m in front of his eyes with his right index finger extended
+    horizontally as a perch, while leaving Spine/Head/camera/legs untouched."""
+    import tempfile
+    import kcd2_body_anim as kba
+
+    bones = kba.read_skeleton(male_chr_bytes)
+    by_name = {b.name: b for b in bones}
+    bind_w = {b.name: kba.mat3_from_34(b.b2w) for b in bones}
+    ident = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+
+    def make_basis_neg_x(dir_to_child: tuple[float, float, float], up_hint: tuple[float, float, float]) -> tuple[float, ...]:
+        """Build 3x3 world rotation matrix whose -X column points along `dir_to_child` (male.chr arm convention)."""
+        dx, dy, dz = dir_to_child
+        dl = math.sqrt(dx * dx + dy * dy + dz * dz) or 1.0
+        # +X is opposite dir_to_child
+        xx, xy, xz = -dx / dl, -dy / dl, -dz / dl
+        ux, uy, uz = up_hint
+        # Z = X cross Y_approx -> let's make Y orthogonal to X along up_hint, then Z = X cross Y
+        dot = ux * xx + uy * xy + uz * xz
+        yx, yy, yz = ux - dot * xx, uy - dot * xy, uz - dot * xz
+        yl = math.sqrt(yx * yx + yy * yy + yz * yz) or 1.0
+        yx, yy, yz = yx / yl, yy / yl, yz / yl
+        zx = xy * yz - xz * yy
+        zy = xz * yx - xx * yz
+        zz = xx * yy - xy * yx
+        return (
+            xx, yx, zx,
+            xy, yy, zy,
+            xz, yz, zz,
+        )
+
+    target_bones = [
+        "RightShoulder", "RightArm", "RightArmRoll", "RightArmRoll1",
+        "RightForeArm", "RightForeArmRoll", "RightForeArmRoll1", "RightForeArmRoll2",
+        "RightHand", "RightInHandPinky", "RightInHandRing",
+        "RightHandIndex1", "RightHandIndex2", "RightHandIndex3",
+        "RightHandMiddle1", "RightHandMiddle2", "RightHandMiddle3",
+        "RightHandRing1", "RightHandRing2", "RightHandRing3",
+        "RightHandPinky1", "RightHandPinky2", "RightHandPinky3",
+        "RightHandThumb1", "RightHandThumb2", "RightHandThumb3",
+    ]
+    present = {nm for nm in target_bones if nm in by_name}
+    rot_tracks: dict[int, list[tuple[float, float, float, float]]] = {by_name[nm].cid: [] for nm in present}
+
+    n_frames = 61  # 2.0 s @ 30 fps subtle breathing hold
+    for fi in range(n_frames):
+        ph = 2.0 * math.pi * (fi / float(n_frames - 1))
+        breath = math.sin(ph) * 0.008
+
+        # Desired world directions for RightArm -> RightForeArm -> RightHand -> Index finger:
+        # RightArm at (+0.186, -0.015, +1.386) -> elbow forward/down/inward (+0.02, +0.20, -0.15) -> elbow ~(+0.20, +0.19, +1.24)
+        r_arm_w = make_basis_neg_x((+0.02, +0.23, -0.04), (0.0, 0.0, -1.0))
+        # RightForeArm from elbow -> wrist forward/up/inward so fingertip sits cleanly above the bottom HUD bar!
+        r_fore_w = make_basis_neg_x((-0.12, +0.22, +0.34 + breath), (0.0, -0.5, -0.86))
+        # RightHand points across-and-forward (-0.78, +0.60, +0.16) with dorsal back of hand facing camera/up
+        r_hand_w = make_basis_neg_x((-0.78, +0.60, +0.16 + breath * 0.5), (0.15, 0.25, -0.95))
+        # Extended horizontal index finger perch!
+        r_idx_w = make_basis_neg_x((-0.88, +0.46, +0.08), (0.05, 0.20, -0.98))
+
+        cur_w: dict[str, tuple[float, ...]] = {}
+        for b in bones:
+            pname = bones[b.parent].name if b.parent >= 0 else None
+            p_bind = bind_w[pname] if pname else ident
+            p_cur = cur_w[pname] if pname else ident
+            r_bind_loc = kba.mat3_mul(kba.mat3_T(p_bind), bind_w[b.name])
+
+            if b.name == "RightArm" or b.name.startswith("RightArmRoll"):
+                r_w = r_arm_w
+            elif b.name == "RightForeArm" or b.name.startswith("RightForeArmRoll"):
+                r_w = r_fore_w
+            elif b.name == "RightHand":
+                r_w = r_hand_w
+            elif b.name in ("RightHandIndex1", "RightHandIndex2", "RightHandIndex3"):
+                r_w = r_idx_w
+            elif b.name.startswith(("RightHandMiddle", "RightHandRing", "RightHandPinky")):
+                # Gently curl non-index fingers 52 deg per joint around local Z/Y into palm
+                r_curl = kba.mat3_rot_z(-52.0)
+                r_w = kba.mat3_mul(p_cur, kba.mat3_mul(r_bind_loc, r_curl))
+            elif b.name.startswith("RightHandThumb"):
+                r_curl = kba.mat3_rot_z(-22.0)
+                r_w = kba.mat3_mul(p_cur, kba.mat3_mul(r_bind_loc, r_curl))
+            else:
+                r_w = kba.mat3_mul(p_cur, r_bind_loc)
+
+            cur_w[b.name] = r_w
+            if b.name in present:
+                r_loc = kba.mat3_mul(kba.mat3_T(p_cur), r_w)
+                rot_tracks[b.cid].append(kba.mat3_to_quat_9(r_loc))
+
+    with tempfile.NamedTemporaryFile(suffix=".caf", delete=False) as tf:
+        tmp_path = Path(tf.name)
+    try:
+        kba.write_body_caf(tmp_path, rot_tracks, {}, list(range(n_frames)), fps=30.0, loop=True)
+        return tmp_path.read_bytes()
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def read_butterfly_clips(folder: Path | None = None) -> dict[str, bytes]:
+    if folder is None:
+        repo_root = Path(__file__).resolve().parent.parent
+        bfly_dir = repo_root / "mod/assets/pak" / BFLY_CLIP_DIR
+    else:
+        bfly_dir = folder
+    if not bfly_dir.is_dir():
+        return {}
+    return {
+        "%s/%s" % (BFLY_CLIP_DIR, Path(p).name): Path(p).read_bytes()
+        for p in sorted(glob.glob(str(bfly_dir / "*.caf")))
+    }
+
+
 def build(
     game: Path,
     mouth_clips: dict[str, bytes],
     out: Path,
     chrparams: bool,
     couple_dance: bool,
+    butterfly_clips_dir: Path | None = None,
 ) -> None:
     members: dict[str, bytes] = {}
     all_img_clips: dict[str, bytes] = dict(mouth_clips)
     template_stems: dict[str, str] = {}
+
+    bfly_clips = read_butterfly_clips(butterfly_clips_dir)
+    all_img_clips.update(bfly_clips)
 
     wanted_anim = [IMG]
     if couple_dance:
         wanted_anim.extend([FEMALE_QUEST_DBA, TESTS_MALE_ADB, MALE_QUEST_ADB, MALE_CTRLDEFS])
     anim_files = read_from_paks([str(game / "Data" / IMG_PAK)], tuple(wanted_anim))
 
+    char_paks = sorted(glob.glob(str(game / "Data" / "IPL_Characters*.pak")))
     if couple_dance:
-        char_paks = sorted(glob.glob(str(game / "Data" / "IPL_Characters*.pak")))
         chrs = read_from_paks(char_paks, (FEMALE_CHR, MALE_CHR))
         retargeted = retarget_couple_dance_clips(
             anim_files[FEMALE_QUEST_DBA], chrs[FEMALE_CHR], chrs[MALE_CHR],
-            clip_map=COUPLE_DANCE_MAP, synthesize_camera=True,
+            clip_map=COUPLE_DANCE_MAP + COUPLE_HUG_MAP, synthesize_camera=True,
         )
         for caf_path, (caf_bytes, src_stem) in retargeted.items():
             members[caf_path] = caf_bytes
             all_img_clips[caf_path] = caf_bytes
             template_stems[caf_path] = src_stem
+        hand_bytes = synthesize_male_hand_hold_clip(chrs[MALE_CHR])
+        members[BFLY_HAND_CLIP] = hand_bytes
+        all_img_clips[BFLY_HAND_CLIP] = hand_bytes
         members[MALE_CTRLDEFS] = patch_male_controllerdefs(anim_files[MALE_CTRLDEFS])
         members[TESTS_MALE_ADB] = patch_tests_male_adb(anim_files[TESTS_MALE_ADB])
         members[MALE_QUEST_ADB] = patch_male_quest_adb(anim_files[MALE_QUEST_ADB])
+    elif bfly_clips:
+        chrs = read_from_paks(char_paks, (MALE_CHR,))
+        hand_bytes = synthesize_male_hand_hold_clip(chrs[MALE_CHR])
+        members[BFLY_HAND_CLIP] = hand_bytes
+        all_img_clips[BFLY_HAND_CLIP] = hand_bytes
 
     members[IMG] = with_headers(anim_files[IMG], all_img_clips, template_stems)
 
@@ -1076,7 +1285,9 @@ def build(
     if mouth_clips:
         desc.append("%d mouth clips" % len(mouth_clips))
     if couple_dance:
-        desc.append("4 retargeted male couple-dance clips + tests_male.adb bindings")
+        desc.append("4 couple-dance + 2 hug retargeted male clips + tests_male.adb bindings")
+    if bfly_clips:
+        desc.append("%d butterfly/moth clips + mn_bfly_hand_loop" % len(bfly_clips))
     print("  %s: %s in %s" % (out, ", ".join(desc), IMG), file=sys.stderr)
 
 
@@ -1100,6 +1311,12 @@ def main() -> None:
         help="optional folder of mouth-shape clips (mn_vis_*.caf)",
     )
     ap.add_argument(
+        "--butterfly-clips",
+        type=Path,
+        default=None,
+        help="optional folder of butterfly/moth clips (*.caf)",
+    )
+    ap.add_argument(
         "--couple-dance",
         action="store_true",
         help="retarget Warhorse couple-dance partner clips onto male.chr and patch male_party.adb",
@@ -1114,14 +1331,21 @@ def main() -> None:
     args = ap.parse_args()
 
     mouth_clips = read_clips(args.clips)
-    if not mouth_clips and not args.couple_dance:
+    if not mouth_clips and not args.couple_dance and args.butterfly_clips is None:
         print("  no mouth-shape or couple-dance clips requested; no animation override", file=sys.stderr)
         return
     if not args.out:
         raise SystemExit("--out is needed to build")
     if not args.game:
         raise SystemExit("--game is needed for the base files")
-    build(Path(args.game).expanduser(), mouth_clips, args.out, args.chrparams, args.couple_dance)
+    build(
+        Path(args.game).expanduser(),
+        mouth_clips,
+        args.out,
+        args.chrparams,
+        args.couple_dance,
+        args.butterfly_clips,
+    )
 
 
 if __name__ == "__main__":

@@ -1,41 +1,40 @@
-# Midnight Milk (`7f22a52013d7`) — Score: **78.0 / 100** (`NEEDS_HUMAN_DECISION`)
+# Midnight Milk (`7f22a52013d7`) — Score: **78.5 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Midnight Milk* (`feed-the-fairies`) | **Kind**: `leave` | **Level**: `trosecko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
-- **Score Cap Applied**: *Capped at 78 (Promised physical item has empty `reward_class`)* (Raw uncapped score: `80.7`)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A highly authentic, well-grounded micro-quest about rural superstition that effectively captures the tension between Christian vows and pagan folk remedies. The primary issues are mechanical (missing reward items and generic openers) and a slight epistemic exaggeration in the 'lied' journal log. With these polished, it will seamlessly integrate into the base game.
+**Summary:** Midnight Milk is a highly authentic, grounded micro-quest that successfully adapts a historical folklore practice (leaving milk for fairies/old gods to cure dry cows). The tone, stakes, and gallows humor are excellent. However, there are significant bio/knowledge gating issues: Vendula's post-quest knowledge node contains her quest offer, and her secret vow is available as an ungated conversation topic, spoiling the quest's exposition. Minor epistemic polish is needed on Henry's dialogue.
 
-**Player Experience:** The player encounters a terrified farmwife whose livelihood is failing. She asks Henry to perform a secretive midnight ritual. The ambient animal cry at the idols grounds her superstition in a mundane but atmospheric event. The ability to lie or withhold the truth adds nice roleplaying texture to a simple delivery quest.
+**Player Experience:** The player encounters a terrified farmer's wife who asks them to sneak into the woods at midnight with an offering. The task is simple but atmospheric. The option to lie by guessing what would happen if the milk was left is a nice touch. The hand-in rewards the player with cheese and eggs, fitting the domestic stakes perfectly.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **17.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **78.0** | **100.0** |
+| **Overall Quality Score** | **78.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Solid, domestic stakes with a clear cause-and-effect. The 'quiet' hand-in path feels slightly unmotivated as written, but the core premise is robust. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally clean, but the journal for the 'lied' path exaggerates what Henry actually says to Vendula. |
-| **Voice & Journal Fluency** | **4 / 5** | Vendula's panic is well-written, but the scene relies on a generic opener and lacks a walk-up hook. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Perfect application of 'belief is sincere, explanation is mundane'. The use of old idols and midnight offerings is spot-on for 1403 Bohemia. |
-| **Fun, Stakes & Agency** | **4 / 5** | A simple fetch quest elevated by strong atmosphere (midnight woods) and a satisfying, character-driven reward (cheese and eggs). |
+| **Narrative Sense & Causality** | **4 / 5** | The plot and mechanics align perfectly, though the 'something cried out' is left slightly too ambiguous rather than definitively mundane. |
+| **Epistemic Hygiene & Stitching** | **3 / 5** | Henry brings up 'fairies' before Vendula does, and the journal for the lie path claims Henry said the fairies 'cried out in thanks' when he only said he heard something 'moving'. |
+| **Voice & Journal Fluency** | **5 / 5** | Vendula's voice is perfectly grounded in a 1403 commoner's register, and Henry's journals (especially the giver-dead log) hit the exact KCD2 tone. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of 14th-century Bohemian folk religion existing in the cracks of Christianity, with entirely mundane stakes. |
+| **Fun, Stakes & Agency** | **4 / 5** | A great atmospheric micro-quest. The stakes are real for the giver, and the 'lie' path is cleverly implemented. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Midnight Milk*) | **`SYMPATHETIC`** | Faithfully reproduces the original story's premise of a desperate wife seeking to placate the 'old gods' for her dry cows, complete with the ambiguous animal noise resolution. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellent reflection of the Synodal Statutes of Prague and Hradec Manuscript, showcasing the persistent rural reliance on folk charms and offerings despite ecclesiastical bans. |
+| **Source Story Adaptation** (`stories.md`: *Midnight Milk*) | **`SYMPATHETIC`** | The quest perfectly captures the spirit and mechanics of the source story, retaining the midnight offering, the animal noise, and the domestic stakes. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The practice of leaving milk/offerings at old idols or stones for livestock health is well-attested in the 1349 Synodal Statutes of Prague, and the script treats the belief with the exact mix of sincerity and secrecy required. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Synodal Statutes of Prague (Statuta synodalia Arnesti, 1349 & 1360s)** (*Primary Period Work / Event*, 1349–1390s · Archdiocese of Prague): Ecclesiastical prohibitions from pre-Hussite Bohemia provide primary evidence that rural households continued leaving nocturnal offerings at stones, springs, and woods to protect dairy cattle.
@@ -100,31 +99,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Vendula's freeform knowledge nodes leak quest information. Her 'fairies_offering' node is gated to appear AFTER the quest, yet contains the quest offer dialogue. Her 'unkept_vow' node is ungated, spoiling her secret confession before the quest begins.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Vendula (`tsem_woman_13`) | housekeeper | villager_or_trade (~188g, pool clothes_villager_female): e.g. Common ladies shoes; Festive dress; Bonnet | **`UPDATE_BIO`** | Gating on 'fairies_offering' is backward, and 'unkept_vow' is an ungated spoiler. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here's the ` — slate: 'a round of cheese and a basket of eggs, and a word of thanks nobody else is to hear'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Vendula promises and explicitly hands over cheese and eggs, but `reward_class` is empty, so Henry receives nothing in his inventory.)
-  - *Current text:* "God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Add standard cheese and egg items to `reward_class`.
-  - **Option 5:** Rewrite `thanks` to offer a few groschen instead, setting `reward_groschen` to a small amount.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
 ### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MINOR] L02** (epistemic) at `npc_quest_lines.log_completed_lied` (npc_quest_lines.log_completed_lied): Journal bleed: The log claims Henry told Vendula the fairies 'cried out in thanks', but Henry's spoken lie only states he 'heard something moving in the dark'.
-  - *Proposed Rewrite:* "I told Vendula I left the offering and heard something moving in the dark. She took it as a sign the fairies were appeased and gave me the cheese and eggs anyway."
-- **[POLISH] L05** (bible_period) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Uses a compass bearing ('south-east') rather than purely relying on landmarks.
-  - *Proposed Rewrite:* "Thank you, lad! Just follow the path past the lower mill. The idols sit right out in the open."
-- **[POLISH] L06** (voice_fluency) at `npc_quest_lines.quiet` (npc_quest_lines.quiet): Henry's refusal to tell her what he heard feels unmotivated. Making it sound like he's spooked fits the atmosphere better.
-  - *Proposed Rewrite:* "I left the jug where you asked, but I'm not speaking of what I heard in those woods. It's bad luck."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing walk-up hook. The giver stands silently before the dialogue menu opens.
-  - *Proposed Rewrite:* "You look like a capable lad. Come here a moment, I need a quiet word."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic opener instead of reacting to Vendula's anxious demeanor.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look worried. Is something wrong?"
+- **[BLOCKER] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Vendula:fairies_offering].text` (npc_knowledge[Vendula:fairies_offering].text): The knowledge node is gated `after_quest='7f22a52013d7'`, meaning it only appears when the quest is done. However, the text is the quest offer ('I need someone to take a jug of milk...'). This makes no sense post-quest.
+  - *Proposed Bio Update:* "The milk is flowing again, praise be! I knew the old ones just wanted their due. Thomas thinks it was the new feed, but we know better, eh?"
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Vendula:unkept_vow].after_quest` (npc_knowledge[Vendula:unkept_vow].after_quest): The node is UNGATED, meaning Henry can ask her about her broken vow to the Virgin before the quest starts, spoiling the twist in `more_reply`.
+  - *Proposed Bio Update:* "7f22a52013d7"
+- **[MINOR] L03** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.more` (P1.04): Henry asks 'And what makes you think it's the fairies?' but Vendula only mentioned 'a curse' and 'old idols' in the offer.
+  - *Proposed Rewrite:* "Old idols? What makes you think this curse is from them?"
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_lied` (P3.13): The journal says Henry told Vendula the fairies 'cried out in thanks', but his actual lie dialogue was just 'heard something moving in the dark'.
+  - *Proposed Rewrite:* "I told Vendula I left the milk and heard something moving in the dark. She believed the fairies took it and gave me the cheese and eggs anyway."
+- **[POLISH] L05** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_left` (P1.11): The KCD2 bible prefers supernatural events to be gently deflated by mundane reality. 'Something cried out' is a bit too ambiguous; implying it was just an animal fits Henry's voice better.
+  - *Proposed Rewrite:* "I put the jug of milk down by the old idols in the woods. Soon after, a fox or some other beast cried out from the dark."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -143,11 +143,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Plays out smoothly, though reward items are missing mechanically. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Hygiene holds up perfectly when skipping the lore. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Journal log exaggerates Henry's lie ('cried out in thanks' vs 'heard something moving'). |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Henry's refusal to speak works, though adding a superstitious tinge would sell the delivery better. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry asks about fairies before Vendula mentions them. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Flows well. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Journal claims Henry said they 'cried out in thanks', but dialogue only says he heard something moving. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Good pushback from the giver. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard abandon flow. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -159,27 +159,28 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Vendula:** *"My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs."*
-3. **Pick Choice:** `"Why do you think the fairies did this?"` → **Henry:** *"Why do you think the fairies did this?"*
-4. **Vendula:** *"It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Vendula:** *"Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open."*
-7. **HUD Objective:** `Leave the jug of milk at the old idols at midnight.`
-8. **Journal Entry:** *"Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies."*
-9. **World Action:** Place jug of milk at the old idols in the wood below Semin.
-10. **Journal Entry:** *"I put the jug of milk down by the old idols in the woods. Soon after, something cried out from the dark."*
-11. **Opening Greeting (Vendula):** *"Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it."*
-12. **Pick Choice:** `"I left the jug where you asked. Soon after I put it down, something cried out from the dark."` → **Henry:** *"I left the jug where you asked. Soon after I put it down, something cried out from the dark."*
-13. **Vendula:** *"God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again."*
-14. **Journal Entry:** *"I told Vendula about the strange cry I heard in the woods. She took it as proof the fairies were appeased and handed over the cheese and eggs."*
+1. **Opening Greeting (Vendula):** *"Ay! You there, lad. You look like a man who knows how to keep a secret."*
+2. **Pick Choice:** `"You look troubled. What kind of secret?"` → **Henry:** *"You look troubled. What kind of secret?"*
+3. **Vendula:** *"My cows are dry, lad. I fear a curse! Take this jug of milk to the old idols in the wood below Semine around midnight and listen for what happens. Thomas and the priest can't know. I'll pay you in cheese and eggs."*
+4. **Pick Choice:** `"And what makes you think it's the fairies?"` → **Henry:** *"And what makes you think it's the fairies?"*
+5. **Vendula:** *"It's my own fault. I made a holy vow last winter and never kept it. Now the old ones smell the sin on me and take their due."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Vendula:** *"Thank you, lad! Head south-east from the door here, just a short walk past the lower mill. The idols sit right out in the open."*
+8. **HUD Objective:** `Leave the jug of milk at the old idols at midnight.`
+9. **Journal Entry:** *"Vendula's dairy cows have gone dry. She wants me to take a jug of milk to the old idols in the wood below Semine at midnight to appease the fairies."*
+10. **World Action:** Place jug of milk at the old idols in the wood below Semin.
+11. **Journal Entry:** *"I put the jug of milk down by the old idols in the woods. Soon after, something cried out from the dark."*
+12. **Opening Greeting (Vendula):** *"Ay, lad, is it done? Tell me you left the milk in the woods before Thomas catches wind of it."*
+13. **Pick Choice:** `"I left the jug where you asked. Soon after I put it down, something cried out from the dark."` → **Henry:** *"I left the jug where you asked. Soon after I put it down, something cried out from the dark."*
+14. **Vendula:** *"God bless you, lad! If they cried out, they took it. Here's the cheese and eggs I promised. Maybe now the milk will flow again."*
+15. **Journal Entry:** *"I told Vendula about the strange cry I heard in the woods. She took it as proof the fairies were appeased and handed over the cheese and eggs."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I left the jug where you asked. Soon after I put…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why do you think the fairies did this?"` → `"I'll help you."` → `"I left the milk where you asked, and heard somet…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why do you think the fairies did this?"` → `"I'll help you."` → `"I left the jug where you asked, but what I heard…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why do you think the fairies did this?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look troubled. What kind of secret?"` → `"I'll help you."` → `"I left the jug where you asked. Soon after I put…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look troubled. What kind of secret?"` → `"And what makes you think it's the fairies?"` → `"I'll help you."` → `"I left the milk where you asked, and heard somet…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look troubled. What kind of secret?"` → `"And what makes you think it's the fairies?"` → `"I'll help you."` → `"I left the jug where you asked, but what I heard…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look troubled. What kind of secret?"` → `"And what makes you think it's the fairies?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

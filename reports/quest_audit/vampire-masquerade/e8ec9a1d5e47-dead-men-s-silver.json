@@ -13,56 +13,56 @@
   "report_md": "vampire-masquerade/e8ec9a1d5e47-dead-men-s-silver.md",
   "scorecard": {
     "quest_id": "e8ec9a1d5e47",
-    "overall_score": 78.5,
-    "raw_score": 83.2,
-    "mechanical_subscore": 23.5,
-    "sense_epistemic_subscore": 21.7,
+    "overall_score": 74.5,
+    "raw_score": 85.2,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 22.1,
     "voice_period_subscore": 22.9,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 4,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
       "voice_fluency": 4,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Generally solid, but the 'lie' branch contains a continuity error where Henry refers to the stolen trinkets (ring, pin, coin) as a 'rag'. Additionally, Ginger's reaction in the 'abandon' branch contradicts his established terror.",
-      "epistemic_hygiene": "Good structural hygiene. Minimal exposition paths work flawlessly, as the location of the coffin is provided in the initial offer. The only slip is Henry citing a 'rag' that was never mentioned.",
-      "voice_fluency": "Ginger's voice is well-written with appropriate profanity, panic, and class markers ('Praise Saint Jude', 'lad'). Henry's lines are mostly practical, but the generic fallback opener and missing greet_offer slightly diminish the natural conversational flow.",
-      "period_bible_fit": "Perfect adherence to KCD2 standards. Directions use local landmarks ('Tarmark', 'wooden gallery past the crossroads'), the superstition is grounded in the reality of mine gas, and the stakes are distinctly low-level and human.",
-      "fun_and_engagement": "A compelling, eerie micro-quest. The stakes are real to the giver, and the player gets to explore a creepy subterranean location with the choice to do the right thing or selfishly keep the silver."
+      "narrative_sense": "Strong plot and consequence, but Ginger's 'abandon' reply ('I'll manage on my own') contradicts the entire premise that he is too terrified to ever return to the tunnels.",
+      "epistemic_hygiene": "Major breach: Henry asks what killed the partner in the `more` prompt, despite the partner's death never having been mentioned yet.",
+      "voice_fluency": "NPC voice is perfectly tuned to an earthy, terrified commoner. Henry's voice slips into a decidedly 20th-century British idiom ('death warmed up') in the opener.",
+      "period_bible_fit": "Flawless KCD2 texture. Superstition offered straight and deflated by events; the use of the abandoned Kuttenberg tunnels and mundane miasma hazards hits the sweet spot.",
+      "fun_and_engagement": "Creepy, atmospheric, and provides a clear moral dilemma. Returning the items out of pity vs keeping them for profit is classically KCD2."
     },
-    "executive_summary": "The quest successfully adapts a spooky premise (looting a 'vampire' corpse) into a grounded 1403 narrative by attributing the supernatural curse to the very real danger of 'bad air' (mine damp) in the Kuttenberg tunnels. The dialogue captures the ruffian voice well, and the landmark directions are excellent. However, there are a few noticeable dialogue slips: Henry inexplicably refers to the stolen grave goods as a 'rag' during the lie branch, Ginger's reaction to Henry abandoning the quest contradicts his terror of the tunnels, and the opening sequence lacks a proper hook.",
-    "player_experience": "Players will enjoy the creepy atmosphere of descending into the dark tunnels to return stolen grave goods. The stakes are clear—Ginger is terrified and sweating from fever—and the mundane explanation of 'bad air' killing his partner provides a great period-accurate deflation of the supernatural. The quest flows well overall, though players might be confused when Henry suddenly mentions returning a 'rag' if they choose to lie, and the opening interaction feels slightly abrupt due to a missing greet hook.",
+    "executive_summary": "The atmospheric 'Dead Men's Silver' adapts a revenant and damp-mine story into a faithful KCD2 micro-quest. It accurately grounds period superstition in mundane reality (foul air in the Kuttenberg tunnels). However, it suffers from a major epistemic breach where Henry psychically learns of a partner's offscreen death before it is spoken, an immersion-breaking modern idiom ('death warmed up'), and a severe visual clash where the explicitly destitute thief wears top-tier plate armour.",
+    "player_experience": "Players will enjoy a spooky, grounded descent into Kuttenberg's old workings, reflecting authentic medieval fears of miasma and the undead. The branches for returning, keeping, or withholding the truth work cleanly. But the illusion cracks if they notice Henry divining the partner's death telepathically, or the 'impoverished' thief wearing heavy poleyns.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Flows well; the explanation of Nickel's death establishes the real danger of the tunnels."
+        "status": "MINOR_ISSUES",
+        "note": "Henry asks about Nickel's death before it is established."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Works perfectly; the core objective and location are given upfront."
+        "note": "Plays out cleanly. Skipping the exposition avoids the epistemic breach."
       },
       {
         "path_id": "giver_lied",
-        "status": "MINOR_ISSUES",
-        "note": "Henry refers to the stolen items as a 'rag', which contradicts the 'trinkets' (ring, pin, coin) established in the bio and dialogue."
+        "status": "PASS",
+        "note": "Henry keeping the items and bluffing the terrified thief works smoothly."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "A bit abrupt, but functional for a player refusing to disclose their actions."
+        "note": "A highly characteristic rogue branch where Henry refuses to reassure the thief."
       },
       {
         "path_id": "abandon",
         "status": "MINOR_ISSUES",
-        "note": "Ginger says 'I'll manage on my own', which directly contradicts his feverish refusal to ever go back down."
+        "note": "Ginger's reaction to Henry abandoning the quest makes him suddenly brave enough to go into the dark himself."
       }
     ],
     "auto_fixable_issues": [
@@ -70,78 +70,93 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "e8ec9a1d5e47",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "npc_quest_lines.lie",
+        "field": "npc_quest_lines.more",
+        "line_ref": "P1.04",
         "current_text": "",
-        "problem": "Henry says 'I put the rag back in the coffin.' Ginger never mentioned a rag; the items are 'trinkets' (a ring, a pin, and a coin).",
-        "proposed_fix": "I put the trinkets back by the coffin. Your bad luck should be over.",
-        "human_options": []
+        "problem": "Henry asks 'What exactly killed your partner down there?' but Ginger only said 'Me and Nickel went down' and never mentioned that Nickel died.",
+        "proposed_fix": "Where's Nickel? Why can't he take them back?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "e8ec9a1d5e47",
-        "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "npc_quest_lines.give_up_reply",
+        "field": "npc_cast[giver:Ginger]",
+        "line_ref": "Ginger's Body",
         "current_text": "",
-        "problem": "Ginger responds to Henry abandoning the quest by saying 'I'll manage on my own.' This contradicts his extreme terror and refusal to ever go back to the tunnels.",
-        "proposed_fix": "Then I'm a dead man. I'll never go back down there... Christ have mercy on me.",
-        "human_options": []
+        "problem": "Ginger's KCD2 body wears expensive poleyns and a long gambeson (~925g), which completely contradicts his bio of extreme poverty, wearing-through boots, and pawning a gambeson for ale money.",
+        "proposed_fix": "Recast Ginger to an impoverished, unarmed beggar or drunkard soul, such as `budovaniLazni_drunkard1`, to match his bio of extreme poverty.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "polish",
+        "severity": "major",
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "e8ec9a1d5e47",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "npc_quest_lines.agreed",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P5.12",
         "current_text": "",
-        "problem": "Ginger asks Henry to return the items but never verbally hands them over. Adding a handover phrase makes the physical exchange clear.",
-        "proposed_fix": "Praise Saint Jude! Here, take the bloody things. Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
-        "human_options": []
+        "problem": "Ginger says 'I'll manage on my own' if Henry abandons the quest, which contradicts his absolute terror and refusal to ever go back into the dark.",
+        "proposed_fix": "Then I'm a dead man. The saints have mercy on my soul, because I'm never going back into that dark.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "e8ec9a1d5e47",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing `greet_offer` leaves the NPC standing silently in a menu state instead of hooking the player with his panic.",
-        "proposed_fix": "Christ... you don't look like you're afraid of the dark, lad. I need help.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "e8ec9a1d5e47",
         "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener 'Is there anything I can help you with?' fails to react to Ginger's obvious distress and sweating fever.",
-        "proposed_fix": "You look like you're about to drop dead. What's wrong?",
-        "human_options": []
+        "line_ref": "P1.02",
+        "current_text": "",
+        "problem": "Henry uses the phrase 'death warmed up', which is a 20th-century modern idiom and breaks period immersion.",
+        "proposed_fix": "You look terrible. What's the matter with you?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "e8ec9a1d5e47",
+        "field": "npc_seed_answer[Ginger:help_0].text",
+        "line_ref": "Ginger's Help Reply",
+        "current_text": "",
+        "problem": "Ginger's generic help reply blurts out 'I'm staying out of the dark from now on' even if asked for directions before the quest begins, leaking his specific trauma out of context.",
+        "proposed_fix": "I'm not doing any favours. You go bother someone else.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "A smart adaptation. The original story's mechanical complexity (Henry catching a disease if he keeps the items) is streamlined into a standard 'return' quest driven by Ginger's terror and fever, preserving the emotional core and moral choice (returning them vs. lying and keeping them) without over-burdening the engine.",
+    "source_sympathy_note": "A highly sympathetic adaptation of the original brief and period Bohemian revenant/miasma chronicles. Framing the partner's death as 'bad air vs dead man's wrath' perfectly fits the KCD2 mandate of sincere superstition mapped to mundane hazards.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Excellent use of the 'bad air' (miasma/mine damp) detail. It perfectly aligns with the KCD rule of 'superstition offered straight, deflated by events' by grounding 14th-century Bohemian revenant/curse fears in the mundane, deadly reality of sealed Kutná Hora vaults."
+    "historical_grounding_note": "Spot-on integration of period archival anxieties (illicit grave looting as recorded in the 1379 Radotín visitation) and the very real dangers of bad air ('damp') in Kutná Hora's deep workings. Toponyms like Tandlmark provide authentic anchor points.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Ginger's visual KCD2 body entirely contradicts his bio. An impoverished alley loiterer who allegedly pawned a gambeson for ale money and has 'soles wearing through' is currently walking around in nearly 1,000 groschen worth of armour (poleyns and a long gambeson). Also, a pre-quest generic help reply leaks his specific terror of 'the dark'.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Ginger",
+        "status": "RECAST_NPC",
+        "note": "Wears heavy/expensive armor (poleyn, long gambeson) contradicting his deep poverty. Needs recast to a beggar/townsman."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "vampire-masquerade",
@@ -194,20 +209,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Jesus Christ... my bones are freezing...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like death warmed up. What's wrong with you?",
+          "ui_prompt": "You look like death warmed up. What's wrong with you?",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "text": "It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -215,7 +241,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What exactly killed your partner down there?",
@@ -226,7 +252,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
@@ -237,7 +263,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -248,10 +274,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "text": "Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -259,7 +285,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Return the grave goods to the coffin.",
@@ -270,7 +296,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
@@ -281,10 +307,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "text": "Place 3x grave goods (handed over by Ginger) back into the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -292,7 +318,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
@@ -303,7 +329,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "npc_greet",
           "speaker": "Ginger",
           "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
@@ -314,7 +340,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I left the things right by the coffin.",
@@ -325,7 +351,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask.",
@@ -336,7 +362,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back.",
@@ -384,20 +410,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Jesus Christ... my bones are freezing...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like death warmed up. What's wrong with you?",
+          "ui_prompt": "You look like death warmed up. What's wrong with you?",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "text": "It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -405,7 +442,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -416,10 +453,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "text": "Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -427,7 +464,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Return the grave goods to the coffin.",
@@ -438,7 +475,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
@@ -449,10 +486,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "text": "Place 3x grave goods (handed over by Ginger) back into the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -460,7 +497,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
@@ -471,7 +508,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ginger",
           "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
@@ -482,7 +519,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I left the things right by the coffin.",
@@ -493,7 +530,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Christ almighty, you actually did it. Whatever you want to know from me, lad, you've only to ask.",
@@ -504,7 +541,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger swore to help me however he can, whatever I ask him, since I put the stolen trinkets back.",
@@ -548,20 +585,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Jesus Christ... my bones are freezing...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like death warmed up. What's wrong with you?",
+          "ui_prompt": "You look like death warmed up. What's wrong with you?",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "text": "It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -569,7 +617,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What exactly killed your partner down there?",
@@ -580,7 +628,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
@@ -591,7 +639,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -602,10 +650,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "text": "Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -613,7 +661,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Return the grave goods to the coffin.",
@@ -624,7 +672,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
@@ -635,7 +683,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ginger",
           "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
@@ -646,18 +694,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I put the rag back in the coffin. Your bad luck should be over.",
-          "ui_prompt": "I put the rag back in the coffin. Your bad luck should be over.",
+          "text": "I put your trinkets back in the coffin. Your bad luck should be over.",
+          "ui_prompt": "I put your trinkets back in the coffin. Your bad luck should be over.",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "You're a brave one, lad. My luck should turn now. Whatever you'd know from me, ask and I'll tell you.",
@@ -668,7 +716,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ginger I returned the stolen trinkets to the gallery, and he gave me his word to help me however he can. I kept the things for myself.",
@@ -716,20 +764,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Jesus Christ... my bones are freezing...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like death warmed up. What's wrong with you?",
+          "ui_prompt": "You look like death warmed up. What's wrong with you?",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "text": "It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -737,7 +796,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What exactly killed your partner down there?",
@@ -748,7 +807,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
@@ -759,7 +818,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -770,10 +829,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "text": "Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -781,7 +840,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Return the grave goods to the coffin.",
@@ -792,7 +851,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
@@ -803,10 +862,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Recover grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
+          "text": "Place 3x grave goods (handed over by Ginger) back into the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -814,7 +873,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found the pale corpse and put Ginger's stolen things back by the coffin.",
@@ -825,7 +884,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "npc_greet",
           "speaker": "Ginger",
           "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
@@ -836,7 +895,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I went down, but what I did there's my business.",
@@ -847,7 +906,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "You won't say? Then you get nothing from me, you bastard.",
@@ -858,7 +917,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I refused to tell Ginger what I did down there in the dark. He got angry and said he'd give me no help of any kind.",
@@ -906,20 +965,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ginger",
+          "text": "Jesus Christ... my bones are freezing...",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_e8ec9a1d5e47_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like death warmed up. What's wrong with you?",
+          "ui_prompt": "You look like death warmed up. What's wrong with you?",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_e8ec9a1d5e47_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "I took these trinkets from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I caught a fever and won't go back! Put them back, and I'll tell you whatever you want to know.",
+          "text": "It's a curse, I swear it! Me and Nickel went down into the old tunnels below the town... found a coffin in the dark. I took a few trinkets off the corpse, and now this fever's eating me alive! Put them back for me, I beg you! I'll tell you whatever you want to know if you do.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -927,7 +997,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What exactly killed your partner down there?",
@@ -938,7 +1008,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "Nickel went back for the gold left in the coffin. The bad air caught him, or the bad luck did. They found him dead near the wooden gallery.",
@@ -949,7 +1019,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -960,10 +1030,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
-          "text": "Praise Saint Jude! Walk up the street to Tarmark. You'll find a grate leading down into the dark, then head past the crossroads to the end of the wooden gallery.",
+          "text": "Praise Saint Jude! Go to the Tandlmark, there's a grate leading down into the dark. Head past the crossroads till you hit the end of the wooden gallery. Here, take the trinkets... and may God protect you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_e8ec9a1d5e47_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -971,7 +1041,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Return the grave goods to the coffin.",
@@ -982,7 +1052,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ginger stole grave goods from the coffin at the end of the wooden gallery past the crossroads, in the tunnels under the town. I have to put them back.",
@@ -993,7 +1063,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ginger",
           "text": "Bloody hell, tell me you put those cursed trinkets back in the dirt. This fever is eating me alive and I need them gone.",
@@ -1004,7 +1074,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1015,7 +1085,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Ginger",
           "text": "So be it. I'll manage on my own.",
@@ -1026,7 +1096,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ginger I would not be doing it after all.",

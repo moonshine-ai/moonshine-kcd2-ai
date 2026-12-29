@@ -1,41 +1,41 @@
-# Fool's Gold (`621cf494218c`) — Score: **76.8 / 100** (`NEEDS_HUMAN_DECISION`)
+# Fool's Gold (`621cf494218c`) — Score: **56.8 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Bitter Bread* (`four-copper-groschen`) | **Kind**: `travel` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
 - **Follows**: `98521309fed1` (on `truth|lied`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest serves as a logical, low-stakes epilogue to the 'Bitter Bread' storyline, allowing Henry to leverage knowledge gained in the predecessor scene to earn a rumour from the town watch. The narrative correctly tracks Henry's prior discoveries (washing blanks). However, it suffers from a major routine clash (the giver is written as being stationed at the Kourim gate, but his schedule is entirely tavern-based) and minor polish issues including an anachronism ('minutes') and missing character quirks.
+**Summary:** The third and final scene of the 'Bitter Bread' chain suffers from severe physical world-sync issues and a mechanically weak premise. As an engine adaptation, turning the source story's act of handing over physical evidence to authorities into a passive `travel` quest (where Henry just walks over to look at the culprit) feels anticlimactic. Compounding this, both cast members have entirely broken routines (the gate guard never leaves the pub, and the town miner works at a distant farm). The dialogue and epistemic branching itself is mostly solid, though some bio clean-up is required.
 
-**Player Experience:** Players who completed the previous quest will enjoy the continuity of reporting Kvyetoslav's smugness to the authorities. The option to lie or withhold the information provides good agency. The reward (a rumour about Endres) feels earned, though players might be confused if they try to find Claus at the gatehouse instead of the tavern where he actually spends his days.
+**Player Experience:** The player is asked by a gate guard to go gauge the demeanour of Kvyetoslav, whom Henry already extracted a counterfeiting confession from in the previous quest. The player literally walks to a bench, looks at Kvyetoslav, and walks back to report his smugness (or lie) in exchange for a rumour. Because the NPCs are likely spawning in completely incorrect locations due to broken daily schedules, finding them may be frustrating or immersion-breaking.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.2** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **76.8** | **100.0** |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **21.7** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
+| Fun, Human Stakes & Player Agency | **6.3** | 20.0 |
+| **Overall Quality Score** | **56.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The plot logically follows the predecessor scene, and Henry's dialogue smartly incorporates his prior knowledge. However, the premise assumes Claus is on duty at the gatehouse, which contradicts his actual daily routine. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Henry correctly uses knowledge from the previous quest. Claus revealing Endres's name as a reward works, though it slightly stretches belief that Claus knows the mint contact but still needs Henry to check if Kvyetoslav looks 'smug'. |
-| **Voice & Journal Fluency** | **4 / 5** | Dialogue is generally well-written in the KCD2 style, but relies on generic openers/accepts and misses Claus's specific biographical quirk (spitting). |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Contains a modern time unit anachronism ('minutes'). Otherwise, the world texture, locations, and economic stakes are highly authentic. |
-| **Fun, Stakes & Agency** | **4 / 5** | A satisfying, quick follow-up that rewards players for their actions in the previous quest, offering multiple ways to handle the hand-in. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot causality holds, but the mechanics (a travel quest just to confirm a demeanour) make it feel hollow, given Henry already holds the confession from the previous quest. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | The dialogue paths maintain epistemic hygiene well, but Kvyetoslav's 'endres_mint' topic acts as a spoiler/repeater that breaks continuity if asked after the confrontation. |
+| **Voice & Journal Fluency** | **4 / 5** | The dialogue is well-written and authentic to Henry's practical voice, though some raw bio sheets are awkwardly truncated with ellipses. |
+| **1403 Bohemia & Bible Fit** | **3 / 5** | Authentic setting and mint references, but the severely broken NPC schedules (a guard who never guards, a miner at a distant farm) damage world immersion. |
+| **Fun, Stakes & Agency** | **2 / 5** | The core gameplay loop of this scene is just walking to a bench, looking at a stationary NPC, and walking back. It lacks agency or stakes compared to the source story. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Bitter Bread*) | **`SYMPATHETIC`** | Adapts the source story's 'report to the mint-master's men' branch into a feasible engine implementation by having Henry trade his observations to a suspicious guard for a rumour, preserving the theme of authority closing in on the counterfeiter. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The mechanics of counterfeiting Prague groschen (washing copper blanks with silver) and the involvement of mint workers accurately reflect historical debasement issues under Wenceslaus IV and the specific confession of Blasius of Brod. |
+| **Source Story Adaptation** (`generated-stories.md`: *Bitter Bread*) | **`PARTIAL_DRIFT`** | The original story had Henry physically carrying the false coppers to the mint-master's men to ruin the coiner. Converting this into a passive visual-check `travel` quest for a gate guard loses the moral weight of turning over evidence and ends the chain on a whimper. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The context of counterfeit copper groschen in Kuttenberg and references to the Italian Court mint align perfectly with the historical counterfeiting panics and the Consistory acts. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom "copper groschen" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only.
@@ -103,31 +103,36 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Both NPCs suffer from severe routine clashes with their stated bios and quest roles, essentially placing them in the wrong locations entirely. Several long_bio fields also contain raw text truncations.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Claus (`kkut_man_275`) | guard | armed (~409g): armour: Noble quilted trousers; clothes: Coat of arms surcoat; bareheaded; weapons: Duelling longsword (longsword) | **`RECAST_NPC`** | Bio claims he stands watch at the Kourim gate, but his KCD2 routine is 24/7 dicing and drinking indoors at Hub houses. Also has a truncated long_bio. |
+| **target** | Kvyetoslav the Great (`kkut_extras_man_132`) | varlet *(routine: miner)* | labourer (~218g): headwear: Felt hat; weapons: Work axe (axe) | **`RECAST_NPC`** | Bio claims he works as a miner at the North houses in Kuttenberg, but his routine sets him loitering and farming at 'chmelna parcel01' far away. Also has a truncated long_bio. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L01** (reward_world) at `npc_quest_lines.agreed` (P1.06, P1.14): Routine clash: Claus's dialogue ('Walk east from the gatehouse here') and the journal ('I went back to the Kourim gate') explicitly place him on duty at the gate. However, his daily schedule consists entirely of dicing and drinking at taverns/home. He is never at the gate.
-  - **Option 1:** Update Claus's daily routine in the world metadata to include a guarding shift at the Kourim gate.
-  - **Option 2:** Rewrite Claus's dialogue and journal logs to reflect that Henry meets him drinking or dicing at the tavern rather than on duty.
+- **[MAJOR] L03** (engagement) at `npc_quest_lines.kind` (kind=travel): The quest is an extremely passive `travel` quest where Henry just walks to a bench, looks at a guy, and walks back. Given that Henry already has a confession, a simple visual check feels like a weak capstone to a 3-part chain.
+  - **Option 1:** Change the quest to an `ask` where Henry must actively provoke Kvyetoslav to test his nerve on behalf of the watch.
+  - **Option 2:** Add an option in the opener for Henry to immediately report the confession without having to do the visual check walk first.
+  - **Option 3:** Keep as `travel` but have Kvyetoslav physically meeting an unknown contact (a mint worker) at the location, giving Henry something actual to spy on.
 
-### B. Auto-Fixable by Model Pass (`6` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MINOR] L03** (narrative_sense) at `npc_quest_lines.log_completed_lied` (P3.12): The lied journal log says Claus 'traded me what the watch knew' but fails to actually record the rumour about Endres, unlike the canonical log.
-  - *Proposed Rewrite:* "I lied and told Claus the miner looked nervous. In return, he told me a weakness of the mint worker involved."
-- **[MINOR] M04** (bible_period) at `npc_quest_lines.agreed` (P1.06): Matched `few minutes`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — Uses the modern time unit 'minutes', which is prohibited by the narrative bible.
-  - *Current:* "Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there."
-  - *Proposed Rewrite:* "Good. Walk east from here, past the market. It's only a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there."
-- **[POLISH] L04** (voice_fluency) at `npc_quest_lines.more_reply` (P1.04): Claus's bio states 'You spit before answering questions', but this quirk is missing from his dialogue.
-  - *Proposed Rewrite:* "<spits> He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up greet_offer sequence has an empty response, causing the giver to stay silent before the choice menu opens.
-  - *Proposed Rewrite:* "You there. The one asking questions about our wealthy miner."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback opener instead of reacting to the giver's hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You wanted to speak with me?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (P1.05): `travel` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic accept line for a travel/observation quest.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go take a look at him."
+- **[BLOCKER] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_man_275]` (giver:kkut_man_275): Claus's routine is 24/7 dicing and drinking indoors at Hub houses. He is supposed to be a watchman standing guard at the Kourim gate.
+  - *Recast / Bio Action:* "Recast Claus to a proper guard soul like extraGuards_kutnaHora_soldiers_guards_1 (Thomas) or extraGuards_kutnaHora_soldiers_guards_2 (John) who actually stand watch."
+- **[BLOCKER] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[target:kkut_extras_man_132]` (target:kkut_extras_man_132): Kvyetoslav's routine sets him loitering and farming at 'chmelna parcel01', far away from Kuttenberg's North houses where he is supposed to work as a miner.
+  - *Recast / Bio Action:* "Recast Kvyetoslav to a Kuttenberg miner/varlet soul like kkut_man_27 (John) or kkut_man_42 (Benjamin) who operate within the town."
+- **[MAJOR] L04** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[target:endres_mint].text` (npc_knowledge[target:endres_mint]): The knowledge topic unlocks AFTER the predecessor quest, yet Kvyetoslav repeats his initial bribe offer ('I'll pay you twenty good silver groschen') even though the confrontation already happened.
+  - *Proposed Bio Update:* "Keep your voice down! Endres from the mint gets me the blanks, and I already told you everything. Just leave me be before the guards notice us."
+- **[POLISH] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[giver].long_bio` (npc_person[giver].long_bio): The text is cut off with raw ellipses: 'He has hidden ... the ground before he answers'
+  - *Proposed Bio Update:* "Claus stands the watch at the Kourim gate of Kuttenberg from the hour the morning bell rings until the dusk horn sounds. He takes his post on the cobblestones, checking the carts that come in from the countryside and collecting the tolls owed to the town. At midday, he takes his meal at the guardhouse table, eating whatever the young guards like Andrew and Christopher have fetched from the market. When his shift ends, he returns to his cot in the guardhouse barracks, surrounded by the snoring of Erhard, Fritz, and the others. He rarely goes to the taverns unless ordered to break up a brawl, preferring the quiet of the watchroom. Ten years ago, in the year of our Lord thirteen hundred and ninety-three, a riot broke out in the square over the price of grain. Claus was in the thick of it when a mercenary brought the haft of a mace down on his hand. The bones shattered and knit back together crooked. Today, his grip is weak, and his fingers are stiff and aching. He spits on the ground before he answers a question, taking his time to size up the man asking it. He is a tired man, worn down by the long hours and the drunken miners he has to corral. He is fiercely vain about his uniform and the authority it brings, and he is frightened of nothing more than the day he can no longer hold a weapon tight enough to defend it."
+- **[POLISH] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[target].long_bio` (npc_person[target].long_bio): The text is cut off with raw ellipses: 'His wealth is a lie built on copper ... him nervous.'
+  - *Proposed Bio Update:* "Kvyetoslav the Great wakes at first light in the crowded sleeping quarters of the North houses, already talking. He boasts about the dreams he had and the ale he drank before pulling on his heavy boots. By the time the sun clears the horizon, he is deep in the dark seams, working as a hewer alongside Jan the Hare. Kvyetoslav is a strong man and he strikes the rock hard, but he spends half his shift complaining that the German masters are cheating him out of his true worth. At midday, he eats whatever meat he bought the night before, waving it around so the other miners can see he does not live on hard bread alone. When the shift ends at dusk, he does not go to the barracks to rest. He heads straight for the Hole in the Wall, his purse heavy with coin, ready to buy a round and hold court. He sleeps wherever he falls, usually back at the North houses, snoring loudly enough to wake the dead. His wealth is a lie built on copper, which makes him nervous. He jangles the coins in his pouch constantly when he speaks, a nervous habit he disguises as boasting. He calls everyone friend, laughs too loud, and speaks in a booming voice. He is vain about his strength and his supposed wealth, but he is desperately frightened of the rope. He will never admit that he is just a common thief playing a dangerous game with the King's money."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -146,11 +151,11 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Routine clash regarding the gatehouse, anachronism in directions, and missing character quirks. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same issues as canonical_full. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | The journal log for lying fails to mention the rumour reward Henry receives. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Clean refusal to share information. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard abandon flow. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Functionally sound. Henry volunteering the confession makes sense narratively. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Minimal exposition works cleanly. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Claus sharing the Endres rumour here is backed by his ungated opinion that Kvyetoslav boasts about a mint contact, so it is epistemically safe. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | A good option for players wishing to protect Kvyetoslav. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -158,32 +163,33 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Claus | `kkut_man_275` | Kuttenberg | `(2956.8, 905.4, 66.8)` | `#player:SetWorldPos({x=2956.8, y=905.4, z=66.8})` |
-| **target** | Kvyetoslav the Great | `kkut_extras_man_132` | Kuttenberg | `(3133.3, 431.6, 33.6)` | `#player:SetWorldPos({x=3133.3, y=431.6, z=33.6})` |
+| **giver** | Claus | `kkut_man_275` | Kuttenberg | `(2982.0, 829.0, 0.0)` | `#player:SetWorldPos({x=2982.0, y=829.0, z=0.0})` |
+| **target** | Kvyetoslav the Great | `kkut_extras_man_132` | Kuttenberg | `(3100.0, 436.0, 0.0)` | `#player:SetWorldPos({x=3100.0, y=436.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Claus:** *"False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows."*
-3. **Pick Choice:** `"Why do you suspect this Kvyetoslav?"` → **Henry:** *"Why do you suspect this Kvyetoslav?"*
-4. **Claus:** *"He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Claus:** *"Good. Walk east from the gatehouse here, past the market. It's only a few minutes to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there."*
-7. **HUD Objective:** `See how Kvyetoslav carries himself.`
-8. **Journal Entry:** *"Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news."*
-9. **World Action:** Walk within sight of Kvyetoslav the Great (arrogant).
-10. **Journal Entry:** *"I found Kvyetoslav at the North houses. He looked as smug as a king, entirely unbothered by his work or the trouble around him."*
-11. **Opening Greeting (Claus):** *"Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses."*
-12. **Pick Choice:** `"He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord."` → **Henry:** *"He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord."*
-13. **Claus:** *"Washing blanks? Just as I thought. Here is what I promised: the worker he meets at the mint, Endres, is a coward who folds at the first threat."*
-14. **Journal Entry:** *"I went back to the Kourim gate and told Claus that Kvyetoslav was washing blanks and acting as arrogant as ever. In return, he told me a weakness of the mint worker involved."*
+1. **Opening Greeting (Claus):** *"Ay! You there. Hold a moment, I need a word."*
+2. **Pick Choice:** `"You wanted a word with me?"` → **Henry:** *"You wanted a word with me?"*
+3. **Claus:** *"False coppers turned up at the gate, and I hear you've been asking after Kvyetoslav the Great. My uniform scatters them, so go see how he carries himself now. Bring me word, and I'll trade you what the watch knows."*
+4. **Pick Choice:** `"Why do you suspect this Kvyetoslav?"` → **Henry:** *"Why do you suspect this Kvyetoslav?"*
+5. **Claus:** *"He's a common hewer, yet he spends at the tavern like a bishop. A man working the deep seams doesn't come by that much silver honestly."*
+6. **Pick Choice:** `"I can go take a look at him."` → **Henry:** *"I can go take a look at him."*
+7. **Claus:** *"Good. Walk east from the gatehouse here, past the market. It's just a short walk to the bathhouse on the edge of town. He'll be digging or loitering somewhere around there."*
+8. **HUD Objective:** `See how Kvyetoslav carries himself.`
+9. **Journal Entry:** *"Claus asked me to go to the North houses and watch Kvyetoslav the Great. He reckons the miner spends too freely, and he'll trade what the watch knows for the news."*
+10. **World Action:** Walk within sight of Kvyetoslav the Great (arrogant).
+11. **Journal Entry:** *"I found Kvyetoslav at the North houses. He looked as smug as a king, entirely unbothered by his work or the trouble around him."*
+12. **Opening Greeting (Claus):** *"Have you taken a look at Kvyetoslav the Great yet? The watch needs to know how he's carrying himself down at the North houses."*
+13. **Pick Choice:** `"He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord."` → **Henry:** *"He's washing copper blanks from the mint, but he's unbothered. I saw him working and looking as smug as a lord."*
+14. **Claus:** *"Washing blanks? Just as I thought. Here is what I promised: the worker he meets at the mint, Endres, is a coward who folds at the first threat."*
+15. **Journal Entry:** *"I went back to the Kourim gate and told Claus that Kvyetoslav was washing blanks and acting as arrogant as ever. In return, he told me a weakness of the mint worker involved."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"He's washing copper blanks from the mint, but he…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why do you suspect this Kvyetoslav?"` → `"I'll help you."` → `"He looked terrified. Jumping at every noise and …"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why do you suspect this Kvyetoslav?"` → `"I'll help you."` → `"I saw him, but what he was doing is my own busin…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why do you suspect this Kvyetoslav?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You wanted a word with me?"` → `"I can go take a look at him."` → `"He's washing copper blanks from the mint, but he…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You wanted a word with me?"` → `"Why do you suspect this Kvyetoslav?"` → `"I can go take a look at him."` → `"He looked terrified. Jumping at every noise and …"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You wanted a word with me?"` → `"Why do you suspect this Kvyetoslav?"` → `"I can go take a look at him."` → `"I saw him, but what he was doing is my own busin…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You wanted a word with me?"` → `"Why do you suspect this Kvyetoslav?"` → `"I can go take a look at him."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

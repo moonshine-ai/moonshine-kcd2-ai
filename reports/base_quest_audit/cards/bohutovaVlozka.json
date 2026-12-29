@@ -1,0 +1,67 @@
+{
+  "quest_id": "bohutovaVlozka",
+  "title": "Divine Messenger",
+  "quest_type": "Main",
+  "level": "trosecko",
+  "strict_score": 74.3,
+  "normalized_score": 95.6,
+  "strict_mech_subscore": 11.8,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The sequence logically bridges the investigation of the massacre to the encounter with the mercenary leaders, with perfect causal links and character motivations.",
+    "epistemic_hygiene": "Information is strictly gated by player inquiry. Godwin can bluff his way through encounters, and NPCs react realistically to what they are told without any premature knowledge leaks.",
+    "voice_fluency": "Godwin's voice is impeccable—blending ecclesiastical Latin with worldly cynicism and profanity. Erik and Žižka sound exactly as rugged and pragmatic as expected.",
+    "period_bible_fit": "Normalized for base-game main-cast allowance (strict mod rule §9.1.1 applies only to third-party mods).",
+    "fun_and_engagement": "High-stakes dialogue, excellent wit, and the thrill of playing as Godwin interacting with legendary historical/canonical figures make this extremely engaging."
+  },
+  "executive_summary": "This is a shipped base-game main quest sequence (`bohutovaVlozka`) featuring Father Godwin ('Bohuta Player') tracking down Henry and Lord Capon, ultimately meeting Jan Žižka and Erik. The dialogue, branching, and historical texture are masterful and perfectly executed. However, as it involves the core named cast and the main storyline, it technically violates the modding constraints for standalone side quests.",
+  "player_experience": "Players will experience a highly engaging, cinematic sequence playing as Godwin. The interactions with the looters, Erik, and Žižka are rich with period flavor, gallows humor, and branching dialogue that respects the player's choices (e.g., admitting to looting, showing no sympathy, or preaching).",
+  "stats": {
+    "quest_id": "bohutovaVlozka",
+    "quest_type": "Main",
+    "level": "trosecko",
+    "title": "Divine Messenger",
+    "fader_dialog_count": 22,
+    "bark_dialog_count": 43,
+    "total_decisions": 76,
+    "total_sequences": 142,
+    "spoken_turn_count": 587,
+    "silent_camera_turn_count": 25,
+    "parenthetical_count": 462,
+    "unique_speaker_count": 33,
+    "objective_count": 12,
+    "journal_log_count": 25,
+    "avg_journal_words": 29.2,
+    "max_journal_words": 172,
+    "avg_prompt_chars": 26.0,
+    "max_prompt_chars": 48
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "minor",
+      "category": "epistemic",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "bohutovaVlozka",
+      "field": "npc_quest_lines.hail",
+      "line_ref": "P1.01",
+      "current_text": "",
+      "problem": "The line 'If I help him, he'll release Henry.' is assigned as an NPC hail to 'Bohuta Nemuze Z Mapy', but it reads like an internal player thought or objective. Having an NPC shout this aloud is contextually awkward.",
+      "proposed_fix": "",
+      "human_options": [
+        "Convert the line to an internal PC bark.",
+        "Remove the line if it is meant to be silent objective text."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

@@ -1,0 +1,48 @@
+{
+  "quest_id": "sesivaniTonici",
+  "title": "Striped Tonies",
+  "quest_type": "Side",
+  "level": "kutnohorsko",
+  "strict_score": 72.1,
+  "normalized_score": 77.1,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 5.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 4,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Excellent sequential storytelling. The plot flows logically from a ceremonial obligation to a chaotic brawl, into a scramble to prevent Anton's betrothal from falling apart due to a forgotten birthday.",
+    "epistemic_hygiene": "Generally pristine, but suffers from two instances where Henry knows a character's specific name (Anton, Anton Kaspar) before it is introduced to him in dialogue.",
+    "voice_fluency": "Phenomenal application of class-specific voice. The Kuttenberg miners utilize distinct Northern English slang ('marras', 'kiddar', 'reet', 'gannin'), which contrasts brilliantly with Else's German code-switching ('Was ist los?', 'wirklich').",
+    "period_bible_fit": "Flawless integration into the 1403 setting. Uses precise local landmarks, authentic guild dynamics, and references the real-world economic terror miners felt regarding Sigismund revoking their royal concessions.",
+    "fun_and_engagement": "Highly entertaining stakes. Covering up a brawl and scrambling for a birthday present while the groom gets drunk is exactly the kind of grounded, human storytelling the base game excels at."
+  },
+  "executive_summary": "The quest is an authentic, highly grounded KCD2 side story that perfectly captures the texture of Kuttenberg's mining community. It features excellent voice differentiation (Northern English/Geordie dialects for the miners vs. German code-switching for the burghers) and escalating, relatable stakes (a religious procession devolving into a brawl, leading to a forgotten birthday and a scramble for a gift). The only flaws are a few minor epistemic slips where Henry uses NPCs' names before learning them, and a stray `<hic>` tag in the dialogue data.",
+  "player_experience": "A colorful and immersive slice-of-life quest. The transition from a pious banner-blessing procession to a frantic cover-up of a drunken brawl is highly engaging. The localized miner dialogue ('kiddar', 'gannin', 'marras') adds massive charm and distinguishes the mining fraternity from the rest of the town, while Else's perfumery puzzle provides a fun, low-stakes social encounter.",
+  "stats": {
+    "quest_id": "sesivaniTonici",
+    "quest_type": "Side",
+    "level": "kutnohorsko",
+    "title": "Striped Tonies",
+    "fader_dialog_count": 19,
+    "bark_dialog_count": 36,
+    "total_decisions": 101,
+    "total_sequences": 184,
+    "spoken_turn_count": 497,
+    "silent_camera_turn_count": 23,
+    "parenthetical_count": 422,
+    "unique_speaker_count": 12,
+    "objective_count": 15,
+    "journal_log_count": 50,
+    "avg_journal_words": 19.9,
+    "max_journal_words": 50,
+    "avg_prompt_chars": 31.2,
+    "max_prompt_chars": 120
+  },
+  "llm_issues": [],
+  "strict_caps": ""
+}

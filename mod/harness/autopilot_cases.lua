@@ -239,10 +239,16 @@ case("autopilot_shortlist_no_hint_and_onload_cleanup", function(E, M, check)
 	M.apQuestDigests = {}
 	M.apLastUpdatedQuestId = nil
 
-	local qid, q = nil, nil
+	local ids = {}
 	for id, rec in pairs(M.quests) do
-		if rec.spot == nil and rec.target ~= nil and rec.giver ~= nil then qid, q = id, rec; break end
+		if rec.kind == "retrieve" and rec.spot == nil and rec.target ~= nil and rec.target ~= ""
+		   and (rec.helper == nil or rec.helper == "") then
+			ids[#ids + 1] = id
+		end
 	end
+	table.sort(ids)
+	local qid = ids[1]
+	local q = qid and M.quests[qid] or nil
 	check(qid ~= nil, "need a quest with target and giver")
 	local targetEnt = E.soul(q.target, { pos = { x = 220, y = 260, z = 10 } })
 	M.soulNames[q.target] = "Target Person"

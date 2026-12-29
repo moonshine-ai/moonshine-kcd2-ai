@@ -1,0 +1,79 @@
+{
+  "quest_id": "fightClubHorany",
+  "title": "Fight Dirty",
+  "quest_type": "Activity",
+  "level": "kutnohorsko",
+  "strict_score": 76.1,
+  "normalized_score": 96.1,
+  "strict_mech_subscore": 3.0,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The progression from learning about the fighters to uncovering their interpersonal drama and finally claiming the championship reward is perfectly paced.",
+    "epistemic_hygiene": "Information is strictly gated. Henry only learns about the bullying by speaking to Stanley or Tobias directly, and the conversational flow is natural.",
+    "voice_fluency": "Excellent use of KCD idioms ('yanking his pizzle', 'Well I'm jiggered'). The distinct voices of the arrogant Stanley, the simple Tobias, and the wry Thomlin are highly authentic.",
+    "period_bible_fit": "Deeply grounded in the mud and manure of 1403 Bohemia. Fighting in a hog's pen and stories of falling off rotting ladders fit the world perfectly.",
+    "fun_and_engagement": "The bullying subplot gives the player a real emotional stake in beating Stanley, elevating a standard activity into a memorable mini-narrative."
+  },
+  "executive_summary": "This is a shipped KCD2 base-game fight club activity. It is an excellent example of how to elevate a simple mechanical loop (brawling three opponents) by wrapping it in a grounded, character-driven subplot. The dynamic between the bully Stanley and the simple-minded Tobias ('Darling') provides narrative motivation beyond just earning groschen, and the dialogue is thick with authentic rural flavor.",
+  "player_experience": "The player asks Thomlin about the local fight club and learns the roster. Fighting them in sequence reveals a bullying subplot: Stanley relentlessly mocks and abuses the stableboy Tobias, who is only fighting to earn Stanley's respect and be left alone. After defeating all three and claiming the reward from Thomlin, the player is organically pointed toward the next, harder fight club in Kuttenberg.",
+  "stats": {
+    "quest_id": "fightClubHorany",
+    "quest_type": "Activity",
+    "level": "kutnohorsko",
+    "title": "Fight Dirty",
+    "fader_dialog_count": 10,
+    "bark_dialog_count": 12,
+    "total_decisions": 48,
+    "total_sequences": 111,
+    "spoken_turn_count": 200,
+    "silent_camera_turn_count": 16,
+    "parenthetical_count": 132,
+    "unique_speaker_count": 9,
+    "objective_count": 15,
+    "journal_log_count": 24,
+    "avg_journal_words": 15.8,
+    "max_journal_words": 46,
+    "avg_prompt_chars": 19.8,
+    "max_prompt_chars": 38
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubHorany",
+      "field": "dialog.phst_pacholek__sakraprace_Q7Pf",
+      "line_ref": "[P1.33]",
+      "current_text": "",
+      "problem": "Minor English idiom translation slip ('cut off' instead of 'bit off').",
+      "proposed_fix": "Sakra! I reckon I bit off more than I could chew. You really know how to fight.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubHorany",
+      "field": "dialog.pach_sedlak_tu_no_nemas_z_crnK",
+      "line_ref": "[P1.82]",
+      "current_text": "",
+      "problem": "Minor preposition error ('on the sky' instead of 'in the sky').",
+      "proposed_fix": "Aye, you're welcome. I should be thanking the big man in the sky that I can still walk.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

@@ -7,106 +7,159 @@
   "is_enabled": false,
   "level": "kutnohorsko",
   "giver_soul": "ksuc_man_17",
-  "giver_name": "Richard Smith",
+  "giver_name": "Richard Schreiber",
   "target_soul": "kkut_additive_man_115",
   "target_name": "John of Petschkau",
   "report_md": "not-at-home/b0a49af8e1d7-served-in-person.md",
   "scorecard": {
     "quest_id": "b0a49af8e1d7",
-    "overall_score": 22.9,
-    "raw_score": 46.9,
-    "mechanical_subscore": 8.5,
-    "sense_epistemic_subscore": 17.4,
-    "voice_period_subscore": 18.4,
-    "engagement_subscore": 2.7,
+    "overall_score": 58.8,
+    "raw_score": 74.0,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 10.5,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.6,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 2,
-      "epistemic_hygiene": 4,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
-      "period_bible_fit": 3,
-      "fun_and_engagement": 1
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Functional as a delivery quest, but abandons the premise set up in both the source material and its own cast bios, resulting in an anticlimactic and confusingly easy resolution.",
-      "epistemic_hygiene": "Knowledge gating is adequate; Henry only learns the details of the debt if he asks or breaks the seal.",
-      "voice_fluency": "The dialogue is largely period-appropriate and characterful, though undermined by the missing branches restricting the expressions of those voices.",
-      "period_bible_fit": "The 'dog fight' reference is a strict violation of the animal cruelty ban. The offscreen hospitality reward is well-handled within acceptable constraints.",
-      "fun_and_engagement": "Completely linear and flat delivery with zero player agency, pushback, twist, or choices at the destination."
+      "narrative_sense": "Mechanical clash: because this is a standard `deliver` quest, the `hand` node automatically removes the letter from inventory, contradicting Petschkau's 'pocket this parchment' dialogue and denying the player an explicit choice to accept the bribe. Also features a 'horse-race' vs 'dice' wager mismatch.",
+      "epistemic_hygiene": "Massive epistemic leak on the `giver_lied` path where Henry magically cites the exact 'rode for Prague' alibi and claims to have taken silver without ever visiting Kuttenberg. The quest attempts to overload the ungated time-skip lie branch to handle a bespoke bribe interaction.",
+      "voice_fluency": "Dialogue is very strong and fits the 1403 setting well. The scribe's irritation and Petschkau's defensive bluster ('Saint Wenceslas, Mesoles's men will ambush my carriage') are excellent. Henry is practical and the journals are dry.",
+      "period_bible_fit": "Grounded deeply in primary source summons cases. The offscreen ambush and offscreen hospitality reward fit the technical limits perfectly.",
+      "fun_and_engagement": "The premise of serving a summons to a stubborn nobleman who refuses to accept it is great. The twist of the ambush and the bribe offer adds good player agency, provided the mechanics are fixed to support it."
     },
-    "executive_summary": "The quest completely flattens its excellent historical source story into a rote A-to-B delivery errand. The nobleman accepts the summons instantly, stripping out his refusal, his fear of a road ambush, the bribe offer, and the player's choice to lie to the scribe or force the delivery. Additionally, it contains a strict animal cruelty violation in the exposition. Needs significant structural additions to meet shipping standards.",
-    "player_experience": "The player is told about a nobleman who audaciously avoided previous messengers. When Henry arrives, the nobleman simply sighs and takes the letter immediately. No tension, no choices, no pushback, and no twists. It feels like a placeholder for a much more engaging quest.",
+    "executive_summary": "The quest features a brilliant, historically grounded premise adapting two primary-source summons cases into a compelling scene with strong, wry dialogue. However, it suffers from a critical mechanical and epistemic flaw: it uses a standard `deliver` quest structure while trying to support a 'target bribes player to return item' outcome by hijacking the time-gated `giver_lied` branch. This results in Henry magically knowing the exact alibi and claiming to have taken silver without ever meeting the target. Additionally, the target nobleman requires a recast as his current body runs a 13-hour market stall vendor routine.",
+    "player_experience": "Players will enjoy the authentic legal premise and the nobleman's defensive bluster about ambushes. However, the experience breaks down mechanically when handing over the summons: the engine removes the letter from the player's inventory instantly, contradicting the nobleman's demand to 'pocket this parchment', and the player is given no direct dialogue prompt to explicitly accept or decline the bribe. If the player waits and skips Kuttenberg entirely, they will be baffled when Henry's lie to the scribe magically cites a trip to Prague and silver changing hands.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Misses the target's resistance, bribe offer, and fear of ambush, turning it into a flat delivery errand lacking the core narrative dilemma."
+        "status": "MINOR_ISSUES",
+        "note": "Works mechanically, but the item is removed from inventory upon handing it over, making Petschkau's command to 'pocket this parchment' awkward."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Same as above."
+        "status": "MINOR_ISSUES",
+        "note": "Clean epistemic gating on the minimal path, but suffers the same mechanical item-removal awkwardness."
       },
       {
         "path_id": "deliver_opened",
+        "status": "MINOR_ISSUES",
+        "note": "Journal updates correctly upon reading the letter."
+      },
+      {
+        "path_id": "giver_lied",
         "status": "BROKEN",
-        "note": "Same as above."
+        "note": "Henry magically knows the 'rode for Prague' excuse and the journal claims he took silver, even if he never travelled to Kuttenberg."
       },
       {
         "path_id": "giver_kept",
         "status": "PASS",
-        "note": "Mechanically and tonally sound for a refusal sequence."
+        "note": "Clean refusal and angry response from the scribe."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Mechanically and tonally sound."
+        "note": "Standard abandonment."
       }
     ],
     "auto_fixable_issues": [
       {
         "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "bible_period",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b0a49af8e1d7",
+        "field": "npc_cast[target:kkut_additive_man_115]",
+        "line_ref": "npc_cast[target:kkut_additive_man_115]",
+        "current_text": "",
+        "problem": "John of Petschkau is written as a reclusive nobleman who 'keeps to his townhouse and his wine', but his assigned soul (`kkut_additive_man_115`) has a daily routine `07:50-21:10 loitering@Shop3 (seller shop_outside24)`. This forces him to stand at a market stall tending goods for 13 hours a day, which completely contradicts his class and persona.",
+        "proposed_fix": "Recast to `kutnohorskyTurnaj_nobleFan01` (Franz von Bautzen) or `klasterniTajemstvi_olbram` (William of Dolany) who possess appropriate nobleman idle routines.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b0a49af8e1d7",
         "field": "npc_quest_lines.more_reply",
         "line_ref": "npc_quest_lines.more_reply",
         "current_text": "",
-        "problem": "Mentions a 'dog fight wager', which violates the KCD2 Narrative Bible's strict zero-tolerance ban on implied animal cruelty or wagers involving animal suffering.",
-        "proposed_fix": "Because he thinks avoiding the law makes it disappear. He bickers over an unpaid wager on an archery match like a petulant child instead of acting his station.",
-        "human_options": []
+        "problem": "Richard Schreiber refers to the origin of the debt as a 'horse-race wager', which contradicts the formal summons letter, Petschkau's bio, and his `npc_knowledge`, all of which establish it was a 'dice' game with loaded dice.",
+        "proposed_fix": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day dice wager like a petulant boy instead of acting his station.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b0a49af8e1d7",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_person[kkut_additive_man_115].card",
+        "line_ref": "npc_person[kkut_additive_man_115].card",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Empty walk-up greeting hook. The scribe should be visibly frustrated to match his cast bio.",
-        "proposed_fix": "God's wounds, does no one in this town respect the law? I swear I'm surrounded by children.",
-        "human_options": []
+        "problem": "The card refers to the scribe incorrectly as 'Richard Smith' (rather than his engine name `Richard Schreiber`) and states the bribe is 10 groschen, whereas dialogue and custom mechanics pay 25 groschen.",
+        "proposed_fix": "You cross your arms defensively and speak loudly, frequently swearing by Saint Wenceslas. You are terrified of a summons letter from Richard Schreiber regarding a debt, and if someone brings it, you offer them twenty-five groschen to take the letter back and lie that you have gone to Prague. You are also furious that Ralph of Mesoles kept your hunting crossbow, and you desperately want to send a message to your sister Matilda. When asked what is wrong, you complain about the summons letter.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "b0a49af8e1d7",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Generic fallback opener 'Is there anything I can help you with?'.",
-        "proposed_fix": "You look like a man with a heavy burden.",
-        "human_options": []
+        "field": "npc_opinion[kkut_additive_man_115->ksuc_man_17].text",
+        "line_ref": "npc_opinion[kkut_additive_man_115->ksuc_man_17].text",
+        "current_text": "",
+        "problem": "Refers to the scribe as 'Richard Smith' rather than his engine name.",
+        "proposed_fix": "A naive fool of a scribe who thinks a piece of parchment can command a nobleman.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b0a49af8e1d7",
+        "field": "npc_person[ksuc_man_17].long_bio",
+        "line_ref": "npc_person[ksuc_man_17].long_bio",
+        "current_text": "",
+        "problem": "Refers to the scribe as 'Richard Smith'.",
+        "proposed_fix": "Richard Schreiber wakes at first light in his rented room above the bakery in Suchdol. The smell of burning wood and fresh dough rises through the floorboards, a daily reminder of his cramped surroundings. He spends his mornings at a small wooden desk near the draughty window, carefully grinding iron gall ink and trimming his quills. By midday, he is usually taking dictation from the local tradesmen or the lesser nobility, translating their vernacular complaints into formal legal Latin. He eats whatever the baker's wife has left over, usually a chunk of dark bread and some weak ale. At dusk, he puts away his tools, carefully wiping his quills, and counts the few pennies he earned that day before returning to his bed above the ovens. His immediate problem is a folded piece of parchment sealed with wax: a formal letter of summons he drew up for John of Mesoles on the Monday after Easter. Mesoles claims John of Petschkau owes him three hundred groschen from a wager made on Saint Barbara's day. Richard sent a local messenger boy to ... if at all, preferring a muttered complaint to the heavens over the earthy curses of the villagers. He is deeply vain about his penmanship and his grasp of Latin, secretly believing he is the most educated man in the district. He is terrified of dying in obscurity, trapped forever in a room smelling of burnt crusts, writing complaints about stolen pigs instead of copying the gospels in a great monastery.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "b0a49af8e1d7",
+        "field": "npc_person[kkut_additive_man_115].long_bio",
+        "line_ref": "npc_person[kkut_additive_man_115].long_bio",
+        "current_text": "",
+        "problem": "Refers to the scribe as 'Richard Smith'.",
+        "proposed_fix": "John of Petschkau wakes late in his rented townhouse in Kuttenberg, pulling himself from a feather bed that smells of old sweat and woodsmoke. He spends his mornings pacing the narrow hall, crossing his arms defensively and shouting at the servants if his wine is sour. By midday, he can be found standing near the market, loudly complaining to anyone who will listen about the state of the realm and the insolence of the local tradesmen. He refuses to leave the town walls, convinced that the roads are crawling with cutthroats. When dusk falls, he returns to his hall, drinking heavily and staring into the fire before retiring to the same stale bed. His current troubles stem from a game of dice on Saint Barbara's day. He made a wager of three hundred groschen with John of Mesoles, fully expecting to win. Mesoles brought loaded dice, clearing John's purse entirely. John refused to pay the debt, declaring it void due to deception. John of Mesoles then hired Richard Schreiber, a scribe in Suchdol, ... illiterate, he desperately wants to send word to her that he is alive, but he refuses to hire a proper courier. Instead, he constantly badgers William, a local miner, to carry a message to Prague. William is going nowhere near Prague, but John stubbornly insists he owes him a favour. John swears frequently by Saint Wenceslas, speaks loudly to mask his insecurity, and crosses his arms whenever he feels cornered.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
@@ -114,42 +167,41 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "blocker",
-        "category": "narrative_sense",
+        "category": "epistemic",
         "disposition": "HUMAN_DECISION",
         "quest_id": "b0a49af8e1d7",
-        "field": "npc_quest_lines.hand_reply",
-        "line_ref": "npc_quest_lines.hand_reply",
+        "field": "npc_quest_lines.lie",
+        "line_ref": "npc_quest_lines.lie",
         "current_text": "",
-        "problem": "Completely drops the source story's dilemma and the target's own cast bio. John of Petschkau accepts the letter instantly rather than offering a bribe to take it back and lie about his whereabouts due to his fear of Stephen.",
+        "problem": "Overloading the time-based `giver_lied` branch to serve as the 'accept bribe' turn-in causes a massive epistemic leak. If Henry waits 2.5 hours and returns to Richard without ever going to Kuttenberg, selecting `lie` magically cites Petschkau's exact 'rode for Prague' excuse and the journal falsely claims 'I took John of Petschkau's silver'. Additionally, since `hand` natively removes the item in a `deliver` quest, Petschkau's command to 'pocket this parchment' clashes mechanically, and Henry has no explicit prompt to accept the bribe.",
         "proposed_fix": "",
         "human_options": [
-          "Add a 'refuse/bribe' branch to John of Petschkau's dialogue where he explains his fear of ambush and offers Henry 10 groschen to take the letter back.",
-          "Add 'lie' and 'truth_with_excuse' reporting branches for Henry when returning to the scribe.",
-          "Allow Henry to accept the bribe, or intimidate/persuade John into taking the letter anyway."
-        ]
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "blocker",
-        "category": "bible_period",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "b0a49af8e1d7",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "",
-        "current_text": "Because he thinks avoiding the law makes it disappear. He bickers over a dog fight wager like a petulant child instead of acting his station.",
-        "problem": "Implied deliberate animal cruelty (`dog fight`) prohibited by `bible.md` §5.3.",
-        "proposed_fix": "",
-        "human_options": [
-          "Reframe the incident as accidental loss, straying, wolves, or natural illness.",
-          "Replace the subplot if it hinges on harming an animal."
-        ]
+          "Change quest kind to a multi-stage or `travel` setup, giving a distinct `bribe` node at the target where Henry explicitly accepts the money and retains the letter.",
+          "Remove the bribe offer from `hand_reply` so it's a straightforward delivery (Petschkau just curses his fate), and rewrite `lie` to be a generic 'I couldn't find him' without citing the Prague alibi or silver."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "UNSYMPATHETIC",
-    "source_sympathy_note": "Flattens the source story entirely. The core dilemma—the nobleman offering a bribe to falsely report his absence because he genuinely fears an ambush on the road—is entirely missing, despite being outlined in the generated story and the character's own cast bio.",
-    "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The premise of serving a formal summons from the lord's court and the threat of fines for absence fit period legal custom well, cleanly integrating the Desky dvorské historical record."
+    "source_sympathy_verdict": "SYMPATHETIC",
+    "source_sympathy_note": "A highly sympathetic and clever adaptation that condenses two separate historical records—#6588 (denying being home in front of executors) and #6650 (fearing ambushes and royal indignation)—into a single, cohesive target character. The spirit of the historical evasion is perfectly preserved.",
+    "historical_grounding_verdict": "MINOR_SLIP",
+    "historical_grounding_note": "The legal context, the summons, and the offscreen ambush are deeply authentic to 1403 Bohemian court records. The only slip is an internal consistency error where the scribe calls it a 'horse-race wager' in dialogue, while the letter and bios correctly identify it as a dice game.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "John of Petschkau is written as a reclusive nobleman who keeps to his townhouse, but his assigned KCD2 body runs a 13-hour market vendor routine. Additionally, the scribe's engine name is 'Richard Schreiber', but multiple bios and opinions incorrectly refer to him as 'Richard Smith'.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Richard Schreiber",
+        "soul_name": "ksuc_man_17",
+        "status": "UPDATE_BIO",
+        "note": "Change 'Richard Smith' to 'Richard Schreiber' across his long_bio and Petschkau's references."
+      },
+      {
+        "role": "John of Petschkau",
+        "soul_name": "kkut_additive_man_115",
+        "status": "RECAST_NPC",
+        "note": "Current routine is a 13-hour market stall vendor (`seller shop_outside24`), which is highly inappropriate for a nobleman. Needs recast to a noble idle."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "not-at-home",
@@ -204,19 +256,30 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b0a49af8e1d7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
@@ -225,7 +288,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would a nobleman lie to a messenger boy?",
@@ -236,10 +299,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
-          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a dog fight wager like a petulant child instead of acting his station.",
+          "speaker": "Richard Schreiber",
+          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day horse-race wager like a petulant boy instead of acting his station.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -247,7 +310,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -258,9 +321,9 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
@@ -269,7 +332,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to John of Petschkau.",
@@ -280,10 +343,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Richard Smith gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -291,21 +354,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I have a parchment here for you. It's from Richard Smith.",
-          "ui_prompt": "I have a parchment here for you. It's from Richard Smith.",
+          "text": "I have a parchment here for you. It's from Richard Schreiber.",
+          "ui_prompt": "I have a parchment here for you. It's from Richard Schreiber.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand",
           "provenance": "npc_quest_lines.hand",
           "dialog_file": "q_b0a49af8e1d7_holder.xml",
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "John of Petschkau",
-          "text": "What's this? A writ from Suchdol? Saint Wenceslas, I told that ink-stained fool to leave me be. I suppose I have to take it now.",
+          "text": "A summons from Suchdol? Saint Wenceslas, Mesoles's men will ambush my carriage on the Trosky road! Listen, lad: take twenty-five groschen, pocket this parchment, and tell that ink-stained scribe my steward swore I rode for Prague last week!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand_reply",
           "provenance": "npc_quest_lines.hand_reply",
@@ -313,10 +376,10 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter to John of Petschkau. Richard Smith will want to hear it.",
+          "text": "I handed the letter to John of Petschkau. Richard Schreiber will want to hear it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -324,9 +387,9 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "npc_greet",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
@@ -335,7 +398,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "As I promised. I put the parchment directly into John of Petschkau's hands.",
@@ -346,9 +409,9 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Well you sorted that out nicely! As promised, there's a seat at my table when we dine. You've earned it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_thanks",
@@ -357,7 +420,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the parchment to John of Petschkau. The scribe was satisfied with the work and invited me to dine with his household.",
@@ -409,19 +472,30 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b0a49af8e1d7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
@@ -430,7 +504,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -441,9 +515,9 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
@@ -452,7 +526,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to John of Petschkau.",
@@ -463,10 +537,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Richard Smith gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -474,21 +548,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I have a parchment here for you. It's from Richard Smith.",
-          "ui_prompt": "I have a parchment here for you. It's from Richard Smith.",
+          "text": "I have a parchment here for you. It's from Richard Schreiber.",
+          "ui_prompt": "I have a parchment here for you. It's from Richard Schreiber.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand",
           "provenance": "npc_quest_lines.hand",
           "dialog_file": "q_b0a49af8e1d7_holder.xml",
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "John of Petschkau",
-          "text": "What's this? A writ from Suchdol? Saint Wenceslas, I told that ink-stained fool to leave me be. I suppose I have to take it now.",
+          "text": "A summons from Suchdol? Saint Wenceslas, Mesoles's men will ambush my carriage on the Trosky road! Listen, lad: take twenty-five groschen, pocket this parchment, and tell that ink-stained scribe my steward swore I rode for Prague last week!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand_reply",
           "provenance": "npc_quest_lines.hand_reply",
@@ -496,10 +570,10 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter to John of Petschkau. Richard Smith will want to hear it.",
+          "text": "I handed the letter to John of Petschkau. Richard Schreiber will want to hear it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -507,9 +581,9 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "npc_greet",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
@@ -518,7 +592,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "As I promised. I put the parchment directly into John of Petschkau's hands.",
@@ -529,9 +603,9 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Well you sorted that out nicely! As promised, there's a seat at my table when we dine. You've earned it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_thanks",
@@ -540,7 +614,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the parchment to John of Petschkau. The scribe was satisfied with the work and invited me to dine with his household.",
@@ -588,19 +662,30 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b0a49af8e1d7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
@@ -609,7 +694,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would a nobleman lie to a messenger boy?",
@@ -620,10 +705,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
-          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a dog fight wager like a petulant child instead of acting his station.",
+          "speaker": "Richard Schreiber",
+          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day horse-race wager like a petulant boy instead of acting his station.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -631,7 +716,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -642,9 +727,9 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
@@ -653,7 +738,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to John of Petschkau.",
@@ -664,10 +749,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Richard Smith gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -675,10 +760,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "world_action",
           "speaker": "World (Letter Read)",
-          "text": "To John of Petschkau, resident at Kuttenberg.\n\nThis writing serves as a formal summons to the lord's court at Trosky on the Monday following this present feast, to answer the claim of John of Mesoles concerning the unpaid wager from Saint Barbara's day. Be it known that avoiding messengers does not void a legal obligation. Should you fail to appear and answer for the debt, a fine will be levied against your name.\n\nRichard Smith, acting for the steward.",
+          "text": "To John of Petschkau, resident at Kuttenberg.\n\nThis writing serves as a formal summons to the lord's court at Trosky on the Monday following this present feast, to answer the claim of John of Mesoles concerning the unpaid wager from Saint Barbara's day. Be it known that avoiding messengers does not void a legal obligation. Should you fail to appear and answer for the debt, a fine will be levied against your name.\n\nRichard Schreiber, acting for the steward.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "npc_quest_lines.letter",
@@ -686,7 +771,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I broke the wax on the writ and had a look. It is a formal summons calling the nobleman to court over an unpaid wager.",
@@ -697,21 +782,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I have a parchment here for you. It's from Richard Smith.",
-          "ui_prompt": "I have a parchment here for you. It's from Richard Smith.",
+          "text": "I have a parchment here for you. It's from Richard Schreiber.",
+          "ui_prompt": "I have a parchment here for you. It's from Richard Schreiber.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand",
           "provenance": "npc_quest_lines.hand",
           "dialog_file": "q_b0a49af8e1d7_holder.xml",
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "John of Petschkau",
-          "text": "What's this? A writ from Suchdol? Saint Wenceslas, I told that ink-stained fool to leave me be. I suppose I have to take it now.",
+          "text": "A summons from Suchdol? Saint Wenceslas, Mesoles's men will ambush my carriage on the Trosky road! Listen, lad: take twenty-five groschen, pocket this parchment, and tell that ink-stained scribe my steward swore I rode for Prague last week!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_holder_hand_reply",
           "provenance": "npc_quest_lines.hand_reply",
@@ -719,10 +804,10 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter to John of Petschkau. Richard Smith will want to hear it.",
+          "text": "I handed the letter to John of Petschkau. Richard Schreiber will want to hear it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_handed",
           "provenance": "npc_quest_lines.log_handed",
@@ -730,9 +815,9 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "npc_greet",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
@@ -741,7 +826,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "As I promised. I put the parchment directly into John of Petschkau's hands.",
@@ -752,9 +837,9 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Well you sorted that out nicely! As promised, there's a seat at my table when we dine. You've earned it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_thanks",
@@ -763,7 +848,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the parchment to John of Petschkau. The scribe was satisfied with the work and invited me to dine with his household.",
@@ -807,27 +892,40 @@
       "ending_how": "truth"
     },
     {
-      "path_id": "giver_kept",
-      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "path_id": "giver_lied",
+      "title": "Lie to Giver Without Doing Errand (`lie`)",
       "category": "rogue_ending",
       "is_canonical": false,
-      "preconditions": [],
+      "preconditions": [
+        "Wait >= 2.5 game hours after accept"
+      ],
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b0a49af8e1d7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
@@ -836,7 +934,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would a nobleman lie to a messenger boy?",
@@ -847,10 +945,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
-          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a dog fight wager like a petulant child instead of acting his station.",
+          "speaker": "Richard Schreiber",
+          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day horse-race wager like a petulant boy instead of acting his station.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -858,7 +956,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -869,9 +967,9 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
@@ -880,7 +978,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to John of Petschkau.",
@@ -891,10 +989,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Richard Smith gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -902,9 +1000,9 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "npc_greet",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
@@ -913,7 +1011,186 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Petschkau wasn't in Kuttenberg. His household swore he rode for Prague days ago.",
+          "ui_prompt": "Petschkau wasn't in Kuttenberg. His household swore he rode for Prague days ago.",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_lie",
+          "provenance": "npc_quest_lines.lie",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Richard Schreiber",
+          "text": "Rode for Prague?! Slippery bastard! Well, you walked the road and tried, lad. You still have a place at our table when we dine.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_lie_reply",
+          "provenance": "npc_quest_lines.lie_reply",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "lie"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I took John of Petschkau's silver and told Richard Schreiber the nobleman had ridden for Prague. Both men walked away satisfied.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_log_completed_lied",
+          "provenance": "npc_quest_lines.log_completed_lied",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "lie"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ]
+      ],
+      "ending_how": "lied"
+    },
+    {
+      "path_id": "giver_kept",
+      "title": "Keep Item / Refuse Delivery (`keep`)",
+      "category": "rogue_ending",
+      "is_canonical": false,
+      "preconditions": [],
+      "lines": [
+        {
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.03]",
+          "beat_kind": "spoken",
+          "speaker": "Richard Schreiber",
+          "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P5.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why would a nobleman lie to a messenger boy?",
+          "ui_prompt": "Why would a nobleman lie to a messenger boy?",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.05]",
+          "beat_kind": "spoken",
+          "speaker": "Richard Schreiber",
+          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day horse-race wager like a petulant boy instead of acting his station.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P5.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.07]",
+          "beat_kind": "spoken",
+          "speaker": "Richard Schreiber",
+          "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P5.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Deliver the letter to John of Petschkau.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I am not going to deliver your parchment.",
@@ -924,9 +1201,9 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "You useless vagrant! Do you have any idea how much work went into drafting that? Get out of my sight!",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_kept_reply",
@@ -935,7 +1212,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the scribe I was not going to deliver his parchment. He angrily ordered me out of his sight. Oh well, no bother.",
@@ -982,20 +1259,31 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P5.01]",
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Richard Schreiber",
+          "text": "You there! Have you a moment? I need a man who won't take no for an answer.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_b0a49af8e1d7_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like a man with a problem.",
+          "ui_prompt": "You look like a man with a problem.",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_b0a49af8e1d7_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "I have a formal writ for John of Petschkau in Kuttenberg. The stubborn fool looked my last messenger in the eye and claimed he wasn't home. Put this parchment in his hands, and I'll guarantee you a seat at my table when we dine.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_offer",
@@ -1004,7 +1292,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would a nobleman lie to a messenger boy?",
@@ -1015,10 +1303,10 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
-          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a dog fight wager like a petulant child instead of acting his station.",
+          "speaker": "Richard Schreiber",
+          "text": "Because he thinks avoiding the law makes it disappear. He bickers over a Saint Barbara's day horse-race wager like a petulant boy instead of acting his station.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -1026,7 +1314,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1037,9 +1325,9 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Thank the Lord for a capable man. You will find him near Merchants' Street in Kuttenberg, the first large house past the swordsmith. Don't let him brush you off.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_agreed",
@@ -1048,7 +1336,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to John of Petschkau.",
@@ -1059,10 +1347,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Richard Smith gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
+          "text": "Richard Schreiber gave me a sealed parchment for John of Petschkau. I have to find the nobleman at his townhouse in Kuttenberg and put the writ right in his hand.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1070,9 +1358,9 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "Have you put my writ into the hands of John of Petschkau yet? I won't suffer his games forever.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_greet_owed",
@@ -1081,7 +1369,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1092,9 +1380,9 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
-          "speaker": "Richard Smith",
+          "speaker": "Richard Schreiber",
           "text": "So be it. I'll manage on my own.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_gv_give_up_reply",
@@ -1103,10 +1391,10 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Richard Smith I would not be doing it after all.",
+          "text": "I told Richard Schreiber I would not be doing it after all.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_b0a49af8e1d7_log_abandoned",
           "provenance": "npc_quest_lines.log_abandoned",

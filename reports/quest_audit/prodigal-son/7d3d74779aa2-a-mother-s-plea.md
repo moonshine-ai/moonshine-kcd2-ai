@@ -1,4 +1,4 @@
-# A Mother's Plea (`7d3d74779aa2`) — Score: **61.3 / 100** (`BLOCKED`)
+# A Mother's Plea (`7d3d74779aa2`) — Score: **46.2 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** This scene effectively adapts the emotional core of the 'Bad Company' source story, transitioning from the town investigation to the confrontation at the wayside shrine. The offscreen hospitality reward ('the good end of the joint') is a brilliant, period-authentic touch that strictly respects engine limits. However, there is a blocker-level continuity error in the optional 'more' branch: Henry asks why Andreas is hiding as if he doesn't know, even though Henry just told Isabel about the botched robbery in the immediate predecessor scene. Alongside a few generic UI prompts and a minor epistemic coincidence in the 'lied' branch, these are easily fixable. Once mended, this is a gold-standard micro-quest sequence.
+**Summary:** The quest suffers from a massive copy-paste error in its `offer` dialogue, which promises a letter delivery and a secret about Menhard (stolen directly from the predecessor and successor quests) instead of the actual `ask` premise and 'hot supper' reward. Additionally, Droopy Andreas's bio features severe ungated epistemic leaks, freely revealing his Kuttenberg origins and monastic plans before the player even questions him.
 
-**Player Experience:** The player feels the genuine anxiety of a mother trapped by an abusive husband, trying to save her wayward son. Confronting the broken, guilt-ridden Andreas at the shrine offers a strong dramatic beat, and the multiple mechanical approaches (persuade, threaten, pay, or lie) provide excellent roleplaying latitude without breaking the solemn tone.
+**Player Experience:** Players will be confused when Isabel asks them to deliver a letter in the dialogue, but the quest objective only tells them to 'ask' Andreas, and no letter appears in their inventory. If they talk to Andreas freely before the quest, he will proactively deny having a mother named Isabel and announce his plan to become a monk, completely ruining the persuasion/interrogation sequence.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **21.7** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
-| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **61.3** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
+| **Overall Quality Score** | **46.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | Plot causality and the chain-hook hand-in are excellent, but the 'more' branch contains a severe continuity error that ignores the revelations of the predecessor scene. Correcting this restores it to a 5. |
-| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally rigorous, but the 'lie' branch has Henry magically guessing the beggar's exact 'I'm just an orphan' cover story before he has even spoken to him. |
-| **Voice & Journal Fluency** | **4 / 5** | NPC dialogue is earthy and authentic, but the scene relies on generic 'opener' and 'accept' prompts, and is missing a walk-up 'greet_offer' hook. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Immaculate adherence to the Bible. Stakes are domestic, superstition/faith is treated seriously but mundanely, and the rewards strictly obey off-screen scheduling limits. |
-| **Fun, Stakes & Agency** | **5 / 5** | High emotional stakes (a mother protecting her prodigal son from a violent husband) combined with multiple valid gameplay approaches make for a highly compelling short scene. |
+| **Narrative Sense & Causality** | **2 / 5** | The `offer` field is entirely disjointed from the quest mechanics, referencing a non-existent letter and a reward (a secret about Menhard) that is never delivered at hand-in. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Andreas's bio leaks the entire resolution of the interrogation before the quest starts. The copy-pasted `offer` also shatters continuity. |
+| **Voice & Journal Fluency** | **4 / 5** | Henry's dialogue is suitably dry and pragmatic. Andreas's religious deflections and Isabel's frantic tone are well-written. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Good use of the physical space (shrine), realistic local stakes, and proper religious/legal context for taking the cowl after a manslaughter. |
+| **Fun, Stakes & Agency** | **3 / 5** | The stakes are deeply human, but the mechanical confusion of the missing letter and the spoiled mystery drag down the actual experience. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Bad Company*) | **`SYMPATHETIC`** | Brilliantly splits the source story across scenes. Swapping the immediate 'skill book' reward for a housekeeper's offscreen hospitality ('hot supper at the back door') and chaining into a letter-delivery hook is exactly how KCD2 sequences micro-quests. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Begging at wayside shrines as an act of penitence, taking the cowl for atonement after bloodshed, and sealing a rustic letter with a 'thumb of soot' are all superbly grounded period details. |
+| **Source Story Adaptation** (`stories.md`: *Bad Company*) | **`SYMPATHETIC`** | Breaking the original single story into a multi-step chain across Menhard, the shrine, and the follow-up letter is a smart structural adaptation that fits the KCD2 engine perfectly. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The quest excellently grounds the narrative in 1403 Bohemia, correctly depicting the monastic route as a legal/spiritual sanctuary for bloodshed and mirroring the Old Czech 'Podkoní a žák' tavern brawls. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Old Czech Verse Satire Podkoní a žák ('The Groom and the Student', c. 1400) & Luke 15:11–32** (*Primary Period Work / Event*, c. 1380–1400 · Kingdom of Bohemia): Contemporary Bohemian tavern satire about a wayward student squandering his youth in inns and bathhouses, paired with the medieval custom of penitential pilgrimage to wayside shrines after bloodshed.
@@ -100,30 +100,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Droopy Andreas has several ungated `knowledge` and `opinion` nodes that openly spoil his Kuttenberg connection and monastic intent. Isabel's knowledge nodes also leak the premise of the *previous* quest as if it hasn't happened yet.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Isabel (`kkut_woman_263`) | housekeeper | villager_or_trade (~127g): clothes: Festive dress; headwear: Simple bonnet | **`UPDATE_BIO`** | Her ungated `menhard_inquiry` and `missing_boy` topics act as if Henry hasn't discovered Andreas is in Bylany yet, contradicting the starting state of this quest. |
+| **target** | Droopy Andreas (`kbyl_man_18`) | beggar | beggar (~702g): clothes: Beggar's coat, Beggar tunic; headwear: Beggar's hood | **`UPDATE_BIO`** | Ungated topics `isabel_mother` and `monastic_vows` leak his secret identity and intentions before Henry earns the truth through the quest dialogue. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`7` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.more` (npc_quest_lines.more): Henry asks why Andreas is hiding, but he already knows exactly why—he told Isabel about the botched robbery and the hanged accomplice in the immediate predecessor scene.
-  - *Proposed Rewrite:* "Does your husband know he ran off to Bylany?"
-- **[BLOCKER] L02** (narrative_sense) at `npc_quest_lines.more_reply` (npc_quest_lines.more_reply): Isabel explains that Andreas fell in with a bad crowd, ignoring that Henry just told her about the robbery. This needs to match the updated 'more' prompt to maintain continuity.
-  - *Proposed Rewrite:* "God forbid! John despises the boy. If he finds out Andreas is hiding so close, he'd drag him back and beat him half to death. I must know his mind before John notices he's gone."
-- **[MINOR] L06** (epistemic) at `npc_quest_lines.lie` (npc_quest_lines.lie): Henry lies that the beggar is 'just some orphan', which magically matches the target's actual cover story before Henry has even met him. Henry should lie that it's an obviously different person.
-  - *Proposed Rewrite:* "I talked to the beggar. He's not your son, just some old man. Menhard must have lied to you."
-- **[MINOR] L07** (epistemic) at `npc_quest_lines.lie_reply` (npc_quest_lines.lie_reply): Needs to match the updated 'lie' where Henry claims the beggar is an old man.
-  - *Proposed Rewrite:* "Just an old man? Then Menhard lied again! Thank you for trying, lad. Come to the back door and you'll have a hot supper and the good end of the joint."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up greet_offer sequence is empty, missing a hook to draw the player into the dialogue.
-  - *Proposed Rewrite:* "You're back! The saints be praised. Come closer, before John hears us."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of reacting to the giver's demeanour or the predecessor scene's momentum.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you need something else."
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (npc_quest_lines.accept): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic 'ask' accept line lacks Henry's specific intent.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go to Bylany and talk to him."
+- **[BLOCKER] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (P1.03): The text tells Henry to 'Take this letter... Deliver it, and I will share a secret about Menhard'. This is a mechanical contradiction (the quest is an `ask` type with no letter item) and a reward contradiction (she gives a hot supper at hand-in, not a secret). It appears copy-pasted from the successor quest.
+  - *Proposed Rewrite:* "My boy is alive, God be praised! But why hasn't he come home? Please, go to the Bylany shrine and ask him. John watches me too closely to go myself. Find out if he's coming back, and there'll be a hot supper waiting for you."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Droopy Andreas:isabel_mother].after_quest` (Andreas Bio): The topic where Andreas defensively denies having a mother named Isabel is UNGATED, meaning players can trigger it before the quest even starts, spoiling his Kuttenberg origins.
+  - *Proposed Bio Update:* "7d3d74779aa2"
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Droopy Andreas:monastic_vows].after_quest` (Andreas Bio): His intention to take the cowl is UNGATED, freely revealing the secret resolution of the quest to anyone who asks him before Henry forces the confession.
+  - *Proposed Bio Update:* "7d3d74779aa2"
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[Droopy Andreas->Isabel].text` (Andreas Bio): His opinion of Isabel ('I have no mother named Isabel...') reveals he knows who Isabel is, spoiling the mystery if a player asks for his opinion on her before the quest.
+  - *Proposed Bio Update:* "I know no one by that name. I am an orphan, and my only family is the Church."
+- **[MINOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Isabel:menhard_inquiry].text` (Isabel Bio): This UNGATED topic has Isabel begging someone to question Menhard, which was the premise of the *previous* quest. During this quest, it makes her sound like she has amnesia.
+  - *Proposed Bio Update:* "Menhard finally told you he went to Bylany. I knew that scoundrel was hiding something from me, and I'm glad you squeezed the truth out of him."
+- **[MINOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Isabel:missing_boy].text` (Isabel Bio): This UNGATED topic has Isabel terrified her son is dead in a ditch. Since she already knows he's in Bylany for this quest, the text needs to reflect that the fear is in the past.
+  - *Proposed Bio Update:* "Andreas hasn't collected his allowance in weeks. Until you found out he was in Bylany, I was terrified he was dead in a ditch."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -145,15 +150,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Blocked by the 'more' dialogue contradicting the predecessor scene's established facts. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Flows cleanly because it skips the contradictory 'more' branch. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Carries the same 'more' contradiction as the full canonical path. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Carries the same 'more' contradiction as the full canonical path. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **MINOR_ISSUES** | Carries the same 'more' contradiction as the full canonical path. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Henry's lie accidentally perfectly guesses the beggar's specific cover story. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **MINOR_ISSUES** | Carries the same 'more' contradiction as the full canonical path. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | The death reaction is dramatic but earned, scaling well to the emotional stakes. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Carries the same 'more' contradiction as the full canonical path. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Isabel asks Henry to 'Take this letter... and I will share a secret', but the quest is an `ask` (no item), and she rewards him with a 'hot supper' instead. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Same mismatch in the `offer`. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Same mismatch in the `offer`. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Same mismatch in the `offer`. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **BROKEN** | Same mismatch in the `offer`. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **BROKEN** | Same mismatch in the `offer`. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **BROKEN** | Same mismatch in the `offer`. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **BROKEN** | Same mismatch in the `offer`. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **BROKEN** | Same mismatch in the `offer`. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -162,41 +167,43 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Isabel | `kkut_woman_263` | Kuttenberg | — | — |
-| **target** | Droopy Andreas | `kbyl_man_18` | Bylany | `(1623.6, 1098.9, 109.0)` | `#player:SetWorldPos({x=1623.6, y=1098.9, z=109.0})` |
+| **target** | Droopy Andreas | `kbyl_man_18` | Bylany | `(1628.0, 1097.0, 0.0)` | `#player:SetWorldPos({x=1628.0, y=1097.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Isabel:** *"Menhard says Andreas is hiding in Bylany. I must know if he'll come home, but I can't leave the hearth. Ask him. I promise you a hot supper whenever you come to the back door, and the good end of the joint."*
-3. **Pick Choice:** `"Why is he hiding from his own family?"` → **Henry:** *"Why is he hiding from his own family?"*
-4. **Isabel:** *"My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Isabel:** *"God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well."*
-7. **HUD Objective:** `Ask Droopy Andreas about coming home.`
-8. **Journal Entry:** *"Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself."*
-9. **Pick Choice:** `"Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg."` → **Henry:** *"Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg."*
-10. **Droopy Andreas:** *"I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy."*
-11. **Pick Choice:** `"She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her."` → **Henry:** *"She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her."*
-12. **Droopy Andreas:** *"William hanged because of me! The merchant is dead! Tell her I must take the cowl. It's the only way to clean my soul."*
-13. **Journal Entry:** *"Droopy Andreas confessed his identity and said he intends to take monastic vows."*
-14. **Opening Greeting (Isabel):** *"Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth."*
-15. **Pick Choice:** `"He says he caused two deaths and must become a monk to clean his soul."` → **Henry:** *"He says he caused two deaths and must become a monk to clean his soul."*
-16. **Isabel:** *"He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint."*
-17. **Isabel:** *"He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand."*
-18. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-19. **Isabel:** *"Praise the saints! Hurry back to him at the shrine before he does something foolish."*
-20. **Journal Entry:** *"I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door."*
+1. **Opening Greeting (Isabel):** *"Have you been to Bylany yet, lad? Please, say you'll go and look for him."*
+2. **Pick Choice:** `"About your son Andreas..."` → **Henry:** *"About your son Andreas..."*
+3. **Isabel:** *"I can't let him throw his life away. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand."*
+4. **Pick Choice:** `"Why is he hiding from his own family?"` → **Henry:** *"Why is he hiding from his own family?"*
+5. **Isabel:** *"My husband John despises him. Andreas fell in with a bad crowd in the town, and I fear what those boys might have dragged him into."*
+6. **Pick Choice:** `"I'll go to Bylany and ask him."` → **Henry:** *"I'll go to Bylany and ask him."*
+7. **Isabel:** *"God bless you. Take the road to Bylany. You should find him by the shrine in the meadow, a bit past the village well."*
+8. **HUD Objective:** `Ask Droopy Andreas about coming home.`
+9. **Journal Entry:** *"Isabel needs to know if her son Andreas will come home from the Bylany shrine. She cannot leave her husband's sight, so I will ask the boy myself."*
+10. **Pick Choice:** `"Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg."` → **Henry:** *"Your mother Isabel sent me. She wants to know if you're coming home to Kuttenberg."*
+11. **Droopy Andreas:** *"I have no mother. My family died of a fever in Prague. I'm just a beggar, waiting for the Lord's mercy."*
+12. **Pick Choice:** `"She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her."` → **Henry:** *"She knows about the robbery. She doesn't hate you, but she's terrified. Just tell me what to say to her."*
+13. **Droopy Andreas:** *"William hanged because of me! The merchant is dead! Tell her I must take the cowl. It's the only way to clean my soul."*
+14. **Journal Entry:** *"Droopy Andreas confessed his identity and said he intends to take monastic vows."*
+15. **Opening Greeting (Isabel):** *"Ay, any news from Bylany? A mother's heart breaks just wondering if her boy will ever come back to the hearth."*
+16. **Pick Choice:** `"He says he caused two deaths and must become a monk to clean his soul."` → **Henry:** *"He says he caused two deaths and must become a monk to clean his soul."*
+17. **Isabel:** *"He wants to be a monk? Jesus Christ... I must think. Thank you, lad. Come to the back door for a hot supper and the good end of the joint."*
+18. **Isabel:** *"He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book."*
+19. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+20. **Isabel:** *"Praise the saints! Hurry back to him at the shrine before he does something foolish."*
+21. **Journal Entry:** *"I told Isabel the truth about her son. She promised me a hot supper from her kitchen whenever I stop by the back door."*
+22. **HUD Objective:** `[Chained Follow-Up Quest `6a8f707440d8` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"Stop lying. I know who you are, and the bailiff …"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"Your mother Isabel sent me. She wants to know if…"` → `"Stop lying. I know who you are, and the bailiff …"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"Your mother Isabel sent me. She wants to know if…"` → `"Here, a few groschen for your prayers. Now tell …"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"I talked to the beggar. He's not your son, just …"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"I found him, but I'm keeping what he said to mys…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm sorry, but the young beggar in Bylany is dea…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why is he hiding from his own family?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"About your son Andreas..."` → `"I'll go to Bylany and ask him."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"Your mother Isabel sent me. She wants to know if…"` → `"Stop lying. I know who you are, and the bailiff …"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"Your mother Isabel sent me. She wants to know if…"` → `"Stop lying. I know who you are, and the bailiff …"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"Your mother Isabel sent me. She wants to know if…"` → `"I know you owe the priest for this begging spot.…"` → `"He says he caused two deaths and must become a m…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"I went to the shrine. There's just some old tram…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"Your mother Isabel sent me. She wants to know if…"` → `"She knows about the robbery. She doesn't hate yo…"` → `"I found him, but I'm keeping what he said to mys…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"About your son Andreas..."` → `"I'll go to Bylany and ask him."` → `"I'm sorry, but the young beggar in Bylany is dea…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"About your son Andreas..."` → `"Why is he hiding from his own family?"` → `"I'll go to Bylany and ask him."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -29,6 +29,16 @@ for _, name in ipairs(apSuite.order) do
     suite.order[#suite.order + 1] = name
     suite.cases[name] = apSuite.cases[name]
 end
+local bflySuite = dofile(here .. "/butterfly_cases.lua")
+for _, name in ipairs(bflySuite.order) do
+    suite.order[#suite.order + 1] = name
+    suite.cases[name] = bflySuite.cases[name]
+end
+local muttSuite = dofile(here .. "/mutt_care_cases.lua")
+for _, name in ipairs(muttSuite.order) do
+    suite.order[#suite.order + 1] = name
+    suite.cases[name] = muttSuite.cases[name]
+end
 
 if list then
     for _, name in ipairs(suite.order) do print(name) end

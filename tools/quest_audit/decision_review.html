@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonshine Quest Audit — Human-in-the-Loop Decision Workbench</title>
+<style>
+:root {
+  --bg: #15120e;
+  --bg-elev: #1f1a14;
+  --bg-card: #282119;
+  --bg-hover: #332a20;
+  --parchment: #f3e8ce;
+  --ink: #ebe0c8;
+  --ink-muted: #ab9c82;
+  --gold: #d4a943;
+  --gold-dim: rgba(212, 169, 67, 0.18);
+  --rubric: #c9463d;
+  --green: #4fa866;
+  --blue: #5888c4;
+  --amber: #d48837;
+  --border: #3a3024;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45; overflow: hidden; }
+
+/* Top Bar */
+.topbar {
+  height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 18px; background: #100d0a; border-bottom: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--parchment); margin: 0; letter-spacing: 0.01em; }
+.progress-pill {
+  display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-muted);
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px;
+}
+.progress-pill strong { color: var(--gold); }
+.progress-bar-wrap { width: 90px; height: 6px; background: #2c241b; border-radius: 999px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0%; transition: width 0.2s; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+
+button, .btn-link {
+  font-family: inherit; font-size: 12.5px; color: var(--ink); background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 5px; padding: 6px 11px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background 0.12s, border-color 0.12s;
+}
+button:hover, .btn-link:hover { background: var(--bg-hover); border-color: var(--gold); }
+button.primary { background: #6b4e16; border-color: var(--gold); color: #fff8e6; font-weight: 600; }
+button.primary:hover { background: #85611b; }
+button.success { background: rgba(79, 168, 102, 0.2); border-color: var(--green); color: #b9f0c7; }
+
+/* 3-Pane Shell */
+.shell {
+  display: grid;
+  grid-template-columns: 330px minmax(420px, 1fr) minmax(440px, 1.12fr);
+  height: calc(100vh - 52px);
+}
+
+/* Left Sidebar: Triage Queue */
+.sidebar {
+  display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--bg-elev); overflow: hidden;
+}
+.filters { padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+.filters input[type="search"], .filters select {
+  width: 100%; background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 4px; padding: 6px 9px; font-size: 13px;
+}
+.filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pill-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill-tab {
+  font-size: 11.5px; padding: 3px 8px; border-radius: 4px; background: var(--bg); color: var(--ink-muted); border: 1px solid var(--border);
+}
+.pill-tab.active { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); font-weight: 600; }
+
+.queue-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+.q-item {
+  text-align: left; padding: 9px 11px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border);
+  cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: border-color 0.12s, background 0.12s;
+}
+.q-item:hover { background: var(--bg-hover); }
+.q-item.selected { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); background: #30271c; }
+.q-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; }
+.q-item-title { font-weight: 600; color: var(--parchment); font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.q-item-prob { font-size: 12px; color: var(--ink-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.badge {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 1.5px 6px; border-radius: 3px; white-space: nowrap;
+}
+.sev-blocker { background: rgba(201, 70, 61, 0.24); color: #ff9a92; border: 1px solid rgba(201, 70, 61, 0.5); }
+.sev-major { background: rgba(212, 136, 55, 0.22); color: #f6bd78; border: 1px solid rgba(212, 136, 55, 0.45); }
+.sev-minor, .sev-polish { background: rgba(88, 136, 196, 0.2); color: #a7cbf2; border: 1px solid rgba(88, 136, 196, 0.4); }
+.st-decided { color: var(--green); }
+.st-dismissed { color: var(--blue); }
+.st-deferred { color: var(--amber); }
+.st-pending { color: var(--ink-muted); }
+
+/* Center Pane: Decision Workbench */
+.decision-pane {
+  display: flex; flex-direction: column; overflow-y: auto; padding: 20px 24px; border-right: 1px solid var(--border);
+}
+.quest-banner {
+  padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+}
+.quest-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-muted); margin-bottom: 6px; }
+.quest-banner h2 { font-family: var(--serif); font-size: 24px; color: var(--parchment); margin: 0 0 6px; }
+.chain-strip { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--ink-muted); margin-top: 6px; }
+.chip {
+  font-family: var(--mono); font-size: 11.5px; background: var(--bg-elev); border: 1px solid var(--border);
+  padding: 2px 7px; border-radius: 4px; color: var(--gold); cursor: pointer;
+}
+.chip:hover { border-color: var(--gold); background: var(--gold-dim); }
+
+.problem-box {
+  background: var(--bg-elev); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+  border-radius: 5px; padding: 13px 15px; margin-bottom: 14px;
+}
+.problem-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.problem-text { font-size: 14.5px; color: var(--parchment); line-height: 1.5; margin: 0; }
+.current-val {
+  margin-top: 10px; padding: 9px 11px; background: #14100c; border: 1px solid var(--border);
+  border-radius: 4px; font-family: var(--serif); font-style: italic; color: #dfd0b2; font-size: 14px;
+}
+.current-val-lbl { font-family: var(--mono); font-style: normal; font-size: 11px; color: var(--ink-muted); display: block; margin-bottom: 3px; }
+
+/* Options Stack */
+.options-heading { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin: 14px 0 8px; display: flex; justify-content: space-between; }
+.option-list { display: flex; flex-direction: column; gap: 8px; }
+.opt-card {
+  display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px; background: var(--bg-card);
+  border: 1px solid var(--border); border-radius: 6px; cursor: pointer; text-align: left; width: 100%;
+}
+.opt-card:hover { background: var(--bg-hover); border-color: rgba(212, 169, 67, 0.6); }
+.opt-card.picked { background: rgba(79, 168, 102, 0.14); border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.opt-card.picked-alt { background: var(--gold-dim); border-color: var(--gold); }
+.kbd {
+  flex: none; font-family: var(--mono); font-size: 11.5px; font-weight: 700; min-width: 22px; height: 22px;
+  display: inline-grid; place-items: center; background: #14100c; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--gold);
+}
+.opt-body { flex: 1; font-size: 13.5px; color: var(--ink); line-height: 1.45; }
+
+/* Item GUID Finder Box (shown automatically on reward_class / item questions or toggled) */
+.item-helper {
+  margin-top: 14px; padding: 11px 13px; background: #1b1611; border: 1px dashed rgba(212, 169, 67, 0.45); border-radius: 6px;
+}
+.item-helper-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--gold); }
+.item-helper input {
+  width: 220px; background: var(--bg); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 4px; padding: 4px 8px; font-size: 12px;
+}
+.item-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.item-chip {
+  font-size: 11.5px; padding: 3px 8px; background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 4px; cursor: pointer; color: var(--ink);
+}
+.item-chip:hover { border-color: var(--gold); color: var(--parchment); }
+.item-chip code { color: var(--gold); font-size: 10.5px; }
+
+.note-box { margin-top: 14px; }
+.note-box label { display: block; font-size: 12px; color: var(--ink-muted); margin-bottom: 5px; }
+.note-box textarea {
+  width: 100%; min-height: 78px; resize: vertical; background: #14100c; color: var(--parchment);
+  border: 1px solid var(--border); border-radius: 5px; padding: 9px 11px; font-family: inherit; font-size: 13.5px;
+}
+.note-box textarea:focus { outline: none; border-color: var(--gold); }
+
+.action-bar {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.save-flash { font-size: 12px; color: var(--green); min-height: 1.2em; }
+
+/* Right Pane: Deep Context Tabs */
+.context-pane { display: flex; flex-direction: column; background: #191510; overflow: hidden; }
+.ctx-tabs {
+  display: flex; gap: 2px; padding: 8px 12px 0; background: #120f0b; border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.ctx-tab {
+  border-radius: 5px 5px 0 0; border-bottom: none; padding: 7px 11px; font-size: 12.5px; color: var(--ink-muted); background: transparent; border-color: transparent;
+}
+.ctx-tab.active { background: #191510; color: var(--gold); border-color: var(--border); font-weight: 600; }
+.ctx-body { flex: 1; overflow-y: auto; padding: 16px 18px; }
+
+.ctx-section { margin-bottom: 20px; }
+.ctx-section h3 { font-family: var(--serif); font-size: 16px; color: var(--gold); margin: 0 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.walk-line {
+  padding: 7px 9px; border-radius: 4px; border-left: 2px solid transparent; margin-bottom: 4px; font-size: 13.5px;
+}
+.walk-line:nth-child(odd) { background: rgba(255, 255, 255, 0.02); }
+.walk-line.highlight { background: rgba(212, 169, 67, 0.2); border-left-color: var(--gold); box-shadow: 0 0 0 1px rgba(212, 169, 67, 0.45); }
+.walk-id { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-right: 6px; }
+.walk-speaker { font-weight: 700; color: var(--parchment); }
+.walk-prov { font-family: var(--mono); font-size: 11px; color: var(--ink-muted); margin-left: 6px; }
+.walk-prompt { font-size: 12px; color: var(--ink-muted); font-style: italic; display: block; margin-bottom: 2px; }
+
+.kv-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.kv-table th, .kv-table td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #2b231b; }
+.kv-table th { width: 190px; font-family: var(--mono); color: var(--gold); font-weight: 500; word-break: break-all; }
+.kv-row-highlight { background: rgba(212, 169, 67, 0.18); }
+
+.bio-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; margin-bottom: 12px;
+}
+.bio-card h4 { margin: 0 0 4px; font-size: 15px; color: var(--parchment); display: flex; justify-content: space-between; align-items: baseline; }
+.bio-sub { font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+.bio-field { margin-top: 7px; font-size: 13px; }
+.bio-field strong { color: var(--gold); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; display: block; }
+
+.source-story-box {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 13px 15px;
+  font-family: var(--serif); font-size: 14.5px; line-height: 1.55; color: var(--parchment); white-space: pre-wrap;
+}
+.shortcut-bar {
+  font-size: 11.5px; color: var(--ink-muted); display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;
+}
+.shortcut-bar code { color: var(--gold); font-family: var(--mono); }
+
+@media (max-width: 1180px) {
+  .shell { grid-template-columns: 280px 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Quest Audit &middot; Human Decision Workbench</h1>
+    <div class="progress-pill">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill"></div></div>
+      <span id="prog-text">Loading&hellip;</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="btn-prev" title="Previous item (k)">&larr; Prev</button>
+    <button type="button" id="btn-next" title="Next item (j)">Next &rarr;</button>
+    <a class="btn-link" href="/decisions.md" target="_blank" rel="noopener">View DECISIONS.md &nearr;</a>
+    <button type="button" id="btn-reload" title="Reload audit JSON packets from disk">Reload Audit</button>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- LEFT SIDEBAR: TRIAGE QUEUE -->
+  <aside class="sidebar">
+    <div class="filters">
+      <input type="search" id="q-search" placeholder="Filter by quest, story, NPC, field, text&hellip;">
+      <div class="pill-tabs" id="status-tabs">
+        <button type="button" class="pill-tab active" data-status="pending">Pending</button>
+        <button type="button" class="pill-tab" data-status="decided">Decided</button>
+        <button type="button" class="pill-tab" data-status="deferred">Deferred</button>
+        <button type="button" class="pill-tab" data-status="dismissed">Dismissed</button>
+        <button type="button" class="pill-tab" data-status="all">All</button>
+      </div>
+      <div class="filter-row">
+        <select id="f-queue">
+          <option value="all">All Queues</option>
+          <option value="roi">High-ROI (P0 + P2)</option>
+          <option value="P0_ENABLED_CANARY">P0: Live Enabled</option>
+          <option value="P2_HIGH_POTENTIAL_HUMAN_CALL">P2: High-Potential</option>
+          <option value="P1_QUICK_PROMOTE">P1: Quick-Promote</option>
+          <option value="P3_DEEP_REWORK">P3: Deep Rework</option>
+        </select>
+        <select id="f-cat">
+          <option value="all">All Categories</option>
+          <option value="reward_world">reward_world</option>
+          <option value="narrative_sense">narrative_sense</option>
+          <option value="epistemic">epistemic</option>
+          <option value="npc_bio">npc_bio</option>
+          <option value="engagement">engagement</option>
+          <option value="source_fidelity">source_fidelity</option>
+          <option value="bible_period">bible_period</option>
+        </select>
+      </div>
+    </div>
+    <div class="queue-list" id="queue-list"></div>
+  </aside>
+
+  <!-- CENTER PANE: DECISION CARD -->
+  <main class="decision-pane" id="decision-pane">
+    <div style="color:var(--ink-muted); padding:40px 0;">Select a human-decision item from the left queue to begin.</div>
+  </main>
+
+  <!-- RIGHT PANE: MULTI-TAB DEEP CONTEXT -->
+  <section class="context-pane">
+    <div class="ctx-tabs" id="ctx-tabs">
+      <button type="button" class="ctx-tab active" data-tab="walkthrough">1. Walkthrough &amp; Paths</button>
+      <button type="button" class="ctx-tab" data-tab="fields">2. Quest DB Fields</button>
+      <button type="button" class="ctx-tab" data-tab="source">3. Source &amp; History</button>
+      <button type="button" class="ctx-tab" data-tab="cast">4. Cast &amp; Bios</button>
+      <button type="button" class="ctx-tab" data-tab="scorecard">5. Scorecard &amp; All Issues</button>
+    </div>
+    <div class="ctx-body" id="ctx-body"></div>
+  </section>
+</div>
+
+<script>
+const state = {
+  allItems: [],
+  filteredItems: [],
+  selectedKey: null,
+  statusFilter: "pending",
+  queueFilter: "all",
+  catFilter: "all",
+  searchQuery: "",
+  activeTab: "walkthrough",
+  activePathId: null,
+  highlightField: null,
+  highlightLineRef: null,
+  questCache: {},
+  draftStatus: "decided",
+  draftOptionIdx: null,
+};
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function loadItems(preserveSelection = true) {
+  const res = await fetch("/api/items");
+  const data = await res.json();
+  state.allItems = data.items || [];
+  updateTopStats(data.stats);
+  applyFilters(preserveSelection);
+}
+
+function updateTopStats(stats) {
+  const c = (stats && stats.counts) || { total: 0, decided: 0, dismissed: 0, pending: 0, deferred: 0 };
+  const resolved = (c.decided || 0) + (c.dismissed || 0);
+  const pct = c.total ? Math.round((resolved / c.total) * 100) : 0;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  const p0 = (stats.by_queue && stats.by_queue.P0_ENABLED_CANARY) || { pending: 0, total: 0 };
+  const p2 = (stats.by_queue && stats.by_queue.P2_HIGH_POTENTIAL_HUMAN_CALL) || { pending: 0, total: 0 };
+  document.getElementById("prog-text").innerHTML =
+    `<strong>${resolved} / ${c.total}</strong> resolved &middot; P0 open: <strong>${p0.pending}</strong> &middot; P2 open: <strong>${p2.pending}</strong>`;
+}
+
+function applyFilters(preserveSelection = true) {
+  const q = state.searchQuery.trim().toLowerCase();
+  state.filteredItems = state.allItems.filter(it => {
+    if (state.statusFilter !== "all" && it.status !== state.statusFilter) return false;
+    if (state.queueFilter === "roi") {
+      if (it.priority_queue !== "P0_ENABLED_CANARY" && it.priority_queue !== "P2_HIGH_POTENTIAL_HUMAN_CALL") return false;
+    } else if (state.queueFilter !== "all" && it.priority_queue !== state.queueFilter) {
+      return false;
+    }
+    if (state.catFilter !== "all" && it.category !== state.catFilter) return false;
+    if (q) {
+      const hay = `${it.quest_name} ${it.story_title} ${it.quest_id} ${it.field} ${it.problem} ${it.note}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Update status tab counts
+  document.querySelectorAll("#status-tabs .pill-tab").forEach(btn => {
+    const st = btn.dataset.status;
+    const cnt = st === "all" ? state.allItems.length : state.allItems.filter(x => x.status === st).length;
+    const label = st.charAt(0).toUpperCase() + st.slice(1);
+    btn.textContent = `${label} (${cnt})`;
+    btn.classList.toggle("active", st === state.statusFilter);
+  });
+
+  renderQueueList();
+
+  if (!preserveSelection || !state.selectedKey || !state.filteredItems.some(x => x.decision_key === state.selectedKey)) {
+    const next = state.filteredItems[0] || state.allItems[0] || null;
+    if (next) selectItem(next.decision_key);
+    else {
+      state.selectedKey = null;
+      document.getElementById("decision-pane").innerHTML =
+        `<div style="color:var(--ink-muted); padding:40px 0;">No items match the current filter. Switch status tab to <strong>All</strong> or clear filters.</div>`;
+    }
+  } else {
+    renderDecisionPane();
+  }
+}
+
+function renderQueueList() {
+  const box = document.getElementById("queue-list");
+  if (!state.filteredItems.length) {
+    box.innerHTML = `<div style="color:var(--ink-muted); padding:16px; text-align:center;">0 items in this view.</div>`;
+    return;
+  }
+  box.innerHTML = state.filteredItems.map(it => {
+    const sel = it.decision_key === state.selectedKey ? "selected" : "";
+    const qShort = it.priority_queue.split("_")[0];
+    const stIcon = { decided: "✓ Decided", dismissed: "⊘ As-Is", deferred: "⧖ Deferred", pending: "• Open" }[it.status] || it.status;
+    return `
+      <div class="q-item ${sel}" data-key="${esc(it.decision_key)}">
+        <div class="q-item-top">
+          <span><span class="badge sev-${esc(it.severity)}">${esc(it.severity)}</span> &middot; <strong>${esc(qShort)}</strong> (${it.overall_score.toFixed(0)})</span>
+          <span class="st-${esc(it.status)}">${stIcon}</span>
+        </div>
+        <div class="q-item-title">
+          <span>${esc(it.quest_name)}${it.is_enabled ? " ★" : ""}</span>
+          <span style="font-family:var(--mono); font-size:11px; color:var(--ink-muted);">${esc(it.category)}</span>
+        </div>
+        <div class="q-item-prob">${esc(it.problem)}</div>
+      </div>
+    `;
+  }).join("");
+
+  box.querySelectorAll(".q-item").forEach(el => {
+    el.addEventListener("click", () => selectItem(el.dataset.key));
+  });
+}
+
+async function ensureQuestLoaded(questId) {
+  if (!state.questCache[questId]) {
+    const res = await fetch(`/api/quest/${encodeURIComponent(questId)}`);
+    if (res.ok) state.questCache[questId] = await res.json();
+  }
+  return state.questCache[questId];
+}
+
+async function selectItem(decisionKey) {
+  const it = state.allItems.find(x => x.decision_key === decisionKey);
+  if (!it) return;
+  state.selectedKey = decisionKey;
+  state.highlightField = it.field;
+  state.highlightLineRef = it.line_ref || "";
+
+  // Initialize draft state from saved state
+  if (it.status === "decided") {
+    state.draftStatus = "decided";
+    state.draftOptionIdx = it.chosen_option_index || 0;
+  } else if (it.status === "dismissed" || it.status === "deferred") {
+    state.draftStatus = it.status;
+    state.draftOptionIdx = null;
+  } else {
+    state.draftStatus = "decided";
+    state.draftOptionIdx = it.human_options.length ? 1 : 0;
+  }
+
+  renderQueueList();
+  const activeCard = document.querySelector(`.q-item[data-key="${CSS.escape(decisionKey)}"]`);
+  if (activeCard) activeCard.scrollIntoView({ block: "nearest" });
+
+  const qctx = await ensureQuestLoaded(it.quest_id);
+  // Auto-select walkthrough path matching `line_ref` (`[P3.12]` -> path #3)
+  if (qctx && qctx.paths && qctx.paths.length) {
+    const m = /P(\d+)\./.exec(it.line_ref || "");
+    if (m) {
+      const pIdx = parseInt(m[1], 10) - 1;
+      if (qctx.paths[pIdx]) state.activePathId = qctx.paths[pIdx].path_id;
+    }
+    if (!state.activePathId || !qctx.paths.some(p => p.path_id === state.activePathId)) {
+      state.activePathId = qctx.paths[0].path_id;
+    }
+  }
+
+  renderDecisionPane();
+  renderContextPane();
+}
+
+function renderDecisionPane() {
+  const pane = document.getElementById("decision-pane");
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (!it) return;
+  const qctx = state.questCache[it.quest_id];
+
+  let chainHtml = "";
+  if (qctx) {
+    const parts = [];
+    if (qctx.upstream) {
+      parts.push(`<span>Prev: <strong>${esc(qctx.upstream.name)}</strong> (<code>${esc(qctx.upstream.quest_id)}</code> via <code>${esc(qctx.upstream.after_how)}</code>)</span>`);
+    }
+    if (qctx.downstream && qctx.downstream.length) {
+      const ds = qctx.downstream.map(d => `<strong>${esc(d.name)}</strong> (on <code>${esc(d.after_how)}</code>)`).join(", ");
+      parts.push(`<span>Unlocks: ${ds}</span>`);
+    }
+    if (parts.length) chainHtml = `<div class="chain-strip">${parts.join(" &middot; ")}</div>`;
+  }
+
+  const optsHtml = it.human_options.map((opt, idx) => {
+    const num = idx + 1;
+    const picked = state.draftStatus === "decided" && state.draftOptionIdx === num ? "picked" : "";
+    return `
+      <button type="button" class="opt-card ${picked}" data-pick-opt="${num}">
+        <span class="kbd">${num}</span>
+        <span class="opt-body">${esc(opt)}</span>
+      </button>
+    `;
+  }).join("");
+
+  const customPicked = state.draftStatus === "decided" && state.draftOptionIdx === 0 ? "picked" : "";
+  const dismissPicked = state.draftStatus === "dismissed" ? "picked-alt" : "";
+  const deferPicked = state.draftStatus === "deferred" ? "picked-alt" : "";
+
+  const isRewardOrItem = it.field.includes("reward_class") || it.category === "reward_world" || it.problem.toLowerCase().includes("guid");
+  const sugItems = (qctx && qctx.suggested_items) || [];
+  const itemHelperHtml = isRewardOrItem ? `
+    <div class="item-helper">
+      <div class="item-helper-head">
+        <span><strong>KCD2 Item GUID Helper</strong> (click any item to insert GUID into note)</span>
+        <input type="search" id="item-search-input" placeholder="Search 9,600+ KCD2 items (e.g. bone, ring, bread)&hellip;">
+      </div>
+      <div class="item-chips" id="item-chips">
+        ${sugItems.map(x => `<button type="button" class="item-chip" data-guid="${esc(x.guid)}" data-iname="${esc(x.name)}">${esc(x.name)} <code>${esc(x.guid.slice(0, 8))}&hellip;</code></button>`).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  pane.innerHTML = `
+    <div class="quest-banner">
+      <div class="quest-eyebrow">
+        <span><strong>${esc(it.priority_queue)}</strong></span> &middot;
+        <span>Score: <strong>${it.overall_score.toFixed(1)} / 100</strong></span> &middot;
+        <span>Story: <em>${esc(it.story_title)}</em></span> &middot;
+        <span>Kind: <code>${esc(it.kind)}</code></span> &middot;
+        <span><code>${esc(it.quest_id)}</code>${it.is_enabled ? " &middot; <strong>Enabled Live</strong>" : ""}</span>
+      </div>
+      <h2>${esc(it.quest_name)}</h2>
+      ${chainHtml}
+    </div>
+
+    <div class="problem-box">
+      <div class="problem-meta">
+        <span class="badge sev-${esc(it.severity)}">${esc(it.severity)}</span>
+        <span class="chip" id="jump-field" title="Inspect in Quest DB Fields tab">${esc(it.field)}</span>
+        ${it.line_ref ? `<span class="chip" id="jump-line" title="Jump to line in Walkthrough tab">${esc(it.line_ref)}</span>` : ""}
+        <span style="font-size:12px; color:var(--ink-muted);">Category: <code>${esc(it.category)}</code> &middot; Source: <code>${esc(it.source)}</code></span>
+      </div>
+      <p class="problem-text">${esc(it.problem)}</p>
+      ${it.current_text ? `<div class="current-val"><span class="current-val-lbl">Current Value in DB / XML:</span>${esc(it.current_text)}</div>` : ""}
+    </div>
+
+    <div class="options-heading">
+      <span>Choose Resolution Route</span>
+      <span>Saved status: <strong class="st-${esc(it.status)}">${esc(it.status.toUpperCase())}</strong></span>
+    </div>
+    <div class="option-list">
+      ${optsHtml}
+      <button type="button" class="opt-card ${customPicked}" data-pick-custom="1">
+        <span class="kbd">c</span>
+        <span class="opt-body"><strong>Custom Direction</strong> &mdash; Write your own instruction, rewrite, or design call below.</span>
+      </button>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="opt-card ${dismissPicked}" data-pick-status="dismissed">
+          <span class="kbd">f</span>
+          <span class="opt-body"><strong>Dismiss / Intentional As-Is</strong></span>
+        </button>
+        <button type="button" class="opt-card ${deferPicked}" data-pick-status="deferred">
+          <span class="kbd">d</span>
+          <span class="opt-body"><strong>Defer for Later</strong></span>
+        </button>
+      </div>
+    </div>
+
+    ${itemHelperHtml}
+
+    <div class="note-box">
+      <label for="decision-note">Implementation Note / Specific GUID / Exact Line Rewrite (optional unless Custom):</label>
+      <textarea id="decision-note" placeholder="Add exact details (e.g. item GUID, groschen amount, how you want the branch resolved, or why this is intentional)&hellip;">${esc(it.note || "")}</textarea>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="primary" id="btn-save-next">Save &amp; Next Pending (&crarr;)</button>
+        <button type="button" id="btn-save-stay">Save</button>
+        ${it.status !== "pending" ? `<button type="button" id="btn-reset-pending">Reset to Pending</button>` : ""}
+      </div>
+      <span class="save-flash" id="save-flash"></span>
+    </div>
+
+    <div class="shortcut-bar">
+      <span>Shortcuts: <code>1-6</code> pick option</span>
+      <span><code>c</code> custom</span>
+      <span><code>f</code> dismiss as-is</span>
+      <span><code>d</code> defer</span>
+      <span><code>Cmd/Ctrl+Enter</code> save &amp; next</span>
+      <span><code>j / k</code> next / prev item</span>
+    </div>
+  `;
+
+  pane.querySelectorAll("[data-pick-opt]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.draftStatus = "decided";
+      state.draftOptionIdx = parseInt(btn.dataset.pickOpt, 10);
+      preserveNoteAndRender();
+    });
+  });
+  pane.querySelector("[data-pick-custom]").addEventListener("click", () => {
+    state.draftStatus = "decided";
+    state.draftOptionIdx = 0;
+    preserveNoteAndRender();
+    document.getElementById("decision-note").focus();
+  });
+  pane.querySelectorAll("[data-pick-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.draftStatus = btn.dataset.pickStatus;
+      state.draftOptionIdx = null;
+      preserveNoteAndRender();
+    });
+  });
+
+  const jf = document.getElementById("jump-field");
+  if (jf) jf.addEventListener("click", () => switchTab("fields"));
+  const jl = document.getElementById("jump-line");
+  if (jl) jl.addEventListener("click", () => switchTab("walkthrough", true));
+
+  document.getElementById("btn-save-next").addEventListener("click", () => saveCurrent(true));
+  document.getElementById("btn-save-stay").addEventListener("click", () => saveCurrent(false));
+  const btnReset = document.getElementById("btn-reset-pending");
+  if (btnReset) btnReset.addEventListener("click", () => resetCurrentToPending());
+
+  // Wire Item GUID search & click-to-insert
+  bindItemChips();
+  const itemInp = document.getElementById("item-search-input");
+  if (itemInp) {
+    let timer = null;
+    itemInp.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(async () => {
+        const r = await fetch(`/api/item-search?q=${encodeURIComponent(itemInp.value)}`);
+        const d = await r.json();
+        const box = document.getElementById("item-chips");
+        if (box) {
+          box.innerHTML = (d.items || []).map(x =>
+            `<button type="button" class="item-chip" data-guid="${esc(x.guid)}" data-iname="${esc(x.name)}">${esc(x.name)} <code>${esc(x.guid.slice(0, 8))}&hellip;</code></button>`
+          ).join("");
+          bindItemChips();
+        }
+      }, 150);
+    });
+  }
+}
+
+function bindItemChips() {
+  document.querySelectorAll(".item-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const ta = document.getElementById("decision-note");
+      if (!ta) return;
+      const snippet = `reward_class = "${chip.dataset.guid}" (${chip.dataset.iname})`;
+      ta.value = ta.value.trim() ? `${ta.value.trim()}\n${snippet}` : snippet;
+      ta.focus();
+    });
+  });
+}
+
+function preserveNoteAndRender() {
+  const curNote = document.getElementById("decision-note")?.value ?? "";
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (it) it.note = curNote;
+  renderDecisionPane();
+}
+
+async function saveCurrent(advanceNext) {
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (!it) return;
+  const noteVal = document.getElementById("decision-note")?.value ?? "";
+  const curIdxInFiltered = state.filteredItems.findIndex(x => x.decision_key === it.decision_key);
+
+  const res = await fetch("/api/decide", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      decision_key: it.decision_key,
+      status: state.draftStatus,
+      chosen_option_index: state.draftStatus === "decided" && state.draftOptionIdx > 0 ? state.draftOptionIdx : null,
+      note: noteVal,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    alert(data.error || "Failed to save decision");
+    return;
+  }
+  Object.assign(it, data.item);
+  updateTopStats(data.stats);
+
+  if (advanceNext) {
+    // Pick the next item in the current filtered view (or next pending item)
+    applyFilters(true);
+    const nextItem = state.filteredItems[Math.min(curIdxInFiltered, state.filteredItems.length - 1)]
+      || state.allItems.find(x => x.status === "pending");
+    if (nextItem && nextItem.decision_key !== it.decision_key) {
+      selectItem(nextItem.decision_key);
+      return;
+    }
+  }
+  applyFilters(true);
+  const fl = document.getElementById("save-flash");
+  if (fl) fl.textContent = "Saved to decisions.json & DECISIONS.md ✓";
+}
+
+async function resetCurrentToPending() {
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (!it) return;
+  const res = await fetch("/api/decide", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ decision_key: it.decision_key, status: "pending", chosen_option_index: null, note: "" }),
+  });
+  const data = await res.json();
+  if (res.ok) {
+    Object.assign(it, data.item);
+    updateTopStats(data.stats);
+    selectItem(it.decision_key);
+  }
+}
+
+function switchTab(tabName, scrollHighlight = false) {
+  state.activeTab = tabName;
+  document.querySelectorAll("#ctx-tabs .ctx-tab").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  renderContextPane(scrollHighlight);
+}
+
+function renderContextPane(scrollHighlight = true) {
+  const box = document.getElementById("ctx-body");
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (!it) {
+    box.innerHTML = "";
+    return;
+  }
+  const qctx = state.questCache[it.quest_id];
+  if (!qctx) {
+    box.innerHTML = `<div style="color:var(--ink-muted);">Loading quest context&hellip;</div>`;
+    return;
+  }
+
+  if (state.activeTab === "walkthrough") {
+    const paths = qctx.paths || [];
+    const pvMap = {};
+    ((qctx.scorecard && qctx.scorecard.path_verdicts) || []).forEach(pv => { pvMap[pv.path_id] = pv; });
+    const curPath = paths.find(p => p.path_id === state.activePathId) || paths[0];
+    const wantRef = (state.highlightLineRef || "").replace(/[\[\]]/g, "");
+
+    const pathOpts = paths.map((p, idx) => {
+      const pv = pvMap[p.path_id];
+      const vTag = pv ? ` [${pv.status}]` : "";
+      const sel = curPath && p.path_id === curPath.path_id ? "selected" : "";
+      return `<option value="${esc(p.path_id)}" ${sel}>P${idx + 1}: ${esc(p.title)} (ending=${esc(p.ending_how)})${esc(vTag)}</option>`;
+    }).join("");
+
+    const pvNote = curPath && pvMap[curPath.path_id]
+      ? `<div style="font-size:12.5px; color:var(--ink-muted); margin:8px 0 12px;"><strong>Path Verdict (${esc(pvMap[curPath.path_id].status)}):</strong> ${esc(pvMap[curPath.path_id].note)}</div>`
+      : "";
+
+    const linesHtml = curPath ? curPath.lines.map(ln => {
+      const bareId = (ln.line_id || "").replace(/[\[\]]/g, "");
+      const isHi = (wantRef && wantRef.includes(bareId)) || (state.highlightField && ln.provenance === state.highlightField) ? "highlight" : "";
+      const promptHtml = ln.ui_prompt && ln.ui_prompt !== ln.text
+        ? `<span class="walk-prompt">Choice prompt: &ldquo;${esc(ln.ui_prompt)}&rdquo;</span>`
+        : "";
+      return `
+        <div class="walk-line ${isHi}" data-line-id="${esc(bareId)}">
+          ${promptHtml}
+          <span class="walk-id">${esc(ln.line_id)}</span>
+          <span class="walk-speaker">${esc(ln.speaker)}</span>
+          <span style="color:var(--ink-muted); font-size:11.5px;">[${esc(ln.beat_kind)}]</span>:
+          <span>${esc(ln.text)}</span>
+          ${ln.provenance ? `<span class="walk-prov">${esc(ln.provenance)}</span>` : ""}
+        </div>
+      `;
+    }).join("") : "";
+
+    box.innerHTML = `
+      <div class="ctx-section">
+        <h3>Compiled Skald Walkthrough Paths (${paths.length})</h3>
+        <select id="path-select" style="width:100%; background:var(--bg); color:var(--parchment); border:1px solid var(--border); border-radius:4px; padding:6px 9px; font-size:13px;">
+          ${pathOpts}
+        </select>
+        ${pvNote}
+        <div style="margin-top:10px;">${linesHtml}</div>
+      </div>
+    `;
+    const ps = document.getElementById("path-select");
+    if (ps) ps.addEventListener("change", () => { state.activePathId = ps.value; renderContextPane(false); });
+    if (scrollHighlight) {
+      const hi = box.querySelector(".walk-line.highlight");
+      if (hi) hi.scrollIntoView({ block: "center" });
+    }
+    return;
+  }
+
+  if (state.activeTab === "fields") {
+    const slate = (qctx.slate_meta && qctx.slate_meta.npc_slate) || {};
+    const nquest = (qctx.slate_meta && qctx.slate_meta.npc_quest) || {};
+    const hiFld = state.highlightField || "";
+
+    const renderRows = (prefix, obj) => Object.entries(obj || {}).map(([k, v]) => {
+      const full = `${prefix}.${k}`;
+      const cls = full === hiFld || hiFld.endsWith(`.${k}`) ? "kv-row-highlight" : "";
+      return `<tr class="${cls}"><th>${esc(full)}</th><td>${esc(v)}</td></tr>`;
+    }).join("");
+
+    const commentsHtml = (qctx.quest_comments || []).length
+      ? `<div class="ctx-section"><h3>Existing npc_quest_comment Rows</h3><table class="kv-table">${qctx.quest_comments.map(c => `<tr><th>${esc(c.field)}</th><td>${esc(c.comment)}</td></tr>`).join("")}</table></div>`
+      : "";
+
+    box.innerHTML = `
+      <div class="ctx-section">
+        <h3>Quest &amp; Slate Metadata</h3>
+        <table class="kv-table">
+          <tr><th>kind / dispute</th><td><code>${esc(qctx.kind)}</code> / dispute=<code>${esc(nquest.dispute ?? slate.dispute ?? 0)}</code></td></tr>
+          <tr><th>reward_groschen / kind</th><td><code>${esc(nquest.reward_groschen ?? 0)}</code>g &middot; kind=<code>${esc(slate.reward_kind || "none")}</code> &middot; slate_text=<em>${esc(slate.reward_text || "—")}</em></td></tr>
+          <tr><th>reward_class</th><td><code>${esc(qctx.db_lines.reward_class || "(empty)")}</code></td></tr>
+          <tr><th>item_name / item_class</th><td><code>${esc(nquest.item_name || "(none)")}</code> &middot; <code>${esc(nquest.item_class || "(none)")}</code></td></tr>
+          <tr><th>story_role</th><td>${esc(slate.story_role || "—")}</td></tr>
+        </table>
+      </div>
+      ${commentsHtml}
+      <div class="ctx-section">
+        <h3>npc_quest_text Columns</h3>
+        <table class="kv-table">${renderRows("npc_quest_text", qctx.db_text)}</table>
+      </div>
+      <div class="ctx-section">
+        <h3>npc_quest_lines Fields (${Object.keys(qctx.db_lines || {}).length})</h3>
+        <table class="kv-table">${renderRows("npc_quest_lines", qctx.db_lines)}</table>
+      </div>
+    `;
+    const hiRow = box.querySelector(".kv-row-highlight");
+    if (hiRow) hiRow.scrollIntoView({ block: "center" });
+    return;
+  }
+
+  if (state.activeTab === "source") {
+    const sd = qctx.source_dossier || {};
+    const sc = qctx.scorecard || {};
+    const adaptHtml = (sd.intentional_adaptations || []).length
+      ? `<ul>${sd.intentional_adaptations.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
+      : `<div style="color:var(--ink-muted);">None documented.</div>`;
+    const citsHtml = (sd.citations || []).map(c => `
+      <div class="bio-card">
+        <h4><span>${esc(c.short_title)}</span><span style="font-size:11.5px; color:var(--gold);">${esc(c.relation)}</span></h4>
+        <div class="bio-sub">${esc(c.date_and_place)}</div>
+        <div>${esc(c.summary)}</div>
+        ${c.english_translation ? `<blockquote style="margin:8px 0; padding-left:10px; border-left:2px solid var(--gold); color:var(--ink-muted); font-style:italic;">&ldquo;${esc(c.english_translation)}&rdquo;</blockquote>` : ""}
+        <div style="margin-top:8px; font-size:12px; color:var(--ink-muted);">
+          ${esc(c.bibliographic_citation)}
+          ${c.url ? ` &middot; <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--gold);">Primary Edition &nearr;</a>` : ""}
+          ${c.scan_url ? ` &middot; <a href="${esc(c.scan_url)}" target="_blank" rel="noopener" style="color:var(--gold);">Page Scan &nearr;</a>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    box.innerHTML = `
+      <div class="ctx-section">
+        <h3>Source Sympathy &amp; Historical Verdicts</h3>
+        <div class="bio-card">
+          <div><strong>Source Sympathy (<code>${esc(sc.source_sympathy_verdict || "—")}</code>):</strong> ${esc(sc.source_sympathy_note || "")}</div>
+          <div style="margin-top:6px;"><strong>Historical Grounding (<code>${esc(sc.historical_grounding_verdict || "—")}</code>):</strong> ${esc(sc.historical_grounding_note || "")}</div>
+        </div>
+      </div>
+      <div class="ctx-section">
+        <h3>Authored Source Story (${esc(sd.source_file || "stories")}: ${esc(sd.story_title || "")})</h3>
+        <div class="source-story-box">${esc(sd.source_story_text || "(none)")}</div>
+        ${sd.companion_story_text ? `<div class="source-story-box" style="margin-top:8px; font-size:13.5px;">${esc(sd.companion_story_text)}</div>` : ""}
+        ${sd.drawn_from ? `<div style="margin-top:8px; font-size:12.5px; color:var(--ink-muted);"><strong>Drawn from:</strong> ${esc(sd.drawn_from)}</div>` : ""}
+      </div>
+      <div class="ctx-section">
+        <h3>Documented Scope / Engine Adaptations</h3>
+        ${adaptHtml}
+      </div>
+      <div class="ctx-section">
+        <h3>Primary Historical Sources (${(sd.citations || []).length})</h3>
+        ${citsHtml}
+      </div>
+    `;
+    return;
+  }
+
+  if (state.activeTab === "cast") {
+    const cards = (qctx.cast_details || []).map(c => `
+      <div class="bio-card">
+        <h4>
+          <span>${esc(c.role.toUpperCase())}: ${esc(c.full_name)} (<code>${esc(c.soul_name)}</code>)</span>
+          <span style="font-size:12px; color:var(--gold);">${esc(c.settlement)} &middot; ${esc(c.occupation)}${c.routine_trade ? ` [routine: ${esc(c.routine_trade)}]` : ""}</span>
+        </h4>
+        <div class="bio-sub">
+          public_by_day=<code>${esc(c.public_by_day)}</code> &middot; appearance: <code>${esc(c.appearance_summary || "—")}</code>
+          ${c.teleport_cmd ? `<br>Teleport: <code>${esc(c.teleport_cmd)}</code>` : ""}
+        </div>
+        ${c.person_issues ? `<div style="color:#ff9a92; font-size:12px; margin-bottom:6px;"><strong>npc_person.issues:</strong> ${esc(c.person_issues)}</div>` : ""}
+        <div class="bio-field"><strong>Daily Routine (npc_routine)</strong>${esc((c.routines || []).join(", ") || "(no default routine rows)")}</div>
+        <div class="bio-field"><strong>Persona Card (npc_person.card)</strong>${esc(c.card || "(empty)")}</div>
+        <div class="bio-field"><strong>Spoken Self-Account (npc_person.self_account)</strong>&ldquo;${esc(c.self_account || "")}&rdquo;</div>
+        <details style="margin-top:8px;">
+          <summary style="cursor:pointer; color:var(--gold); font-size:12.5px;">Long Bio, Opinions (${(c.opinions || []).length}) &amp; Knowledge (${(c.knowledge || []).length})</summary>
+          <div class="bio-field"><strong>Long Bio</strong>${esc(c.long_bio || "")}</div>
+          <div class="bio-field"><strong>Ungated Freeform Opinions</strong>
+            <ul style="margin:4px 0; padding-left:18px;">${(c.opinions || []).map(o => `<li><strong>${esc(o.about)}:</strong> &ldquo;${esc(o.text)}&rdquo;</li>`).join("")}</ul>
+          </div>
+          <div class="bio-field"><strong>Knowledge Topics</strong>
+            <ul style="margin:4px 0; padding-left:18px;">${(c.knowledge || []).map(k => `<li><code>${esc(k.topic_key)}</code> [after_quest=<code>${esc(k.after_quest || "UNGATED")}</code>]: &ldquo;${esc(k.text)}&rdquo;</li>`).join("")}</ul>
+          </div>
+        </details>
+      </div>
+    `).join("");
+
+    box.innerHTML = `<div class="ctx-section"><h3>Cast Profiles, Bios, Schedules &amp; Teleports</h3>${cards}</div>`;
+    return;
+  }
+
+  if (state.activeTab === "scorecard") {
+    const sc = qctx.scorecard || {};
+    const ax = sc.axis_scores || {};
+    const rat = sc.axis_rationales || {};
+    const sibHuman = (qctx.quest_decisions || []).map(d => `
+      <div class="q-item ${d.decision_key === state.selectedKey ? "selected" : ""}" data-sib-key="${esc(d.decision_key)}" style="margin-bottom:6px;">
+        <div class="q-item-top"><span class="badge sev-${esc(d.severity)}">${esc(d.severity)}</span><span class="st-${esc(d.status)}">${esc(d.status)}</span></div>
+        <div style="font-size:12.5px;"><code>${esc(d.field)}</code>: ${esc(d.problem)}</div>
+      </div>
+    `).join("");
+
+    const autoList = (sc.auto_fixable_issues || []).map(a => `
+      <div class="bio-card" style="padding:9px 11px; margin-bottom:7px;">
+        <div style="font-size:12px;"><span class="badge sev-${esc(a.severity)}">${esc(a.severity)}</span> <code>[${esc(a.fix_mechanism || "AUTO")}]</code> <code>${esc(a.field)}</code></div>
+        <div style="font-size:12.5px; margin-top:4px;">${esc(a.problem)}</div>
+        ${a.proposed_fix ? `<div style="font-size:12px; color:#b9f0c7; margin-top:4px;"><em>Fix:</em> ${esc(a.proposed_fix)}</div>` : ""}
+      </div>
+    `).join("");
+
+    box.innerHTML = `
+      <div class="ctx-section">
+        <h3>Executive Summary (${sc.overall_score?.toFixed(1) ?? "—"} / 100)</h3>
+        <div class="bio-card">
+          <p style="margin:0 0 8px;">${esc(sc.executive_summary || "")}</p>
+          <p style="margin:0; color:var(--ink-muted); font-size:13px;">${esc(sc.player_experience || "")}</p>
+        </div>
+        <table class="kv-table">
+          ${Object.keys(ax).map(k => `<tr><th>${esc(k)} (${ax[k]}/5)</th><td>${esc(rat[k] || "")}</td></tr>`).join("")}
+        </table>
+      </div>
+      <div class="ctx-section">
+        <h3>All Human-Decision Items on This Quest (${(qctx.quest_decisions || []).length})</h3>
+        ${sibHuman}
+      </div>
+      <div class="ctx-section">
+        <h3>Queued Auto-Fixable Items on This Quest (${(sc.auto_fixable_issues || []).length})</h3>
+        ${autoList || "<div style='color:var(--ink-muted);'>None.</div>"}
+      </div>
+    `;
+    box.querySelectorAll("[data-sib-key]").forEach(el => {
+      el.addEventListener("click", () => selectItem(el.dataset.sibKey));
+    });
+  }
+}
+
+// Wire top-level controls & keyboard shortcuts
+document.querySelectorAll("#status-tabs .pill-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    state.statusFilter = btn.dataset.status;
+    applyFilters(false);
+  });
+});
+document.getElementById("f-queue").addEventListener("change", e => { state.queueFilter = e.target.value; applyFilters(false); });
+document.getElementById("f-cat").addEventListener("change", e => { state.catFilter = e.target.value; applyFilters(false); });
+document.getElementById("q-search").addEventListener("input", e => { state.searchQuery = e.target.value; applyFilters(true); });
+document.querySelectorAll("#ctx-tabs .ctx-tab").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+
+function stepSelection(delta) {
+  if (!state.filteredItems.length) return;
+  const idx = state.filteredItems.findIndex(x => x.decision_key === state.selectedKey);
+  const nextIdx = Math.max(0, Math.min(state.filteredItems.length - 1, idx + delta));
+  selectItem(state.filteredItems[nextIdx].decision_key);
+}
+
+document.getElementById("btn-prev").addEventListener("click", () => stepSelection(-1));
+document.getElementById("btn-next").addEventListener("click", () => stepSelection(1));
+document.getElementById("btn-reload").addEventListener("click", async () => {
+  state.questCache = {};
+  await fetch("/api/reload", { method: "POST" });
+  await loadItems(true);
+});
+
+document.addEventListener("keydown", e => {
+  const tag = (e.target && e.target.tagName) || "";
+  const inInput = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+    e.preventDefault();
+    saveCurrent(true);
+    return;
+  }
+  if (inInput) return;
+
+  const it = state.allItems.find(x => x.decision_key === state.selectedKey);
+  if (!it) return;
+
+  if (e.key >= "1" && e.key <= "9") {
+    const n = parseInt(e.key, 10);
+    if (n <= it.human_options.length) {
+      e.preventDefault();
+      state.draftStatus = "decided";
+      state.draftOptionIdx = n;
+      preserveNoteAndRender();
+    }
+  } else if (e.key === "c") {
+    e.preventDefault();
+    state.draftStatus = "decided";
+    state.draftOptionIdx = 0;
+    preserveNoteAndRender();
+    document.getElementById("decision-note")?.focus();
+  } else if (e.key === "f") {
+    e.preventDefault();
+    state.draftStatus = "dismissed";
+    state.draftOptionIdx = null;
+    preserveNoteAndRender();
+  } else if (e.key === "d") {
+    e.preventDefault();
+    state.draftStatus = "deferred";
+    state.draftOptionIdx = null;
+    preserveNoteAndRender();
+  } else if (e.key === "j") {
+    e.preventDefault();
+    stepSelection(1);
+  } else if (e.key === "k") {
+    e.preventDefault();
+    stepSelection(-1);
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    saveCurrent(true);
+  }
+});
+
+loadItems(false);
+</script>
+</body>
+</html>

@@ -13,56 +13,56 @@
   "report_md": "prodigal-son/6a8f707440d8-the-prodigal-son.md",
   "scorecard": {
     "quest_id": "6a8f707440d8",
-    "overall_score": 86.6,
-    "raw_score": 90.1,
-    "mechanical_subscore": 23.5,
-    "sense_epistemic_subscore": 30.0,
+    "overall_score": 71.2,
+    "raw_score": 80.0,
+    "mechanical_subscore": 25.0,
+    "sense_epistemic_subscore": 18.3,
     "voice_period_subscore": 21.0,
     "engagement_subscore": 15.6,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 5,
-      "epistemic_hygiene": 5,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
       "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The causality is flawless. It picks up exactly where the previous quest left off, and the reward (a secret about Menhard) makes perfect sense for a mother who has been observing the hired hand.",
-      "epistemic_hygiene": "Information is strictly contained. Minimal paths work correctly, and reading the letter provides appropriate journal updates without breaking logic.",
-      "voice_fluency": "The dialogue is natural and emotive. A point is deducted only for the missing `greet_offer` and generic `opener`, which creates a slight robotic pause between this quest and the previous one.",
-      "period_bible_fit": "Strong overall, but telling a son he 'need not confess... to any priest' after a robbery-homicide is a major theological anachronism for a 1403 Catholic. A loving mother would want him to confess to save his soul, even if she urges him to flee the secular law.",
-      "fun_and_engagement": "A straightforward delivery quest elevated by genuine human stakes. The temptation to read the sealed letter adds a nice layer of player agency."
+      "narrative_sense": "The delivery errand makes perfect sense as the climax of the chain, and the letter's contents are well-written. The only flaw is the continuity slip regarding the 'shop'.",
+      "epistemic_hygiene": "While the scripted quest paths are clean, the freeform chat is broken. Andreas's ungated knowledge and opinions leak his true identity and past associations before the player is supposed to know them.",
+      "voice_fluency": "Isabel's voice is strong and maternal ('gentle heart', 'shame is breaking it'). Henry's lines are practical. Andreas's reaction to receiving the letter is slightly abrupt but acceptable.",
+      "period_bible_fit": "Excellent use of period details like the letter 'sealed with a thumb of soot' and the threat of the winter frost. The 'shop' mention for a rural laborer is a minor slip.",
+      "fun_and_engagement": "A simple delivery, but it carries strong emotional stakes built up over the previous two quests. The option to read the letter adds good flavor."
     },
-    "executive_summary": "This quest serves as a strong, emotionally grounded conclusion to the 'Bad Company' chain. The adaptation gracefully handles the mother's desperation and the son's guilt. The primary issue is a notable period/theological slip in the letter's text, where the mother explicitly tells her son not to confess to a priest, which contradicts the deeply ingrained Catholic worldview of 1403 Bohemia. Minor polish is also needed to smooth the conversational stitching from the preceding quest.",
-    "player_experience": "The player transitions directly from bringing Isabel the shocking news of her son's intention to take the cowl, to being asked to deliver an urgent letter to stop him. If the player peeks at the letter, they get a touching glimpse of a mother's practical forgiveness. The reward pays off a thread seeded earlier in the chain, providing a satisfying sense of closure to the localized Kuttenberg/Bylany drama.",
+    "executive_summary": "The quest serves as a satisfying, emotionally grounded conclusion to the 'Bad Company' 3-part chain, successfully adapting the source story's themes of a wayward student, penitential guilt, and a mother's protection. However, the target NPC (Droopy Andreas) suffers from severe epistemic leaks in his freeform bio: his ungated opinions and knowledge topics freely discuss his past in Kuttenberg taverns, completely blowing his cover as a clueless Prague orphan before the player ever forces his confession. Additionally, a minor continuity error in the quest offer contradicts the giver's established rural/peasant background by mentioning a 'shop'.",
+    "player_experience": "The player experiences a poignant final errand, carrying a mother's desperate letter of forgiveness to a son consumed by guilt. The option to break the soot seal and read the letter adds a nice touch of world texture. The conversational flow is mostly smooth, though the illusion breaks if the player chats with Andreas outside the quest and hears him openly judge the Kuttenberg locals he is supposed to be hiding from.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Plays well, though stitching from the previous quest needs polish."
+        "status": "MINOR_ISSUES",
+        "note": "Plays well, but Isabel's offer line mentions a 'shop' which contradicts her established living situation."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Works perfectly."
+        "note": "Clean path, skipping the optional question works fine."
       },
       {
         "path_id": "deliver_opened",
-        "status": "MINOR_ISSUES",
-        "note": "The letter contains a theological period slip."
+        "status": "PASS",
+        "note": "The letter text is well-written and aligns with the narrative stakes."
       },
       {
         "path_id": "giver_kept",
         "status": "PASS",
-        "note": "Appropriate angry reaction and journal closure."
+        "note": "Standard refusal path. Isabel's reaction is a bit melodramatic but functional."
       },
       {
         "path_id": "abandon",
-        "status": "PASS",
-        "note": "Cleanly handled."
+        "status": "MINOR_ISSUES",
+        "note": "Isabel says 'I'll manage on my own', which contradicts her earlier statement that she is watched too closely to leave the house."
       }
     ],
     "auto_fixable_issues": [
@@ -70,50 +70,99 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "bible_period",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "6a8f707440d8",
-        "field": "npc_quest_lines.letter",
-        "line_ref": "P3.09",
+        "field": "npc_knowledge[kbyl_man_18:menhard_varlet].after_quest",
+        "line_ref": "Droopy Andreas npc_knowledge",
         "current_text": "",
-        "problem": "The letter says 'you need not confess it to me or to any priest.' In 1403 Bohemia, failing to confess a mortal sin means eternal damnation. A devout mother would never tell her son to avoid the sacrament of confession, even if she wanted him to avoid the secular bailiff.",
-        "proposed_fix": "To my dearest son Andreas.\nWhatever you have done, God's mercy is great. Do not throw your life away in a cloister. Your home remains open to you. Your father shouts loud, but he is easily managed when his belly is full, and I have kept the silver safe under the boards. Come back before the winter frost sets in.\nYour loving mother, Isabel.",
-        "human_options": []
+        "problem": "Andreas's knowledge topic about Menhard is UNGATED, meaning he freely admits to drinking in taverns with Menhard before Lent, completely blowing his cover as a Prague orphan before the player forces his confession in the predecessor quest.",
+        "proposed_fix": "7d3d74779aa2",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "6a8f707440d8",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
+        "field": "npc_opinion[kbyl_man_18->Menhard].text",
+        "line_ref": "Droopy Andreas npc_opinion",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — M01: The walk-up `greet_offer` is empty. Since this quest triggers immediately after Henry reports the son's grim intentions, Isabel should have a voiced reaction before the menu opens.",
-        "proposed_fix": "I can't just let him do it, lad. I won't lose my boy to a cloister.",
-        "human_options": []
+        "problem": "Andreas's freeform opinion about Menhard reveals he knows him from Kuttenberg, breaking his cover. He should feign ignorance to maintain his persona.",
+        "proposed_fix": "I know no Menhard. I told you, I am from Prague, and I know no one from Kuttenberg or its taverns.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "6a8f707440d8",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — M02: Henry uses the generic 'Is there anything I can help you with?' which feels disjointed right after they just finished discussing her son's fate in the previous hand-in.",
-        "proposed_fix": "Have you thought about what to do about Andreas?",
-        "human_options": []
+        "field": "npc_opinion[kbyl_man_18->John].text",
+        "line_ref": "Droopy Andreas npc_opinion",
+        "current_text": "",
+        "problem": "Andreas's freeform opinion about John reveals he knows him as an angry man in Kuttenberg, breaking his cover.",
+        "proposed_fix": "I don't know any John from Kuttenberg. I try to avoid men of wrath wherever they are from.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "6a8f707440d8",
+        "field": "npc_quest_text.offer",
+        "line_ref": "P1.03",
+        "current_text": "",
+        "problem": "Isabel tells Henry to deliver the letter 'while John watches the shop'. Her bio establishes they are poor laborers living in a dirt-floor house at Pach cp. 4, and John fights over a 'far strip of land'. They do not own a shop.",
+        "proposed_fix": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John is working the dirt outside, and you can have Andreas's bound scholar's book.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "6a8f707440d8",
+        "field": "npc_quest_lines.give_up_reply",
+        "line_ref": "P5.12",
+        "current_text": "",
+        "problem": "Isabel says 'I'll manage on my own' if Henry abandons the quest, but the entire premise is that she cannot leave the house because her husband watches her too closely.",
+        "proposed_fix": "So be it. I'll have to pray the saints send someone else before it's too late.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Excellent adaptation. The writer smartly split the long source story into a multi-part chain. This specific scene perfectly captures the mother's protective instinct, the violent husband, and the son's penitential crisis at the shrine.",
+    "source_sympathy_note": "The quest faithfully captures the emotional core of the source story: the mother's desperate attempt to save her son from his own guilt and her husband's wrath, and the son's genuine penitence at the shrine.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The quest grounds the Old Czech verse satire of wayward students nicely in the physical reality of the Kuttenberg/Bylany area, though the letter's stance on the sacrament of confession needs a slight adjustment."
+    "historical_grounding_note": "The motif of a wayward student falling into tavern violence (echoing the 'Podkoní a žák' satire) and subsequently undertaking a penitential pilgrimage to a wayside shrine is highly authentic to 1403 Bohemian religious and civic life.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Droopy Andreas's freeform persona completely contradicts his quest role. He is supposed to be hiding his identity as a Kuttenberg local involved in a robbery, yet his ungated opinions and knowledge topics freely admit to drinking in Kuttenberg taverns with Menhard and knowing local residents like John and Heinz. Isabel's quest dialogue also contradicts her bio by claiming her husband 'watches the shop', whereas her bio establishes them as poor laborers working a dirt strip.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Isabel",
+        "soul_name": "kkut_woman_263",
+        "status": "UPDATE_BIO",
+        "note": "Her quest dialogue mentions a 'shop', which clashes with her bio as a housekeeper in a dirt-floor house whose husband fights over a 'far strip of land'."
+      },
+      {
+        "role": "Droopy Andreas",
+        "soul_name": "kbyl_man_18",
+        "status": "UPDATE_BIO",
+        "note": "His ungated opinions and knowledge topics about Kuttenberg locals (Menhard, John, Heinz) break his cover as a Prague orphan."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "prodigal-son",
@@ -175,20 +224,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "A monk... I can't let him do this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_6a8f707440d8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You said you wanted to stop Andreas from becoming a monk?",
+          "ui_prompt": "You said you wanted to stop Andreas from becoming a monk?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -196,21 +256,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Why does he want to become a monk?",
-          "ui_prompt": "Why does he want to become a monk?",
+          "text": "Are you sure a letter will change his mind?",
+          "ui_prompt": "Are you sure a letter will change his mind?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more",
           "provenance": "npc_quest_lines.more",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He fell in with Menhard and a rough tavern crowd, and he thinks his life is over. My boy has a gentle heart, and the shame is breaking it.",
+          "text": "It has to. He has a gentle heart, and the shame is breaking it, but I won't let him throw his life away in a cloister because of one mistake.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -218,7 +278,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -229,7 +289,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
@@ -240,7 +300,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to Andreas.",
@@ -251,7 +311,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine.",
@@ -262,7 +322,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I brought a letter for you from Isabel in Kuttenberg.",
@@ -273,7 +333,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "From my mother? God forgive me, I shouldn't take it, but... let me see it.",
@@ -284,7 +344,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Droopy Andreas. Isabel will want to hear it.",
@@ -295,7 +355,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon.",
@@ -306,7 +366,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's done. I gave Andreas your letter.",
@@ -317,10 +377,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Thank you. As for Menhard, the men say he's a thief, and they're right. I saw him pawn my John's war gear to the ale-wife.",
+          "text": "God bless you for putting it in his hands, friend. Here is Andreas's bound scholar's book, just as I promised; may its learning serve you better than the taverns served him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -328,10 +388,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter over to Andreas. Isabel told me her secret about Menhard the hired hand.",
+          "text": "I delivered Isabel's letter to Andreas at the Bylany shrine, and his grateful mother rewarded me with his bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -380,20 +440,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "A monk... I can't let him do this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_6a8f707440d8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You said you wanted to stop Andreas from becoming a monk?",
+          "ui_prompt": "You said you wanted to stop Andreas from becoming a monk?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -401,7 +472,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -412,7 +483,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
@@ -423,7 +494,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to Andreas.",
@@ -434,7 +505,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine.",
@@ -445,7 +516,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I brought a letter for you from Isabel in Kuttenberg.",
@@ -456,7 +527,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "From my mother? God forgive me, I shouldn't take it, but... let me see it.",
@@ -467,7 +538,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Droopy Andreas. Isabel will want to hear it.",
@@ -478,7 +549,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon.",
@@ -489,7 +560,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's done. I gave Andreas your letter.",
@@ -500,10 +571,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Thank you. As for Menhard, the men say he's a thief, and they're right. I saw him pawn my John's war gear to the ale-wife.",
+          "text": "God bless you for putting it in his hands, friend. Here is Andreas's bound scholar's book, just as I promised; may its learning serve you better than the taverns served him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -511,10 +582,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter over to Andreas. Isabel told me her secret about Menhard the hired hand.",
+          "text": "I delivered Isabel's letter to Andreas at the Bylany shrine, and his grateful mother rewarded me with his bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -559,20 +630,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "A monk... I can't let him do this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_6a8f707440d8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You said you wanted to stop Andreas from becoming a monk?",
+          "ui_prompt": "You said you wanted to stop Andreas from becoming a monk?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -580,21 +662,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Why does he want to become a monk?",
-          "ui_prompt": "Why does he want to become a monk?",
+          "text": "Are you sure a letter will change his mind?",
+          "ui_prompt": "Are you sure a letter will change his mind?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more",
           "provenance": "npc_quest_lines.more",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He fell in with Menhard and a rough tavern crowd, and he thinks his life is over. My boy has a gentle heart, and the shame is breaking it.",
+          "text": "It has to. He has a gentle heart, and the shame is breaking it, but I won't let him throw his life away in a cloister because of one mistake.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -602,7 +684,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -613,7 +695,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
@@ -624,7 +706,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to Andreas.",
@@ -635,7 +717,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine.",
@@ -646,7 +728,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "world_action",
           "speaker": "World (Letter Read)",
           "text": "To my dearest son Andreas.\nWhatever you did, you need not confess it to me or to any priest. Do not throw your life away in a cloister. Your home remains open to you. Your father shouts loud, but he is easily managed when his belly is full, and I have kept the silver safe under the boards. Come back before the winter frost sets in.\nYour loving mother, Isabel.",
@@ -657,7 +739,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I read Isabel's letter to Andreas. She tells her boy the door to his home is open and begs him not to become a monk.",
@@ -668,7 +750,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I brought a letter for you from Isabel in Kuttenberg.",
@@ -679,7 +761,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Droopy Andreas",
           "text": "From my mother? God forgive me, I shouldn't take it, but... let me see it.",
@@ -690,7 +772,7 @@
           "sequence_name": "hand"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed the letter to Droopy Andreas. Isabel will want to hear it.",
@@ -701,7 +783,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon.",
@@ -712,7 +794,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's done. I gave Andreas your letter.",
@@ -723,10 +805,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "Thank you. As for Menhard, the men say he's a thief, and they're right. I saw him pawn my John's war gear to the ale-wife.",
+          "text": "God bless you for putting it in his hands, friend. Here is Andreas's bound scholar's book, just as I promised; may its learning serve you better than the taverns served him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -734,10 +816,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I handed the letter over to Andreas. Isabel told me her secret about Menhard the hired hand.",
+          "text": "I delivered Isabel's letter to Andreas at the Bylany shrine, and his grateful mother rewarded me with his bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_log_completed",
           "provenance": "npc_quest_text.log_completed",
@@ -786,20 +868,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "A monk... I can't let him do this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_6a8f707440d8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You said you wanted to stop Andreas from becoming a monk?",
+          "ui_prompt": "You said you wanted to stop Andreas from becoming a monk?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -807,21 +900,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Why does he want to become a monk?",
-          "ui_prompt": "Why does he want to become a monk?",
+          "text": "Are you sure a letter will change his mind?",
+          "ui_prompt": "Are you sure a letter will change his mind?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more",
           "provenance": "npc_quest_lines.more",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He fell in with Menhard and a rough tavern crowd, and he thinks his life is over. My boy has a gentle heart, and the shame is breaking it.",
+          "text": "It has to. He has a gentle heart, and the shame is breaking it, but I won't let him throw his life away in a cloister because of one mistake.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -829,7 +922,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -840,7 +933,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
@@ -851,7 +944,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to Andreas.",
@@ -862,7 +955,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine.",
@@ -873,7 +966,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon.",
@@ -884,7 +977,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I changed my mind. I'm not taking your letter.",
@@ -895,7 +988,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "You cruel boy! I'll pray the saints punish you for this.",
@@ -906,7 +999,7 @@
           "sequence_name": "keep"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I decided to keep Isabel's letter and told her she would have to find someone else to deliver it.",
@@ -954,20 +1047,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Isabel",
+          "text": "A monk... I can't let him do this.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_6a8f707440d8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_6a8f707440d8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You said you wanted to stop Andreas from becoming a monk?",
+          "ui_prompt": "You said you wanted to stop Andreas from becoming a monk?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He wants to take the cowl? I must stop him. Take this letter, sealed with a thumb of soot, to the Bylany shrine. John watches me too closely to go myself. Deliver it, and I will share a secret about Menhard the hired hand.",
+          "text": "He wants to take the cowl? I must stop him! Carry this letter, sealed with a thumb of soot, to the Bylany shrine while John watches the shop, and you can have Andreas's bound scholar's book.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -975,21 +1079,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Why does he want to become a monk?",
-          "ui_prompt": "Why does he want to become a monk?",
+          "text": "Are you sure a letter will change his mind?",
+          "ui_prompt": "Are you sure a letter will change his mind?",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more",
           "provenance": "npc_quest_lines.more",
           "dialog_file": "q_6a8f707440d8_giver.xml",
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
-          "text": "He fell in with Menhard and a rough tavern crowd, and he thinks his life is over. My boy has a gentle heart, and the shame is breaking it.",
+          "text": "It has to. He has a gentle heart, and the shame is breaking it, but I won't let him throw his life away in a cloister because of one mistake.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_6a8f707440d8_gv_more_reply",
           "provenance": "npc_quest_lines.more_reply",
@@ -997,7 +1101,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1008,7 +1112,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "Praise the saints! Hurry back to him at the shrine before he does something foolish.",
@@ -1019,7 +1123,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Deliver the letter to Andreas.",
@@ -1030,7 +1134,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Isabel wrote a letter for her son Andreas in Bylany. I need to take it to him at the village shrine.",
@@ -1041,7 +1145,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Isabel",
           "text": "Did you take my letter to Andreas at the shrine yet, lad? John is bound to start asking questions soon.",
@@ -1052,7 +1156,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1063,7 +1167,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Isabel",
           "text": "So be it. I'll manage on my own.",
@@ -1074,7 +1178,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Isabel I would not be doing it after all.",

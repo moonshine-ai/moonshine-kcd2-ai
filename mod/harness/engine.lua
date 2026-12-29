@@ -275,6 +275,7 @@ local function soulComponent(e)
     function soul:AddMetaRoleByName(name) self.metaroles[name] = true; return true end
     function soul:GetDerivedStat(name) return self.stats[name] end
     function soul:GetState(name) return self.states[name] end
+    function soul:SetState(name, val) self.states[name] = val end
     function soul:HasScriptContext(name) return self.contexts[name] == true end
     function soul:HasPerk(id) return self.perks[id] == true end
     function soul:GetId() return e.id end
@@ -466,11 +467,19 @@ end
 function Engine.item(name, pos)
     Engine.entitySeq = Engine.entitySeq + 1
     local e = { name = name, id = Engine.entitySeq, class = "PickableItem", scale = 1,
-                pos = { x = pos.x, y = pos.y, z = pos.z } }
+                pos = { x = pos.x, y = pos.y, z = pos.z }, angles = { x = 0, y = 0, z = 0 },
+                physType = nil, physParams = {}, awake = 1, interactiveCollisionCalls = 0 }
     function e:GetName() return self.name end
     function e:GetWorldPos() return { x = self.pos.x, y = self.pos.y, z = self.pos.z } end
+    function e:SetWorldPos(p) self.pos = { x = p.x, y = p.y, z = p.z } end
+    function e:GetAngles() return { x = self.angles.x, y = self.angles.y, z = self.angles.z } end
+    function e:SetAngles(a) self.angles = { x = a.x, y = a.y, z = a.z } end
     function e:SetScale(s) self.scale = s end
     function e:GetScale() return self.scale end
+    function e:Physicalize(slot, ptype, params) self.physType = ptype; self.physParams.physicalize = params end
+    function e:SetPhysicParams(kind, params) self.physParams[kind] = params end
+    function e:AwakePhysics(a) self.awake = a end
+    function e:SetInteractiveCollisionType() self.interactiveCollisionCalls = self.interactiveCollisionCalls + 1 end
     Engine.entities[name] = e
     return e
 end
@@ -491,7 +500,17 @@ end
 function Engine.dog(name, opts)
     opts = opts or {}
     local d = Engine.soul(name or "tvez_vorech", { class = "Dog", pos = opts.pos or { x = 0, y = 2.0, z = 0 } })
-    d.dog = { IsBondable = function(_, who) return opts.bondable ~= false and who == player end }
+    d.canBondNow = (opts.canBondNow ~= false)
+    d.bondCalls = 0
+    d.dog = {
+        IsBondable = function(_, who) return opts.bondable ~= false and who == player end,
+        CanBondNow = function(_) return d.canBondNow == true end,
+        Bond = function(_, targetId)
+            d.bondCalls = d.bondCalls + 1
+            d.lastBondTarget = targetId
+            if d.bondConsumes ~= false then d.canBondNow = false end
+        end,
+    }
     d.bones = opts.bones or {
         Jaw = { x = 0, y = 0.30, z = 0.42 },
         JawEnd = { x = 0, y = 0.42, z = 0.41 },
@@ -915,6 +934,7 @@ function Engine.installGlobals()
         Log = function(text) Engine.log(text) end,
         LoadTextFile = function(path) return Engine.loadTextFile(path) end,
         GetCurrAsyncTime = function() return Engine.seconds() end,
+        GetCurrTime = function() return Engine.seconds() end,
         GetLevelName = function() return Engine.levelName end,
         GetEntityByName = function(name) return Engine.entities[name] end,
         GetEntitiesByClass = function(cls)
@@ -1008,9 +1028,39 @@ function Engine.installGlobals()
             e.spec = spec
             e.Properties = spec.properties or {}
             e.interactionTrigger = { SetPressed = function() end, SetHeld = function() end }
+            e.matFloats = {}
+            e.entityFlags = 16777474 -- includes bit 2 (ENTITY_FLAG_CASTSHADOW) by default as CryEngine BasicEntity does
+            e.castsShadow = true
             function e:SetAvailable(v) self.available = v end
             function e:OnReset() self.resetCount = (self.resetCount or 0) + 1 end
             function e:OnPropertyChange() self.propChangeCount = (self.propChangeCount or 0) + 1 end
+            function e:RenderShadow(on) self.castsShadow = (on == true) end
+            function e:GetFlags() return self.entityFlags end
+            function e:SetFlags(mask, mode)
+                local m = tonumber(mask) or 0
+                if mode == 2 then
+                    -- Clear bits in mask (used for ENTITY_FLAG_CASTSHADOW = 2)
+                    if m == 2 and (self.entityFlags % 4) >= 2 then
+                        self.entityFlags = self.entityFlags - 2
+                    end
+                    if m == 2 then self.castsShadow = false end
+                elseif mode == 1 then
+                    self.entityFlags = m
+                else
+                    if m == 2 and (self.entityFlags % 4) < 2 then
+                        self.entityFlags = self.entityFlags + 2
+                    end
+                end
+            end
+            function e:CloneMaterial(slot) self.matCloned = slot or 0 end
+            function e:SetMaterialFloat(slot, sub, param, val)
+                self.matFloats[tostring(slot) .. ":" .. tostring(sub) .. ":" .. tostring(param)] = val
+            end
+            function e:GetMaterialFloat(slot, sub, param)
+                local v = self.matFloats[tostring(slot) .. ":" .. tostring(sub) .. ":" .. tostring(param)]
+                return v ~= nil and v or 1.0
+            end
+            function e:GetScale() return self.scale or 1.0 end
             return e
         end,
         -- An entity by its id (the game's System.GetEntity), as XGenAIModule.SpawnEntity
@@ -1032,8 +1082,12 @@ function Engine.installGlobals()
     -- The physics bind's ray: the world's entity-type flags as the engine's globals, and a
     -- downward ray meets the floor a case has laid (Engine.floorAt, a height) and nothing
     -- otherwise; hits fill the table given and the count comes back, as the bind does it.
+    ENTITY_FLAG_CASTSHADOW = 2
     ent_static, ent_terrain, ent_rigid, ent_sleeping_rigid, ent_living, ent_independent = 1, 2, 4, 8, 16, 32
     ent_all = 63
+    PE_STATIC = 1
+    PHYSICPARAM_SIMULATION = 3
+    PHYSICPARAM_VELOCITY = 5
     Physics = {
         RayWorldIntersection = function(from, dir, maxHits, types, skip1, skip2, hits)
             Engine.rays[#Engine.rays + 1] = { from = from, dir = dir, types = types, skip1 = skip1, skip2 = skip2 }
@@ -1045,9 +1099,10 @@ function Engine.installGlobals()
                 end
                 return 1
             end
-            -- A level ray meets a wall a case has stood (Engine.walls: { x1, y1, x2, y2 }
-            -- segments on the flat), as the static world would.
-            if math.abs(dir.z) < 0.5 and (dir.x ~= 0 or dir.y ~= 0) then
+            -- Any non-vertical ray meets walls a case has stood (Engine.walls: { x1, y1, x2, y2, zMax=, zMin= }),
+            -- returning the nearest hit along [0, 1] and its outward horizontal surface normal.
+            if dir.x ~= 0 or dir.y ~= 0 then
+                local bestT, bestHit = 2.0, nil
                 for _, w in ipairs(Engine.walls or {}) do
                     local rx, ry = dir.x, dir.y
                     local sx, sy = w[3] - w[1], w[4] - w[2]
@@ -1056,13 +1111,28 @@ function Engine.installGlobals()
                         local qx, qy = w[1] - from.x, w[2] - from.y
                         local t = (qx * sy - qy * sx) / den
                         local u = (qx * ry - qy * rx) / den
-                        if t >= 0 and t <= 1 and u >= 0 and u <= 1 then
-                            if hits ~= nil then hits[1] = { pos = { x = from.x + rx * t, y = from.y + ry * t, z = from.z }, dist = t } end
-                            return 1
+                        if t >= 0 and t <= 1 and u >= 0 and u <= 1 and t < bestT then
+                            local hz = from.z + dir.z * t
+                            local zOk = (w.zMax == nil or hz <= w.zMax) and (w.zMin == nil or hz >= w.zMin)
+                            if zOk then
+                                local sl = math.sqrt(sx * sx + sy * sy)
+                                local nx, ny = -sy / math.max(sl, 1e-6), sx / math.max(sl, 1e-6)
+                                if nx * rx + ny * ry > 0 then nx, ny = -nx, -ny end
+                                bestT = t
+                                bestHit = {
+                                    pos = { x = from.x + rx * t, y = from.y + ry * t, z = hz },
+                                    normal = { x = nx, y = ny, z = 0 },
+                                    dist = math.sqrt(rx * rx + ry * ry + dir.z * dir.z) * t,
+                                }
+                            end
                         end
                     end
                 end
-                return 0
+                if bestHit ~= nil then
+                    if hits ~= nil then hits[1] = bestHit end
+                    return 1
+                end
+                if math.abs(dir.z) < 0.5 then return 0 end
             end
             if Engine.floorAt == nil or dir.z >= 0 then return 0 end
             if Engine.floorAt > from.z or Engine.floorAt < from.z + dir.z then return 0 end
@@ -1357,6 +1427,7 @@ function Engine.reset()
     Engine.drawn = {}
     Engine.drawnLines = {}
     Engine.rays = {}
+    Engine.walls = nil
     Engine.rayHit = nil
     Engine.camera = nil
     Engine.postFx = {}
@@ -1495,6 +1566,16 @@ function Engine.reset()
     -- carry (/stage, fast_travel) leaves standing against the next case's clock.
     Moonshine.followGraceAt = nil
     if Moonshine.CleanupAllMinstrels then Moonshine.CleanupAllMinstrels("harness reset") end
+    if Moonshine.CleanupAllButterflies then
+        Moonshine.CleanupAllButterflies("harness reset")
+        Moonshine.bflyTickRunning = false
+        Moonshine.bflyForcedLevel = nil
+        Moonshine.bflyForceClear = nil
+        Moonshine.bflySeq = 0
+        Moonshine.bflyLastPlayerPos = nil
+        Moonshine.bflyLastPlayerAt = 0
+        Moonshine.bflyPlayerSpeed = 0
+    end
     if Moonshine.CleanupWorldLadders then Moonshine.CleanupWorldLadders(true) end
     for _, v in ipairs(Moonshine.danceVenues or {}) do v.paidUntil = nil end
     Moonshine.activeDance = nil

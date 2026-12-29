@@ -1,4 +1,4 @@
-# Fox for Mutton (`5b3ad4bccce6`) — Score: **50.4 / 100** (`BLOCKED`)
+# Fox for Mutton (`5b3ad4bccce6`) — Score: **74.8 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -7,34 +7,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest features a highly authentic and grounded premise drawn directly from historical records of butchers selling fox meat. However, it suffers from two critical structural failures. First, the onward chain is schizophrenic: the giver tells Henry to report to the guildmaster, then immediately gives a contradictory objective to find an offscreen huntsman, but the path resolves with the guildmaster anyway. Second, the fallback path has a massive epistemic break where Henry fails all persuasion checks but the journal and subsequent dialogue act as if the butcher confessed and handed over the bribe.
+**Summary:** Fox for Mutton is a highly authentic, grounded quest built directly on a 1375 consistory record of a man terrified he was fed fox meat. The dialogue, class voices, and branching are generally excellent. However, a major mismatch exists between the writer's brief/NPC bios (which specify a fox-fur hat bribe) and the dialogue text (which promises 'free meat for a month' and an immediate unrewarded item). Additionally, there is a truncated bio card for the guildmaster that causes runtime soft errors, and minor epistemic gaps on the persuasion path.
 
-**Player Experience:** Players will enjoy the initial setup and the confrontation with the butcher, which feels very true to the period. However, if they fail the speech checks, the quest will magically act as if they succeeded, breaking immersion. If they proceed to the onward step, they will be thoroughly confused by being told to hunt down a huntsman, only to have the quest marker point to the guildmaster.
+**Player Experience:** Players will enjoy the disgusting realization of what they've been eating and the confrontation with the unrepentant butcher. The branching allows for bribery, threats, or paying for the truth, and chaining into the guildmaster reporting creates a nice micro-arc for the town's politics. The experience is slightly marred if the player accepts the butcher's bribe and expects to receive physical inventory, only to get nothing mechanically.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
-| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.8** | 20.0 |
-| **Overall Quality Score** | **50.4** | **100.0** |
+| Mechanical, Graph & Parity Health | **20.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.7** | 20.0 |
+| **Overall Quality Score** | **74.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The onward chain directs the player to an unmeetable NPC but resolves with a completely different character, severely breaking plot causality and coherence. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | The fallback path grants Henry unearned knowledge and the bribe item despite failing all checks, causing a massive epistemic break. |
-| **Voice & Journal Fluency** | **4 / 5** | NPC class voices are strong, but Henry uses generic default lines for his opener and accept, and 'digestive potion' sounds like an RPG mechanic. |
-| **1403 Bohemia & Bible Fit** | **3 / 5** | Generally excellent mundane texture, but penalized for an anachronistic 'half an hour' walking distance direction. |
-| **Fun, Stakes & Agency** | **4 / 5** | The premise is fantastic, offering a funny but genuinely fraught situation with great branching options for how to handle the butcher. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong core logic and causality. Henry's choices lead to distinct conclusions. Deducted one point because Henry's journal fails to explicitly acknowledge the double-cross if he takes the butcher's bribe but then reports the truth to the guild anyway. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally clean. The lie path relies perfectly on information Heinz provided earlier. However, the persuade-success path has Emmeram confessing to 'what Nicholas trapped' without saying 'fox', yet Henry instantly reports it as 'fox and wolf'. |
+| **Voice & Journal Fluency** | **5 / 5** | Superb character voices. Emmeram's aggressive defensive posturing, Heinz's cowardly panic ('Jesus Christ, my stomach'), and Henslin's weary formality all ring completely true to KCD2's social strata. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Rich in period flavor and historically grounded excuses (Hungarians eating the king's deer). Deducted one point for the dialogue violating the 'no broken recurring shop mechanic' rule by promising a month of free meat. |
+| **Fun, Stakes & Agency** | **5 / 5** | High-stakes local drama based on a visceral, funny premise. The option to threaten the butcher, pay him off, or take his bribe provides excellent roleplay agency. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Fox for Mutton*) | **`SYMPATHETIC`** | Perfectly adapts the 1375 consistory record of Drslaus warning a client about fox and wolf meat into a grounded, low-stakes tavern mystery. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The scam of selling fox/wolf meat as mutton/venison is directly attested in the provided primary sources, and the guild dynamics are well-represented. |
+| **Source Story Adaptation** (`generated-stories.md`: *Fox for Mutton*) | **`SYMPATHETIC`** | The quest brilliantly adapts the 1375 consistory record (Drslaus warning Jaroslav about fox/wolf meat) into a vivid tavern-stew panic. The choice to escalate the matter to the guildmaster perfectly aligns with the real-world 1379 visitation records involving cheating butchers. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | References to 'Hungarian soldiers stripping the woods of deer', 'Lent quarter-dues', and 'Saint Lawrence' (patron of cooks/butchers) are perfectly anchored in 1403 Kuttenberg. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): three talkable souls in one tavern circle and no item; a `travel` to the hunter and butcher with a tell / lie return. The free sausage is dialogue plus a small buff or groschen sum. The stew is never shown, which is what the butcher is counting on.
@@ -102,34 +102,36 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Most cast bios are tightly aligned with their daily routines and quest roles, but Henslin Kohl's runtime card is heavily truncated. Emmeram's bio mentions the 'fox-fur hat' bribe, which the dialogue contradicts.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Heinz (`kkut_additive_man_10`) | varlet *(routine: town hall porter)* | labourer (~91g): clothes: Short tunic; headwear: Coif, Old straw hat; weapons: Homemade hunting sword (sword) | **`PASS`** | Terrified, nervous town hall porter. Ungated knowledge of Nicholas is perfectly aligned with his pre-quest state. |
+| **target** | Butcher Emmeram (`kkut_jimram`) | butcher | villager_or_trade (~505g): clothes: Gallant coat, Short tunic; headwear: Pointy cap; weapons: Shell hunting sword (hunting_sword) | **`PASS`** | Bio mentions the fox-fur hat which the dialogue writer replaced, but the bio itself is sound. Routine and clothing match his belligerent butcher persona. |
+| **onward** | Henslin Kohl (`kkut_extras_man_43`) | townsman | burgher (~664g): clothes: Merchant's coat; bareheaded; weapons: Homemade hunting sword (sword) | **`UPDATE_BIO`** | His `card` is truncated mid-sentence, causing a soft error, and fails to name Heinz. Needs an immediate text fix. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.Multiple` (P1.18-P1.23): The onward chain is structurally broken and contradictory. In `thanks` (P1.18), Heinz tells Henry to go to Henslin Kohl. In the very next line `offer` (P1.19), Heinz tells Henry to go to Nicholas the huntsman at his ruined lodge. Henry then magically talks to Henslin Kohl in `onward_hand` (P1.23). Nicholas is not in the cast list and is unmeetable.
-  - **Option 1:** Rewrite the onward `offer` and `agreed` nodes to correctly point to Henslin Kohl, matching the `thanks` and `onward_hand` nodes.
-  - **Option 2:** Remove the onward chain entirely and end the quest after Henry reports the truth to Heinz.
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.Multiple` (P3.14-P3.17): Massive epistemic break in the fallback path. Henry fails both `persuade` and `threaten`, and Emmeram tells him to get out (P3.14). However, the very next step is the `log_told` journal (P3.15) claiming Emmeram confessed and gave Henry a hat, and Henry reports the truth to Heinz.
-  - **Option 1:** Add a `log_failed_ask` journal and a dialogue branch where Henry tells Heinz he couldn't get Emmeram to talk, appropriately failing the objective.
-  - **Option 2:** Add a `steal` or `snoop` objective that triggers if the conversation fails, allowing Henry to find the fox pelts himself to learn the truth.
-- **[MINOR] L03** (bible_period) at `npc_quest_lines.agreed` (P1.21): Contains an anachronistic distance measurement ('half an hour'). The KCD bible explicitly forbids using minutes or hours for distance.
-  - **Option 1:** If keeping the bugged Nicholas objective, rewrite to use landmarks: 'Walk south-west from here, out past the stud farm near Old Lhota...'
-  - **Option 2:** If fixing the onward chain to point to Henslin Kohl, rewrite entirely to describe Henslin's location by the guildhall.
+- **[BLOCKER] L01** (reward_world) at `npc_quest_lines.npc_quest_lines` (npc_quest_lines.gift_take_reply): Emmeram promises 'honest beef and bacon... free every day for a month' and says 'Take today's cut right now', but the quest has no items or groschen defined for this reward. This promises a broken recurring shop mechanic and ignores the brief/bio's 'fox-fur hat' McGuffin.
+  - **Option 1:** Add a custom 'fox-fur hat' to the quest's `reward_class` and rewrite Emmeram's bribe dialogue to match his bio.
+  - **Option 2:** Change Emmeram's offer to a one-time groschen bribe and add `reward_groschen` to the `persuade_yes` branch.
+  - **Option 3:** Rewrite the dialogue so Emmeram merely offers a vague promise of future favor, avoiding any immediate item handout.
 
-### B. Auto-Fixable by Model Pass (`5` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[POLISH] L07** (voice_fluency) at `npc_quest_text.offer` (P1.02): Uses 'digestive potion', which sounds like a modern clinical term or an RPG item rather than a peasant remedy.
-  - *Proposed Rewrite:* "Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this stomach draught."
-- **[POLISH] L08** (voice_fluency) at `npc_quest_text.thanks` (P1.18): Uses 'digestive potion', which sounds like a modern clinical term.
-  - *Proposed Rewrite:* "Jesus Christ, I knew it! Here, take this draught. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty response, causing the giver to stare silently before the menu opens.
-  - *Proposed Rewrite:* "You there! You look like a lad who isn't afraid of a butcher's cleaver. Come here a moment!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's nervous demeanour and the hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're about to be sick. What's wrong?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (P1.05): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic Henry `accept` line.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll go and ask him what's in the pot."
+- **[MAJOR] B01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_extras_man_43].card` (npc_person[kkut_extras_man_43].card): Henslin Kohl (`onward`, `kkut_extras_man_43`) has non-soft `npc_person.issues` (`card does not name Heinz (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Henslin Kohl's freeform `card` is truncated mid-sentence ('You are deeply conc'), causing a soft error and preventing the LLM from loading his persona properly at runtime. It also fails to mention Heinz.
+  - *Current:* "You speak slowly and deliberately, weighing your words with your hands. You clear your throat often. You are deeply concerned that Butcher Emmeram has not paid his guild dues, and you refuse to believe he gave the silver to your son. Your house is rotting from the roof down because your landlord Otto fled to Prague, leaving it to ruin. If someone asks what troubles you, you complain about Otto and the holes in your ceiling. You barely notice Heinz the town hall porter, considering him a nervous weakling."
+  - *Proposed Bio Update:* "You speak slowly and deliberately, weighing your words with your hands. You clear your throat often. You are deeply concerned that Butcher Emmeram has not paid his guild dues. Your landlord Otto fled to Prague, leaving your house to rot. If asked, complain about the leaking roof. You barely notice Heinz the town hall porter, considering him a nervous weakling."
+- **[MINOR] L03** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` (npc_quest_lines.persuade_yes): Emmeram admits he 'bought what Nicholas trapped' but never explicitly says 'fox' or 'wolf'. Yet Henry's journal `log_told` and subsequent report to Heinz claim Emmeram confessed to 'fox and wolf meat'.
+  - *Proposed Rewrite:* "Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped, foxes and all. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!"
+- **[MINOR] L04** (voice_fluency) `[fix:QUEST_TEXT]` at `2d184a8965a4:npc_quest_text.offer` (2d184a8965a4:npc_quest_text.offer): After Heinz thanks Henry (P1.19) and tells him to carry word to Henslin Kohl, Heinz immediately chains into the next quest's offer (P1.20) without a pause or Henry speaking. This creates an awkward double-wall of text.
+  - *Proposed Rewrite:* "Wait, there is one more thing. Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon."
+- **[POLISH] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.log_completed` (npc_quest_text.log_completed): If Henry takes Emmeram's bribe to keep quiet but then tells Heinz the truth anyway, the journal just says 'I told Henslin Kohl about Emmeram's fox meat.' It doesn't acknowledge Henry's double-cross.
+  - *Proposed Rewrite:* "I brought Heinz the truth about Emmeram's fox meat, despite the butcher's bribe to keep my mouth shut. Then I passed the word on to Henslin Kohl. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -151,15 +153,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Onward chain sends Henry to Nicholas but resolves with Henslin Kohl. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Onward chain sends Henry to Nicholas but resolves with Henslin Kohl. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Fails both persuasion checks but mysteriously obtains the confession, the hat, and passes the truth to Heinz anyway. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Onward chain sends Henry to Nicholas but resolves with Henslin Kohl. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Onward chain sends Henry to Nicholas but resolves with Henslin Kohl. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Works as intended without onward chain involvement. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Works as intended without onward chain involvement. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Works as intended. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Works as intended. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Emmeram promises 'free beef and bacon' and says 'Take today's cut right now', but no item is mechanically awarded. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Suffers from the same unrewarded mechanical promise. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Threaten success also promises the fake recurring meat reward. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Same unrewarded promise. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Clean interaction. Emmeram takes the 10 groschen and just tells the truth without promising fake meat. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Logically sound; Henry uses the huntsman's name that Heinz provided in the offer. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Clean withholding path. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Excellent gallows humor and systemic fallback. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -173,42 +175,44 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Heinz:** *"Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion."*
-3. **Pick Choice:** `"Why are you so afraid to ask him yourself?"` → **Henry:** *"Why are you so afraid to ask him yourself?"*
-4. **Heinz:** *"The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Heinz:** *"Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk."*
-7. **HUD Objective:** `Ask Butcher Emmeram about the stew.`
-8. **Journal Entry:** *"Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask."*
-9. **Pick Choice:** `"Heinz wants to know what's really in the meat you sell."` → **Henry:** *"Heinz wants to know what's really in the meat you sell."*
-10. **Butcher Emmeram:** *"Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it."*
-11. **Pick Choice:** `"If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name."` → **Henry:** *"If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name."*
-12. **Butcher Emmeram:** *"Fine! The soldiers took the deer, so I buy what Nicholas brings. Nobody has sickened. Take this fox-fur hat and gloves, made from the very beasts, and forget we spoke."*
-13. **Pick Choice:** `"I'll take the hat and gloves."` → **Henry:** *"I'll take the hat and gloves."*
-14. **Butcher Emmeram:** *"Smart lad. Now go tell your jumpy friend his stew is fine."*
-15. **Journal Entry:** *"Emmeram confessed that with the soldiers stripping the woods, he has been buying fox and wolf from the huntsman. He offered me his fox-fur hat and gloves to keep my mouth shut."*
-16. **Opening Greeting (Heinz):** *"Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew."*
-17. **Pick Choice:** `"It's fox and wolf meat. He's been buying whatever the huntsman traps."` → **Henry:** *"It's fox and wolf meat. He's been buying whatever the huntsman traps."*
-18. **Heinz:** *"Jesus Christ, I knew it! Here, take this potion. Please, tell Henslin Kohl the guildmaster. I dare not face Emmeram myself. Find Henslin by the guildhall near the church."*
-19. **Heinz:** *"Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall."*
-20. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-21. **Heinz:** *"Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers."*
-22. **Journal Entry:** *"I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now."*
-23. **Pick Choice:** `"Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns."` → **Henry:** *"Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns."*
-24. **Henslin Kohl:** *"Fox meat? Saint Lawrence preserve us. Are you certain of this?"*
-25. **Henslin Kohl:** *"This is a terrible scandal for the guild. I'll have to decide what to do about Emmeram, but I thank you for bringing it to me."*
+1. **Opening Greeting (Heinz):** *"Jesus Christ, my stomach. Hey, you there! I need someone who isn't afraid of a cleaver."*
+2. **Pick Choice:** `"You look like you're about to be sick. What's the matter?"` → **Henry:** *"You look like you're about to be sick. What's the matter?"*
+3. **Heinz:** *"Nicholas told me the tavern stew barks! I need to know if Butcher Emmeram is selling vermin, but I dare not ask him at his stall. Find out for me! I have no silver, but you can have this digestive potion."*
+4. **Pick Choice:** `"Why are you so afraid to ask him yourself?"` → **Henry:** *"Why are you so afraid to ask him yourself?"*
+5. **Heinz:** *"The man is a violent brute! If I even hinted his meat was foul, he'd take his cleaver to me right there in the street."*
+6. **Pick Choice:** `"I'll go to the market and see what he's really chopping up."` → **Henry:** *"I'll go to the market and see what he's really chopping up."*
+7. **Heinz:** *"Thank God! You'll find his stall in the market square. Just head up the street from here, it's only a short walk."*
+8. **HUD Objective:** `Ask Butcher Emmeram about the stew.`
+9. **Journal Entry:** *"Heinz wants to know exactly what meat goes into the tavern stew. He's afraid to face Butcher Emmeram himself, so I have to go to the market stall and ask."*
+10. **Pick Choice:** `"Heinz wants to know what's really in the meat you sell."` → **Henry:** *"Heinz wants to know what's really in the meat you sell."*
+11. **Butcher Emmeram:** *"Tell Heinz it's the finest Kuttenberg mutton and poached venison, and he can choke on it."*
+12. **Pick Choice:** `"If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name."` → **Henry:** *"If you don't give me the truth, he'll just keep spreading rumours that'll ruin your stall's good name."*
+13. **Butcher Emmeram:** *"Keep your voice down! The soldiers stripped the woods of deer, so I bought what Nicholas trapped. Tell Heinz his stew was mutton, and you can claim honest beef and bacon from me free every day for a month!"*
+14. **Pick Choice:** `"Done. A month of honest beef and bacon, and I'll keep your secret."` → **Henry:** *"Done. A month of honest beef and bacon, and I'll keep your secret."*
+15. **Butcher Emmeram:** *"Smart lad! Take today's cut right now, and come by each day for the next thirty days. Just tell Heinz it was tough mutton."*
+16. **Journal Entry:** *"Emmeram admitted buying fox and wolf from Nicholas because soldiers stripped the woods, and offered me a month of free honest beef and bacon to stay quiet."*
+17. **Opening Greeting (Heinz):** *"Bloody hell, did you ask Butcher Emmeram about the meat? My stomach's still turning just thinking about that tavern stew."*
+18. **Pick Choice:** `"It's fox and wolf meat. He's been buying whatever the huntsman traps."` → **Henry:** *"It's fox and wolf meat. He's been buying whatever the huntsman traps."*
+19. **Heinz:** *"Jesus Christ, fox meat! Here, take my digestive potion, I won't touch stew again! Please, carry word straight to Henslin Kohl the guildmaster by the church so the guild puts a stop to Emmeram."*
+20. **Heinz:** *"Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon."*
+21. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+22. **Heinz:** *"Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers."*
+23. **Journal Entry:** *"I told Henslin Kohl about Emmeram's fox meat. He wasn't exactly thrilled to hear it, but at least it's in the guild's hands now."*
+24. **HUD Objective:** `[Chained Follow-Up Quest `2d184a8965a4` Automatically Activated]`
+25. **Pick Choice:** `"Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns."` → **Henry:** *"Heinz sent me. Butcher Emmeram has been selling fox and wolf meat to the taverns."*
+26. **Henslin Kohl:** *"Fox meat? Saint Lawrence preserve us. Are you certain of this?"*
+27. **Henslin Kohl:** *"This is a terrible scandal for the guild. I'll have to decide what to do about Emmeram, but I thank you for bringing it to me."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"I'll take the hat and gloves."` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."` → `"Heinz sent me. Butcher Emmeram has been selling …"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"Tell me what's in it, or I'll go to the guildmas…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."` → `"Heinz sent me. Butcher Emmeram has been selling …"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"Heinz wants to know what's really in the meat yo…"` → `"Tell me what's in it, or I'll go to the guildmas…"` → `"I'll take the hat and gloves."` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"Heinz wants to know what's really in the meat yo…"` → `"Here's some silver for your trouble. Just tell m…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"It's just mutton. Old, tough mutton, nothing els…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"I'll take the hat and gloves."` → `"I found out, but I'm keeping it to myself."`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Emmeram is dead. I couldn't ask him."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why are you so afraid to ask him yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're about to be sick. What's th…"` → `"I'll go to the market and see what he's really c…"` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"Done. A month of honest beef and bacon, and I'll…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."` → `"Heinz sent me. Butcher Emmeram has been selling …"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"Heinz wants to know what's really in the meat yo…"` → `"Tell me what's in it, or I'll go to the guildmas…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."` → `"Heinz sent me. Butcher Emmeram has been selling …"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"Heinz wants to know what's really in the meat yo…"` → `"Tell me what's in it, or I'll go to the guildmas…"` → `"Done. A month of honest beef and bacon, and I'll…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"Heinz wants to know what's really in the meat yo…"` → `"Here's some silver for your trouble. Just tell m…"` → `"It's fox and wolf meat. He's been buying whateve…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"It's just mutton. Old, tough mutton, nothing els…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"Heinz wants to know what's really in the meat yo…"` → `"If you don't give me the truth, he'll just keep …"` → `"Done. A month of honest beef and bacon, and I'll…"` → `"I found out, but I'm keeping it to myself."`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're about to be sick. What's th…"` → `"I'll go to the market and see what he's really c…"` → `"Emmeram is dead. I couldn't ask him."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're about to be sick. What's th…"` → `"Why are you so afraid to ask him yourself?"` → `"I'll go to the market and see what he's really c…"` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

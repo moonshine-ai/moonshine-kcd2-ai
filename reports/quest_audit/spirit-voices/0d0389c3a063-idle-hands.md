@@ -1,41 +1,41 @@
-# Idle Hands (`0d0389c3a063`) — Score: **53.5 / 100** (`BLOCKED`)
+# Idle Hands (`0d0389c3a063`) — Score: **47.5 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Liquid Silver* (`spirit-voices`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `8` (`13/21` scripted sequences covered)
 - **Follows**: `42b8784a319b` (on `truth|lied`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A straightforward and period-authentic conclusion to the 'Liquid Silver' arc, where Henry uncovers the mundane truth behind the 'spirit prophecies'. However, the scene suffers from an economic blocker on the bribe path (costing more than it rewards) and several jarring epistemic leaks where Henry and Thomas mention offscreen employers ('the butcher's farm', 'Prokop') that were never introduced in dialogue.
+**Summary:** The scene successfully adapts the 'Liquid Silver' fabliau prank into a tight conversational confrontation, remaining highly sympathetic to the source's spirit. However, the execution is hampered by a blocker in conversational stitching (verbatim repetition from the predecessor scene), a major LLM card spoiler that ruins the giver's terror, and a world-logic mismatch where the target 'miner' runs pickaxe animations at the village town hall.
 
-**Player Experience:** Catching the village pranksters is satisfying and fits the grounded 1403 tone perfectly. Unfortunately, if you try to bribe the prankster, you end up out of pocket, and if you threaten him, Henry starts citing facts about a butcher's farm he shouldn't know. A few fixes to the dialogue and reward math will make this a seamless micro-quest.
+**Player Experience:** Play begins awkwardly as Jan repeats the exact same paragraph he delivered to close the previous quest. Henry tracks down Thomas, who is meant to be a miner but is bafflingly swinging a pickaxe at the Miskowitz Rathaus. Depending on his approach, Henry either passes a clean persuasion check or threatens Thomas with bringing in 'the butcher'—a character neither Henry nor the player has heard of, who died five years ago. Handing the truth back to Jan feels satisfying and wry, but the visible mechanical seams heavily drag down the immersion.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.8** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
 | Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
 | Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **53.5** | **100.0** |
+| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
+| **Overall Quality Score** | **47.5** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The plot follows logically from the predecessor scene, but the economy of the 'pay' branch is flawed (costing 10g to earn 8g), and Henry brings up unconnected details during threats. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Major epistemic breaches on the threaten path: Henry magically threatens Thomas with 'the butcher's farm' which is never mentioned by anyone, and Thomas mentions 'Prokop' out of nowhere. |
-| **Voice & Journal Fluency** | **4 / 5** | Good overall pacing and class-appropriate vocabulary ('Sakra', 'daub'), but relies on generic stubs for the opener and accept lines, and is missing a walk-up greeting. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Real superstitions are treated mundanely and the tone is grounded. However, the directions use a compass bearing ('north-west') instead of pure landmarks. |
-| **Fun, Stakes & Agency** | **4 / 5** | The prankster setup is solid, highly period-accurate, and provides a satisfying resolution to the herdsman's torment. |
+| **Narrative Sense & Causality** | **3 / 5** | The straightforward confrontational plot works, but internal contradictions (threatening to tell a dead butcher, fearing a man with a crushed hand) create noticeable logic gaps. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | A catastrophic loop of conversational stitching from the predecessor scene, an LLM card that spoils the quest premise before it begins, and an unearned epistemic leak in the 'threaten' node. |
+| **Voice & Journal Fluency** | **4 / 5** | The dialogue uses appropriate earthly KCD2 phrasing ('Sakra', 'lost his wits') and Henry's journals are typically dry and observant. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent mundane explanation for a superstitious fear and solid period references to the levy, though marred by the engine-level routine bug implying a localized mine at the town hall. |
+| **Fun, Stakes & Agency** | **3 / 5** | A simple 'go talk and pass a check' task. It lacks the mechanical tracking elements of the source story, though extracting the truth from the bully remains satisfying. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Liquid Silver*) | **`SYMPATHETIC`** | The scene successfully adapts the final confrontation of the 'Liquid Silver' source story. While it compresses the scope by omitting the stakeout and Mutt tracking, this is a sympathetic engine adaptation that preserves the core narrative beat: forcing the pranksters to confess to faking the prophecies. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The premise of pranksters counterfeiting nocturnal spirit voices perfectly aligns with the cited 14th-century fabliau tradition (e.g., Kaufringer) and Old Czech satires on credulity. The execution treats the superstition mundanely, exactly as required. |
+| **Source Story Adaptation** (`stories.md`: *Liquid Silver*) | **`SYMPATHETIC`** | The quest successfully captures the core punchline—local lads crouching under the window to fake spirit voices to torment a gullible neighbor—while cleanly compressing the more complex nocturnal stakeout and dog tracking from the source story into a tight dialogue confrontation. This is good editorial judgment. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The prank closely mirrors late 14th-century fabliau traditions (such as Kaufringer's poems) of mocking credulous locals, and the reference to returning angry from 'the levy' after seeing 'the Hungarians' is a perfectly accurate nod to Sigismund's 1402-1403 incursions into Bohemia. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Heinrich Kaufringer, Gedichte (c. 1400) & Medieval Fabliau Tradition of Counterfeited Nocturnal Voices** (*Primary Period Work / Event*, c. 1350–1400 · Central European & Italian vernacular tales): Late-14th-century comic tales repeatedly feature pranksters crouching outside a gullible neighbour's shutter or bedroom at night to intone 'heavenly' or 'spirit' revelations.
@@ -84,32 +84,37 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Jan's card fatally spoils the quest by telling the LLM he already knows the prophecies are false. Thomas's routine mismatches his miner bio by performing mining animations in the village square, and his card fears violence from a man explicitly established to have a crushed hand.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Jan (`kmis_man_31`) | herdsman | labourer (~228g): headwear: Simple hood | **`UPDATE_BIO`** | Card contains a pre-quest spoiler explicitly stating he knows the prophecies are fake, completely destroying the quest premise where he is terrified they are real demons. |
+| **target** | Thomas (`kmis_man_29`) | varlet *(routine: miner)* | labourer (~159g): bareheaded | **`RECAST_NPC`** | His routine is `mining` at the village town hall hub, which is an animation and logic clash, and his card fears physical violence from Prokop, who is established in Jan's bio to have a crushed hand. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (reward_world) at `npc_quest_lines.pay_groschen` (pay_groschen vs reward_groschen): Henry pays 10 groschen on the `pay` path but is only rewarded 8 groschen at the end, meaning the player loses money for completing the quest via bribery.
-  - **Option 1:** Reduce `pay_groschen` to 4 so the player still profits.
-  - **Option 2:** Increase `reward_groschen` to 15 to cover the bribe and leave a profit.
+- **[MAJOR] L03** (reward_world) at `npc_quest_lines.npc_routine` (npc_routine (Thomas)): Thomas is billed as a miner, but his engine routine is executing `mining` actions at `kmis_areaRathausHub_2`, meaning he plays pickaxe animations in the middle of the village town hall all day.
+  - **Option 1:** Move Thomas's daytime routine coordinates to an actual Kuttenberg mine shaft.
+  - **Option 2:** Change his routine trade to 'farming' or 'woodwork' so he performs correct animations in the village, recasting him locally and removing 'miner' from his titles.
 
-### B. Auto-Fixable by Model Pass (`7` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.threaten` (P3.13 / P4.11): Henry threatens to tell 'the butcher's farm', but no one has mentioned a butcher's farm in the dialog. Henry magically knows Jan works for a butcher or that Thomas fears them.
-  - *Proposed Rewrite:* "Tell me what you know, or I'll go to the master of your shaft and tell him what his miners do instead of sleeping."
-- **[MAJOR] L03** (epistemic) at `npc_quest_lines.threaten_no` (P3.14): Thomas mentions 'Prokop's hand is useless', which relies on the unearned 'butcher's farm' context from the threaten line.
-  - *Proposed Rewrite:* "Go on then! He barely pays us enough to eat, let alone care what we do in the dark. I'm not afraid of him."
-- **[MINOR] L04** (epistemic) at `npc_quest_lines.persuade_yes` (P1.12 / P2.10): Thomas drops 'Prokop will kill us' without Henry knowing who Prokop is, and Henry doesn't react.
-  - *Proposed Rewrite:* "Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. We'll be flogged if the bailiff finds out."
-- **[POLISH] L08** (bible_period) at `npc_quest_lines.agreed` (P1.06): Uses 'north-west' as a map direction, which violates the rule against using compass bearings alone.
-  - *Proposed Rewrite:* "Praise the saints. You'll find him right by the tavern in the village. Just look for the loudest drunk."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, so the giver stares silently.
-  - *Proposed Rewrite:* "Ay, lad! Have you had a moment to think about Thomas?"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` ('Is there anything I can help you with?') instead of reacting to the pre-established context.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You wanted me to speak with this Thomas about the voices?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (M03): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — `ask` quest has no custom Henry `accept` line.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll ask him what he knows, but I won't promise he'll answer."
+- **[BLOCKER] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (npc_quest_lines.greet_offer): greet_offer, opener, offer, and accept are verbatim copy-pastes of the predecessor scene's closing exchange. Since this quest triggers sequentially, Henry and Jan repeat the exact same paragraph they just said to each other.
+  - *Proposed Rewrite:* "Aye, thank you! Like I said, he laughs the loudest at me in the tavern. I'm certain he knows something. Please, find out what it is. I'll pay you."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kmis_man_31].card` (npc_person[kmis_man_31].card): Jan's card prompts the LLM that 'You recently learned that the prophecies... were false'. This destroys the entire quest premise before it starts, as Jan is supposed to be terrified that they are real demons and has engaged Henry to find out.
+  - *Proposed Bio Update:* "You stutter slightly when strangers speak to you, and you wring your hands together, staring at your boots. You hear 'prophecies' whispered outside your hut at night. You fear they are demons, and it is driving you mad. Thomas laughs the loudest at you in the tavern, so you suspect he might know something, but you are too terrified to ask him yourself, as he is a cruel bully who might break your jaw. When asked what is wrong, you beg the player to go ask Thomas what he knows about the voices."
+- **[MAJOR] L04** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.threaten` (npc_quest_lines.threaten): Henry magically knows to reference 'the butcher's farm' here, a detail Jan only reveals in off-path free-chat. Thomas then begs Henry not to tell the butcher, but the butcher actually died five years ago according to the off-screen bios.
+  - *Proposed Rewrite:* "Tell me what you know right now, or I'll knock those grinning teeth down your throat."
+- **[MINOR] L05** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.threaten_yes` (npc_quest_lines.threaten_yes): Fixes the response to the newly revised physical threat, removing the absurd plea not to inform the long-dead butcher.
+  - *Proposed Rewrite:* "Alright, keep your fists to yourself! Me and my mates whisper the prophecies to frighten him. It's just a jest, don't break my jaw!"
+- **[MINOR] L06** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` (npc_quest_lines.persuade_yes): Thomas says 'Prokop will kill us if he finds out'. However, Jan's bio knowledge establishes earlier that Prokop has a crushed hand and is incapable of fighting anyone.
+  - *Proposed Rewrite:* "Alright, keep your voice down! It's me and the lads. We whisper prophecies through the daub to scare him when we're bored. Just don't tell the bailiff, I can't afford a fine."
+- **[MINOR] L07** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kmis_man_29].card` (npc_person[kmis_man_29].card): Thomas's card also claims he is terrified 'Prokop will find out and break your jaw', sharing the same contradiction about Prokop's crushed hand.
+  - *Proposed Bio Update:* "You speak quickly, throwing in 'Sakra' whenever you make a point, and you lean in close to whoever you are talking to. You are keeping a secret about Jan the herdsman—that you and your mates are the spirits whispering outside his window. You are also furious at Otto for pawning your padded jack. When asked about the voices, you refuse to admit to the trick on Jan, claiming the man has simply lost his wits."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -122,7 +127,6 @@ flowchart LR
     Active --> Target["Thomas"]
     Target -- "persuade" --> TurnIn["Return to Jan"]
     Target -- "threaten" --> TurnIn["Return to Jan"]
-    Target -- "pay" --> TurnIn["Return to Jan"]
     TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
     Active -- "lie early" --> EndLied(["Completed (Lied)"])
     TurnIn -- "quiet / withhold" --> EndQuiet(["Completed (Quiet)"])
@@ -131,15 +135,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Thomas drops 'Prokop' without context in persuade_yes. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same epistemic drop of 'Prokop' as canonical_full. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Epistemic breach on threaten and threaten_no regarding the butcher's farm. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Epistemic breach on threaten regarding the butcher's farm. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Economy blocker: Henry pays 10 groschen but is only rewarded 8 groschen. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Clean lie path. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Clean quiet path. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Clean target dead path. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandon path. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Marred by the verbatim conversational copy-paste of the preceding quest at the very start. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Stitching overlap at start. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Threaten node magically references the butcher's farm, creating an epistemic leak. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **BROKEN** | Threaten node contains the unearned epistemic leak referencing the butcher's farm. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Functions correctly; Henry's lie is plausible and Jan is heartbroken. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Functions cleanly. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Appropriate dry resolution if Thomas dies. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean surrender state. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -152,34 +155,34 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Jan:** *"Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you."*
-3. **Pick Choice:** `"Why would this Thomas want to torment you?"` → **Henry:** *"Why would this Thomas want to torment you?"*
-4. **Jan:** *"I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Jan:** *"Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk."*
-7. **HUD Objective:** `Find out what Thomas knows about the voices.`
-8. **Journal Entry:** *"Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut."*
-9. **Pick Choice:** `"Jan sent me. I want to know the truth about the spirits whispering outside his hut."` → **Henry:** *"Jan sent me. I want to know the truth about the spirits whispering outside his hut."*
-10. **Thomas:** *"Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp."*
-11. **Pick Choice:** `"Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you."` → **Henry:** *"Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you."*
-12. **Thomas:** *"Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. Prokop will kill us if he finds out."*
-13. **Journal Entry:** *"Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman."*
-14. **Opening Greeting (Jan):** *"Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon."*
-15. **Pick Choice:** `"Thomas and his friends are sneaking under your window to whisper those prophecies."` → **Henry:** *"Thomas and his friends are sneaking under your window to whisper those prophecies."*
-16. **Jan:** *"Men... it was just cruel men all along. Sakra, I knew it! Thank you, friend, here is your coin. Now I must think on what's to be done."*
-17. **Journal Entry:** *"I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do."*
+1. **Opening Greeting (Jan):** *"Ay, Henry. Will you ask Thomas about those voices for me?"*
+2. **Pick Choice:** `"You said you wanted me to talk to Thomas the miner?"` → **Henry:** *"You said you wanted me to talk to Thomas the miner?"*
+3. **Jan:** *"Whatever the truth of those barrels, Thomas laughs the loudest at me in the tavern. He might know something of these voices. Please ask him, because he'll break my jaw if I try. I'll pay you."*
+4. **Pick Choice:** `"Why would this Thomas want to torment you?"` → **Henry:** *"Why would this Thomas want to torment you?"*
+5. **Jan:** *"I don't know! He came back from the campaign angry at the world. He drinks hard, and I suppose a poor herdsman is just an easy mark for him."*
+6. **Pick Choice:** `"I'll find Thomas at the tavern and ask what he knows about those voices."` → **Henry:** *"I'll find Thomas at the tavern and ask what he knows about those voices."*
+7. **Jan:** *"Praise the saints. You'll find him right by the tavern in the village, a short walk to the north-west from here. Just look for the loudest drunk."*
+8. **HUD Objective:** `Find out what Thomas knows about the voices.`
+9. **Journal Entry:** *"Jan wants me to find out what Thomas the miner knows about the spirits whispering outside his hut."*
+10. **Pick Choice:** `"Jan sent me. I want to know the truth about the spirits whispering outside his hut."` → **Henry:** *"Jan sent me. I want to know the truth about the spirits whispering outside his hut."*
+11. **Thomas:** *"Spirits? I know nothing of any spirits! Jan has just lost his wits from sleeping out in the freezing damp."*
+12. **Pick Choice:** `"Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you."` → **Henry:** *"Jan might fetch the bailiff. If the watch starts asking who creeps around his hut at night, it'll mean trouble for you."*
+13. **Thomas:** *"Alright, keep your voice down! It's me and the lads. We whisper through the daub to scare him when we're bored. Prokop will kill us if he finds out."*
+14. **Journal Entry:** *"Thomas admitted that he and his drinking mates are the spirits whispering outside Jan's hut to scare the poor herdsman."*
+15. **Opening Greeting (Jan):** *"Christ almighty, lad. Have you asked Thomas about them spirits yet? I reckon I'll go mad if I don't know soon."*
+16. **Pick Choice:** `"Thomas and his friends are sneaking under your window to whisper those prophecies."` → **Henry:** *"Thomas and his friends are sneaking under your window to whisper those prophecies."*
+17. **Jan:** *"Cruel men... it was just cruel men all along! Praise the saints, it wasn't demons. Thank you, friend, here is your coin. Now I must think on what's to be done."*
+18. **Journal Entry:** *"I told Jan that Thomas and his friends were the ones sneaking around his hut at night. He paid me and immediately started muttering about what to do."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"Thomas and his friends are sneaking under your w…"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"Tell me what you know, or I'll go to the butcher…"` → `"Thomas and his friends are sneaking under your w…"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"Jan sent me. I want to know the truth about the …"` → `"Tell me what you know, or I'll go to the butcher…"` → `"Thomas and his friends are sneaking under your w…"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"Jan sent me. I want to know the truth about the …"` → `"Here's a purse for your trouble. Just tell me wh…"` → `"Thomas and his friends are sneaking under your w…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"Thomas swears he has nothing to do with it. He t…"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"I found out, but I'm keeping it to myself."`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Thomas is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why would this Thomas want to torment you?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You said you wanted me to talk to Thomas the min…"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"Thomas and his friends are sneaking under your w…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You said you wanted me to talk to Thomas the min…"` → `"Why would this Thomas want to torment you?"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"Jan sent me. I want to know the truth about the …"` → `"Tell me what you know, or I'll go to the butcher…"` → `"Thomas and his friends are sneaking under your w…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You said you wanted me to talk to Thomas the min…"` → `"Why would this Thomas want to torment you?"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"Jan sent me. I want to know the truth about the …"` → `"Tell me what you know, or I'll go to the butcher…"` → `"Thomas and his friends are sneaking under your w…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You said you wanted me to talk to Thomas the min…"` → `"Why would this Thomas want to torment you?"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"I spoke to him. He swears he knows nothing of an…"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You said you wanted me to talk to Thomas the min…"` → `"Why would this Thomas want to torment you?"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"Jan sent me. I want to know the truth about the …"` → `"Jan might fetch the bailiff. If the watch starts…"` → `"I found out, but I'm keeping it to myself."`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You said you wanted me to talk to Thomas the min…"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"Thomas is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You said you wanted me to talk to Thomas the min…"` → `"Why would this Thomas want to torment you?"` → `"I'll find Thomas at the tavern and ask what he k…"` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

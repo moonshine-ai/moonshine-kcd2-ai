@@ -56,6 +56,12 @@ When you're outdoors and tired of steering on foot between quests and NPCs, you 
 - Opening and closing the map without choosing a new destination keeps your walk going; steering manually, pressing **B** / **Esc**, or entering combat cancels it. Starting from blocked locations (indoors, private/trespassing areas, combat) is disabled and shown grayed out with a notice.
 - To disable the feature, set `enabled = false` in `mods/moonshine_names/autopilot.cfg` (standalone Tier 1) or untick **On-foot autopilot travel** in **Settings** in the Moonshine companion app (Tier 2).
 
+### Butterflies & moths
+
+Central Bohemian butterflies and moths visit wildflowers across Kuttenberg and Trosky during fair daytime hours — Peacocks, Red Admirals, Small Tortoiseshells, Swallowtails, Brimstones, Common Blues, Large Whites, Six-Spot Burnets, and hovering Hummingbird Hawkmoths — while nocturnal Garden Tiger moths cruise around eye height with natural vertical swoops and flock to lit handheld or fixed torches and lanterns after dark.
+
+- Look at a nearby butterfly while unarmed and choose **Hold out hand** (**E** / **A**) to extend Henry's finger; the butterfly spirals over, rests gently on his fingertip for a variable few seconds before fluttering off on its own (or sooner if you walk on or press **X** / **B** to lower your hand).
+
 ### Quests & stories
 
 Some of these newly-named people need your help. You'll see them marked on the map, and they may wave and call you over as you pass. Quests go beyond conversation to include tailing people through the streets after dark, duels with surrender choices, found letters and clues, weddings, and seeking counsel from third parties.
@@ -802,9 +808,23 @@ Not here: the generators, the probes, the design journal and the benchmarks, whi
 in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
 `behaviors.md` or `quest-design/` refer to that journal.
 
-## Acknowledgements & Music Credits
+## Acknowledgements & Asset Credits
 
 - **"Saltarello"** and **"Estampie"** performed by **Fleurdelis Ensemble (Milosz Sienkiewicz)**, licensed via [Shockwave-Sound](https://www.shockwave-sound.com/).
+- **3D Butterfly Base Rig ("Low-Poly Monarch Butterfly — Fully Rigged for Blender")** by **Oleksandr_1987**, licensed via [RenderHub](https://www.renderhub.com/oleksandr-1987/low-poly-monarch-butterfly-fully-rigged-for-blender).
+- **Butterfly & Moth Wing/Body Specimen Photography** (derived into in-game `.dds` textures under open Creative Commons licences via [GBIF](https://www.gbif.org/)):
+  - **ETH Zürich Entomological Collection (`ETHZ`)** — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: cropped, matted, and mapped into 2D/3D wing UV atlases):
+    - *Aglais io* (Peacock Butterfly, dorsal & ventral): `AZ12-0940` ([GBIF 5761521900](https://www.gbif.org/occurrence/5761521900))
+    - *Vanessa atalanta* (Red Admiral, dorsal & ventral): `AZ12-0944` ([GBIF 5761670181](https://www.gbif.org/occurrence/5761670181))
+    - *Aglais urticae* (Small Tortoiseshell, dorsal & ventral): `AZ12-0922` ([GBIF 5761516389](https://www.gbif.org/occurrence/5761516389))
+    - *Papilio machaon* (Old World Swallowtail, dorsal & ventral): `AZ11-1121` ([GBIF 5761748933](https://www.gbif.org/occurrence/5761748933))
+    - *Gonepteryx rhamni* (Common Brimstone, dorsal & ventral): `AZ13-0230` ([GBIF 5761551197](https://www.gbif.org/occurrence/5761551197))
+    - *Polyommatus icarus* (Common Blue, dorsal & ventral): `AZ11-0386` ([GBIF 5761523321](https://www.gbif.org/occurrence/5761523321))
+    - *Pieris brassicae* (Large White, dorsal & ventral): `AZ11-1437` ([GBIF 5761478043](https://www.gbif.org/occurrence/5761478043))
+    - *Zygaena filipendulae* (Six-Spot Burnet, dorsal & ventral): `AZ12-1147` ([GBIF 5761316310](https://www.gbif.org/occurrence/5761316310))
+    - *Macroglossum stellatarum* (Hummingbird Hawkmoth): `ETHZ-ENT0060128` ([GBIF 5761662780](https://www.gbif.org/occurrence/5761662780))
+  - **C.P. Gillette Museum of Arthropod Diversity, Colorado State University (`CSU`)** — dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
+    - *Arctia caja* (Garden Tiger Moth, photographed by AJ Thomas): `CSU_ENT1281894` ([GBIF 5833183843](https://www.gbif.org/occurrence/5833183843))
 
 ## Licence
 

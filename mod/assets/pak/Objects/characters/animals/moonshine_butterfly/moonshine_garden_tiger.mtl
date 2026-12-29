@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Garden Tiger Moth (Arctia caja) — Přástevník medvědí | Specimen: CSU CSU_ENT1281894 (CC0 1.0) -->
+<Material MtlFlags="524544" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524416" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.52,0.50,0.48" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_butterfly/moonshine_garden_tiger_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_butterfly/moonshine_garden_tiger_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.25,0.25,0.25" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+		<Material Name="SubMtl2" MtlFlags="524416" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.56,0.54,0.51" Specular="0,0,0" Opacity="1" Shininess="0" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_butterfly/moonshine_garden_tiger_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_butterfly/moonshine_garden_tiger_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.60,0.60,0.60" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+	</SubMaterials>
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.25,0.25,0.25" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>

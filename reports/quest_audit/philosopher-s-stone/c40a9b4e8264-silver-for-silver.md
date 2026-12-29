@@ -1,41 +1,41 @@
-# Silver for Silver (`c40a9b4e8264`) — Score: **61.8 / 100** (`NEEDS_HUMAN_DECISION`)
+# Silver for Silver (`c40a9b4e8264`) — Score: **41.6 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Fools and their Money* (`philosopher-s-stone`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`14/23` scripted sequences covered)
 - **Follows**: `32ae2d3192e8` (on `truth`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest functions as a straightforward retrieve task, continuing the story of Brother Basil's alchemical folly. While the historical flavor of the gilded-lead fraud is well-preserved, the scene drops the source story's central twist—the alchemist proposing a counter-scam against the merchant—flattening the narrative into a standard fetch-and-persuade errand. Mechanically, the scene suffers from rough edges inherited from its chained predecessor, a missing physical inventory reward, and a structurally flawed dialogue loop on the broker path.
+**Summary:** The quest successfully maintains the authentic 1403 Bohemia tone and delivers strong character voices for both the disgraced monk and the tight-fisted merchant. However, it suffers from a major structural downgrade from its source material: by abandoning the clever 'hoax-device swap' plot in favour of standard skill checks, it forces the greedy merchant to act completely out of character by giving away an expensive silver chalice for free on the `persuade` and `broker` paths. Furthermore, the scene is hampered by severe conversational stitching errors on the opening turns and multiple ungated epistemic leaks in the NPC bios that spoil the chain's mystery before the player even begins.
 
-**Player Experience:** Players will appreciate following the trail of the stolen chalice to a stubborn Kuttenberg merchant. Tobias's transactional worldview provides a good foil to Basil's desperation. However, immersion is immediately broken when Henry robotically asks 'Is there anything I can help you with?' right after discussing Tobias in the predecessor's hand-in. The 'broker' path, which offers a satisfying humiliating-apology resolution, forces players to awkwardly repeat their opening introductions. Finally, players will feel cheated when promised a pilgrim's badge but receiving nothing.
+**Player Experience:** Players will enjoy the authentic clerical dialogue and the grim reality of the disgraced monk's situation. However, the immersion breaks immediately when Henry approaches Tobias and is met with 'I already told you' before they've even spoken. If players choose the diplomatic routes, they will likely be baffled when a merchant who just swore he'd never part with the silver for less than he paid suddenly hands it over for free just because the monk apologized. If players speak to the NPCs before starting the quest line, they will have the entire multi-quest investigation spoiled by ungated freeform opinions.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
+| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
-| **Overall Quality Score** | **61.8** | **100.0** |
+| **Overall Quality Score** | **41.6** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The core causality holds up, but the generic chain opener breaks conversational continuity, and Basil's dialogue contradicts his actual physical status (claiming to be 'confined to the house' while stationed at an outdoor beggars' camp). |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | The `broker` path suffers from severe dialogue amnesia, forcing Henry and Tobias to repeat their opening `open` and `refuse` lines verbatim when Henry returns with the apology. |
-| **Voice & Journal Fluency** | **4 / 5** | Strong character voices. Tobias sounds appropriately transactional and gruff, and Basil's pious despair feels authentic. Henry's dialogue is suitably practical. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent period texture. The alchemical fraud mechanics are grounded, and the use of 'Jewish Street' as a geographical landmark perfectly follows the bible's exception rules. |
-| **Fun, Stakes & Agency** | **3 / 5** | The stakes are real for the disgraced monk, but the mechanical execution is a bit dry compared to the source story, relying entirely on standard skill checks and simple payouts without twists. |
+| **Narrative Sense & Causality** | **2 / 5** | Tobias giving away expensive silver for free on the persuade and broker paths completely contradicts his tight-fisted merchant character and basic economic reality, while the absence of the source story's hoax-device swap flattens the plot. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Henry and Tobias speak as if they are mid-conversation on their very first interaction. Both characters suffer from major ungated bio leaks that spoil the chain's investigation prematurely. |
+| **Voice & Journal Fluency** | **4 / 5** | Individual lines are well-written and authentic to the classes (clerical for Basil, gruff burgher for Tobias), despite the logical leaps connecting them. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Strong adherence to period texture (Angelus, pilgrim's badge, correctly localized Jewish Street) and properly utilizes the medieval alchemical fraud context without over-explaining it. |
+| **Fun, Stakes & Agency** | **3 / 5** | The setup is compelling, but the resolution feels flat because the source story's clever climax was replaced by simply asking the merchant nicely or threatening him. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`PARTIAL_DRIFT`** | The quest flattens the source story's core moral twist—the alchemist's proposal to fraudulently sell the hoax device to the merchant to recover the church treasure. By removing this agency, the scene devolves into a standard persuade/threaten/pay interaction, drifting from the thematic 'fools and their money' grift of the original. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The portrayal of the hoax device as gilded lead spitting out fake gold perfectly matches the historical reality of 14th-century alchemical fraud, aligning with the cited decretal from Pope John XXII and Chaucer's accounts. |
+| **Source Story Adaptation** (`stories.md`: *Fools and their Money*) | **`PARTIAL_DRIFT`** | The scene entirely drops the core twist of the original source story—where the alchemist asks Henry to fraudulently sell the hoax device to the trader in a poetic scam to recover the silver—replacing it with standard persuade/pay/threaten checks. This flattens the poetic justice of the original tale. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The mention of an alchemical trick using a wooden box spitting gold (gilded lead) accurately reflects real-world late 14th-century alchemical scams referenced in Chaucer and Pope John XXII's decretal. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Pope John XXII, Extravagantes 'Spondent quas non exhibent' (1317) & Chaucer, The Canon's Yeoman's Tale (c. 1390s)** (*Primary Period Work / Event*, 1317 & c. 1390s · Papal canon law & Anglo-Bohemian court era): Both canon law and late-14th-century satire describe destitute alchemists staging rigged transmutation demonstrations with pre-hidden gold/silver to gull clerics into parting with church or personal silver.
@@ -84,30 +84,41 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Both Brother Basil and Tobias suffer from severe ungated epistemic leaks in their freeform opinions and knowledge, spoiling the mystery of the chalice and the wooden box before the quests even begin. Basil's card also statically focuses on the first quest in the chain and ignores this finale.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Brother Basil (`ksed_man_2`) | monk | clergy (~315g): headwear: Cleric's hood | **`UPDATE_BIO`** | Bio, appearance, and schedule checked. |
+| **target** | Tobias (`kkut_man_44`) | merchant | burgher (~650g): clothes: Merchant's coat; headwear: Hemmed hood | **`UPDATE_BIO`** | Bio, appearance, and schedule checked. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.open` (npc_quest_lines.open): On the `broker` path, when Henry returns to Tobias with the apology, the dialogue tree forces Henry to say `open` ('I'm here about the silver chalice...') and Tobias to say `refuse` again before Henry can deliver the apology.
-  - **Option 1:** Add a sequence condition to `open` so it only plays once, allowing `brokered` to be selected immediately on return.
-  - **Option 2:** Move the apology delivery to a custom `greet` override for Tobias.
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`take this ` — slate: "a pilgrim's badge from a shrine he walked to as a young man, and has kept since"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Basil explicitly gives Henry a pilgrim's badge in `thanks`, but `reward_class` is empty and `reward_groschen` is 0, so no item is actually transferred to the player.)
-  - *Current text:* "Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Assign a valid miscellaneous item GUID (e.g., a badge or amulet) to `reward_class`.
-  - **Option 5:** Rewrite `offer`, `thanks`, and `log_completed_*` so Basil only offers prayers and blessings, removing the physical item promise.
+- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.brokered_yes` (npc_quest_lines.brokered_yes): In both the `broker` and `persuade` paths, Tobias, explicitly established as a tight-fisted merchant who balances every ledger, happily gives away an expensive silver chalice for absolutely free. This contradicts his character and basic economic reality, and drops the source story's clever hoax-device swap.
+  - **Option 1:** Restore the source story's plot where Henry fraudulently sells the hoax device to Tobias in exchange for the chalice.
+  - **Option 2:** Change the broker and persuade paths so they only convince Tobias to sell it back at a discount, requiring Henry to still pay some groschen.
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`8` issues)
 
-- **[MAJOR] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic 'Is there anything I can help you with?' immediately after the predecessor scene's hand-in where they just discussed Tobias. This destroys conversational continuity.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "What are you going to do about Tobias?"
-- **[MINOR] L04** (narrative_sense) at `npc_quest_text.offer` (npc_quest_text.offer): Basil claims he will be 'kept confined to the house forever', but his daily routine places him begging at the outdoor Beggars' Camp, and in the previous quest he explicitly stated he was 'cast out into the dirt'.
-  - *Proposed Rewrite:* "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be stuck begging in the dirt forever. I only have an old pilgrim's badge to offer you."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` is empty, leaving Basil unnaturally silent when Henry approaches for this chained link.
-  - *Proposed Rewrite:* "It is a sign from God that it isn't melted!"
+- **[MAJOR] L02** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.refuse` (npc_quest_lines.refuse): Tobias says 'I already told you' to Henry when Henry opens with 'About that silver chalice...', even though this is their very first interaction in the game.
+  - *Proposed Rewrite:* "I paid good silver for that cup. I'm not giving it away to some disgraced beggar unless I get my coin back, or he admits to my face he's a crook."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[ksed_man_2->kkut_man_44].text` (npc_opinion[ksed_man_2->kkut_man_44].text): Brother Basil's opinion on Tobias explicitly states Tobias bought the chalice and demands coin for it. Because this is UNGATED, it leaks this knowledge before Henry even investigates the chalice's whereabouts in the predecessor quest.
+  - *Proposed Bio Update:* "I hear there are merchants in Kuttenberg who deal in silver, but I am forbidden from entering the town."
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_man_44->ksed_man_2].text` (npc_opinion[kkut_man_44->ksed_man_2].text): Tobias's opinion on Basil states that the monk wants something of his but must pay his price. This UNGATED opinion prematurely reveals that Tobias has the chalice and knows Basil wants it, before Henry ever speaks to him.
+  - *Proposed Bio Update:* "A disgraced beggar from Sedletz? I have no business with monks who have been thrown out onto the street."
+- **[MAJOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_man_44:sedletz_chalice].after_quest` (npc_knowledge[kkut_man_44:sedletz_chalice].after_quest): Tobias's knowledge about buying the heavy silver chalice from Joseph is UNGATED, meaning players can learn where the chalice is directly from Tobias before even starting the investigation in the predecessor quest.
+  - *Proposed Bio Update:* "c40a9b4e8264"
+- **[MAJOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[ksed_man_2->joseph_thatcher].text` (npc_opinion[ksed_man_2->joseph_thatcher].text): Basil's opinion on Joseph Thatcher is UNGATED and reveals the twist about the wooden box and the stolen silver, spoiling the entire quest chain if asked before the quests begin.
+  - *Proposed Bio Update:* "He's an apothecary who works near the Certovka bathhouse. We... had some dealings once."
+- **[MINOR] L07** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): The `greet_offer` asks 'did you find the apothecary?' which ignores the fact that the previous quest just ended with Henry telling Basil exactly what the apothecary did. It repeats the predecessor's hook awkwardly.
+  - *Proposed Rewrite:* "Merciful God... tell me you'll go to the merchant."
+- **[MINOR] L08** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.opener` (npc_quest_lines.opener): Henry's opener 'I spoke to Joseph about your chalice' treats the information as new, when he already delivered this news at the end of the predecessor quest.
+  - *Proposed Rewrite:* "I'll go see Tobias about your chalice."
+- **[MINOR] L09** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[ksed_man_2].card` (npc_person[ksed_man_2].card): Basil's card text solely focuses on getting the purse from Alan (the first quest in the chain) and never updates or mentions his ultimate goal of recovering the stolen chalice.
+  - *Proposed Bio Update:* "You are consumed by shame over stealing a silver chalice from the monastery. First, you needed the coin owed by Alan of Old Kutna, but now you desperately need someone to retrieve the chalice itself from Tobias the merchant. After that, you worry about the ruined, badly healed bone in your hand and the shame of your banishment. You whisper when you speak and avoid looking anyone in the eye. You constantly cradle your bad hand against your chest. When someone asks what is wrong, you beg them to help you recover the monastery's silver so you can end your penance."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -128,13 +139,13 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Jarring chain opener and missing physical reward item. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Jarring chain opener and missing physical reward item. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Jarring chain opener and missing physical reward item. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | Jarring chain opener and missing physical reward item. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | Jarring chain opener and missing physical reward item. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **BROKEN** | Forces Henry and Tobias to repeat their initial introduction and refusal before delivering the apology; missing physical reward. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly, though the chain opener remains jarring. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Stitching errors on the opener and Tobias's refusal, plus the logical flaw of Tobias giving the silver away out of pity. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Carries the same stitching and logic errors as the full path. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | The transition to threaten works well, though the initial stitching error remains. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **MINOR_ISSUES** | The threat succeeds plausibly for a merchant terrified of losing his stock, but the opener is still disjointed. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | The most logical resolution economically, though the conversational stitching error is present. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **BROKEN** | A tight-fisted merchant willingly giving away an expensive silver chalice for absolutely free just because the original owner admitted he was a crook breaks all economic and character logic. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -147,32 +158,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Brother Basil:** *"The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you."*
-3. **Pick Choice:** `"Why did you trade holy silver for a wooden box?"` → **Henry:** *"Why did you trade holy silver for a wooden box?"*
-4. **Brother Basil:** *"I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Brother Basil:** *"God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west."*
-7. **HUD Objective:** `Retrieve the silver chalice from Tobias.`
-8. **Journal Entry:** *"The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake."*
-9. **Pick Choice:** `"I'm here about the silver chalice you bought from the apothecary."` → **Henry:** *"I'm here about the silver chalice you bought from the apothecary."*
-10. **Tobias:** *"I paid good silver for that cup. Tell the little brother to admit he is a worse crook than any merchant before I hand it over."*
-11. **Pick Choice:** `"He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined."` → **Henry:** *"He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined."*
-12. **Tobias:** *"Sakra, fine. The ledger is unbalanced, but I suppose wringing a ruined monk for coin isn't worth the trouble. Take it and go."*
-13. **Journal Entry:** *"I have the silver chalice from Tobias. I should take it back to Brother Basil."*
-14. **Opening Greeting (Brother Basil):** *"Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Brother Basil:** *"Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well."*
-17. **Journal Entry:** *"I managed to talk Tobias into giving up the chalice. I brought the silver back to Brother Basil, and he gave me an old pilgrim's badge."*
+1. **Opening Greeting (Brother Basil):** *"Merciful God... did you find the apothecary?"*
+2. **Pick Choice:** `"I spoke to Joseph about your chalice."` → **Henry:** *"I spoke to Joseph about your chalice."*
+3. **Brother Basil:** *"The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you."*
+4. **Pick Choice:** `"Why did you trade holy silver for a wooden box?"` → **Henry:** *"Why did you trade holy silver for a wooden box?"*
+5. **Brother Basil:** *"I saw it spitting gold and truly thought it was a miracle. I foolishly believed I could make our house rich, but it was nothing but gilded lead."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Brother Basil:** *"God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west."*
+8. **HUD Objective:** `Retrieve the silver chalice from Tobias.`
+9. **Journal Entry:** *"The apothecary sold the stolen chalice to Tobias, a merchant by the baker's house. I have to go and convince the old man to part with his silver for Basil's sake."*
+10. **Pick Choice:** `"About that silver chalice..."` → **Henry:** *"About that silver chalice..."*
+11. **Tobias:** *"I already told you. I paid good silver for that cup. Unless you have my coin, or the little brother is ready to admit he's a crook, I'm keeping it."*
+12. **Pick Choice:** `"He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined."` → **Henry:** *"He's confined to his house in disgrace. You have plenty of silver, but without that chalice he's completely ruined."*
+13. **Tobias:** *"Sakra, fine. The ledger is unbalanced, but I suppose wringing a ruined monk for coin isn't worth the trouble. Take it and go."*
+14. **Journal Entry:** *"I have the silver chalice from Tobias. I should take it back to Brother Basil."*
+15. **Opening Greeting (Brother Basil):** *"Bless yourself and say the Angelus. Did you speak with the merchant Tobias? Does he still have our chalice?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Brother Basil:** *"Praise be! The Lord has shown me mercy through you. Here, take this badge. It brought me safely from the shrine, and I pray it keeps you safe as well."*
+18. **Journal Entry:** *"I managed to talk Tobias into giving up the chalice. I brought the silver back to Brother Basil, and he gave me an old pilgrim's badge."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here about the silver chalice you bought fro…"` → `"He's confined to his house in disgrace. You have…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I'm here about the silver chalice you bought fro…"` → `"He's confined to his house in disgrace. You have…"` → `"Hand it over, or I'll smash up your shop and tak…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I'm here about the silver chalice you bought fro…"` → `"Hand it over, or I'll smash up your shop and tak…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I'm here about the silver chalice you bought fro…"` → `"How about a purse of silver for your trouble? Wi…"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I'm here about the silver chalice you bought fro…"` → `"I'll tell him what you said."` → `"Tobias says he won't give it back unless you adm…"` → `"I'm here about the silver chalice you bought fro…"` → `"Basil admits it. He says he's a worse crook than…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"I spoke to Joseph about your chalice."` → `"I'll help you."` → `"About that silver chalice..."` → `"He's confined to his house in disgrace. You have…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"I spoke to Joseph about your chalice."` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"About that silver chalice..."` → `"He's confined to his house in disgrace. You have…"` → `"About that silver chalice..."` → `"Hand it over, or I'll smash up your shop and tak…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"I spoke to Joseph about your chalice."` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"About that silver chalice..."` → `"Hand it over, or I'll smash up your shop and tak…"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"I spoke to Joseph about your chalice."` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"About that silver chalice..."` → `"How about a purse of silver for your trouble? Wi…"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"I spoke to Joseph about your chalice."` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"About that silver chalice..."` → `"I'll tell him what you said."` → `"Tobias says he won't give it back unless you adm…"` → `"Basil admits it. He says he's a worse crook than…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"I spoke to Joseph about your chalice."` → `"Why did you trade holy silver for a wooden box?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -1,0 +1,64 @@
+{
+  "quest_id": "papezskyLegat",
+  "title": "Oratores",
+  "quest_type": "Main",
+  "level": "kutnohorsko",
+  "strict_score": 45.0,
+  "normalized_score": 92.5,
+  "strict_mech_subscore": 0.0,
+  "normalized_mech_subscore": 20.5,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 4,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "The sequence of events is logical, driving the main plot forward while allowing for character development.",
+    "epistemic_hygiene": "Information is revealed naturally through dialogue. No characters possess unearned knowledge.",
+    "voice_fluency": "Generally excellent, though a few modern idioms ('valuable asset', 'blackmail') slip into the dialogue.",
+    "period_bible_fit": "Fits the 1403 setting perfectly, particularly the details regarding the Italian Court and the necessity of Latin.",
+    "fun_and_engagement": "High stakes, varied interactions (carrying Rosa, crossbow cover), and excellent character banter make this highly engaging."
+  },
+  "executive_summary": "The quest 'Oratores' (papezskyLegat) is a major base-game main quest sequence involving Henry, Rosa Ruthard, Jan Zizka, and Bohuta. The dialogue is highly cinematic, featuring Henry escorting Rosa through her ruined estate, carrying her over water, and Bohuta preparing for his undercover role as a papal legate. The narrative flows excellently with strong character dynamics, particularly the banter between Henry and Rosa. A few minor instances of modern phrasing can be polished to better fit the 1403 setting.",
+  "player_experience": "Players will enjoy the high-stakes infiltration and the intimate, character-building moments with Rosa Ruthard. The sequence where Henry carries Rosa across the water and she provides crossbow cover is engaging and adds variety to the gameplay. Bohuta's drunken anxiety about speaking Italian and Latin at the council provides excellent comic relief and grounds the political plot in human frailty.",
+  "stats": {
+    "quest_id": "papezskyLegat",
+    "quest_type": "Main",
+    "level": "kutnohorsko",
+    "title": "Oratores",
+    "fader_dialog_count": 48,
+    "bark_dialog_count": 70,
+    "total_decisions": 253,
+    "total_sequences": 514,
+    "spoken_turn_count": 1497,
+    "silent_camera_turn_count": 33,
+    "parenthetical_count": 1261,
+    "unique_speaker_count": 48,
+    "objective_count": 23,
+    "journal_log_count": 72,
+    "avg_journal_words": 31.5,
+    "max_journal_words": 83,
+    "avg_prompt_chars": 27.1,
+    "max_prompt_chars": 61
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "papezskyLegat",
+      "field": "dialog.roza_henry_hoho_jsme_borc_vt7T",
+      "line_ref": "P1.25",
+      "current_text": "",
+      "problem": "The phrase 'valuable asset' sounds like modern corporate or tactical speak, out of place for Henry in 1403.",
+      "proposed_fix": "The lives of our allies are worth more than silver. Without their support, the coin would be useless anyway.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": "Capped at 45 (Hard mechanical blocker or broken core premise)"
+}

@@ -1,40 +1,40 @@
-# Hard Nut to Crack (`57541a40d029`) — Score: **64.2 / 100** (`BLOCKED`)
+# Hard Nut to Crack (`57541a40d029`) — Score: **90.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Hard Nut to Crack* (`walnuts-on-the-road`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`11/19` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`11/19` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully captures the grounded, everyday stakes of KCD2 by focusing on a pedlar's sentimental attachment to his late father's knife, supported by solid period details and character voices. However, a major structural bug in the coercion failure path breaks the narrative logic by granting the player the knife even after they fail to intimidate the holder. Additionally, the signature 'walnut' detail from the source story is missing from the spoken dialogue.
+**Summary:** A grounded, authentic KCD2 retrieve quest with an excellent domestic hook, flawless voice work, and a clever use of off-screen hospitality as a reward. The quest successfully adapts its primary historical source (a 1417 highway robbery involving scattered walnuts), although minor bio discrepancies regarding the target's weapon (crossbow vs. longbow) and the giver's daily schedule require clean-up.
 
-**Player Experience:** Players will enjoy a straightforward, low-stakes dispute with multiple valid approaches (persuade, threaten, pay). The dialogue is punchy and characterful, especially William's pragmatic defense of his toll-taking. However, if the player attempts to threaten William and fails, the scene immediately glitches to Henry possessing the knife without a fight, breaking immersion and causing the final journal to lie about what happened.
+**Player Experience:** Very satisfying. The player encounters an injured, whining pedlar who paints a vivid picture of a petty extortionist. Confronting the unrepentant soldier William feels entirely natural to the 1403 Bohemia setting, offering the player a standard suite of retrieve options (persuade, threaten, pay) with pitch-perfect dialogue that avoids lecturing.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **30.0** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **64.2** | **100.0** |
+| **Overall Quality Score** | **90.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The core setup is highly plausible and the offscreen hospitality reward fits the world perfectly. However, the broken transition on the failed threaten branch undermines the cause-and-effect of the scene. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | A critical flaw in the threaten failure path causes Henry to magically acquire the knife despite William's spoken refusal, and the journal falsely logs it as a successful intimidation. |
-| **Voice & Journal Fluency** | **4 / 5** | Excellent class voices: William is appropriately threatening and Andreas sounds like a genuine aggrieved peasant. Minor deductions for missing a contextual walk-up greeting and using a generic opener. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Perfect alignment with the narrative bible. Low stakes, grounded domestic items (a horn-handled knife), landmark-based directions, and the 'giver dead' log has the exact required brand of dry gallows humor. |
-| **Fun, Stakes & Agency** | **4 / 5** | A nice, tight micro-quest with multiple valid skill approaches and a compelling emotional hook regarding the father's knife. |
+| **Narrative Sense & Causality** | **5 / 5** | Simple, clear causality. The economic transaction (a toll paid via a stolen knife) is highly plausible for a corrupt garrison soldier. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | No knowledge leaks across paths. Freeform opinions accurately reflect the pre-quest status of a victim and his mugger without breaking the quest logic. |
+| **Voice & Journal Fluency** | **5 / 5** | Exceptional Henry and NPC voice. Phrases like 'scarred bastard', 'Sakra', and William's cynical justifications capture the world's tone perfectly. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Nails the domestic stakes and off-screen hospitality rule ('a meal and the fire, whenever you want it' without a broken item reward). Follows all KCD2 limits. |
+| **Fun, Stakes & Agency** | **4 / 5** | A classic, well-executed favor quest. While it lacks a massive twist, the sharp dialogue and satisfying confrontation make it highly engaging for its tier. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Hard Nut to Crack*) | **`PARTIAL_DRIFT`** | While the core robbery and the sentimental knife are intact, the quest drops the pedlar's obsessive complaining about his spilled walnuts from the dialogue entirely, even though it is the title of the quest and the primary hook of the source story. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Faithfully adapts the Jihlava execution record of the robbed pedlar and the Kolin road setting. Mentions of the crossbow, the scarred face, and the toll abuse by garrison soldiers fit 1403 Bohemia perfectly. |
+| **Source Story Adaptation** (`generated-stories.md`: *Hard Nut to Crack*) | **`SYMPATHETIC`** | Beautifully adapts the specific, humiliating detail of scattered walnuts from the source story, condensing the narrative into a tight confrontation with a corrupt guard over a sentimental knife. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Directly leverages the 1417 Jihlava execution record of a pedlar robbed of half a kopa and his walnuts, alongside the 1408 Corrector of the clergy account of a scarred thief. The engine-mandated substitution of a longbow for a crossbow is a reasonable adaptation, though it creates minor bio inconsistencies. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): `beat` on the bandit with `SoulUnconsciousTrigger`, or `retrieve` of the knife item from his inventory by pay / steal / threaten. The camp is an existing one. If the pedlar is a wayfarer his routine may carry him off, so the giver-gone log matters here.
@@ -88,23 +88,33 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Both characters have bios that clash slightly with their KCD2 engine realities. Andreas claims to wander the Kolin road all day, but his routine keeps him doing woodwork at the Miskowitz tavern. William's bio mentions a crossbow, but his engine loadout has a longbow, and he claims to patrol the roads full-time despite being a static guard at the Italian Court.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Andreas (`kmis_man_33`) | villager | villager_or_trade (~377g): clothes: Merchant's coat; headwear: Coif, Pointy cap; weapons: Spiked bludgeon (mace) | **`UPDATE_BIO`** | Bio, appearance, and schedule checked. |
+| **target** | William (`kkut_closedCastle_vlasskyDvur_10`) | soldier | armed (~13129g): armour: Simple brigandine, Silesian brigandine sleeves, Short gambeson; clothes: Ordinary coat with crest; headwear: Open bascinet; weapons: Elm longbow (bow), Burgher's hunting sword (hunting_sword) | **`UPDATE_BIO`** | Bio, appearance, and schedule checked. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.threaten_no` (P3.14 - P3.15): When the threaten check fails (threaten_no), William refuses to hand over the knife. However, the dialog immediately ends and the state jumps to log_handed, acting as if Henry received the knife, and the final journal claims Henry successfully threatened him.
-  - **Option 1:** Correct the Skald graph so threaten_no properly fails the dialog and forces the player to fight or steal the knife offscreen.
-  - **Option 2:** Add a beat resolution branch in the dialog and a specific log_completed_beat journal entry for taking it by force.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[POLISH] L02** (source_fidelity) at `npc_quest_text.offer` (P1.02): The source story (and quest description) highlights that the pedlar is most vocal about his scattered walnuts, but Andreas never mentions them in his actual dialogue.
-  - *Proposed Rewrite:* "That scarred bastard William took my purse on the road, scattered my walnuts in the dirt just for a laugh, and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is missing, leaving the giver silent before the choice menu opens.
-  - *Proposed Rewrite:* "<sighs> My poor knee... and my walnuts all over the mud... What a bloody miserable day."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of contextually reacting to the giver's visible distress.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're in a bad way. What happened to you?"
+- **[MINOR] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kmis_man_33].self_account` (npc_person[kmis_man_33].self_account): Andreas's bio says he walks the Kolin road from sunrise to dusk, but his engine routines have him doing woodwork and milling at the Miskowitz tavern all day.
+  - *Proposed Bio Update:* "I'm a pedlar, lad, but my knees have finally given out. I used to walk the Kolin road from sunrise to dusk, but now I'm stuck carving spoons here at the Miskowitz tavern just to afford my ale. I'm trying to scrape together enough coin to buy a hand-cart so I can get back out there without carrying a basket."
+- **[MINOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_closedCastle_vlasskyDvur_10].self_account` (npc_person[kkut_closedCastle_vlasskyDvur_10].self_account): William's self_account says his primary activity is patrolling the Kolin road, but his routine_day_target places him as a static guard at the Italian Court in Kuttenberg.
+  - *Proposed Bio Update:* "I'm a soldier of the Kuttenberg garrison, friend. I stand guard at the Italian Court, but when they send us to patrol the Kolin road, we make sure the watch gets its due. Before the levy, I was pulling rocks out of the dirt on a farm near Miskowitz. I took the oath for the pay, but a man has to look out for his own purse."
+- **[POLISH] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_closedCastle_vlasskyDvur_10:garrison_duty].text` (npc_knowledge[kkut_closedCastle_vlasskyDvur_10:garrison_duty].text): William's knowledge says he uses a 'crossbow' (mirroring the historical record), but his engine loadout has an 'Elm longbow', which Andreas correctly cites in dialogue.
+  - *Proposed Bio Update:* "I left the farm dirt behind when the levy was raised. The king's pay is nothing but a promise, but a man with a longbow and a badge can make his own wages on the road. We keep the peace, and the peace pays us."
+- **[POLISH] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kmis_man_33->kkut_closedCastle_vlasskyDvur_10].text` (npc_opinion[kmis_man_33->kkut_closedCastle_vlasskyDvur_10].text): Andreas's freeform opinion references a crossbow, clashing with the longbow in his dialogue and William's engine loadout.
+  - *Proposed Bio Update:* "He's a scarred bastard who hides behind a longbow and calls himself the law. He robbed me blind on the Kolin road, and if I had half a spine I'd gut him myself."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.open` (npc_quest_lines.open): If Henry fails persuasion, the conversation node resets, and Henry repeats the long, verbatim opener 'I'm here for the horn-handled knife you took from the pedlar Andreas,' making him sound robotic.
+  - *Proposed Rewrite:* "About that horn-handled knife you took from the pedlar."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -124,12 +134,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean exposition and a logical, satisfying persuasion check. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Safely skips the crossbow exposition without creating plot holes or epistemic breaks. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Failing the threaten check immediately grants the item and logs a success, skipping the necessary combat or steal resolution. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threaten success properly resolves the conflict in character. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Payment branch works logically and highlights Henry's soft heart. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Properly handles Henry voluntarily walking away from the quest. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth flow from offer to persuasion resolution. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | No missing context when skipping optional questions. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Slight dialogue stitching hiccup where Henry and William repeat their opening lines verbatim when the conversation restarts. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threat works cleanly and fits William's cowardly bully persona. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Bribery is perfectly justified by the mercenary nature of the target. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard shrug and dry journal update. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -138,35 +148,36 @@ flowchart LR
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
 | **giver** | Andreas | `kmis_man_33` | Miskowitz | `(1538.8, 2049.7, 149.6)` | `#player:SetWorldPos({x=1538.8, y=2049.7, z=149.6})` |
-| **target** | William | `kkut_closedCastle_vlasskyDvur_10` | Kuttenberg | `(3100.1, 599.3, 49.9)` | `#player:SetWorldPos({x=3100.1, y=599.3, z=49.9})` |
+| **target** | William | `kkut_closedCastle_vlasskyDvur_10` | Kuttenberg | `(3096.0, 610.0, 0.0)` | `#player:SetWorldPos({x=3096.0, y=610.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Andreas:** *"That scarred bastard William took my purse on the road and stole my father's horn-handled knife. It cut every loaf we ate. Get it back, lad, and I'll give you a hot meal and a spot by the fire."*
-3. **Pick Choice:** `"Why didn't you try to stop him?"` → **Henry:** *"Why didn't you try to stop him?"*
-4. **Andreas:** *"Stop a garrison soldier with a crossbow? Are you mad? He'd have put a bolt in me for looking at him wrong."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Andreas:** *"Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road."*
-7. **HUD Objective:** `Get Andreas's horn-handled knife back from William.`
-8. **Journal Entry:** *"Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day."*
-9. **Pick Choice:** `"I'm here for the horn-handled knife you took from the pedlar Andreas."` → **Henry:** *"I'm here for the horn-handled knife you took from the pedlar Andreas."*
-10. **William:** *"He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?"*
-11. **Pick Choice:** `"It belonged to his dead father. He's got nothing else. Just give it here."` → **Henry:** *"It belonged to his dead father. He's got nothing else. Just give it here."*
-12. **William:** *"Fine, take it. Bloody pedlar probably couldn't even use it right anyway."*
-13. **Journal Entry:** *"I have the knife from William. I should take it back to Andreas."*
-14. **Opening Greeting (Andreas):** *"Please tell me you've found William and got my father's knife back. I feel naked without it, sakra."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Andreas:** *"You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it."*
-17. **Journal Entry:** *"I managed to talk William into returning the horn-handled knife and brought it back to Andreas."*
+1. **Opening Greeting (Andreas):** *"Sakra, I can't even sit without my knees screaming. And now I haven't even got my knife to cut a bit of cheese..."*
+2. **Pick Choice:** `"You look like you're in pain. And what's this about a knife?"` → **Henry:** *"You look like you're in pain. And what's this about a knife?"*
+3. **Andreas:** *"That scarred bastard William stopped me on the Kolin road. Took my purse, kicked my basket, and scattered my walnuts into the mud for a laugh! But worse, he stole my father's horn-handled knife. Get the knife back, lad, and I'll give you a hot meal and a spot by the fire."*
+4. **Pick Choice:** `"Why didn't you try to stop him?"` → **Henry:** *"Why didn't you try to stop him?"*
+5. **Andreas:** *"Stop a garrison soldier with a longbow? Are you mad? He'd have put an arrow in me for looking at him wrong."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Andreas:** *"Sakra, thank you. You'll find him in Kuttenberg, usually strutting around near the Italian Court by day. Just head east from here and follow the road."*
+8. **HUD Objective:** `Get Andreas's horn-handled knife back from William.`
+9. **Journal Entry:** *"Andreas wants his father's knife back from William, a scarred soldier from the Kuttenberg garrison. I should be able to find him around the Italian Court by day."*
+10. **Pick Choice:** `"I'm here for the horn-handled knife you took from the pedlar Andreas."` → **Henry:** *"I'm here for the horn-handled knife you took from the pedlar Andreas."*
+11. **William:** *"He didn't have enough for the toll, so I took the knife. It's a good blade, cuts my meat just fine. Why should I give it back?"*
+12. **Pick Choice:** `"It belonged to his dead father. He's got nothing else. Just give it here."` → **Henry:** *"It belonged to his dead father. He's got nothing else. Just give it here."*
+13. **William:** *"Fine, take it. Bloody pedlar probably couldn't even use it right anyway."*
+14. **Journal Entry:** *"I have the knife from William. I should take it back to Andreas."*
+15. **Opening Greeting (Andreas):** *"Please tell me you've found William and got my father's knife back. I feel naked without it, sakra."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Andreas:** *"You got it! My father's blade. Sakra, thank you, lad. You've earned that meal and the fire, whenever you want it."*
+18. **Journal Entry:** *"I managed to talk William into returning the horn-handled knife and brought it back to Andreas."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"It belonged to his dead father. He's got nothing…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"It belonged to his dead father. He's got nothing…"` → `"Hand it over, or I'll show you what a real beati…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"Hand it over, or I'll show you what a real beati…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"How about I give you some silver for your troubl…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're in pain. And what's this ab…"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"It belonged to his dead father. He's got nothing…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're in pain. And what's this ab…"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"It belonged to his dead father. He's got nothing…"` → `"I'm here for the horn-handled knife you took fro…"` → `"Hand it over, or I'll show you what a real beati…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're in pain. And what's this ab…"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"Hand it over, or I'll show you what a real beati…"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like you're in pain. And what's this ab…"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I'm here for the horn-handled knife you took fro…"` → `"How about I give you some silver for your troubl…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're in pain. And what's this ab…"` → `"Why didn't you try to stop him?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

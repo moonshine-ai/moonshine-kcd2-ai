@@ -1,21 +1,21 @@
-# Singing for Supper (`50e1ad8485c0`) — Score: **73.2 / 100** (`NEEDS_HUMAN_DECISION`)
+# Singing for Supper (`50e1ad8485c0`) — Score: **73.2 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Singing for Supper* (`no-more-fables`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `6` (`11/19` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `6` (`11/19` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest closely adapts a historical record of a Kuttenberg preacher banned from telling fables. The narrative is well-grounded, and the characters' voices are authentic to 1403 Bohemia. The primary issues are mechanical and structural: a broken economy where the player can lose 20 groschen without reimbursement despite the giver's bio promising payment, and an epistemic journal bug where failing a threat check still triggers a journal log claiming the NPC was successfully frightened.
+**Summary:** The quest 'Singing for Supper' is a solid, historically grounded retrieve errand that successfully adapts the archival record of a Kuttenberg preacher banned from telling fables. However, it suffers from a few execution flaws: the journal for the 'pay' branch uses immersion-breaking meta-language ('reimbursed me... at hand-in'), the giver's dialogue is slightly robotic, and the giver's bio claims he plays in Kuttenberg taverns despite his daily routine keeping him entirely in Suchdol. Additionally, the quest drops the specific punchline of the source story (the condition not to sing the 'pear tree' tale).
 
-**Player Experience:** The player enjoys a thematic, historically rich interaction uncovering local church politics and a musician's need for material. However, those who choose to pay the preacher out of pocket will feel cheated when the giver offers no monetary reward, and those who steal the book after failing dialogue checks will notice their journal falsely claims they successfully intimidated the preacher.
+**Player Experience:** Players will experience a straightforward but flavorful fetch quest. The setup is compelling, contrasting a terrified preacher with a carefree musician. The paths work mechanically, but players who choose to pay for the book will read a jarringly transactional journal entry. The resolution feels a bit abrupt, missing the comedic potential of the source story's conditional handover.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **18.6** | 30.0 |
-| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
 | **Overall Quality Score** | **73.2** | **100.0** |
 
@@ -23,18 +23,18 @@
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | Economic plausibility is broken on the `pay` branch, and the giver's bio explicitly states he would pay 20 groschen, which contradicts the actual zero-groschen game reward. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Cross-branch journal bleed occurs on fallback paths: failing a threaten check and stealing the item still logs that the threat succeeded. |
-| **Voice & Journal Fluency** | **5 / 5** | Excellent, dry dialogue that perfectly captures class distinctions. Lines like 'I fear the vicar's judgment more than your fists, vagrant' are spot on. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Brilliant integration of the historical record regarding the Kuttenberg preacher, references to St. Mark's day, and the reality of levies. |
-| **Fun, Stakes & Agency** | **4 / 5** | A solid, low-stakes hook that reveals interesting world details, though it lacks a tangible reward or secondary twist to elevate the conclusion. |
+| **Narrative Sense & Causality** | **4 / 5** | The plot causality and motives are sound, but the resolution is slightly generic and misses the specific conditional handover from the source story. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | No epistemic leaks. Henry's knowledge of the vicar forbidding the tales is properly established in the initial offer, ensuring the minimal exposition path makes sense. |
+| **Voice & Journal Fluency** | **3 / 5** | The 'pay' branch journal uses immersion-breaking meta-language ('reimbursed me twenty-five groschen at hand-in'), and William's thanks line ('ask me whatever you like besides') reads like a prompt instruction leaking into dialogue. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent use of historical context (the vicar, fables, the levy), but the routine mismatch for William Horner slightly undermines the world texture. |
+| **Fun, Stakes & Agency** | **4 / 5** | Good stakes for both characters, but the resolution lacks the humor of the 'pear tree' story condition from the source. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Singing for Supper*) | **`SYMPATHETIC`** | The quest excellently adapts the historical record of the Kuttenberg preacher forced to swear off fables, focusing on a musician seeking his now-useless book. Compressing the story into a simple retrieve without showing a live sermon is a valid and pragmatic engine adaptation. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Perfectly grounded. Incorporates the exact details from the 1393 Consistory acts (a vicar banning fables, the preacher's fear of losing his position) naturally into the dialogue, alongside authentic period concerns like the bailiff's levy. |
+| **Source Story Adaptation** (`generated-stories.md`: *Singing for Supper*) | **`PARTIAL_DRIFT`** | The quest successfully adapts the core premise of the preacher and the musician, but it drops the specific punchline from the source story where Kramer lends the book on the condition that William swears not to sing the bawdy tale about the priest and the pear tree. Instead, Kramer just hands it over generically. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The quest accurately reflects the 1393 consistory acts regarding the Kutná Hora preacher banned from telling fables, and the fear of the vicar and the levy are well-integrated into the dialogue. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `retrieve` of a custom book from the preacher (persuade / pay / steal) handed on to the musician; the book can carry a page or two of real text since custom books are in scope. No sermon is heard: the halved congregation is in the preacher's card and his routine is untouched.
@@ -102,24 +102,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Gottfried Kramer's bio and routine match perfectly. However, William Horner's bio and self-account claim he spends his afternoons playing in Kuttenberg taverns, but his KCD2 daily routine keeps him entirely in Suchdol (at the peasants' parcel and Aulitz's camp).
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | William Horner (`ksuc_man_45`) | musician | villager_or_trade (~338g): clothes: Tunic, Merchant's coat; headwear: Pointy cap | **`UPDATE_BIO`** | Bio and self-account claim he plays in Kuttenberg taverns, but his routine is entirely in Suchdol. Needs bio updates to reflect that he plays for the men at the Suchdol camp. |
+| **target** | Gottfried Kramer (`kkut_additive_man_39`) | townsman | burgher (~417g): clothes: Gallant coat; headwear: Embroidered chaperon | **`PASS`** | Bio, persona, and routine (pacing the Kuttenberg market) align perfectly. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L01** (reward_world) at `npc_quest_lines.reward_class` (Path 5 / Giver Bio): The giver's bio promises he 'would gladly pay twenty groschen for it', but the quest's mechanical reward is 0 groschen (only offering to answer questions). If the player takes the `pay` branch, they spend 20 groschen and suffer a net loss for the quest.
-  - **Option 1:** Add a `reward_groschen` payout (e.g., 30 groschen) to reimburse the player and match the bio's stakes.
-  - **Option 2:** Change Horner's bio and dialogue to explicitly state he has no coin but will trade a valuable secret or favor instead.
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.log_completed_threatened` (P3.14 - P3.19): If Henry fails the `threaten` check (`threaten_no`) and acquires the book via gameplay (stealing), the hand-in still incorrectly fires `log_completed_threatened` ('I frightened Gottfried Kramer into handing over the book...'), contradicting the failed dialogue.
-  - **Option 1:** Add a dedicated `TalkedToHolderSteal` graph condition and `log_completed_stolen` log.
-  - **Option 2:** Generalize `log_completed_threatened` (and others) to simply state 'I got the book from Kramer' so it accommodates both successful dialogue and post-failure theft.
+- **[MINOR] L05** (source_fidelity) at `npc_quest_lines.persuade_yes` (Source Story Adaptation): The quest drops the specific punchline from the source story where Kramer lends the book on the condition that William swears not to sing the bawdy tale about the priest and the pear tree. Instead, Kramer just hands it over generically.
+  - **Option 1:** Rewrite the `persuade` branch so Kramer demands Henry make William swear not to sing the pear tree story.
+  - **Option 2:** Keep the current generic handover but add a line in `thanks` where William immediately starts singing the pear tree story.
 
-### B. Auto-Fixable by Model Pass (`2` issues)
+### B. Auto-Fixable by Model Pass (`4` issues)
 
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The `greet_offer` line is empty, meaning the giver just stares silently before the UI prompt appears.
-  - *Proposed Rewrite:* "Ay, lad! Stop a moment. You look like a man with good legs and an ear for a story."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — The `opener` uses a generic placeholder rather than contextualizing Henry's approach.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You've got a story to tell?"
+- **[MAJOR] L01** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_paid` (npc_quest_lines.log_completed_paid): The journal entry uses immersion-breaking meta-language ('reimbursed me twenty-five groschen at hand-in') which violates Henry's first-person, grounded journal voice.
+  - *Proposed Rewrite:* "I paid Gottfried Kramer a few groschen for the book of fables and brought it back to William. He was thrilled and paid me well for my trouble."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[ksuc_man_45].self_account` (npc_person[ksuc_man_45].self_account): William's self-account claims he plays the lute in Kuttenberg taverns, but his KCD2 daily routine keeps him entirely in Suchdol.
+  - *Proposed Bio Update:* "I'm a musician, though my brothers would call me a layabout. I play the lute here in Suchdol, singing tales for the men at the camp when they have a bit of silver to spare. A good tune is worth a pint, and a good story is worth a groschen. It beats breaking your back in the dirt, which is all my brothers know how to do. I just want to play my songs and keep my hands clean."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[ksuc_man_45].long_bio` (npc_person[ksuc_man_45].long_bio): William's long_bio claims he walks to Kuttenberg to play in taverns, contradicting his Suchdol-only daily routine.
+  - *Proposed Bio Update:* "William wakes late in the farmhouse at Suchdol, long after his brothers John, Robert, and Roger have gone to the fields or the woods. He eats whatever his sister-in-law Margery has left out, ignoring the sharp tongue of his sister Emma. By midday, he walks over to the camp at Suchdol with his lute slung over his shoulder. He spends the afternoon tapping his foot and playing for pennies and pints for the men there. He stays until the crowd thins, sleeping sometimes in the hayloft or stumbling back to the farmhouse in the dark.
+
+His greatest trouble is a book of fables he needs for his songs. He used to walk to the Kuttenberg church just to hear Gottfried Kramer preach old tales like Bruncvík and the lion or the Trojan women. William would memorise them and sing them later. But Vicar Osbert frightened Kramer into silence before Lent, forbidding the fables. Kramer locked his written book of tales away. On Saint Mark's day, William offered the preacher twenty groschen for it, ... as if keeping time to a tune only he hears. He speaks smoothly, avoiding the heavy peasant grunt of his brothers. He is vain about his soft hands, which have never touched a plough. He fears being levied for the war and sent to die on a pike, or worse, losing his lute. He will never admit that he relies on John's charity to eat when the camp is empty."
+- **[MINOR] L04** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_text.thanks` (npc_quest_text.thanks): William's thanks line ('ask me whatever you like besides') is clunky and reads like a prompt instruction leaking into the dialogue.
+  - *Proposed Rewrite:* "You got it! My thanks, lad. Here's the coin I promised you. Now I can finally learn some new tunes!"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -139,12 +150,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Works cleanly; exposition flows well. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Clean epistemic gating; Henry relies on the hook's knowledge to persuade. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Fires the wrong journal log upon completion, falsely claiming a successful threat after the check failed. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Smooth coercion path with excellent voice. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | Player loses 20 groschen out of pocket with no reimbursement from the giver. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean refusal. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Works well, though the thanks dialogue is slightly clunky. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Henry knows about the vicar from the offer, so the persuade line makes sense even without asking 'more'. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to threaten works smoothly. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threaten branch resolves logically. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **MINOR_ISSUES** | The journal entry uses immersion-breaking meta-language ('reimbursed me... at hand-in'). |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -157,31 +168,32 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **William Horner:** *"I can't earn my keep without good stories. Father Kramer locked away his little book of fables after the vicar forbade them. Get it for me, and I'll answer whatever you want to ask me."*
-3. **Pick Choice:** `"Why is the preacher so afraid of this vicar?"` → **Henry:** *"Why is the preacher so afraid of this vicar?"*
-4. **William Horner:** *"Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **William Horner:** *"My thanks, lad. You'll find Kramer around the church over in Kuttenberg. He spends his days pacing the yard there."*
-7. **HUD Objective:** `Get the book of fables from Gottfried Kramer.`
-8. **Journal Entry:** *"William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found around the Kuttenberg church."*
-9. **Pick Choice:** `"William Horner sent me for your book of fables."` → **Henry:** *"William Horner sent me for your book of fables."*
-10. **Gottfried Kramer:** *"I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it."*
-11. **Pick Choice:** `"The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?"` → **Henry:** *"The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?"*
-12. **Gottfried Kramer:** *"Heaven help me, you speak the truth. Take it, before I lose my nerve."*
-13. **Journal Entry:** *"I have the book of fables from Gottfried Kramer. I should take it back to William Horner."*
-14. **Opening Greeting (William Horner):** *"Ay lad! Have you had any luck prying my book of fables from Kramer yet?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **William Horner:** *"You got it! My thanks, lad. Whatever you want to know from me now, you just ask."*
-17. **Journal Entry:** *"I managed to talk the book of fables out of Gottfried Kramer and brought it to William."*
+1. **Opening Greeting (William Horner):** *"Ay, fellah! Come listen to a tune... though I'm fresh out of new ones, sakra."*
+2. **Pick Choice:** `"You look like you're missing a string. What's wrong?"` → **Henry:** *"You look like you're missing a string. What's wrong?"*
+3. **William Horner:** *"I can't earn my keep without good stories, and Father Kramer locked away his book of fables after the vicar forbade them. Fetch it for me, and I'll pay you twenty-five groschen."*
+4. **Pick Choice:** `"Why is the preacher so afraid of this vicar?"` → **Henry:** *"Why is the preacher so afraid of this vicar?"*
+5. **William Horner:** *"Osbert rules his preachers with an iron fist. Kramer is terrified of losing his place, so he cowers in the dark instead of sharing a good story."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **William Horner:** *"My thanks, lad. You'll find Kramer around the market over in Kuttenberg. He spends his days pacing the stalls there."*
+8. **HUD Objective:** `Get the book of fables from Gottfried Kramer.`
+9. **Journal Entry:** *"William Horner asked me to get a book of fables from Gottfried Kramer, who can usually be found pacing around the market in Kuttenberg."*
+10. **Pick Choice:** `"William Horner sent me for your book of fables."` → **Henry:** *"William Horner sent me for your book of fables."*
+11. **Gottfried Kramer:** *"I cannot! If I let him sing those tales in a tavern, Vicar Osbert will hear of it and cast me out. I'd sooner burn it."*
+12. **Pick Choice:** `"The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?"` → **Henry:** *"The vicar forbade your tales, so you have no use for the book anymore. Why keep it hidden away?"*
+13. **Gottfried Kramer:** *"Heaven help me, you speak the truth. Take it, before I lose my nerve."*
+14. **Journal Entry:** *"I have the book of fables from Gottfried Kramer. I should take it back to William Horner."*
+15. **Opening Greeting (William Horner):** *"Ay lad! Have you had any luck prying my book of fables from Kramer yet?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **William Horner:** *"You got it! My thanks, lad, here are the twenty-five groschen I promised, and ask me whatever you like besides."*
+18. **Journal Entry:** *"I managed to talk the book of fables out of Gottfried Kramer and brought it to William."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"The vicar forbade your tales, so you have no use…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"The vicar forbade your tales, so you have no use…"` → `"Hand it over, Father, or I'll show you what a re…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"Hand it over, Father, or I'll show you what a re…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"Is there anything I can help you with?"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"What if I offer a few groschen for your trouble?"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're missing a string. What's wr…"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"The vicar forbade your tales, so you have no use…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're missing a string. What's wr…"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"The vicar forbade your tales, so you have no use…"` → `"William Horner sent me for your book of fables."` → `"Hand it over, Preacher, or I'll show you what a …"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're missing a string. What's wr…"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"Hand it over, Preacher, or I'll show you what a …"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"You look like you're missing a string. What's wr…"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"William Horner sent me for your book of fables."` → `"What if I offer a few groschen for your trouble?"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're missing a string. What's wr…"` → `"Why is the preacher so afraid of this vicar?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -1,4 +1,4 @@
-# A Beggar's Heart (`21afed4cdb2c`) — Score: **70.3 / 100** (`NEEDS_HUMAN_DECISION`)
+# A Beggar's Heart (`21afed4cdb2c`) — Score: **84.2 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest provides a strong, emotionally grounded bridge in the 'Holy Jest' arc, capturing the mundane yet deeply human stakes of a priest trying to mend his stubborn clerk's broken heart. The dialogue voices are excellent and the transition to the theological marriage debate is set up well. The primary issues are a major epistemic leak in the starting journal (revealing information hidden behind an optional dialogue node), a missing inventory item for the promised relic reward, and a minor anachronism regarding travel time.
+**Summary:** The quest successfully bridges the 'Holy Jest' arc into its emotional core, compressing the source material sympathetically by skipping the mouse/wasp scholastic debates to focus directly on Benesh's loneliness and his mother's manipulation. The dialogue is grounded, emotional, and well-stitched across all paths. The primary issues lie outside the dialogue tree in the NPC metadata: Bald Ellen's freeform bio card explicitly leaks the central twist before the quest begins, and Father Dominic's KCD2 body runs a highly contradictory daily schedule (spending 12 hours loitering at a grave robber's home).
 
-**Player Experience:** Players will appreciate the quiet shift from the comedic tone of the previous quest into a poignant, character-driven errand. The interactions feel genuinely sympathetic, and the ability to lie or withhold the truth from the priest offers satisfying moral latitude.
+**Player Experience:** Players experience a quiet, emotionally resonant diplomatic mission. They are tasked with gently probing a beggar woman's feelings without revealing too much, leading to a satisfying confession of enduring love thwarted by a bitter mother. The transition into the next quest ('Blind Pride') is earned and introduces the theological debate over marriage naturally.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
-| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **70.3** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
+| **Overall Quality Score** | **84.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | The causality is clear and the character motivations are thoroughly believable. Deducting slightly because a beggar being bribed to reveal her deepest romantic secret is mechanically functional but mildly abrupt. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | There is a major epistemic leak: the `log_started` journal entry explicitly mentions the mother's lies, which Henry only learns if he selects the optional `more_2` dialogue path. If the player skips straight to `accept`, Henry magically knows this backstory in his journal. Furthermore, Henry's lie option is overly prescient. |
-| **Voice & Journal Fluency** | **5 / 5** | Excellent character voices. Father Dominic's compassionate but exasperated tone and Ellen's dignified sorrow both shine. The dialogue avoids modern phrasing completely. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Overall world texture is great, but includes a minor slip against the Bible rules by using 'an hour or two's walk' to describe travel distance. |
-| **Fun, Stakes & Agency** | **4 / 5** | It is a simple fetch-information quest, but it is elevated by having real human stakes. The player feels invested in the outcome because the characters' grief feels genuine. |
+| **Narrative Sense & Causality** | **5 / 5** | Causality and motivations are airtight. The chain linkage at the end of the canonical path gracefully launches the climax of the story arc. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | The Skald dialogue paths are perfectly hygienic and handle minimal-exposition well. The only deductions are for the ungated pre-quest spoiler in Bald Ellen's bio card and outdated rumors in her help_replies. |
+| **Voice & Journal Fluency** | **4 / 5** | Dialogue is excellent and character-specific. A couple of journal logs (giver dead, abandoned) are slightly robotic and miss the trademark dry gallows humor of Henry's voice. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless integration of 15th-century theological debates into a deeply human, domestic problem. The constraints on offscreen consequences and rewards are perfectly respected. |
+| **Fun, Stakes & Agency** | **5 / 5** | High emotional stakes. The tragic misunderstanding engineered by Klara is a compelling hook that gives the player a strong desire to mend the broken relationship. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *A Beggar's Heart*) | **`SYMPATHETIC`** | Skipping the complex 'mouse eating the host' theological debate to focus directly on Father Dominic's intervention in Benesh and Ellen's tragic romance is an excellent structural adaptation. It keeps the pacing tight while fully preserving the emotional heart and spirit of the original storyline. |
-| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | The quest beautifully sets up the impending theological debate over the estates of marriage versus virginity (rooted directly in Augustine and Peter Lombard), treating the scholastic context with authenticity and respect. |
+| **Source Story Adaptation** (`stories.md`: *A Beggar's Heart*) | **`SYMPATHETIC`** | The quest deliberately skips the 'Quid sumit mus?' (sacristy mouse) and wasp-in-the-chalice sequences to preserve pacing, moving directly into Father Dominic's concern for Benesh's lonely heart. This is a highly sympathetic adaptation that preserves the emotional stakes and thematic progression. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | The transition beautifully sets up the historical 1403 debate over marriage as a sacrament vs. a lesser estate, perfectly teeing up the citations of Augustine and Peter Lombard in the next step. |
 
 **Documented Scope / Pacing Adaptations:**
 - Intentional stage skip for pacing: the sacristy mice eating the consecrated host (Aquinas ST III q. 80 a. 3) and the wasp-in-the-chalice beat from `stories.md` were deliberately omitted because the four-part 'Holy Jest' arc was already substantial; jumping directly from 'Letter of the Law' into Father Dominic's concern for Benesh's lonely heart and Bald Ellen in Bylany preserves the spirit and emotional core of the story.
@@ -118,32 +118,36 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The quest dialogue is fully consistent with the established history, but the underlying NPC metadata contains two epistemic leaks (Ellen's card reveals her secret, and her help_replies reference a completed past quest) and one severe schedule clash for the priest.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Father Dominic (`kkut_additive_man_136`) | priest | clergy (~253g): headwear: Cleric's hood | **`RECAST_NPC`** | His daily routine places him at 'maliruvLek_vykradaciHrobuHome' (a grave robber's home) for 12 hours a day, contradicting his role as a parish priest. Additionally, his bio card front-loads the wrong quest hook (Heinz Torwart). |
+| **target** | Bald Ellen (`kbyl_woman_17`) | beggar | beggar (~33g): clothes: Work dress; bareheaded | **`UPDATE_BIO`** | Her 2nd-person card explicitly tells the LLM to front-load her secret love for Benesh, creating a pre-quest spoiler leak. Her help_replies also mention Benesh's letter, which was resolved in the predecessor quest. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here is the ` — slate: "a splinter of bone in a tin case, which he holds to be a saint's and will not say which"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The dialogue explicitly promises and hands over a physical 'saint's bone' relic, but `reward_class` is empty and no item is transferred to the player's inventory.)
-  - *Current text:* "Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Assign an existing miscellaneous item GUID (like a bone splinter or unlabelled relic box) to `reward_class` so the player actually receives it.
-  - **Option 5:** Change the dialogue to offer a monetary reward instead (`reward_groschen=15`).
-  - **Option 6:** Change the dialogue so the priest simply offers a blessing, removing the material promise.
+- **[MAJOR] L02** (npc_bio) at `npc_cast[giver:kkut_additive_man_136]` (npc_cast[giver:kkut_additive_man_136]): Father Dominic's daily schedule has him loitering at 'maliruvLek_vykradaciHrobuHome' (a grave robber's home) from 07:30 to 19:30. This wildly contradicts his bio (spending days in the church) and his status as a parish priest.
+  - **Option 1:** Reassign Father Dominic's schedule to use the parish church and tavern POIs so he is actually at the church during the day.
+  - **Option 2:** Recast the giver role to a priest soul that already has correct parish routines.
+  - **Option 3:** Adjust the quest setup if this specific NPC must be used for technical reasons.
 
 ### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_text.log_started` ([P2.06] npc_quest_text.log_started): The starting log mentions that Ellen was 'driven off by his mother's lies', but Henry only learns this if he asks the optional 'And what is she to you?' question.
-  - *Proposed Rewrite:* "Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is his clerk Benesh's old love, and the archdeacon is not to hear of it."
-- **[MINOR] L03** (bible_period) at `npc_quest_lines.agreed` ([P1.08] npc_quest_lines.agreed): The priest says 'an hour or two's walk', which violates the Bible rule against using hours to measure distance or time.
-  - *Proposed Rewrite:* "Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to if you keep a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar."
-- **[MINOR] L04** (epistemic) at `npc_quest_lines.lie` ([P5.12] npc_quest_lines.lie): Henry's lie magically predicts Ellen's exact sentiment ('rather freeze in a ditch') without Henry having ever spoken to her.
-  - *Proposed Rewrite:* "She told me she has no love left for him, and that he should leave her be."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up hook is empty, so the giver stays silently staring before opening the dialogue menu.
-  - *Proposed Rewrite:* "Psst! A word with you, youngster, if you've a moment."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (M02): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener rather than reacting to the priest's secretive demeanor.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "What is it, Father? You look like you're hiding something."
+- **[MAJOR] L01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kbyl_woman_17].card` (npc_person[kbyl_woman_17].card): Bald Ellen's 2nd-person card explicitly front-loads her secret ('First on your mind is your secret: you still love Benesh Bell'). If a player speaks to her in freeform before the quest, the LLM will immediately leak the plot twist.
+  - *Proposed Bio Update:* "You speak softly, looking constantly at the ground, and use old-fashioned, courteous terms out of habit. You touch the rough cloth covering your hairless scalp when you are nervous. If asked what is wrong, you mention saving pennies for a place in a convent. You grumble about your lost standing but refuse to admit you are lonely, claiming your solitary life is a test from God."
+- **[MINOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_136].card` (npc_person[kkut_additive_man_136].card): Father Dominic's card front-loads his trouble as Heinz Torwart having his Quaestiunculae book. While true in the broader story arc, this quest is specifically about checking on Bald Ellen. His card should guide the LLM to introduce this specific trouble when asked.
+  - *Proposed Bio Update:* "You laugh easily, speak in plain parables, and tap your belly when making a point. Your pressing concern right now is your clerk Benesh's broken heart. You want someone to quietly ask his old love, Bald Ellen, if she would ever return. When asked what is wrong, you mention your clerk's stubborn grief."
+- **[MINOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[kbyl_woman_17:help_0].text` (npc_seed_answer[kbyl_woman_17:help_0].text): Ellen's help replies direct Henry to go find Benesh Bell regarding an intercepted letter to Sedletz. But this quest specifically follows that exact letter quest being completed. She shouldn't be giving out outdated rumors.
+  - *Proposed Bio Update:* "Look at me, sir. Do I look like a woman who hands out tasks to passing men? Keep your coin pouch hidden and your eyes open, that's all the help anyone needs."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_text.log_giver_dead` ([DEAD.01]): The giver-dead log is a bit too earnest and lacks the characteristic dry gallows humor of KCD2.
+  - *Proposed Rewrite:* "Father Dominic died before I could return with the truth. He can ask St. Peter about Bald Ellen himself, but it leaves me without a reward."
+- **[POLISH] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_abandoned` (P8.15): The abandoned log is overly robotic ('I told Father Dominic I would not be doing it after all') and lacks Henry's wry voice.
+  - *Proposed Rewrite:* "I told Father Dominic I changed my mind. I'm not walking all the way to Bylany just to meddle in his clerk's love life."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -164,14 +168,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows beautifully with all exposition acquired. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Henry's starting journal entry documents Benesh's mother's lies, which Henry was never told in this path. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to paying works mechanically and narratively. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **PASS** | Provides a clean alternative for non-persuasive players. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Henry guesses Ellen's exact phrasing ('freeze in a ditch') before ever visiting her. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Correctly penalizes the player for withholding the truth, with excellent dialogue from the priest. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Appropriately grim ending that fits the world's tone. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard abandonment handler. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows beautifully. The hand-off to the chained quest works perfectly. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Even if Henry skips asking about Ellen's identity, the priest's opening line ('Benesh pines for his old love') provides enough context for Henry's persuasion attempt to logically succeed. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Ellen's refusal to be made a fool of twice transitions smoothly into Henry paying her for the truth. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 3 groschen | **PASS** | A 3-groschen bribe is perfectly scaled for a destitute beggar. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Henry's lie is cruel but fully supported by the narrative mechanics and logs. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Withholding the truth from the priest is a valid, stubborn roleplay choice that is correctly acknowledged. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | The priest's reaction to Ellen's death is appropriately horrified and protective of Benesh. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Mechanically clean, though the journal log needs a slight polish for voice. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -179,43 +183,45 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Father Dominic | `kkut_additive_man_136` | Kuttenberg | `(3100.7, 962.0, 63.3)` | `#player:SetWorldPos({x=3100.7, y=962.0, z=63.3})` |
+| **giver** | Father Dominic | `kkut_additive_man_136` | Kuttenberg | `(3129.0, 966.0, 0.0)` | `#player:SetWorldPos({x=3129.0, y=966.0, z=0.0})` |
 | **target** | Bald Ellen | `kbyl_woman_17` | Bylany | — | — |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Father Dominic:** *"Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask if she would ever return. I daren't go myself, lest the archdeacon asks questions. I can offer a holy relic, a saint's bone."*
-3. **Pick Choice:** `"Who is this woman, Father?"` → **Henry:** *"Who is this woman, Father?"*
-4. **Father Dominic:** *"A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg."*
-5. **Pick Choice:** `"And what is she to you?"` → **Henry:** *"And what is she to you?"*
-6. **Father Dominic:** *"Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start."*
-7. **Pick Choice:** `"I'll go to Bylany and ask her, Father. Quietly."` → **Henry:** *"I'll go to Bylany and ask her, Father. Quietly."*
-8. **Father Dominic:** *"Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, an hour or two's walk at a good pace. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar."*
-9. **HUD Objective:** `Ask Bald Ellen if she would return.`
-10. **Journal Entry:** *"Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany, south-west of Kuttenberg, and ask whether she would ever come back. She is Benesh's old love, driven off by his mother's lies, and the archdeacon is not to hear of it."*
-11. **Pick Choice:** `"Father Dominic sent me. He wants to know if you would ever return to Kuttenberg."` → **Henry:** *"Father Dominic sent me. He wants to know if you would ever return to Kuttenberg."*
-12. **Bald Ellen:** *"I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here."*
-13. **Pick Choice:** `"The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch."` → **Henry:** *"The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch."*
-14. **Bald Ellen:** *"God help me, I still love him. If I knew it was his mother's doing and not his, I'd return to him in an instant."*
-15. **Journal Entry:** *"Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away."*
-16. **Opening Greeting (Father Dominic):** *"Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?"*
-17. **Pick Choice:** `"She still loves him and would return if she knew he didn't banish her."` → **Henry:** *"She still loves him and would return if she knew he didn't banish her."*
-18. **Father Dominic:** *"Praise be, so there's still hope for the boy's heart. Here is the saint's bone I promised you."*
-19. **Father Dominic:** *"You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter."*
-20. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-21. **Father Dominic:** *"Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him."*
-22. **Journal Entry:** *"I told Father Dominic the truth about Ellen and he gave me a bone splinter in a tin case as thanks."*
+1. **Opening Greeting (Father Dominic):** *"Psst. Henry. A word, quietly, if you have a moment."*
+2. **Pick Choice:** `"You look like you're trying to hide from the archdeacon, Father. What do you need?"` → **Henry:** *"You look like you're trying to hide from the archdeacon, Father. What do you need?"*
+3. **Father Dominic:** *"Keep your voice down, lad. My clerk Benesh pines for his old love, Bald Ellen, now begging in Bylany. Ask quietly if she would ever return, and you'll have my prayers at the altar and a warm cup whenever you pass."*
+4. **Pick Choice:** `"Who is this woman, Father?"` → **Henry:** *"Who is this woman, Father?"*
+5. **Father Dominic:** *"A beggar. Bald Ellen, they call her in Bylany. She had a name here once, and a man who loved her, and she lost both through no fault of her own. I want to know whether she would ever come back to Kuttenberg."*
+6. **Pick Choice:** `"And what is she to you?"` → **Henry:** *"And what is she to you?"*
+7. **Father Dominic:** *"Nothing to me. Everything to Benesh. He loved her, before he gave himself to the parish accounts and his mother's prayers, and his mother Klara drove her off with lies; told the poor girl Benesh himself wanted her gone. He has been nursing a broken heart ever since, and he'd sooner die than let me mend it. I can't move him. But if I knew her heart, I'd have somewhere to start."*
+8. **Pick Choice:** `"I'll go to Bylany and ask her, Father. Quietly."` → **Henry:** *"I'll go to Bylany and ask her, Father. Quietly."*
+9. **Father Dominic:** *"Bless you, lad. Take the road south-west out of the town. Bylany is the first village you come to, a good walk from here. Ask for Bald Ellen; she keeps to the meadow past the well, and nobody there will wonder at a stranger asking after a beggar."*
+10. **HUD Objective:** `Ask Bald Ellen if she would return.`
+11. **Journal Entry:** *"Father Dominic asked me, under his breath, to find a beggar called Bald Ellen in Bylany and ask whether she would ever come back. She is his clerk Benesh's old love, and the archdeacon is not to hear of it."*
+12. **Pick Choice:** `"Father Dominic sent me. He wants to know if you would ever return to Kuttenberg."` → **Henry:** *"Father Dominic sent me. He wants to know if you would ever return to Kuttenberg."*
+13. **Bald Ellen:** *"I'd rather freeze in a ditch than go near the man who had me banished. Tell Father Dominic I'm staying right here."*
+14. **Pick Choice:** `"The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch."` → **Henry:** *"The priest thinks you still love Benesh. Don't let pride keep you freezing in a ditch."*
+15. **Bald Ellen:** *"God help me, I still love him. If I knew it was his mother's doing and not his, I'd return to him in an instant."*
+16. **Journal Entry:** *"Standing in the mud of Bylany, Bald Ellen confessed that she would return to Kuttenberg in an instant if she knew Benesh had not ordered her away."*
+17. **Opening Greeting (Father Dominic):** *"Walk steadfast, my son. Were you able to find that beggar Ellen in Bylany and ask her what we discussed?"*
+18. **Pick Choice:** `"She still loves him and would return if she knew he didn't banish her."` → **Henry:** *"She still loves him and would return if she knew he didn't banish her."*
+19. **Father Dominic:** *"Praise be, so there is still hope for the boy's heart! You have my deepest thanks and my prayers at every mass, my son."*
+20. **Father Dominic:** *"You brought me Ellen's heart, and now I have to do something with it, and God help me, I don't know what. I have tried everything with Benesh, Henry. Kindness, Scripture, plain speaking. He out-argues me every time; he has his mother's texts by heart and more Latin than I'll ever have, and he's built a wall of them: marriage a lesser estate, affection a snare, his mother Klara a saint for saying so. I can't climb it. A stranger might, with the right stones, and I know where the stones are: Brother Thomas at Sedletz, who turned him once already. Make Benesh own that Klara was wrong about Ellen, and that a priest may bless a marriage without blushing. Do that, and I'll pray for your parents until Easter."*
+21. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+22. **Father Dominic:** *"Bless you. Benesh is about the church, in the churchyard at his prayers when he is not at the accounts. And Sedletz is east along the road past the vineyard, if you want Brother Thomas's chapter and verse before you face him."*
+23. **Journal Entry:** *"I told Father Dominic the truth about Bald Ellen, and he thanked me warmly with his blessing and prayers."*
+24. **HUD Objective:** `[Chained Follow-Up Quest `b2e598e6c245` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"Here's a few groschen. Now tell me the truth."` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"Is there anything I can help you with?"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"Here's a few groschen. Now tell me the truth."` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"She told me she'd rather freeze in a ditch than …"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"I found her, but what she told me is none of you…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"I have some bad news, Father. Bald Ellen is dead…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're trying to hide from the arc…"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're trying to hide from the arc…"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"Father Dominic sent me. He wants to know if you …"` → `"Here's a few groschen. Now tell me the truth."` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 3 groschen)*: `"You look like you're trying to hide from the arc…"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"Here's a few groschen. Now tell me the truth."` → `"She still loves him and would return if she knew…"` → `"I'll help you."`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You look like you're trying to hide from the arc…"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"She cursed his name and told me she never wants …"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You look like you're trying to hide from the arc…"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"Father Dominic sent me. He wants to know if you …"` → `"The priest thinks you still love Benesh. Don't l…"` → `"I found her, but what she told me is none of you…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're trying to hide from the arc…"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"I have some bad news, Father. Bald Ellen is dead…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're trying to hide from the arc…"` → `"Who is this woman, Father?"` → `"And what is she to you?"` → `"I'll go to Bylany and ask her, Father. Quietly."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -1,0 +1,48 @@
+{
+  "quest_id": "zoufalaObranaZaBohutu",
+  "title": "Last Rites",
+  "quest_type": "Main",
+  "level": "kutnohorsko",
+  "strict_score": 98.6,
+  "normalized_score": 98.6,
+  "strict_mech_subscore": 25.0,
+  "normalized_mech_subscore": 25.0,
+  "axes": {
+    "narrative_sense": 5,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 5
+  },
+  "axis_rationales": {
+    "narrative_sense": "Clear and natural progression of a drunken interlude before a sudden battle, with the branching banter flowing seamlessly into the narrative climax.",
+    "epistemic_hygiene": "Information flow is perfectly natural for two people sharing a drink; the dialogue builds organically without unearned leaps.",
+    "voice_fluency": "Excellent use of KCD2's signature earthy dialogue, profanity, and character-specific voices.",
+    "period_bible_fit": "Fits flawlessly within the established world and tone of 1403 Bohemia, adhering strictly to the narrative bible's rules for humor and stakes.",
+    "fun_and_engagement": "Highly engaging and funny, providing memorable character moments that endear both characters to the player before the action resumes."
+  },
+  "executive_summary": "A flawless execution of a base-game main quest sequence, capturing the drunken, high-stakes camaraderie between Bohuta and Hans Capon during a siege. The scene perfectly balances gallows humor with the tension of the impending attack.",
+  "player_experience": "The player experiences a highly cinematic, character-driven sequence full of earthy humor, showcasing the bond and stress of the defenders through branching drunken banter.",
+  "stats": {
+    "quest_id": "zoufalaObranaZaBohutu",
+    "quest_type": "Main",
+    "level": "kutnohorsko",
+    "title": "Last Rites",
+    "fader_dialog_count": 4,
+    "bark_dialog_count": 35,
+    "total_decisions": 9,
+    "total_sequences": 14,
+    "spoken_turn_count": 51,
+    "silent_camera_turn_count": 0,
+    "parenthetical_count": 40,
+    "unique_speaker_count": 16,
+    "objective_count": 8,
+    "journal_log_count": 13,
+    "avg_journal_words": 20.8,
+    "max_journal_words": 39,
+    "avg_prompt_chars": 27.8,
+    "max_prompt_chars": 42
+  },
+  "llm_issues": [],
+  "strict_caps": ""
+}

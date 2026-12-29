@@ -1,40 +1,40 @@
-# Till Death Do Us Part (`c25f8b641a23`) — Score: **19.4 / 100** (`BLOCKED`)
+# Till Death Do Us Part (`c25f8b641a23`) — Score: **52.3 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Till Death Do Us Part* (`two-margarethas`) | **Kind**: `deliver` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `5` (`9/12` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`10/13` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest 'Till Death Do Us Part' fundamentally flattens its excellent historical source story into a mechanical fetch-and-deliver errand, stripping the player of moral agency. While Alan begs Henry to lie to his first wife, the quest offers no mechanical branch to do so, forcing Henry to mundanely report successful delivery and ignore the very drama the scene sets up. Furthermore, the quest promises a dynamic vendor discount from a giver who has no shop, resulting in a broken, empty reward.
+**Summary:** The emotional core of this bigamy/refugee story translates well to the engine, offering a strong 'lesser evil' dilemma. However, the scene suffers from severe epistemic leaks (Henry referencing a fire and a second household he was never told about) and a major casting clash, where the destitute refugee giver is dressed as a noblewoman and spends her day dicing. Furthermore, the source story's financial bribe to lie was dropped, which flattens the moral choice, and the dialogue's reward promises a silver clasp while the engine grants a phantom shop discount.
 
-**Player Experience:** A promising setup is ruined by a railroaded conclusion. I meet a desperate refugee in Kuttenberg who wants me to find her lost husband. When I deliver the letter to him in the next village, he panics and begs me to tell her he's dead. But my only dialogue option with the wife afterward is 'I put your letter in his hands.' I have absolutely no way to lie, confront him, or take a bribe, making the entire dramatic beat pointless. Worse, my reward is a 'stall discount' from a woman who spends her days dicing and has no shop.
+**Player Experience:** Players will initially be drawn in by Marika's tragic situation, but immersion shatters immediately when they see her wearing an 800g noble gown while claiming to be starving. During the quest, if the player chooses the lie path without opening the letter, Henry magically knows to mention a fire. At hand-in, the promised 'silver clasp' reward vanishes into a meaningless shop discount UI prompt.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **5.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
-| Character Voice & 1403 Period Craft | **18.1** | 25.0 |
-| Fun, Human Stakes & Player Agency | **6.8** | 20.0 |
-| **Overall Quality Score** | **19.4** | **100.0** |
+| Mechanical, Graph & Parity Health | **25.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **18.4** | 25.0 |
+| Fun, Human Stakes & Player Agency | **11.7** | 20.0 |
+| **Overall Quality Score** | **52.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | Alan's panicked reaction completely misaligns with the available quest endings. He pleads with Henry to report him dead, but Henry has no option to even address this, forcing a nonsensical, robotic hand-in. Additionally, the giver promises a shop discount despite not owning a shop. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Major spatial hallucination: Marika tells Henry to find a 'greengrocer's house, just a little ways past the apothecary', but Alan lives at a peasant parcel in the rural farming village of Pschitoky, which has no apothecary. Henry's complete lack of reaction to breaking the letter's seal or Alan's bigamy confession breaks immersion. |
-| **Voice & Journal Fluency** | **3 / 5** | NPC dialogue is generally acceptable, but Henry's journal logs and hand-in reports are distressingly flat, particularly passing over a husband fleeing his first wife with the line 'I put your letter in Alan's hands'. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Texture is largely correct to 1403 Bohemia's rural environment and the chaos of the wars, despite the persistent spelling error of 'Pritoky' instead of the required English exonym 'Pschitoky'. |
-| **Fun, Stakes & Agency** | **2 / 5** | By gutting the 'truth vs lie' dilemma of the source material, the quest abandons what made the premise compelling, leaving a task with zero meaningful player choice or twist. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot logic holds, but the reward mechanic completely misaligns with the narrative promise, and the removal of the bribe weakens the motive for the rogue branch. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Major leaks on two paths: Henry knows about a 'fire' on the unread lie branch, and knows about 'another household' at hand-in despite Alan never mentioning Adleta. |
+| **Voice & Journal Fluency** | **4 / 5** | Voices are grounded, dry, and accurate to class. Alan's gruff panic and Marika's pious desperation are well-written. The Giver-Dead log is perfectly calibrated. |
+| **1403 Bohemia & Bible Fit** | **3 / 5** | Generally strong, but directing the player past an 'apothecary' in a tiny farming hamlet like Pschitoky (Přítoky) breaks the settlement scale of 1403 Bohemia. |
+| **Fun, Stakes & Agency** | **3 / 5** | The stakes are genuinely heartbreaking and the player has a meaningful choice to make at the end, though the lack of the second wife (mentioned in feasibility notes) makes the confrontation slightly less dynamic. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Till Death Do Us Part*) | **`UNSYMPATHETIC`** | The quest betrays the core dilemma of the `generated-stories.md` source story. The original narrative thrives on the husband asking Henry to go back and lie, presenting the player with a choice to accept a bribe or tell the truth (and deal with the second wife). This implementation cuts the lie, the bribe, and the second wife entirely, collapsing a moral quandary into a static 'deliver one item' task with no player agency. |
-| **Primary Historical Grounding** (`2` linked sources) | **`MINOR_SLIP`** | While village burning and refugee displacement grounded the initial setup well, removing the bigamy angle strips the quest of its connection to the 1379-82 Visitation primary sources (Swacho the brewer / Pesko the herdsman) that inspired the prompt. |
+| **Source Story Adaptation** (`generated-stories.md`: *Till Death Do Us Part*) | **`PARTIAL_DRIFT`** | The quest successfully adapts the human tragedy of the bigamous brewer/farmer, but drops the crucial mechanical element from 'generated-stories.md': the husband is supposed to pay Henry to lie ('He'll pay for it'). By making the lie a free demand, the quest loses the classic 'conscience vs. coin' tension. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The bigamy premise draws heavily from authentic 1379-1382 visitation records (Swacho the brewer and Pesko the herdsman) and grounds the separation perfectly in the 1397 Cuman/Hungarian raids in the region. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom letter to the brewer, then a return with tell / lie; the second wife is a third talkable soul who needs a few lines. Paying for the lie is the existing money transfer. Nobody's routine changes; the marriage that breaks or doesn't lives in the cards.
@@ -88,46 +88,38 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Marika's physical KCD2 body and daily schedule violently contradict her persona as a destitute refugee sharing a single leaky room. Furthermore, Alan's freeform knowledge leaks his reaction to the letter before Henry even starts the quest.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Marika Bell (`kkut_extras_woman_150`) | townsman | noble (~823g): clothes: Noblewoman's cotehardie; headwear: Simple veil | **`RECAST_NPC`** | Wears a Noblewoman's cotehardie (~823g) and her schedule consists entirely of dicing, drinking, and loitering, which destroys her bio premise of being a poor refugee who mends clothes indoors. |
+| **target** | Alan (`kpri_man_21`) | farmer | villager_or_trade (~134g): headwear: Coif, Round cap | **`UPDATE_BIO`** | His knowledge topic 'the_old_debt' (complaining about the letter arriving from Kuttenberg) is completely ungated. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`2` issues)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.hand_read` (npc_quest_lines.hand_read): The quest railroads Henry into telling the truth despite Alan begging him to lie. The complete absence of a 'lie' dialogue branch or bribe strips the drama and renders Alan's reaction pointless.
-  - **Option 1:** Add a 'lie' dialogue branch where Henry can take a bribe from Alan and tell Marika he was dead.
-  - **Option 2:** Add an 'extort' option where Henry demands money from Alan in exchange for keeping his secret, aligning with the source story.
-- **[MAJOR] L02** (reward_world) at `npc_quest_text.offer` (npc_quest_text.offer): Marika promises a 'standing price on my goods' as a reward (M08), but her metadata reveals she is an unemployed loiterer/dicer without a shop stall. The game engine resolves her reward class as empty, leaving the player unrewarded.
-  - **Option 1:** Change Marika's reward promise to her 'last hidden few groschen' and grant tangible `reward_groschen`.
-  - **Option 2:** Equip Marika with an heirloom piece of jewelry she offers as physical payment.
-- **[MAJOR] M08** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here is the ` — slate: 'a standing price at her stall or shop, below what strangers pay, for as long as she keeps it'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory!
-  - *Current text:* "God bless you. Here is the standing price I promised, for as long as I keep this stall."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
+- **[MAJOR] L05** (reward_world) **`[DECIDED]`** at `npc_quest_lines.reward_class` (reward_class): Marika promises 'my mother's silver clasp', but the engine reward is a standing discount at her shop (which she doesn't have, being a poor lodger).
+  - **Option 1:** Change reward_kind to 'item' and assign a silver clasp GUID to reward_class. **(✓ Chosen)**
+  - **Option 2:** Rewrite dialogue to offer mending services instead of a clasp, and fix the slate text to remove 'shop'.
+- **[MINOR] L06** (narrative_sense) at `npc_quest_lines.hand_read` (npc_quest_lines.hand_read): The source story relies on the husband paying Henry to lie ('He'll pay for it'), creating a moral/money dilemma. Here, Alan just demands the lie for free, stripping the incentive for the rogue path.
+  - **Option 1:** Add a bribe line to hand_read ('Take this coin and tell her I died') and set up a Moonshine.PayMoney mechanic for the lie path.
+  - **Option 2:** Leave it as a free lie, but rewrite Alan's line so he begs pitifully rather than commanding Henry.
 
-### B. Auto-Fixable by Model Pass (`8` issues)
+### B. Auto-Fixable by Model Pass (`5` issues)
 
-- **[MAJOR] L03** (epistemic) at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Marika gives directions mentioning an 'apothecary' and 'greengrocer's house', but the target is a farmer living at a peasant parcel in the rural village of Pschitoky.
-  - *Proposed Rewrite:* "God bless you. He's in Pschitoky, a short walk west from here. Just ask around the peasant houses, someone is bound to know him."
-- **[MINOR] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Pre-detected M01: Walk-up `greet_offer` sequence is completely empty, providing no hook for the player.
-  - *Proposed Rewrite:* "Please... is there a kind soul heading west? My leg won't carry me..."
-- **[MINOR] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Pre-detected M02: Uses a generic fallback opener rather than reacting to the giver's hook condition.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You said you have a bad leg. Do you need help?"
-- **[MINOR] M03** (bible_period) at `npc_quest_text.description`: Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.
-  - *Current:* "Marika Bell, a townswoman in Kuttenberg, believes her long-lost husband Alan is farming in Pritoky. She gave me a letter to put in his hands. Let's see if this farmer is really her ghost."
-  - *Proposed Rewrite:* "Use standard KCD2 English settlement/landmark naming."
-- **[MINOR] M04** (bible_period) at `npc_quest_text.log_started` (npc_quest_text.log_started): Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Pre-detected M04: Misspelled 'Pritoky' instead of 'Pschitoky'.
-  - *Current:* "Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him."
-  - *Proposed Rewrite:* "Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him."
-- **[MINOR] M05** (bible_period) at `npc_quest_text.objective` (npc_quest_text.objective): Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`. — Pre-detected M05: The settlement 'Pritoky' is improperly spelled under KCD2 exonym standard; should be 'Pschitoky'.
-  - *Current:* "Deliver Marika's letter to Alan in Pritoky."
-  - *Proposed Rewrite:* "Deliver Marika's letter to Alan in Pschitoky."
-- **[MINOR] M06** (bible_period) at `npc_quest_lines.greet_owed`: Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.
-  - *Current:* "Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands."
-  - *Proposed Rewrite:* "Use standard KCD2 English settlement/landmark naming."
-- **[MINOR] M07** (bible_period) at `npc_quest_lines.letter`: Inconsistent Czech spelling `Pritoky`; KCD2 English exonym in `bible.md` §8 is `Pschitoky`.
-  - *Current:* "My dearest Alan. If this finds you, know that your Marika did not perish in the church fire. I hid in the woods and dragged myself to Kuttenberg with Benesh and the others. My leg is badly healed and we live poorly under a ruined roof, but I have never stopped asking for you. They say a farmer with your face lives in Pritoky. If it is you, I beg you to come to the silver town. Your devoted wife, Marika."
-  - *Proposed Rewrite:* "Use standard KCD2 English settlement/landmark naming."
+- **[MAJOR] L01** (npc_bio) `[fix:RECAST_NPC]` at `npc_quest_lines.npc_cast` (npc_cast[giver:kkut_extras_woman_150]): Marika is dressed in an 823g Noblewoman's cotehardie and her schedule is set to dice and drink all day, completely ruining her persona as a starving, hardworking refugee.
+  - *Recast / Bio Action:* "Recast to kkut_woman_16 (Alice Miller) or kkut_woman_231 (Gerta Vetter) to ensure 'poor' or 'villager' dress_tier and an indoor working routine."
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[Alan:the_old_debt].after_quest` (npc_knowledge[Alan:the_old_debt]): Alan's knowledge topic about the letter ruining his life is ungated, meaning players can hear him complain about the letter before Henry even accepts the quest.
+  - *Proposed Bio Update:* "c25f8b641a23"
+- **[MAJOR] L03** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.lie_soft` (npc_quest_lines.lie_soft): Henry confirms the husband 'perished in the fire' on the lie path, but unless he opened the letter, Henry has never heard of the fire from Marika or Alan during the quest.
+  - *Proposed Rewrite:* "I gave him your letter, Marika, though it's another Alan altogether. He had no idea who you were."
+- **[MAJOR] L04** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.told` (npc_quest_lines.told): Henry tells Marika that Alan is alive 'with another household'. Alan never mentions his new wife or household to Henry; he only says he isn't going back.
+  - *Proposed Rewrite:* "It is your husband, Marika. He is alive in Pschitoky, but he begged me to say he was dead. He refuses to return."
+- **[MINOR] L07** (bible_period) `[fix:QUEST_TEXT]` at `npc_quest_lines.agreed` (npc_quest_lines.agreed): Marika directs Henry past an 'apothecary' in Pschitoky. Pschitoky is a tiny farming hamlet that would not host an apothecary.
+  - *Proposed Rewrite:* "God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, past the village well."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -146,11 +138,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Ignores the target's dramatic plea and concludes with a fake, unredeemable reward. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **BROKEN** | Same flaws as canonical_full. |
-| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **BROKEN** | Fails to acknowledge that Henry read the letter; Henry remains a robotic messenger. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Refusal state is structurally sound, if emotionally empty. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Works as intended for dropping the quest. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry magically knows Alan has 'another household' despite Alan only saying he refuses to return. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Same epistemic leak regarding the second household. |
+| `deliver_opened` | Break Seal & Read Letter En Route (`opened`) | `truth` | — | **MINOR_ISSUES** | Same epistemic leak regarding the second household. |
+| `giver_lie_soft` | Lie at Hand-In After Delivering (`lie_soft`) | `lied` | — | **BROKEN** | Severe epistemic leak: Henry tells Marika her husband 'perished in the fire', but Henry has not read the letter and neither character has mentioned a fire aloud. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | The dialogue functions, but the overall quest reward mismatch still technically applies to the scene context. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -163,29 +156,31 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Marika Bell:** *"God willing, you can help. I heard my lost husband Alan farms in Pschitoky, but my bad leg won't bear the walk. Carry this letter straight to his hand, and I'll give you a standing price on my goods."*
-3. **Pick Choice:** `"What if he isn't your husband?"` → **Henry:** *"What if he isn't your husband?"*
-4. **Marika Bell:** *"Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Marika Bell:** *"God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary."*
-7. **HUD Objective:** `Deliver Marika's letter to Alan in Pritoky.`
-8. **Journal Entry:** *"Marika Bell gave me a letter for a farmer named Alan in Pritoky, hoping he's her lost husband. I just have to hand it to him."*
-9. **Pick Choice:** `"I have a letter for you, from Marika Bell."` → **Henry:** *"I have a letter for you, from Marika Bell."*
-10. **Alan:** *"Marika? What is this nonsense? Give it here."*
-11. **Alan:** *"God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg."*
-12. **Journal Entry:** *"I handed the letter to Alan. Marika Bell will want to hear it."*
-13. **Opening Greeting (Marika Bell):** *"Have you made it out to Pritoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands."*
-14. **Pick Choice:** `"I put your letter in Alan's hands."` → **Henry:** *"I put your letter in Alan's hands."*
-15. **Marika Bell:** *"God bless you. Here is the standing price I promised, for as long as I keep this stall."*
-16. **Journal Entry:** *"I gave the letter to Alan, and Marika granted me a standing price at her stall just as she promised."*
+1. **Opening Greeting (Marika Bell):** *"You there, lad... Are you heading west anytime soon? I need a kind soul for an errand."*
+2. **Pick Choice:** `"You look like you're in a bad way. Is there something you need?"` → **Henry:** *"You look like you're in a bad way. Is there something you need?"*
+3. **Marika Bell:** *"God willing, you can help. I heard my lost husband Alan farms in Pschitoky, though my bad leg won't bear the walk. Put this letter in his hand, and I'll give you my mother's silver clasp, the last good thing I own."*
+4. **Pick Choice:** `"What if he isn't your husband?"` → **Henry:** *"What if he isn't your husband?"*
+5. **Marika Bell:** *"Then he'll tell you he knows no Marika. But God willing, it's my Alan, and he has been searching for me all this time."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Marika Bell:** *"God bless you. He's in Pschitoky, a short walk to the west from here. Look for the greengrocer's house, just a little ways past the apothecary."*
+8. **HUD Objective:** `Deliver Marika's letter to Alan in Pschitoky.`
+9. **Journal Entry:** *"Marika Bell gave me a letter for a farmer named Alan in Pschitoky, hoping he's her lost husband. I just have to hand it to him."*
+10. **Pick Choice:** `"I have a letter for you, from Marika Bell."` → **Henry:** *"I have a letter for you, from Marika Bell."*
+11. **Alan:** *"Marika? What is this nonsense? Give it here."*
+12. **Alan:** *"God's nails... no. Listen to me, lad. Tell her I'm dead, tell her anything you want. I'm not going back to Kuttenberg."*
+13. **Journal Entry:** *"I handed the letter to Alan. Marika Bell will want to hear it."*
+14. **Opening Greeting (Marika Bell):** *"Have you made it out to Pschitoky yet? I won't sleep a wink until I know that letter is safe in Alan's hands."*
+15. **Pick Choice:** `"It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died."` → **Henry:** *"It is your husband, Marika, alive in Pschitoky with another household, though he begged me to say he died."*
+16. **Marika Bell:** *"Alive... and begged you to call him dead? Six years of prayers, and I'm only a ghost he wishes stayed in the ashes. Thank you for not lying to me, lad. Take my silver clasp; I have no more need of keepsakes."*
+17. **Journal Entry:** *"I told Marika the hard truth that Alan was alive in Pschitoky and refused to return. Heartbroken, she thanked me for my honesty and gave me her silver clasp."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I have a letter for you, from Marika Bell."` → `"I put your letter in Alan's hands."`
-- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"Is there anything I can help you with?"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I have a letter for you, from Marika Bell."` → `"I put your letter in Alan's hands."`
-- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"Is there anything I can help you with?"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I'm sorry, but I lost your letter."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're in a bad way. Is there some…"` → `"I'll help you."` → `"I have a letter for you, from Marika Bell."` → `"It is your husband, Marika, alive in Pschitoky w…"`
+- **`deliver_opened`** (Break Seal & Read Letter En Route (`opened`)): `"You look like you're in a bad way. Is there some…"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I have a letter for you, from Marika Bell."` → `"It is your husband, Marika, alive in Pschitoky w…"`
+- **`giver_lie_soft`** (Lie at Hand-In After Delivering (`lie_soft`)): `"You look like you're in a bad way. Is there some…"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I have a letter for you, from Marika Bell."` → `"(Lie) I gave him your letter, Marika, though it'…"`
+- **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"You look like you're in a bad way. Is there some…"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I'm sorry, but I lost your letter."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're in a bad way. Is there some…"` → `"What if he isn't your husband?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

@@ -13,152 +13,156 @@
   "report_md": "fox-for-mutton/2d184a8965a4-a-dog-s-dinner.md",
   "scorecard": {
     "quest_id": "2d184a8965a4",
-    "overall_score": 77.1,
-    "raw_score": 79.1,
-    "mechanical_subscore": 15.5,
-    "sense_epistemic_subscore": 27.4,
-    "voice_period_subscore": 21.0,
+    "overall_score": 86.2,
+    "raw_score": 90.9,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 27.8,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 4,
-      "epistemic_hygiene": 5,
-      "voice_fluency": 4,
-      "period_bible_fit": 4,
+      "narrative_sense": 5,
+      "epistemic_hygiene": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Solid cause-and-effect with realistic motives. Marred mainly by a contradictory journal log and hand-in line that reference a cash payout not mechanically supported.",
-      "epistemic_hygiene": "Excellent tracking of who knows what. Henry uses information established entirely on-screen or in the predecessor scene without unexplained leaps.",
-      "voice_fluency": "Good characterization of Heinz's anxiety and Nicholas's bitterness. Misses the custom hook/opener, using generic fallbacks instead.",
-      "period_bible_fit": "Captures the everyday, domestic KCD stakes perfectly, but contains a clear period slip by using 'half an hour' as a distance measurement.",
-      "fun_and_engagement": "Provides a satisfying finality to the fox meat plotline with well-supported skill checks and a fun cowardly giver."
+      "narrative_sense": "Acts as a highly logical mechanical sequel to the predecessor scene. The 'pay' path demonstrates sound mathematical logic (Henry pays 10g to earn 20g), and the 'target_dead_confess' branch features a highly plausible, character-appropriate panic from the cowardly giver.",
+      "epistemic_hygiene": "The narrative paths strictly respect what Henry and the NPCs know. The only epistemic flaw is that Heinz's promised 'ledger knowledge' reward is not gated in his freeform chat, allowing the player to hear his secrets before earning them.",
+      "voice_fluency": "Henry sounds practical and grounded. Heinz's dialogue perfectly captures a nervous town porter, and Nicholas sounds authentically defensive. The 'log_giver_dead' entry nails Henry's dry, gallows humour.",
+      "period_bible_fit": "Deeply grounded in 1403 Bohemia's reality, referencing Hungarian soldiers stripping the woods, strict guild meat standards, and realistic landmark-based directions ('south-west from here, out past the stud farm near Old Lhota').",
+      "fun_and_engagement": "Provides a classic, grounded KCD errand with clear stakes. While mechanically standard, the variety of viable approaches and the highly entertaining 'target_dead' reaction elevate the engagement."
     },
-    "executive_summary": "The quest effectively bridges the 'Fox for Mutton' arc's conclusion, delivering the necessary confrontation with the hunter while keeping stakes appropriately personal (a terrified town hall porter). Issues are largely mechanical text mismatches (reward dialogue promises groschen while mechanics grant none) and one minor anachronistic phrasing ('half an hour').",
-    "player_experience": "Players get a satisfying wrap-up to the fox-meat scandal by going straight to the source. The choices map well to Henry's skills (persuade, pay, threaten) and the dialogue establishes the hunter's bitter motives realistically. The reward mismatch needs addressing, but the core narrative flow holds up well.",
+    "executive_summary": "This quest serves as a solid, straightforward sequel to the 'Fox for Mutton' predecessor scene, smoothly handling the consequences of the uncovered meat scandal. The dialogue, tone, and logic are firmly grounded in KCD2's style, featuring excellent gallows humour in the target-dead branch and sound economic logic on the 'pay' path. Minor issues involve a visual clothing clash for the impoverished target NPC, an ungated knowledge reward from the giver, and a tense mismatch in post-quest freeform chat.",
+    "player_experience": "The player follows up on a local tavern scandal by tracking down an offending huntsman to enforce guild standards. The conversational flow is natural and practical, with smooth transitions across persuade, pay, threaten, and brawl paths. A particularly nice touch is Heinz's panicked reaction if the huntsman ends up dead—refusing to pay out of fear of the hangman—which perfectly reinforces his cowardly persona.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Reward mismatch in text, 'half an hour' modern phrase."
+        "status": "PASS",
+        "note": "Clean exposition and persuasion flow with excellent directions."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Reward mismatch in text, 'half an hour' modern phrase."
+        "status": "PASS",
+        "note": "Safely skips optional context without breaking epistemic logic."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "MINOR_ISSUES",
-        "note": "Reward mismatch in text, 'half an hour' modern phrase."
+        "note": "Standard engine fallback causes Henry and Nicholas to strictly repeat their initial opener and refusal, mildly awkward but functional."
       },
       {
         "path_id": "holder_threaten",
-        "status": "MINOR_ISSUES",
-        "note": "Reward mismatch in text, 'half an hour' modern phrase."
+        "status": "PASS",
+        "note": "Intimidation fits Henry's straightforward approach well."
       },
       {
         "path_id": "holder_pay",
+        "status": "PASS",
+        "note": "Economic logic holds up perfectly; Henry nets a 10g profit."
+      },
+      {
+        "path_id": "beat_fought",
         "status": "MINOR_ISSUES",
-        "note": "Reward mismatch in text, 'half an hour' modern phrase."
+        "note": "Heinz's hand-in reply omits mentioning the bacon reward promised in the offer."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Clean resolution."
+        "note": "Superb character reaction from Heinz; cowardly refusal to pay for fear of hanging makes perfect sense."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean resolution."
+        "note": "Clean quest exit."
       }
     ],
     "auto_fixable_issues": [
       {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d184a8965a4",
+        "field": "npc_cast[target:krab_man_29]",
+        "line_ref": "npc_cast[target:krab_man_29]",
+        "current_text": "",
+        "problem": "Nicholas is written as an impoverished, desperate man living in a rotting lodge who traps foxes just to keep his son from starving. However, his KCD2 engine body wears wealthy burgher clothing (~511g) including a merchant's coat and cleric's hood, visually contradicting his starving persona.",
+        "proposed_fix": "Recast target to tneb_man_30 or tvid_man_7 to ensure a poorer clothing tier that matches a starving huntsman, or significantly downgrade krab_man_29's dress tier.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d184a8965a4",
+        "field": "npc_knowledge[krab_man_29:trapping_foxes].text",
+        "line_ref": "npc_knowledge[krab_man_29:trapping_foxes].text",
+        "current_text": "",
+        "problem": "This knowledge is gated AFTER the quest (meaning Nicholas only speaks it after swearing to Henry to stop trapping foxes). However, the text uses the continuous present tense ('I've been trapping... I chop it up'), contradicting his recent oath to stop.",
+        "proposed_fix": "Keep your voice down. The deer are gone. The soldiers took them all. So I was trapping foxes and wolves. I chopped it up, mixed it in, and sold it as game. It was a crime against the trade, ay, but John and I had to eat. I've stopped now, like I swore.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "2d184a8965a4",
+        "field": "npc_knowledge[kkut_additive_man_10:guildmaster_kohl].after_quest",
+        "line_ref": "npc_knowledge[kkut_additive_man_10:guildmaster_kohl].after_quest",
+        "current_text": "",
+        "problem": "Heinz promises to 'share what I know from the ledgers' as a narrative reward, and his long_bio specifies he knows guildmaster Kohl's housing secrets from these ledgers. However, this knowledge topic is UNGATED and can be accessed prior to the quest, rendering the narrative reward empty.",
+        "proposed_fix": "2d184a8965a4 (any)",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
         "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "2d184a8965a4",
-        "field": "npc_quest_lines.agreed",
-        "line_ref": "npc_quest_lines.agreed",
-        "current_text": "",
-        "problem": "Heinz uses 'half an hour' as a distance unit, violating the rule against using hours/minutes for time and units for distance.",
-        "proposed_fix": "Praise be! He's out by his ruined lodge. Head out past the Old Lhota stud farm and look for him in the meadow. Do this, and I'll share what I know from the ledgers.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "2d184a8965a4",
-        "field": "npc_quest_lines.log_completed_persuaded",
-        "line_ref": "npc_quest_lines.log_completed_persuaded",
-        "current_text": "",
-        "problem": "The completed log claims Henry 'was paid', contradicting the verbal reward established in the prompt which is ledger information/his word rather than coin.",
-        "proposed_fix": "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz to claim his promise of help.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
         "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "2d184a8965a4",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty `<Response />`.",
-        "proposed_fix": "Over here, lad! Shh! I need a word.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "2d184a8965a4",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's nervous hook.",
-        "proposed_fix": "You look like you're jumping at shadows. What's wrong?",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "major",
         "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "2d184a8965a4",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here's a ` — slate: 'his word that Henry will have what help he can give: he will tell Henry whatever he knows, when asked'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Quest dialogue and thanks claim an immediate physical reward ('Here's a few groschen...'), but `reward_groschen == 0` and slate states he gives his word/ledger access, causing a complete mechanical reward mismatch.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Increase `reward_groschen` to 10 or 15 so Henry actually gets the promised coins.",
-          "Rewrite `thanks` to remove the groschen reference and fully lean into the ledger access (e.g., 'You have my word—if ever you need a look at the town ledgers, I'm your man.')."
-        ]
+        "field": "npc_quest_lines.fought_reply",
+        "line_ref": "npc_quest_lines.fought_reply",
+        "current_text": "",
+        "problem": "Heinz explicitly promised 'twenty groschen and a slab of honest smoked bacon' in his offer. In the fought hand-in, he only mentions the silver ('Here's your silver'), neglecting to mention the flavour item, which feels jarring compared to the persuade hand-in.",
+        "proposed_fix": "You knocked him down? Jesus Christ, what if he comes looking for me? Well, I suppose he'll think twice about his traps now. Here's your silver, and the slab of bacon I promised.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Wisely splits the hunter confrontation into its own follow-up scene, pacing out the investigation and allowing targeted wrap-up dialogue for Nicholas's predicament without overloading a single scene.",
+    "source_sympathy_note": "The quest smartly extends the original 'Fox for Mutton' source story by splitting the consequences (making the huntsman stop) into a dedicated follow-up task, preserving the moral and practical stakes.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Perfectly grounds the fear of consuming fox/wolf meat with the exact 1375 consistory record (Drslaus warning), framing it in authentic period anxieties over food purity and guild corruption."
+    "historical_grounding_note": "Directly grounded in the 1375 Consistory acts record (#2749) of Drslaus warning a client about being fed fox and wolf meat, down to the specific 'barking stew' rumour.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The cast's quest dialogue aligns with their bios, but physical and epistemic mismatches exist. Target Nicholas is written as a starving huntsman but wears wealthy burgher clothing. Giver Heinz promises ledger secrets as a reward, but his related knowledge topics are ungated and accessible before the quest.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Heinz",
+        "status": "UPDATE_BIO",
+        "note": "Promises ledger secrets as a reward, but his related 'npc_knowledge' topics are ungated, leaking his reward early."
+      },
+      {
+        "role": "target",
+        "soul_name": "Nicholas",
+        "status": "RECAST_NPC",
+        "note": "Bio describes a starving huntsman living in a rotting lodge, but his engine body wears expensive burgher clothing. Additionally, his post-quest confession knowledge uses the continuous present tense despite his oath to stop."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "fox-for-mutton",
@@ -225,20 +229,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -246,7 +261,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he trap foxes instead of deer?",
@@ -257,7 +272,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
@@ -268,7 +283,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -279,10 +294,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -290,7 +305,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -301,7 +316,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -312,7 +327,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
@@ -323,7 +338,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
@@ -334,7 +349,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further.",
@@ -345,7 +360,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Sakra, fine! I'll stop. Tell the little coward his stew is safe.",
@@ -356,7 +371,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -367,7 +382,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again.",
@@ -378,10 +393,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
+          "text": "He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -389,10 +404,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz and was paid.",
+          "text": "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz, who promised to share what he knows from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -445,20 +460,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -466,7 +492,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -477,10 +503,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -488,7 +514,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -499,7 +525,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -510,7 +536,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
@@ -521,7 +547,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
@@ -532,7 +558,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further.",
@@ -543,7 +569,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Sakra, fine! I'll stop. Tell the little coward his stew is safe.",
@@ -554,7 +580,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -565,7 +591,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again.",
@@ -576,10 +602,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
+          "text": "He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -587,10 +613,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz and was paid.",
+          "text": "I reasoned with Nicholas that the guild would hang him for selling foxes. He swore to stop, and I returned to Heinz, who promised to share what he knows from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -641,20 +667,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -662,7 +699,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he trap foxes instead of deer?",
@@ -673,7 +710,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
@@ -684,7 +721,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -695,10 +732,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -706,7 +743,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -717,7 +754,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -728,7 +765,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
@@ -739,7 +776,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
@@ -750,7 +787,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If the guildmaster gets proof you're trapping foxes, you'll swing for it. Swear you'll stop now, before it goes any further.",
@@ -761,7 +798,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Let them try. I know these woods better than anyone. Now get out of my sight.",
@@ -772,7 +809,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
+          "ui_prompt": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
+          "string_name": "moonshine_names_q_2d184a8965a4_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_2d184a8965a4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Nicholas",
+          "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_2d184a8965a4_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can swear to stop now, or I can beat you until you can't walk to your traps anymore.",
@@ -783,18 +842,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
-          "text": "You think a few threats will scare me? I've fought worse than you in these woods. Try it!",
+          "text": "Alright, calm down! I'll stop trapping the bloody things. Just leave me be.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_2d184a8965a4_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_2d184a8965a4_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -805,7 +864,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again.",
@@ -816,10 +875,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
+          "text": "He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -827,7 +886,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Nicholas until he agreed to leave the foxes alone. I went back to Heinz and he gave me his word to share what he knows from the ledgers.",
@@ -889,20 +948,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -910,7 +980,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he trap foxes instead of deer?",
@@ -921,7 +991,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
@@ -932,7 +1002,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -943,10 +1013,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -954,7 +1024,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -965,7 +1035,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -976,7 +1046,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
@@ -987,7 +1057,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
@@ -998,7 +1068,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can swear to stop now, or I can beat you until you can't walk to your traps anymore.",
@@ -1009,7 +1079,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Alright, calm down! I'll stop trapping the bloody things. Just leave me be.",
@@ -1020,7 +1090,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -1031,7 +1101,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again.",
@@ -1042,10 +1112,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
+          "text": "He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1053,7 +1123,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I threatened Nicholas until he agreed to leave the foxes alone. I went back to Heinz and he gave me his word to share what he knows from the ledgers.",
@@ -1111,20 +1181,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1132,7 +1213,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he trap foxes instead of deer?",
@@ -1143,7 +1224,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
@@ -1154,7 +1235,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1165,10 +1246,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1176,7 +1257,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -1187,7 +1268,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -1198,7 +1279,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Heinz the porter sent me. He knows about the foxes you've been selling to Emmeram, and he wants you to swear you'll stop doing it.",
@@ -1209,7 +1290,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "That sniveling little rat? The soldiers take all the deer, and a man has to eat. Tell Heinz to mind his own business.",
@@ -1220,7 +1301,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I make it worth your while? Take this silver and swear you'll leave the foxes alone.",
@@ -1231,7 +1312,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Nicholas",
           "text": "Real silver? Bloody hell, fine. I won't trap another fox, you have my word.",
@@ -1242,7 +1323,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -1253,7 +1334,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I spoke to Nicholas. He swore he'll never bring fox meat to the butcher again.",
@@ -1264,10 +1345,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "He swore it? God bless you, lad! At least that bastard won't be feeding anyone else his vermin. Here's a few groschen for your trouble.",
+          "text": "He swore it? God bless you, lad! Here's twenty groschen and a slab of honest smoked bacon, not a hair of fox on it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1275,7 +1356,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I gave Nicholas a few groschen of my own to make him promise he would stop trapping foxes. I returned and told Heinz it was done.",
@@ -1323,30 +1404,39 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "target_dead_confess",
-      "title": "Target Dies -> Confess to Giver (`confess`)",
-      "category": "failure",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [
-        "Target dies"
-      ],
+      "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1354,7 +1444,29 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does he trap foxes instead of deer?",
+          "ui_prompt": "Why does he trap foxes instead of deer?",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1365,10 +1477,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1376,7 +1488,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -1387,7 +1499,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -1398,10 +1510,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Nicholas dies before errand completes.",
+          "text": "Defeat Nicholas in an unarmed brawl.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -1409,18 +1521,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I went out to the lodge, but Nicholas the huntsman was already dead. Now I have to tell Heinz that nobody is left to answer for the fox meat.",
+          "text": "I got into a brawl with Nicholas at his lodge and knocked him to the ground.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_2d184a8965a4_log_target_dead",
-          "provenance": "npc_quest_lines.log_target_dead",
+          "string_name": "moonshine_names_q_2d184a8965a4_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -1431,7 +1543,188 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I found your huntsman and knocked him down. He won't be causing you any more trouble.",
+          "ui_prompt": "I found your huntsman and knocked him down. He won't be causing you any more trouble.",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "You knocked him down? Jesus Christ, what if he comes looking for me? Well, I suppose he'll think twice about his traps now. Here's your silver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I knocked Nicholas down at the lodge and told Heinz the huntsman had been dealt with to collect my pay.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Heinz",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Nicholas swear to stop trapping foxes.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Nicholas dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I went out to the lodge, but Nicholas the huntsman was already dead. Now I have to tell Heinz that nobody is left to answer for the fox meat.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Nicholas the huntsman is dead.",
@@ -1442,7 +1735,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Dead? Christ almighty, I just wanted him to stop trapping foxes! If they find out, they'll hang me for murder! Get away from me, I'm not paying for blood!",
@@ -1453,7 +1746,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Nicholas is dead. When I brought the news to Heinz, he was terrified he would hang for murder and flatly refused to pay me.",
@@ -1496,21 +1789,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Heinz",
+          "text": "Ay, Henry! I need a word with you about that huntsman.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_2d184a8965a4_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_2d184a8965a4_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you've got more on your mind than ledgers. What's wrong?",
+          "ui_prompt": "You look like you've got more on your mind than ledgers. What's wrong?",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_2d184a8965a4_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Nicholas the huntsman is still out there trapping foxes for the butcher. I want him made to swear to stop selling vermin, but I dare not go myself, he's a wild man! I'll tell you whatever you need to know from the town hall.",
+          "text": "Nicholas the huntsman is still out by Rabstejn trapping foxes for the butcher! Make him swear to stop, and I'll pay you twenty groschen and a slab of honest smoked bacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1518,7 +1822,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he trap foxes instead of deer?",
@@ -1529,7 +1833,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "Because the woods are crawling with soldiers shooting everything that moves. He traps vermin because he's too frightened to hunt the King's deer properly.",
@@ -1540,7 +1844,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1551,10 +1855,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
-          "text": "Praise be! He's out by his ruined lodge. Walk south-west from here for about half an hour, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
+          "text": "Praise be! He's out by his ruined lodge. Head south-west from here, out past the stud farm near Old Lhota, and look for him in the meadow. I'll share what I know from the ledgers.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_2d184a8965a4_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1562,7 +1866,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Nicholas swear to stop trapping foxes.",
@@ -1573,7 +1877,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Heinz wants the huntsman Nicholas to answer for bringing fox meat into town. I have to find him at his lodge and make him swear to stop selling vermin.",
@@ -1584,7 +1888,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Heinz",
           "text": "Ay, have you made Nicholas the huntsman swear to stop trapping those bloody foxes? I can't rest easy till I know he's stopped.",
@@ -1595,7 +1899,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1606,7 +1910,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Heinz",
           "text": "So be it. I'll manage on my own.",
@@ -1617,7 +1921,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Heinz I would not be doing it after all.",

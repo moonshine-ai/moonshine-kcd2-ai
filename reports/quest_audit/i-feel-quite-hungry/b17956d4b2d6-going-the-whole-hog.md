@@ -1,41 +1,41 @@
-# Going the Whole Hog (`b17956d4b2d6`) — Score: **81.8 / 100** (`SHIP_READY`)
+# Going the Whole Hog (`b17956d4b2d6`) — Score: **85.9 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Fit for a Lord* (`i-feel-quite-hungry`) | **Kind**: `find` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P4_SHIP_READY` | **Paths Walked**: `3` (`8/13` scripted sequences covered)
+- **Priority Queue**: `P1_QUICK_PROMOTE` | **Paths Walked**: `3` (`8/13` scripted sequences covered)
 - **Follows**: `e02914b2b5ac` (on `any`)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The third part of the 'Fit for a Lord' chain successfully escalates the demands of the high-strung Miskowitz cook. Matilda's frantic, earthy voice carries the simple gather mechanic well, and the quest handles off-screen hospitality rewards perfectly within Bible constraints. However, it requires a routine fix to ensure the quest giver is accessible without trespassing, and minor line polish to replace generic openers and robotic abandon logs.
+**Summary:** The quest is a highly authentic, well-written continuation of a sequential fetch chain. Matilda's voice as a high-strung, overworked cook is exceptionally strong, and the narrative elegantly weaves historical details (the distinction between noble wild boar and a butcher's old sows) into natural dialogue. The offscreen hospitality reward is handled correctly according to Bible rules. The only flaw is an epistemic leak in the NPC's freeform knowledge topics, which prematurely reveal upcoming stages of the quest chain.
 
-**Player Experience:** The player experiences a seamless continuation from the previous hare-hunting objective. Matilda's growing panic about the housemaids ruining the bread provides amusing narrative urgency. The promise of hot meals 'whenever you visit' feels like a satisfying, immersive reward that doesn't rely on generic inventory hand-outs.
+**Player Experience:** Players will enjoy dealing with Matilda, whose sharp tongue and constant stress over her housemaids make a simple hunting errand feel grounded and urgent. The conversational stitching between handing in the boar and immediately being asked for the next ingredient (boletus) flows seamlessly.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **19.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **27.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **25.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **81.8** | **100.0** |
+| **Overall Quality Score** | **85.9** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Plot causality is strong and the off-screen reward handling is a perfect application of Bible rules. The only drawback is the mechanical mismatch of the giver spending her day in a private trespass zone. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Perfect. The 'log_started' references the butcher, which is safely established in the unskippable 'offer' line ('I won't serve the butcher's old sows'), bypassing the typical minimal_expo trap where skipped optional questions break journal continuity. |
-| **Voice & Journal Fluency** | **4 / 5** | Matilda's voice is excellent, utilizing strong period oaths ('Saint Lawrence be praised') and vivid complaints ('taste of mud and boots'). However, Henry's default opener and the abandon log feel generic and robotic. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Mostly strong, but slightly relies on a compass bearing ('to the north-west') rather than pure landmark navigation. The handling of commoner life and kitchen duties is authentic. |
-| **Fun, Stakes & Agency** | **4 / 5** | A straightforward fetch task elevated by highly entertaining character work. The seamless, almost breathless transition into the next quest (mushrooms) at the hand-in keeps momentum high. |
+| **Narrative Sense & Causality** | **5 / 5** | A sequential fetch quest makes perfect narrative sense for a stressed cook preparing a large feast. The transition from hares to boar to mushrooms is logical and well-motivated. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | The quest dialogue itself is clean, even on the minimal exposition path. However, the ungated freeform knowledge topics create a minor epistemic leak in the broader world. |
+| **Voice & Journal Fluency** | **5 / 5** | Matilda's voice is phenomenal. Her constant invoking of 'Saint Lawrence', her complaints about the housemaids, and her sharp, practical demands perfectly fit the KCD2 commoner/craftsman register. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Excellent use of landmark directions ('past the old mill', 'under the oldest oaks'). The offscreen hospitality reward ('hot meals and the good end of the joint whenever you visit') perfectly complies with the Bible's ruling on offscreen social warmth without breaking inventory mechanics. |
+| **Fun, Stakes & Agency** | **4 / 5** | While mechanically it is a simple hunting task, the strong characterization, humorous dialogue, and escalating demands make the errand highly engaging. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Fit for a Lord*) | **`SYMPATHETIC`** | The adaptation successfully captures the spirit of the demanding cook and her need for extremely fresh ingredients, elegantly abstracting the mechanical '90% freshness' requirement into characterful dialogue and complaints about 'the butcher's old sows'. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects the necessity of high game (boar, venison) for a lord's feast, and the period dynamic where a commoner might be tasked with illicitly poaching the lord's own prerogative to provision the noble's table. |
+| **Source Story Adaptation** (`stories.md`: *Fit for a Lord*) | **`SYMPATHETIC`** | The mod adapts the source story exceptionally well by splitting the cook's massive list of demands into a nested/sequential chain of smaller quests. This preserves the high-strung character and her disdain for market produce while improving gameplay pacing. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The dialogue perfectly captures the reality of medieval central European provisioning: the butcher sells domestic 'old sows' while the noble feast requires fresh, poached high game (wild boar). The references to heavy meat pies and wild mushrooms align perfectly with period cookery. |
 
 **Primary Historical Sources & Citations** *(Ready for future quest landing page)*:
 - **Bohemian Forest/Hunting Prerogative (Ondřej z Dubé, Práva zemská česká, c. 1400) & Medieval Central European Feast Cookery** (*Primary Period Work / Event*, c. 1350–1400 · Bohemia & Central Europe): High game (red deer, wild boar) belonged to the lord's forest prerogative, making illicit procurement poaching, while noble banquets demanded fresh venison, hare, wild mushrooms, and spiced meat pies.
@@ -84,29 +84,26 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Matilda's physical appearance, routine, and personality perfectly match her quest role. However, her freeform `npc_knowledge` topics for `boar_meat` and `wild_boletus` are completely ungated, allowing the player to ask about these specific ingredients before she naturally requests them in the sequential quest chain.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Matilda Cross (`kmis_woman_21`) | cook | villager_or_trade (~100g): clothes: Work dress; headwear: Embroidered bonnet | **`PASS`** | Bio, appearance, and schedule checked. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`1` issue)
+### A. Requires Human Input (`0` issues)
 
-- **[MINOR] M01** (reward_world) at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kmis_woman_21 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Matilda spends her daytime schedule inside a private/trespass zone, making it a crime for Henry to approach her for the quest or hand-in.)
-  - **Option 1:** Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.
-  - **Option 2:** Add an outdoor `hail` bark + `welcome=1` household trespass exemption.
-  - **Option 3:** Adjust Matilda's daytime routine to include time in the public bailey or yard.
-  - **Option 4:** Change the trespass zone of the keep's kitchen/hearth area to be public during the day.
+_None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`5` issues)
+### B. Auto-Fixable by Model Pass (`2` issues)
 
-- **[POLISH] L04** (bible_period) at `npc_quest_lines.agreed` (P1.06): Uses a compass bearing ('to the north-west') which, even with a landmark, is less authentic than pure landmark navigation.
-  - *Proposed Rewrite:* "Good. Head past the old mill and into the deep woods behind it. It's a fair walk, but you'll find a boar rooting around in the thickets there."
-- **[POLISH] L05** (voice_fluency) at `npc_quest_lines.give_up_reply` (P3.11): Matilda's reaction to Henry abandoning the hunt ('So be it. I'll manage on my own.') is entirely too serene for a stressed cook whose bread is burning.
-  - *Proposed Rewrite:* "Saint Lawrence preserve me from useless men! Get out of my sight before I take a cleaver to you!"
-- **[POLISH] L06** (voice_fluency) at `npc_quest_text.log_abandoned` (P3.12): The abandon log ('I told Matilda Cross I would not be doing it after all.') is robotic and modern.
-  - *Proposed Rewrite:* "I agreed to hunt a boar for Matilda, but I changed my mind. The master will just have to eat something else."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.greet_offer` (M02): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up sequence is silent. A frantic cook should immediately bark at Henry before he initiates dialogue.
-  - *Proposed Rewrite:* "By Saint Lawrence, what now? If you're not bringing me meat, get out of my kitchen!"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener, which ignores the momentum of the chain and Matilda's established panic.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You still need more for this feast?"
+- **[MAJOR] L01** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[Matilda Cross:boar_meat].after_quest` (npc_knowledge[Matilda Cross:boar_meat]): Matilda has an ungated knowledge topic about needing a wild boar, which the player can trigger at the very beginning of the overarching feast storyline, spoiling her sequential demands.
+  - *Proposed Bio Update:* "e02914b2b5ac"
+- **[MAJOR] L02** (epistemic) `[fix:UPDATE_BIO]` at `npc_knowledge[Matilda Cross:wild_boletus].after_quest` (npc_knowledge[Matilda Cross:wild_boletus]): Matilda has an ungated knowledge topic about needing wild boletus, which the player can trigger before she asks for them in the next chained quest, causing an epistemic leak.
+  - *Proposed Bio Update:* "b17956d4b2d6"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -123,9 +120,9 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Plays well, but needs a walk-up hook and a better opener to match the frantic pacing. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemically sound, avoiding knowledge gaps when 'more' is skipped. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Matilda's reaction is far too calm for her character, and Henry's log is stiff. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth conversation and clean logic. The transition to the chained follow-up quest is seamless. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Henry still learns about the butcher's old sows directly in the offer, meaning the journal log remains epistemically sound even if the optional question is skipped. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Henry's journal log is delightfully dry and pragmatic. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -133,31 +130,33 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Matilda Cross | `kmis_woman_21` | Miskowitz | — | — |
+| **giver** | Matilda Cross | `kmis_woman_21` | Miskowitz | `(1517.0, 1990.0, 0.0)` | `#player:SetWorldPos({x=1517.0, y=1990.0, z=0.0})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Matilda Cross:** *"The hares will do, but the master needs a wild boar. I won't serve the butcher's old sows, and if I leave, the housemaids will burn the bread! Hunt one, and you'll get a hot meal and the good end of the joint."*
-3. **Pick Choice:** `"Why won't you just buy from the butcher?"` → **Henry:** *"Why won't you just buy from the butcher?"*
-4. **Matilda Cross:** *"He sells old sows that taste of mud and boots! I won't have the master choking on his feast just because that cheat is a lazy bastard."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Matilda Cross:** *"Good. Head past the old mill and into the deep woods to the north-west. It's a fair walk, but you'll find a boar rooting around in the thickets there."*
-7. **HUD Objective:** `Bring Matilda 1 boar meat.`
-8. **Journal Entry:** *"Matilda wants 1 piece of wild boar meat for the master's table. She refuses to buy from the butcher, so I'll have to hunt one down myself."*
-9. **World Action:** Gather 1x boar meat
-10. **Opening Greeting (Matilda Cross):** *"Have you got that wild boar yet? I can't keep stalling the master's table forever!"*
-11. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-12. **Matilda Cross:** *"Saint Lawrence be praised, fine meat! Give it here before the housemaids ruin it. You've earned your hot meals and the good end of the joint whenever you visit."*
-13. **Matilda Cross:** *"The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie."*
-14. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-15. **Matilda Cross:** *"Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks."*
-16. **Journal Entry:** *"I brought Matilda the boar meat for the master's table. She took it and promised me a hot meal from the kitchen whenever I pass by."*
+1. **Opening Greeting (Matilda Cross):** *"Ay, come here! We're not finished with the master's table yet!"*
+2. **Pick Choice:** `"What else do you need for the feast?"` → **Henry:** *"What else do you need for the feast?"*
+3. **Matilda Cross:** *"The hares will do, but the master needs a wild boar. I won't serve the butcher's old sows, and if I leave, the housemaids will burn the bread! Hunt one, and you'll get a hot meal and the good end of the joint."*
+4. **Pick Choice:** `"Doesn't the butcher sell wild boar?"` → **Henry:** *"Doesn't the butcher sell wild boar?"*
+5. **Matilda Cross:** *"He sells old sows that taste of mud and boots! I won't have the master choking on his feast just because that cheat is a lazy bastard."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Matilda Cross:** *"Good. Head past the old mill and into the deep woods to the north-west. It's a fair walk, but you'll find a boar rooting around in the thickets there."*
+8. **HUD Objective:** `Bring Matilda 1 boar meat.`
+9. **Journal Entry:** *"Matilda wants 1 piece of wild boar meat for the master's table. She refuses to buy from the butcher, so I'll have to hunt one down myself."*
+10. **World Action:** Gather 1x boar meat
+11. **Opening Greeting (Matilda Cross):** *"Have you got that wild boar yet? I can't keep stalling the master's table forever!"*
+12. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+13. **Matilda Cross:** *"Saint Lawrence be praised, fine meat! Give it here before the housemaids ruin it. You've earned your hot meals and the good end of the joint whenever you visit."*
+14. **Matilda Cross:** *"The boar's turning, but the gravies need wild boletus. The market only sells dried husks, and I can't step away from this hearth. Forage me a handful from the deep woods, and I'll pay you in thick slices of my pie."*
+15. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+16. **Matilda Cross:** *"Saint Lawrence preserve us, finally some sense! Head past Prokop's yard, straight into the deep woods for a short walk, and check under the oldest oaks."*
+17. **Journal Entry:** *"I brought Matilda the boar meat for the master's table. She took it and promised me a hot meal from the kitchen whenever I pass by."*
+18. **HUD Objective:** `[Chained Follow-Up Quest `b4366797d0b5` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I have what you asked for."` → `"I'll help you."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why won't you just buy from the butcher?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"What else do you need for the feast?"` → `"I'll help you."` → `"I have what you asked for."` → `"I'll help you."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"What else do you need for the feast?"` → `"Doesn't the butcher sell wild boar?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

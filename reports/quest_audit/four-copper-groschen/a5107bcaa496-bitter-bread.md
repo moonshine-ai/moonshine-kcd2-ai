@@ -1,40 +1,40 @@
-# Bitter Bread (`a5107bcaa496`) — Score: **40.5 / 100** (`BLOCKED`)
+# Bitter Bread (`a5107bcaa496`) — Score: **39.1 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Bitter Bread* (`four-copper-groschen`) | **Kind**: `retrieve` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `6` (`13/22` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest 'Bitter Bread' suffers from a severe flattening of its source story. The original narrative presented a compelling economic and moral dilemma about counterfeit coin, bribes, and reporting to the mint. The implemented quest reduces this to a generic `retrieve` of a snatched purse over a street insult, completely ignoring the author's `Feasibility` design notes. Furthermore, the stakes surrounding the purse are confusing, and the `pay` branch makes little economic sense.
+**Summary:** The quest functions mechanically as a basic retrieve errand, but it severely compromises both epistemic hygiene and the authored source story. By entirely excising the Coiner's Man and the chain of counterfeit money, the narrative flattens a compelling investigation into a trivial dispute over a dropped purse. Under the hood, multiple ungated bio lines spoil the mystery before the quest even starts, Henry hallucinates the word 'coiner' in his journal without being told, and the target's KCD2 body is attempting to mine rock inside a blacksmith's shop.
 
-**Player Experience:** The player encounters a panicked baker, but Henry's generic opener undercuts the urgency. The confrontation with Jan the Hare feels like a petty playground dispute rather than a matter of life and death (the gallows for counterfeiting). The `broker` path is functional but suffers from repetitive dialogue looping, and the `pay` option feels economically disjointed. Ultimately, the quest feels like a missed opportunity to explore Kuttenberg's minting politics.
+**Player Experience:** The player stumbles upon a baker terrified of the gallows over false coin, which sets a great historical hook. However, the stakes vanish instantly when the target simply hands over the purse after a single weak persuasion line, dropping his demand for an apology. If the player fails persuasion, the dialogue tree loops awkwardly, forcing the characters to repeat their exact introductory greetings and accusations verbatim before trying again. The world texture is solid, but the quest feels overly truncated.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **21.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **14.3** | 30.0 |
-| Character Voice & 1403 Period Craft | **18.1** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **6.3** | 20.0 |
-| **Overall Quality Score** | **40.5** | **100.0** |
+| **Overall Quality Score** | **39.1** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The stakes are confusing: why would the guild take Heinz's ovens over an empty green leather purse? If the purse contains his savings, why does Jan give it up for a mere 10 groschen on the `pay` branch? The core conflict is muddy. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Jan drops the name 'Kvyetoslav' without introducing him, and the journal slightly jumps the gun by claiming Heinz called Jan a 'coiner' before Henry actually hears that specific insult from Jan. |
-| **Voice & Journal Fluency** | **3 / 5** | The dialogue is functional but marred by a missing walk-up greeting, a generic opener, and awkward mechanical repetition on the `broker` return path. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Good referencing of the Kuttenberg minting context, the gallows for false coin, and the guild masters, though it misses the deeper historical tension present in the source story. |
-| **Fun, Stakes & Agency** | **2 / 5** | The quest strips out the moral dilemma and the counterfeit coin mechanics, turning a compelling story about Kuttenberg's illicit economy into a basic fetch quest. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot functions internally, but the primary persuasion resolution is bafflingly weak ('You can't buy bread if you keep it') and completely ignores the character's core grievance of being publicly insulted. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | Henry's journal hallucinates the word 'coiner' before meeting Jan, the dialogue loops clumsily on failed persuasion, and four different bio lines spoil the conflict before the quest starts. |
+| **Voice & Journal Fluency** | **4 / 5** | The dialogue sounds authentic to the characters' classes ('Sakra! Fine.', 'wage-purse'), and the journals are mostly written in proper KCD2 dry, past-tense style. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent use of historical grounding regarding the gallows for striking false coin in a mint town, and good geographic references (North houses, Kourim gate). |
+| **Fun, Stakes & Agency** | **2 / 5** | By cutting the Coiner's Man and the moral choice of taking a bribe to hide the bad coins, the quest becomes a flat fetch errand with an anti-climactic resolution. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Bitter Bread*) | **`UNSYMPATHETIC`** | The quest completely abandons the source story's core dilemma about who eats the loss of the counterfeit coin, the coiner's bribe, and reporting to the mint. It flattens the narrative into a generic retrieve quest over a snatched purse and a petty insult, ignoring the author's intended adaptation in the Feasibility notes. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The dialogue accurately reflects the severe penalties (the rope/gallows) for striking false coin in Kuttenberg, and the tension between miners and tradesmen is plausible. |
+| **Source Story Adaptation** (`generated-stories.md`: *Bitter Bread*) | **`UNSYMPATHETIC`** | The implemented quest completely flattens the multi-step counterfeit coin investigation described in the source and design notes (Baker -> Miner -> Coiner's Man) into a generic single-step fetch errand for a purse, excising the historical counterfeiter and the moral dilemma entirely. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The dialogue accurately reflects the extreme peril of striking false coin in Kuttenberg ('means the gallows here'), aligning with the historical reality of the royal mint town, though the quest omits the actual historical counterfeiter found in the primary source. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom "copper groschen" item followed by a `retrieve` of money; the coiner's bribe is the holder menu's money transfer run the other way. The report-to-authority branch is offscreen: a faction reputation change and a journal line. Kuttenberg only.
@@ -102,30 +102,39 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`CONTRADICTORY`)
+
+Both cast members suffer from ungated epistemic leaks in their opinions and knowledge, spoiling the quest's conflict before it begins. Additionally, the target NPC's physical schedule is broken, as he attempts to run a mining animation inside a blacksmith's shop.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Heinz Seiler (`kkut_man_17`) | baker | villager_or_trade (~325g): clothes: Innkeeper's shirt; headwear: Coif, Round cap | **`UPDATE_BIO`** | Ungated epistemic leaks in his opinion of Jan and the 'false_coin' knowledge topic reveal the copper groschen before the quest begins. |
+| **target** | Jan the Hare (`kkut_additive_man_317`) | miner | labourer (~107g): clothes: Miner's tunic; headwear: Wanderer's hat | **`RECAST_NPC`** | His daily routine attempts to execute 'mining' inside a blacksmith shop (Shop4), clashing with his bio as a deep-seam hewer. He also has ungated epistemic leaks. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`2` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (source_fidelity) at `npc_quest_lines.kind` (Core Quest Design): The quest abandons the source story's counterfeit dilemma (who eats the loss, the coiner's bribe, reporting to the mint). Instead, it is a generic retrieve of a snatched purse over an insult. The stakes are also confusing: why would the guild take Heinz's ovens over a purse?
-  - **Option 1:** Rework the quest to match the Feasibility note: Henry delivers the 4 bad groschen to Jan, and either retrieves 4 good ones, takes a bribe from the coiner's man, or reports it.
-  - **Option 2:** If keeping the purse dispute, clarify the stakes: Jan snatched the purse containing Heinz's entire week's earnings, not just an empty purse, and Jan is holding it hostage until Heinz apologizes.
-- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.pay_groschen` (npc_quest_lines.pay): On the `pay` branch, Henry pays Jan 10 groschen to get the purse back. If the purse contains Heinz's money (which is why the guild would take his ovens), Jan giving up a purse full of silver for 10 groschen makes no sense. If the purse is empty, Henry paying 10 groschen for it is absurd.
-  - **Option 1:** Change the `pay` branch to Henry paying Jan the 40 groschen Jan feels he is owed (since Heinz rejected his payment).
-  - **Option 2:** Remove the `pay` branch entirely, relying solely on `persuade`, `threaten`, and `broker`.
+- **[MAJOR] L08** (epistemic) at `npc_quest_lines.Skald Tree Structure` (Path P3 (persuade_fail_fallback)): After a failed persuasion attempt, the dialogue tree loops back to the root, forcing Henry and Jan to repeat their exact initial greeting ('Heinz Seiler sent me...') and refusal ('He threw four coins...') verbatim before Henry can try to threaten.
+  - **Option 1:** Make 'threaten' and 'broker' siblings to the 'persuade_no' response so the player can immediately select them after a failure without looping to root.
+  - **Option 2:** Add a fallback entry node (e.g., 'About that purse...') so subsequent interactions skip the initial accusation and flow naturally.
 
-### B. Auto-Fixable by Model Pass (`5` issues)
+### B. Auto-Fixable by Model Pass (`7` issues)
 
-- **[MINOR] L05** (epistemic) at `npc_quest_lines.persuade_no` (npc_quest_lines.persuade_no): In `persuade_no`, Jan says 'coins Kvyetoslav gave me', but Kvyetoslav has never been mentioned to Henry.
-  - *Proposed Rewrite:* "No. He insulted me in the street over coins the foreman gave me in plain sight. I have my pride."
-- **[MINOR] L07** (voice_fluency) at `npc_quest_lines.brokered` (npc_quest_lines.brokered): When Henry returns to Jan after getting Heinz's apology, the dialogue engine forces Henry to repeat `open` and Jan to repeat `refuse` verbatim. `brokered` needs to acknowledge this flow.
-  - *Proposed Rewrite:* "Hold your horses. I spoke to Heinz, and he admits you didn't strike the coin yourself."
-- **[POLISH] L06** (epistemic) at `npc_quest_text.log_started` (npc_quest_text.log_started): The journal claims Heinz called Jan a coiner, but Heinz only says he threw the coin back. Henry doesn't definitively learn about the 'coiner' insult until he speaks to Jan.
-  - *Proposed Rewrite:* "Heinz Seiler threw false copper coin back at Jan the Hare, and Jan snatched the baker's purse and ran. Jan sleeps at the North houses, so I'll look for him there."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` is empty, leaving Heinz standing silently before the prompt.
-  - *Proposed Rewrite:* "Christ almighty, I'm ruined! You there, lad, you look like you can handle yourself!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses a generic opener instead of reacting to Heinz's panic.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you've seen a ghost. What's happened?"
+- **[BLOCKER] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[target:kkut_additive_man_317]` (npc_cast[target:kkut_additive_man_317]): Jan the Hare's KCD2 schedule assigns him to perform a 'mining' routine inside a blacksmith's shop (Shop4), which is physically broken and clashes with his bio as a deep-seam hewer. He must be recast to a valid miner soul.
+  - *Recast / Bio Action:* "havirskyTurnaj_animchar_22"
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.log_started` (npc_quest_text.log_started): The journal states that Heinz called Jan a 'coiner', but Heinz never mentions this insult during the offer. Henry magically knows it before talking to Jan.
+  - *Proposed Rewrite:* "Jan the Hare tried to pay his forty-groschen bread tally with four false coppers. Heinz Seiler threw them back, and Jan stormed off with his green wage-purse. I'm to collect it at the North houses."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_man_17:false_coin].after_quest` (npc_knowledge[kkut_man_17:false_coin].after_quest): Heinz's freeform knowledge about the false coin is UNGATED, leaking the core quest premise to the player before the quest even begins.
+  - *Proposed Bio Update:* "a5107bcaa496"
+- **[MAJOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_man_17->kkut_additive_man_317].text` (npc_opinion[kkut_man_17->kkut_additive_man_317].text): Heinz's freeform opinion of Jan explicitly leaks that Jan 'tried to pay me with copper' before the quest starts.
+  - *Proposed Bio Update:* "He buys his bread on tally like the rest of the miners, but with times being what they are, I watch every transaction closely."
+- **[MAJOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kkut_additive_man_317:kvyetoslav_tavern].after_quest` (npc_knowledge[kkut_additive_man_317:kvyetoslav_tavern].after_quest): Jan's freeform knowledge about Kvyetoslav leaks that he got the copper groschen from him before the quest begins.
+  - *Proposed Bio Update:* "a5107bcaa496"
+- **[MAJOR] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_opinion[kkut_additive_man_317->kkut_man_17].text` (npc_opinion[kkut_additive_man_317->kkut_man_17].text): Jan's freeform opinion of Heinz leaks the public insult ('He called me a coiner') before the quest starts.
+  - *Proposed Bio Update:* "He's a proud, stubborn baker. He thinks just because his mother baked a decent loaf, he can look down on the men who dig the silver."
+- **[MINOR] L07** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade_yes` (npc_quest_lines.persuade_yes): The persuasion logic is extremely weak. Jan is furious about being publicly called a counterfeiter, but instantly surrenders his purse because Henry says 'You can't buy bread if you keep it,' abandoning his demand for an apology.
+  - *Proposed Rewrite:* "Aye, you're right. If I can't buy bread, I'll starve in the dark. Take the blasted thing, but tell him I'm innocent!"
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -138,7 +147,6 @@ flowchart LR
     Active --> Target["Jan the Hare"]
     Target -- "persuade" --> TurnIn["Return to Heinz Seiler"]
     Target -- "threaten" --> TurnIn["Return to Heinz Seiler"]
-    Target -- "pay" --> TurnIn["Return to Heinz Seiler"]
     Target -- "broker" --> Apology["Heinz Seiler: Apology"] --> Target
     TurnIn -- "turnin" --> EndTruth(["Completed (Truth)"])
     Active -- "abandon" --> EndAbandon(["Canceled (Abandoned)"])
@@ -146,13 +154,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Generic opener and empty greet_offer detract from the hook. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Minor epistemic jump in the log_started journal. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Epistemic leak of the unintroduced character 'Kvyetoslav'. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Functions correctly. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **BROKEN** | Economic mismatch: paying 10 groschen for a purse that supposedly holds Heinz's livelihood makes no sense. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Awkward conversational loop where open and refuse repeat verbatim. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Henry magically knows Heinz called Jan a 'coiner' in the log_started, and the persuasion logic is extremely weak. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Suffers from the same log hallucination and weak persuasion logic as the full canonical path. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | Returning to the root node after a failed persuasion forces the characters to repeat their exact initial greeting and accusation verbatim before allowing a 'threaten' attempt. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | The threaten logic works cleanly and resolves the conflict appropriately. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **PASS** | Brokering the apology is the most satisfying resolution and fits the KCD 'hear both sides' pattern perfectly. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | The abandon log is slightly robotic but functions mechanically. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -165,32 +172,32 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Heinz Seiler:** *"Jan paid in false copper! I threw it back, so he snatched my green leather purse. The guild will take my ovens without it! Fetch it, and I'll tell you which of the masters takes on a stranger without asking where he came from."*
-3. **Pick Choice:** `"How could you tell it was false coin?"` → **Henry:** *"How could you tell it was false coin?"*
-4. **Heinz Seiler:** *"I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Heinz Seiler:** *"Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy."*
-7. **HUD Objective:** `Get the purse back from Jan.`
-8. **Journal Entry:** *"Heinz Seiler called Jan the Hare a coiner for paying in false copper, and Jan snatched his purse and ran. Jan sleeps at the North houses, so I'll look for him there."*
-9. **Pick Choice:** `"I've come for the baker's purse."` → **Henry:** *"I've come for the baker's purse."*
-10. **Jan the Hare:** *"He threw my wages in my face and called me a coiner! I'll hand his purse over when he admits I didn't strike the cursed things myself."*
-11. **Pick Choice:** `"You can't buy bread if you keep it."` → **Henry:** *"You can't buy bread if you keep it."*
-12. **Jan the Hare:** *"Aye, you're right. I'm too tired to fight over this anymore. Take it."*
-13. **Journal Entry:** *"I have the purse from Jan the Hare. I should take it back to Heinz Seiler."*
-14. **Opening Greeting (Heinz Seiler):** *"Ay, have you got my purse from Jan the Hare yet? The guild masters will be breathing down my neck if I don't settle that debt soon."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Heinz Seiler:** *"God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down."*
-17. **Journal Entry:** *"I managed to talk Jan out of the purse and took it back to Heinz. He told me what he knew about the masters."*
+1. **Opening Greeting (Heinz Seiler):** *"Ay! Don't just stand there, lad. Are you looking for bread or aren't you?"*
+2. **Pick Choice:** `"You look like you're expecting the guards to arrest you. What's happened?"` → **Henry:** *"You look like you're expecting the guards to arrest you. What's happened?"*
+3. **Heinz Seiler:** *"Jan the Hare tried paying his forty-groschen bread tally with four false coppers! When I threw them back, he stormed off keeping his whole green wage-purse! Collect what I'm owed, and I'll tell you which master hires strangers without questions."*
+4. **Pick Choice:** `"How could you tell it was false coin?"` → **Henry:** *"How could you tell it was false coin?"*
+5. **Heinz Seiler:** *"I bit into them and tasted soft copper! Striking false coin means the gallows here, and I won't hang for some miner's trick."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Heinz Seiler:** *"Praise be! He's over at the meadow by the North houses. Just take a short walk west from here, right past the smithy."*
+8. **HUD Objective:** `Collect the owed bread purse from Jan the Hare.`
+9. **Journal Entry:** *"Heinz Seiler called Jan the Hare a coiner over four bad coppers, so Jan stormed off with his green wage-purse leaving forty groschen of bread unpaid. I'm to collect the purse at the North houses."*
+10. **Pick Choice:** `"Heinz Seiler sent me for the forty-groschen bread tally you walked out on."` → **Henry:** *"Heinz Seiler sent me for the forty-groschen bread tally you walked out on."*
+11. **Jan the Hare:** *"He threw four coins in my face and called me a coiner in the street! He won't see a penny of my wage-purse until he admits I never struck those bad coins myself."*
+12. **Pick Choice:** `"You can't buy bread if you keep it."` → **Henry:** *"You can't buy bread if you keep it."*
+13. **Jan the Hare:** *"Aye, you're right. I'm too tired to fight over this anymore. Take it."*
+14. **Journal Entry:** *"I have the purse from Jan the Hare. I should take it back to Heinz Seiler."*
+15. **Opening Greeting (Heinz Seiler):** *"Have you pried that forty-groschen bread purse out of Jan the Hare yet? The miller wants paying before vespers!"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Heinz Seiler:** *"God bless you. As I promised... Master Kreyzl takes on strangers without asking where they came from. Just keep your voice down."*
+18. **Journal Entry:** *"I managed to talk Jan out of the purse and took it back to Heinz. He told me what he knew about the masters."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"I've come for the baker's purse."` → `"You can't buy bread if you keep it."` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I've come for the baker's purse."` → `"You can't buy bread if you keep it."` → `"Hand it over before I thrash you."` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I've come for the baker's purse."` → `"Hand it over before I thrash you."` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I've come for the baker's purse."` → `"I'll pay you some silver for the trouble."` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I've come for the baker's purse."` → `"I'll go tell Heinz to take his words back."` → `"Jan says he won't give it back until you admit h…"` → `"I've come for the baker's purse."` → `"Heinz admits you didn't strike the coin yourself…"` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're expecting the guards to arr…"` → `"I'll help you."` → `"Heinz Seiler sent me for the forty-groschen brea…"` → `"You can't buy bread if you keep it."` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're expecting the guards to arr…"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"Heinz Seiler sent me for the forty-groschen brea…"` → `"You can't buy bread if you keep it."` → `"Heinz Seiler sent me for the forty-groschen brea…"` → `"Hand it over before I thrash you."` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're expecting the guards to arr…"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"Heinz Seiler sent me for the forty-groschen brea…"` → `"Hand it over before I thrash you."` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look like you're expecting the guards to arr…"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"Heinz Seiler sent me for the forty-groschen brea…"` → `"I'll go tell Heinz to take his words back."` → `"Jan says he won't give it back until you admit h…"` → `"Heinz admits you didn't strike the coin yourself…"` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're expecting the guards to arr…"` → `"How could you tell it was false coin?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

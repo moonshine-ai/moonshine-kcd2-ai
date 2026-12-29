@@ -14,35 +14,35 @@
   "scorecard": {
     "quest_id": "3fd6ec9c8213",
     "overall_score": 44.8,
-    "raw_score": 63.3,
-    "mechanical_subscore": 23.5,
-    "sense_epistemic_subscore": 10.5,
+    "raw_score": 63.5,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 7.3,
     "voice_period_subscore": 18.1,
-    "engagement_subscore": 11.2,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "BLOCKED",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 2,
-      "epistemic_hygiene": 2,
+      "epistemic_hygiene": 1,
       "voice_fluency": 3,
       "period_bible_fit": 4,
-      "fun_and_engagement": 3
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The narrative completely breaks if the player chooses the `lie` option, allowing them to finish the quest without ever doing the core errand or actually acquiring the required item.",
-      "epistemic_hygiene": "The `giver_lied` path causes a severe epistemic leak. Additionally, Henry inexplicably drops Ernest Weaver's full name to the beggar, directly contradicting his client's explicit desire for anonymity established in the prior scene.",
-      "voice_fluency": "Voice is generally good, but suffers from an empty walk-up greeting, a generic opener, and the use of the 19th-century academic term 'Sympathetic magic'.",
-      "period_bible_fit": "Strong adherence to 1403 Bohemia's superstitious landscape and a delightfully grounded reward (advice on road tolls/patrols). Only the anachronistic phrasing holds it back.",
-      "fun_and_engagement": "The premise is solid and the reward feels earned, but the broken alternate path and slightly repetitive dialogue stitching weaken the overall engagement."
+      "narrative_sense": "The 'giver_lied' branch expects Henry to physically hand over an item he has not retrieved. Conversational stitching between quests is repetitive.",
+      "epistemic_hygiene": "Massive epistemic leaks in NPC bios reveal the quest's resolution before it begins, and the 'lie' branch completely breaks causality by bypassing the item acquisition step.",
+      "voice_fluency": "Ernest sounds appropriately miserable and paranoid, but Stinky William uses academic terms ('Sympathetic magic needs a tie to the flesh') instead of earthy 1403 superstition.",
+      "period_bible_fit": "The stakes, the fake magic, the demand for groschen, and the item hand-offs fit the setting well, with only minor vocabulary slips.",
+      "fun_and_engagement": "Dealing with a charlatan beggar to cure a hypochondriac townsman's 'curse' is a classic, grounded KCD interaction."
     },
-    "executive_summary": "The quest effectively adapts the historical reality of 14th-century written paper charms and serves as a solid continuation of its predecessor scene. However, a severe structural flaw in the `giver_lied` branch allows the player to claim they have the charm and complete the quest without ever visiting the target, breaking the narrative logic. Furthermore, a glaring 19th-century anachronism ('Sympathetic magic') breaks immersion, and Henry unnecessarily reveals his client's name despite instructions to keep the transaction anonymous.",
-    "player_experience": "Players on the canonical path will enjoy a flavorful, period-authentic exchange with a slum charlatan and will appreciate the useful, hyper-local advice given as a reward. However, players who select the unguarded lie option before visiting the target will experience a confusing and broken sequence where Henry hands over an item he does not possess. Fixing this branch logic, polishing the scene transitions, and replacing the modern academic terminology will elevate this quest to KCD2 standards.",
+    "executive_summary": "The quest adapts the second half of the 'A Sour Stomach' source story, sending Henry to buy a fake charm from a beggar. While splitting the graveyard ambush and the charm purchase into two sequential quests is a sympathetic and smart pacing choice, this scene's execution suffers from a major epistemic blocker: the 'giver_lied' branch allows Henry to hand over a physical charm he never acquired. Furthermore, there are severe bio leaks where both NPCs speak about the quest's conclusion before Henry even visits them, and the conversational stitching from the predecessor quest repeats exposition jarringly.",
+    "player_experience": "The player is given the name 'Stinky William' at the end of the previous quest, but when starting this one, Ernest repeats the exact same instructions and hands over the items conceptually again. If the player immediately chooses to lie to Ernest, Henry magically produces a charm he hasn't fetched. If the player chats with the beggar or Ernest outside of quest nodes, they will hear spoilers about the transaction before it has taken place.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Good flow, but Henry reveals the giver's name unnecessarily, and Stinky William uses modern anthropological terminology."
+        "note": "Awkward repetitive stitching in the opener; William's dialogue is too scholarly."
       },
       {
         "path_id": "canonical_minimal_expo",
@@ -50,19 +50,24 @@
         "note": "Same issues as canonical_full."
       },
       {
+        "path_id": "holder_threaten",
+        "status": "MINOR_ISSUES",
+        "note": "William yields the charm but the text forgets whether he still gets the hood, which he requires in his bio."
+      },
+      {
         "path_id": "holder_pay",
         "status": "MINOR_ISSUES",
-        "note": "Functions correctly mechanically, but shares the same dialogue terminology issues."
+        "note": "Standard functional path."
       },
       {
         "path_id": "giver_lied",
         "status": "BROKEN",
-        "note": "Allows the player to skip the errand entirely, lying about the charm's price and handing it in without ever possessing the item."
+        "note": "Henry hands over the charm item immediately at quest start without ever visiting William to get it."
       },
       {
         "path_id": "abandon",
-        "status": "MINOR_ISSUES",
-        "note": "Henry walks away with the upfront hood and silver, but the dialogue fails to acknowledge this theft appropriately."
+        "status": "PASS",
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
@@ -70,43 +75,46 @@
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "bible_period",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.refuse",
-        "line_ref": "npc_quest_lines.refuse",
+        "field": "npc_knowledge[kkut_additive_man_40:the_charm].after_quest",
+        "line_ref": "Ernest Weaver npc_knowledge",
         "current_text": "",
-        "problem": "Stinky William uses the term 'Sympathetic magic', which is a 19th-century anthropological term coined by James Frazer, severely breaking period immersion.",
-        "proposed_fix": "For the magic to work, I need a tie to his flesh. I require a garment the sufferer has worn, and twenty groschen for my trouble. Not a penny less, lad.",
-        "human_options": []
+        "problem": "Ernest's knowledge about carrying the charm and paying 20 groschen is gated to the predecessor quest (5f8274531a7f). He will speak of this before the current quest even begins.",
+        "proposed_fix": "3fd6ec9c8213",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L03",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.open",
-        "line_ref": "npc_quest_lines.open",
+        "field": "npc_person[kkut_begginMonk_4].card",
+        "line_ref": "Stinky William npc_person.card",
         "current_text": "",
-        "problem": "Henry blurts out Ernest Weaver's full name to the beggar, contradicting Ernest's explicit instructions in the predecessor scene to keep his identity a secret.",
-        "proposed_fix": "A townsman sent me. He says you can lift a curse.",
-        "human_options": []
+        "problem": "William's card states he already took 20 groschen and the hood from Ernest, contradicting the active quest where he is bargaining for them.",
+        "proposed_fix": "You speak in a raspy, dramatic voice, waving your hands as if casting a spell, but drop the act to swear plainly when irritated. You sell fake charms and prayers to gullible townsfolk for silver. You are furious with your son Lorenz for wanting to marry Agnes, a thief's daughter. You despise Gaunt Thomas for blaming you for Lambert's death. When asked what is wrong, you complain about your idiot sons.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "npc_quest_lines.pay",
+        "field": "npc_opinion[kkut_begginMonk_4->kkut_additive_man_40].text",
+        "line_ref": "Stinky William npc_opinion",
         "current_text": "",
-        "problem": "Henry again uses Weaver's name in the transaction, compromising the client's anonymity.",
-        "proposed_fix": "Here's the twenty groschen and his hood. Give me the charm.",
-        "human_options": []
+        "problem": "William's ungated opinion about Ernest Weaver treats their transaction as an established fact before Henry introduces them.",
+        "proposed_fix": "I don't know any townsman by that name. But if he's frightened of shadows and has silver to spare, I'll happily take his coin.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
         "issue_id": "L05",
@@ -115,68 +123,28 @@
         "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_text.log_giver_dead",
-        "line_ref": "npc_quest_text.log_giver_dead",
+        "field": "npc_quest_text.offer",
+        "line_ref": "[P1.01] - [P1.03]",
         "current_text": "",
-        "problem": "The log claims Ernest saved the cost of the charm by dying, but Ernest already gave Henry the twenty groschen and his hood upfront.",
-        "proposed_fix": "Ernest Weaver died with his sour stomach uncured. At least I can keep his hood and the twenty groschen.",
-        "human_options": []
+        "problem": "Ernest repeats the exact same exposition ('Stinky William at the Leflirska slum... Take my hood and silver') that he delivered at the very end of the predecessor quest.",
+        "proposed_fix": "You have the silver and my hood. Go to the Leflirska slum, past the bathhouse, and find this Stinky William. Bring me the charm, and I'll name the safe roads.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L06",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.abandon",
-        "line_ref": "npc_quest_lines.abandon",
-        "current_text": "",
-        "problem": "Henry abandons the quest without acknowledging the hood and silver he was given, which he mechanically keeps.",
-        "proposed_fix": "I won't be helping you with this after all.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.give_up_reply",
-        "line_ref": "npc_quest_lines.give_up_reply",
-        "current_text": "",
-        "problem": "Ernest's response to Henry abandoning the quest is too mild and ignores that Henry is walking away with his hood and twenty groschen.",
-        "proposed_fix": "You ungrateful bastard! I suppose I'll never see my hood or my silver again. Get out of my sight!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_quest_lines.refuse",
+        "line_ref": "[P1.11]",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence is completely empty, leaving the giver silent before opening the dialogue menu.",
-        "proposed_fix": "Over here, lad! Shh, keep your voice down. The burning in my belly is worse than ever!",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "3fd6ec9c8213",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener ('Is there anything I can help you with?') rather than acknowledging the ongoing storyline from the predecessor scene.",
-        "proposed_fix": "I'm ready to find that magician for you.",
-        "human_options": []
+        "problem": "The phrase 'Sympathetic magic needs a tie to the flesh' is too academic and modern for a 1403 beggar faking a curse removal.",
+        "proposed_fix": "The ward won't work without a tie to the cursed man's flesh. I need a garment he's sweated in, and twenty groschen for my trouble. Not a penny less, lad.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
@@ -188,20 +156,37 @@
         "disposition": "HUMAN_DECISION",
         "quest_id": "3fd6ec9c8213",
         "field": "npc_quest_lines.lie",
-        "line_ref": "npc_quest_lines.lie",
+        "line_ref": "[P5.11]",
         "current_text": "",
-        "problem": "The `lie` branch is accessible without Henry ever visiting Stinky William or acquiring the charm, leading to Henry handing over an item he does not have and skipping the entire errand.",
+        "problem": "Henry lies to Ernest and hands over the physical charm item WITHOUT ever visiting Stinky William. The game logic will fail if the item is missing, and narratively it makes no sense for him to possess it here.",
         "proposed_fix": "",
         "human_options": [
-          "Gate the `lie` option behind an `<Objective state=\"Completed\" />` or an inventory check for the charm, ensuring Henry actually met William first.",
-          "Remove the `lie` branch entirely if the quest engine cannot support gating hand-in options based on target visitation."
-        ]
+          "Move the `lie` branch to the hand-in phase AFTER Henry has visited William and obtained the charm, so he only lies about the price.",
+          "Add a branch where Henry can use parchment and charcoal to forge the fake charm himself before returning to Ernest."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest successfully adapts the core dynamic of buying a charm from a charlatan. While the graveyard ambush from the source text was skipped/compressed in the predecessor scene, dividing the story into a clean setup-and-execution chain is a sympathetic editorial choice.",
+    "source_sympathy_note": "Splitting the graveyard ambush and the charm acquisition into two linked quests (the predecessor and this one) is excellent editorial judgment that preserves the original story's mechanics and stakes without overloading a single scene.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The charcoal-scribbled ward fits perfectly with the primary source records of pre-Hussite Prague synodal bans against healers selling folded paper charms (breve) of nonsense writing in exchange for silver and garments."
+    "historical_grounding_note": "The practice of selling folded paper slips of nonsense as protective amulets, and demanding an article of clothing from the cursed person, aligns perfectly with late 14th-century Prague Consistory trial records. However, the beggar's use of the term 'sympathetic magic' is anachronistically anthropological.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both cast members suffer from severe temporal and epistemic leaks. Ernest Weaver's knowledge about possessing the charm unlocks immediately after the predecessor quest, spoiling this one. Stinky William's freeform card and ungated opinions assume he has already dealt with Ernest and taken his hood before the quest even begins.",
+    "cast_bio_verdicts": [
+      {
+        "role": "GIVER",
+        "soul_name": "Ernest Weaver",
+        "status": "UPDATE_BIO",
+        "note": "His 'the_charm' knowledge is gated to the predecessor quest instead of this one, causing a major spoiler. His ungated 'finding_a_wizard' knowledge also prematurely references the predecessor."
+      },
+      {
+        "role": "TARGET",
+        "soul_name": "Stinky William",
+        "status": "UPDATE_BIO",
+        "note": "His card and ungated opinion about Ernest Weaver describe taking the townsman's silver and hood as past events, contradicting his active quest role where he must bargain for them."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "sympathetic-magic",
@@ -256,20 +241,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_3fd6ec9c8213_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -277,7 +273,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send a stranger to do this?",
@@ -288,7 +284,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "I'm a respectable townsman in the cloth trade. If the bailiff or my neighbours saw me dealing with a slum beggar, they'd laugh me out of Kuttenberg.",
@@ -299,7 +295,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -310,7 +306,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
@@ -321,7 +317,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Buy the charm from William.",
@@ -332,7 +328,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
@@ -343,7 +339,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ernest Weaver sent me. He says you can lift a curse.",
@@ -354,7 +350,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Stinky William",
           "text": "Sympathetic magic needs a tie to the flesh. I require a garment the sufferer has worn, and twenty groschen for my trouble. Not a penny less, lad.",
@@ -365,7 +361,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's twenty groschen and Weaver's hood. Give me the charm.",
@@ -376,7 +372,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Stinky William",
           "text": "Good cloth, this. Here is the ward. Tell him to keep it pressed to his belly and never read the words aloud, or the devil will hear him.",
@@ -387,7 +383,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the charm from Stinky William. I should take it back to Ernest Weaver.",
@@ -398,7 +394,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
@@ -409,7 +405,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's the charm. It cost twenty groschen and the hood, just like you said.",
@@ -420,7 +416,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be! Give it here. Just charcoal scribbles, but I suppose that's how holy wards work. As I promised, avoid the Kolin road. Sigismund's men are stopping every cart.",
@@ -431,7 +427,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I brought Ernest the charm from Stinky William, and he paid me with advice on the safest routes.",
@@ -487,20 +483,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_3fd6ec9c8213_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -508,7 +515,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -519,7 +526,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
@@ -530,7 +537,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Buy the charm from William.",
@@ -541,7 +548,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
@@ -552,7 +559,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ernest Weaver sent me. He says you can lift a curse.",
@@ -563,7 +570,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Stinky William",
           "text": "Sympathetic magic needs a tie to the flesh. I require a garment the sufferer has worn, and twenty groschen for my trouble. Not a penny less, lad.",
@@ -574,7 +581,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's twenty groschen and Weaver's hood. Give me the charm.",
@@ -585,7 +592,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Stinky William",
           "text": "Good cloth, this. Here is the ward. Tell him to keep it pressed to his belly and never read the words aloud, or the devil will hear him.",
@@ -596,7 +603,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the charm from Stinky William. I should take it back to Ernest Weaver.",
@@ -607,7 +614,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
@@ -618,7 +625,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's the charm. It cost twenty groschen and the hood, just like you said.",
@@ -629,7 +636,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be! Give it here. Just charcoal scribbles, but I suppose that's how holy wards work. As I promised, avoid the Kolin road. Sigismund's men are stopping every cart.",
@@ -640,7 +647,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I brought Ernest the charm from Stinky William, and he paid me with advice on the safest routes.",
@@ -684,30 +691,41 @@
       "ending_how": "truth"
     },
     {
-      "path_id": "holder_pay",
-      "title": "Win Holder via `pay`",
+      "path_id": "holder_threaten",
+      "title": "Win Holder via `threaten`",
       "category": "alt_way",
       "is_canonical": false,
       "preconditions": [
-        "Player has >= 20 groschen"
+        "High Coerce / Dread"
       ],
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_3fd6ec9c8213_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -715,7 +733,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send a stranger to do this?",
@@ -726,7 +744,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "I'm a respectable townsman in the cloth trade. If the bailiff or my neighbours saw me dealing with a slum beggar, they'd laugh me out of Kuttenberg.",
@@ -737,7 +755,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -748,7 +766,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
@@ -759,7 +777,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Buy the charm from William.",
@@ -770,7 +788,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
@@ -781,7 +799,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Ernest Weaver sent me. He says you can lift a curse.",
@@ -792,7 +810,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Stinky William",
           "text": "Sympathetic magic needs a tie to the flesh. I require a garment the sufferer has worn, and twenty groschen for my trouble. Not a penny less, lad.",
@@ -803,29 +821,29 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Here's twenty groschen and Weaver's hood. Give me the charm.",
-          "ui_prompt": "Here's twenty groschen and Weaver's hood. Give me the charm.",
-          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_pay",
-          "provenance": "npc_quest_lines.pay",
-          "dialog_file": "q_3fd6ec9c8213_holder.xml",
-          "sequence_name": "pay"
-        },
-        {
           "line_id": "[P3.12]",
           "beat_kind": "spoken",
-          "speaker": "Stinky William",
-          "text": "Good cloth, this. Here is the ward. Tell him to keep it pressed to his belly and never read the words aloud, or the devil will hear him.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_pay_yes",
-          "provenance": "npc_quest_lines.pay_yes",
+          "speaker": "Henry",
+          "text": "Hand over that scribbled charm for nothing, William, before I tell the parish priest and bailiff you're peddling hedge-magic in the slum.",
+          "ui_prompt": "Hand over that scribbled charm for nothing, William, before I tell the parish priest and bailiff you're peddling hedge-magic in the slum.",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_threaten",
+          "provenance": "npc_quest_lines.threaten",
           "dialog_file": "q_3fd6ec9c8213_holder.xml",
-          "sequence_name": "pay"
+          "sequence_name": "threaten"
         },
         {
           "line_id": "[P3.13]",
+          "beat_kind": "spoken",
+          "speaker": "Stinky William",
+          "text": "Curse your eyes, keep your voice down! The priests would have me whipped at the pillory! Take the ward and keep Ernest's twenty groschen for yourself, just don't name me!",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
+          "dialog_file": "q_3fd6ec9c8213_holder.xml",
+          "sequence_name": "threaten"
+        },
+        {
+          "line_id": "[P3.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the charm from Stinky William. I should take it back to Ernest Weaver.",
@@ -836,7 +854,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
@@ -847,7 +865,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here's the charm. It cost twenty groschen and the hood, just like you said.",
@@ -858,7 +876,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be! Give it here. Just charcoal scribbles, but I suppose that's how holy wards work. As I promised, avoid the Kolin road. Sigismund's men are stopping every cart.",
@@ -869,7 +887,251 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I frightened Stinky William with talk of the parish priest and bailiff until he handed over the charm for free, letting me pocket Ernest's twenty groschen and still earn his road advice.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_log_completed_threatened",
+          "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin"
+        ],
+        [
+          "holder",
+          "open"
+        ],
+        [
+          "holder",
+          "threaten"
+        ]
+      ],
+      "ending_how": "threaten"
+    },
+    {
+      "path_id": "holder_pay",
+      "title": "Win Holder via `pay`",
+      "category": "alt_way",
+      "is_canonical": false,
+      "preconditions": [
+        "Player has >= 20 groschen"
+      ],
+      "lines": [
+        {
+          "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.03]",
+          "beat_kind": "spoken",
+          "speaker": "Ernest Weaver",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P4.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why send a stranger to do this?",
+          "ui_prompt": "Why send a stranger to do this?",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.05]",
+          "beat_kind": "spoken",
+          "speaker": "Ernest Weaver",
+          "text": "I'm a respectable townsman in the cloth trade. If the bailiff or my neighbours saw me dealing with a slum beggar, they'd laugh me out of Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P4.06]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.07]",
+          "beat_kind": "spoken",
+          "speaker": "Ernest Weaver",
+          "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P4.08]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Buy the charm from William.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.10]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Ernest Weaver sent me. He says you can lift a curse.",
+          "ui_prompt": "Ernest Weaver sent me. He says you can lift a curse.",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_3fd6ec9c8213_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.11]",
+          "beat_kind": "spoken",
+          "speaker": "Stinky William",
+          "text": "Sympathetic magic needs a tie to the flesh. I require a garment the sufferer has worn, and twenty groschen for my trouble. Not a penny less, lad.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_3fd6ec9c8213_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P4.12]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's twenty groschen and Weaver's hood. Give me the charm.",
+          "ui_prompt": "Here's twenty groschen and Weaver's hood. Give me the charm.",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_pay",
+          "provenance": "npc_quest_lines.pay",
+          "dialog_file": "q_3fd6ec9c8213_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.13]",
+          "beat_kind": "spoken",
+          "speaker": "Stinky William",
+          "text": "Good cloth, this. Here is the ward. Tell him to keep it pressed to his belly and never read the words aloud, or the devil will hear him.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_holder_pay_yes",
+          "provenance": "npc_quest_lines.pay_yes",
+          "dialog_file": "q_3fd6ec9c8213_holder.xml",
+          "sequence_name": "pay"
+        },
+        {
+          "line_id": "[P4.14]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I have the charm from Stinky William. I should take it back to Ernest Weaver.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_log_handed",
+          "provenance": "npc_quest_lines.log_handed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.15]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P4.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Here's the charm. It cost twenty groschen and the hood, just like you said.",
+          "ui_prompt": "Here's the charm. It cost twenty groschen and the hood, just like you said.",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_turnin",
+          "provenance": "npc_quest_lines.report",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.17]",
+          "beat_kind": "spoken",
+          "speaker": "Ernest Weaver",
+          "text": "Praise be! Give it here. Just charcoal scribbles, but I suppose that's how holy wards work. As I promised, avoid the Kolin road. Sigismund's men are stopping every cart.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_thanks",
+          "provenance": "npc_quest_text.thanks",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "turnin"
+        },
+        {
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I brought Ernest the charm from Stinky William, and he paid me with advice on the safest routes.",
@@ -924,21 +1186,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P4.01]",
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_3fd6ec9c8213_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -946,7 +1219,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send a stranger to do this?",
@@ -957,7 +1230,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "I'm a respectable townsman in the cloth trade. If the bailiff or my neighbours saw me dealing with a slum beggar, they'd laugh me out of Kuttenberg.",
@@ -968,7 +1241,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -979,7 +1252,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
@@ -990,7 +1263,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Buy the charm from William.",
@@ -1001,7 +1274,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
@@ -1012,7 +1285,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
@@ -1023,7 +1296,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Here is the charm, but he wanted forty groschen. I covered the rest myself.",
@@ -1034,7 +1307,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Forty groschen? The greedy bastard! But if this charm breaks the curse, I have no choice. Here's the rest of the silver, lad. Thank you.",
@@ -1045,7 +1318,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I brought Ernest the charm but told him the beggar wanted forty groschen, and he paid me the difference. The main thing is that I get paid.",
@@ -1092,21 +1365,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P5.01]",
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Ernest Weaver",
+          "text": "Keep your voice down, lad. My gut still burns like hot coals, and we have business to finish.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_3fd6ec9c8213_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_3fd6ec9c8213_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "So, do you want me to fetch this charm from him?",
+          "ui_prompt": "So, do you want me to fetch this charm from him?",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_3fd6ec9c8213_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
-          "text": "Roger claims Stinky William at the Leflirska slum can lift it, and that his kind always demand twenty groschen and a worn garment. I can't be seen with slum filth. Take my hood and the silver. Bring the charm, and I'll name the safe roads.",
+          "text": "Stinky William at the Leflirska slum lifts curses, and witches of his sort always demand twenty groschen and a worn garment. I can't be seen there. Take my hood and silver, bring the charm, and I'll name the safe roads.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_3fd6ec9c8213_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1114,7 +1398,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why send a stranger to do this?",
@@ -1125,7 +1409,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "I'm a respectable townsman in the cloth trade. If the bailiff or my neighbours saw me dealing with a slum beggar, they'd laugh me out of Kuttenberg.",
@@ -1136,7 +1420,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1147,7 +1431,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "Praise be, lad. Take it and go. You'll find him in the Leflirska slum, past the bathhouse. Don't let anyone see you.",
@@ -1158,7 +1442,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Buy the charm from William.",
@@ -1169,7 +1453,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Ernest Weaver gave me his cloth hood and twenty groschen to buy a magic charm from Stinky William in the Leflirska slum. I just need to hand them over.",
@@ -1180,7 +1464,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Ernest Weaver",
           "text": "My luck is only getting worse by the hour! Have you brought me that holy ward from Stinky William?",
@@ -1191,7 +1475,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1202,7 +1486,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Ernest Weaver",
           "text": "So be it. I'll manage on my own.",
@@ -1213,7 +1497,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Ernest Weaver I would not be doing it after all.",

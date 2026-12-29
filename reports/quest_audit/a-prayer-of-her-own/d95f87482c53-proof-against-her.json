@@ -13,143 +13,187 @@
   "report_md": "a-prayer-of-her-own/d95f87482c53-proof-against-her.md",
   "scorecard": {
     "quest_id": "d95f87482c53",
-    "overall_score": 75.5,
-    "raw_score": 89.0,
+    "overall_score": 68.7,
+    "raw_score": 81.4,
     "mechanical_subscore": 17.5,
-    "sense_epistemic_subscore": 27.8,
-    "voice_period_subscore": 25.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 23.1,
     "engagement_subscore": 18.7,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
+    "status_badge": "NEEDS_HUMAN_DECISION",
     "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
-      "narrative_sense": 5,
-      "epistemic_hygiene": 4,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
       "voice_fluency": 5,
-      "period_bible_fit": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 5
     },
     "axis_rationales": {
-      "narrative_sense": "The plot causality is airtight. The priest's refusal to hand over the evidence forces the tailing sequence, and the blackmail/denounce options resolve the conflict cleanly.",
-      "epistemic_hygiene": "Generally excellent, with the minimal-exposition path flowing naturally. However, Henry's journal magically records Matilda's name and street despite him never learning them during the tailing sequence.",
-      "voice_fluency": "Father Ernest's dialogue is superb ('You would bleed a priest in his shirt'), and Christine's quiet, desperate determination is captured perfectly. Henry's blackmail demands are appropriately blunt.",
-      "period_bible_fit": "Flawless execution of KCD2's offscreen limits. The reward is pure narrative/hospitality (bread at the back door), and the stakes revolve entirely around parish reputation and archidiaconal visitations.",
-      "fun_and_engagement": "Tailing a hypocritical priest at night to steal back a cursed prayer is incredibly engaging. The player is given satisfying agency in how to punish him."
+      "narrative_sense": "Strong plot causality and excellent use of offscreen consequences, but the missing groschen reward on the blackmail branch undermines the economic plausibility.",
+      "epistemic_hygiene": "Generally good, but the exact same line is used for Henry's stealth aside and his bedside greeting, causing a jarring repetition.",
+      "voice_fluency": "Exceptional voice work. Christine's quiet fury and Father Ernest's weary arrogance are perfectly captured.",
+      "period_bible_fit": "Deeply grounded in period reality, though Christine's use of 'at nine' is a minor anachronism for time-telling.",
+      "fun_and_engagement": "High stakes, great tension, and a deeply satisfying conclusion with meaningful player agency."
     },
-    "executive_summary": "The quest 'Proof Against Her' wraps the story of the blasphemous written prayer into an excellent stealth-tailing framework, perfectly leveraging the historical visitation records of priests visiting concubines in town. The voice work is stellar ('bleed a priest in his shirt' is a highlight), and the branching resolution between blackmail and denunciation feels earned. The only significant flaws are a mechanical blocker (the giver spends the entire day in private trespassing zones) and a minor epistemic leak in the blackmail journal where Henry magically knows the unintroduced housekeeper's name.",
-    "player_experience": "Players are drawn into a high-stakes, low-level domestic drama. Tailing the priest through Kuttenberg at night to catch him in a compromising position is a classic KCD trope, and the payoff—extorting him for the prayer, a free mass, and his purse—feels incredibly satisfying. The offscreen hospitality reward (bread at the back door) is a beautiful touch that grounds the world.",
+    "executive_summary": "A superb, highly authentic Part II quest that perfectly captures the tone and historical grounding of KCD2. The bedside confrontation and the choice between blackmail and denunciation are compelling. However, there are a few mechanical and bio issues: Father Ernest's daily routine places him at a grave robber's house instead of the church, the blackmail branch promises 120 groschen but rewards none, and a duplicate line causes Henry to repeat his bedside greeting twice.",
+    "player_experience": "Players will enjoy the stealth tailing sequence and the tense bedside confrontation. The dialogue is sharp and the stakes feel deeply personal. The resolution options (blackmail for coin and a free mass, or denouncing the priest) offer satisfying moral latitude. The lack of actual groschen payout on the blackmail branch and the repeated greeting line will cause minor immersion breaks if not fixed.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "MINOR_ISSUES",
-        "note": "Epistemic leak in the final journal entry where Henry knows Matilda's name."
+        "note": "Missing groschen reward and duplicate aside/greet line."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "MINOR_ISSUES",
-        "note": "Same epistemic leak in the final journal."
+        "note": "Missing groschen reward and duplicate aside/greet line."
       },
       {
         "path_id": "bedside_denounce",
         "status": "PASS",
-        "note": "Clean resolution. The journal correctly avoids naming the woman."
+        "note": "Works perfectly."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean abandonment."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L02",
-        "source": "llm_judge",
+        "issue_id": "B01",
+        "source": "bio_check",
         "severity": "major",
-        "category": "epistemic",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "d95f87482c53",
-        "field": "npc_quest_lines.log_completed_exposed_paid",
-        "line_ref": "P1.30",
+        "field": "npc_person[kkut_woman_223].card",
+        "line_ref": "npc_person[kkut_woman_223].card",
+        "current_text": "You are Christine, housekeeper at Platnerska. You desperately need a literate man to retrieve a vengeful prayer you wrote against Captain Michael from Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight. You speak slowly and deliberately, never raising your voice.",
+        "problem": "Christine (`giver`, `kkut_woman_223`) has non-soft `npc_person.issues` (`card leaves the letter to its second half (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Christine's card has a structural issue preventing it from loading at runtime, and it incorrectly states she needs a literate man to write the prayer (which Henry already did in Part I).",
+        "proposed_fix": "You are Christine, the housekeeper at Platnerska. You speak slowly and deliberately, never raising your voice. You desperately need Henry to retrieve the vengeful prayer he wrote down for you against Captain Michael from Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "d95f87482c53",
+        "field": "npc_person[kkut_additive_man_138].long_bio",
+        "line_ref": "npc_person[kkut_additive_man_138].long_bio",
         "current_text": "",
-        "problem": "Henry's journal magically knows the housekeeper's name is Matilda and the street is Radnicni, despite him only tailing the priest to an unknown house in the dark and never speaking to the sleeping woman.",
-        "proposed_fix": "I found Father Ernest in a woman's bed in town and made him pay for my silence: Christine's prayer, a free mass for Matthew, and a heavy purse. Nothing goes before the archdeacon.",
-        "human_options": []
+        "problem": "Ernest's bio claims he sneaks to 'merchant Klaus Eichner's house', but Matilda's bio establishes it is 'Lord Nicholas von Marsh's house'.",
+        "proposed_fix": "Father Ernest rises well before the sun to mumble through the morning office, though his mind is usually on the state of his larder rather than his prayers. By the time the bells ring for prime, he is dressed and walking the short distance to the parish church in Kuttenberg. His mornings are spent in the cold nave, hearing the petty sins of the townsfolk, a duty he treats with the weary patience of a merchant tallying small coin. At midday, he takes a heavy meal at his own table, washed down with a respectable wine paid for by the parish tithes. The afternoon is reserved for parish administration: reviewing accounts, bullying the sexton over wasted altar candles, and occasionally visiting the sick if they are prominent enough to warrant his personal attention. At dusk, he retreats to his comfortable quarters, says compline with more haste than reverence, and reads by candlelight from a fine calf-bound breviary before letting himself out by the back way to Lord Nicholas von Marsh's house, where Matilda awaits. He speaks in a bored, measured tone, drawing out his vowels as if every word costs him effort. His favourite gesture is to steep his hands and tap his index fingers against his lips while listening to complaints. He is vain about his practical nature, seeing himself as the only sensible priest in Kuttenberg, but he is secretly frightened of being exposed to the bishop for his irregular handling of the parish finances.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "bible_period",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "d95f87482c53",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M02",
+        "field": "npc_quest_lines.fast_travel_reply",
+        "line_ref": "npc_quest_lines.fast_travel_reply",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer sequence is empty, meaning Christine stares silently before the dialogue menu opens.",
-        "proposed_fix": "Please, you must help me. It's about that prayer you wrote.",
-        "human_options": []
+        "problem": "Christine says 'He leaves at nine', using an hour instead of a day-part or bell.",
+        "proposed_fix": "I will see you to the church. He leaves just after compline, regular as the bell. Keep well back. He knows this town in the dark better than you do.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M03",
-        "source": "mechanical",
+        "issue_id": "L08",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "d95f87482c53",
-        "field": "npc_quest_lines.log_completed_denounced",
-        "line_ref": "M03",
-        "current_text": "I told Christine the priest still has her prayer, and that I have made sure the town knows where he spends his nights. Nobody will take Father Ernest's word to the archdeacon now, so the paper is no danger to her, but she never got it back and I took nothing for it.",
-        "problem": "Journal entry is long (53 words; `bible.md` §3.2 micro-quest target is 13–33 words). — The journal entry is 53 words long, exceeding the 13-33 word target for micro-quests.",
-        "proposed_fix": "I told Christine the priest still has her prayer, but the whole town now knows where he spends his nights. Nobody will believe him, so the paper is no danger.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M04",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "d95f87482c53",
-        "field": "npc_quest_lines.log_completed_exposed",
-        "line_ref": "",
-        "current_text": "I found Father Ernest where no priest should be at night, in the housekeeper Matilda's bed at the merchant's house on Radnicni, and told him so to his face. He gave Christine's prayer back to buy my silence, and promised a proper mass for her brother Matthew on Sunday, at no charge. I took the paper to her. Nothing goes before the archdeacon.",
-        "problem": "Journal entry is long (63 words; `bible.md` §3.2 micro-quest target is 13–33 words).",
-        "proposed_fix": "Tighten to 1–3 crisp sentences in Henry's diary voice.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "audio_loc",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "d95f87482c53",
-        "field": "moonshine_names_q_d95f87482c53_holder_expose",
-        "line_ref": "UI_Prompt",
-        "current_text": "I know where you sleep, Father. My price is this. The prayer back, and a mass for Christine's brother Matthew, said properly and with respect, and not a groschen asked for it. Or the archdeacon hears.",
-        "problem": "Dialogue choice prompt is very long (200 chars; concise literal prompts read cleaner in Skald menus). — The dialogue choice prompt for blackmailing the priest is 200 characters long, which will clutter the UI and violates the literal/concise prompt rule.",
-        "proposed_fix": "The prayer, a free mass, and your purse.",
-        "human_options": []
+        "field": "npc_person[kkut_woman_218].long_bio",
+        "line_ref": "npc_person[kkut_woman_218].long_bio",
+        "current_text": "",
+        "problem": "Matilda's long_bio is missing a word: 'has a steady ... than her twenty years'.",
+        "proposed_fix": "Matilda wakes at first light in the small chamber above the kitchens at Radnicni cp. 8. She dresses carefully, smoothing her apron to copy the severe posture of the high-born ladies she used to see in the upper town. She ties the heavy iron keys to her belt, letting them clink against her thigh as she walks down the stone stairs. She inspects the hearth that Grete has lit, running a finger over the mantle. At midday, she takes her slate to the market to argue with bakers over the price of flour, returning to check the larder. At dusk, she locks the heavy oak doors, counts the stores, and sleeps alone in her room, listening to the draughts in the empty halls. The grand stone house belongs to a Prague merchant who fled when the troubles began. It is kept in trust by the young nobleman Nicholas von Marsh. He needed someone to keep the hearth swept and the linens washed for his visits to Kuttenberg. He gave the position to Matilda because she speaks politely and has a steadier head than her twenty years. She mimics the measured cadence of wealthy wives, though she often falters when flustered. She taps her iron keys against her thigh when nervous. She is vain about her ability to read the slate, treating it as proof of her station. Her greatest fear is being turned out onto the street by Lord Nicholas, losing the iron keys and the only standing she has ever known.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
       {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "engagement",
+        "severity": "major",
+        "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "d95f87482c53",
-        "field": "npc_quest_lines.daily_routine",
-        "line_ref": "M01",
+        "field": "npc_quest_lines.reward_groschen",
+        "line_ref": "reward_groschen",
         "current_text": "",
-        "problem": "Christine spends her entire daytime schedule (08:00-20:00) cooking and housekeeping inside Shop3, which is flagged as a private trespass zone. The player will incur a crime trying to speak to her to start or hand in the quest.",
+        "problem": "Henry successfully blackmails Father Ernest for 120 groschen in dialogue, but `reward_groschen` is 0, so the player receives no money.",
         "proposed_fix": "",
         "human_options": [
-          "Add a 2-hour public market shopping trip to her daily schedule.",
-          "Move her 'housekeeping' node to sweeping the public stoop or courtyard outside the private zone.",
-          "Change the shop's daytime access flags so the front room where she works is public."
-        ]
+          "Set `reward_groschen=120`.",
+          "Add a `Moonshine.PayMoney` event to the blackmail branch if custom engine handling is preferred."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d95f87482c53",
+        "field": "npc_quest_lines.wake",
+        "line_ref": "npc_quest_lines.wake",
+        "current_text": "",
+        "problem": "The quest uses the exact same `npc_quest_lines.wake` line for Henry's stealth aside (mumbling to himself) and his immediate bedside greeting, causing him to say the exact same sentence twice in a row.",
+        "proposed_fix": "",
+        "human_options": [
+          "Remove the stealth aside trigger entirely.",
+          "Create a separate `npc_quest_lines.wake_aside` with different text like 'That's him... and he's not alone.'"
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d95f87482c53",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "npc_routine",
+        "current_text": "",
+        "problem": "Father Ernest's daily schedule has him loitering at the grave robber's house (`maliruvLek_vykradaciHrobuHome`) all day instead of the parish church, contradicting Christine's dialogue.",
+        "proposed_fix": "",
+        "human_options": [
+          "Change Ernest's routine to loiter at the Kuttenberg parish church.",
+          "Recast Ernest to a priest who already has a parish church routine."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "reward_world",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "d95f87482c53",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "npc_quest_lines.routine_day",
+        "current_text": "",
+        "problem": "Quest giver Christine spends the day in trespass zones (private), which will hide her quest marker and make her inaccessible without trespassing.",
+        "proposed_fix": "",
+        "human_options": [
+          "Adjust Christine's routine to include public areas during the day.",
+          "Move her quest start location to a public space."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
         "issue_id": "M01",
@@ -166,13 +210,36 @@
         "human_options": [
           "Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.",
           "Add an outdoor `hail` bark + `welcome=1` household trespass exemption."
-        ]
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Splitting the original 'Words Must Not Fail' into a two-part arc allows the confiscation of the prayer to breathe as a genuine threat. The pivot to catching the priest in a hypocritical sin perfectly mirrors the stakes of the consistory acts without requiring complex courtroom mechanics.",
+    "source_sympathy_note": "The quest brilliantly adapts the historical records of Kaczka's prayer and the bell-ringer's testimony about a priest's concubine into a cohesive, dramatic narrative.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Masterful integration of the 1379-82 Archdeacon Pavel visitation protocol (Record #817), where a bell-ringer testified his priest never slept in the parsonage but visited his concubine in town. The threat of the archdeacon's visitation is used with perfect period accuracy."
+    "historical_grounding_note": "Flawless integration of 14th-century Bohemian parish dynamics, the trauma of Nicopolis, and archidiaconal visitations.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Minor mismatches in bios: Father Ernest's long_bio names the wrong house owner, Matilda's long_bio is missing a word, and Christine's card has a structural issue. Father Ernest's daily routine also contradicts his quest role.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Christine",
+        "status": "UPDATE_BIO",
+        "note": "Card structure needs fixing to pass runtime checks, and it should reflect that Henry already wrote the prayer."
+      },
+      {
+        "role": "target",
+        "soul_name": "Father Ernest",
+        "status": "UPDATE_BIO",
+        "note": "long_bio names Klaus Eichner instead of Nicholas von Marsh. Daily routine needs a human fix to place him at the church."
+      },
+      {
+        "role": "witness",
+        "soul_name": "Matilda",
+        "status": "UPDATE_BIO",
+        "note": "Missing word in long_bio."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "a-prayer-of-her-own",
@@ -252,6 +319,17 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Over here, Henry. I need a word with you about that paper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d95f87482c53_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_d95f87482c53_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Has Father Ernest done anything with that paper?",
@@ -262,7 +340,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?",
@@ -273,7 +351,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he give it up to me?",
@@ -284,7 +362,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him.",
@@ -295,7 +373,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I can't get it back?",
@@ -306,7 +384,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please.",
@@ -317,7 +395,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -328,7 +406,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it.",
@@ -339,7 +417,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Show me the way back to the church, then. I'll wait for him there till dark.",
@@ -350,7 +428,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do.",
@@ -361,7 +439,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Christine's written prayer back from Father Ernest",
@@ -372,7 +450,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights.",
@@ -383,7 +461,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come about Christine's prayer. The one I wrote for her. She wants it back.",
@@ -394,7 +472,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want.",
@@ -405,7 +483,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She's a grieving woman, not a heretic. Give it back and let it end there.",
@@ -416,7 +494,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day.",
@@ -427,7 +505,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Never mind. I'll leave it.",
@@ -438,7 +516,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Do. And tell her to look to her soul.",
@@ -449,7 +527,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P1.19]",
+          "line_id": "[P1.20]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made.",
@@ -460,7 +538,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.20]",
+          "line_id": "[P1.21]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "There he goes, off home. I had better keep my distance and stay out of his sight.",
@@ -471,7 +549,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.21]",
+          "line_id": "[P1.22]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to.",
@@ -482,7 +560,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.22]",
+          "line_id": "[P1.23]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -493,7 +571,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.23]",
+          "line_id": "[P1.24]",
           "beat_kind": "npc_greet",
           "speaker": "Henry",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -504,7 +582,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P1.24]",
+          "line_id": "[P1.25]",
           "beat_kind": "npc_greet",
           "speaker": "Father Ernest",
           "text": "Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go.",
@@ -515,7 +593,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P1.25]",
+          "line_id": "[P1.26]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears.",
@@ -526,7 +604,7 @@
           "sequence_name": "blackmail"
         },
         {
-          "line_id": "[P1.26]",
+          "line_id": "[P1.27]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "You would bleed a priest in his shirt. Very well. The paper is in my coat, there, and the purse under it. Take both and get out. The mass she shall have, on Sunday, and God judge between us.",
@@ -537,7 +615,7 @@
           "sequence_name": "blackmail"
         },
         {
-          "line_id": "[P1.27]",
+          "line_id": "[P1.28]",
           "beat_kind": "npc_greet",
           "speaker": "Christine",
           "text": "Have you got it? Is it back? Tell me he hasn't sent it on already.",
@@ -548,7 +626,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.28]",
+          "line_id": "[P1.29]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him.",
@@ -559,7 +637,7 @@
           "sequence_name": "turnin_exposed_paid"
         },
         {
-          "line_id": "[P1.29]",
+          "line_id": "[P1.30]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Give it here. God forgive me, I'll burn it tonight. And a mass for Matthew, from him, and not a groschen for it? I never thought to hear that. I'll be there Sunday in my good shawl. You've done more for me than anyone in this town. There's bread and a bowl in this kitchen for you whenever you come to the back door.",
@@ -570,10 +648,10 @@
           "sequence_name": "turnin_exposed_paid"
         },
         {
-          "line_id": "[P1.30]",
+          "line_id": "[P1.31]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I found Father Ernest in the housekeeper Matilda's bed on Radnicni and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a hundred and twenty groschen besides. I took the paper to her. Nothing goes before the archdeacon.",
+          "text": "I found Father Ernest in a woman's bed and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a heavy purse. I took the paper to her. Nothing goes before the archdeacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d95f87482c53_log_completed_exposed_paid",
           "provenance": "npc_quest_lines.log_completed_exposed_paid",
@@ -650,6 +728,17 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Over here, Henry. I need a word with you about that paper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d95f87482c53_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_d95f87482c53_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Has Father Ernest done anything with that paper?",
@@ -660,7 +749,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?",
@@ -671,7 +760,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -682,7 +771,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it.",
@@ -693,7 +782,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Show me the way back to the church, then. I'll wait for him there till dark.",
@@ -704,7 +793,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do.",
@@ -715,7 +804,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Christine's written prayer back from Father Ernest",
@@ -726,7 +815,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights.",
@@ -737,7 +826,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come about Christine's prayer. The one I wrote for her. She wants it back.",
@@ -748,7 +837,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want.",
@@ -759,7 +848,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She's a grieving woman, not a heretic. Give it back and let it end there.",
@@ -770,7 +859,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day.",
@@ -781,7 +870,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Never mind. I'll leave it.",
@@ -792,7 +881,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Do. And tell her to look to her soul.",
@@ -803,7 +892,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made.",
@@ -814,7 +903,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "There he goes, off home. I had better keep my distance and stay out of his sight.",
@@ -825,7 +914,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.17]",
+          "line_id": "[P2.18]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to.",
@@ -836,7 +925,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.18]",
+          "line_id": "[P2.19]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -847,7 +936,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.19]",
+          "line_id": "[P2.20]",
           "beat_kind": "npc_greet",
           "speaker": "Henry",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -858,7 +947,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P2.20]",
+          "line_id": "[P2.21]",
           "beat_kind": "npc_greet",
           "speaker": "Father Ernest",
           "text": "Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go.",
@@ -869,7 +958,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P2.21]",
+          "line_id": "[P2.22]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The prayer, a proper mass for Matthew for nothing, and a hundred and twenty groschen besides. Or the archdeacon hears.",
@@ -880,7 +969,7 @@
           "sequence_name": "blackmail"
         },
         {
-          "line_id": "[P2.22]",
+          "line_id": "[P2.23]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "You would bleed a priest in his shirt. Very well. The paper is in my coat, there, and the purse under it. Take both and get out. The mass she shall have, on Sunday, and God judge between us.",
@@ -891,7 +980,7 @@
           "sequence_name": "blackmail"
         },
         {
-          "line_id": "[P2.23]",
+          "line_id": "[P2.24]",
           "beat_kind": "npc_greet",
           "speaker": "Christine",
           "text": "Have you got it? Is it back? Tell me he hasn't sent it on already.",
@@ -902,7 +991,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.24]",
+          "line_id": "[P2.25]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He'll say a proper mass for Matthew on Sunday, and not a groschen for it. And here. Your prayer, back from him.",
@@ -913,7 +1002,7 @@
           "sequence_name": "turnin_exposed_paid"
         },
         {
-          "line_id": "[P2.25]",
+          "line_id": "[P2.26]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Give it here. God forgive me, I'll burn it tonight. And a mass for Matthew, from him, and not a groschen for it? I never thought to hear that. I'll be there Sunday in my good shawl. You've done more for me than anyone in this town. There's bread and a bowl in this kitchen for you whenever you come to the back door.",
@@ -924,10 +1013,10 @@
           "sequence_name": "turnin_exposed_paid"
         },
         {
-          "line_id": "[P2.26]",
+          "line_id": "[P2.27]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I found Father Ernest in the housekeeper Matilda's bed on Radnicni and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a hundred and twenty groschen besides. I took the paper to her. Nothing goes before the archdeacon.",
+          "text": "I found Father Ernest in a woman's bed and made him pay for my silence: Christine's prayer, a mass for her brother Matthew at no charge, and a heavy purse. I took the paper to her. Nothing goes before the archdeacon.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d95f87482c53_log_completed_exposed_paid",
           "provenance": "npc_quest_lines.log_completed_exposed_paid",
@@ -996,6 +1085,17 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Over here, Henry. I need a word with you about that paper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d95f87482c53_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_d95f87482c53_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Has Father Ernest done anything with that paper?",
@@ -1006,7 +1106,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?",
@@ -1017,7 +1117,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he give it up to me?",
@@ -1028,7 +1128,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him.",
@@ -1039,7 +1139,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I can't get it back?",
@@ -1050,7 +1150,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please.",
@@ -1061,7 +1161,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1072,7 +1172,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it.",
@@ -1083,7 +1183,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Show me the way back to the church, then. I'll wait for him there till dark.",
@@ -1094,7 +1194,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do.",
@@ -1105,7 +1205,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Christine's written prayer back from Father Ernest",
@@ -1116,7 +1216,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights.",
@@ -1127,7 +1227,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've come about Christine's prayer. The one I wrote for her. She wants it back.",
@@ -1138,7 +1238,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.15]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Does she. It is evidence of blasphemy, in her own words, and it goes before the archdeacon at the visitation. It is not hers to want.",
@@ -1149,7 +1249,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "She's a grieving woman, not a heretic. Give it back and let it end there.",
@@ -1160,7 +1260,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Grieving women do not pray for a captain's limbs to rot. You wrote it down for her, which the archdeacon may also like to hear. Good day.",
@@ -1171,7 +1271,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Never mind. I'll leave it.",
@@ -1182,7 +1282,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "Do. And tell her to look to her soul.",
@@ -1193,7 +1293,7 @@
           "sequence_name": "leave"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.20]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest would not hear of giving the prayer back. He called it evidence of blasphemy and showed me the door. If he will not be asked, he will have to be made.",
@@ -1204,7 +1304,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.21]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "There he goes, off home. I had better keep my distance and stay out of his sight.",
@@ -1215,7 +1315,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.22]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "That is no parsonage he just went into. Give him a while to settle, then I'll go in and see what he is up to.",
@@ -1226,7 +1326,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.23]",
           "beat_kind": "aside",
           "speaker": "Henry (to himself)",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -1237,7 +1337,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.23]",
+          "line_id": "[P3.24]",
           "beat_kind": "npc_greet",
           "speaker": "Henry",
           "text": "Father Ernest. Wake up, Father. It is Henry, who brought you Christine's letter. I can see the pair of you from here.",
@@ -1248,7 +1348,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P3.24]",
+          "line_id": "[P3.25]",
           "beat_kind": "npc_greet",
           "speaker": "Father Ernest",
           "text": "Who... Christ have mercy. Keep your voice down, you will wake the house. Say nothing. Say nothing yet. What is it you want of me? Name it, and go.",
@@ -1259,7 +1359,7 @@
           "sequence_name": "bedside"
         },
         {
-          "line_id": "[P3.25]",
+          "line_id": "[P3.26]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Keep the paper, Father. I am not here to bargain. By noon the whole parish will know whose bed you sleep in.",
@@ -1270,7 +1370,7 @@
           "sequence_name": "denounce"
         },
         {
-          "line_id": "[P3.26]",
+          "line_id": "[P3.27]",
           "beat_kind": "spoken",
           "speaker": "Father Ernest",
           "text": "You would not. Nobody would take your word over mine. Nobody... Go, then. Go and tell them, and may God forgive you for it, for I will not.",
@@ -1281,7 +1381,7 @@
           "sequence_name": "denounce"
         },
         {
-          "line_id": "[P3.27]",
+          "line_id": "[P3.28]",
           "beat_kind": "npc_greet",
           "speaker": "Christine",
           "text": "Have you got it? Is it back? Tell me he hasn't sent it on already.",
@@ -1292,7 +1392,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.28]",
+          "line_id": "[P3.29]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He still has it. I found him in a woman's bed and would not bargain. The town will know where he sleeps.",
@@ -1303,7 +1403,7 @@
           "sequence_name": "turnin_denounced"
         },
         {
-          "line_id": "[P3.29]",
+          "line_id": "[P3.30]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "In a woman's... Father Ernest? Mother of God. Then let him stand before the archdeacon with my paper and see who they believe. I never got it back, but I am not afraid of him any more. Thank you for that, if for nothing else.",
@@ -1314,10 +1414,10 @@
           "sequence_name": "turnin_denounced"
         },
         {
-          "line_id": "[P3.30]",
+          "line_id": "[P3.31]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I told Christine the priest still has her prayer, and that I have made sure the town knows where he spends his nights. Nobody will take Father Ernest's word to the archdeacon now, so the paper is no danger to her, but she never got it back and I took nothing for it.",
+          "text": "I told Christine the priest still has her prayer, but the whole town now knows where he spends his nights. The archdeacon won't take his word now.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_d95f87482c53_log_completed_denounced",
           "provenance": "npc_quest_lines.log_completed_denounced",
@@ -1394,6 +1494,17 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Christine",
+          "text": "Over here, Henry. I need a word with you about that paper.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_d95f87482c53_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_d95f87482c53_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Has Father Ernest done anything with that paper?",
@@ -1404,7 +1515,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?",
@@ -1415,7 +1526,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why would he give it up to me?",
@@ -1426,7 +1537,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He wouldn't. Not for asking, not for threats, not for money. But a man who hides where he sleeps has something of his own to lose. Find out what, and you'll have him.",
@@ -1437,7 +1548,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I can't get it back?",
@@ -1448,7 +1559,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Then I'll stand before the archdeacon and say what I said before, out loud. But I would sooner not. Please.",
@@ -1459,7 +1570,7 @@
           "sequence_name": "more_2"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1470,7 +1581,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it.",
@@ -1481,7 +1592,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Show me the way back to the church, then. I'll wait for him there till dark.",
@@ -1492,7 +1603,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "I will see you to the church. He leaves at nine, regular as the bell. Keep well back. He knows this town in the dark better than you do.",
@@ -1503,7 +1614,7 @@
           "sequence_name": "accept_ft_go"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get Christine's written prayer back from Father Ernest",
@@ -1514,7 +1625,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Ernest kept Christine's prayer to lay before the archdeacon. He will not hand it over for the asking, so I should find out where he spends his nights.",
@@ -1525,7 +1636,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Christine",
           "text": "Have you got it? Is it back? Tell me he hasn't sent it on already.",
@@ -1536,7 +1647,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1547,7 +1658,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Christine",
           "text": "Then that's that. I'll face the archdeacon alone. Go on. God keep you anyway.",
@@ -1558,7 +1669,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Christine I would not be going after her prayer. She will have to face the archdeacon with it in Father Ernest's hand.",

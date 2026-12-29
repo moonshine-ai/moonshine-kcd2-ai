@@ -1,4 +1,4 @@
-# A Ghost from the Past (`e8d08a32ad66`) — Score: **80.5 / 100** (`AUTO_MEND_READY`)
+# A Ghost from the Past (`e8d08a32ad66`) — Score: **77.3 / 100** (`AUTO_MEND_READY`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** This is a highly compelling follow-up to the predecessor scene, letting Henry deal with the domestic fallout of the letter he delivered. The narrative capitalizes brilliantly on Henry's role as the messenger (e.g., Alan's panicked 'You brought the bloody thing!'). However, a few epistemic seams require tightening: Adleta's initial offer needs to supply Alan's 'old debt' excuse to justify Henry's knowledge on the lie branch, and the target-dead journal logs currently forget that Henry already knows who sent the letter. These are easily mended via AUTO_FIXABLE rewrites, resulting in a gold-standard sequential quest.
+**Summary:** A strong, historically grounded micro-quest that elegantly continues the 'Till Death Do Us Part' storyline. The domestic stakes and dialogue are highly authentic to KCD2's tone. The primary issues are a minor epistemic leak on the minimal-exposition path, a backwards-logic 'bribe' framing on the pay branch, and a bio inconsistency where Alan's ungated knowledge still claims his first wife is dead despite the events of the predecessor quest.
 
-**Player Experience:** Players will appreciate the continuity of seeing the immediate consequences of their delivery in the previous quest. The interaction where Alan lashes out at Henry for stirring the pot is a standout moment of narrative reactivity. Resolving the domestic tension by blackmailing Alan, taking a bribe, or telling Adleta the truth offers rich roleplaying, and the offscreen hospitality reward perfectly reinforces the grounded, peasant-level stakes of the world.
+**Player Experience:** Players will enjoy being caught in the middle of a tense domestic fallout after delivering the fateful letter. The confrontation with Alan feels earned, and the choices (tell the truth, lie to cover for him, or keep quiet) offer satisfying moral latitude. A few dialogue beats slightly break immersion if the player skips optional questions or pays Alan for info they already know.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **20.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **24.7** | 30.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
 | Character Voice & 1403 Period Craft | **22.9** | 25.0 |
 | Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **80.5** | **100.0** |
+| **Overall Quality Score** | **77.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **5 / 5** | The plot elegantly follows up on the previous quest, using Henry's status as the messenger to escalate the stakes. Alan's reaction is entirely logical and dramatically satisfying. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | Major slip on the 'giver_lied' branch, as Adleta never tells Henry about the 'old debt' excuse, making Henry's lie telepathic. Additionally, target-dead logs temporarily 'forget' that Henry knows Marika sent the letter. |
-| **Voice & Journal Fluency** | **4 / 5** | Strong character voices, particularly Alan's desperate outbursts. Missing walk-up hooks and generic accept/opener lines slightly detract from the flow. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless adherence to offscreen hospitality rules (empty reward_class is correctly mapped to a social promise). The domestic stakes are perfectly scaled. |
-| **Fun, Stakes & Agency** | **5 / 5** | Rich player agency with meaningful branches (threaten, pay, lie, truth) and excellent connective tissue to the previous quest. |
+| **Narrative Sense & Causality** | **4 / 5** | Plot causality and stakes are excellent. The score is held back by the 'pay' branch, where Henry essentially pays Alan for the privilege of keeping Alan's secret (reverse blackmail), and a journal entry that implies Henry is learning about Marika for the first time. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Mostly clean, but the minimal-exposition path allows Henry to magically cite Adleta's specific suspicions of a 'mistress and a bastard in Kuttenberg' during the persuade check without ever hearing them. |
+| **Voice & Journal Fluency** | **4 / 5** | NPC voices are earthy and grounded. Adleta's 'I ain't playing the fool for no man' leans slightly into American Western dialect, but the rest of the dialogue and the dry 'target dead' resolution are spot-on. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless execution of KCD2's domestic scale. The stakes are a marriage, a farm, and a hot supper at the back door. The offscreen hospitality reward perfectly matches the engine constraints. |
+| **Fun, Stakes & Agency** | **5 / 5** | High player agency with satisfying 'hear all sides' tension. The player holds the radioactive secret and can resolve the domestic dispute through honesty, complicity, or walking away. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Till Death Do Us Part*) | **`SYMPATHETIC`** | Splitting the complex 'Till Death Do Us Part' generated story into a sequential delivery followed by this domestic interrogation scene is excellent design. It maintains the core tension of the bigamist brewer/farmer while adhering to engine limits. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The bigamy situation perfectly mirrors the cited 1379-1382 Archdeaconry of Prague visitation records (#773, #951), capturing the messy reality of marital status and mobility in 14th-century Bohemia. |
+| **Source Story Adaptation** (`generated-stories.md`: *Till Death Do Us Part*) | **`SYMPATHETIC`** | The quest brilliantly compresses the historical bigamy case into a single household confrontation, using the messenger mechanic to tie the two wives together. Having the second wife suspect a mistress rather than a first wife is a highly plausible and dramatic engine adaptation. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Perfectly mirrors the 1379–1382 Visitation records of peasants (like Swacho the brewer) marrying by words of the present, abandoning spouses, and taking new wives in different villages. The threat of severe punishment (which historically brought excommunication and ecclesiastical penalties, if not always secular hanging) drives the tension authentically. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of a custom letter to the brewer, then a return with tell / lie; the second wife is a third talkable soul who needs a few lines. Paying for the lie is the existing money transfer. Nobody's routine changes; the marriage that breaks or doesn't lives in the cards.
@@ -89,30 +89,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Alan's ungated freeform knowledge contradicts the chronological fact that Henry already delivered the letter proving his wife is alive. Adleta's persona card also misstates her quest reward.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Adleta (`kpri_woman_7`) | housekeeper | villager_or_trade (~109g): clothes: Work dress; headwear: Women's straw hat | **`UPDATE_BIO`** | Persona card lists an incorrect reward (spare key instead of hot supper). |
+| **target** | Alan (`kpri_man_21`) | farmer | villager_or_trade (~134g): headwear: Coif, Round cap | **`UPDATE_BIO`** | Ungated knowledge topic 'marika_dead' still claims she died in a fire, which contradicts him speaking to the very messenger who just brought a letter from her. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`0` issues)
 
 _None — no structural, mechanic, or design blockers require human sign-off._
 
-### B. Auto-Fixable by Model Pass (`7` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MAJOR] L01** (epistemic) at `npc_quest_text.offer` (npc_quest_text.offer): Adleta never tells Henry that Alan's excuse is an 'old debt', making Henry's lie on the giver_lied branch a telepathic epistemic breach. It also lacks direct acknowledgment that Henry is the messenger.
-  - *Proposed Rewrite:* "You brought Alan that letter from Kuttenberg, so you might know why he turned white reading it. He claims it's an old debt, but I saw a woman's name on the fold. Get the truth out of him, and I'll promise you a hot supper at the back door and the good end of the joint."
-- **[MINOR] L02** (epistemic) at `npc_quest_text.log_target_dead` (npc_quest_text.log_target_dead): Henry claims 'before I could find out what the letter said', but he already knows its contents because he delivered it for Marika Bell. He only needed Alan's confession.
-  - *Proposed Rewrite:* "Alan died before I could get him to confess to Adleta. Now I have to go and break the news to her."
-- **[MINOR] L03** (epistemic) at `npc_quest_text.log_completed_dead` (npc_quest_text.log_completed_dead): Henry claims Alan passed away 'without ever revealing what the letter said' and leaves Henry with 'no answers', ignoring Henry's prior knowledge from the predecessor quest.
-  - *Proposed Rewrite:* "Alan passed away without admitting the truth to his wife. I brought the news to Adleta, leaving me with empty hands."
-- **[POLISH] L07** (narrative_sense) at `npc_quest_text.log_started` (npc_quest_text.log_started): The journal phrasing acts slightly as if Henry doesn't already know the letter is from Kuttenberg.
-  - *Proposed Rewrite:* "Adleta wants to know the truth about the Kuttenberg letter her husband Alan received. She's sure he's hiding a mistress, and wants me to get a confession out of him."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — greet_offer is empty, missing the vital walk-up hook.
-  - *Proposed Rewrite:* "You're the lad who brought that letter. A word with you!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Generic opener instead of reacting to the specific walk-up hook.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You seem troubled, Goodwife. Is it about the letter?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.accept` (npc_quest_lines.accept): `ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic accept line for an 'ask' quest.
-  - *Current:* "I'll help you."
-  - *Proposed Rewrite:* "I'll see if I can get him to talk."
+- **[MAJOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.persuade` (npc_quest_lines.persuade): If the player skips the optional 'more' node, Adleta never mentions her suspicions of a 'mistress and a bastard in Kuttenberg'. Henry magically knowing and citing this specific guess in the persuade check is an epistemic leak.
+  - *Proposed Rewrite:* "She thinks you're hiding a whore from her. If you don't tell the truth, she'll tear the house apart looking for proof."
+- **[MAJOR] L02** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.pay` (npc_quest_lines.pay): Henry pays Alan 10 groschen and says '...and I can keep it quiet', which is reverse blackmail. Henry should not be paying Alan for the privilege of keeping Alan's secret. The coin should be framed as help for Alan to flee.
+  - *Proposed Rewrite:* "Take this coin. You might need it if you have to run. Now tell me exactly what happened with Marika so I know what I'm dealing with."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_knowledge[kpri_man_21:marika_dead].text` (npc_knowledge[marika_dead]): Alan's ungated topic 'marika_dead' has him telling Henry 'My first wife Marika died six years ago'. Since this quest sequentially follows Henry delivering Marika's letter to Alan, telling the messenger that the sender is dead makes no sense.
+  - *Proposed Bio Update:* "My first wife Marika... God help me, I thought she died in a burning church six years ago. I built a whole new life here, and now that letter has ruined everything."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_told` (npc_quest_lines.log_told): The journal phrase 'Alan confessed to me that Marika really is his first wife' implies Henry is learning this for the first time, contradicting log_started ('I already know it's from his first wife').
+  - *Proposed Rewrite:* "Alan admitted he thought his first wife Marika burned in a fire six years ago. Now he's terrified Adleta will find out she's still alive."
+- **[MINOR] L05** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kpri_woman_7].card` (npc_person.card): Adleta's persona card states she will 'pay a stranger with the spare key to the master's chest', but in the quest she actually promises and rewards Henry with 'a hot supper at the back door'.
+  - *Proposed Bio Update:* "You are the practical heart of Zelinaruv dum. You speak loudly, you are direct, and you stand with your arms crossed to watch people. You want to know what was in the secret letter your husband Alan received; he claims it is an old debt, but you saw a woman's name on it and believe he has a mistress. You will promise a stranger a hot supper from your kitchen to get the truth out of him. You are also furious that Simon Carter will not return your best pruning knife lent at Candlemas."
+- **[POLISH] L06** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.greet_owed` (npc_quest_lines.greet_owed): 'I ain't playing the fool for no man' leans slightly into American Western dialect rather than Bohemian peasant voice.
+  - *Proposed Rewrite:* "Did you squeeze the truth out of Alan in the yard? I'm not playing the fool for him, not if he's hiding some harlot from me."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -134,15 +139,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows exceptionally well, especially Alan's recognition of Henry as the messenger. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Epistemic flow works once the offer is rewritten to explicitly mention the debt. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to threaten works perfectly for Henry's tougher persona. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Valid and responsive. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Alan taking the hush money to fund his potential escape is a great detail. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **MINOR_ISSUES** | Henry cites the 'old debt' excuse without having heard it from Alan or Adleta. Fixable by editing the offer text. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Adleta's angry dismissal is very much in character. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Logs claim Henry failed to 'find out what the letter said', contradicting his prior knowledge. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard early exit. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows perfectly with full exposition. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Epistemic leak in the persuade check. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **MINOR_ISSUES** | Inherits the epistemic leak from the persuade attempt. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Threatening to expose him to the village works logically and narratively. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Reverse blackmail logic; Henry shouldn't pay to keep Alan's secret. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Lying to cover for Alan works smoothly. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | Refusing to tell Adleta results in a highly authentic, angry dismissal. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Excellent, dry gallows-humor resolution. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard abandonment. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -155,34 +160,35 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Adleta:** *"Alan got a letter with a woman's name on it. He just shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint."*
-3. **Pick Choice:** `"Why not ask him about it yourself?"` → **Henry:** *"Why not ask him about it yourself?"*
-4. **Adleta:** *"I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Adleta:** *"Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down."*
-7. **HUD Objective:** `Find out from Alan about the letter.`
-8. **Journal Entry:** *"Adleta wants to know what was in the letter her husband Alan received. She's sure he's hiding a Kuttenberg mistress, but I need to ask him myself."*
-9. **Pick Choice:** `"Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth."` → **Henry:** *"Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth."*
-10. **Alan:** *"You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory."*
-11. **Pick Choice:** `"She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof."` → **Henry:** *"She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof."*
-12. **Alan:** *"Christ almighty... It's worse. The letter was from Marika. My first wife. Pavlena told me she burned in the church, but she's alive. If anyone finds out, I'll hang."*
-13. **Journal Entry:** *"Alan finally admitted the letter was from his first wife, Marika, who did not burn in the church after all."*
-14. **Opening Greeting (Adleta):** *"Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me."*
-15. **Pick Choice:** `"It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg."` → **Henry:** *"It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg."*
-16. **Adleta:** *"His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me."*
-17. **Journal Entry:** *"I told Adleta that Alan's first wife is alive, and she handed over her promised reward."*
+1. **Opening Greeting (Adleta):** *"You there! I need someone to talk sense into my husband before I take a broom to him."*
+2. **Pick Choice:** `"You seem riled up. What's the matter?"` → **Henry:** *"You seem riled up. What's the matter?"*
+3. **Adleta:** *"Alan got a letter with a woman's name on it. He claims it's just an old debt, but he shouts when I ask. Get the truth out of him in the yard, and I'll promise you a hot supper at the back door and the good end of the joint."*
+4. **Pick Choice:** `"Why not ask him about it yourself?"` → **Henry:** *"Why not ask him about it yourself?"*
+5. **Adleta:** *"I tried, but he just shouted at me and locked himself in his silence. He won't tell his wife, but he might tell a stranger who stands their ground."*
+6. **Pick Choice:** `"I'll talk to him for you."` → **Henry:** *"I'll talk to him for you."*
+7. **Adleta:** *"Good. You'll find him just a few steps from here, working in the yard or the barn. Don't let him shout you down."*
+8. **HUD Objective:** `Find out from Alan about the letter.`
+9. **Journal Entry:** *"Adleta wants to know the truth about the letter I brought for her husband Alan. I already know it's from his first wife, but I should see if he's willing to tell her."*
+10. **Pick Choice:** `"Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth."` → **Henry:** *"Adleta sent me. She saw the woman's name on the letter I brought you and wants to know the truth."*
+11. **Alan:** *"You brought the bloody thing, you tell Adleta! It's a demand for an old debt, and if I don't pay it, I'll end up in the pillory."*
+12. **Pick Choice:** `"She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof."` → **Henry:** *"She thinks you have a mistress and a bastard in Kuttenberg. If you don't tell her, she'll tear the house apart looking for proof."*
+13. **Alan:** *"Christ almighty... It's worse. The letter was from Marika. My first wife. Pavlena told me she burned in the church, but she's alive. If anyone finds out, I'll hang."*
+14. **Journal Entry:** *"Alan confessed to me that Marika really is his first wife, who didn't burn in the fire after all. He's terrified of Adleta finding out."*
+15. **Opening Greeting (Adleta):** *"Did you squeeze the truth out of Alan in the yard? I ain't playing the fool for no man, not if he's hiding some harlot from me."*
+16. **Pick Choice:** `"It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg."` → **Henry:** *"It wasn't a mistress. His first wife didn't burn in the fire, she's alive in Kuttenberg."*
+17. **Adleta:** *"His first wife? God almighty, a bigamist. Come to the back door whenever you like for a hot supper and the good end of the joint. Now leave me."*
+18. **Journal Entry:** *"I told Adleta that Alan's first wife is alive, and she handed over her promised reward."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"It wasn't a mistress. His first wife didn't burn…"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"Tell me the whole truth, or I'll go to the villa…"` → `"It wasn't a mistress. His first wife didn't burn…"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"Tell me the whole truth, or I'll go to the villa…"` → `"It wasn't a mistress. His first wife didn't burn…"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"How about a purse for your trouble? Tell me what…"` → `"It wasn't a mistress. His first wife didn't burn…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"He's telling the truth. It's just a reminder of …"`
-- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"I spoke to him, but I'm not going to tell you wh…"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Alan is dead, so you won't be getting any answer…"`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why not ask him about it yourself?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You seem riled up. What's the matter?"` → `"I'll talk to him for you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"It wasn't a mistress. His first wife didn't burn…"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"Adleta sent me. She saw the woman's name on the …"` → `"Tell me the whole truth, or I'll go to the villa…"` → `"It wasn't a mistress. His first wife didn't burn…"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"Tell me the whole truth, or I'll go to the villa…"` → `"It wasn't a mistress. His first wife didn't burn…"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"How about a purse for your trouble? Tell me what…"` → `"It wasn't a mistress. His first wife didn't burn…"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"He's telling the truth. It's just a reminder of …"`
+- **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"Adleta sent me. She saw the woman's name on the …"` → `"She thinks you have a mistress and a bastard in …"` → `"I spoke to him, but I'm not going to tell you wh…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You seem riled up. What's the matter?"` → `"I'll talk to him for you."` → `"Alan is dead, so you won't be getting any answer…"`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You seem riled up. What's the matter?"` → `"Why not ask him about it yourself?"` → `"I'll talk to him for you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

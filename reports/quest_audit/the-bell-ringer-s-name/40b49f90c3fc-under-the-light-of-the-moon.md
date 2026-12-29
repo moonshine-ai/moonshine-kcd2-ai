@@ -1,4 +1,4 @@
-# Under the Light of the Moon (`40b49f90c3fc`) — Score: **65.1 / 100** (`BLOCKED`)
+# Under the Light of the Moon (`40b49f90c3fc`) — Score: **50.0 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A moody, incredibly well-written, and dramatically satisfying climax to the 'In the Stocks' quest chain. The ambush twist and the subsequent spare/kill moral choice are beautifully executed with top-tier KCD2 dialogue. However, the scene suffers from a critical mechanical inversion where Henry accidentally pays the sacristan textually extorts him, a technical schedule mismatch, and placeholders in the abandon path.
+**Summary:** The scene delivers a dramatic and narratively satisfying conclusion to the 'In the Stocks' chain, featuring a tense confrontation and a moonlight ambush that forces the corrupt sacristan into a corner. However, it suffers from a critical mechanical disconnect: the dialogue and journals describe a 3v1 ambush by 'two hired men,' but standard `kind=duel` only triggers a 1v1 fight against the target without custom spawn mechanics. Compounding this, Paul has `combat_level=none`, meaning he will instantly cower when the duel starts, rendering the climax fundamentally broken. Additionally, the text hallucinates that Paul digs graves and visits a tavern, contradicting his sacristan persona and static engine schedule.
 
-**Player Experience:** Players will be highly engaged by the sudden escalation from parish blackmail to a moonlight ambush. Henry's lines during the spare and kill resolutions are punchy, grounded, and perfectly in character. The immersion is broken mechanically if they spare Paul (losing 20 groschen instead of gaining his purse) or if they try to abandon the duel (which bizarrely triggers generic fetch-quest refusal dialogue).
+**Player Experience:** Players expecting a thrilling 3v1 ambush will be completely bewildered when the duel starts and no hired men appear, while Paul instantly drops to his knees begging because he has no combat AI to fight back. If the player declines the duel, Henry bizarrely uses a generic 'I can't help you with this errand' line, breaking immersion.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
 | Mechanical, Graph & Parity Health | **23.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **23.9** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **18.7** | 20.0 |
-| **Overall Quality Score** | **65.1** | **100.0** |
+| Narrative Sense & Epistemic Hygiene | **13.7** | 30.0 |
+| Character Voice & 1403 Period Craft | **15.5** | 25.0 |
+| Fun, Human Stakes & Player Agency | **15.8** | 20.0 |
+| **Overall Quality Score** | **50.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The core plot is fantastic and the stakeout/ambush logic is sound, but the extortion economics are mathematically inverted in the engine, and the abandon logic relies on completely inappropriate generic helper templates. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Perfect. Henry uses knowledge logically acquired in the predecessor scene to pressure Paul, and the note found on the body works flawlessly with the corpse-looting mechanics. |
-| **Voice & Journal Fluency** | **4 / 5** | The dialogue during the confrontation and resolution is exceptionally strong, matching KCD2's dry, unsentimental tone perfectly (especially Henry's kill dialogue). Dragged down only by the generic abandon placeholders and a slight redundancy in the accept stitching. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Excellent period texture and believable stakes, but violates the strict offscreen technical limits by promising the player can meet Paul at the tavern in the evening, directly contradicting his coded 08:00-20:00 schedule at the gravedigger's parcel. |
-| **Fun, Stakes & Agency** | **5 / 5** | The ambush twist structurally fulfills the promise of a showdown with the sinister sacristan. The spare/kill choice feels appropriately weighty, and looting a mysterious note of initials ties the local dispute into a compelling larger narrative. |
+| **Narrative Sense & Causality** | **1 / 5** | Blocker. The entire premise of the ambush is mechanically impossible because it hallucinates two unspawned thugs, and the only actual opponent has combat_level=none. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Strong epistemic gating across the board. Minor conversational stitching awkwardness where Henry immediately fast travels right after being told to wait for evening. |
+| **Voice & Journal Fluency** | **3 / 5** | Paul's 'I've one dug' breaks his sacristan voice; Henry's 'I can't help you with this after all' breaks the context of refusing a duel. Otherwise, the dialogue is quite sharp. |
+| **1403 Bohemia & Bible Fit** | **3 / 5** | The tavern location heavily contradicts the engine's daily schedule limits. Good mundane grounding and period texture otherwise. |
+| **Fun, Stakes & Agency** | **4 / 5** | The concept of the moonlight ambush and the final confrontation with the corrupt sacristan is very compelling, even if mechanically flawed in execution. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | Expanding the historical visitation report of a corrupt sacristan into a multi-part parish noir that culminates in a back-alley ambush and a spare/kill choice is an excellent, highly sympathetic adaptation of the source premise. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects 1403 Bohemia's parish politics, the threat of the bailiff, and minor clergy skimming parish funds, maintaining the earthy, mundane tone of the historical 1379 Visitation record. |
+| **Source Story Adaptation** (`generated-stories.md`: *In the Stocks*) | **`SYMPATHETIC`** | The expansion of a simple retrieval sketch into a four-part noir chain ending in a moonlight ambush is an explicitly documented and highly dramatic adaptation that captures the spirit of the source. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Perfectly grounded in the period reality of corrupt church officials, parish politics, and the archival visitations regarding stolen ornaments. |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded from a single retrieval sketch into a four-part parish noir ('In the Stocks' -> 'Back on the Altar' -> 'A Witness Before the Bailiff' -> 'Under the Light of the Moon'), adding Elsbeth the gravedigger's housegirl, a gate-watch shift clue in Paul Schmidt's chest, Benesh's fear of retaliation, and a moonlight yard ambush with a spare-or-kill choice.
@@ -90,25 +90,34 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Paul's dialogue clashes with his sacristan persona by claiming he digs graves, and his physical KCD2 body runs an agricultural 'farming' routine which mismatches his vain, loitering character.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Paul Schmidt (`kkut_man_51`) | gravedigger | noble (~1393g): clothes: Courtier's coat; headwear: Brocade hood | **`RECAST_NPC`** | His assigned engine body runs a 12-hour farming routine and has vanilla_occ=gravedigger, leading the writer to give him out-of-character dialogue about digging graves despite his bio defining him as a vain sacristan. |
+| **target** | Paul Schmidt (`kkut_man_51`) | gravedigger | noble (~1393g): clothes: Courtier's coat; headwear: Brocade hood | **`RECAST_NPC`** | Bio, appearance, and schedule checked. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`2` issues)
 
-- **[BLOCKER] L01** (reward_world) at `npc_quest_lines.pay_groschen` (Mechanics): The quest slate has `pay_groschen=20` and `reward_groschen=0`. This means Henry will pay Paul 20 groschen when sparing him, directly contradicting the narrative where Henry extorts Paul for 'his purse, every groschen in it, for his life'.
-  - **Option 1:** Change `pay_groschen` to 0 and set `reward_groschen` to a substantial payout (e.g., 150-300 groschen) to reflect Henry taking Paul's savings.
-  - **Option 2:** Remove `pay_groschen` entirely and add a physical coin purse item to `reward_class`.
-- **[MAJOR] L02** (bible_period) at `npc_quest_text.offer` (P1.03): Paul tells Henry to meet him at the tavern in the evening to trigger the fast travel, but Paul's daily schedule strictly keeps him at the gravedigger's house (`ceska parcel02`) all day. The player will never find him at the tavern.
-  - **Option 1:** Rewrite Paul's `offer` and `agreed` dialogue to tell Henry to find him at his lodgings/yard in the evening instead of the tavern.
-  - **Option 2:** Override Paul's schedule metadata to ensure he actually visits Havel's tavern in the evening.
+- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.kind` (kind): The quest text and journals ('Two armed men came at me from behind', 'Paul's two hired men are down') depict an ambush by hired thugs. However, `kind=duel` only supports a 1v1 fight against the target, and no custom spawn mechanics are present. Furthermore, Paul has `combat_level=none`, meaning he will instantly cower, ending the 'ambush' immediately without a fight.
+  - **Option 1:** Add a custom engine mechanic to spawn two hostile thugs during the duel while Paul cowers.
+  - **Option 2:** Rewrite the quest text entirely to be a 1v1 duel against Paul, and give Paul a basic combat_level so he can fight.
+- **[MAJOR] L02** (bible_period) at `npc_quest_text.offer` (P1.03): Paul claims Henry can find him 'in the tavern' any evening, but Paul's daily engine routine never visits a tavern; he stays at `ceska parcel02` (the gravedigger's yard) 24/7. This violates the strict technical limit against contradicting an NPC's schedule.
+  - **Option 1:** Rewrite offer, log_started, and objective to say Henry can find him 'at my lodgings' or 'in the yard' any evening, matching his actual engine location.
+  - **Option 2:** Assign Paul a custom schedule profile that actually includes a tavern visit in the evening.
 
 ### B. Auto-Fixable by Model Pass (`3` issues)
 
-- **[MAJOR] L03** (voice_fluency) at `npc_quest_lines.abandon` (P3.11): Henry uses generic fetch-quest refusal dialogue ('I can't help you with this after all') to back down from a deadly ambush/duel.
-  - *Proposed Rewrite:* "I've changed my mind. I'm not going to any yard."
-- **[MAJOR] L04** (voice_fluency) at `npc_quest_lines.give_up_reply` (P3.12): Paul responds to Henry backing out of a duel with generic fetch-quest acceptance dialogue ('So be it. I'll manage on my own.').
-  - *Proposed Rewrite:* "Found your sense, did you? Good. Now stay out of my way."
-- **[MINOR] L05** (voice_fluency) at `npc_quest_lines.accept` (P1.04): Henry asks Paul to 'Name your yard, then' immediately after Paul explicitly stated 'an empty yard behind the gravedigger's' in the preceding line, causing an awkward conversational repetition.
-  - *Proposed Rewrite:* "You're on. I'll be there."
+- **[MAJOR] L03** (npc_bio) `[fix:QUEST_TEXT]` at `npc_quest_lines.greet_offer` (P1.01): Paul is the sacristan who only rents a room at the gravedigger's house, but the writer had him speak like an actual gravedigger ('come to buy a grave? I've one dug and nobody in it yet') because they misread his under-the-hood engine occupation.
+  - *Proposed Rewrite:* "You again. Benesh's errand-boy. Come to put something in the offertory, or just to waste my time?"
+- **[MINOR] L04** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_man_51]` (Giver Body): Paul is described as a vain sacristan who sweeps flagstones, loiters, and avoids hard work, but his assigned KCD2 body runs a 12-hour `farming` routine, which physically clashes with his persona.
+  - *Recast / Bio Action:* "Recast Paul Schmidt to a townsman soul (e.g., budovaniLazni_drunkard1) who has a generic loitering or urban routine, rather than a gravedigger running agricultural animations."
+- **[MINOR] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.abandon` (P3.11): Henry's dialogue to refuse the duel uses the generic errand-abandonment string ('I can't help you with this after all'), which makes no sense in the context of backing down from an ambush/duel.
+  - *Proposed Rewrite:* "I won't be meeting you in any dark yard, Schmidt."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -124,9 +133,9 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Textually brilliant, but mechanically broken: sparing Paul to rob him will deduct 20 groschen from Henry's inventory due to the inverted pay_groschen variable. |
-| `duel_kill` | Refuse Surrender & Kill Opponent (`kill`) | `dead` | — | **PASS** | The kill sequence and the subsequent discovery of the note on his corpse work flawlessly. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **BROKEN** | Backing down from a lethal duel using generic 'I can't help you with this errand' dialogue completely shatters the narrative context. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **BROKEN** | Relies on non-existent spawned thugs and an opponent who cannot fight. |
+| `duel_kill` | Refuse Surrender & Kill Opponent (`kill`) | `dead` | — | **BROKEN** | Relies on non-existent spawned thugs and an opponent who cannot fight. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **MINOR_ISSUES** | Dialogue mismatch where Henry uses a generic errand refusal ('I can't help you with this after all') to back down from a duel. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 

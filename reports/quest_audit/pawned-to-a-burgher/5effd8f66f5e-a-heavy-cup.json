@@ -13,169 +13,173 @@
   "report_md": "pawned-to-a-burgher/5effd8f66f5e-a-heavy-cup.md",
   "scorecard": {
     "quest_id": "5effd8f66f5e",
-    "overall_score": 59.9,
-    "raw_score": 71.9,
-    "mechanical_subscore": 15.5,
-    "sense_epistemic_subscore": 18.3,
-    "voice_period_subscore": 22.9,
+    "overall_score": 72.7,
+    "raw_score": 85.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
       "narrative_sense": 4,
-      "epistemic_hygiene": 2,
-      "voice_fluency": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 5,
       "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The plot causality and stakes are very strong. The only minor deductions are the conversational looping on the broker path and the missing physical reward breaking the promised outcome.",
-      "epistemic_hygiene": "A blocker-level epistemic breach occurs when Henry asks about the horses' harness without the priest ever mentioning it. Additionally, the priest's greeting assumes Henry used persuasion regardless of the actual path taken.",
-      "voice_fluency": "Voices are excellent: Karl sounds like a true Kuttenberg burgher ('Mein Gott', 'Sakra', 'A contract is a contract'), and Father Paul's pious deflection is great. Deductions for the missing walk-up hook and generic opener.",
-      "period_bible_fit": "Flawless integration of 1403 Bohemian church politics, pawn trade, and civic dynamics. No modernisms, and the gallows humor in the giver-dead log is spot on.",
-      "fun_and_engagement": "Real human stakes (losing the parish vs. honoring a contract) make the dispute engaging. The broker path offering a blackmail-lite resolution is very satisfying."
+      "narrative_sense": "The premise is excellent, but the `pay` and `broker` branches suffer from mechanical gaps where Karl Schwarz implicitly demands or accepts 20 groschen that never mechanically changes hands.",
+      "epistemic_hygiene": "Henry magically knows about a 'harness' in the `more` option despite it not being mentioned in the offer. The `broker` path also has Henry referencing a 'lower sum' that he doesn't possess.",
+      "voice_fluency": "Impeccable voice work. Henry's practical tone, the priest's pious deflections, and the burgher's ledger-focused rigidity all sound indistinguishable from shipped KCD2 dialogue.",
+      "period_bible_fit": "Flawless period texture, utilizing archdeacon visitations, glebe horses, pewter cups, and 'brothers' cheese'.",
+      "fun_and_engagement": "High stakes for the priest and a fun dispute. The blackmail resolution in the broker path is particularly engaging."
     },
-    "executive_summary": "A Heavy Cup is a well-written, historically grounded quest that perfectly captures the mundane, slightly cynical tone of KCD2. The core dispute between a desperate priest and a stubborn burgher, layered with the priest's hidden shame, provides excellent roleplay opportunities. However, the quest currently suffers from a major epistemic blocker where Henry asks about a horses' harness that was never mentioned, and an unfulfilled inventory reward.",
-    "player_experience": "The player gets a grounded, satisfying errand with multiple approaches. The 'broker' path is a standout, allowing Henry to leverage town gossip to resolve the quest without violence or coin, culminating in a delightfully dry exchange. Once the epistemic leak in the dialogue and the missing reward items are patched, this will feel indistinguishable from a shipped micro-quest.",
+    "executive_summary": "A historically grounded and engaging retrieve quest that faithfully adapts the pawned-chalice consistory records. The writing features strong period texture and excellent character voices. However, the mechanical implementation of the `pay` and `broker` branches creates logical gaps regarding the transfer of the 20 groschen, and Henry makes a small epistemic leap in an optional question.",
+    "player_experience": "Players will enjoy the moral ambiguity of a priest who misspent church funds and a rigid burgher demanding his due. The 'broker' path offers a satisfying blackmail resolution. The dialogue is crisp, and the gallows humor in the giver-dead log is spot-on. A few dialogue lines need tweaking so the math of the debt makes sense.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Blocked by the epistemic breach in the 'more' question where Henry asks about horses."
+        "status": "MINOR_ISSUES",
+        "note": "Henry makes an epistemic leap by asking about a harness that wasn't mentioned."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Bypasses the epistemic blocker, but suffers from the missing reward item and presumptuous 'greet_owed' line."
+        "status": "PASS",
+        "note": "Smooth and logical when the optional question is skipped."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Contains the epistemic breach in 'more'."
+        "status": "MINOR_ISSUES",
+        "note": "Inherits the harness epistemic leap."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Contains the epistemic breach in 'more'."
+        "status": "MINOR_ISSUES",
+        "note": "Inherits the harness epistemic leap."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Contains the epistemic breach in 'more'."
+        "status": "MINOR_ISSUES",
+        "note": "Henry offers to 'make up the difference', but mechanically only pays 20 groschen total, making Karl's acceptance illogical."
       },
       {
         "path_id": "holder_broker",
-        "status": "BROKEN",
-        "note": "Contains the epistemic breach in 'more', plus a robotic conversational loop when returning to Karl."
+        "status": "MINOR_ISSUES",
+        "note": "Dialogue implies Karl expects to collect the 'lower sum' alongside the confession, but no coin changes hands."
       },
       {
         "path_id": "abandon",
-        "status": "BROKEN",
-        "note": "Contains the epistemic breach in 'more'."
+        "status": "PASS",
+        "note": "Clean abandonment."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L01",
+        "issue_id": "L02",
         "source": "llm_judge",
-        "severity": "blocker",
+        "severity": "major",
+        "category": "reward_world",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "5effd8f66f5e",
+        "field": "npc_quest_lines.broker_reply",
+        "line_ref": "P6.13",
+        "current_text": "",
+        "problem": "Karl says 'he can have his cup for what he has in his pocket' (implying Karl wants the 20 groschen), but the broker path mechanically involves no money transfer.",
+        "proposed_fix": "Tell the good Father that if he admits he spent church coin on a woman, he can have his cup back. Seeing a hypocrite confess is worth more than silver.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.more",
-        "line_ref": "P1.03",
+        "field": "npc_quest_lines.apologise",
+        "line_ref": "P6.15",
         "current_text": "",
-        "problem": "Henry asks why the priest didn't pawn the horses' harness, but Father Paul never mentioned horses in the offer. Henry displays unearned telepathic knowledge.",
-        "proposed_fix": "Couldn't you have pawned something else?",
-        "human_options": []
+        "problem": "Henry says 'he'll take the lower sum', which contradicts the fact that Henry holds no coin to give Karl in the broker path.",
+        "proposed_fix": "Karl says he'll waive the rest of the debt, but only if you admit you spent church coin on a woman.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "voice_fluency",
+        "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.greet_owed",
-        "line_ref": "P1.14",
+        "field": "npc_quest_lines.more",
+        "line_ref": "P4.04",
         "current_text": "",
-        "problem": "Father Paul greets Henry by asking if he managed to 'persuade' Karl, which presumes the method of resolution and is awkward if Henry used threats, coin, or is returning mid-quest on the broker path.",
-        "proposed_fix": "Walk steadfast. Have you spoken with Karl about the chalice?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` hook is empty, leaving the priest staring silently before Henry opens the dialogue menu.",
-        "proposed_fix": "Lord, have mercy... How will I explain this to the archdeacon?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback `opener` instead of acknowledging the priest's visible distress.",
-        "proposed_fix": "You look troubled, Father. Is something wrong?",
-        "human_options": []
+        "problem": "Henry asks 'Why didn't you just pawn the horses' harness instead?' but the priest only mentioned 'glebe horses' in the offer, not a harness. Henry magically knows they had a harness.",
+        "proposed_fix": "Why did you pawn the church's chalice instead of something else?",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "M03",
-        "source": "mechanical",
+        "issue_id": "L01",
+        "source": "llm_judge",
         "severity": "major",
         "category": "reward_world",
         "disposition": "HUMAN_DECISION",
         "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here is a ` — slate: \"a wheel of the brothers' cheese and a loaf, and the same again whenever Henry passes\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Father Paul explicitly hands over 'a wheel of cheese and a loaf' in his thanks dialogue, but reward_class is empty and reward_groschen is 0, so the player receives nothing in their inventory.)",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "P5.12",
+        "current_text": "",
+        "problem": "Henry offers to 'make up the difference' (paying 20 groschen), but the priest never gave Henry his 20 groschen. Thus, Karl mechanically accepts only 20 groschen from Henry to clear a 40 groschen debt, contradicting Karl's prior refusal to take 20.",
         "proposed_fix": "",
         "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Add the appropriate food item GUIDs (cheese, bread) to `reward_class`.",
-          "Rewrite the `thanks` line to offer offscreen hospitality instead (e.g., 'Whenever you pass this way, you are welcome at my table.')."
-        ]
+          "Rewrite `pay` and `pay_yes` so Henry convinces Karl to accept a 20-groschen loss just to be rid of the cursed priest and avoid town gossip.",
+          "Add a script action in `offer` where the priest actually gives Henry 20 groschen, and increase `pay_groschen` to 40 so Karl gets the full sum."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
-        "issue_id": "L03",
+        "issue_id": "L05",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "narrative_sense",
+        "category": "source_fidelity",
         "disposition": "HUMAN_DECISION",
         "quest_id": "5effd8f66f5e",
-        "field": "npc_quest_lines.open",
-        "line_ref": "P6.16",
+        "field": "npc_quest_lines.more_reply",
+        "line_ref": "P1.05",
         "current_text": "",
-        "problem": "On the broker path, when Henry returns to Karl, the conversation repeats the initial `open` ('I'm here for Father Paul's silver chalice') and `refuse` lines exactly, which feels robotic on a second visit.",
+        "problem": "The quest script drops the priest's upfront confession about the woman from the `more` option (as requested in the source brief) and reassigns it to Karl Schwarz's blackmail in the `broker` branch.",
         "proposed_fix": "",
         "human_options": [
-          "Rewrite `open` and `refuse` to work naturally on a repeat visit (e.g., `open`: 'About Father Paul's chalice...' / `refuse`: 'My chest stays locked until I see my silver or hear his confession.').",
-          "Add a dedicated `return_broker` hub in the dialog graph to bypass the `open`/`refuse` loop."
-        ]
+          "Keep the current design where Karl reveals the secret in the broker path, which creates good blackmail tension.",
+          "Restore the priest's confession to the `more_reply` and rewrite the `broker` branch to use a different leverage."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest sympathetically adapts the Kolín priest's historical consistory record by moving the priest to Kuttenberg for feasibility, while perfectly preserving the core stakes of the archdeacon's visitation, the pawned chalice, and the hidden shame of the washerwoman.",
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The quest drifts from the source brief by removing the priest's upfront confession about spending the coin on a woman, instead moving this revelation entirely to the burgher's blackmail in the 'broker' path. This alters the emotional dynamic but remains a sympathetic and effective adaptation of the core secret.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Accurately reflects the historical reality of priests pawning church goods to Kuttenberg burghers (as seen in the 1376 and 1385 consistory acts), archidiaconal visitations, and the exact sums typical of such pledges."
+    "historical_grounding_note": "Perfectly grounded in the 1376 Kolín consistory act (#2822) where a priest pawned his chalice to a Kuttenberg citizen. The visitation stakes and 40-groschen debt fit the 1403 Bohemian parish economy.",
+    "bio_consistency_verdict": "CONSISTENT",
+    "bio_consistency_summary": "Both Father Paul and Karl Schwarz have detailed, period-appropriate bios that align with their quest roles and in-game routines. Ungated knowledge and opinions provide excellent flavor without spoiling quest twists prematurely.",
+    "cast_bio_verdicts": [
+      {
+        "role": "GIVER",
+        "soul_name": "Father Paul",
+        "status": "PASS",
+        "note": "Bio and daily routine align perfectly with his role as a desperate, slightly hypocritical parish priest."
+      },
+      {
+        "role": "TARGET",
+        "soul_name": "Karl Schwarz",
+        "status": "PASS",
+        "note": "A well-drawn burgher with a strict adherence to contracts. His freeform opinions reinforce his quest stance without breaking epistemic boundaries."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "pawned-to-a-burgher",
@@ -242,20 +246,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -263,7 +278,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -274,7 +289,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -285,7 +300,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -296,7 +311,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -307,7 +322,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -318,7 +333,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -329,7 +344,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -340,7 +355,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -351,7 +366,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The priest is desperate. Surely a good Christian burgher can show a little mercy before the visitation?",
@@ -362,7 +377,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Sakra. Fine, take the cursed thing. I won't have the whole town saying I beggar the church, but he's a fool.",
@@ -373,7 +388,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -384,7 +399,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -395,7 +410,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -406,7 +421,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -417,7 +432,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Karl Schwarz into giving up the chalice and returned it to Father Paul.",
@@ -473,20 +488,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -494,7 +520,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -505,7 +531,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -516,7 +542,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -527,7 +553,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -538,7 +564,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -549,7 +575,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -560,7 +586,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The priest is desperate. Surely a good Christian burgher can show a little mercy before the visitation?",
@@ -571,7 +597,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Sakra. Fine, take the cursed thing. I won't have the whole town saying I beggar the church, but he's a fool.",
@@ -582,7 +608,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -593,7 +619,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -604,7 +630,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -615,7 +641,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -626,7 +652,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Karl Schwarz into giving up the chalice and returned it to Father Paul.",
@@ -680,20 +706,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -701,7 +738,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -712,7 +749,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -723,7 +760,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -734,7 +771,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -745,7 +782,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -756,7 +793,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -767,7 +804,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -778,7 +815,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -789,7 +826,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "The priest is desperate. Surely a good Christian burgher can show a little mercy before the visitation?",
@@ -800,7 +837,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Mercy doesn't fill a ledger. If I gave things back for half price out of pity, I'd be eating grass by the roadside.",
@@ -811,7 +848,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'm here for Father Paul's silver chalice.",
+          "ui_prompt": "I'm here for Father Paul's silver chalice.",
+          "string_name": "moonshine_names_q_5effd8f66f5e_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_5effd8f66f5e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Karl Schwarz",
+          "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_5effd8f66f5e_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the cup, or I'll drag you out into the square and beat you senseless.",
@@ -822,18 +881,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
-          "text": "Try it, you vagrant. My door has heavy iron locks, and the watchmen know my name.",
+          "text": "Mein Gott, you're a savage! Take it, but know that the bailiff will hear of this.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_5effd8f66f5e_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_5effd8f66f5e_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_5effd8f66f5e_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -844,7 +903,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -855,7 +914,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -866,7 +925,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -877,7 +936,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to frighten Karl Schwarz a little to get the chalice. He didn't like it, but I got the cup.",
@@ -939,20 +998,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -960,7 +1030,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -971,7 +1041,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -982,7 +1052,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -993,7 +1063,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -1004,7 +1074,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -1015,7 +1085,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -1026,7 +1096,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -1037,7 +1107,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -1048,7 +1118,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Hand over the cup, or I'll drag you out into the square and beat you senseless.",
@@ -1059,7 +1129,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Mein Gott, you're a savage! Take it, but know that the bailiff will hear of this.",
@@ -1070,7 +1140,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -1081,7 +1151,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -1092,7 +1162,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1103,7 +1173,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -1114,7 +1184,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to frighten Karl Schwarz a little to get the chalice. He didn't like it, but I got the cup.",
@@ -1172,20 +1242,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1193,7 +1274,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -1204,7 +1285,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -1215,7 +1296,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1226,7 +1307,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -1237,7 +1318,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -1248,7 +1329,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -1259,7 +1340,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -1270,7 +1351,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -1281,7 +1362,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "What if I make up the difference with my own silver?",
@@ -1292,7 +1373,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Coin is coin, no matter whose purse it comes from. Here is your chalice.",
@@ -1303,7 +1384,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -1314,7 +1395,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -1325,7 +1406,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1336,7 +1417,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -1347,7 +1428,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I paid Karl some silver to release the chalice and brought it back to Father Paul.",
@@ -1405,20 +1486,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1426,7 +1518,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -1437,7 +1529,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -1448,7 +1540,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1459,7 +1551,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -1470,7 +1562,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -1481,7 +1573,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -1492,7 +1584,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm here for Father Paul's silver chalice.",
@@ -1503,7 +1595,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
@@ -1514,7 +1606,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He hasn't got the full sum. Is there nothing else you'd take?",
@@ -1525,7 +1617,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Tell the good Father that if he admits he spent church coin on a woman, he can have his cup for what he has in his pocket.",
@@ -1536,7 +1628,7 @@
           "sequence_name": "broker"
         },
         {
-          "line_id": "[P6.13]",
+          "line_id": "[P6.14]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -1547,7 +1639,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.14]",
+          "line_id": "[P6.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Karl says he'll take the lower sum, but only if you admit you spent church coin on a woman.",
@@ -1558,7 +1650,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.15]",
+          "line_id": "[P6.16]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Mother of God... If that is what it takes to save the altar, tell him I confess my shame.",
@@ -1569,29 +1661,7 @@
           "sequence_name": "apologise"
         },
         {
-          "line_id": "[P6.16]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'm here for Father Paul's silver chalice.",
-          "ui_prompt": "I'm here for Father Paul's silver chalice.",
-          "string_name": "moonshine_names_q_5effd8f66f5e_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_5effd8f66f5e_holder.xml",
-          "sequence_name": "open"
-        },
-        {
           "line_id": "[P6.17]",
-          "beat_kind": "spoken",
-          "speaker": "Karl Schwarz",
-          "text": "I gave him good silver for it, and until I see my exact pledge returned, it sits in my chest. A contract is a contract.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_5effd8f66f5e_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_5effd8f66f5e_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He admits it. He spent the coin on a woman.",
@@ -1599,10 +1669,10 @@
           "string_name": "moonshine_names_q_5effd8f66f5e_holder_brokered",
           "provenance": "npc_quest_lines.brokered",
           "dialog_file": "q_5effd8f66f5e_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.19]",
+          "line_id": "[P6.18]",
           "beat_kind": "spoken",
           "speaker": "Karl Schwarz",
           "text": "Hah! I knew it. A priest with no silver cup is just a beggar in a clean robe. Here, take it.",
@@ -1610,10 +1680,10 @@
           "string_name": "moonshine_names_q_5effd8f66f5e_holder_brokered_yes",
           "provenance": "npc_quest_lines.brokered_yes",
           "dialog_file": "q_5effd8f66f5e_holder.xml",
-          "sequence_name": "brokered"
+          "sequence_name": "brokered_direct"
         },
         {
-          "line_id": "[P6.20]",
+          "line_id": "[P6.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver chalice from Karl Schwarz. I should take it back to Father Paul.",
@@ -1624,7 +1694,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.21]",
+          "line_id": "[P6.20]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -1635,7 +1705,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.22]",
+          "line_id": "[P6.21]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1646,7 +1716,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.23]",
+          "line_id": "[P6.22]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "God bless you, lad. You saved my parish from the archdeacon's wrath. Here is a wheel of cheese and a loaf for you.",
@@ -1657,7 +1727,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P6.24]",
+          "line_id": "[P6.23]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Karl that Father Paul confessed to spending the coin on a woman, and he handed over the chalice.",
@@ -1703,7 +1773,7 @@
         ],
         [
           "holder",
-          "brokered"
+          "brokered_direct"
         ],
         [
           "holder",
@@ -1721,20 +1791,31 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Paul",
+          "text": "<sighs> The Lord tests me, my son. He truly tests me.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_5effd8f66f5e_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_5effd8f66f5e_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're carrying a heavy burden, Father. Can I help?",
+          "ui_prompt": "You look like you're carrying a heavy burden, Father. Can I help?",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_5effd8f66f5e_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
-          "text": "The archdeacon's visitation is coming. I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
+          "text": "The archdeacon's visitation is coming. When our glebe horses were stolen, I pawned our silver chalice, the one with the dented base, to Karl Schwarz, but he refuses what coin I have. I'll lose my parish! I'll give you a wheel of brothers' cheese and a loaf for your help.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_5effd8f66f5e_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1742,7 +1823,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why didn't you just pawn the horses' harness instead?",
@@ -1753,7 +1834,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "The harness was old and worthless. Only the chalice was heavy enough to matter, but now I'm terrified someone will notice it's gone.",
@@ -1764,7 +1845,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1775,7 +1856,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "Praise be to God, lad! You'll find Karl by the armourer's, just a short walk south-east from the church door. May the Lord guide your steps.",
@@ -1786,7 +1867,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver chalice from Karl Schwarz.",
@@ -1797,7 +1878,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Paul pawned his silver chalice to Karl Schwarz and needs it back before the archdeacon arrives. I should pay the burgher a visit.",
@@ -1808,7 +1889,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Paul",
           "text": "Walk steadfast. Have you managed to persuade Karl Schwarz to return our silver chalice?",
@@ -1819,7 +1900,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1830,7 +1911,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Father Paul",
           "text": "So be it. I'll manage on my own.",
@@ -1841,7 +1922,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Father Paul I would not be doing it after all.",

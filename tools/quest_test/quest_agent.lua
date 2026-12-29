@@ -535,6 +535,10 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 		end
 	end
 
+	local scoutFallbackAngleIdx = 0
+	local scoutDirectFailed = false
+	local scoutFallbackAngles = { 0.0, 0.52, -0.52, 1.05, -1.05, 1.57, -1.57 }
+
 	local function orderScoutLeg(holdScout)
 		if scout == nil or M.NpcOrder == nil then return end
 		local sp = scout:GetWorldPos()
@@ -542,15 +546,32 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 		if sp == nil or goal == nil then return end
 		local dg = qtDist2d(sp, goal)
 		local legTarget = goal
-		if dg > 240.0 then
+		-- Always prefer `goal` directly (an NPC/clue standing on real NavMesh) so straight-line
+		-- midpoint slicing never drops `legTarget` into an off-navmesh cliff or walled courtyard
+		-- (`ev=move_failed`). Only step via radial 130m probes if direct pathfinding to `goal` fails.
+		if scoutDirectFailed and dg > 150.0 then
 			local ux, uy = (goal.x - sp.x) / dg, (goal.y - sp.y) / dg
-			legTarget = qtVec({ x = sp.x + ux * 220.0, y = sp.y + uy * 220.0 })
+			local ang = scoutFallbackAngles[((scoutFallbackAngleIdx - 1) % #scoutFallbackAngles) + 1] or 0.0
+			local ca, sa = math.cos(ang), math.sin(ang)
+			local rx, ry = ux * ca - uy * sa, ux * sa + uy * ca
+			legTarget = qtVec({ x = sp.x + rx * 130.0, y = sp.y + ry * 130.0 })
 		end
 		M.NpcOrder(scout, {
 			pos = legTarget,
 			speed = holdScout and "Walk" or "Sprint",
 			stopDist = 1.2,
 			ground = not allowIndoors,
+			onFailed = function()
+				if dg > 150.0 then
+					scoutDirectFailed = true
+					scoutFallbackAngleIdx = scoutFallbackAngleIdx + 1
+				end
+			end,
+			onArrived = function()
+				if scoutDirectFailed and qtDist2d(scout and scout:GetWorldPos() or sp, goal) > 25.0 then
+					scoutDirectFailed = false
+				end
+			end,
 		})
 	end
 
@@ -587,14 +608,16 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 			if (dxP * dxP + dyP * dyP + dzP * dzP) >= (0.42 * 0.42) then
 				lastMePos = { x = pMe.x, y = pMe.y, z = pMe.z }
 				lastProgressAt = M.Now()
-			elseif (M.Now() - lastProgressAt) >= 4.5 and reseedCount < 5 then
-				-- Henry got snagged; re-spawn scout right at Henry to trace fresh corner crumbs!
+			elseif (M.Now() - lastProgressAt) >= 5.5 then
+				-- Henry got snagged; re-spawn scout right at Henry (with 900ms mrkev init settle) to trace fresh corner crumbs!
 				reseedCount = reseedCount + 1
 				lastProgressAt = M.Now()
 				crumbs = {}
 				scoutPaused = false
+				scoutArrived = false
 				spawnScoutAt(pMe)
-				qtTimer(350, function() orderScoutLeg(true) end)
+				lastScoutOrder = M.Now() + 0.9
+				qtTimer(900, function() orderScoutLeg(true) end)
 				qtLog(string.format("reseeded navmesh scout #%d at (%.1f, %.1f)", reseedCount, pMe.x, pMe.y))
 			end
 
@@ -606,19 +629,27 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 						crumbs[#crumbs + 1] = { x = sp.x, y = sp.y, z = sp.z }
 					end
 					local dMeScout = qtDist2d(pMe, sp)
-					if qtDist2d(sp, pGoal) <= 1.6 then
+					if #crumbs <= 1 and dMeScout > 9.0 and qtDist2d(pMe, pGoal) > 5.0 and (M.Now() - lastScoutOrder) > 1.5 then
+						-- Scout is behind a wall/corner >9m ahead with no intermediate crumbs: snap scout back to Henry!
+						crumbs = {}
+						scoutPaused = false
+						scoutArrived = false
+						pcall(function() scout:SetWorldPos(pMe) end)
+						lastScoutOrder = M.Now()
+						orderScoutLeg(true)
+					elseif qtDist2d(sp, pGoal) <= 1.6 then
 						scoutArrived = true
-					elseif dMeScout > 8.5 and not scoutPaused then
-						-- Leash scout so it never outruns Henry or closes doors behind itself!
+					elseif dMeScout > 9.5 and not scoutPaused and #crumbs >= 3 then
+						-- Leash scout (only when Henry has >=3 crumbs queued!) so it never outruns Henry or closes doors!
 						scoutPaused = true
 						pcall(function() if M.NpcStop then M.NpcStop(scout) end end)
-					elseif scoutPaused and dMeScout <= 4.8 then
+					elseif scoutPaused and (dMeScout <= 6.5 or #crumbs <= 1) then
 						scoutPaused = false
 						lastScoutOrder = M.Now()
 						orderScoutLeg(true)
 					elseif not scoutPaused and not scoutArrived and (M.Now() - lastScoutOrder) > 3.5 then
 						lastScoutOrder = M.Now()
-						orderScoutLeg(dMeScout > 5.0 or qtDist2d(pMe, pGoal) < 45.0)
+						orderScoutLeg(dMeScout > 5.5 or qtDist2d(pMe, pGoal) < 45.0)
 					end
 				end
 			end
@@ -627,11 +658,16 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 			local dzGoal = math.abs((pMe.z or 0) - (pGoal.z or 0))
 			-- 3D elevation-aware effective distance so Henry never declares arrival upstairs above a cellar goal!
 			local effDist = (dzGoal > 2.0) and math.sqrt(dist2d * dist2d + dzGoal * dzGoal * 2.5) or dist2d
+			local indoorsNow = (M.AutopilotIsIndoors and M.AutopilotIsIndoors(pMe)) == true
 
-			-- Detect stairs or tight corner turns along breadcrumbs
-			local onStairs = (dzGoal > 1.6 and dist2d < 16.0)
-			if #crumbs >= 1 and math.abs((crumbs[1].z or pMe.z) - pMe.z) > 0.18 then onStairs = true end
-			if #crumbs >= 2 and math.abs((crumbs[2].z or pMe.z) - pMe.z) > 0.30 then onStairs = true end
+			-- Detect real stairs (indoors, or steep >34% rise/run grade) vs gentle outdoor sloped streets!
+			local onStairs = indoorsNow and (dzGoal > 1.6 and dist2d < 16.0)
+			if #crumbs >= 1 then
+				local c1d = math.max(0.45, qtDist2d(pMe, crumbs[1]))
+				local c1dz = math.abs((crumbs[1].z or pMe.z) - pMe.z)
+				if (indoorsNow and c1dz > 0.18) or (c1dz > 0.32 and (c1dz / c1d) > 0.34) then onStairs = true end
+			end
+			if indoorsNow and #crumbs >= 2 and math.abs((crumbs[2].z or pMe.z) - pMe.z) > 0.30 then onStairs = true end
 			local sharpCorner = false
 			if #crumbs >= 2 then
 				local ax, ay = crumbs[1].x - pMe.x, crumbs[1].y - pMe.y
@@ -657,8 +693,8 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 					else
 						break
 					end
-				elseif not onStairs and #crumbs == 1 and effDist < 12.0 then
-					-- Never turn 180 deg backward to chase a passed final breadcrumb!
+				elseif not onStairs and #crumbs == 1 and dz1 <= 1.2 then
+					-- Never turn 180 deg backward to chase a passed single breadcrumb (even at effDist >= 12m)!
 					local c1x, c1y = crumbs[1].x - pMe.x, crumbs[1].y - pMe.y
 					local gx, gy = pGoal.x - pMe.x, pGoal.y - pMe.y
 					if (c1x * gx + c1y * gy) <= 0.15 then
@@ -691,8 +727,8 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 					rem = rem - seg
 					curPt = nxtPt
 					wx, wy, wz = nxtPt.x, nxtPt.y, nxtPt.z
-					-- Stop lookahead right at any sharp corner or stair inflection!
-					if ci < #crumbs and math.abs((crumbs[ci + 1].z or nxtPt.z) - nxtPt.z) > 0.22 then
+					-- Stop lookahead right at any indoor stair inflection!
+					if indoorsNow and ci < #crumbs and math.abs((crumbs[ci + 1].z or nxtPt.z) - nxtPt.z) > 0.22 then
 						break
 					end
 				end
@@ -721,7 +757,6 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 			local doorFlags = qtCheckClosedDoorAhead(me, pMe, cDir)
 			local stm = 100.0
 			pcall(function() stm = tonumber(me.soul:GetState("stamina")) or 100.0 end)
-			local indoorsNow = (M.AutopilotIsIndoors and M.AutopilotIsIndoors(pMe)) == true
 			-- Walk calmly (no sprint) on stairs, indoors, around tight corners, or when passing pedestrians!
 			if onStairs or sharpCorner or indoorsNow or nearPed then stm = 0.0 end
 			-- Bit 2 = steep stairs (step-hop, never back down); Bit 4 = flat indoor room (gentle back+nudge if snagged on furniture)
@@ -798,7 +833,10 @@ local function qtTravelStep(stepIdx, step, nextFn)
 	qtLog(string.format("step %d travel_to '%s' dist=%.1fm", stepIdx, tostring(step.label), d0))
 
 	local function localLeg()
-		local walkCap = (step.target_soul ~= nil and step.target_soul ~= "") and 160.0 or nil
+		local dCur = qtDist2d(me:GetWorldPos(), getGoal() or g0)
+		local walkCap = (step.target_soul ~= nil and step.target_soul ~= "")
+			and math.max(160.0, dCur * 0.85 + 60.0)
+			or nil
 		local ignoreFn = function(pMe)
 			if step.target_soul == nil or step.target_soul == "" then return targetEntId end
 			return qtShouldIgnoreTargetNpc(pMe, qtResolveEntity(step.target_soul))
@@ -808,7 +846,9 @@ local function qtTravelStep(stepIdx, step, nextFn)
 		end, ignoreFn)
 	end
 
-	if d0 > 600.0 then
+	local candShield = qtNearestFastTravelShield(g0)
+	local useMapFt = (d0 > 600.0) or (d0 > 380.0 and candShield ~= nil and qtDist2d(candShield, g0) < d0 * 0.45)
+	if useMapFt then
 		-- Simulated Map Fast Travel for long cross-settlement legs (> 600 m)
 		qtHookMapTelemetry()
 		local function startMapFt()
@@ -1136,9 +1176,9 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 	local function engageAndOpen(tryNum, clearTries)
 		clearTries = clearTries or 0
 		npc = qtResolveEntity(soul) or qtResolveEntity(step.fallback_soul) or npc
-		-- Z-offset sweep: p.z + 1.05 hits BOTH standing chest AND seated face/neck (whereas 1.45 overshoots seated bench NPCs onto the wall!)
-		local zOffsets = { 1.06, 0.90, 1.22, 0.98, 1.12 }
-		local zOff = zOffsets[tryNum] or 1.05
+		-- Z-offset sweep: covers standing chest (1.06/1.22), bench-seated (0.90), and ground-crouched beggars (0.55/0.72)!
+		local zOffsets = { 1.06, 0.55, 0.90, 1.22, 0.72 }
+		local zOff = zOffsets[tryNum] or 0.98
 
 		local function headFn()
 			local cur = qtResolveEntity(soul) or npc
@@ -1147,10 +1187,10 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 			if p == nil then return nil end
 			local h = { x = p.x, y = p.y, z = p.z + zOff }
 			pcall(function()
-				-- Note: CryEngine GetBonePos returns entity-local offset (0.4 < hb.z < 1.85), NOT world Z!
+				-- Note: CryEngine GetBonePos returns entity-local offset (0.25..0.55 ground beggar, 0.95 seated, 1.55 standing), NOT world Z!
 				local hb = cur:GetBonePos("Bip01 Head")
-				if hb and hb.z and hb.z > 0.35 and hb.z < 2.10 and tryNum == 1 then
-					h = { x = p.x, y = p.y, z = p.z + math.max(0.82, hb.z - 0.12) }
+				if hb and hb.z and hb.z > 0.22 and hb.z < 2.10 and tryNum == 1 then
+					h = { x = p.x, y = p.y, z = p.z + math.max(0.38, hb.z - 0.10) }
 				end
 			end)
 			return h
@@ -1709,6 +1749,22 @@ local function qtSetupStep(stepIdx, step, nextFn)
 							local onInSpot = (M.QuestOfferable ~= nil and M.QuestOfferable(firstQid) == true)
 							qtLog(string.format("assert %s step=0 quest=%s giver_in_spot=true dist=%.1fm offerable=%s",
 								onInSpot and "PASS" or "FAIL", tostring(firstQid), qtDist2d(lpAfter, qObj.giverSpot), tostring(onInSpot)))
+							proceedWithStage(lpAfter)
+						end)
+					elseif liveE ~= nil and anchor ~= nil and qtDist2d(lp, anchor) > 60.0 then
+						-- NPC woke up far from their daytime routine anchor (e.g. baseline save predated a new
+						-- scheduler_override.pak routine_day, causing Urgency="Fast" to march them 500m across town).
+						-- Place them at their daytime routine anchor and let AI settle before staging Henry!
+						local ax, ay = anchor.x, anchor.y
+						local az = qtOutdoorGroundZ(ax, ay, anchor.z)
+						local apt = { x = ax, y = ay, z = az }
+						qtLog(string.format("settling %s at daytime routine anchor (%.1f, %.1f) (was %.1fm away)",
+							tostring(nearSoul), ax, ay, qtDist2d(lp, anchor)))
+						pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", ax, ay, az)) end)
+						pcall(function() me:SetWorldPos(apt) end)
+						pcall(function() liveE:SetWorldPos(apt) end)
+						qtTimer(3500, function()
+							local lpAfter = (liveE and liveE:GetWorldPos()) or apt
 							proceedWithStage(lpAfter)
 						end)
 					else

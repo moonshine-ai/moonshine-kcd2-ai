@@ -128,6 +128,7 @@ class QuestAuditContext:
     total_scripted_sequences: int
     covered_scripted_sequences: int
     source_dossier: StorySourceDossier | None = None
+    cast_bios: dict[str, Any] = dataclasses.field(default_factory=dict)
 
 
 def resolve_provenance(
@@ -166,7 +167,7 @@ def resolve_provenance(
             return Provenance(owner_qid, string_name, "npc_quest_lines", rest, "holder")
         return Provenance(owner_qid, string_name, "npc_quest_lines", rest, "holder")
 
-    if prefix in ("helper", "counsel", "onward"):
+    if prefix in ("helper", "counsel", "onward", "alt"):
         full_f = f"{prefix}_{rest}" if rest else prefix
         if full_f in db_lines:
             return Provenance(owner_qid, string_name, "npc_quest_lines", full_f, prefix)
@@ -227,6 +228,8 @@ class ModQuestCorpus:
         self._load_story_and_circle_meta()
         self.npc_profiles = self._load_npc_profiles()
         self.source_resolver = SourceCorpusResolver()
+        from .bio_checker import BioCorpusLoader
+        self.bio_loader = BioCorpusLoader(self.conn)
 
     def _compute_enabled_qids(self) -> set[str]:
         qids = sorted(self.repo.quests.keys())
@@ -360,7 +363,7 @@ class ModQuestCorpus:
             for q in self.repo.quests.values():
                 quest_souls.add(q.get("giver_soul") or "")
                 quest_souls.add(q.get("target_soul") or "")
-                for fk in ("helper_soul", "counsel_soul", "onward_soul", "warn_soul", "seen_with"):
+                for fk in ("helper_soul", "counsel_soul", "onward_soul", "warn_soul", "seen_with", "alt_soul"):
                     quest_souls.add(q["lines"].get(fk, ""))
             quest_souls.discard("")
             if quest_souls:
@@ -468,6 +471,7 @@ class ModQuestCorpus:
             ("onward", ln.get("onward_soul", "")),
             ("warn", ln.get("warn_soul", "")),
             ("witness", ln.get("seen_with", "")),
+            ("alt", ln.get("alt_soul", "")),
         ):
             if sn and sn in self.npc_profiles:
                 cast_profiles[role_k] = self.npc_profiles[sn]
@@ -475,6 +479,12 @@ class ModQuestCorpus:
             csn = clue["soul"]
             if csn in self.npc_profiles:
                 cast_profiles[f"clue_{idx_c}"] = self.npc_profiles[csn]
+
+        cast_bios: dict[str, Any] = {}
+        for role_k, prof in cast_profiles.items():
+            bd = self.bio_loader.load_dossier(prof["soul_name"], role_k)
+            if bd is not None:
+                cast_bios[role_k] = bd
 
         # Predecessor summary across the full ancestor chain (oldest scene first)
         pred_summary: list[str] = []
@@ -575,6 +585,7 @@ class ModQuestCorpus:
             total_scripted_sequences=len(all_scripted_seqs),
             covered_scripted_sequences=len(covered & all_scripted_seqs),
             source_dossier=dossier,
+            cast_bios=cast_bios,
         )
 
     def _analyze_dialogs_static(
@@ -720,6 +731,7 @@ class ModQuestCorpus:
         helper_dlg = dialogs.get("helper")
         counsel_dlg = dialogs.get("counsel")
         onward_dlg = dialogs.get("onward")
+        alt_dlg = dialogs.get("alt")
         beg_dlg = dialogs.get("beg")
 
         giver_speaker = q.get("giver_name") or q.get("giver_soul") or "Giver"
@@ -727,12 +739,16 @@ class ModQuestCorpus:
         helper_speaker = db_lines.get("helper_name") or db_lines.get("helper_soul") or "Helper"
         counsel_speaker = db_lines.get("counsel_name") or db_lines.get("counsel_soul") or "Counsel"
         onward_speaker = db_lines.get("onward_name") or db_lines.get("onward_soul") or "Onward"
+        alt_speaker = db_lines.get("alt_name") or db_lines.get("alt_soul") or "Alt"
 
         paths: list[WalkthroughPath] = []
 
         def fmt_prov(sn: str) -> str:
             p = resolve_provenance(sn, qid, db_text, db_lines)
-            return f"{p.table}.{p.field}" if p.field else p.table
+            base = f"{p.table}.{p.field}" if p.field else p.table
+            if p.quest_id and p.quest_id != qid:
+                return f"{p.quest_id}:{base}"
+            return base
 
         def trace_dialog_custom(
             dlg: SkaldDialog,
@@ -996,6 +1012,23 @@ class ModQuestCorpus:
                 add_journal(lines_out, completed_log_key, path_idx)
             else:
                 add_journal(lines_out, "completed", path_idx)
+            if "next_accept" in t_choices:
+                chained_qids = {
+                    resolve_provenance(r.string_name, qid, db_text, db_lines).quest_id
+                    for s in (giver_dlg.decisions.get("next_offer_dec").sequences if giver_dlg and "next_offer_dec" in giver_dlg.decisions else [])
+                    for r in s.responses
+                    if r.string_name
+                } - {qid, ""}
+                if chained_qids:
+                    cqid = sorted(chained_qids)[0]
+                    lines_out.append(
+                        PathLine(
+                            line_id=f"[P{path_idx}.{len(lines_out)+1:02d}]",
+                            beat_kind="objective",
+                            speaker="Objective",
+                            text=f"[Chained Follow-Up Quest `{cqid}` Automatically Activated]",
+                        )
+                    )
 
         # Helper to build middle + turnin for a given route
         kind = q["kind"]
@@ -1031,11 +1064,18 @@ class ModQuestCorpus:
             add_offer_phase(lns, vis, include_more=include_more, dictation_mode=dictation_mode, path_idx=p_idx)
 
             # Early giver-only endings (lied without visiting, kept, abandon)
-            if path_id in ("giver_lied", "giver_kept", "abandon"):
-                seq_map = {"giver_lied": "lie", "giver_kept": "keep", "abandon": "abandon"}
-                log_map = {"giver_lied": "completed_lied", "giver_kept": "completed_kept", "abandon": "abandoned"}
+            if path_id in ("giver_lied", "giver_kept", "giver_unresolved", "abandon"):
+                seq_map = {"giver_lied": "lie", "giver_kept": "keep", "giver_unresolved": "report_unresolved", "abandon": "abandon"}
+                log_map = {"giver_lied": "completed_lied", "giver_kept": "completed_kept", "giver_unresolved": "completed_unresolved", "abandon": "abandoned"}
                 add_turnin_phase(lns, vis, seq_map[path_id], log_map[path_id], p_idx)
                 return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, ending_how)
+
+            # Third-party alternate resolution (e.g. Joerg in The Landlord of the Dead)
+            if holder_way == "alt" and alt_dlg:
+                append_traced_dialog(lns, vis, "alt", alt_dlg, alt_speaker, ["alt_open", "alt_pay"], path_idx=p_idx)
+                add_journal(lns, "alt", p_idx)
+                add_turnin_phase(lns, vis, "turnin_alt", "completed_alt", p_idx)
+                return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, "alt")
 
             # Special Case A: Exterior Clues + Confrontation (e.g. A Bump in the Night)
             if db_lines.get("inspect_pos") and holder_dlg:
@@ -1197,7 +1237,7 @@ class ModQuestCorpus:
                 act_desc = {
                     "pray": f"Kneel and pray at {db_lines.get('spot_text', 'the shrine')}.",
                     "leave": f"Place {q.get('item_name', 'item')} at {db_lines.get('spot_text', 'the spot')}.",
-                    "return": f"Recover {q.get('item_name', 'item')} from {db_lines.get('spot_text', 'the spot')}.",
+                    "return": f"Place {db_lines.get('count', '1')}x {q.get('item_name', 'item')} (handed over by {giver_speaker}) back into {db_lines.get('spot_text', 'the spot')}.",
                     "travel": f"Walk within sight of {holder_speaker} ({db_lines.get('seen_mood', 'observe from afar')}).",
                 }[kind]
                 lns.append(PathLine(f"[P{p_idx}.{len(lns)+1:02d}]", "world_action", "World", act_desc))
@@ -1205,6 +1245,21 @@ class ModQuestCorpus:
                     if mid_k in journal_logs:
                         add_journal(lns, mid_k, p_idx)
                         break
+                add_turnin_phase(lns, vis, turnin_seq, log_key, p_idx)
+                return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, ending_how)
+
+            if kind == "ambush" and holder_dlg:
+                append_traced_dialog(lns, vis, "holder", holder_dlg, holder_speaker, ["direct"], path_idx=p_idx)
+                add_journal(lns, "directed", p_idx)
+                lns.append(
+                    PathLine(
+                        f"[P{p_idx}.{len(lns)+1:02d}]", "world_action", "World",
+                        f"Go to {db_lines.get('spot_text', 'the meeting spot')} and defeat the ambushers ({db_lines.get('brawl_with', 'brawlers')}).",
+                    )
+                )
+                add_journal(lns, "ambushed", p_idx)
+                append_traced_dialog(lns, vis, "holder", holder_dlg, holder_speaker, ["truth"], path_idx=p_idx)
+                add_journal(lns, "told", p_idx)
                 add_turnin_phase(lns, vis, turnin_seq, log_key, p_idx)
                 return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, ending_how)
 
@@ -1226,7 +1281,8 @@ class ModQuestCorpus:
                     )
                 )
                 add_journal(lns, "beaten", p_idx)
-                add_turnin_phase(lns, vis, "fought", "completed_fought", p_idx)
+                f_seq = "turnin_fought" if (giver_dlg and any(s.name == "turnin_fought" for d in giver_dlg.decisions.values() for s in d.sequences)) else "fought"
+                add_turnin_phase(lns, vis, f_seq, "completed_fought", p_idx)
                 return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, "fought")
 
             # Standard Holder Dialogue (retrieve, ask, beat, deliver, buy, ambush)
@@ -1254,7 +1310,15 @@ class ModQuestCorpus:
                 h_choices: list[str] = []
 
                 if kind == "deliver":
-                    h_entry = "hand_read" if (open_letter and "hand_read" in root_seqs) else ("hand" if "hand" in root_seqs else next(iter(root_seqs), ""))
+                    h_entry = (
+                        "hand_read"
+                        if (open_letter and "hand_read" in root_seqs)
+                        else (
+                            "hand_opened"
+                            if (open_letter and "hand_opened" in root_seqs)
+                            else ("hand" if "hand" in root_seqs else next(iter(root_seqs), ""))
+                        )
+                    )
                     if h_entry:
                         h_choices.append(h_entry)
                         cur_s = root_seqs[h_entry]
@@ -1333,23 +1397,43 @@ class ModQuestCorpus:
 
                 if h_choices:
                     dict_auto_map: dict[str, str] | None = None
-                    if dictation_mode == "embellish":
-                        dict_auto_map = {"read1": "read1_2", "read2": "read2_2", "read3": "read3_2", "verdict": "verdict_mocked"}
-                    elif dictation_mode == "curse":
-                        dict_auto_map = {"read1": "read1_3", "read2": "read2_3", "read3": "read3_3", "verdict": "verdict_cursed"}
-                    append_traced_dialog(
-                        lns, vis, "holder", holder_dlg, holder_speaker, h_choices,
-                        auto_map=dict_auto_map, expect_pass=expect_pass, path_idx=p_idx,
-                    )
+                    if db_lines.get("dictate_begin"):
+                        if dictation_mode == "soften":
+                            dict_auto_map = {"read1": "read1_2", "read2": "read2_2", "read3": "read3_2", "verdict": "verdict_prayer"}
+                        elif dictation_mode == "embellish":
+                            dict_auto_map = {"read1": "read1_3", "read2": "read2_3", "read3": "read3_3", "verdict": "verdict_mocked"}
+                        else:
+                            # Default verbatim dictation (`write`) triggers `read*_0` -> `verdict_cursed`
+                            dict_auto_map = {"read1": "read1_0", "read2": "read2_0", "read3": "read3_0", "verdict": "verdict_cursed"}
+                    if not expect_pass and len(h_choices) >= 3 and h_choices[-1] in ("pay", "threaten", "broker"):
+                        # Trace failed first check (`_no`), then pass fallback choice (`_yes` / `pay`)
+                        append_traced_dialog(
+                            lns, vis, "holder", holder_dlg, holder_speaker, h_choices[:-1],
+                            auto_map=dict_auto_map, expect_pass=False, path_idx=p_idx,
+                        )
+                        append_traced_dialog(
+                            lns, vis, "holder", holder_dlg, holder_speaker, ["open", h_choices[-1]],
+                            auto_map=dict_auto_map, expect_pass=True, path_idx=p_idx,
+                        )
+                    else:
+                        append_traced_dialog(
+                            lns, vis, "holder", holder_dlg, holder_speaker, h_choices,
+                            auto_map=dict_auto_map, expect_pass=expect_pass, path_idx=p_idx,
+                        )
 
-                # Broker round-trip: holder -> giver (`apologise`) -> holder (`brokered`)
+                # Broker round-trip: holder -> giver (`apologise`) -> holder (`brokered` or `brokered_direct`)
                 if "broker" in h_choices and giver_dlg:
                     append_traced_dialog(
                         lns, vis, "giver", giver_dlg, giver_speaker, ["apologise"], auto_pick="greet_owed", path_idx=p_idx
                     )
-                    append_traced_dialog(
-                        lns, vis, "holder", holder_dlg, holder_speaker, ["open", "brokered"], path_idx=p_idx
-                    )
+                    if "brokered_direct" in root_seqs:
+                        append_traced_dialog(
+                            lns, vis, "holder", holder_dlg, holder_speaker, ["brokered_direct"], path_idx=p_idx
+                        )
+                    else:
+                        append_traced_dialog(
+                            lns, vis, "holder", holder_dlg, holder_speaker, ["open", "brokered"], path_idx=p_idx
+                        )
 
                 for mid_k in ("handed", "told", "directed"):
                     if mid_k in journal_logs:
@@ -1375,13 +1459,31 @@ class ModQuestCorpus:
             return WalkthroughPath(path_id, title, category, is_canonical, pre, lns, vis, ending_how)
 
         # 1. Canonical Full-Exposition Path
+        is_dictation = bool(db_lines.get("dictate_begin"))
+        canon_turnin = (
+            ("turnin_cursed" if (giver_dlg and any(s.name == "turnin_cursed" for d in giver_dlg.decisions.values() for s in d.sequences)) else "told_cursed")
+            if is_dictation
+            else "turnin"
+        )
+        canon_log = (
+            "completed_cursed"
+            if is_dictation and "completed_cursed" in journal_logs
+            else (
+                "completed_persuaded"
+                if (kind in ("retrieve", "beat") and "completed_persuaded" in journal_logs and not db_lines.get("unyielding"))
+                else "completed"
+            )
+        )
         p_canon = build_standard_route(
             path_id="canonical_full",
             title="Canonical Path (Full Exposition & Primary Resolution)",
             category="canonical",
             is_canonical=True,
             include_more=True,
-            log_key="completed_persuaded" if (kind in ("retrieve", "beat") and "completed_persuaded" in journal_logs and not db_lines.get("unyielding")) else "completed",
+            dictation_mode="write" if is_dictation else "",
+            turnin_seq=canon_turnin,
+            ending_how="cursed" if is_dictation else "truth",
+            log_key=canon_log,
         )
         if p_canon:
             paths.append(p_canon)
@@ -1394,7 +1496,10 @@ class ModQuestCorpus:
                 category="minimal_expo",
                 is_canonical=False,
                 include_more=False,
-                log_key="completed_persuaded" if (kind in ("retrieve", "beat") and "completed_persuaded" in journal_logs and not db_lines.get("unyielding")) else "completed",
+                dictation_mode="write" if is_dictation else "",
+                turnin_seq=canon_turnin,
+                ending_how="cursed" if is_dictation else "truth",
+                log_key=canon_log,
             )
             if p_min:
                 paths.append(p_min)
@@ -1448,8 +1553,8 @@ class ModQuestCorpus:
                 paths.append(p)
         elif db_lines.get("dictate_begin"):
             for dmode, t_seq, l_key, ehow, lbl in (
-                ("embellish", "told_mocked", "completed_mocked", "mocked", "Dictation Embellished (Burned as Scribe's Sport)"),
-                ("curse", "told_cursed", "completed_cursed", "cursed", "Dictation Cursed (Refused as Blasphemy)"),
+                ("soften", "turnin" if "turnin" in all_g_seqs else "told", "completed", "truth", "Dictation Softened (Accepted as Pious Prayer)"),
+                ("embellish", "turnin_mocked" if "turnin_mocked" in all_g_seqs else "told_mocked", "completed_mocked", "mocked", "Dictation Embellished (Burned as Scribe's Sport)"),
             ):
                 p = build_standard_route(
                     f"dictate_{dmode}", lbl, "alt_way", False,
@@ -1483,8 +1588,13 @@ class ModQuestCorpus:
                     if p:
                         paths.append(p)
 
-            if kind == "beat" and "fought" in all_g_seqs:
+            if kind == "beat" and ("fought" in all_g_seqs or "turnin_fought" in all_g_seqs):
                 p = build_standard_route("beat_fought", "Beat Target in Fistfight (`fought`)", "alt_way", False, holder_way="fought", ending_how="fought")
+                if p:
+                    paths.append(p)
+
+            if alt_dlg and "turnin_alt" in all_g_seqs:
+                p = build_standard_route("holder_alt", f"Resolve via {alt_speaker} (`alt`)", "alt_way", False, holder_way="alt", ending_how="alt")
                 if p:
                     paths.append(p)
 
@@ -1507,7 +1617,23 @@ class ModQuestCorpus:
                         if p:
                             paths.append(p)
 
-        # 4. Giver Rogue / Failure Endings (`lie`, `quiet`, `keep`, `confess`, `abandon`)
+        # 4. Giver Rogue / Failure Endings (`lie`, `lie_soft`, `turnin_keepsake`, `quiet`, `keep`, `confess`, `abandon`)
+        if "turnin_keepsake" in all_g_seqs and len(paths) < 11:
+            p = build_standard_route(
+                "keepsake_handin", "Return Optional Keepsake With Items (`turnin_keepsake`)",
+                "alt_way", False, turnin_seq="turnin_keepsake", ending_how="truth",
+            )
+            if p:
+                paths.append(p)
+
+        if "lie_soft" in all_g_seqs and len(paths) < 11:
+            p = build_standard_route(
+                "giver_lie_soft", "Lie at Hand-In After Delivering (`lie_soft`)",
+                "rogue_ending", False, turnin_seq="lie_soft", log_key="completed_lied", ending_how="lied",
+            )
+            if p:
+                paths.append(p)
+
         if "lie" in all_g_seqs and len(paths) < 11:
             pre_lie = ["Wait >= 2.5 game hours after accept"] if kind == "deliver" else []
             p = build_standard_route("giver_lied", "Lie to Giver Without Doing Errand (`lie`)", "rogue_ending", False, ending_how="lied", preconditions=pre_lie)

@@ -431,6 +431,14 @@ Scripted plan_scripted(std::string_view self_account, const std::vector<Knowledg
     // from this soul's own list where it is theirs, else from the save, and the row is
     // theirs to offer only once that favour is done the way named.
     const auto knows_yet = [&](const Knowledge& item) {
+        if (!item.clue_quest.empty()) {
+            const QuestFacts* known = nullptr;
+            for (const auto& [q, f] : every) {
+                if (q->id == item.clue_quest) known = f;
+            }
+            const QuestFacts cf = known ? *known : standing.facts_of(item.clue_quest);
+            if (!cf.done) return false;
+        }
         if (item.after_quest.empty()) return true;
         const QuestFacts* known = nullptr;
         for (const auto& [q, f] : every) {

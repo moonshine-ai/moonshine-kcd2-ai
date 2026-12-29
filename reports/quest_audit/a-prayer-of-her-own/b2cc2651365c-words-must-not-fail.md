@@ -1,40 +1,40 @@
-# Words Must Not Fail (`b2cc2651365c`) — Score: **48.7 / 100** (`BLOCKED`)
+# Words Must Not Fail (`b2cc2651365c`) — Score: **81.3 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *Words Must Not Fail* (`a-prayer-of-her-own`) | **Kind**: `deliver` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`15/45` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `6` (`21/45` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The dialogue is exquisitely written and perfectly captures the dry, grounded KCD tone, but the Skald branch wiring is profoundly broken. The dictation minigame choices and Father Ernest's reading responses are completely mismatched, and the hand-in dialogue forces Henry to report success to Christine even when the priest burns or confiscates the letter, leading to massive epistemic contradictions.
+**Summary:** A wonderfully written quest that leverages the player's agency to shape the narrative through an interactive dictation scene. The voices of Christine and Father Ernest are distinct and period-accurate, and the branching logic handles the consequences of Henry's edits perfectly. However, the journal log for the canonical 'cursed' path contradicts Christine's frantic dialogue and fails to bridge to Part II, and Christine's freeform persona card prematurely leaks her Part II state. Father Ernest's daytime routine also points to the wrong location.
 
-**Player Experience:** The player is drawn in by a fantastic hook and an engaging, high-stakes dictation minigame. However, they will be hopelessly confused when their violent embellishments cause the priest to read a peaceful prayer out loud, or when Henry inexplicably tells Christine the priest 'loved the prayer' immediately after the player watched him burn it in disgust.
+**Player Experience:** Players will be highly engaged by the ability to interject and alter the tone of Christine's prayer, with each choice yielding a unique and satisfying reaction from the priest. The dialogue crackles with authentic bitterness and weary clerical pragmatism. Once the journal and schedule inconsistencies are polished, this will be a standout, highly memorable micro-quest.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **10.5** | 30.0 |
+| Mechanical, Graph & Parity Health | **20.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
 | Character Voice & 1403 Period Craft | **25.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **16.2** | 20.0 |
-| **Overall Quality Score** | **48.7** | **100.0** |
+| Fun, Human Stakes & Player Agency | **19.1** | 20.0 |
+| **Overall Quality Score** | **81.3** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **2 / 5** | The branching logic is fundamentally scrambled. Henry's exact dictation choices trigger the priest reading an embellished version, while his violently embellished choices trigger the priest reading a softened version. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Massive epistemic bleeding at hand-in. Henry's dialogue reports a successful delivery ('He said he'll say it at the altar') across all branches, even when the priest burned the letter or kept it as proof of blasphemy. The journals then falsely claim Henry told Christine the truth. |
-| **Voice & Journal Fluency** | **5 / 5** | Exceptional period voice. Christine's icy, restrained hatred is vivid, Father Ernest's exasperation is palpable, and Henry's dictation cadence is spot-on. The giver-dead log is perfect gallows humor. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Adheres strictly to the bible. Excellent use of a mundane item (ink and seal) for a real human stake. No modernisms, no moralizing, and the stakes remain grounded and personal. |
-| **Fun, Stakes & Agency** | **4 / 5** | The premise is highly compelling and the dictation minigame is a great mechanic, but the broken logic heavily detracts from the agency the player thinks they are exercising. |
+| **Narrative Sense & Causality** | **4 / 5** | The branching dictation mechanic is superb, but the 'cursed' journal log completely misreads Christine's panic at the hand-in, undermining the transition to Part II. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Dialogue branching and minimal-expo paths handle knowledge cleanly, but Christine's freeform persona card leaks the twist of the priest confiscating the letter before the player even starts. |
+| **Voice & Journal Fluency** | **5 / 5** | Top-tier dialogue. Christine's bitter venom ('Fell. As if he tripped over a stone') and Ernest's weary, measured clerical voice are exceptionally authentic. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Captures the theological nuance of period belief, the trauma of the Nicopolis rout, and the power dynamics of archdeacon visitations perfectly. |
+| **Fun, Stakes & Agency** | **5 / 5** | The interactive dictation mechanic gives the player immense, immediate agency, and the payoff reactions from the priest are deeply satisfying. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *Words Must Not Fail*) | **`SYMPATHETIC`** | The interactive dictation perfectly adapts the consistory act of a woman inventing a prayer into an engaging gameplay mechanic. It captures the emotional core of the historical record while adapting the scope seamlessly for the engine. |
-| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Flawless historical integration. The references to Nicopolis (7 years prior), archidiaconal visitations, the mechanics of quill and wax, and period-accurate anti-Ottoman sentiment are all executed perfectly. |
+| **Source Story Adaptation** (`generated-stories.md`: *Words Must Not Fail*) | **`SYMPATHETIC`** | The quest brilliantly adapts the archival record of a laywoman promising a written copy of a homemade prayer, splitting the source story into a two-part arc that builds naturally to the visitation and concubine mechanics. |
+| **Primary Historical Grounding** (`4` linked sources) | **`GROUNDED`** | Flawless integration of the 1396 Battle of Nicopolis trauma, 15th-century archival visitation mechanics, and sharp theological distinctions between prayers for souls and blasphemous curses. |
 
 **Documented Scope / Pacing Adaptations:**
 - Expanded into a two-part arc ('Words Must Not Fail' -> 'Proof Against Her'): Part I lets Henry shape three passages of Christine's prayer for her brother lost at Nicopolis; when written faithfully, Father Ernest confiscates it as 'blasphemy', unlocking Part II's dusk tailing to catch Ernest in housekeeper Matilda's bed.
@@ -119,26 +119,32 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The cast aligns perfectly in voice and persona, but Christine's runtime card contains a spoiler for the follow-up quest, and Father Ernest's daytime world schedule contradicts his directed location.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Christine (`kkut_woman_223`) | housekeeper | villager_or_trade (~98g): clothes: Festive dress; headwear: Work headscarf | **`UPDATE_BIO`** | Her `card` assumes the prayer has already been confiscated, leaking her state for the chained Part II quest. |
+| **target** | Father Ernest (`kkut_additive_man_138`) | priest | clergy (~433g): headwear: Cleric's hood; weapons: Dagger (dagger) | **`PASS`** | His bio and dialogue are flawless, though his world schedule requires a human design fix. |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`4` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.Skald Branch Logic` (npc_quest_lines.embellish_1): The dictation minigame choices and Father Ernest's reading responses are fundamentally miswired. In Path 3, Henry proposes wildly violent embellishments ('worms take Captain Michael'), but Ernest reads a softened, pious version and burns it. In Path 4, Henry writes the exact dictation, but Ernest reads the hyper-violent embellished version.
-  - **Option 1:** Correct the Skald graph so Henry's `embellish` choices route to Ernest's `read_over` lines, and Henry's exact `write` choices route to Ernest's exact reading.
-  - **Option 2:** Write new `soften` dialogue choices for Henry to replace `embellish`, which would logically route to Ernest's `read_soft` lines.
-- **[BLOCKER] L02** (epistemic) at `npc_quest_lines.Skald Branch Logic` (npc_quest_lines.told): The hand-in dialogue is statically reused across all delivery paths, causing massive epistemic bleeding. In Paths 3 and 4, Ernest either burns the prayer or confiscates it as blasphemy, but Henry inexplicably reports 'He said he'll say it at the altar, and that he's surprised at you.' The journals then contradict this dialogue, claiming Henry told Christine the truth.
-  - **Option 1:** Create distinct hand-in branches (`told_mocked`, `told_cursed`) so Henry accurately reports Ernest burning or confiscating the letter, with matching reactions from Christine.
-  - **Option 2:** Rewrite the mocked/cursed journal logs to reflect that Henry lied to Christine to spare her feelings or get his reward, deliberately reusing the canonical `told` node as a lie.
-- **[MAJOR] L03** (source_fidelity) at `npc_quest_lines.verdict_prayer` (npc_quest_lines.verdict_prayer): In Path 1, Ernest reads the exact faithful dictation ('dies screaming in Prague') and accepts it, saying 'she has kept the rest within what God will hear.' This contradicts his bio (he thinks it is blasphemy) and the source adaptation note (the faithful prayer should be confiscated as blasphemy to unlock Part II).
-  - **Option 1:** Swap the outcomes so the canonical faithful dictation results in Ernest confiscating the letter (`verdict_cursed`), fulfilling his goal to trap her.
-  - **Option 2:** Rewrite Ernest's exact reading lines and `verdict_prayer` so his acceptance makes narrative sense, and wire the confiscation trap to a different player choice.
-- **[MAJOR] L04** (narrative_sense) at `npc_quest_lines.read_3_over` (npc_quest_lines.verdict_cursed): When Ernest reads the embellished prayer (`read_over`), he explicitly recognizes it as a scribe's forgery ('Somebody has been enjoying himself', 'This is a scribe making sport'). Yet in his very next line (`verdict_cursed`), he declares he will keep it as proof against Christine to show the archdeacon. If he knows it is forged, it is entirely useless as proof.
-  - **Option 1:** Rewrite `read_1/2/3_over` so Ernest genuinely believes Christine dictated these horrors, justifying his use of the letter as proof.
-  - **Option 2:** Rewrite `verdict_cursed` so Ernest acknowledges he is deliberately using a forged exaggeration to finally get rid of her, adding a corrupt dimension to his character.
+- **[MAJOR] L03** (reward_world) at `npc_quest_lines.npc_routine` (npc_routine): Father Ernest's daily schedule has him 'loitering@maliruvLek_vykradaciHrobuHome' during the day instead of the Kuttenberg parish church as Christine's dialogue claims ('You'll find Ernest by the parish church during the day'). Players will be unable to find him at the directed location.
+  - **Option 1:** Update Father Ernest's `npc_routine` daytime `loitering` location to a smart object at the Kuttenberg parish church.
+  - **Option 2:** If `maliruvLek_vykradaciHrobuHome` is the intended location, rewrite Christine's dialogue to direct Henry there instead of the church.
 
-### B. Auto-Fixable by Model Pass (`0` issues)
+### B. Auto-Fixable by Model Pass (`3` issues)
 
-_None — all prose fields pass mechanical and narrative checks._
+- **[MAJOR] B01** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_woman_223].card` (npc_person[kkut_woman_223].card): Christine (`giver`, `kkut_woman_223`) has non-soft `npc_person.issues` (`card leaves the letter to its second half (soft (soft; mended by quest_audit); mended by quest_audit) (soft; mended by quest_audit)`), causing `PersonaDb::written_is_sound` in `moonshine_app` to withhold their freeform persona `card` at runtime. — Christine's card states she needs Henry to 'retrieve a vengeful prayer you wrote against Captain Michael from Father Ernest', which is a spoiler for Part II. In this quest (Part I), she needs him to write and deliver the prayer, not retrieve it.
+  - *Current:* "You are Christine, housekeeper at Platnerska. You desperately need a literate man to retrieve a vengeful prayer you wrote against Captain Michael from Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight. You speak slowly and deliberately, never raising your voice."
+  - *Proposed Bio Update:* "You are Christine, housekeeper at Platnerska. You desperately need a literate man to write down a vengeful prayer against Captain Michael and deliver it to Father Ernest. You have nothing to pay with but thanks, and after it is done you answer whatever Henry asks straight. You speak slowly and deliberately, never raising your voice."
+- **[MAJOR] L01** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_cursed` (P1.35): The journal claims Christine 'counted it a victory anyway' and gave thanks, but her actual dialogue (P1.31-P1.32) shows her terrified of being whipped by the archdeacon and immediately begging Henry to steal the paper back. The log fails to bridge to the chained quest.
+  - *Proposed Rewrite:* "Father Ernest kept the prayer as proof of Christine's blasphemy. When I told her, she was terrified he would have her whipped at the next visitation, and she begged me to get the paper back."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_text.log_started` (P1.21): The started journal says 'Christine gave me a written prayer', but the core mechanic of the scene is that she cannot write and Henry explicitly dictates and writes it down for her.
+  - *Proposed Rewrite:* "I wrote down a prayer for Christine's dead brother exactly as she asked, and now I have to deliver the parchment to Father Ernest by the parish church."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -157,12 +163,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **MINOR_ISSUES** | Ernest accepting the exact, faithful prayer contradicts his bio and the quest premise that he intends to use her faithful words as proof of blasphemy. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Clean epistemically (Henry learns of the brother during dictation), but suffers the same narrative contradiction as canonical_full. |
-| `dictate_embellish` | Dictation Embellished (Burned as Scribe's Sport) | `mocked` | — | **BROKEN** | Henry proposes hyper-violent additions, but Ernest reads a soft, peaceful prayer. Henry then tells Christine the priest accepted it, while the journal says he told her it was burned. |
-| `dictate_curse` | Dictation Cursed (Refused as Blasphemy) | `cursed` | — | **BROKEN** | Henry chooses to write the exact words, but Ernest reads the hyper-violent version. The same broken hand-in logic applies. |
-| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Works perfectly. Henry's refusal and Christine's anger are well-stitched. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean abandon state. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `cursed` | — | **MINOR_ISSUES** | The completion journal contradicts Christine's dialogue, claiming she viewed the confiscation as a 'victory' when she is actually terrified. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `cursed` | — | **MINOR_ISSUES** | Same journal contradiction as canonical_full. |
+| `dictate_soften` | Dictation Softened (Accepted as Pious Prayer) | `truth` | — | **PASS** | A beautifully written path where Henry saves Christine from herself. |
+| `dictate_embellish` | Dictation Embellished (Burned as Scribe's Sport) | `mocked` | — | **PASS** | Hilarious and dark, with the priest astutely recognizing a scribe's stylistic overreach. |
+| `giver_kept` | Keep Item / Refuse Delivery (`keep`) | `kept` | — | **PASS** | Strong, logical consequence for refusing delivery after dictation. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Functions correctly as a clean bailout option. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -201,18 +207,22 @@ flowchart LR
 24. **Father Ernest:** *"For the soul of her brother Matthew, abandoned at Nicopolis. Abandoned. She cannot pray for the dead without accusing the living. But a prayer for a soul is a prayer, and I will say it."*
 25. **Father Ernest:** *"A black sickness on the Turks. The heathen she may leave to God's anger. Better Christians than her have asked worse of Him against the Turk, and I will not quarrel over that."*
 26. **Father Ernest:** *"And here it is. She asks God to rot a man's limbs and kill him screaming. A Christian man, by name."*
-27. **Father Ernest:** *"She prays for her brother's soul, and she has kept the rest within what God will hear. That I can carry to the altar. Tell her it will be said. And tell her I am surprised. Three times I have preached against her tongue, and this gives me nothing to show for it."*
+27. **Father Ernest:** *"That is a curse, not a prayer, and a curse put in God's mouth is blasphemy. I will not carry it to the altar. This I keep. The archdeacon comes at the next visitation, and he has heard me on Christine from the pulpit three times and done nothing. He cannot do nothing with this in his hand. Tell her so."*
 28. **Journal Entry:** *"I handed the letter to Father Ernest. Christine will want to hear it."*
 29. **Opening Greeting (Christine):** *"Well? Have you seen Father Ernest yet? My prayer is heavy to bear."*
-30. **Pick Choice:** `"He read it. He said he'll say it at the altar, and that he's surprised at you."` → **Henry:** *"He read it. He said he'll say it at the altar, and that he's surprised at you."*
-31. **Christine:** *"Surprised, was he? My brother is prayed for in God's own house at last. I owe you my thanks, and a straight answer to whatever you want to ask."*
-32. **Journal Entry:** *"I put Christine's prayer in Father Ernest's hand. He read it and will say it at the altar. Now I should return to Christine and tell her."*
+30. **Pick Choice:** `"He called it blasphemy, not a prayer. He won't have it at the altar, and he kept the paper."` → **Henry:** *"He called it blasphemy, not a prayer. He won't have it at the altar, and he kept the paper."*
+31. **Christine:** *"Blasphemy. He has a word for everything except what was done to my brother. He read it, and he cannot say he didn't. Kept it, you say? What does a priest want with a kept paper."*
+32. **Christine:** *"He means to use it. He will lay it before the archdeacon at the visitation and have me whipped through the parish for a blasphemer, in my own words, in your hand. I need it back. Will you get it back for me?"*
+33. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+34. **Christine:** *"He's by the church in the day, the same as before. Where he goes after dark, nobody will say. The sexton's wife swears the parsonage bed is never slept in. Follow him when the street is dark, if you've the stomach for it."*
+35. **Journal Entry:** *"Father Ernest kept Christine's prayer as proof of blasphemy. I told Christine, who counted it a victory anyway, and she gave me her thanks as promised."*
+36. **HUD Objective:** `[Chained Follow-Up Quest `d95f87482c53` Automatically Activated]`
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"I can read and write. What is it you need writte…"` → `"I'll help you."` → `"I'll write it as you say it."` → `"Go on. I'm putting it down as you give it."` → `"Every word, as you say it."` → `"I have a letter for you. From Christine, the hou…"` → `"He read it. He said he'll say it at the altar, a…"`
-- **`dictate_embellish`** (Dictation Embellished (Burned as Scribe's Sport)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"Let me give it weight. Matthew, the bravest man …"` → `"I could make it stronger. That God open the eart…"` → `"If you want him to feel it: the worms take Capta…"` → `"I have a letter for you. From Christine, the hou…"` → `"He read it. He said he'll say it at the altar, a…"`
-- **`dictate_curse`** (Dictation Cursed (Refused as Blasphemy)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"I'll write it as you say it."` → `"Go on. I'm putting it down as you give it."` → `"Every word, as you say it."` → `"I have a letter for you. From Christine, the hou…"` → `"He read it. He said he'll say it at the altar, a…"`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"I can read and write. What is it you need writte…"` → `"I'll help you."` → `"I'll write it as you say it."` → `"Go on. I'm putting it down as you give it."` → `"Every word, as you say it."` → `"I have a letter for you. From Christine, the hou…"` → `"He called it blasphemy, not a prayer. He won't h…"` → `"I'll help you."`
+- **`dictate_soften`** (Dictation Softened (Accepted as Pious Prayer)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"I'll put it that you pray for Matthew, who fell …"` → `"I could put it that you pray God turns the Turks…"` → `"I could leave Captain Michael to God's judgment.…"` → `"I have a letter for you. From Christine, the hou…"` → `"He read it. He said he'll say it at the altar, a…"`
+- **`dictate_embellish`** (Dictation Embellished (Burned as Scribe's Sport)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"Let me give it weight. Matthew, the bravest man …"` → `"I could make it stronger. That God open the eart…"` → `"If you want him to feel it: the worms take Capta…"` → `"I have a letter for you. From Christine, the hou…"` → `"He said it wasn't your tongue, that somebody mad…"`
 - **`giver_kept`** (Keep Item / Refuse Delivery (`keep`)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"I'll write it as you say it."` → `"Go on. I'm putting it down as you give it."` → `"Every word, as you say it."` → `"I'm not carrying that to the priest. I'm done wi…"`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"I can read and write. What is it you need writte…"` → `"Why does the priest want it in writing?"` → `"I'll help you."` → `"I'll write it as you say it."` → `"Go on. I'm putting it down as you give it."` → `"Every word, as you say it."` → `"I can't help you with this after all."`
 

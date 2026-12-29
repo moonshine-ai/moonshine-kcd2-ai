@@ -1,40 +1,40 @@
-# A Bump in the Night (`f26563c14f8a`) — Score: **51.7 / 100** (`BLOCKED`)
+# A Bump in the Night (`f26563c14f8a`) — Score: **64.0 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *A Bump in the Night* (`a-bump-in-the-night`) | **Kind**: `ask` | **Level**: `kutnohorsko` | **Mod Status**: Enabled (`kQuestsOnByDefault`)
-- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `8` (`17/39` scripted sequences covered)
+- **Priority Queue**: `P0_ENABLED_CANARY` | **Paths Walked**: `8` (`17/40` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A Bump in the Night correctly captures the grounded, superstitious tone of early 15th-century Bohemia, dividing a larger source story into a suspenseful two-part narrative. The dialogue shines with authentic class voices and period-accurate details like laying lines of blessed salt to deter demons on Mondays. However, the quest graph suffers from severe epistemic breaches on the `giver_lied` path (where Henry magically guesses Alice's exact secret without visiting her) and a disconnected `tell_secret` branch where Henry chooses to betray Alice but lacks the dialogue to actually tell Kuenz the secret, despite the journal acting as if he did.
+**Summary:** A Bump in the Night is a well-written, atmospheric mystery that successfully splits the source story's scope by focusing on the household investigation and the maid's secret, paving the way for the cellar stakeout. The voice writing for Kunz and Alice is excellent, feeling perfectly grounded in 1403 Kuttenberg. However, it suffers from a blocker-severity epistemic bleed on the 'tell_secret' path, where Henry's dialogue fails to actually tell Kunz the maid's secret, despite the journal claiming he did. Additionally, Kunz's physical KCD2 body and schedule violently clash with his baker persona, and his dialogue repeatedly promises a mechanical shop discount that the quest cannot deliver.
 
-**Player Experience:** Players will enjoy the grounded mystery and the authentic mundane reality hiding behind the superstition of a 'demon'. Confronting Alice feels earned and branching offers solid agency. However, players who skip the investigation line to immediately lie to Kunz will be confused when Henry magically guesses the whole plot. Similarly, players who intentionally choose to betray Alice to Kunz will feel cheated when Henry's hand-in dialogue completely ignores this choice, only for the journal to later claim the betrayal happened.
+**Player Experience:** Players will enjoy the creepy setup and the grounded detective work (finding ladder scrapes and a torn dress), followed by a very human confrontation with the maid. The branching options to extort her, keep her secret, or betray her are solid KCD2 staples. However, players who choose to betray Alice to Kunz will be utterly confused when Henry's dialogue completely omits the secret and Kunz only reacts to demons, followed by a journal update that hallucinates a furious reaction from the baker.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
 | Mechanical, Graph & Parity Health | **23.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **18.3** | 30.0 |
+| Character Voice & 1403 Period Craft | **23.1** | 25.0 |
 | Fun, Human Stakes & Player Agency | **16.9** | 20.0 |
-| **Overall Quality Score** | **51.7** | **100.0** |
+| **Overall Quality Score** | **64.0** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | The premise and lore are compelling, but the dialogue entirely drops Henry's choice to betray Alice's secret at hand-in. Additionally, Henry awkwardly narrating his deductions across four separate consecutive aside nodes ruins the flow of the investigation. |
-| **Epistemic Hygiene & Stitching** | **2 / 5** | Critical breaches on the `giver_lied` path where Henry guesses the target's precise secret (sneaking out to dance) without any investigation. Additionally, branch bleed occurs when the journal assumes Henry told the secret despite the dialogue never articulating it. |
-| **Voice & Journal Fluency** | **4 / 5** | Kunz and Alice feature highly authentic, class-appropriate dialogue with fitting exclamations ('Christ almighty', 'shivers'). Henry sounds literal and practical. The only detraction is the robotic repetition in the inspection asides. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | Flawless incorporation of 1403 domestic superstition. The offscreen technical limitations are entirely respected by keeping all secondary household drama and character relations spoken-about rather than requiring unmeetable NPCs to spawn. |
-| **Fun, Stakes & Agency** | **4 / 5** | The tension between a maid protecting her job and a superstitious master chasing demons is a classic KCD2 trope. The agency granted by bribes, betrayal, and cover-ups provides an engaging gameplay loop. |
+| **Narrative Sense & Causality** | **4 / 5** | Strong plot and grounded domestic stakes. The transition from ghost story to a teenager sneaking out to dance is classic KCD2. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | A blocker epistemic failure on the 'tell_secret' path: the 'report' dialogue is shared with the canonical path, meaning Henry never actually tells Kunz about Alice sneaking out, yet the journal claims he did and that Kunz threw her out. |
+| **Voice & Journal Fluency** | **5 / 5** | Excellent voice work. Kunz's complaints about the bailiff and his 'ears full of dough' lines, and Alice's sharp defensiveness are perfectly pitched. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Very strong period texture with the salt lines, demons, and market gossip. Docked slightly because the dialogue promises a mechanical 'half price' shop discount that the engine cannot deliver via a rumour reward. |
+| **Fun, Stakes & Agency** | **4 / 5** | Investigating the physical clues and confronting the maid is engaging, and the bribe/extortion path is satisfying. The ending perfectly hooks into the 'Digging in the Dark' follow-up. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *A Bump in the Night*) | **`SYMPATHETIC`** | The quest sympathetically breaks a longer module (`stories.md` / A Bump in the Night) into two standalone quests, correctly focusing this intro quest on Alice's ladder and her domestic secret to maintain pacing and suspense before the cellar stakeout. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellent use of period-attested domestic friction (servants sneaking out to dances over ladders, as seen in Gesta Romanorum #7341) and authentic 15th-century Bohemian superstition mechanics (laying blessed salt, demons resting on the day after the Lord's Day). |
+| **Source Story Adaptation** (`stories.md`: *A Bump in the Night*) | **`SYMPATHETIC`** | Splitting the cellar stakeout (miners) into a separate scene and focusing this quest entirely on Alice's sneaking out and the household paranoia is a perfect example of sympathetic adaptation to manage scope and pacing. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | The quest perfectly captures the spirit of the Old Czech Gesta Romanorum source regarding servants sneaking out to dances while masters fear demons. The use of blessed salt and chalk marks adds authentic period superstition. |
 
 **Documented Scope / Pacing Adaptations:**
 - Split into two standalone-playable scenes ('A Bump in the Night' for Alice's upstairs window/ladder clues and 'Digging in the Dark' for the midnight cellar stakeout and silver-smuggling miner Andrew the Hophead), without requiring a base-game prerequisite quest.
@@ -102,32 +102,35 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Alice's bio and routine are perfectly consistent with her role. Kunz's dialogue and bio claim he is a hardworking baker, but his physical in-game body wears expensive noble clothing and drinks for 12 hours a day. He also has a help_reply that prematurely assumes the quest is over.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Kunz Klein (`kkut_man_15`) | townsman | noble (~910g): clothes: Hunting coat; headwear: Noble's hood | **`RECAST_NPC`** | Written as a master baker who works the ovens at dawn, but his KCD2 body wears a 910g noble hunting coat and he drinks from 08:00 to 20:00. Recast to a working tradesman, or rewrite his persona to be a wealthy retired townsman. |
+| **target** | Alice (`kkut_woman_11`) | housekeeper | villager_or_trade (~125g): clothes: Work dress; headwear: Work headscarf; weapons: Dagger (dagger) | **`PASS`** | Routine, clothing, and bio perfectly match her role as a busy, stressed housekeeper who sneaks out at night. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`3` issues)
 
-- **[BLOCKER] L04** (narrative_sense) at `npc_quest_lines.report` (P3.25): The `tell_secret` hand-in dialogue is missing. Henry opts to betray Alice to her face, but the dialogue string used at hand-in (`report`) only mentions demons and never tells Kunz the secret, causing severe branch bleed when the journal proceeds to claim he did.
-  - **Option 1:** Add a dedicated `report_secret` dialogue branch where Henry explicitly tells Kunz about the ladder and the dancing, and Kunz reacts appropriately.
-  - **Option 2:** Route the betrayal choice seamlessly to a generic failure or angry state if no unique dialogue can be written, deleting the contradictory `log_completed_secret` entry.
-- **[MAJOR] L05** (reward_world) at `npc_quest_text.thanks` (P1.26): The mechanical reward `reward_kind=rumour` (`slate_reward_text` about market credit) is never delivered in the hand-in dialogue. Kunz only mentions the narrative half-price bread.
-  - **Option 1:** Append the rumor delivery ('I'll tell you who in the market owes whom...') directly to the `thanks` node.
-  - **Option 2:** Change `reward_kind` to `none` in the quest mechanics if the rumor actually belongs to the sequel quest.
-- **[MINOR] L08** (epistemic) at `npc_quest_lines.inspect_aside` (P2.09): Henry repetitively narrates the clues four times across `aside:ribbon_unmet` and multiple `inspect_aside` nodes. Additionally, he magically recognizes the cloth as matching Alice's dress before ever laying eyes on her.
-  - **Option 1:** Consolidate the multiple `inspect_aside` lines into a single smooth deduction.
-  - **Option 2:** Replace the premature recognition of Alice's dress with a generic observation like 'A woman's dark red dress', saving the concrete connection for when he actually meets and confronts her.
+- **[BLOCKER] L01** (epistemic) at `npc_quest_lines.report` (P3.25 - P3.28): On the 'tell_secret' path, Henry promises to tell Kunz the truth about Alice sneaking out. However, the dialog node 'report' is shared with the canonical path, so Henry only tells Kunz about demons. The journal then falsely claims Henry told Kunz everything and that Kunz threw her out.
+  - **Option 1:** Create a distinct 'report_secret' dialogue branch in Skald where Henry explicitly tells Kunz about the ladder and the dancing, and Kunz reacts with anger.
+  - **Option 2:** Change the confront_stand resolution so Henry chickens out at the last second, and alter log_completed_secret to state that Henry decided not to ruin her life after all.
+- **[MAJOR] L03** (reward_world) at `npc_quest_text.offer` (P1.04 / P1.27): Kunz explicitly promises a mechanical recurring shop discount ('I'll let you have my bread at half price whenever you pass my stall') but the quest reward is just 'reward_kind=rumour' (a slate text about market gossip). The game engine cannot dynamically apply a half-price discount to a standard merchant just through this quest.
+  - **Option 1:** Rewrite the offer dialogue to promise the actual reward: '...and if you get to the bottom of it, I'll share a very useful secret about who owes whom in the market.'
+  - **Option 2:** Keep the dialogue but frame it as offscreen hospitality rather than a mechanical price drop: '...and you are welcome to break bread at my table whenever you pass.'
+- **[POLISH] L05** (voice_fluency) at `npc_quest_lines.aside` (P1.11 / P1.12): The investigation barks trigger back-to-back, causing Henry to repeat 'A torn scrap of dark red cloth' multiple times in a row if the player triggers the clues sequentially.
+  - **Option 1:** Consolidate the clue interactions in Skald so they share a single unified bark.
+  - **Option 2:** Rewrite the variants so they don't restate the same noun phrase if triggered back-to-back (e.g., 'That cloth I saw... it matches her dress.')
 
-### B. Auto-Fixable by Model Pass (`5` issues)
+### B. Auto-Fixable by Model Pass (`2` issues)
 
-- **[BLOCKER] L01** (epistemic) at `npc_quest_lines.lie` (P5.12): Henry magically knows Alice's exact secret (sneaking out to go dancing) without ever investigating the clues or talking to her. The lie must be an invention.
-  - *Proposed Rewrite:* "She claims it's just rats in the walls and the wind rattling the shutters, nothing more."
-- **[BLOCKER] L02** (epistemic) at `npc_quest_lines.lie_reply` (P5.13): Kunz's reply assumes Henry told him about Alice dancing, which breaks epistemic hygiene on the lie path.
-  - *Proposed Rewrite:* "Rats? Christ almighty, they must be the size of badgers to make that racket! But if that's all it is, I suppose I can put out some poison. Come by my stall anytime and you'll have my bread at half price, as promised."
-- **[BLOCKER] L03** (epistemic) at `npc_quest_lines.log_completed_lied` (P5.14): The journal records Henry lying about Alice dancing, which he cannot know. It must match the newly invented mundane lie.
-  - *Proposed Rewrite:* "I told Kunz the noises were just rats in the walls, closing the matter early. Relieved it was no demon, he promised to put out poison and sell me his bread at half price."
-- **[MAJOR] L06** (reward_world) at `npc_quest_lines.confront_beg` (P4.20): Alice offers a bribe of 'fifteen groschen', but the engine block defines `pay_groschen=10`. To avoid a text-to-inventory mismatch, the dialogue should match the mechanical value.
-  - *Proposed Rewrite:* "Please, no! If he puts me out on the street I have nowhere to go! Look, I have ten groschen saved from my wages. Take it, just swear you will not tell him!"
-- **[MAJOR] L07** (reward_world) at `npc_quest_lines.confront_bribe` (P4.21): Henry demands 'fifteen groschen', contradicting the expected engine value of 10 groschen.
-  - *Proposed Rewrite:* "Give me the ten groschen, and I will keep your dancing to myself."
+- **[MAJOR] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[giver:kkut_man_15]` (npc_cast): Kunz is written as a hardworking master baker who works the ovens at first light, but his physical KCD2 body wears a 910g noble hunting coat and he drinks at the tavern from 08:00 to 20:00 every day.
+  - *Recast / Bio Action:* "Recast Kunz Klein to a common townsman NPC who has an active working routine (e.g., cooking or standing at a stall) and wears ordinary tradesman clothing (apron, linen shirt) rather than noble attire."
+- **[MINOR] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_seed_answer[Kunz Klein:help_0].text` (npc_seed_answer): Kunz's ungated help reply claims his house is quiet. If the player asks him for help before the quest is finished, he prematurely acts as if the noises have stopped.
+  - *Proposed Bio Update:* "Buy a loaf or leave me be, I have enough to worry about without strangers prying into my affairs."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -147,14 +150,14 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Plays well overall, though the four back-to-back asides during inspection are clunky. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **MINOR_ISSUES** | Henry miraculously identifies the scrap of cloth as matching Alice's dress before he has ever met her. |
-| `tell_secret` | Betray Secret to Giver (`tell_secret` -> `turnin_angry`) | `quiet` | — | **BROKEN** | Henry never actually tells Kunz the secret in the dialogue sequence (reverting to the generic demon report), yet the journal updates as if he successfully betrayed her. |
-| `alice_bribe` | Extort Holder Over Clues (`confront_bribe`) | `truth` | — | **MINOR_ISSUES** | The dialogue text cites a 15 groschen bribe, conflicting with standard mechanical blocks that default to 10. |
-| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **BROKEN** | Henry magically uses Alice's real secret (dancing) as a fabricated lie without having investigated anything. The lie needs to be a blind invention. |
-| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **PASS** | The silent refusal paths and Kunz's angry dismissal trigger correctly. |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | A dry, functionally sound contingency path. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Cleanly aborts the quest as expected. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Plays perfectly, delivering the intended mystery and keeping the maid's secret. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **WALKED** |  |
+| `tell_secret` | Betray Secret to Giver (`tell_secret` -> `turnin_angry`) | `quiet` | — | **BROKEN** | Henry never tells Kunz about Alice in the dialogue (he only mentions demons), but the journal explicitly claims he told Kunz and that Kunz threw her out. |
+| `alice_bribe` | Extort Holder Over Clues (`confront_bribe`) | `truth` | — | **PASS** | The extortion flows well and the groschen payout is correctly handled via engine ExitScript. |
+| `giver_lied` | Lie to Giver Without Doing Errand (`lie`) | `lied` | — | **PASS** | Lying to Kunz about rats and damp beams works flawlessly as a mundane excuse. |
+| `giver_quiet` | Withhold Truth at Hand-In (`quiet`) | `quiet` | — | **WALKED** |  |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **PASS** | Gallows humor on the death log fits the KCD2 standard perfectly. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **WALKED** |  |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -184,7 +187,7 @@ flowchart LR
 15. **Pick Choice:** `"Kunz Klein sent me. He wants to know what you hear at night."` → **Henry:** *"Kunz Klein sent me. He wants to know what you hear at night."*
 16. **Alice:** *"I already told Master Kunz. I sleep like the dead up in my room upstairs and hear nothing at all. I bolt my door because the dark gives me the shivers, that is all."*
 17. **Pick Choice:** `"I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice."` → **Henry:** *"I found ladder scrapes under your window and a torn scrap of dark red cloth from your dress snagged on a ladder outside. Do not lie, Alice."*
-18. **Alice:** *"Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred, though never on a Monday. Proof of devilish forces, resting the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?"*
+18. **Alice:** *"Shh, keep your voice down! Alright, some nights I climb out my upstairs window to go dancing, so maybe I made some noise outside. Please do not tell Master Kunz, he will throw me out! But I swear the cellar is truly haunted. Mysterious chalk symbols keep appearing down there day to day, and I hear heavy footsteps even with the cellar door locked and barred. Though never on a Monday. They say even devils rest the day after the Lord's Day! Nobody has dared stay the night down there. Maybe you would?"*
 19. **Pick Choice:** `"Demons? What makes you so sure it isn't just rats or a thief?"` → **Henry:** *"Demons? What makes you so sure it isn't just rats or a thief?"*
 20. **Alice:** *"Because all the doors are kept locked and barred at night, and every last one of them is still locked in the morning, so no mortal man could get in! Besides, I laid lines of blessed salt across the cellar floor to keep them contained, and by morning they had been trampled right through. Only a very powerful demon could cross salt like that."*
 21. **Pick Choice:** `"I will look into the cellar myself. Your secret is safe for now."` → **Henry:** *"I will look into the cellar myself. Your secret is safe for now."*
@@ -201,7 +204,7 @@ flowchart LR
 - **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Why did the bailiff laugh at you? What is going …"` → `"I will look around your house and yard and have …"` → `"Kunz Klein sent me. He wants to know what you he…"` → `"I found ladder scrapes under your window and a t…"` → `"Demons? What makes you so sure it isn't just rat…"` → `"I will look into the cellar myself. Your secret …"` → `"Alice swears the cellar is haunted by demons. Le…"`
 - **`tell_secret`** (Betray Secret to Giver (`tell_secret` -> `turnin_angry`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"Kunz Klein sent me. He wants to know what you he…"` → `"I found ladder scrapes under your window and a t…"` → `"I am telling Master Kunz about your sneaking out…"` → `"Keep your coin. Master Kunz deserves to know wha…"` → `"Alice swears the cellar is haunted by demons. Le…"`
 - **`alice_bribe`** (Extort Holder Over Clues (`confront_bribe`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"Kunz Klein sent me. He wants to know what you he…"` → `"I found ladder scrapes under your window and a t…"` → `"I am telling Master Kunz about your sneaking out…"` → `"Give me the fifteen groschen, and I will keep yo…"` → `"Alice swears the cellar is haunted by demons. Le…"`
-- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"Alice has been sneaking out her window at night …"`
+- **`giver_lied`** (Lie to Giver Without Doing Errand (`lie`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"I checked around the house, Master Kunz. It's on…"`
 - **`giver_quiet`** (Withhold Truth at Hand-In (`quiet`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"Kunz Klein sent me. He wants to know what you he…"` → `"I found ladder scrapes under your window and a t…"` → `"Demons? What makes you so sure it isn't just rat…"` → `"I will look into the cellar myself. Your secret …"` → `"I know what she heard, but I'm keeping it to mys…"`
 - **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Why did the bailiff laugh at you? What is going …"` → `"I will look around your house and yard and have …"` → `"Alice is dead, so we'll never know."`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Why did the bailiff laugh at you? What is going …"` → `"Have you checked the cellar or asked Alice yours…"` → `"I will look around your house and yard and have …"` → `"I can't help you with this after all."`

@@ -9,173 +9,194 @@
   "giver_soul": "kkut_additive_man_59",
   "giver_name": "Eberhard the Hook",
   "target_soul": "kkut_additive_man_58",
-  "target_name": "Denis the Pole",
+  "target_name": "Divish the Pole",
   "report_md": "thieving-from-thieves/06d4f43b3574-thieves-among-thieves.md",
   "scorecard": {
     "quest_id": "06d4f43b3574",
-    "overall_score": 69.7,
-    "raw_score": 75.2,
-    "mechanical_subscore": 15.5,
-    "sense_epistemic_subscore": 21.7,
-    "voice_period_subscore": 22.9,
+    "overall_score": 60.7,
+    "raw_score": 73.9,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 14.8,
+    "voice_period_subscore": 21.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "NEEDS_HUMAN_DECISION",
-    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
+    "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 3,
-      "epistemic_hygiene": 4,
+      "epistemic_hygiene": 2,
       "voice_fluency": 4,
-      "period_bible_fit": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The core plot is highly logical, but the missing post-combat surrender dialogue and the empty reward class disrupt causality and mechanical coherence.",
-      "epistemic_hygiene": "Exposition branching is very clean (Henry only leverages what he hears). However, the failure to distinguish between a verbal threat and a physical beating in the journals causes minor bleed.",
-      "voice_fluency": "Eberhard and Denis have strong, distinct ruffian voices with wry, hard-bitten dialogue. A generic opener and empty greet_offer slightly lower the score.",
-      "period_bible_fit": "Excellent integration of Kuttenberg landmarks (Italian Court) and realistic criminal behavior that aligns with the mundane, non-moralizing tone of 1403 Bohemia.",
-      "fun_and_engagement": "The climax of the chain feels appropriately tense with real stakes, though the missing surrender dialogue robs the fistfight of its narrative payoff."
+      "narrative_sense": "The 10-groschen bribe to abandon a silver hoard is economically implausible, and the `fought` hand-in slightly glosses over whether Divish actually leaves town as instructed.",
+      "epistemic_hygiene": "Major leak in `open` where Henry reveals he was sent by Eberhard 'again', blowing a cover that was never actually revealed in the previous quest.",
+      "voice_fluency": "Henry and the NPCs sound authentic to KCD2, with good use of class-appropriate vocabulary and dry humor.",
+      "period_bible_fit": "Good use of Kuttenberg locations and grounded stakes, though Divish's music-playing routine is a slight world mismatch for a gang enforcer.",
+      "fun_and_engagement": "A satisfying conclusion to the chain with multiple resolution paths, though the cheap `pay` branch undercuts the tension built up by Eberhard's terror."
     },
-    "executive_summary": "The quest provides a gritty and satisfying conclusion to the 'Silver Linings' arc, featuring strong period dialogue and a grounded 'honor among thieves' premise that mirrors real historical criminal betrayals. However, it suffers from two significant mechanical mismatches: a promised physical reward (a key) is not delivered to the player's inventory due to an empty reward class, and the 'beat' fallback path lacks a post-combat surrender dialogue and dedicated journal, causing the narrative to ignore a fistfight. A few minor text polishes (filling an empty greet_offer, fixing a generic opener, and reframing the 10-groschen bribe) will bring this to ship quality.",
-    "player_experience": "Players will enjoy the escalating paranoia of Eberhard and the tense final confrontation with Denis in Kuttenberg. The option to bluff Denis using mutually assured destruction feels smart and rewarding. However, if players fail the threaten check and get into a brawl, the abrupt transition to Henry reporting 'he's leaving' without Denis ever yielding on-screen will feel jarring, and receiving no actual key at the end of the quest chain will be highly frustrating.",
+    "executive_summary": "The final quest in the *Silver Linings* chain provides a tense confrontation with the gang leader, Divish the Pole. The dialogue is generally well-written and fits the KCD2 tone. However, there is a major epistemic leak where Henry tells Divish 'Eberhard sent me again,' despite having posed as an anonymous buyer in the previous quest. Additionally, the static NPC `card` prompts for both Eberhard and Divish hardcode the state of the *first* quest in the chain, which will cause them to hallucinate outdated goals in freeform chat. Mechanically, the 10-groschen `pay` branch is economically implausible for bribing a gang leader to abandon a stolen silver hoard, and Divish's KCD2 body runs a `music@staff` routine that clashes with his ruffian persona.",
+    "player_experience": "Players will enjoy the culmination of the fencing storyline, confronting the ringleader directly. The options to persuade, threaten, pay, or brawl offer good agency. However, players who pay attention will be confused when Henry says 'Eberhard sent me again' since his cover was never blown. If players engage in freeform chat, they will find Eberhard asking them to recover items they already handed in, breaking immersion. The 10-groschen bribe to make the villain flee town will feel anticlimactic and economically absurd given the stakes.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "PASS",
-        "note": "Smooth exposition and logical resolution."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak in the `open` line."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "PASS",
-        "note": "Henry correctly bluffs without needing the extra breastplate context."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak in the `open` line."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "After Denis refuses the threat, the game transitions to a fistfight, but there is no post-combat surrender dialogue. The turn-in and journal act as if Henry just talked him down."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak in the `open` line."
       },
       {
         "path_id": "holder_threaten",
-        "status": "PASS",
-        "note": "Clean resolution if the coercion check succeeds."
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak in the `open` line."
       },
       {
         "path_id": "holder_pay",
         "status": "MINOR_ISSUES",
-        "note": "Paying 10 groschen to a man who holds a stolen chest of silver feels economically weak unless framed strictly as face-saving 'travel money'."
+        "note": "Epistemic leak in the `open` line; the 10-groschen bribe amount is narrative nonsense for a thief guarding a silver hoard."
+      },
+      {
+        "path_id": "beat_fought",
+        "status": "MINOR_ISSUES",
+        "note": "Epistemic leak in the `open` line; Henry's hand-in report doesn't explicitly state he made Divish leave town."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Eberhard's panicked reaction to Denis's death is excellent."
+        "note": "A logical, gallows-humor resolution to the target dying prematurely."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Standard shrug abandon."
+        "note": "Clean abandonment log."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L03",
+        "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "06d4f43b3574",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "npc_quest_lines.pay",
-        "current_text": "",
-        "problem": "Henry pays Denis 10 groschen to leave town, but Denis supposedly just stole an entire chest of silver. It makes more sense to frame this as Henry offering 'travel money' so Denis can save face without a fight.",
-        "proposed_fix": "Take this for the road. You've won the silver, so take it and find another town before Eberhard talks to the watch.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L06",
-        "source": "llm_judge",
-        "severity": "minor",
+        "severity": "major",
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "06d4f43b3574",
-        "field": "npc_quest_text.log_target_dead",
-        "line_ref": "npc_quest_text.log_target_dead",
+        "field": "npc_quest_lines.open",
+        "line_ref": "npc_quest_lines.open",
         "current_text": "",
-        "problem": "The dead log states 'died before I could speak to him', which is factually incorrect if Henry spoke to him and then killed him.",
-        "proposed_fix": "Denis the Pole is dead. He won't be leaving town on his own two feet, but at least he won't be bothering Eberhard anymore. I have to go break the news.",
-        "human_options": []
+        "problem": "Henry says 'Eberhard sent me again,' but in the previous quest (4a1d0558ccd6), Henry posed as a random buyer ('I'm a buyer from out of town'). Divish does not know Henry works for Eberhard, making this a severe epistemic leak.",
+        "proposed_fix": "Eberhard knows you took the chest, Divish. He wants you out of Kuttenberg today.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "06d4f43b3574",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string, leaving the giver silent before the choice menu.",
-        "proposed_fix": "Henry, come here. We have one last rat to deal with.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "06d4f43b3574",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback `opener` ('Is there anything I can help you with?') instead of contextualizing Henry's return in the chain.",
-        "proposed_fix": "You still look like a man who hasn't slept, Eberhard. What now?",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "06d4f43b3574",
+        "field": "npc_person[kkut_additive_man_59].card",
+        "line_ref": "npc_person[kkut_additive_man_59].card",
+        "current_text": "",
+        "problem": "Eberhard's static card hardcodes the first quest's objectives (testing Richard, John, and Divish). During this final quest, chatting with him will cause him to hallucinate tasks the player has already finished.",
+        "proposed_fix": "You keep your hands in your pockets, speak softly, and rarely curse. Your locked chest was stolen by your own company, and you are trying to recover the pieces quietly without getting your throat cut. You rub your chin constantly when anxious. When asked what is wrong, you say you are dealing with treacherous companions.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "06d4f43b3574",
+        "field": "npc_person[kkut_additive_man_58].card",
+        "line_ref": "npc_person[kkut_additive_man_58].card",
+        "current_text": "",
+        "problem": "Divish's static card hardcodes holding the silver brooch, which he already sold to Henry in the previous quest. He will offer to sell it again in freeform chat.",
+        "proposed_fix": "You speak slowly, rub your chin when thinking, and swear by Saint Barbara. You took Eberhard the Hook's stolen chest but play dumb about it. You also pawned Eberhard's breastplate to clear a debt and refuse to apologise for it. You string along a young miner named Philip who wants you to carry a letter. When asked what is wrong, you complain about Eberhard being a tight-fisted coward.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "06d4f43b3574",
+        "field": "npc_cast[target:kkut_additive_man_58]",
+        "line_ref": "npc_cast[target:kkut_additive_man_58]",
+        "current_text": "",
+        "problem": "Divish's KCD2 routines include `music@staff` (07:00-23:00), meaning he spends the day playing an instrument. This clashes jarringly with his persona as a tough, aging ruffian and gang leader.",
+        "proposed_fix": "Recast Divish the Pole to an NPC whose daily routine does not include `music@staff` (e.g., `budovaniLazni_drunkard1` or another loitering ruffian/townsman) so he doesn't spend the day playing the lute.",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "06d4f43b3574",
+        "field": "npc_quest_lines.fought",
+        "line_ref": "npc_quest_lines.fought",
+        "current_text": "",
+        "problem": "Henry's hand-in report ('I left him bleeding in the dirt') doesn't explicitly confirm he fulfilled the objective ('Make Divish the Pole leave Kuttenberg'), making Eberhard's relief feel slightly unearned.",
+        "proposed_fix": "I beat him bloody in the street and told him to start walking. He won't trouble you.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      }
+    ],
+    "human_decision_issues": [
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
         "category": "narrative_sense",
         "disposition": "HUMAN_DECISION",
         "quest_id": "06d4f43b3574",
-        "field": "npc_quest_lines.surrender",
-        "line_ref": "npc_quest_lines.threaten_no",
+        "field": "npc_quest_lines.pay",
+        "line_ref": "npc_quest_lines.pay",
         "current_text": "",
-        "problem": "The quest is `kind=beat`, but there is no post-combat surrender dialogue authored for when Henry wins the fistfight. Without it, Denis never actually agrees to leave, and Henry's report magically assumes the beating was enough. The journal also ignores the fight entirely.",
+        "problem": "Henry pays 10 groschen to bribe Divish to leave town. Divish is a gang leader sitting on a stolen chest of silver; abandoning his turf and hoard for the price of a few beers breaks economic plausibility.",
         "proposed_fix": "",
         "human_options": [
-          "Add a `surrender` dialogue branch where the beaten Denis yields and promises to leave town, plus a dedicated `log_completed_beaten` journal.",
-          "Change the quest `kind` to something else if a fistfight wasn't intended to be the mechanical fallback for this specific scene."
-        ]
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
-        "disposition": "HUMAN_DECISION",
-        "quest_id": "06d4f43b3574",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
-        "problem": "Quest promises/logs an immediate physical reward (`Here is the ` — slate: \"the key to the gang's shared loot chest, and everything in it\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Eberhard explicitly promises and hands over a physical key in dialogue ('Here is the key to the chest'), but `reward_class` is empty, meaning no item is actually transferred to the player's inventory.)",
-        "proposed_fix": "",
-        "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign a valid miscellaneous key item GUID to `reward_class` so the player actually receives it.",
-          "Rewrite `thanks` to remove the physical hand-over (e.g., 'The chest is in the cellar, I left it unlocked. Take what's left.')."
-        ]
+          "Remove the `pay` branch entirely, forcing the player to use `threaten`, `persuade`, or `beat`.",
+          "Increase the `pay_groschen` to a much higher amount (e.g., 100 groschen) to reflect the cost of fleeing town and abandoning the silver hoard."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The adaptation perfectly follows the writer's implementation brief, intelligently splitting the original 3-target source story into a sequential chain and utilizing the final confrontation with the ringleader as a grounded brawl/threaten scenario.",
+    "source_sympathy_note": "The quest adapts the source story's climax well. Compressing the gang confrontation into a one-on-one showdown with the ringleader (rather than a 3v1 cellar fight to the death) is a sensible engine adaptation that preserves the narrative tension and allows for multiple resolution paths.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The depiction of a thieving crew turning on each other over fenced silver closely parallels the 1389 and 1401 Rožmberk execution book records. Denis swearing by St. Barbara (patron of miners) in Kuttenberg is an excellent local touch."
+    "historical_grounding_note": "The depiction of a thieves' ring fencing stolen goods and turning on each other aligns perfectly with the Rožmberk execution records of organized gangs splitting plunder and double-crossing receivers.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The static `card` prompts for both Eberhard and Divish hardcode the initial state of the quest chain (e.g., Divish holding the brooch, Eberhard needing all three items tested). This will cause severe continuity errors in freeform chat during this final quest. Additionally, Divish's daily routine includes playing music, which contradicts his tough ruffian persona.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Eberhard the Hook",
+        "status": "UPDATE_BIO",
+        "note": "Card hardcodes the first quest's objectives (testing Richard, John, and Divish), which will cause him to ask for already-recovered items in freeform chat."
+      },
+      {
+        "role": "target",
+        "soul_name": "Divish the Pole",
+        "status": "RECAST_NPC",
+        "note": "Routine includes `music@staff` which clashes with his ruffian persona; his card also hardcodes holding the brooch he already sold."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "thieving-from-thieves",
@@ -225,20 +246,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -246,7 +278,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he steal from you in the first place?",
@@ -257,7 +289,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
@@ -268,7 +300,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -279,7 +311,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -290,10 +322,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -301,10 +333,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -312,20 +344,20 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
-          "ui_prompt": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
@@ -334,7 +366,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He has proof, and he's frightened enough to call the guards. If you stay, you hang.",
@@ -345,10 +377,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Fine. The work here is dead anyway. Tell the coward he can keep his miserable room.",
+          "speaker": "Divish the Pole",
+          "text": "Fine. There's no work to be had here anyway. Tell the coward he can keep his miserable room.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -356,10 +388,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -367,21 +399,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis knows the game is up. He's leaving Kuttenberg.",
-          "ui_prompt": "Denis knows the game is up. He's leaving Kuttenberg.",
+          "text": "Divish knows the game is up. He's leaving Kuttenberg.",
+          "ui_prompt": "Divish knows the game is up. He's leaving Kuttenberg.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
+          "text": "God be praised, Divish is gone! Here is the key to our cellar chest and thirty-five groschen from what I kept back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -389,10 +421,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Denis agreed to pack his bags and leave Kuttenberg. I told Eberhard the news and he gave me a rusty key as a reward.",
+          "text": "Divish agreed to pack his bags and leave Kuttenberg. I told Eberhard the news and he gave me a rusty key as a reward.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -445,20 +477,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -466,7 +509,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -477,7 +520,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -488,10 +531,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -499,10 +542,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -510,20 +553,20 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
-          "ui_prompt": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
@@ -532,7 +575,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He has proof, and he's frightened enough to call the guards. If you stay, you hang.",
@@ -543,10 +586,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Fine. The work here is dead anyway. Tell the coward he can keep his miserable room.",
+          "speaker": "Divish the Pole",
+          "text": "Fine. There's no work to be had here anyway. Tell the coward he can keep his miserable room.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_persuade_yes",
           "provenance": "npc_quest_lines.persuade_yes",
@@ -554,10 +597,10 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -565,21 +608,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis knows the game is up. He's leaving Kuttenberg.",
-          "ui_prompt": "Denis knows the game is up. He's leaving Kuttenberg.",
+          "text": "Divish knows the game is up. He's leaving Kuttenberg.",
+          "ui_prompt": "Divish knows the game is up. He's leaving Kuttenberg.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
+          "text": "God be praised, Divish is gone! Here is the key to our cellar chest and thirty-five groschen from what I kept back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -587,10 +630,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Denis agreed to pack his bags and leave Kuttenberg. I told Eberhard the news and he gave me a rusty key as a reward.",
+          "text": "Divish agreed to pack his bags and leave Kuttenberg. I told Eberhard the news and he gave me a rusty key as a reward.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
@@ -641,20 +684,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -662,7 +716,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he steal from you in the first place?",
@@ -673,7 +727,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
@@ -684,7 +738,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -695,7 +749,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -706,10 +760,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -717,10 +771,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -728,20 +782,20 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
-          "ui_prompt": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
@@ -750,7 +804,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "He has proof, and he's frightened enough to call the guards. If you stay, you hang.",
@@ -761,9 +815,9 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Let him call them. I have friends in the watch who know exactly what he sells.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_persuade_no",
@@ -772,7 +826,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_06d4f43b3574_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Divish the Pole",
+          "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_06d4f43b3574_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can walk out of Kuttenberg today, or I'll beat you bloody and drag you to the gates.",
@@ -783,21 +859,21 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
-          "text": "Try it, boy. I have broken bigger men for looking at me sideways.",
+          "speaker": "Divish the Pole",
+          "text": "Alright, hold your temper! I am going. This town is starved of silver anyway.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_06d4f43b3574_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -805,21 +881,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis knows the game is up. He's leaving Kuttenberg.",
-          "ui_prompt": "Denis knows the game is up. He's leaving Kuttenberg.",
+          "text": "Divish knows the game is up. He's leaving Kuttenberg.",
+          "ui_prompt": "Divish knows the game is up. He's leaving Kuttenberg.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
+          "text": "God be praised, Divish is gone! Here is the key to our cellar chest and thirty-five groschen from what I kept back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -827,10 +903,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "A few harsh words were enough to send Denis packing. I told Eberhard the news and he gave me a key as a reward.",
+          "text": "A few harsh words were enough to send Divish packing. I told Eberhard the news and he gave me a key as a reward.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
@@ -889,20 +965,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -910,7 +997,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he steal from you in the first place?",
@@ -921,7 +1008,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
@@ -932,7 +1019,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -943,7 +1030,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -954,10 +1041,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -965,10 +1052,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -976,20 +1063,20 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
-          "ui_prompt": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
@@ -998,7 +1085,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can walk out of Kuttenberg today, or I'll beat you bloody and drag you to the gates.",
@@ -1009,9 +1096,9 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Alright, hold your temper! I am going. This town is starved of silver anyway.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_threaten_yes",
@@ -1020,10 +1107,10 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1031,21 +1118,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis knows the game is up. He's leaving Kuttenberg.",
-          "ui_prompt": "Denis knows the game is up. He's leaving Kuttenberg.",
+          "text": "Divish knows the game is up. He's leaving Kuttenberg.",
+          "ui_prompt": "Divish knows the game is up. He's leaving Kuttenberg.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
+          "text": "God be praised, Divish is gone! Here is the key to our cellar chest and thirty-five groschen from what I kept back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1053,10 +1140,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "A few harsh words were enough to send Denis packing. I told Eberhard the news and he gave me a key as a reward.",
+          "text": "A few harsh words were enough to send Divish packing. I told Eberhard the news and he gave me a key as a reward.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
@@ -1111,20 +1198,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1132,7 +1230,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he steal from you in the first place?",
@@ -1143,7 +1241,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
@@ -1154,7 +1252,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1165,7 +1263,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -1176,10 +1274,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -1187,10 +1285,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1198,20 +1296,20 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
-          "ui_prompt": "Eberhard sent me again, Denis. He wants you out of Kuttenberg today.",
+          "text": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
+          "ui_prompt": "Eberhard sent me again, Divish. He wants you out of Kuttenberg today.",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_open",
           "provenance": "npc_quest_lines.open",
           "dialog_file": "q_06d4f43b3574_holder.xml",
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Eberhard is a coward. I am not going anywhere on the word of a whining merchant.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_refuse",
@@ -1220,7 +1318,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Take this silver and find another town. It's easier than fighting.",
@@ -1231,9 +1329,9 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
-          "speaker": "Denis the Pole",
+          "speaker": "Divish the Pole",
           "text": "Coin is coin. I will drink this in Prague. Tell Eberhard he wins.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_holder_pay_yes",
@@ -1242,10 +1340,10 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1253,21 +1351,21 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis knows the game is up. He's leaving Kuttenberg.",
-          "ui_prompt": "Denis knows the game is up. He's leaving Kuttenberg.",
+          "text": "Divish knows the game is up. He's leaving Kuttenberg.",
+          "ui_prompt": "Divish knows the game is up. He's leaving Kuttenberg.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_turnin",
           "provenance": "npc_quest_lines.report",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "God be praised. He's gone? Good. Here is the key to the chest we kept in the cellar. Take whatever is left.",
+          "text": "God be praised, Divish is gone! Here is the key to our cellar chest and thirty-five groschen from what I kept back.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1275,10 +1373,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Denis silver to leave town and got the rusty key from Eberhard.",
+          "text": "I paid Divish ten groschen to leave Kuttenberg, and Eberhard handed me the cellar key along with thirty-five groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
@@ -1323,30 +1421,39 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "target_dead_confess",
-      "title": "Target Dies -> Confess to Giver (`confess`)",
-      "category": "failure",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [
-        "Target dies"
-      ],
+      "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1354,7 +1461,29 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why did he steal from you in the first place?",
+          "ui_prompt": "Why did he steal from you in the first place?",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1365,7 +1494,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -1376,10 +1505,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -1387,10 +1516,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1398,10 +1527,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Denis the Pole dies before errand completes.",
+          "text": "Defeat Divish the Pole in an unarmed brawl.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -1409,21 +1538,21 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Denis the Pole died before I could speak to him. Now I have to go back and break the news to Eberhard.",
+          "text": "I knocked Divish down near the Italian Court and left him groaning in the dirt.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_06d4f43b3574_log_target_dead",
-          "provenance": "npc_quest_lines.log_target_dead",
+          "string_name": "moonshine_names_q_06d4f43b3574_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1431,18 +1560,199 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Denis is dead. I killed him.",
-          "ui_prompt": "Denis is dead. I killed him.",
+          "text": "I left him bleeding in the dirt. He won't trouble you.",
+          "ui_prompt": "I left him bleeding in the dirt. He won't trouble you.",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "You fought him? Sakra, so long as he keeps walking! Take the cellar key and this silver, and leave me in peace.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "I left Divish bruised in the street and told Eberhard he was dealt with. He handed me a key for my trouble.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Divish the Pole leave Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Divish the Pole dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Divish the Pole died before I could speak to him. Now I have to go back and break the news to Eberhard.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Divish is dead. He won't be bothering you anymore.",
+          "ui_prompt": "Divish is dead. He won't be bothering you anymore.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_confess",
           "provenance": "npc_quest_lines.confess",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Dead? Are you mad? The guards will be looking for us all now! Get away from me, you get nothing!",
@@ -1453,10 +1763,10 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Denis is dead and cannot leave town now. I told Eberhard, but he refused to hand over the key for a corpse.",
+          "text": "Divish is dead and cannot leave town now. I told Eberhard, but he refused to hand over the key for a corpse.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_completed_dead",
           "provenance": "npc_quest_lines.log_completed_dead",
@@ -1496,21 +1806,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "Are you going to talk to Divish, or do I have to sleep with one eye open for the rest of my life?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_06d4f43b3574_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "About Divish and the rest of your silver.",
+          "ui_prompt": "About Divish and the rest of your silver.",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_06d4f43b3574_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "Denis still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
+          "text": "Divish still has the rest of the silver from my chest. He'll cut my throat to keep me quiet. Go to the Italian Court and tell him to leave Kuttenberg. If he goes, I'll give you the key to our shared chest.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1518,7 +1839,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why did he steal from you in the first place?",
@@ -1529,7 +1850,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "He pawned a breastplate I paid good silver for, then got bitter because I sleep in a warm room while he rots in a damp cellar.",
@@ -1540,7 +1861,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1551,7 +1872,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Thank God. He's still loitering right by the smithy. Make sure he knows I mean it.",
@@ -1562,10 +1883,10 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
-          "text": "Make Denis the Pole leave Kuttenberg.",
+          "text": "Make Divish the Pole leave Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_objective",
           "provenance": "npc_quest_text.objective",
@@ -1573,10 +1894,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Eberhard wants me to find Denis the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
+          "text": "Eberhard wants me to find Divish the Pole near the Italian Court and convince him to leave Kuttenberg before things turn bloody.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_log_started",
           "provenance": "npc_quest_text.log_started",
@@ -1584,10 +1905,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
-          "text": "Is Denis gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
+          "text": "Is Divish gone yet? I can't sleep soundly knowing he's still in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_06d4f43b3574_gv_greet_owed",
           "provenance": "npc_quest_lines.greet_owed",
@@ -1595,7 +1916,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1606,7 +1927,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "So be it. I'll manage on my own.",
@@ -1617,7 +1938,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Eberhard the Hook I would not be doing it after all.",

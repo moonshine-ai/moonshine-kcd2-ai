@@ -13,79 +13,94 @@
   "report_md": "philosopher-s-stone/32ae2d3192e8-lead-into-gold.md",
   "scorecard": {
     "quest_id": "32ae2d3192e8",
-    "overall_score": 51.7,
-    "raw_score": 63.2,
-    "mechanical_subscore": 12.2,
+    "overall_score": 53.5,
+    "raw_score": 70.0,
+    "mechanical_subscore": 23.0,
     "sense_epistemic_subscore": 14.8,
     "voice_period_subscore": 21.0,
-    "engagement_subscore": 15.1,
+    "engagement_subscore": 11.2,
     "cap_applied": "",
-    "status_badge": "NEEDS_HUMAN_DECISION",
+    "status_badge": "AUTO_MEND_READY",
     "priority_queue": "P3_DEEP_REWORK",
     "axis_scores": {
       "narrative_sense": 3,
       "epistemic_hygiene": 2,
       "voice_fluency": 4,
       "period_bible_fit": 4,
-      "fun_and_engagement": 4
+      "fun_and_engagement": 3
     },
     "axis_rationales": {
-      "narrative_sense": "The core plot works well, but the missing physical reward and the contradiction regarding Basil's location ('confined to the house' vs. 'beggars' camp') drag down the narrative coherence.",
-      "epistemic_hygiene": "Major breaches: Henry magically knows Joseph's 'melted it down for experiments' excuse on the lie path without meeting him, and assumes Joseph is broke on the persuade path even if the player skipped the exposition.",
-      "voice_fluency": "NPC voices are strong and distinct, but Henry relies on generic fallback lines for his opener and accept prompts, and the walk-up greet_offer is empty.",
-      "period_bible_fit": "Excellent use of alchemical terminology and period texture, but marred by anachronistic time-based distances ('half an hour's walk') and compass bearings.",
-      "fun_and_engagement": "The confrontation with the apothecary is engaging, and the multiple ways to extract the truth (threaten, pay, persuade) provide satisfying player agency."
+      "narrative_sense": "The core plot is functional, but the internal logic is broken by the bio spoiler leaking the twist and the lie branch allowing Henry to guess the target's alibi without meeting him.",
+      "epistemic_hygiene": "Severe issues: the bio spoiler leaks the resolution before the quest begins, and the 'giver_lied' branch relies on unearned knowledge of the target's specific excuse.",
+      "voice_fluency": "Strong KCD2 voices overall, with appropriate gallows humor in death logs and period-accurate vocabulary. However, the exact repetition of opener and refusal lines upon persuasion failure creates an awkward robotic loop.",
+      "period_bible_fit": "Excellent integration of alchemical fraud and religious desperation. Minor slip with Basil giving cardinal walking directions from Sedletz to a bathhouse in the Certovka (Prague) area hub.",
+      "fun_and_engagement": "A standard coercion loop that works mechanically but drops the source story's more engaging counter-scam proposition."
     },
-    "executive_summary": "The quest successfully adapts the second act of 'Fools and their Money', casting a desperate bathhouse apothecary as the fraudulent alchemist. The dialogue is generally well-written and fits the period. However, there are significant epistemic breaches: Henry magically knows the apothecary's cover story on the lie path without ever speaking to him, and assumes the apothecary is broke on the persuade path even if the player skipped the exposition. Additionally, the quest promises a physical wine reward but fails to deliver it due to an empty reward class, and a follow-up offer line contradicts the giver's established location at the beggars' camp.",
-    "player_experience": "Players will enjoy confronting the apothecary and uncovering his desperate attempts to fund his 'Great Work.' The multiple resolution paths (threaten, pay, persuade) offer good agency. However, players who choose to lie immediately will be confused when Henry cites an excuse he never heard, and players who complete the quest will be frustrated when the promised bottle of abbey wine never appears in their inventory.",
+    "executive_summary": "The quest successfully adapts the middle beat of the 'Fools and their Money' storyline, capturing period-authentic alchemical fraud and the desperation of the disgraced monk. However, it suffers from a severe epistemic leak where Brother Basil's freeform bio opinions prematurely reveal the merchant's identity before the quest even starts, ruining the mystery. Additionally, the 'lie' branch allows Henry to magically guess the unvisited target's specific alibi, and there is an awkward conversational stitching loop when persuasion fails.",
+    "player_experience": "Players will enjoy confronting the fraudulent apothecary, who defends his actions with authentic period rhetoric about the 'Great Work' and 'reagents.' The branching paths offer standard agency with bribe, threaten, and persuasion options. However, players who engage in freeform chat with Basil before starting the quest will have the central mystery spoiled, and those who fail the persuasion check will notice a robotic repetition of the opening dialogue lines before being allowed to threaten or pay.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Contains the persuade epistemic breach, anachronistic directions, and the location contradiction in the follow-up offer."
+        "status": "PASS",
+        "note": "Smooth exposition and resolution."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Contains the persuade epistemic breach."
+        "status": "PASS",
+        "note": "Functions correctly without the optional context."
       },
       {
         "path_id": "persuade_fail_fallback",
         "status": "MINOR_ISSUES",
-        "note": "Contains the persuade epistemic breach."
+        "note": "Conversational loop: Henry and Joseph repeat their exact opener and refusal lines immediately after the failed persuasion."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Works well, though the journal bleeds slightly by mentioning 'reagents' instead of 'a few groschen'."
+        "note": "Intimidation branch works cleanly."
       },
       {
         "path_id": "holder_pay",
         "status": "PASS",
-        "note": "Works well, though the journal bleeds slightly by mentioning 'reagents' instead of 'charcoal'."
+        "note": "Bribe logic is sound."
       },
       {
         "path_id": "giver_lied",
         "status": "BROKEN",
-        "note": "Henry magically knows Joseph's specific cover story without ever visiting him."
+        "note": "Henry guesses the unvisited target's specific excuse (melting the chalice for gold) out of thin air."
       },
       {
         "path_id": "giver_quiet",
-        "status": "MINOR_ISSUES",
-        "note": "Contains the persuade epistemic breach."
+        "status": "PASS",
+        "note": "Appropriate withholding of information."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Clean and logical resolution."
+        "note": "Dry, period-appropriate reaction to the target's death."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean and logical resolution."
+        "note": "Standard shrug off."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L01",
+        "source": "llm_judge",
+        "severity": "blocker",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "32ae2d3192e8",
+        "field": "npc_opinion[ksed_man_2->Tobias].text",
+        "line_ref": "npc_opinion",
+        "current_text": "",
+        "problem": "Brother Basil's ungated opinion about Tobias explicitly states that the merchant bought the chalice from the apothecary, completely spoiling the mystery Henry is supposed to uncover during the quest.",
+        "proposed_fix": "I know nothing of the merchants in Kuttenberg. I am forbidden from entering the town.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
       {
         "issue_id": "L02",
         "source": "llm_judge",
@@ -94,11 +109,12 @@
         "disposition": "AUTO_FIXABLE",
         "quest_id": "32ae2d3192e8",
         "field": "npc_quest_lines.lie",
-        "line_ref": "P6.10",
+        "line_ref": "P6.11",
         "current_text": "",
-        "problem": "Henry magically knows Joseph's cover story ('He melted the chalice down for his experiments') even if the player never visited Joseph to hear it.",
-        "proposed_fix": "He doesn't have it anymore. He melted it down to a lump of silver.",
-        "human_options": []
+        "problem": "Henry magically guesses Joseph's specific excuse (that he melted the chalice down for his alchemical gold) without ever visiting him. Henry should invent a generic lie instead of mind-reading the unvisited target's alibi.",
+        "proposed_fix": "Joseph told me the truth. He already sold it to a passing merchant who left for Prague.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L03",
@@ -107,124 +123,85 @@
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.persuade",
-        "line_ref": "P1.11",
+        "field": "npc_quest_lines.lie_reply",
+        "line_ref": "P6.12",
         "current_text": "",
-        "problem": "Henry claims Joseph 'barely has enough coin to feed yourself', which Henry has no way of knowing if the player skipped the optional 'more' dialogue and just met Joseph.",
-        "proposed_fix": "You're an apothecary at a bathhouse, not a master smith. You don't have a furnace hot enough to melt down a heavy silver cup. Don't lie to me.",
-        "human_options": []
+        "problem": "Updating Basil's reaction to match the fixed generic lie, so it no longer references the magically guessed melting excuse.",
+        "proposed_fix": "Sold it? Dear God, then it's truly gone. I traded my eternal soul for nothing. Here is your wine, lad. Leave me to my prayers.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L04",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.17",
-        "current_text": "",
-        "problem": "Basil says he is 'kept confined to the house forever', which contradicts his actual location (the beggars' camp) and the Predecessor Scene where he states he was 'cast out into the dirt'.",
-        "proposed_fix": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm stuck in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "minor",
         "category": "epistemic",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.log_told",
-        "line_ref": "P4.13",
+        "field": "npc_quest_lines.log_completed_lied",
+        "line_ref": "P6.13",
         "current_text": "",
-        "problem": "The journal states Joseph sold the chalice 'for reagents', even on the pay and threaten paths where Joseph explicitly says he sold it 'to buy more charcoal' or 'for a few groschen'.",
-        "proposed_fix": "I got the truth out of Joseph. He didn't melt the chalice down at all, but sold it whole to Tobias the merchant.",
-        "human_options": []
+        "problem": "Journal needs to reflect the fixed generic lie rather than the unearned excuse.",
+        "proposed_fix": "I lied to Brother Basil and told him Joseph had already sold the chalice to a passing merchant. He took it for the truth and paid me with the promised abbey wine.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M04",
-        "source": "mechanical",
+        "issue_id": "L06",
+        "source": "llm_judge",
         "severity": "minor",
         "category": "bible_period",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "32ae2d3192e8",
         "field": "npc_quest_lines.agreed",
-        "line_ref": "P1.06",
-        "current_text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
-        "problem": "Matched `half an hour's walk`: Time-based walking distance (`an hour's walk`); `bible.md` §3.2 & §8 require directions by landmark and road. — Uses anachronistic time-based distance ('half an hour's walk') instead of landmark directions. — Uses a compass bearing ('to the south-west') instead of landmark directions.",
-        "proposed_fix": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
+        "line_ref": "P1.07",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, leaving the giver silent before the choice menu opens.",
-        "proposed_fix": "You there! Please, a moment of your time. I need someone to go into the town.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses the generic fallback opener ('Is there anything I can help you with?') instead of reacting to the giver's visible distress or cradled hand.",
-        "proposed_fix": "You're cradling that hand like it's broken. What happened?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "P1.05",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Uses the generic fallback accept ('I'll help you.') instead of a contextual statement of intent.",
-        "proposed_fix": "I'll go to the bathhouse and ask him.",
-        "human_options": []
+        "problem": "Basil tells Henry to 'follow the road west' from Sedletz to reach the Certovka bathhouse. Certovka is a Prague location in KCD2, making a cardinal direction walking instruction from Kuttenberg district nonsensical.",
+        "proposed_fix": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
-        "issue_id": "M05",
-        "source": "mechanical",
-        "severity": "major",
-        "category": "reward_world",
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "voice_fluency",
         "disposition": "HUMAN_DECISION",
         "quest_id": "32ae2d3192e8",
-        "field": "npc_quest_lines.reward_class",
-        "line_ref": "",
-        "current_text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
-        "problem": "Quest promises/logs an immediate physical reward (`reward_kind='wine' (a bottle of the abbey's own wine, better than anything an inn pours)` — slate: \"a bottle of the abbey's own wine, better than anything an inn pours\"), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (The quest promises and logs a physical reward ('a bottle of the abbey's own wine'), but reward_groschen is 0 and reward_class is empty, meaning Henry receives nothing in his inventory.)",
+        "field": "npc_quest_lines.Skald Flow",
+        "line_ref": "P3.14",
+        "current_text": "",
+        "problem": "When persuasion fails, the dialogue loops back to repeating Henry's exact opener and Joseph's exact refusal before presenting the threaten/pay options, creating an awkward robotic exchange.",
         "proposed_fix": "",
         "human_options": [
-          "Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.",
-          "Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.",
-          "If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.",
-          "Assign a specific wine item GUID (e.g., `wine_fine`) to `reward_class`.",
-          "Change the promised reward in `offer` and `thanks` to a few groschen he collected from begging, and set `reward_groschen`."
-        ]
+          "Relink the failed persuasion node in Skald to jump directly to the root of the other coercion options (threaten/pay)",
+          "Add a specific fallback transition line so Joseph prompts the next options naturally without repeating the opener"
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
-    "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The quest perfectly adapts the middle section of the source story, logically splitting the confrontation with the alchemist into its own scene and maintaining the alchemist's desperate, pathetic characterization.",
+    "source_sympathy_verdict": "PARTIAL_DRIFT",
+    "source_sympathy_note": "The original story had the alchemist present as a sympathetic figure whose bad conscience leads him to propose a clever counter-scam to trick the merchant and recover the chalice. This scene simplifies him into a hostile witness who is merely coerced into giving up a name, bypassing the source story's unique hook.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "The depiction of a desperate amateur alchemist melting down (or claiming to melt down) church silver for the 'Great Work' aligns perfectly with the 1317 papal decree and 1408 Prague corrector records regarding alchemical fraud."
+    "historical_grounding_note": "The quest effectively leverages the 14th-century reality of destitute alchemists using gilded lead and fake transmutation devices to defraud clerics, directly echoing Pope John XXII's decrees and Chaucerian satire.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Brother Basil's ungated opinions prematurely reveal that Tobias the merchant bought the chalice, completely breaking the epistemic gating of the quest where Henry is supposed to discover this information from Joseph.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Brother Basil",
+        "soul_name": "ksed_man_2",
+        "status": "UPDATE_BIO",
+        "note": "Ungated opinion about Tobias explicitly spoils the quest's core revelation."
+      },
+      {
+        "role": "Joseph Thatcher",
+        "soul_name": "kcer_man_4",
+        "status": "PASS",
+        "note": "Bio, routine, and appearance align with his role as a destitute apothecary sweeping floors at a bathhouse."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "philosopher-s-stone",
@@ -274,17 +251,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -295,7 +283,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -306,7 +294,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -317,21 +305,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -339,7 +327,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -350,7 +338,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -361,7 +349,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -372,7 +360,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -383,7 +371,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me.",
@@ -394,7 +382,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Alright, keep your voice down! I didn't melt it. I sold it whole to Tobias the merchant at the baker's house so I could buy reagents.",
@@ -405,7 +393,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -416,7 +404,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -427,7 +415,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph didn't melt it down. He sold it to a merchant named Tobias.",
@@ -438,7 +426,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
@@ -449,46 +437,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c40a9b4e8264:npc_quest_text.offer",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_32ae2d3192e8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.agreed",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -542,17 +541,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -563,21 +573,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -585,7 +595,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -596,7 +606,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -607,7 +617,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -618,7 +628,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -629,7 +639,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me.",
@@ -640,7 +650,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Alright, keep your voice down! I didn't melt it. I sold it whole to Tobias the merchant at the baker's house so I could buy reagents.",
@@ -651,7 +661,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -662,7 +672,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -673,7 +683,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph didn't melt it down. He sold it to a merchant named Tobias.",
@@ -684,7 +694,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
@@ -695,46 +705,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c40a9b4e8264:npc_quest_text.offer",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_32ae2d3192e8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.agreed",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -786,17 +807,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -807,7 +839,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -818,7 +850,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -829,21 +861,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -851,7 +883,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -862,7 +894,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -873,7 +905,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -884,7 +916,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -895,7 +927,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me.",
@@ -906,7 +938,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "I'm an alchemist, you fool! I know how to manage a crucible. The silver is melted, and that's the end of it.",
@@ -917,7 +949,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
+          "ui_prompt": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
+          "string_name": "moonshine_names_q_32ae2d3192e8_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_32ae2d3192e8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Joseph Thatcher",
+          "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_32ae2d3192e8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can tell me the truth, or I can start breaking those expensive glass flasks of yours until your memory improves.",
@@ -928,18 +982,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
-          "text": "Break them, and you'll owe the bathhouse master more than you can pay. I melted the silver down.",
+          "text": "Don't touch those! Fine. Tobias the merchant has it. I sold it to him for a few groschen the very next day. Just leave my things alone.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_32ae2d3192e8_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_32ae2d3192e8_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_32ae2d3192e8_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -950,7 +1004,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -961,7 +1015,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph didn't melt it down. He sold it to a merchant named Tobias.",
@@ -972,7 +1026,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
@@ -983,46 +1037,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c40a9b4e8264:npc_quest_text.offer",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "c40a9b4e8264:npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.agreed",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1082,17 +1147,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -1103,7 +1179,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -1114,7 +1190,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -1125,21 +1201,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1147,7 +1223,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -1158,7 +1234,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -1169,7 +1245,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -1180,7 +1256,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -1191,7 +1267,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You can tell me the truth, or I can start breaking those expensive glass flasks of yours until your memory improves.",
@@ -1202,7 +1278,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Don't touch those! Fine. Tobias the merchant has it. I sold it to him for a few groschen the very next day. Just leave my things alone.",
@@ -1213,7 +1289,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -1224,7 +1300,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -1235,7 +1311,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph didn't melt it down. He sold it to a merchant named Tobias.",
@@ -1246,7 +1322,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
@@ -1257,46 +1333,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c40a9b4e8264:npc_quest_text.offer",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_32ae2d3192e8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.agreed",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1352,17 +1439,28 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -1373,7 +1471,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -1384,7 +1482,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -1395,21 +1493,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1417,7 +1515,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -1428,7 +1526,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -1439,7 +1537,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -1450,7 +1548,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -1461,7 +1559,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I've got a purse of silver here. Tell me where the chalice really is, and the coin is yours.",
@@ -1472,7 +1570,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Give me that. Good silver is hard to come by. I sold the chalice to Tobias the merchant to buy more charcoal.",
@@ -1483,7 +1581,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -1494,7 +1592,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -1505,7 +1603,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph didn't melt it down. He sold it to a merchant named Tobias.",
@@ -1516,7 +1614,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Lord preserve us, Tobias the merchant has it? Then it isn't ruined yet. Here, take the wine, as I promised.",
@@ -1527,46 +1625,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'm kept confined to the house forever. I only have an old pilgrim's badge to offer you.",
+          "text": "The apothecary sold it to Tobias? Merciful God! I need that heavy silver chalice with the dented rim to earn Bynyek's forgiveness, or I'll be left to rot in this beggars' camp forever. I only have an old pilgrim's badge to offer you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "c40a9b4e8264:npc_quest_text.offer",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_c40a9b4e8264_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_32ae2d3192e8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Brother Basil",
-          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Brother Basil",
+          "text": "God bless you. You'll find Tobias by day right near Jewish Street in Kuttenberg, by the baker's house. It's just a short walk to the south-west.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_c40a9b4e8264_gv_agreed",
+          "provenance": "c40a9b4e8264:npc_quest_lines.agreed",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that his stolen chalice was sold to a merchant named Tobias. He gave me a bottle of abbey wine and seemed terrified of what he had to do next.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `c40a9b4e8264` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1620,17 +1729,28 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -1641,7 +1761,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -1652,7 +1772,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -1663,21 +1783,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1685,7 +1805,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -1696,7 +1816,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -1707,7 +1827,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -1718,18 +1838,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Joseph told the truth. He melted the chalice down for his experiments.",
-          "ui_prompt": "Joseph told the truth. He melted the chalice down for his experiments.",
+          "text": "Joseph told me the truth. He melted the chalice down to make his gold.",
+          "ui_prompt": "Joseph told me the truth. He melted the chalice down to make his gold.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Melted? Dear God, then it's truly gone. I traded my eternal soul for nothing. Here is your wine, lad. Leave me to my prayers.",
@@ -1740,7 +1860,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil that Joseph had already melted the chalice down. He took it for the truth and paid me with the promised abbey wine.",
@@ -1788,17 +1908,28 @@
       "lines": [
         {
           "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -1809,7 +1940,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -1820,7 +1951,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -1831,21 +1962,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1853,7 +1984,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -1864,7 +1995,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -1875,7 +2006,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Brother Basil sent me. He wants to know exactly what you did with that silver chalice.",
@@ -1886,7 +2017,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Tell Basil I melted it down days ago! It's gone, turned to slag for the Great Work, as I told him it would be.",
@@ -1897,7 +2028,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You barely have enough coin to feed yourself, let alone buy enough charcoal to melt down a heavy silver cup. Don't lie to me.",
@@ -1908,7 +2039,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "spoken",
           "speaker": "Joseph Thatcher",
           "text": "Alright, keep your voice down! I didn't melt it. I sold it whole to Tobias the merchant at the baker's house so I could buy reagents.",
@@ -1919,7 +2050,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P7.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I got the truth out of Joseph. He didn't melt the chalice down for his alchemical experiments at all, but sold it whole to Tobias the merchant for reagents.",
@@ -1930,7 +2061,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P7.15]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -1941,7 +2072,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P7.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I know what happened to it, but I'm not going to tell you.",
@@ -1952,7 +2083,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P7.17]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "You know, don't you? Why won't you tell me? Keep your secrets then, and I'll keep the wine!",
@@ -1963,7 +2094,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P7.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I found out what happened to the chalice, but I decided to keep it to myself. Basil didn't get his answer, and I didn't get my wine.",
@@ -2021,17 +2152,28 @@
       "lines": [
         {
           "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -2042,21 +2184,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -2064,7 +2206,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -2075,7 +2217,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -2086,7 +2228,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Joseph Thatcher dies before errand completes.",
@@ -2097,7 +2239,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "The apothecary Joseph is dead, and the truth about the silver chalice died with him. I should return to Sedletz and break the news to Brother Basil.",
@@ -2108,7 +2250,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -2119,7 +2261,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Joseph is dead. You'll never know what happened to the silver.",
@@ -2130,7 +2272,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Dead? Lord Almighty. If he took the secret of the chalice to his grave, my soul is truly lost.",
@@ -2141,7 +2283,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Joseph took the secret of the chalice to his grave. I returned to Sedletz and told Brother Basil he would never know where the silver went.",
@@ -2185,17 +2327,28 @@
       "lines": [
         {
           "line_id": "[P9.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Brother Basil",
+          "text": "Please, good Christian... could you spare a moment for a ruined man?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_32ae2d3192e8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_32ae2d3192e8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P9.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're in a bad way. What's wrong?",
+          "ui_prompt": "You look like you're in a bad way. What's wrong?",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P9.03]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "Joseph took our silver chalice for his box. He's at the Certovka bathhouse, but I'm forbidden from town. Find out if he still has it, and I'll give you a bottle of the abbey's wine.",
@@ -2206,7 +2359,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P9.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "How did an apothecary get a church chalice?",
@@ -2217,7 +2370,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P9.05]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "I traded it to him for a wooden box he claimed made gold. I was mad with the pain in my hand and desperate for coin to heal it.",
@@ -2228,21 +2381,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P9.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll go to the bathhouse and ask him.",
+          "ui_prompt": "I'll go to the bathhouse and ask him.",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_32ae2d3192e8_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P9.07]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
-          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. From here it's about half an hour's walk to the west.",
+          "text": "God bless you. You'll find him working at the Certovka bathhouse, right by the tavern. Just follow the road west.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_32ae2d3192e8_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -2250,7 +2403,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P9.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Find out where Joseph put the chalice.",
@@ -2261,7 +2414,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P9.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Brother Basil is stuck at the Sedletz beggars' camp and wants to know what Joseph the apothecary did with a stolen chalice. I should look for him at the Certovka bathhouse.",
@@ -2272,7 +2425,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P9.10]",
           "beat_kind": "npc_greet",
           "speaker": "Brother Basil",
           "text": "Walk steadfast, my son. Were you able to find Joseph the apothecary and ask about the chalice?",
@@ -2283,7 +2436,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P9.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2294,7 +2447,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P9.12]",
           "beat_kind": "spoken",
           "speaker": "Brother Basil",
           "text": "So be it. I'll manage on my own.",
@@ -2305,7 +2458,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P9.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Brother Basil I would not be doing it after all.",

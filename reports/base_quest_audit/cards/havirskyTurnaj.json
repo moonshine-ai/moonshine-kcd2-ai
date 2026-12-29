@@ -1,0 +1,103 @@
+{
+  "quest_id": "havirskyTurnaj",
+  "title": "Popinjay Shoot",
+  "quest_type": "Micro",
+  "level": "kutnohorsko",
+  "strict_score": 63.3,
+  "normalized_score": 64.0,
+  "strict_mech_subscore": 18.2,
+  "normalized_mech_subscore": 19.0,
+  "axes": {
+    "narrative_sense": 3,
+    "epistemic_hygiene": 2,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 4
+  },
+  "axis_rationales": {
+    "narrative_sense": "The core story is great, but the journal contradiction (claiming victory after a loss) and post-match dialogue triggering after refusal hurt the narrative logic.",
+    "epistemic_hygiene": "Major sequence breaks: Henry can tell Holec he is shooting for the Striped Tonies before Vlach has even asked him to step in.",
+    "voice_fluency": "Flawless Geordie miner dialect for Vlach ('kiddar', 'hubble-shoo', 'yackers', 'bisen') that perfectly matches KCD2's localization for Kuttenberg miners.",
+    "period_bible_fit": "Excellent use of period guild rivalries, popinjay shooting, and light crossbows.",
+    "fun_and_engagement": "A fun minigame setup with a humorous backstory and good stakes."
+  },
+  "executive_summary": "The quest is a charming, highly authentic micro-quest that perfectly captures the local flavor of Kuttenberg's miners with excellent dialect and a fun minigame premise. However, there are significant gating and logic issues: Henry can speak to the archery master about participating before Vlach has even asked him, the post-match dialogue for losing can trigger inappropriately, and the journal log incorrectly states Henry won the competition even on the branch where he loses.",
+  "player_experience": "Players will enjoy the lively, slang-heavy dialogue and the opportunity to participate in a local guild tournament. The backstory for the injured champion is classic KCD humor. However, if players speak to Holec before Vlach, the conversation will make no sense, and if they lose the tournament, the journal will confusingly claim they won.",
+  "stats": {
+    "quest_id": "havirskyTurnaj",
+    "quest_type": "Micro",
+    "level": "kutnohorsko",
+    "title": "Popinjay Shoot",
+    "fader_dialog_count": 3,
+    "bark_dialog_count": 1,
+    "total_decisions": 14,
+    "total_sequences": 25,
+    "spoken_turn_count": 69,
+    "silent_camera_turn_count": 0,
+    "parenthetical_count": 57,
+    "unique_speaker_count": 3,
+    "objective_count": 2,
+    "journal_log_count": 7,
+    "avg_journal_words": 28.3,
+    "max_journal_words": 44,
+    "avg_prompt_chars": 26.5,
+    "max_prompt_chars": 37
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "epistemic",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "havirskyTurnaj",
+      "field": "dialog.zada_henry_zdarec_qlxq",
+      "line_ref": "P1.04",
+      "current_text": "",
+      "problem": "Henry can tell Holec he is shooting for the Striped Tonies, and Holec replies that Vlach told him Anton is out, BEFORE Henry has spoken to Vlach or learned about Anton's injury. This dialogue must be gated behind Henry accepting Vlach's request.",
+      "proposed_fix": "",
+      "human_options": [
+        "Add a condition to Holec's entry dialogue checking that Henry has agreed to shoot for Vlach.",
+        "Make Holec non-interactable or give him a generic greeting until Henry speaks to Vlach."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    },
+    {
+      "issue_id": "L02",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "narrative_sense",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "havirskyTurnaj",
+      "field": "dialog.vlac_henry_hele_vlachu_ne_eMgS",
+      "line_ref": "P1.40",
+      "current_text": "",
+      "problem": "The post-match dialogue for Henry losing the competition can trigger even if Henry explicitly refused to participate (P1.34). Henry defends his poor shooting ('If Anton hadn't fucked up...') despite never entering the match.",
+      "proposed_fix": "",
+      "human_options": [
+        "Ensure the post-match dialogue roots are strictly gated by a sequence state indicating Henry actually participated in the competition.",
+        "Add a separate dialogue branch for Bukovetz losing the match if Henry refused to participate."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    },
+    {
+      "issue_id": "L03",
+      "source": "llm_judge",
+      "severity": "major",
+      "category": "narrative_sense",
+      "disposition": "HUMAN_DECISION",
+      "quest_id": "havirskyTurnaj",
+      "field": "quest.log_completed",
+      "line_ref": "P1.49",
+      "current_text": "",
+      "problem": "The `quest.log_completed` journal entry ('I won the popinjay competition...') is triggered even on the branch where Henry loses the tournament (P1.40 - P1.48). This creates a direct contradiction in the log.",
+      "proposed_fix": "",
+      "human_options": [
+        "Create a separate `quest.log_completed_lost` journal entry for the losing branch.",
+        "Rewrite the completed log to be neutral regarding the outcome (e.g., 'I took part in the popinjay competition for the St. Anthony mineshaft.')."
+      ],
+      "fix_mechanism": "DESIGN_CHOICE"
+    }
+  ],
+  "strict_caps": ""
+}

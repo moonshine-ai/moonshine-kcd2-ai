@@ -45,3 +45,8 @@ ui_nm_moonshine_names_bolt_fire	Fire bolt
 ui_in_moonshine_names_bolt_fire	A crossbow bolt with its head wrapped in tow and soaked in pitch. Lit, it burns in the air and burns where it sticks.
 buff_moonshine_names_burning	Burning
 buff_moonshine_names_burning_desc	Pitch is burning on you. Roll, or find water.
+# Matilda's honeyed walnut pie (item__moonshine_names_food.xml, buff__moonshine_names.xml)
+ui_nm_moonshine_names_matilda_pie	Matilda's honeyed pie
+ui_in_moonshine_names_matilda_pie	A rich pastry baked by Matilda with walnuts, clarified butter, and honey. Keeps a man well fed for two full days without weighing on his stomach, and leaves him smelling pleasantly of spice.
+buff_moonshine_names_matilda_pie	Well Fed on Matilda's Pie
+buff_moonshine_names_matilda_pie_desc	Matilda's rich pastry keeps your belly comfortably full for two days without overeating, and raises your Charisma by 1.

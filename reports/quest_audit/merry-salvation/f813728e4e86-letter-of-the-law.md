@@ -1,4 +1,4 @@
-# Letter of the Law (`f813728e4e86`) — Score: **74.8 / 100** (`BLOCKED`)
+# Letter of the Law (`f813728e4e86`) — Score: **80.2 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
@@ -8,34 +8,34 @@
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** This quest is a highly successful and charming continuation of the 'Holy Jest' arc, masterfully adapting the source story by splitting it to add a localized retrieval objective with excellent character writing. The historical integration of Aquinas's ruling on mirth is seamless. However, there is one severe dialogue logic blocker: if the player fails the Intimidation check, the holder refuses to hand over the book, but the quest graph incorrectly treats this as a success and gives the player the item anyway.
+**Summary:** Quest 'f813728e4e86' (Letter of the Law) is a strong, character-driven bridge in the 'Holy Jest' arc. The dialogue is well-written with authentic KCD2 voice, and the theological grounding regarding Aquinas is excellent. However, there are significant clashes between the authored quest locations and the engine realities of the NPCs' daily routines, specifically Father Dominic loitering at a grave robber's home and Heinz Torwart drinking at a private house instead of Havel's tavern.
 
-**Player Experience:** Players will enjoy the witty, grounded interaction with Heinz Torwart, whose defense of keeping a parish theology book to 'improve his mind' at the tavern is a perfect example of KCD2's wry tone. The transition from the previous quest via the `opener` is smooth. The only disruption occurs on the failed intimidation path, where the game magically grants the item despite Heinz explicitly refusing.
+**Player Experience:** The player experiences a seamless continuation of the Sedletz monastery trip. Father Dominic's jovial, pragmatic nature contrasts well with the memory of Benesh's sourness, and dealing with a boastful, slightly drunk Heinz Torwart offers classic KCD2 social problem-solving (persuade, threaten, pay).
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **19.8** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **23.9** | 30.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **25.2** | 30.0 |
 | Character Voice & 1403 Period Craft | **23.1** | 25.0 |
-| Fun, Human Stakes & Player Agency | **18.0** | 20.0 |
-| **Overall Quality Score** | **74.8** | **100.0** |
+| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
+| **Overall Quality Score** | **80.2** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **3 / 5** | Plot causality and character motives are superb, but the score is pulled down heavily by a severe logic routing error where a failed 'threaten' check still instantly awards the quest item to the player. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless. The modular exposition handles skipped backstory questions perfectly, and Henry's `opener` accurately bridges the knowledge gained from the predecessor scene without leaps in logic. |
-| **Voice & Journal Fluency** | **5 / 5** | Outstanding dialogue. Heinz's lines ('A book on a shelf makes a room a scholar's study. Take it away and it's just a drunkard's corner.') and Father Dominic's compassionate but exasperated tone feel indistinguishable from the shipped game. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | World texture and locations are excellent, but hit a minor snag with the use of the anachronistic modern time unit 'by the minute' in the priest's greeting. |
-| **Fun, Stakes & Agency** | **5 / 5** | The stakes are deeply human, and the minor dispute over whether the book was lost via a 'wager' or granted as a 'gift' is exactly the kind of pedestrian, everyday friction that makes KCD2 quests so engaging. |
+| **Narrative Sense & Causality** | **4 / 5** | The plot transitions logically from the previous scene and provides clear motivations, but the geographic mismatch regarding Heinz's location holds it back slightly. |
+| **Epistemic Hygiene & Stitching** | **4 / 5** | Generally excellent, with all necessary directions provided on the critical path. A minor epistemic slip occurs when Father Dominic declares Benesh 'still sits sour' before having any way of knowing Benesh's reaction. |
+| **Voice & Journal Fluency** | **5 / 5** | NPCs sound highly authentic. Heinz's drunken scholarly boasting ('A book on a shelf makes a room a scholar's study') and Henry's pragmatic responses fit the KCD2 idiom perfectly. Journal logs are wry and on-model. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Theological debates and use of the Quaestiunculae fit perfectly into 1403 Bohemia. Scored 4 instead of 5 due to the engine routine limits failing to support the intended 'parish priest' world texture. |
+| **Fun, Stakes & Agency** | **4 / 5** | A solid, enjoyable fetch quest elevated by strong character writing and the underlying ideological conflict between the jovial priest and his dour assistant. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`stories.md`: *Holy Jest*) | **`SYMPATHETIC`** | The decision to split the 'Holy Jest' storyline to create a dedicated retrieval task for the Quaestiunculae is an excellent adaptation. It gives the player an active role with multiple approaches (pay, persuade, threaten) while preserving Father Dominic's heartfelt sympathy for his dour assistant. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest accurately and organically deploys Thomas Aquinas's ruling from Summa Theologiae II-II, q. 168, a. 4 (that those who are burdensome to others' recreation by lacking mirth 'sin by defect'), authentically grounding the theological dispute. |
+| **Source Story Adaptation** (`stories.md`: *Holy Jest*) | **`SYMPATHETIC`** | Adapting the target from 'another priest' to a lettered townsman (Heinz Torwart) is a smart design choice that retains the core humorous premise while creating room for typical RPG social interactions (intimidation, bribery) that wouldn't fit a conversation between two priests. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The quest accurately cites Thomas Aquinas's Summa Theologiae II-II, q. 168, a. 4 on 'boorishness' (sinning by defect in mirth), maintaining excellent fidelity to period theology and the historical 1393 Kutná Hora consistory record on preaching without laughter. |
 
 **Documented Scope / Pacing Adaptations:**
 - Split across two scenes ('Holy Jest' -> 'Letter of the Law') leading into 'A Beggar's Heart' and 'Blind Pride' as a four-part Kuttenberg–Sedletz–Bylany arc.
@@ -91,21 +91,31 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The dialogue and lore are strong, but the engine routines clash with the narrative. Father Dominic, a parish priest, spends his day loitering at a grave robber's home instead of the church. Heinz Torwart drinks at a merchant house, but the quest text sends Henry to a public tavern. Additionally, Heinz's persona card mentions a mead bribe that doesn't exist in the quest branches.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Father Dominic (`kkut_additive_man_136`) | priest | clergy (~253g): headwear: Cleric's hood | **`RECAST_NPC`** | Routine 'maliruvLek_vykradaciHrobuHome' (grave robber home) is nonsensical for a parish priest who supposedly spends mornings in church and evenings at the tavern. |
+| **target** | Heinz Torwart (`kkut_additive_man_172`) | townsman | burgher (~632g): clothes: Embroidered coat; headwear: Embroidered hood; weapons: Knight's sword (sword) | **`RECAST_NPC`** | Routine 'drinking@kkut_homeKupecka12Hub_1' puts him in a private house, clashing with the quest's direction to Havel's tavern. His card also mentions an unimplemented mead bribe. |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`1` issue)
 
-- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.dialogue_graph` (npc_quest_lines.threaten_no): If Henry fails the Intimidation check (`threaten_no`), Heinz explicitly refuses ('You wouldn't dare strike a lettered man.'), but the plot incorrectly proceeds directly to `log_handed`, giving Henry the item anyway as if he had succeeded.
-  - **Option 1:** Re-route the dialogue so `threaten_no` exits the conversation without giving the item, leaving Henry to carefully steal it or return to try paying.
-  - **Option 2:** Add a follow-up node where Henry forcibly beats or snatches the book from him anyway, triggering a custom 'I took it by force' journal log and a local reputation hit.
+- **[MAJOR] L03** (npc_bio) at `npc_cast[giver:kkut_additive_man_136]` (npc_cast[giver:kkut_additive_man_136]): Father Dominic is a parish priest, but his daily routine consists entirely of loitering at a grave robber's home ('maliruvLek_vykradaciHrobuHome'). This heavily clashes with his intended role and bio.
+  - **Option 1:** Assign Father Dominic to an uncast priest body that has a standard parish church schedule.
+  - **Option 2:** Keep the current body but rewrite his bio to remove references to him spending mornings in the church and evenings at the tavern, accepting the engine limitation.
 
-### B. Auto-Fixable by Model Pass (`2` issues)
+### B. Auto-Fixable by Model Pass (`3` issues)
 
-- **[MINOR] M02** (bible_period) at `npc_quest_lines.greet_owed` (M02): Matched `minute`: Modern time unit (`minute`/`minutes`) prohibited by `bible.md` §5.3 & §8. — The phrase 'by the minute' uses a modern time unit, prohibited by `bible.md` §5.3 & §8.
-  - *Current:* "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute."
-  - *Proposed Rewrite:* "Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is sourer every time I look at him."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (M01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence has an empty string, meaning the giver stays awkwardly silent before the dialogue menu opens.
-  - *Proposed Rewrite:* "Walk steadfast, lad. If you've come from the churchyard, I hope Benesh hasn't soured your mood."
+- **[MAJOR] L02** (npc_bio) `[fix:RECAST_NPC]` at `npc_cast[target:kkut_additive_man_172]` (npc_cast[target:kkut_additive_man_172]): Heinz Torwart's engine routine has him drinking at a private merchant house ('kkut_homeKupecka12Hub_1'), but the quest text explicitly sends Henry to Havel's tavern down the hill from the church.
+  - *Recast / Bio Action:* "Recast Heinz Torwart to `budovaniLazni_drunkard2` (Heinz Schwarz, townsman) so his daily routine places him at a public tavern, preserving the 'Havel's tavern' location established in the dialogue and journal logs."
+- **[MINOR] L01** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_text.offer` (npc_quest_text.offer): Father Dominic says 'The monk quoted Aquinas, yet Benesh still sits sour!' immediately after Henry arrives from Sedletz. Dominic hasn't seen Benesh yet to know his reaction.
+  - *Proposed Rewrite:* "The monk quoted Aquinas? Hah! A pity Benesh will likely plug his ears to it. I lent my red-bound Quaestiunculae to Heinz Torwart for a wager, and I need it back to show Benesh in Aquinas's own words that a priest may laugh. Fetch it, and you'll have my prayers."
+- **[POLISH] L04** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_172].card` (npc_person[kkut_additive_man_172].card): Heinz's persona card mentions he will yield the book if bought a 'jug of house mead', but this bypass does not exist in the quest branches (only the 20 groschen option).
+  - *Proposed Bio Update:* "You hold Father Dominic's book of rules for parish priests, the Quaestiunculae, which you believe was a gift to improve your mind. You will not give it back unless a stranger pays you twenty groschen for your trouble. You also owe a heavy dice debt to William Grey. You use long words casually, slur slightly in the evenings, and gesture broadly with your cup. When asked what is wrong, you complain that someone is trying to take your book of rules without proper payment."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -125,12 +135,12 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Smooth, well-stitched dialogue with excellent exposition delivery. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Safely avoids referencing Klara/the mother's backstory if the player chooses to skip asking about it. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **BROKEN** | When 'threaten_no' triggers (failed intimidation check), the NPC refuses verbally, but the dialogue immediately advances to 'log_handed', granting Henry the item regardless. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Successful intimidation resolves logically with appropriate dialogue. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Henry sacrifices his own 20 groschen to help the penniless priest; perfectly aligned with the initial warning that Dominic had no coin to reward him. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean, logical abandonment state. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Complete and satisfying. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Flows perfectly without the optional exposition. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to threaten works seamlessly. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Intimidation dialogue is punchy and effective. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 20 groschen | **PASS** | Economic transaction is smooth and properly logged. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit with appropriate journal entry. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -138,33 +148,34 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Father Dominic | `kkut_additive_man_136` | Kuttenberg | `(3100.7, 962.0, 63.3)` | `#player:SetWorldPos({x=3100.7, y=962.0, z=63.3})` |
+| **giver** | Father Dominic | `kkut_additive_man_136` | Kuttenberg | `(3129.0, 966.0, 0.0)` | `#player:SetWorldPos({x=3129.0, y=966.0, z=0.0})` |
 | **target** | Heinz Torwart | `kkut_additive_man_172` | Kuttenberg | `(3086.6, 857.6, 60.2)` | `#player:SetWorldPos({x=3086.6, y=857.6, z=60.2})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect."` → **Henry:** *"I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect."*
-2. **Father Dominic:** *"So the monk quoted Aquinas, and Benesh still sits there sour. I lent my Quaestiunculae, a little book bound in red leather, to Heinz Torwart for a wager. Fetch it back. I have no coin, but I'll pray for you."*
-3. **Pick Choice:** `"Why is Benesh so set against you?"` → **Henry:** *"Why is Benesh so set against you?"*
-4. **Father Dominic:** *"Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Father Dominic:** *"God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it."*
-7. **HUD Objective:** `Get Father Dominic's book of rules from Heinz.`
-8. **Journal Entry:** *"Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days."*
-9. **Pick Choice:** `"Father Dominic wants his book of rules back."` → **Henry:** *"Father Dominic wants his book of rules back."*
-10. **Heinz Torwart:** *"The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before."*
-11. **Pick Choice:** `"You know it belongs to the parish. Don't make me fetch the bailiff."` → **Henry:** *"You know it belongs to the parish. Don't make me fetch the bailiff."*
-12. **Heinz Torwart:** *"Alright, alright, take the blasted thing. A man can't even keep a gift these days."*
-13. **Journal Entry:** *"I have the book of rules from Heinz Torwart. I should take it back to Father Dominic."*
-14. **Opening Greeting (Father Dominic):** *"Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the minute."*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Father Dominic:** *"Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you."*
-17. **Journal Entry:** *"I managed to talk Heinz into handing over the book. Father Dominic thanked me and promised his prayers."*
+1. **Opening Greeting (Father Dominic):** *"God bless you, Henry. I was hoping to see you again."*
+2. **Pick Choice:** `"I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect."` → **Henry:** *"I took Benesh's letter to Sedletz. The monk there says Aquinas holds a man who never makes others laugh sins by defect."*
+3. **Father Dominic:** *"The monk quoted Aquinas, yet Benesh still sits sour! I lent my red-bound Quaestiunculae to Heinz Torwart for a wager, and I need it back to show Benesh in Aquinas's own words that a priest may laugh. Fetch it, and you'll have my prayers."*
+4. **Pick Choice:** `"Why is Benesh so set against you?"` → **Henry:** *"Why is Benesh so set against you?"*
+5. **Father Dominic:** *"Not against me. Against anything that looks like joy. His mother Klara kept him on a short rein: prayers before dawn, no games, no friends, and a God who frowned. She died before she could unlearn any of it, and he took it up as his inheritance. When I joke in the pulpit he hears her turning in her grave. I'd like him to hear Aquinas instead."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Father Dominic:** *"God bless you. Go down the hill from the church to Havel's tavern; Heinz holds court there most days, at a table with a jug in front of him. You'll know him by the talk. He's never short of it."*
+8. **HUD Objective:** `Get Father Dominic's book of rules from Heinz.`
+9. **Journal Entry:** *"Father Dominic wants his Quaestiunculae back from Heinz Torwart, so he can show Benesh in Aquinas's own words that a priest may laugh. Heinz holds court at Havel's tavern down the hill from the church most days."*
+10. **Pick Choice:** `"Father Dominic wants his book of rules back."` → **Henry:** *"Father Dominic wants his book of rules back."*
+11. **Heinz Torwart:** *"The Quaestiunculae? The priest gave me that to improve my mind, and improve it it has. A bound book is worth more than any favour he can do me. He can have it back the day he finds me its equal, and not before."*
+12. **Pick Choice:** `"You know it belongs to the parish. Don't make me fetch the bailiff."` → **Henry:** *"You know it belongs to the parish. Don't make me fetch the bailiff."*
+13. **Heinz Torwart:** *"Alright, alright, take the blasted thing. A man can't even keep a gift these days."*
+14. **Journal Entry:** *"I have the book of rules from Heinz Torwart. I should take it back to Father Dominic."*
+15. **Opening Greeting (Father Dominic):** *"Walk steadfast, my son. Have you had any luck retrieving my Quaestiunculae from Heinz Torwart? Benesh is growing sourer by the day."*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Father Dominic:** *"Ah, you have it! Now I can put Aquinas in front of the lad. You have my thanks, friend, and my prayers. God go with you."*
+18. **Journal Entry:** *"I managed to talk Heinz into handing over the book. Father Dominic thanked me and promised his prayers."*
 
 ### Alternate Branch Playtest Matrix
 
 - **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"I took Benesh's letter to Sedletz. The monk ther…"` → `"I'll help you."` → `"Father Dominic wants his book of rules back."` → `"You know it belongs to the parish. Don't make me…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"I took Benesh's letter to Sedletz. The monk ther…"` → `"Why is Benesh so set against you?"` → `"I'll help you."` → `"Father Dominic wants his book of rules back."` → `"You know it belongs to the parish. Don't make me…"` → `"Hand over the book before I knock some sense int…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"I took Benesh's letter to Sedletz. The monk ther…"` → `"Why is Benesh so set against you?"` → `"I'll help you."` → `"Father Dominic wants his book of rules back."` → `"You know it belongs to the parish. Don't make me…"` → `"Father Dominic wants his book of rules back."` → `"Hand over the book before I knock some sense int…"` → `"I have what you asked for."`
 - **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"I took Benesh's letter to Sedletz. The monk ther…"` → `"Why is Benesh so set against you?"` → `"I'll help you."` → `"Father Dominic wants his book of rules back."` → `"Hand over the book before I knock some sense int…"` → `"I have what you asked for."`
 - **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 20 groschen)*: `"I took Benesh's letter to Sedletz. The monk ther…"` → `"Why is Benesh so set against you?"` → `"I'll help you."` → `"Father Dominic wants his book of rules back."` → `"How about I give you some silver for your troubl…"` → `"I have what you asked for."`
 - **`abandon`** (Abandon Errand at Giver (`abandon`)): `"I took Benesh's letter to Sedletz. The monk ther…"` → `"Why is Benesh so set against you?"` → `"I'll help you."` → `"I can't help you with this after all."`

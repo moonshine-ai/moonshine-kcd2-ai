@@ -13,69 +13,89 @@
   "report_md": "troyan/a662ec5ebbf9-let-sleeping-dogs-lie.md",
   "scorecard": {
     "quest_id": "a662ec5ebbf9",
-    "overall_score": 79.8,
-    "raw_score": 83.5,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 23.9,
-    "voice_period_subscore": 22.9,
+    "overall_score": 74.2,
+    "raw_score": 81.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 21.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
     "status_badge": "NEEDS_HUMAN_DECISION",
     "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 3,
-      "epistemic_hygiene": 5,
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
       "voice_fluency": 4,
-      "period_bible_fit": 5,
+      "period_bible_fit": 4,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The plot causality is clear and motives are believable, but the geographic routine clash (Roger shouting from a Zhelejov fence while living permanently at the Nomad camp) breaks the illusion of the world.",
-      "epistemic_hygiene": "Flawless execution. On the minimal exposition path, Henry learns the context directly from Roger's dismissal ('It's just a joke') and turns it back on him ('You're going to ruin her marriage over a joke') without magical knowledge.",
-      "voice_fluency": "Dialogue is generally very strong. Minor awkwardness in the generic opener transitioning to the offer, and Henry's use of 'purse' for a 10-groschen bribe feels slightly overly dramatic.",
-      "period_bible_fit": "Excellent mundane stakes. The giver's horror at Henry committing murder ('Get away from me before they hang us both!') rather than thanking him perfectly aligns with the narrative bible's stance on violence.",
-      "fun_and_engagement": "A compelling hook with real human stakes (a ruined marriage and lost social mobility for a bathmaid) and a satisfying set of resolutions."
+      "narrative_sense": "Solid plot, simple stakes, and clean logical progression. The rumor reward matches the promise perfectly.",
+      "epistemic_hygiene": "Good overall, but the ungated `ulrich_student` bio topic is a major spoiler leak, and the fallback path has a clumsy verbatim dialogue loop.",
+      "voice_fluency": "Henry's voice is spot on. NPCs sound natural, minus one modern sitcom phrase ('you people have no sense of humour') and an anachronism in the bio ('steel trap').",
+      "period_bible_fit": "Adapts the historical cross-dressing and consistory court record perfectly. Fits the low stakes. The only flaw is the Nomad camp vs Kuttenberg routine clash.",
+      "fun_and_engagement": "Engaging premise with the threat of public gossip, good options to resolve, and realistic reactions to violence."
     },
-    "executive_summary": "A historically grounded and charming adaptation of the 1378 Consistory act regarding Anca and her alias 'Troyan'. The epistemic hygiene is excellent, particularly on the minimal exposition path where Henry naturally leverages the target's own dialogue to bridge knowledge gaps. The primary flaw is a geographic and routine contradiction: Alice claims Roger loiters at her fence, but his schedule permanently binds him to the Nomad camp.",
-    "player_experience": "Players will enjoy the authentic period flavor and the relatable, low-stakes domestic drama of the bathmaid's secret. The dialogue flows smoothly, and the alternate resolutions (threaten, pay, persuade) feel natural, featuring a particularly strong, grounded reaction from the giver if Henry happens to kill the target.",
+    "executive_summary": "A strong, grounded micro-quest that faithfully adapts a 1378 consistory court record into a compelling blackmail/joke dispute. The dialogue is sharp and Henry's journal entries are perfectly sized and voiced. However, the quest suffers from a major engine routine mismatch (Roger is scheduled in Kuttenberg despite the quest placing him in Trosky) and an ungated bio topic that leaks the core mystery before the quest begins. Minor polish is also needed for truncated bios and a conversational loop on the fallback path.",
+    "player_experience": "Players will enjoy the grounded, low-stakes drama of a bathmaid trying to hide her scandalous past from her betrothed. The confrontation with Roger offers good roleplaying variety (threaten, pay, persuade, or brawl), and the consequences of a public fistfight are realistically acknowledged by the giver. The reward of a rumor tip feels earned and appropriate for the setting.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Clean flow; persuasion logic holds up."
+        "note": "Clean exposition and resolution."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Excellent conversational stitching; Henry deduces the stakes from Roger's dialogue."
+        "note": "Henry has enough context from the offer to proceed without asking 'more'."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "PASS",
-        "note": "Natural fallback into the threaten branch."
+        "status": "MINOR_ISSUES",
+        "note": "Dialogue loops verbatim through the 'open' and 'refuse' lines before Henry can select 'threaten'."
       },
       {
         "path_id": "holder_threaten",
         "status": "PASS",
-        "note": "Roger yields appropriately; log correctly attributes the outcome to fear."
+        "note": "Works well, though Roger's response contains a slightly modern idiom."
       },
       {
         "path_id": "holder_pay",
-        "status": "MINOR_ISSUES",
-        "note": "Henry handing over a 'purse' for a 10-groschen payment is slightly inflated phrasing."
+        "status": "PASS",
+        "note": "10 groschen is a believable bribe for silence."
+      },
+      {
+        "path_id": "beat_fought",
+        "status": "PASS",
+        "note": "Excellent reaction from Alice regarding the public scene."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Fantastic giver reaction; perfectly demonstrates that murder is not a clean solution to a domestic dispute."
+        "note": "Realistic horror from Alice at the unintended escalation."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Standard KCD2 shrug shrug."
+        "note": "Standard shrug off."
       }
     ],
     "auto_fixable_issues": [
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a662ec5ebbf9",
+        "field": "npc_knowledge[tvez_man_21:ulrich_student].after_quest",
+        "line_ref": "Roger's Bio",
+        "current_text": "",
+        "problem": "The topic 'ulrich_student' reveals Alice's cross-dressing secret and is entirely ungated, meaning the player can spoil the quest's core mystery before starting it.",
+        "proposed_fix": "a662ec5ebbf9",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
       {
         "issue_id": "L04",
         "source": "llm_judge",
@@ -83,40 +103,58 @@
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "a662ec5ebbf9",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "npc_quest_lines.pay",
+        "field": "npc_quest_lines.threaten_yes",
+        "line_ref": "P3.17",
         "current_text": "",
-        "problem": "Henry offers a whole 'purse' for a minor 10-groschen bribe, which sounds a bit overly dramatic and modern for the KCD2 register.",
-        "proposed_fix": "Here's a few groschen. Take it, and forget you ever heard the name Troyan.",
-        "human_options": []
+        "problem": "The phrase 'you people have no sense of humour' sounds like a modern sitcom complaint.",
+        "proposed_fix": "Keep your hands to yourself! Fine, I'll leave her be. Christ, you people are a miserable lot.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
-        "issue_id": "M01",
-        "source": "mechanical",
+        "issue_id": "L05",
+        "source": "llm_judge",
         "severity": "polish",
         "category": "voice_fluency",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "a662ec5ebbf9",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "npc_quest_lines.greet_offer",
+        "field": "npc_person[tvez_man_21].self_account",
+        "line_ref": "Roger's Bio",
         "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu).",
-        "proposed_fix": "<wringing her hands> Please, you've got to help me! If he shouts that name one more time, I'm ruined!",
-        "human_options": []
+        "problem": "'Memory like a steel trap' is a 19th-century American idiom.",
+        "proposed_fix": "I play the lute and sing for my supper, mostly out at the Nomad camp or whatever tavern will let me sit by the hearth. A quick song, a few pennies, and everyone goes home happy. I never forget a face or a tune, which comes in handy more often than you'd think. I know everyone around here by sight, and they know me. It's an honest living, so long as my strings hold out and my fingers don't freeze.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       },
       {
-        "issue_id": "M02",
-        "source": "mechanical",
+        "issue_id": "L06",
+        "source": "llm_judge",
         "severity": "polish",
-        "category": "voice_fluency",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "a662ec5ebbf9",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "npc_quest_lines.opener",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the giver's demeanour or hook, making the transition to the offer feel disjointed.",
-        "proposed_fix": "You look like you're jumping at shadows. What's wrong?",
-        "human_options": []
+        "field": "npc_person[tzel_woman_8].long_bio",
+        "line_ref": "Alice's Bio",
+        "current_text": "",
+        "problem": "The bio contains a generation truncation artifact: 'leaving her with nothing but ... him off.'",
+        "proposed_fix": "Alice rises before the sun at the Zhelejov bathhouse, pulling her skirts over her cold legs in the draughty staff quarters. Her days are a blur of hauling wooden buckets from the well, scrubbing the wooden tubs with coarse sand, and washing the grime from levied men and tired travellers. By midday, her hands are raw and red, her back aching from the endless stooping. She works closely with Elizabeth, the only other maid she truly trusts, a young woman who covers her shifts when Alice needs to slip away. When dusk falls, Alice is still wringing out linens, her eyes darting nervously toward the yard. She sleeps on a thin pallet in the staff room, her ear pressed near a loose floorboard where she once kept a tin ring. Three years ago, Alice was a foolish girl on the Prague road. She travelled with a wandering student named Ulrich, hiding her sex beneath heavy breeches and a hood. Ulrich called her Troyan to fool the innkeepers. When his coin ran dry, he abandoned her. On top of this, the tin ring she kept as a secret reminder is missing from beneath the floorboard. She tells everyone it was her mother's, but the loss gnaws at her. Alice speaks in a low, hurried voice, constantly wiping her raw hands on her apron and glancing over her shoulder. She is vain about her hard-won respectability and terrified of being exposed as a wandering fraud.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L07",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "a662ec5ebbf9",
+        "field": "npc_person[tvez_man_21].long_bio",
+        "line_ref": "Roger's Bio",
+        "current_text": "",
+        "problem": "The bio contains a generation truncation artifact: 'He immediately ... tapping a rhythm on his leg...'",
+        "proposed_fix": "Roger sleeps in the back of a covered wagon at the Nomad camp in the Trosky region, waking at first light when the camp begins to stir. His mornings are spent tending to his lute, checking the gut strings for wear and making small adjustments. This work takes twice as long as it should because he lacks a proper carving knife to shape the tuning pegs. Around midday, he walks into Zhelejov or whatever nearby village is holding a market, looking for a tavern or a busy crossroad where he can play for pennies. By dusk, he is usually leaning against a fence near the bathhouse, hoping to catch sight of a certain maid, before walking back to the wagons to sleep. He is young, quick-tongued, and too amused by his own wit. Three years ago, he was playing for coppers on the Prague road when he saw a loud wandering student named Ulrich walk into the tavern. Ulrich was accompanied by a remarkably pretty boy he called Troyan. Roger has a sharp eye for a face, and he immediately recognized Alice beneath the disguise. Now he amuses himself by calling out the name, always tapping a rhythm on his leg, a table, or the belly of his lute. He swears by his strings and calls people 'mate' or 'friend' whether he likes them or not. He is vain about his memory and his ear for music. He is secretly frightened of damaging his hands, which would leave him begging on the road, but he masks any worry with a quick grin and another joke.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
       }
     ],
     "human_decision_issues": [
@@ -124,24 +162,59 @@
         "issue_id": "L01",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
+        "category": "npc_bio",
         "disposition": "HUMAN_DECISION",
         "quest_id": "a662ec5ebbf9",
-        "field": "npc_quest_text.offer",
-        "line_ref": "npc_quest_text.offer",
+        "field": "npc_quest_lines.npc_routine",
+        "line_ref": "P1.07",
         "current_text": "",
-        "problem": "Alice complains that Roger 'keeps shouting Troyan at me from the fence', implying he loiters at the Zhelejov bathhouse. However, Roger's routine confines him permanently to the Nomad camp, and Henry is immediately told to look for him there. This creates a geographic continuity error.",
+        "problem": "Roger (tvez_man_21) is described as living at the Nomad camp in Trosky, but his engine daily routine places him sleeping and eating at Kuttenberg shops (shop_noDesk_dedek and shop_noDesk_jew). He will not be found where Alice directs the player.",
         "proposed_fix": "",
         "human_options": [
-          "Rewrite Alice's offer to state Roger shouted at her when he passed through town or when she was at the market, and he is now back at his camp.",
-          "Assign Roger a daily travel package to loiter outside the Zhelejov bathhouse for a few hours so the in-game behavior matches the dialogue."
-        ]
+          "Recast Roger to a soul that actually resides and has routines at the Trosky Nomad camp.",
+          "Move the entire quest to Kuttenberg (recasting Alice to a Kuttenberg bathmaid)."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "epistemic",
+        "disposition": "HUMAN_DECISION",
+        "quest_id": "a662ec5ebbf9",
+        "field": "npc_quest_lines.open",
+        "line_ref": "P3.14",
+        "current_text": "",
+        "problem": "If the player fails the persuade check, the dialogue returns to the root holder menu. But the walkthrough shows Henry and Roger repeating the exact same 'open' and 'refuse' lines verbatim before Henry can select 'threaten'.",
+        "proposed_fix": "",
+        "human_options": [
+          "Unlink the `open` node from the repeatable hub so it only plays once.",
+          "Use engine state checks to skip the `open` and `refuse` lines on subsequent hub visits."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The adaptation compresses the source story's 'whole bathhouse hears why' failure state into standard engine resolutions. This is a sensible and sympathetic design choice for a minor beat quest, preserving the core anxiety of the bathmaid.",
+    "source_sympathy_note": "The quest faithfully adapts the core emotional stakes of the historical Anca record (the cross-dressing trip to Prague and the name Troyan) and the generated story's blackmail/joke premise. Moving the setting to Zhelejov and the Nomad camp is a standard and sympathetic engine adaptation.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Perfectly adapts the 1378 Consistory act of Anca travelling in breeches and being called Troyan. The substitution of a nomad musician for a brawling vicar maintains the spirit of the historical record while fitting the available KCD2 world cast."
+    "historical_grounding_note": "The narrative directly lifts from the 1378 Consistory acts regarding Anca's confession of wearing breeches and being called Troyan. The stakes of reputation and marriage in 1403 Bohemia are handled authentically.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Alice and Roger have truncated long_bios due to generation artifacts, and Roger uses an anachronistic idiom ('steel trap'). Roger's engine routine places him in Kuttenberg shops despite living at the Trosky Nomad camp. Additionally, Roger's `ulrich_student` knowledge topic is ungated and leaks the core quest mystery before it begins.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Alice",
+        "soul_name": "tzel_woman_8",
+        "status": "UPDATE_BIO",
+        "note": "Truncated long_bio artifact needs fixing."
+      },
+      {
+        "role": "Roger",
+        "soul_name": "tvez_man_21",
+        "status": "UPDATE_BIO",
+        "note": "Truncated long_bio, anachronistic self_account, and ungated spoiler knowledge topic. Routine mismatch requires human design choice."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "troyan",
@@ -196,20 +269,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -217,7 +301,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he call you that name?",
@@ -228,7 +312,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
@@ -239,7 +323,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -250,7 +334,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -261,7 +345,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -272,7 +356,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -283,7 +367,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
@@ -294,7 +378,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
@@ -305,7 +389,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're going to ruin her marriage over a joke. Leave the girl alone before you cause real trouble.",
@@ -316,7 +400,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Alright, alright. If she's that worked up about it, I'll find another way to amuse myself.",
@@ -327,7 +411,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -338,7 +422,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's settled. He won't be calling you that anymore.",
@@ -349,7 +433,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank God. I hope I never hear that name again. As for what I promised, the master you want is the old cooper by the lower gate.",
@@ -360,7 +444,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I made Roger see that his joke would ruin Alice's marriage. He agreed to drop the name, and Alice told me what she knew.",
@@ -416,20 +500,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -437,7 +532,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -448,7 +543,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -459,7 +554,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -470,7 +565,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -481,7 +576,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
@@ -492,7 +587,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
@@ -503,7 +598,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're going to ruin her marriage over a joke. Leave the girl alone before you cause real trouble.",
@@ -514,7 +609,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Alright, alright. If she's that worked up about it, I'll find another way to amuse myself.",
@@ -525,7 +620,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -536,7 +631,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's settled. He won't be calling you that anymore.",
@@ -547,7 +642,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank God. I hope I never hear that name again. As for what I promised, the master you want is the old cooper by the lower gate.",
@@ -558,7 +653,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I made Roger see that his joke would ruin Alice's marriage. He agreed to drop the name, and Alice told me what she knew.",
@@ -612,20 +707,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -633,7 +739,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he call you that name?",
@@ -644,7 +750,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
@@ -655,7 +761,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -666,7 +772,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -677,7 +783,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -688,7 +794,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -699,7 +805,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
@@ -710,7 +816,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
@@ -721,7 +827,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "You're going to ruin her marriage over a joke. Leave the girl alone before you cause real trouble.",
@@ -732,7 +838,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "No harm in a little fun. She needs to learn to take a joke.",
@@ -743,7 +849,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
+          "ui_prompt": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_a662ec5ebbf9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Roger",
+          "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_a662ec5ebbf9_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you shout that name one more time, I'll beat you black and blue.",
@@ -754,18 +882,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Roger",
-          "text": "I'd like to see you try it, youngster.",
+          "text": "Keep your hands to yourself! Fine, I'll leave her be. Christ, you people have no sense of humour.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_a662ec5ebbf9_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_a662ec5ebbf9_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -776,7 +904,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's settled. He won't be calling you that anymore.",
@@ -787,7 +915,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank God. I hope I never hear that name again. As for what I promised, the master you want is the old cooper by the lower gate.",
@@ -798,7 +926,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Roger into promising to leave Alice alone, and she gave me the name of the master.",
@@ -860,20 +988,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -881,7 +1020,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he call you that name?",
@@ -892,7 +1031,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
@@ -903,7 +1042,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -914,7 +1053,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -925,7 +1064,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -936,7 +1075,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -947,7 +1086,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
@@ -958,7 +1097,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
@@ -969,7 +1108,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you shout that name one more time, I'll beat you black and blue.",
@@ -980,7 +1119,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Keep your hands to yourself! Fine, I'll leave her be. Christ, you people have no sense of humour.",
@@ -991,7 +1130,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -1002,7 +1141,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's settled. He won't be calling you that anymore.",
@@ -1013,7 +1152,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank God. I hope I never hear that name again. As for what I promised, the master you want is the old cooper by the lower gate.",
@@ -1024,7 +1163,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I frightened Roger into promising to leave Alice alone, and she gave me the name of the master.",
@@ -1082,20 +1221,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1103,7 +1253,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he call you that name?",
@@ -1114,7 +1264,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
@@ -1125,7 +1275,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1136,7 +1286,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -1147,7 +1297,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -1158,7 +1308,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -1169,7 +1319,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Alice from the bathhouse sent me. She wants you to stop shouting that name at her.",
@@ -1180,7 +1330,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Troyan? Ha! It's just a joke, lad. Why does she take everything so seriously?",
@@ -1191,7 +1341,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Take this purse and forget you ever heard the name Troyan.",
@@ -1202,7 +1352,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Roger",
           "text": "Well now, that's a different tune! For this much silver, I've completely forgotten who she is.",
@@ -1213,7 +1363,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -1224,7 +1374,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "It's settled. He won't be calling you that anymore.",
@@ -1235,7 +1385,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank God. I hope I never hear that name again. As for what I promised, the master you want is the old cooper by the lower gate.",
@@ -1246,7 +1396,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I handed over some silver to buy Roger's silence, and he promised to forget the name. I told Alice, and she gave me the name of the master.",
@@ -1294,30 +1444,39 @@
       "ending_how": "pay"
     },
     {
-      "path_id": "target_dead_confess",
-      "title": "Target Dies -> Confess to Giver (`confess`)",
-      "category": "failure",
+      "path_id": "beat_fought",
+      "title": "Beat Target in Fistfight (`fought`)",
+      "category": "alt_way",
       "is_canonical": false,
-      "preconditions": [
-        "Target dies"
-      ],
+      "preconditions": [],
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1325,7 +1484,29 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Why does he call you that name?",
+          "ui_prompt": "Why does he call you that name?",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_more",
+          "provenance": "npc_quest_lines.more",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.05]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_more_reply",
+          "provenance": "npc_quest_lines.more_reply",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "more"
+        },
+        {
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1336,7 +1517,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -1347,7 +1528,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -1358,7 +1539,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -1369,10 +1550,10 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.10]",
           "beat_kind": "world_action",
           "speaker": "World",
-          "text": "Roger dies before errand completes.",
+          "text": "Defeat Roger in an unarmed brawl.",
           "ui_prompt": "",
           "string_name": "",
           "provenance": "",
@@ -1380,18 +1561,18 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.11]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "Roger is dead, which puts a quick end to his teasing. Now I just have to go back and tell Alice what happened.",
+          "text": "I knocked Roger down, which should give him something else to think about besides old jokes.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_a662ec5ebbf9_log_target_dead",
-          "provenance": "npc_quest_lines.log_target_dead",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_log_beaten",
+          "provenance": "npc_quest_lines.log_beaten",
           "dialog_file": "",
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.12]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -1402,7 +1583,188 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.13]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I knocked him into the dirt. He'll think twice before bothering you again.",
+          "ui_prompt": "I knocked him into the dirt. He'll think twice before bothering you again.",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_fought",
+          "provenance": "npc_quest_lines.fought",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.14]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "You beat him? Lord almighty, I didn't ask for blood! Still, he won't be coming around anymore. The master you want is the old cooper by the lower gate.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_fought_reply",
+          "provenance": "npc_quest_lines.fought_reply",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "turnin_fought"
+        },
+        {
+          "line_id": "[P6.15]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Roger refused to hold his tongue, so I knocked him into the dirt in front of the camp. Alice was shaken by the public scene, though grateful his shouting was over.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_log_completed_fought",
+          "provenance": "npc_quest_lines.log_completed_fought",
+          "dialog_file": "",
+          "sequence_name": ""
+        }
+      ],
+      "visited_sequences": [
+        [
+          "giver",
+          "accept"
+        ],
+        [
+          "giver",
+          "greet_offer"
+        ],
+        [
+          "giver",
+          "greet_owed"
+        ],
+        [
+          "giver",
+          "more"
+        ],
+        [
+          "giver",
+          "offer"
+        ],
+        [
+          "giver",
+          "turnin_fought"
+        ]
+      ],
+      "ending_how": "fought"
+    },
+    {
+      "path_id": "target_dead_confess",
+      "title": "Target Dies -> Confess to Giver (`confess`)",
+      "category": "failure",
+      "is_canonical": false,
+      "preconditions": [
+        "Target dies"
+      ],
+      "lines": [
+        {
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
+          "provenance": "npc_quest_lines.opener",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.03]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
+          "provenance": "npc_quest_text.offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "offer"
+        },
+        {
+          "line_id": "[P7.04]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "I'll help you.",
+          "ui_prompt": "I'll help you.",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_accept",
+          "provenance": "npc_quest_lines.accept",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.05]",
+          "beat_kind": "spoken",
+          "speaker": "Alice",
+          "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_agreed",
+          "provenance": "npc_quest_lines.agreed",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "accept"
+        },
+        {
+          "line_id": "[P7.06]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "Make Roger promise to keep quiet.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_objective",
+          "provenance": "npc_quest_text.objective",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.07]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_log_started",
+          "provenance": "npc_quest_text.log_started",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.08]",
+          "beat_kind": "world_action",
+          "speaker": "World",
+          "text": "Roger dies before errand completes.",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.09]",
+          "beat_kind": "journal",
+          "speaker": "Journal",
+          "text": "Roger is dead, which puts a quick end to his teasing. Now I just have to go back and tell Alice what happened.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_log_target_dead",
+          "provenance": "npc_quest_lines.log_target_dead",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P7.10]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_owed",
+          "provenance": "npc_quest_lines.greet_owed",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_owed"
+        },
+        {
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm afraid Roger is dead.",
@@ -1413,7 +1775,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Dead? Christ almighty, I just wanted him to keep quiet, not end up in the ground! Get away from me before they hang us both!",
@@ -1424,7 +1786,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Roger died before I could get him to promise anything. Alice was horrified by the news and refused to tell me what she promised.",
@@ -1467,21 +1829,32 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Alice",
+          "text": "Christ, keep your voice down! What do you want?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_a662ec5ebbf9_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_a662ec5ebbf9_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look like you're jumping at shadows. What's wrong?",
+          "ui_prompt": "You look like you're jumping at shadows. What's wrong?",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_a662ec5ebbf9_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Alice",
-          "text": "Or maybe you're looking for work? I can tell you which master takes a stranger, but first help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If my betrothed hears him, my wedding is ruined! I need him to stop.",
+          "text": "You're looking for work, aren't you? I can tell you which master here takes on strangers. But first, help me. A musician named Roger keeps shouting 'Troyan' at me from the fence. If Jacob, my betrothed, hears him, the wedding is ruined! I need him to stop.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_a662ec5ebbf9_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1489,7 +1862,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why does he call you that name?",
@@ -1500,7 +1873,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "I travelled with a student once, dressed as a boy to stay safe on the road. If Jacob finds out, he'll call off the wedding and I'm ruined.",
@@ -1511,7 +1884,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1522,7 +1895,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "Thank the Lord. You'll find his wagons at the Nomad camp, just past the Lower Semine Mill. Please, make him swear to keep quiet.",
@@ -1533,7 +1906,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Make Roger promise to keep quiet.",
@@ -1544,7 +1917,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Alice the bathmaid asked me to find a musician named Roger at the Nomad camp and make him promise to stop shouting the name Troyan at her.",
@@ -1555,7 +1928,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Alice",
           "text": "Well? Have you been to the Nomad camp yet? I'm still jumping at every sound expecting Roger to start shouting again.",
@@ -1566,7 +1939,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1577,7 +1950,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Alice",
           "text": "So be it. I'll manage on my own.",
@@ -1588,7 +1961,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Alice I would not be doing it after all.",

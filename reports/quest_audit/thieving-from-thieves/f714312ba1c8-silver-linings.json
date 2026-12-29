@@ -13,61 +13,61 @@
   "report_md": "thieving-from-thieves/f714312ba1c8-silver-linings.md",
   "scorecard": {
     "quest_id": "f714312ba1c8",
-    "overall_score": 45.3,
-    "raw_score": 61.3,
-    "mechanical_subscore": 21.5,
-    "sense_epistemic_subscore": 10.5,
-    "voice_period_subscore": 18.1,
-    "engagement_subscore": 11.2,
+    "overall_score": 72.5,
+    "raw_score": 83.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 22.9,
+    "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "NEEDS_HUMAN_DECISION",
+    "priority_queue": "P2_HIGH_POTENTIAL_HUMAN_CALL",
     "axis_scores": {
-      "narrative_sense": 2,
-      "epistemic_hygiene": 2,
-      "voice_fluency": 3,
-      "period_bible_fit": 4,
-      "fun_and_engagement": 3
+      "narrative_sense": 4,
+      "epistemic_hygiene": 3,
+      "voice_fluency": 4,
+      "period_bible_fit": 5,
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Fails economic plausibility on the `pay` branch (paying silver for no reward) and suffers from immersion-breaking location logic since the giver and target are loitering in the same spot.",
-      "epistemic_hygiene": "The `log_completed_threatened` entry explicitly claims the target handed the cup over peacefully, contradicting the events of the `threaten_no` branch where a fight breaks out.",
-      "voice_fluency": "Serviceable but occasionally stiff or modern-sounding (e.g., 'Pretend you\\'re a buyer', 'Only my own company knew').",
-      "period_bible_fit": "A strong grounded concept that fits perfectly into the KCD2 underworld, matching the historical reality of 1403 Bohemian fencing rings.",
-      "fun_and_engagement": "A standard retrieve quest with a decent hook, though dragged down by mechanical gaps and the lack of a proper walk-up greeting."
+      "narrative_sense": "The plot works well, but the `persuade` text implies a purchase ('cheap') when no money actually changes hands in that branch.",
+      "epistemic_hygiene": "The fallback loop repeats lines, and the `after_quest` knowledge nodes for both NPCs severely contradict the post-quest reality.",
+      "voice_fluency": "Strong, grounded voices, but the chained quest transition creates a jarring double-monologue from Eberhard.",
+      "period_bible_fit": "Excellent use of Kuttenberg locations, period slang (Sakra, groschen), and grounded thief dynamics.",
+      "fun_and_engagement": "An engaging setup with multiple valid approaches to retrieve the cup from Richard."
     },
-    "executive_summary": "The quest accurately adapts the historical reality of Bohemian fencing rings and successfully breaks the source story into manageable sequential retrieves. However, it suffers from a blocker economic mismatch where Henry pays 10 groschen out of pocket on the `pay` branch for zero reward. Additionally, the log for the `threaten` branch claims the target handed the cup over peacefully, which explicitly contradicts the `threaten_no` combat trigger. Voice fluency is generally okay but occasionally stiff, and the daily schedules place the giver and target in the exact same location, undermining the premise of a secret fencing sting.",
-    "player_experience": "Players will appreciate the grounded underworld premise of a thief being robbed by his own crew. They will enjoy having the standard options to persuade, threaten, or pay. However, players who choose the `pay` route will feel cheated when they receive no reimbursement or reward to offset the cost, and those who fight Richard will notice the journal ignoring the brawl. The immersion is also harmed by Eberhard and Richard standing right next to each other at the smithy while Henry 'pretends' to be a buyer.",
+    "executive_summary": "Silver Linings is a solid start to a chained 'thieving-from-thieves' questline. The dialogue is grounded and fits the Kuttenberg underworld well. However, there are significant issues with the `after_quest` freeform knowledge nodes for both NPCs, which contradict the post-quest reality (Richard tries to sell the cup he no longer has, and Eberhard claims he lacks proof after Henry just gave it to him). Additionally, the fallback dialogue loop repeats lines awkwardly, and the transition into the next chained quest features a jarring double-monologue from Eberhard.",
+    "player_experience": "Players will enjoy the gritty, low-stakes underworld vibe of acting as a fence. The options to persuade, threaten, or pay Richard provide good agency. The experience is slightly marred by a dialogue loop if persuasion fails, and the abrupt back-to-back monologues when Eberhard hands out the follow-up quest.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "MINOR_ISSUES",
-        "note": "Stiff phrasing in the offer and implausible location logic, but the flow works."
+        "status": "PASS",
+        "note": "Flows well, though the transition to the chained quest is slightly abrupt."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "MINOR_ISSUES",
-        "note": "Exposition skip works cleanly."
+        "status": "PASS",
+        "note": "Henry is told to pose as a buyer in the offer, bridging the epistemic gap smoothly."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "The completed journal log claims the target handed the cup over without a fight, which contradicts the combat triggered by the `threaten_no` branch."
+        "status": "MINOR_ISSUES",
+        "note": "Dialogue loops back to the `open` node, causing Henry and Richard to repeat their initial greeting and refusal verbatim."
       },
       {
         "path_id": "holder_threaten",
-        "status": "MINOR_ISSUES",
-        "note": "Functions correctly, though the journal log is generic."
+        "status": "PASS",
+        "note": "Works well mechanically."
       },
       {
         "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Henry pays 10 groschen out of pocket but receives 0 groschen in reward, resulting in a net loss that violates quest design rules."
+        "status": "PASS",
+        "note": "Works well mechanically."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Cleanly handles the abandon state."
+        "note": "Clean exit."
       }
     ],
     "auto_fixable_issues": [
@@ -75,128 +75,121 @@
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "epistemic",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f714312ba1c8",
+        "field": "npc_knowledge[Richard Ramhead:the_silver_cup].text",
+        "line_ref": "npc_knowledge",
+        "current_text": "",
+        "problem": "The topic is gated `after_quest`, but the text has Richard offering to sell the silver cup for ten groschen. After the quest, Henry has already taken the cup from him.",
+        "proposed_fix": "I had a heavy silver cup, my share of a split, but I parted with it. A man needs drinking silver more than a shiny cup that just draws the watch's eyes.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f714312ba1c8",
+        "field": "npc_knowledge[Eberhard the Hook:the_robbery].text",
+        "line_ref": "npc_knowledge",
+        "current_text": "",
+        "problem": "The topic is gated `after_quest`, but the text says 'I suspect someone from my own company took it, but I can't confront them without proof.' After the quest, he already has the proof (the cup).",
+        "proposed_fix": "My locked wooden chest was stolen from my room. I suspected my own company, and thanks to a passing stranger, I proved Richard Ramhead had my silver cup.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "narrative_sense",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "f714312ba1c8",
+        "field": "npc_quest_lines.persuade",
+        "line_ref": "P1.12",
+        "current_text": "",
+        "problem": "Henry offers to buy the cup 'cheap', but the `persuade` branch does not deduct any groschen, and Richard just gives it away for free.",
+        "proposed_fix": "I'm a buyer, but I'm not a fool. The watch is already looking for stolen silver. Hand it over now before I point them your way.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "narrative_sense",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "f714312ba1c8",
         "field": "npc_quest_lines.log_completed_threatened",
-        "line_ref": "P3.22",
+        "line_ref": "P3.25",
         "current_text": "",
-        "problem": "The log claims Richard 'handed it over without much of a fight', which directly contradicts the `threaten_no` branch where Richard rejects the threat and triggers a fight.",
-        "proposed_fix": "I had to threaten Richard to get the silver cup. He tried to act tough, but in the end I was the one who walked away with it.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L04",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f714312ba1c8",
-        "field": "npc_quest_text.offer",
-        "line_ref": "P1.02",
-        "current_text": "",
-        "problem": "Eberhard's offer is stiff and uses modern-sounding phrasing ('Pretend you\\'re a buyer').",
-        "proposed_fix": "Someone stole my locked chest. I'd bet my right arm it was Richard Ramhead, but if I ask him, he'll run. Go to him, act like a wandering buyer, and get my silver cup back. It's got a dent on the rim. Do that, and you'll have my thanks, and whatever you ask me later, I'll answer.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L07",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.refuse",
-        "line_ref": "P1.10",
-        "current_text": "",
-        "problem": "Richard's justification sounds a bit like a generic Robin Hood cliché rather than a Kuttenberg ruffian.",
-        "proposed_fix": "What of it? A man's got to eat. We sleep in a piss-damp cellar while others sit on a fortune. I'm just taking what I'm owed, simple as that.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L08",
-        "source": "llm_judge",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "P1.04",
-        "current_text": "",
-        "problem": "The use of 'company' sounds a bit modern or mercenary for a street ruffian.",
-        "proposed_fix": "Only my own crew knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "P1.01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Walk-up `greet_offer` sequence has an empty string.",
-        "proposed_fix": "Ay, you. You look like a man who knows how to keep his mouth shut. I need a favour.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "P1.01",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses generic fallback `opener` instead of reacting to the hook.",
-        "proposed_fix": "You look like you're missing something. What kind of favour?",
-        "human_options": []
+        "problem": "The log doesn't mention returning the cup to Eberhard, unlike the other completed logs.",
+        "proposed_fix": "I had to threaten Richard to get the silver cup, but he handed it over. I brought it back to Eberhard, who paid me for my trouble.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
     "human_decision_issues": [
       {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
-        "category": "reward_world",
+        "severity": "major",
+        "category": "epistemic",
         "disposition": "HUMAN_DECISION",
         "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.reward_groschen",
-        "line_ref": "P5.11",
+        "field": "npc_quest_lines.Skald Graph",
+        "line_ref": "P3.13 to P3.16",
         "current_text": "",
-        "problem": "Henry pays 10 groschen to Richard on the `pay` branch, but Eberhard's reward is only 'gratitude' with 0 groschen. Henry is paying out of pocket to recover a thief's loot at a net loss.",
+        "problem": "When persuasion fails, the dialogue loops back to the `open` node, causing Henry and Richard to repeat their initial greeting and refusal verbatim before Henry can choose `threaten`.",
         "proposed_fix": "",
         "human_options": [
-          "Add a `reward_groschen` of 15-25 so Henry makes a profit for his trouble.",
-          "Remove the `pay` branch entirely so Henry must use coercion or thievery.",
-          "Provide a valuable physical item as `reward_class` to offset the 10 groschen cost."
-        ]
+          "Route the failure of `persuade` directly to a hub where Henry can choose `threaten` or `pay` without repeating `open`.",
+          "Add a specific `fallback_hub` node that skips the `open` and `refuse` lines."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       },
       {
-        "issue_id": "L03",
+        "issue_id": "L04",
         "source": "llm_judge",
         "severity": "minor",
-        "category": "narrative_sense",
+        "category": "voice_fluency",
         "disposition": "HUMAN_DECISION",
         "quest_id": "f714312ba1c8",
-        "field": "npc_quest_lines.routines",
-        "line_ref": "P1.06",
+        "field": "npc_quest_lines.Skald Graph",
+        "line_ref": "P1.17 to P1.18",
         "current_text": "",
-        "problem": "Eberhard and Richard are both scheduled to loiter at `@staff` (the smithy) all day. It breaks plausibility for Henry to 'pretend to be a buyer' to trick Richard when Eberhard is standing just a few paces away watching them.",
+        "problem": "Eberhard speaks two full paragraphs back-to-back without Henry responding. The `thanks` node immediately flows into the `offer` node for the next quest, creating a jarring double-monologue.",
         "proposed_fix": "",
         "human_options": [
-          "Change Eberhard's or Richard's daily routine so they aren't loitering at the exact same location.",
-          "Rewrite Eberhard's dialogue to tell Henry to wait until Richard goes to the tavern, or to approach him when Eberhard isn't looking."
-        ]
+          "Add an `opener` node for the chained quest where Henry asks 'Is there anything else missing?'",
+          "Merge the `thanks` and `offer` into a single cohesive node if the engine allows, or insert a Henry prompt in between."
+        ],
+        "fix_mechanism": "DESIGN_CHOICE"
       }
     ],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Splitting the gang confrontation into three separate sequential retrieves is a smart and sympathetic adaptation to engine constraints while keeping the core premise of a thief investigating his own crew intact.",
+    "source_sympathy_note": "The quest splits the source story's single 'find out which of the three has the goods' premise into a sequential chain of three quests, starting with Richard. This is a sympathetic adaptation that preserves the core thieving-from-thieves dynamic while fitting the engine's quest structure.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Accurately reflects the dynamics of period thief gangs, split loot, and receivers as documented in the Rožmberk execution book."
+    "historical_grounding_note": "The depiction of a gang of thieves fencing stolen goods and turning on each other aligns well with the Rožmberk execution book records of organized highwaymen and receivers.",
+    "bio_consistency_verdict": "CONTRADICTORY",
+    "bio_consistency_summary": "Both Eberhard and Richard have `after_quest` knowledge nodes that contradict the reality of the post-quest state. Richard tries to sell the cup he no longer has, and Eberhard says he lacks proof after Henry just handed him the proof.",
+    "cast_bio_verdicts": [
+      {
+        "role": "GIVER",
+        "soul_name": "Eberhard the Hook",
+        "status": "UPDATE_BIO",
+        "note": "His `the_robbery` knowledge node is gated `after_quest` but claims he has no proof, which contradicts Henry just giving him the cup."
+      },
+      {
+        "role": "TARGET",
+        "soul_name": "Richard Ramhead",
+        "status": "UPDATE_BIO",
+        "note": "His `the_silver_cup` knowledge node is gated `after_quest` but has him offering to sell the cup, which he no longer possesses."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "thieving-from-thieves",
@@ -246,20 +239,31 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -267,7 +271,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think it was him who took it?",
@@ -278,7 +282,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Only my own company knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
@@ -289,7 +293,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -300,7 +304,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -311,7 +315,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -322,7 +326,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -333,7 +337,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I hear you're looking to sell a certain silver cup.",
@@ -344,7 +348,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
@@ -355,7 +359,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm a buyer, but I'm not a fool. Hand it over cheap before the watch catches you with stolen goods.",
@@ -366,7 +370,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "Sakra, fine. Take the cursed thing. It's too much trouble anyway.",
@@ -377,7 +381,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver cup from Richard Ramhead. I should take it back to Eberhard the Hook.",
@@ -388,7 +392,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -399,7 +403,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -410,10 +414,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it. You have my thanks. If you ever need to know anything in Kuttenberg, you've only to ask.",
+          "text": "You actually got my silver cup back! Here are your twenty groschen, lad, and ask me whatever you need in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -421,46 +425,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7f9b10570ff1:npc_quest_text.offer",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_f714312ba1c8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.accept",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.agreed",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Richard into handing over the silver cup and brought it back to Eberhard. He was grateful and promised to help me if I ever need it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7f9b10570ff1` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -514,20 +529,31 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -535,7 +561,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -546,7 +572,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -557,7 +583,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -568,7 +594,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -579,7 +605,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I hear you're looking to sell a certain silver cup.",
@@ -590,7 +616,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
@@ -601,7 +627,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm a buyer, but I'm not a fool. Hand it over cheap before the watch catches you with stolen goods.",
@@ -612,7 +638,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "Sakra, fine. Take the cursed thing. It's too much trouble anyway.",
@@ -623,7 +649,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver cup from Richard Ramhead. I should take it back to Eberhard the Hook.",
@@ -634,7 +660,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -645,7 +671,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -656,10 +682,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it. You have my thanks. If you ever need to know anything in Kuttenberg, you've only to ask.",
+          "text": "You actually got my silver cup back! Here are your twenty groschen, lad, and ask me whatever you need in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -667,46 +693,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7f9b10570ff1:npc_quest_text.offer",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_f714312ba1c8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.accept",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.agreed",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I talked Richard into handing over the silver cup and brought it back to Eberhard. He was grateful and promised to help me if I ever need it.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_log_completed_persuaded",
           "provenance": "npc_quest_lines.log_completed_persuaded",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7f9b10570ff1` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -758,20 +795,31 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -779,7 +827,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think it was him who took it?",
@@ -790,7 +838,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Only my own company knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
@@ -801,7 +849,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -812,7 +860,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -823,7 +871,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -834,7 +882,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -845,7 +893,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I hear you're looking to sell a certain silver cup.",
@@ -856,7 +904,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
@@ -867,7 +915,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'm a buyer, but I'm not a fool. Hand it over cheap before the watch catches you with stolen goods.",
@@ -878,7 +926,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "Do I look like a coward to you? I earned my share of the split, and I'm turning it into drinking silver.",
@@ -889,29 +937,51 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm buying, but I'm not paying. Hand over the cup or I'll beat you until you can't stand.",
-          "ui_prompt": "I'm buying, but I'm not paying. Hand over the cup or I'll beat you until you can't stand.",
+          "text": "I hear you're looking to sell a certain silver cup.",
+          "ui_prompt": "I hear you're looking to sell a certain silver cup.",
+          "string_name": "moonshine_names_q_f714312ba1c8_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_f714312ba1c8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Richard Ramhead",
+          "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_f714312ba1c8_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Hand over the cup right now, or I'll knock your teeth down your throat.",
+          "ui_prompt": "Hand over the cup right now, or I'll knock your teeth down your throat.",
           "string_name": "moonshine_names_q_f714312ba1c8_holder_threaten",
           "provenance": "npc_quest_lines.threaten",
           "dialog_file": "q_f714312ba1c8_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
-          "text": "You think you can threaten me, lad? Sakra, I'll put you on the ground!",
+          "text": "Alright, hold your horses! Take it, just leave my teeth in my head.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_f714312ba1c8_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_f714312ba1c8_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_f714312ba1c8_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver cup from Richard Ramhead. I should take it back to Eberhard the Hook.",
@@ -922,7 +992,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -933,7 +1003,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -944,10 +1014,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it. You have my thanks. If you ever need to know anything in Kuttenberg, you've only to ask.",
+          "text": "You actually got my silver cup back! Here are your twenty groschen, lad, and ask me whatever you need in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -955,46 +1025,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7f9b10570ff1:npc_quest_text.offer",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "7f9b10570ff1:npc_quest_lines.accept",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.agreed",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten Richard to get the silver cup. He handed it over without much of a fight in the end.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7f9b10570ff1` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1054,20 +1135,31 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1075,7 +1167,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think it was him who took it?",
@@ -1086,7 +1178,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Only my own company knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
@@ -1097,7 +1189,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1108,7 +1200,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -1119,7 +1211,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -1130,7 +1222,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -1141,7 +1233,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I hear you're looking to sell a certain silver cup.",
@@ -1152,7 +1244,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
@@ -1163,18 +1255,18 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'm buying, but I'm not paying. Hand over the cup or I'll beat you until you can't stand.",
-          "ui_prompt": "I'm buying, but I'm not paying. Hand over the cup or I'll beat you until you can't stand.",
+          "text": "Hand over the cup right now, or I'll knock your teeth down your throat.",
+          "ui_prompt": "Hand over the cup right now, or I'll knock your teeth down your throat.",
           "string_name": "moonshine_names_q_f714312ba1c8_holder_threaten",
           "provenance": "npc_quest_lines.threaten",
           "dialog_file": "q_f714312ba1c8_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "Alright, hold your horses! Take it, just leave my teeth in my head.",
@@ -1185,7 +1277,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver cup from Richard Ramhead. I should take it back to Eberhard the Hook.",
@@ -1196,7 +1288,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -1207,7 +1299,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1218,10 +1310,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it. You have my thanks. If you ever need to know anything in Kuttenberg, you've only to ask.",
+          "text": "You actually got my silver cup back! Here are your twenty groschen, lad, and ask me whatever you need in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1229,46 +1321,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7f9b10570ff1:npc_quest_text.offer",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_f714312ba1c8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.accept",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.agreed",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I had to threaten Richard to get the silver cup. He handed it over without much of a fight in the end.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_log_completed_threatened",
           "provenance": "npc_quest_lines.log_completed_threatened",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7f9b10570ff1` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1324,20 +1427,31 @@
       "lines": [
         {
           "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1345,7 +1459,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P5.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think it was him who took it?",
@@ -1356,7 +1470,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Only my own company knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
@@ -1367,7 +1481,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P5.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1378,7 +1492,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -1389,7 +1503,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P5.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -1400,7 +1514,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -1411,7 +1525,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I hear you're looking to sell a certain silver cup.",
@@ -1422,7 +1536,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "What of it? It's mine by right. We sleep in a damp cellar while some hoard their coin. A man takes what he's owed, simple as that.",
@@ -1433,7 +1547,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P5.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll pay you a fair bit of silver for the cup right now.",
@@ -1444,7 +1558,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "spoken",
           "speaker": "Richard Ramhead",
           "text": "Now you're talking sense. Here's the cup, and I'll be taking that silver.",
@@ -1455,7 +1569,7 @@
           "sequence_name": "pay"
         },
         {
-          "line_id": "[P5.13]",
+          "line_id": "[P5.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I have the silver cup from Richard Ramhead. I should take it back to Eberhard the Hook.",
@@ -1466,7 +1580,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P5.14]",
+          "line_id": "[P5.15]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -1477,7 +1591,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P5.15]",
+          "line_id": "[P5.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I have what you asked for.",
@@ -1488,10 +1602,10 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.16]",
+          "line_id": "[P5.17]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "You actually got it. You have my thanks. If you ever need to know anything in Kuttenberg, you've only to ask.",
+          "text": "You actually got my silver cup back! Here are your twenty groschen, lad, and ask me whatever you need in Kuttenberg.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_thanks",
           "provenance": "npc_quest_text.thanks",
@@ -1499,46 +1613,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.17]",
+          "line_id": "[P5.18]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Richard had the cup, so the rest of his company must be guilty. John Goathead has my pearl necklace with the dented clasp. Without those pieces I'm ruined. Go act like a buyer again and get it back. I'll pay you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "7f9b10570ff1:npc_quest_text.offer",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P5.18]",
+          "line_id": "[P5.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_7f9b10570ff1_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_f714312ba1c8_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Eberhard the Hook",
-          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.accept",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P5.20]",
+          "beat_kind": "spoken",
+          "speaker": "Eberhard the Hook",
+          "text": "Good. You'll find him just a few paces from here, loitering around the smithy. Look for a young lad who can't stand still and spits on the cobbles.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_7f9b10570ff1_gv_agreed",
+          "provenance": "7f9b10570ff1:npc_quest_lines.agreed",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P5.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
-          "text": "I paid Richard for the silver cup. He took the coin, and I returned the cup to Eberhard.",
+          "text": "I bought the silver cup off Richard Ramhead for ten groschen and handed it to Eberhard for twenty.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_log_completed_paid",
           "provenance": "npc_quest_lines.log_completed_paid",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P5.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `7f9b10570ff1` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1592,20 +1717,31 @@
       "lines": [
         {
           "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Eberhard the Hook",
+          "text": "You looking to buy, or just staring?",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_f714312ba1c8_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_f714312ba1c8_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
+          "ui_prompt": "You seem to be keeping a close eye on the square. Do you need a hand with something?",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_f714312ba1c8_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
-          "text": "My locked chest was stolen. I know Richard Ramhead took it. Pretend you're a buyer and get my silver cup back. It has a dent on the rim. You'll have my thanks, and whatever you ask me later, I'll answer.",
+          "text": "My locked chest was stolen, and Richard Ramhead has my dented silver cup. Pose as a buyer and fetch it back, and I'll pay you twenty groschen.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_f714312ba1c8_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -1613,7 +1749,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why do you think it was him who took it?",
@@ -1624,7 +1760,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "Only my own company knew when I'd be out of my room. They've been suspiciously quiet lately, and suddenly they have the coin for fresh meat.",
@@ -1635,7 +1771,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
@@ -1646,7 +1782,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "I am grateful. You won't even have to walk far to find him. He usually stands just a few paces from here, right around this very smithy, looking for work.",
@@ -1657,7 +1793,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the silver cup from Richard Ramhead.",
@@ -1668,7 +1804,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Eberhard the Hook wants me to approach Richard Ramhead near the Italian Court and pretend to be a buyer to get his stolen silver cup back.",
@@ -1679,7 +1815,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "npc_greet",
           "speaker": "Eberhard the Hook",
           "text": "Did Richard Ramhead fall for it? I want that silver cup back before he decides to melt it down.",
@@ -1690,7 +1826,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -1701,7 +1837,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Eberhard the Hook",
           "text": "So be it. I'll manage on my own.",
@@ -1712,7 +1848,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Eberhard the Hook I would not be doing it after all.",

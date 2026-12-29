@@ -1,0 +1,64 @@
+{
+  "quest_id": "fightClubVelmistrKutnohorska",
+  "title": "Nail in the Coffin",
+  "quest_type": "Activity",
+  "level": "kutnohorsko",
+  "strict_score": 85.0,
+  "normalized_score": 91.0,
+  "strict_mech_subscore": 20.5,
+  "normalized_mech_subscore": 23.0,
+  "axes": {
+    "narrative_sense": 4,
+    "epistemic_hygiene": 5,
+    "voice_fluency": 5,
+    "period_bible_fit": 5,
+    "fun_and_engagement": 4
+  },
+  "axis_rationales": {
+    "narrative_sense": "The narrative logic is flawless, but the score is slightly docked due to the 'lost fight' text being incorrectly mapped to the giver-dead journal log field.",
+    "epistemic_hygiene": "Dialogue stitching is excellent. Henry introduces himself naturally when asked, and the conversation branches cleanly without assuming skipped information.",
+    "voice_fluency": "Henry and Frantishek have excellent, wry voices. Lines like 'And you can at least say you escaped the gravedigger!' perfectly encapsulate the game's tone.",
+    "period_bible_fit": "Brilliant subversion of the 'haunted cemetery' trope into a grounded reality of a gravedigger dealing with grave robbers and unruly youths. Fits the 1403 Bohemia setting perfectly.",
+    "fun_and_engagement": "A straightforward but highly flavorful fight club activity. The characterization makes a simple fistfight feel integrated into the living world."
+  },
+  "executive_summary": "A well-executed base-game fight club activity. The dialogue is grounded and perfectly captures the KCD2 tone, turning a rumor about a cemetery 'ghost' into a tough, pragmatic gravedigger who beats up trespassers. The only notable flaw in the metadata is a field mapping issue where the 'fight lost' journal text was placed into the `log_giver_dead` field.",
+  "player_experience": "Players will enjoy the witty banter and the logical, mundane explanation for the 'haunted' cemetery (chasing out thieves, drunks, and trysting couples). The post-fight dialogue ('escaped the gravedigger') offers an excellent pun that fits perfectly into Henry's wry, good-natured dynamic with the world.",
+  "stats": {
+    "quest_id": "fightClubVelmistrKutnohorska",
+    "quest_type": "Activity",
+    "level": "kutnohorsko",
+    "title": "Nail in the Coffin",
+    "fader_dialog_count": 2,
+    "bark_dialog_count": 1,
+    "total_decisions": 13,
+    "total_sequences": 32,
+    "spoken_turn_count": 85,
+    "silent_camera_turn_count": 3,
+    "parenthetical_count": 68,
+    "unique_speaker_count": 3,
+    "objective_count": 5,
+    "journal_log_count": 7,
+    "avg_journal_words": 25.6,
+    "max_journal_words": 38,
+    "avg_prompt_chars": 24.3,
+    "max_prompt_chars": 31
+  },
+  "llm_issues": [
+    {
+      "issue_id": "L01",
+      "source": "llm_judge",
+      "severity": "polish",
+      "category": "voice_fluency",
+      "disposition": "AUTO_FIXABLE",
+      "quest_id": "fightClubVelmistrKutnohorska",
+      "field": "npc_quest_text.description",
+      "line_ref": "[DESC]",
+      "current_text": "",
+      "problem": "The quest description is missing a terminal period.",
+      "proposed_fix": "At the cemetery in Kuttenberg, I could meet the strongest fighter around. Maybe it's a superstition, maybe I'm going to fight for the title of grandmaster.",
+      "human_options": [],
+      "fix_mechanism": "QUEST_TEXT"
+    }
+  ],
+  "strict_caps": ""
+}

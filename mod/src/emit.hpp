@@ -1,5 +1,6 @@
 #pragma once
 
+#include <map>
 #include <string>
 #include <utility>
 #include <vector>
@@ -286,6 +287,7 @@ constexpr const char* kHelperObjective = "speak_helper";
 // The counsel's optional objective (Blind Pride's Brother Thomas): "Ask <counsel> for the
 // argument", marker on them from the accept until asked.
 constexpr const char* kCounselObjective = "ask_counsel";
+constexpr const char* kAltObjective = "pay_alt";
 // The warning promised (npcdb.hpp warn_soul; bugs.txt 23 Nov 2026): "Find <name> and warn
 // him off", marker on him from the promise until he has had it or the errand is over.
 constexpr const char* kWarnObjective = "warn_off";
@@ -297,6 +299,9 @@ std::string helper_node(const std::string& quest_id);
 std::string counsel_metarole(const std::string& quest_id);
 std::string counsel_role(const std::string& quest_id);
 std::string counsel_node(const std::string& quest_id);
+std::string alt_metarole(const std::string& quest_id);
+std::string alt_role(const std::string& quest_id);
+std::string alt_node(const std::string& quest_id);
 std::string key_class(const Quest& quest);
 std::string key_name(const Quest& quest);
 std::string emit_helper_dialogue(const std::string& modid, const Quest& quest);
@@ -304,6 +309,9 @@ std::string emit_helper_dialogue(const std::string& modid, const Quest& quest);
 std::string emit_counsel_dialogue(const std::string& modid, const Quest& quest);
 std::vector<std::pair<std::string, std::string>> counsel_localization(const std::string& modid,
                                                                       const Quest& quest);
+std::string emit_alt_dialogue(const std::string& modid, const Quest& quest);
+std::vector<std::pair<std::string, std::string>> alt_localization(const std::string& modid,
+                                                                  const Quest& quest);
 std::vector<std::pair<std::string, std::string>> helper_localization(const std::string& modid,
                                                                      const Quest& quest);
 
@@ -1637,6 +1645,14 @@ std::string emit_conversation_lua(const std::string& modid,
 std::string emit_typing_actionmaps(const std::string& modid);
 // The path inside the pak the Lua asks for it by.
 std::string typing_actionmaps_path(const std::string& modid);
+
+// Rewrite <UiPrompt StringName="<K>" Text="..." /> tags to succinct `ui_<K>` menu copy
+// where `ui_prompts` has an entry for `<K>`, recording emitted localization rows in
+// `emitted_ui_loc` while leaving <Response> StringNames and baked .ogg audio untouched.
+std::string apply_ui_prompts_to_xml(const std::string& xml,
+                                    const std::string& modid,
+                                    const std::map<std::string, std::string>& ui_prompts,
+                                    std::map<std::string, std::string>& emitted_ui_loc);
 
 // The loose mod.manifest that sits beside the paks.
 std::string emit_manifest(const std::string& modid,

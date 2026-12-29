@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .decision_reviewer import compute_decision_key, load_decisions_ledger, match_saved_decision
 from .graph_walker import QuestAuditContext, WalkthroughPath
 from .mechanical_checks import AuditIssue
 from .scoring import QuestScorecard
@@ -116,6 +117,7 @@ def render_quest_markdown(
     ctx: QuestAuditContext,
     card: QuestScorecard,
     rel_index_link: str = "../INDEX.md",
+    decisions_ledger: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     out: list[str] = []
     enabled_str = "Enabled (`kQuestsOnByDefault`)" if ctx.is_enabled else "Experimental (Off by Default)"
@@ -229,6 +231,35 @@ def render_quest_markdown(
                 out.append("</details>")
                 out.append("")
 
+    # Section 1C: NPC Bio, Role & Action Consistency
+    if ctx.cast_bios or card.cast_bio_verdicts:
+        out.append(f"### NPC Bio, Role & Action Consistency (`{card.bio_consistency_verdict}`)")
+        out.append("")
+        if card.bio_consistency_summary:
+            out.append(card.bio_consistency_summary)
+            out.append("")
+        bv_by_key: dict[str, dict[str, str]] = {}
+        for bv in card.cast_bio_verdicts:
+            bv_by_key[bv.get("role", "")] = bv
+            bv_by_key[bv.get("soul_name", "")] = bv
+        out.append("| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |")
+        out.append("|---|---|---|---|---|---|")
+        for role, bd in ctx.cast_bios.items():
+            bv = bv_by_key.get(role) or bv_by_key.get(bd.soul_name) or {}
+            st_b = bv.get("status")
+            if not st_b:
+                # Infer deterministic status when running `--no-llm`
+                has_recast = any(i.fix_mechanism == "RECAST_NPC" and bd.soul_name in i.field for i in card.auto_fixable_issues)
+                has_updbio = any(i.fix_mechanism == "UPDATE_BIO" and bd.soul_name in i.field for i in card.auto_fixable_issues)
+                st_b = "RECAST_NPC" if has_recast else ("UPDATE_BIO" if has_updbio else "PASS")
+            nt_b = (bv.get("note") or ("Card withheld at runtime (`npc_person.issues`)" if bd.card_withheld_at_runtime else "Bio, appearance, and schedule checked.")).replace("|", "\\|")
+            occ_str = bd.vanilla_occupation or "—"
+            if bd.routine_trade and bd.routine_trade != bd.vanilla_occupation:
+                occ_str = f"{occ_str} *(routine: {bd.routine_trade})*"
+            app_str = (bd.appearance_summary or bd.dress_tier or "—").replace("|", "\\|")
+            out.append(f"| **{role}** | {bd.full_name} (`{bd.soul_name}`) | {occ_str} | {app_str} | **`{st_b}`** | {nt_b} |")
+        out.append("")
+
     # Section 2: Issues separated into HUMAN_DECISION vs AUTO_FIXABLE
     out.append("## 2. Actionable Issues")
     out.append("")
@@ -241,11 +272,19 @@ def render_quest_markdown(
     else:
         for iss in card.human_decision_issues:
             loc = f"`{iss.field}`" + (f" ({iss.line_ref})" if iss.line_ref else "")
-            out.append(f"- **[{iss.severity.upper()}] {iss.issue_id}** ({iss.category}) at {loc}: {iss.problem}")
+            dkey = compute_decision_key(ctx.quest_id, iss.field, iss.category, iss.problem)
+            saved = match_saved_decision(decisions_ledger or {}, dkey, ctx.quest_id, iss.field, iss.category)
+            st_badge = ""
+            if saved and saved.get("status") in ("decided", "dismissed", "deferred"):
+                st_badge = f" **`[{saved['status'].upper()}]`**"
+            out.append(f"- **[{iss.severity.upper()}] {iss.issue_id}** ({iss.category}){st_badge} at {loc}: {iss.problem}")
             if iss.current_text:
                 out.append(f"  - *Current text:* \"{iss.current_text}\"")
             for idx_o, opt in enumerate(iss.human_options, start=1):
-                out.append(f"  - **Option {idx_o}:** {opt}")
+                picked_mark = " **(✓ Chosen)**" if saved and saved.get("status") == "decided" and saved.get("chosen_option_index") == idx_o else ""
+                out.append(f"  - **Option {idx_o}:** {opt}{picked_mark}")
+            if saved and saved.get("note"):
+                out.append(f"  - *Reviewer Decision Note:* \"{saved['note']}\"")
         out.append("")
 
     out.append(f"### B. Auto-Fixable by Model Pass (`{len(card.auto_fixable_issues)}` issue{'s' if len(card.auto_fixable_issues) != 1 else ''})")
@@ -256,11 +295,13 @@ def render_quest_markdown(
     else:
         for iss in card.auto_fixable_issues:
             loc = f"`{iss.field}`" + (f" ({iss.line_ref})" if iss.line_ref else "")
-            out.append(f"- **[{iss.severity.upper()}] {iss.issue_id}** ({iss.category}) at {loc}: {iss.problem}")
+            mech_badge = f" `[fix:{iss.fix_mechanism}]`" if iss.fix_mechanism else ""
+            out.append(f"- **[{iss.severity.upper()}] {iss.issue_id}** ({iss.category}){mech_badge} at {loc}: {iss.problem}")
             if iss.current_text:
                 out.append(f"  - *Current:* \"{iss.current_text}\"")
             if iss.proposed_fix:
-                out.append(f"  - *Proposed Rewrite:* \"{iss.proposed_fix}\"")
+                lbl_fix = "Recast / Bio Action" if iss.fix_mechanism == "RECAST_NPC" else ("Proposed Bio Update" if iss.fix_mechanism == "UPDATE_BIO" else "Proposed Rewrite")
+                out.append(f"  - *{lbl_fix}:* \"{iss.proposed_fix}\"")
         out.append("")
 
     # Section 3: Conversation Tree & Path Matrix
@@ -361,6 +402,7 @@ def write_audit_outputs(
     """Write all per-quest Markdown + JSON reports and the master `INDEX.md` + `summary.json`."""
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    decisions_ledger = load_decisions_ledger(out_dir)
 
     report_links: dict[str, str] = {}
     json_records: list[dict[str, Any]] = []
@@ -375,7 +417,7 @@ def write_audit_outputs(
         json_rel = f"{story_slug}/{ctx.quest_id}-{q_slug}.json"
         report_links[ctx.quest_id] = md_rel
 
-        md_text = render_quest_markdown(ctx, card, rel_index_link="../INDEX.md")
+        md_text = render_quest_markdown(ctx, card, rel_index_link="../INDEX.md", decisions_ledger=decisions_ledger)
         (out_dir / md_rel).write_text(md_text + "\n", encoding="utf-8")
 
         rec = {
@@ -409,6 +451,8 @@ def write_audit_outputs(
         return sum(s.overall_score for _, s in pairs) / len(pairs) if pairs else 0.0
 
     tot_auto = sum(len(s.auto_fixable_issues) for _, s in results)
+    tot_bio_update = sum(sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "UPDATE_BIO") for _, s in results)
+    tot_recast = sum(sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "RECAST_NPC") for _, s in results)
     tot_human = sum(len(s.human_decision_issues) for _, s in results)
     tot_paths = sum(len(c.paths) for c, _ in results)
 
@@ -423,6 +467,8 @@ def write_audit_outputs(
         "avg_score_experimental": round(avg(exp_cards), 1),
         "total_paths_walked": tot_paths,
         "total_auto_fixable_issues": tot_auto,
+        "total_update_bio_issues": tot_bio_update,
+        "total_recast_npc_issues": tot_recast,
         "total_human_decision_issues": tot_human,
         "new_api_spend_usd": round(total_cost_usd, 3),
         "leaderboard": [
@@ -437,9 +483,12 @@ def write_audit_outputs(
                 "priority_queue": s.priority_queue,
                 "source_sympathy_verdict": s.source_sympathy_verdict,
                 "historical_grounding_verdict": s.historical_grounding_verdict,
+                "bio_consistency_verdict": s.bio_consistency_verdict,
                 "historical_citations_count": len(c.source_dossier.citations) if c.source_dossier else 0,
                 "human_issues": len(s.human_decision_issues),
                 "auto_issues": len(s.auto_fixable_issues),
+                "update_bio_issues": sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "UPDATE_BIO"),
+                "recast_npc_issues": sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "RECAST_NPC"),
                 "report_md": report_links[c.quest_id],
             }
             for c, s in sorted(results, key=lambda x: (-x[1].overall_score, x[0].name))
@@ -456,18 +505,26 @@ def write_audit_outputs(
         f"(`{len(enabled_cards)}` enabled, `{len(exp_cards)}` experimental) | **Walkthrough Paths Checked:** `{tot_paths}`"
     )
     idx.append("")
+    idx.append(
+        "> **Human-in-the-Loop Decision Review:** Run `python3 scripts/review_quest_decisions.py` to open the local "
+        "review workbench (`http://127.0.0.1:8780`) and export approved calls to [DECISIONS.md](DECISIONS.md)."
+    )
+    idx.append("")
     idx.append("## Portfolio Snapshot")
     idx.append("")
-    idx.append("| Cohort | Quests | Mean Score | Min – Max | `AUTO_FIXABLE` Issues | `HUMAN_DECISION` Issues |")
+    idx.append("| Cohort | Quests | Mean Score | Min – Max | `AUTO_FIXABLE` (Quest / Bio / Recast) | `HUMAN_DECISION` |")
     idx.append("|---|---:|---:|---|---:|---:|")
     for lbl, grp in (("Enabled (`kQuestsOnByDefault`)", enabled_cards), ("Experimental (Disabled)", exp_cards), ("All Quests", results)):
         if not grp:
             continue
         sc_vals = [s.overall_score for _, s in grp]
         a_cnt = sum(len(s.auto_fixable_issues) for _, s in grp)
+        q_cnt = sum(sum(1 for i in s.auto_fixable_issues if i.fix_mechanism not in ("UPDATE_BIO", "RECAST_NPC")) for _, s in grp)
+        b_cnt = sum(sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "UPDATE_BIO") for _, s in grp)
+        r_cnt = sum(sum(1 for i in s.auto_fixable_issues if i.fix_mechanism == "RECAST_NPC") for _, s in grp)
         h_cnt = sum(len(s.human_decision_issues) for _, s in grp)
         idx.append(
-            f"| **{lbl}** | {len(grp)} | **{avg(grp):.1f}** | `{min(sc_vals):.1f} – {max(sc_vals):.1f}` | {a_cnt} | {h_cnt} |"
+            f"| **{lbl}** | {len(grp)} | **{avg(grp):.1f}** | `{min(sc_vals):.1f} – {max(sc_vals):.1f}` | **{a_cnt}** (`{q_cnt}` / `{b_cnt}` / `{r_cnt}`) | {h_cnt} |"
         )
     idx.append("")
 

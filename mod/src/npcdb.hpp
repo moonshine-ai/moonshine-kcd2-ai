@@ -397,6 +397,7 @@ struct Quest {
     // the lied ending the retrieve then has (log_completed_lied), and that the lie pays
     // nothing and takes nothing back.
     std::string giver_lie_have;
+    std::string giver_lie_have_reply;
     // A find (kind "find"): the giver wants `count` of a common thing (item_class, from the
     // shipped tables) and nobody holds them. No target, no holder menu, no letter: the
     // errand is the app's whole way through, and the hand-in takes `count` from Henry.
@@ -577,6 +578,10 @@ struct Quest {
     int hail_hour_to = -1;
     bool has_hail_hours() const { return hail_hour_from >= 0 && hail_hour_to >= 0 && hail_hour_from != hail_hour_to; }
     std::string dress_target;
+    std::string dress_giver;
+    bool strip_weapons_giver = false;
+    bool strip_weapons_target = false;
+    std::string cost_kept;
     // An ask with an exterior inspection leg before the holder will confess (A Bump in the
     // Night): the Lua spawns a prop (inspect_model, e.g. a ladder on its side) and lays an
     // inspectable clue item (inspect_item, e.g. a red wool scrap) at inspect_pos ("x,y,z")
@@ -956,6 +961,7 @@ struct Quest {
     // by PayReward (Heinz's digestive potion in *Barking Stew*). Empty for a reward in
     // words or coin alone, which is nearly all of them.
     std::string reward_class;
+    int reward_count = 1;
     // A find's keepsake (npc_quest_lines "keepsake_class", "keepsake_name", with "spot_pos"
     // the patch the things grow in; *Widow's View*, notes.md 5 Oct 2026): a thing of the
     // mod's own that the Lua lays in the grass at the spot when the errand is taken up
@@ -1086,6 +1092,17 @@ struct Quest {
     std::string giver_thanks_angry;
     std::string giver_tell_escaped;
     std::string giver_thanks_escaped;
+    std::string giver_tell_secret;
+    std::string giver_thanks_secret;
+    std::string giver_report_unresolved;
+    std::string giver_unresolved_reply;
+    std::string log_completed_unresolved;
+    // Optional third-party alternate target (e.g. Joerg the gravedigger on 1ad9b30cd309).
+    std::string alt_soul, alt_name, alt_guid, alt_gender;
+    int alt_groschen = 0;
+    std::string alt_open, alt_open_reply, alt_pay, alt_pay_yes, alt_leave, alt_leave_reply;
+    std::string objective_alt, log_alt, log_completed_alt;
+    std::string giver_told_alt, giver_told_alt_reply;
     std::string giver_apologise;
     std::string giver_apologise_yes;
     std::string giver_apologise_no;
@@ -1313,6 +1330,10 @@ struct Quest {
                !counsel_ask.empty() && !counsel_ask_yes.empty() && !holder_learned.empty() &&
                !holder_learned_yes.empty();
     }
+    bool has_alt() const {
+        return has_holder() && !alt_soul.empty() && !alt_guid.empty() && !alt_pay.empty() &&
+               !alt_pay_yes.empty() && alt_groschen > 0;
+    }
     // The disputation: a holder who can be talked round, Henry's row and every stage
     // written (the loader throws on a stage half written), and the concession it ends on.
     bool has_debate() const {
@@ -1400,6 +1421,8 @@ inline constexpr const char* kResolutions[] = {
     // An ask whose one asked fell before the morning's meeting (has_fall): the giver tells
     // Henry so, and nothing is paid. Untrue, as a death is: the word never reached the bailiff.
     "fallen",
+    "unresolved",
+    "alt",
 };
 
 // The endings a scene that waits on "truth" does not follow: the lies, the silence, the
@@ -1407,7 +1430,8 @@ inline constexpr const char* kResolutions[] = {
 // how_matches and the Lua's QuestHowMatches name the same list.
 inline bool untrue_how(const std::string& how) {
     return how == "lied" || how == "quiet" || how == "kept" || how == "dead" || how == "fallen" ||
-           how == "pinned" || how == "covered" || how == "fibbed" || how == "evaded" || how == "caught";
+           how == "pinned" || how == "covered" || how == "fibbed" || how == "evaded" || how == "caught" ||
+           how == "unresolved";
 }
 
 // The game's level (Libs/Tables/level.xml) a soul's npc.region stands for: "Kuttenberg
@@ -1538,5 +1562,11 @@ struct DanceSoul {
 std::vector<DanceSoul> read_dance_souls(const std::string& db_path,
                                         const Filter& filter,
                                         const std::vector<Persona>& personas);
+
+// Succinct base-game-style <UiPrompt> overrides keyed by the original StringName
+// (merging npc_ui_prompt and npc_quest_lines `ui:*` rows). Emitted under `ui_<key>`
+// so Henry's spoken <Response> StringName and baked .ogg audio stay untouched.
+std::vector<std::pair<std::string, std::string>> read_ui_prompts(const std::string& db_path,
+                                                                 const std::string& modid);
 
 }  // namespace kcd2

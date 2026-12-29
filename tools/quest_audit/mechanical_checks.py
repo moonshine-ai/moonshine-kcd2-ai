@@ -98,15 +98,18 @@ STOCK_ACCEPTS = {
 }
 
 MECHANICAL_LINE_KEYS = {
-    "spot_pos", "chest_pos", "chest_lock", "path", "brawl_with", "dress_target",
+    "spot_pos", "chest_pos", "chest_lock", "path", "brawl_with", "dress_giver", "dress_target",
+    "dress_wed", "strip_weapons_giver", "strip_weapons_target", "cost_kept",
     "routine", "routine_day", "routine_day_target", "routine_day_target_until",
-    "routine_day_helper", "routine_bed_target", "routine_bed_by", "routine_home_at",
-    "routine_cowed_target", "routine_gone_target", "fast_travel_to", "fast_travel_holder_to",
+    "routine_day_helper", "routine_day_alt", "routine_bed_target", "routine_bed_by", "routine_home_at",
+    "routine_cowed_target", "routine_gone_target", "routine_wed_target", "routine_wed_soul",
+    "fast_travel_to", "fast_travel_holder_to",
     "fast_travel_hours", "fast_travel_at", "hail_hours", "hour_from", "hour_to",
     "cue_sound", "spot_lift", "loot_classes", "carry_class", "gift_classes",
-    "keepsake_class", "reward_class", "min_health", "welcome", "item_kind",
+    "keepsake_class", "reward_class", "reward_count", "min_health", "welcome", "item_kind",
     "item_of", "seen_with", "helper_soul", "counsel_soul", "onward_soul",
-    "warn_soul", "wed_soul", "duel_quest", "after_quest_id", "after_how",
+    "warn_soul", "wed_soul", "alt_soul", "alt_name", "alt_groschen", "bribe_groschen",
+    "blackmail_groschen", "purse_groschen", "duel_quest", "after_quest_id", "after_how",
     "auto_next", "pay_groschen", "count", "unyielding", "truth_settles",
     "helper_door_price", "helper_key_price", "helper_skill", "open_on", "void_if_done",
 }
@@ -126,6 +129,7 @@ class AuditIssue:
     problem: str = ""
     proposed_fix: str = ""          # Exact in-voice rewrite when AUTO_FIXABLE
     human_options: list[str] = dataclasses.field(default_factory=list)  # Concrete options when HUMAN_DECISION
+    fix_mechanism: str = ""         # "" | "QUEST_TEXT" | "UPDATE_BIO" | "RECAST_NPC" | "DESIGN_CHOICE"
 
 
 def run_external_quest_lint(mod_dir: Path, db_path: Path) -> dict[str, list[dict[str, Any]]]:

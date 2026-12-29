@@ -1,40 +1,40 @@
-# The Landlord of the Dead (`1ad9b30cd309`) — Score: **80.8 / 100** (`NEEDS_HUMAN_DECISION`)
+# The Landlord of the Dead (`1ad9b30cd309`) — Score: **47.9 / 100** (`BLOCKED`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *The Landlord of the Dead* (`the-landlord-of-the-dead`) | **Kind**: `beat` | **Level**: `kutnohorsko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`12/20` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `9` (`14/25` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** A highly authentic, historically grounded micro-quest revolving around a mundane but poignant issue: a widow unable to afford her husband's burial fee due to the local Cistercian abbey's demands. The narrative structure, dialogue, and off-screen hospitality reward align perfectly with the KCD2 storytelling bible. However, the quest currently suffers from a blocker-level technical issue (the giver is placed in a trespass zone all day) and a noticeable mismatch between the lore's stated monetary deficit and the mechanical groschen paid.
+**Summary:** The quest delivers a highly authentic, grounded 1403 Bohemia slice-of-life, perfectly capturing the historical tension around Sedlec Abbey's burial monopoly and the pride of a poor widow. The dialogue is earthy, and Henry's option to secretly pay the fee himself while telling the widow the priest waived it is a brilliant, character-appropriate touch. However, the alternate resolution path (Joerg) is mechanically broken (missing dialogue) and narratively betrays the source story by whitewashing the moral dilemma of an unblessed grave.
 
-**Player Experience:** Players will appreciate the grounded stakes and the very human dilemma of paying for a loved one's burial. The various resolution paths (threaten, persuade, pay) provide satisfying agency, and the 'pay' branch nicely incorporates a white lie to spare the widow's pride. However, players will find it frustrating to acquire the quest if they have to trespass to speak to Berchta, and paying 10 groschen when the dialogue implies a 6-groschen gap feels mechanically inconsistent.
+**Player Experience:** Players will enjoy a compelling, low-stakes but highly emotional dispute. The main paths (persuade, threaten, pay, beat) flow smoothly and offer satisfying agency. However, players attempting the alternate gravedigger route will encounter a jarring epistemic gap where Henry magically pays Joerg without any dialogue, followed by a confusing narrative shift where the unblessed grave is suddenly treated as consecrated ground.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **19.0** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **27.4** | 30.0 |
-| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **14.8** | 30.0 |
+| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
 | Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **80.8** | **100.0** |
+| **Overall Quality Score** | **47.9** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Clear motives and logical cause-and-effect across all branches. It only loses a point due to the narrative-mechanic disconnect where Henry pays 10 groschen mechanically to cover what the story establishes as a 6-groschen shortfall. |
-| **Epistemic Hygiene & Stitching** | **5 / 5** | Flawless epistemic gating. The minimal-exposition path skips the contextual dialogue about Sedletz monks squeezing the priest, but Henry's opening line to the priest does not assume this skipped knowledge. The white lie on the pay branch is perfectly handled. |
-| **Voice & Journal Fluency** | **4 / 5** | Berchta's sharp, transactional tone fits her bio well, and Father Sebastian's defensiveness is believable. The 'target dead' reply is slightly clunky and repeats words, and Henry relies on a generic opener, but overall the register is very solid. |
-| **1403 Bohemia & Bible Fit** | **5 / 5** | A prime example of a 1403 Bohemia small quest. The stakes are fiercely domestic, the religious bureaucracy is depicted mundanely, and the reward of 'bread and bacon in the morning' perfectly executes the offscreen hospitality guideline. |
-| **Fun, Stakes & Agency** | **4 / 5** | The premise is compelling and the 'law vs. conscience' theme is strong. It's a quick, satisfying interaction that enriches the world, though lacking a major twist. |
+| **Narrative Sense & Causality** | **3 / 5** | The main paths are excellent, especially Henry lying to save Berchta's pride on the `pay` path. But the `alt` path flattens the moral dilemma and contradicts the lore entirely. |
+| **Epistemic Hygiene & Stitching** | **2 / 5** | The `alt` path completely lacks dialogue with Joerg, skipping straight to the journal log. Henry's `dead_reply` confession also features an omniscient leap by Berchta. |
+| **Voice & Journal Fluency** | **4 / 5** | The voices are very good, earthy, and properly bitter ('God's nails', 'sakra'). Good dry journals. Just a few stitching polish issues. |
+| **1403 Bohemia & Bible Fit** | **4 / 5** | Very grounded in period burial dues and Sedlec Abbey politics. Fits perfectly, though beating a priest is a bit borderline (but acceptable within game mechanics). |
+| **Fun, Stakes & Agency** | **4 / 5** | Strong emotional stakes with a widow refusing to beg. Great law vs. conscience dilemma if the `alt` path were properly implemented. |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *The Landlord of the Dead*) | **`SYMPATHETIC`** | The quest successfully preserves the core emotional tension between the desperate widow and the unyielding priest. While the original story's alternate choice to bury the body in unblessed ground via a gravedigger was cut, this is a reasonable engine-scope compression that keeps the focus firmly on the primary dispute. |
-| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellent use of the real 1379–82 visitation records regarding corpses left unburied over offertory fees, accurately reflecting the historical tension between Kuttenberg's populace and Sedlec Abbey's burial monopoly. |
+| **Source Story Adaptation** (`generated-stories.md`: *The Landlord of the Dead*) | **`PARTIAL_DRIFT`** | The main paths perfectly capture the historical tension of burial dues and the widow's pride. However, the `alt` path (Joerg) betrays the source story's moral dilemma by having Joerg bury Karl *inside* the consecrated wall, removing the widow's hard choice about accepting an unblessed grave. |
+| **Primary Historical Grounding** (`3` linked sources) | **`GROUNDED`** | Excellent use of the Sedlec Abbey burial monopoly and the historical reality of priests withholding burial for fees (as seen in the 1379-82 visitation records). |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): three talkable souls; the abbey branch is a `pay` in the holder menu, the waiver a persuade / threaten, the gravedigger's an alternative `pay` to a third soul with its own completed log. No grave is dug and no body is shown; the death happened offscreen on Tuesday and stays there. The widow's routine is unchanged and her card carries it.
@@ -102,28 +102,43 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+The bios are rich and accurately reflect the quest's premise. However, both Father Sebastian and Joerg have broken sentence fragments in their `long_bio` fields containing ellipses where text was lost.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Berchta (`kkut_woman_229`) | housekeeper | villager_or_trade (~109g): clothes: Work dress; headwear: Women's straw hat | **`PASS`** | Bio and routine perfectly match her role as a strict, grieving housekeeper. |
+| **target** | Father Sebastian (`kkut_additive_man_141`) | priest | clergy (~607g): clothes: Embroidered shirt; bareheaded | **`UPDATE_BIO`** | Broken sentence fragment in `long_bio` ('He considers ... a hand to rub his temples'). |
+| **alt** | Joerg (`kkut_extras_man_98`) | gravedigger | labourer (~271g): headwear: Silesian cap, Coif | **`UPDATE_BIO`** | Broken sentence fragment in `long_bio` ('Just this Tuesday past, the old miner Karl died ... watches the people'). |
+
 ## 2. Actionable Issues
 
 ### A. Requires Human Input (`2` issues)
 
-- **[MAJOR] L02** (narrative_sense) at `npc_quest_lines.pay_groschen` (npc_quest_lines.pay): The source story and lore imply the widow needs 6 groschen (the fee is 12, she has 6), but the mechanical 'pay_groschen' value is set to 10. Henry ends up paying 10 groschen to cover a 6-groschen debt.
-  - **Option 1:** Change the engine parameter 'pay_groschen' to 6 to match the existing lore.
-  - **Option 2:** Update the lore so she only has 2 groschen and needs 10.
-- **[MINOR] M01** (reward_world) at `npc_quest_lines.routine_day`: Quest giver spends daytime inside a private/trespass zone (`giver kkut_woman_229 spends the day where Henry would trespass (11 private, 12 private, 14 private, noon next day private)`), hiding their quest marker. (Giver Berchta is scheduled in a private trespass zone (Platnerska parcel05) all day, meaning the player will be committing a crime just to approach her and accept the quest.)
-  - **Option 1:** Add a `routine_day` bench/street override in `npc_quest_lines` so the giver stands in a public spot by day.
-  - **Option 2:** Add an outdoor `hail` bark + `welcome=1` household trespass exemption.
-  - **Option 3:** Move Berchta's daytime loitering and animal_care routine to a public area (public_by_day=1) like the street outside her house.
-  - **Option 4:** Change the Platnerska parcel05 zone setting to be public during the day so Henry can walk up to her freely.
+- **[BLOCKER] L01** (narrative_sense) at `npc_quest_lines.alt` (holder_alt): The `holder_alt` path has no dialogue with Joerg implemented (no `alt_open`, `alt_offer`, etc.). The quest magically transitions to `log_alt` without any in-quest way for the player to actually speak to Joerg to negotiate the burial.
+  - **Option 1:** Add a full `alt` dialog tree for Joerg where Henry can negotiate the burial.
+  - **Option 2:** Remove the `alt` path entirely if a `beat` quest cannot easily support complex `alt` dialog gating in this configuration.
+- **[MAJOR] L06** (reward_world) at `npc_quest_lines.alt_groschen` (custom_mechanics): The engine configuration sets `alt_groschen='3'`, but the text, source story, and Joerg's lore explicitly say he charges four groschen for his graves.
+  - **Option 1:** Update `custom_mechanics` to set `alt_groschen='4'` to match the lore.
+  - **Option 2:** Change the lore and dialogue to say three groschen.
 
-### B. Auto-Fixable by Model Pass (`3` issues)
+### B. Auto-Fixable by Model Pass (`7` issues)
 
-- **[POLISH] L05** (voice_fluency) at `npc_quest_lines.dead_reply` (npc_quest_lines.dead_reply): Berchta immediately assumes Henry murdered the priest (even if he died naturally or by guards) and repeats the word 'here' awkwardly ('find you were here!').
-  - *Proposed Rewrite:* "You killed him? Christ Almighty, I wanted a burial, not a hanging! If you had a hand in it, get out of here before the guards come!"
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.greet_offer` (npc_quest_lines.greet_offer): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up greet_offer is empty, meaning Berchta stares silently until Henry initiates the dialogue.
-  - *Proposed Rewrite:* "Are you looking for work, lad? Or just wandering?"
-- **[POLISH] M03** (voice_fluency) at `npc_quest_lines.opener` (npc_quest_lines.opener): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting naturally to Berchta's sharp demeanor or distress.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're carrying a heavy burden. Is there something I can help with?"
+- **[MAJOR] L02** (source_fidelity) `[fix:QUEST_TEXT]` at `npc_quest_lines.told_alt` (P7.12): Henry's `told_alt` claims he paid Joerg to bury Karl 'inside the consecrated wall'. This contradicts the source story, Joerg's bio, and flattens the intended moral dilemma of the widow accepting an unblessed grave.
+  - *Proposed Rewrite:* "Father Sebastian wouldn't budge, so I paid Joerg the gravedigger to lay Karl in the unblessed corner of the yard tonight."
+- **[MAJOR] L03** (source_fidelity) `[fix:QUEST_TEXT]` at `npc_quest_lines.told_alt_reply` (P7.13): Berchta happily celebrates getting a consecrated grave, missing the grim reality that her husband is in unblessed ground.
+  - *Proposed Rewrite:* "Unblessed ground? Lord forgive me... But I have no more coin, and he cannot rot in the house. You did what you could. Our loft and morning bacon are yours whenever it rains."
+- **[MAJOR] L04** (source_fidelity) `[fix:QUEST_TEXT]` at `npc_quest_text.log_alt` (P7.10): `log_alt` states the grave was inside the consecrated wall and the price was 3 groschen, contradicting the 4 groschen unblessed ground lore.
+  - *Proposed Rewrite:* "I paid Joerg the gravedigger to lay Karl quietly in the unblessed corner of the churchyard after vespers. I should tell Berchta the grim news."
+- **[MAJOR] L05** (source_fidelity) `[fix:QUEST_TEXT]` at `npc_quest_lines.log_completed_alt` (P7.14): `log_completed_alt` continues the consecrated ground error.
+  - *Proposed Rewrite:* "Instead of paying Father Sebastian's full fee, I paid Joerg the gravedigger to bury Karl quietly outside the blessed ground. It was a bitter pill for Berchta, but she welcomed me to her loft in thanks."
+- **[MINOR] L07** (epistemic) `[fix:QUEST_TEXT]` at `npc_quest_lines.dead_reply` (P8.12): In `target_dead_confess`, Henry simply says 'Father Sebastian is dead,' but Berchta immediately accuses him of killing the priest ('You killed him?').
+  - *Proposed Rewrite:* "Dead? Christ Almighty, tell me you had nothing to do with it! I wanted a burial, not a hanging! Keep away from me before the bailiff starts asking questions!"
+- **[MINOR] L08** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_additive_man_141].long_bio` (Father Sebastian bio): Father Sebastian's `long_bio` has a broken sentence fragment: 'He considers ... a hand to rub his temples'.
+  - *Proposed Bio Update:* "Father Sebastian wakes before dawn in the cold stone of the parish house, a building that always feels too large and too empty. He begins his day with the canonical hours, murmuring the Latin responses alone before walking across the yard to unlock the heavy timber doors of the church. He spends his mornings tending to the altar and hearing the endless, petty sins of the Kuttenberg commoners. At midday, he breaks his fast with a heel of bread and a cup of watered wine, reviewing the parish ledgers. The Cistercians of Sedletz Abbey demand a strict accounting of every groschen owed for baptisms, weddings, and burials. In the afternoons, he walks the streets of his parish, visiting the sick and reminding the healthy of their tithes. By dusk, he returns to the parish house, rubbing his temples in sheer exhaustion. He sleeps on a narrow pallet, kept awake by the fear that he has not collected enough coin to satisfy his superiors. He knows the household at Platnerska well, as they are among his most stubborn parishioners. When stressed, he often uses a hand to rub his temples, closing his eyes as if praying for patience. His favourite word is 'duty', and he refuses to curse, though his tone can turn ice-cold. He is vain about his standing as an educated man among illiterate miners, but he is deeply frightened of the monks at Sedletz, terrified they will cast him out to become a wandering beggar if his ledgers do not balance."
+- **[MINOR] L09** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[kkut_extras_man_98].long_bio` (Joerg bio): Joerg's `long_bio` has a broken sentence fragment: 'Just this Tuesday past, the old miner Karl died ... watches the people of Kuttenberg'.
+  - *Proposed Bio Update:* "Joerg wakes before the bells of Saint Barbara's ring the morning. He sleeps in a small cot in the bell ringer's shed, wrapped in two wool blankets that smell faintly of turned earth and sour ale. His days are measured by the swing of his spade and the depth of the holes he digs in the churchyard. The town is gripped by winter sickness, and the graves are filling faster than the priests can bless them. By midday, Joerg is usually leaning heavily on his shovel, wiping sweat from his brow and laughing loudly at his own bleak jokes. He charges four groschen for a quiet spot outside the blessed ground, a price that keeps him in ale and bread when the abbey's official fees are too steep for the poorest folks. He has no love for Father Sebastian, the parish priest who answers to Sedletz Abbey. Joerg considers the man a coward who hides behind the Cistercian ledgers instead of doing what is right for his flock. Just this Tuesday past, the old miner Karl died in his bed. Now Joerg watches the people of Kuttenberg walk past his churchyard and calculates their worth by how much soil they will displace. He is a cynic who knows exactly what people amount to when they stop breathing, but he still feels a twinge of guilt over old Karl sitting unburied in that house, waiting for a priest who cares more for a missing piece of war gear than a dead miner's soul."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -143,13 +158,15 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean, logical flow with appropriate persuasion. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Epistemically sound; Henry does not magically cite the monks' ledgers if he didn't ask about them. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **WALKED** |  |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Fits Henry's character perfectly and resolves logically. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Narrative works beautifully, but the mechanical cost (10) contradicts the lore's established gap (6). |
-| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Berchta assumes Henry murdered the priest even if he died to outside causes, and her dialogue repeats the word 'here' awkwardly. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Standard, believable shrug-off. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean, well-written exposition and resolution. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Exposition is safely handled without requiring 'more' nodes. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Fallback to threaten works seamlessly. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Valid and satisfying intimidation of a greedy official. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 6 groschen | **PASS** | Brilliant narrative touch where Henry quietly pays but tells Berchta the priest waived the fee to spare her pride. |
+| `beat_fought` | Beat Target in Fistfight (`fought`) | `fought` | — | **MINOR_ISSUES** | Fistfighting a priest is narratively jarring, but Berchta's shocked reaction sells it well enough. |
+| `holder_alt` | Resolve via Joerg (`alt`) | `alt` | — | **BROKEN** | No dialogue implemented for Joerg; the path magically skips to the journal. The text also contradicts lore about unblessed ground. |
+| `target_dead_confess` | Target Dies -> Confess to Giver (`confess`) | `dead` | Target dies | **MINOR_ISSUES** | Berchta instantly knows Henry killed the priest despite Henry only saying he is dead. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean refusal. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -157,36 +174,40 @@ flowchart LR
 
 | Role | Name | Soul ID | Settlement | Daytime `(x, y, z)` | Console Teleport (`-devmode`) |
 |---|---|---|---|---|---|
-| **giver** | Berchta | `kkut_woman_229` | Kuttenberg | — | — |
+| **giver** | Berchta | `kkut_woman_229` | Kuttenberg | `(3198.0, 747.0, 0.0)` | `#player:SetWorldPos({x=3198.0, y=747.0, z=0.0})` |
 | **target** | Father Sebastian | `kkut_additive_man_141` | Kuttenberg | `(3100.2, 961.1, 63.5)` | `#player:SetWorldPos({x=3100.2, y=961.1, z=63.5})` |
+| **alt** | Joerg | `kkut_extras_man_98` | Kuttenberg | `(3410.5, 752.2, 40.1)` | `#player:SetWorldPos({x=3410.5, y=752.2, z=40.1})` |
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Berchta:** *"Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning."*
-3. **Pick Choice:** `"Why won't he just take what you have?"` → **Henry:** *"Why won't he just take what you have?"*
-4. **Berchta:** *"He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again."*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Berchta:** *"Praise be. You'll find him by the church, just a short walk past the tavern. Make him see reason before Karl starts to turn."*
-7. **HUD Objective:** `Make Father Sebastian waive Karl's burial fee.`
-8. **Journal Entry:** *"Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind."*
-9. **Pick Choice:** `"Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee."` → **Henry:** *"Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee."*
-10. **Father Sebastian:** *"I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law."*
-11. **Pick Choice:** `"You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?"` → **Henry:** *"You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?"*
-12. **Father Sebastian:** *"Lord forgive me, very well. Tell her I'll look the other way this once."*
-13. **Opening Greeting (Berchta):** *"Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry."*
-14. **Pick Choice:** `"It's settled. He's agreed to take what you have and waive the rest."` → **Henry:** *"It's settled. He's agreed to take what you have and waive the rest."*
-15. **Berchta:** *"God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning."*
-16. **Journal Entry:** *"I managed to talk Father Sebastian into waiving the rest of the fee by questioning his Christian charity. I told Berchta, and she gave me what she promised."*
+1. **Opening Greeting (Berchta):** *"God's nails, don't just stand there if you've got two working hands. Are you looking for work or not?"*
+2. **Pick Choice:** `"You look like you're short on help. What's the matter?"` → **Henry:** *"You look like you're short on help. What's the matter?"*
+3. **Berchta:** *"Karl died Tuesday, and Father Sebastian demands the full burial fee. I only have a few groschen. Make him waive the rest, and you can sleep in our stable loft any wet night, with bread and bacon in the morning."*
+4. **Pick Choice:** `"Why won't he just take what you have?"` → **Henry:** *"Why won't he just take what you have?"*
+5. **Berchta:** *"He claims the monks at Sedletz are squeezing him. I say he's a coward hiding behind their ledgers, and I won't beg him again."*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Berchta:** *"Praise be. Father Sebastian keeps by the church, though Joerg the gravedigger by Saint Barbara's yard knows every corner the priests never check."*
+8. **HUD Objective:** `Make Father Sebastian waive Karl's burial fee.`
+9. **Journal Entry:** *"Berchta's husband Karl died, and Father Sebastian won't bury him without the full abbey fee. I need to find the priest by the church and change his mind."*
+10. **Pick Choice:** `"Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee."` → **Henry:** *"Berchta sent me. Her husband Karl is dead in her house, and she wants you to waive the rest of the burial fee."*
+11. **Father Sebastian:** *"I cannot! The Cistercians demand their due, and I've already been rebuked for waiving fees this month. The law is the law."*
+12. **Pick Choice:** `"You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?"` → **Henry:** *"You're a priest. Will you really let a good Christian rot in his own bed over a few missing coins?"*
+13. **Father Sebastian:** *"Lord forgive me, very well. Tell her I'll look the other way this once."*
+14. **Opening Greeting (Berchta):** *"Have you knocked some sense into Father Sebastian, fellah? My poor Karl needs the earth, but the church won't budge till they've bled me dry."*
+15. **Pick Choice:** `"It's settled. He's agreed to take what you have and waive the rest."` → **Henry:** *"It's settled. He's agreed to take what you have and waive the rest."*
+16. **Berchta:** *"God bless you. He'll get what I have and no more. The stable loft is yours any wet night, with bread and bacon in the morning."*
+17. **Journal Entry:** *"I managed to talk Father Sebastian into waiving the rest of the fee by questioning his Christian charity. I told Berchta, and she gave me what she promised."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"You're a priest. Will you really let a good Chri…"` → `"It's settled. He's agreed to take what you have …"`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"You're a priest. Will you really let a good Chri…"` → `"Waive the fee, or I'll make sure you need a prie…"` → `"It's settled. He's agreed to take what you have …"`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"Waive the fee, or I'll make sure you need a prie…"` → `"It's settled. He's agreed to take what you have …"`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"Here, take this silver. It covers the rest of th…"` → `"It's settled. He's agreed to take what you have …"`
-- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"Is there anything I can help you with?"` → `"I'll help you."` → `"Father Sebastian is dead."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like you're short on help. What's the m…"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"You're a priest. Will you really let a good Chri…"` → `"It's settled. He's agreed to take what you have …"`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"You're a priest. Will you really let a good Chri…"` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"Waive the fee, or I'll make sure you need a prie…"` → `"It's settled. He's agreed to take what you have …"`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"Waive the fee, or I'll make sure you need a prie…"` → `"It's settled. He's agreed to take what you have …"`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 6 groschen)*: `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Berchta sent me. Her husband Karl is dead in her…"` → `"Here, take this silver. It covers the rest of th…"` → `"It's settled. He's agreed to take what you have …"`
+- **`beat_fought`** (Beat Target in Fistfight (`fought`)): `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"I knocked him down. He'll waive the rest of the …"`
+- **`holder_alt`** (Resolve via Joerg (`alt`)): `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"Father Sebastian wouldn't budge, so I paid Joerg…"`
+- **`target_dead_confess`** (Target Dies -> Confess to Giver (`confess`)) *(Requires: Target dies)*: `"You look like you're short on help. What's the m…"` → `"I'll help you."` → `"Father Sebastian is dead."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like you're short on help. What's the m…"` → `"Why won't he just take what you have?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

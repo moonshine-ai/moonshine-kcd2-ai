@@ -1,40 +1,40 @@
-# One Cheese by St. Gall's (`ab368bb03875`) — Score: **68.7 / 100** (`NEEDS_HUMAN_DECISION`)
+# One Cheese by St. Gall's (`ab368bb03875`) — Score: **66.8 / 100** (`NEEDS_HUMAN_DECISION`)
 
 [← Back to Master Audit Leaderboard](../INDEX.md)
 
 - **Story**: *One Cheese by St. Gall's* (`one-cheese-by-st-gall-s`) | **Kind**: `retrieve` | **Level**: `trosecko` | **Mod Status**: Experimental (Off by Default)
-- **Priority Queue**: `P2_HIGH_POTENTIAL_HUMAN_CALL` | **Paths Walked**: `7` (`14/22` scripted sequences covered)
+- **Priority Queue**: `P3_DEEP_REWORK` | **Paths Walked**: `7` (`14/23` scripted sequences covered)
 
 ## 1. Executive Summary & Scorecard
 
-**Summary:** The quest successfully adapts a medieval consistory record of a 'one cheese' penalty into a grounded, petty neighbour squabble that perfectly fits KCD2's tone. The core dilemma between bruised ego and a bailiff's legal ruling yields excellent player agency with multiple resolution paths. However, the scene requires intervention for a major mechanical reward disconnect (promising physical goods but delivering empty inventory) and broken conversational stitching on the peace-brokering return path.
+**Summary:** The quest is a mechanically competent but narratively flattened adaptation of the source story. By translating the source's 'deliver' premise into a 'retrieve' quest, the comedic core—where the loser hires Henry to avoid the walk of shame and the winner refuses the proxy—is lost entirely, resulting in a standard fetch-from-a-stubborn-neighbor quest. The dialogue and epistemic gating are otherwise excellent, though the 'pay' branch resolves a dispute of honor too cheaply. The NPCs' bios suffer from identical hallucinated missing-coin subplots and truncated sentences.
 
-**Player Experience:** The player encounters a highly relatable village dispute over a broken fence, a wandering calf, and a bruised ego. Negotiating between the two stubborn farmers feels authentic to the period, and the option to bribe, threaten, or broker peace respects player freedom. However, immersion breaks if the player chooses to mediate, as returning to Hugh causes jarringly repeated opening dialogue. At hand-in, being promised bacon and grain but receiving nothing in inventory deflates the conclusion.
+**Player Experience:** Players will experience a believable, petty village dispute. The dialogue is well-written and fits the 1403 setting, with satisfyingly grumpy farmers. However, the resolution via paying 10 groschen feels unearned given the character's stated pride. The quest plays smoothly, but lacks the promised comedic punch of the original historical anecdote due to the role reversal.
 
 | Subscore Component | Score | Max |
 |---|---:|---:|
-| Mechanical, Graph & Parity Health | **15.5** | 25.0 |
-| Narrative Sense & Epistemic Hygiene | **22.1** | 30.0 |
-| Character Voice & 1403 Period Craft | **21.0** | 25.0 |
-| Fun, Human Stakes & Player Agency | **15.1** | 20.0 |
-| **Overall Quality Score** | **68.7** | **100.0** |
+| Mechanical, Graph & Parity Health | **23.0** | 25.0 |
+| Narrative Sense & Epistemic Hygiene | **23.9** | 30.0 |
+| Character Voice & 1403 Period Craft | **22.9** | 25.0 |
+| Fun, Human Stakes & Player Agency | **11.2** | 20.0 |
+| **Overall Quality Score** | **66.8** | **100.0** |
 
 ### Subjective LLM Rubric Breakdown (`1–5`)
 
 | Dimension | Score | Rationale |
 |---|---:|---|
-| **Narrative Sense & Causality** | **4 / 5** | Strong foundational story of a petty village grievance, hindered only by location instructions that misdirect the player away from the NPC's actual schedule, and an empty reward promise. |
-| **Epistemic Hygiene & Stitching** | **3 / 5** | No unearned knowledge is assumed, but the `holder_broker` path fails conversational stitching severely by forcing Henry and Hugh to repeat their initial `open` and `refuse` lines before accepting the apology. |
-| **Voice & Journal Fluency** | **4 / 5** | Voice is appropriately stubborn and profane ('Sakra!'), though the scene suffers from a missing walk-up bark, a generic player opener, and slightly truncated completion logs. |
-| **1403 Bohemia & Bible Fit** | **4 / 5** | Captures the mundane nature of 1403 disputes beautifully, but totally misses deploying the 'St. Gall's' phrasing from its own title to flavor the deadline. |
-| **Fun, Stakes & Agency** | **4 / 5** | Hearing both sides of a small neighborhood feud is a KCD2 staple. Bribing, threatening, or brokering an apology gives the player satisfying levers to pull. |
+| **Narrative Sense & Causality** | **3 / 5** | The plot functions, but the retrieve inversion hurts the core logic. Additionally, the 'pay' branch undercuts Hugh's central motivation of honor for a meager 10 groschen. |
+| **Epistemic Hygiene & Stitching** | **5 / 5** | Excellent. The minimal exposition path holds up flawlessly, the broker path properly respects what Henry knows, and cross-branch journals are distinctly logged with zero bleed. |
+| **Voice & Journal Fluency** | **4 / 5** | Generally very strong and authentic KCD2 voices. The use of 'Sakra' and class-appropriate stubbornness is great, though the repeated 'greet_owed' stitching slightly breaks conversational flow. |
+| **1403 Bohemia & Bible Fit** | **5 / 5** | Perfectly grounded in 1403 Bohemian village life. Bailiff rulings, St. Gall's day deadlines, and mundane neighborly spite hit the required tone flawlessly. |
+| **Fun, Stakes & Agency** | **3 / 5** | The stakes are appropriately human and low, but because the source's unique comedy was lost to the retrieve mechanical inversion, the stakes feel a bit flat ('go fetch my cheese'). |
 
 ### Source-Story Sympathy & Primary Historical Grounding
 
 | Cross-Check | Verdict | Assessment |
 |---|---|---|
-| **Source Story Adaptation** (`generated-stories.md`: *One Cheese by St. Gall's*) | **`SYMPATHETIC`** | Translates the historical dispute into a highly fitting peasant quarrel over a fence and a calf. The friction over crossing the lane perfectly captures the petty domestic stakes prized by the KCD2 bible. |
-| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | Accurately reflects the historical consistory record (#4142) of imposing a single cheese as a formal penalty to settle minor disputes. |
+| **Source Story Adaptation** (`generated-stories.md`: *One Cheese by St. Gall's*) | **`UNSYMPATHETIC`** | The quest completely inverts the source story's premise. The source's comedy comes from the loser hiring Henry to avoid the walk, and the winner refusing to accept the cheese from a proxy to force the loser's humiliation. By using kind=retrieve, the winner (Thomas) simply hires Henry to fetch it, flattening the story into a generic dispute and betraying the specific stubbornness of the original anecdote. |
+| **Primary Historical Grounding** (`2` linked sources) | **`GROUNDED`** | The switch from an ecclesiastical arbitrator to a village bailiff ruling, and the deadline of St. Gall's day, perfectly fit the mechanics of a secular 1403 Bohemian village boundary dispute. |
 
 **Documented Scope / Pacing Adaptations:**
 - Engine scope & world-limit design note (`Feasibility`): a `deliver` of the existing cheese item, with the recipient's refusal handled in the holder menu on either man. The lie branches are journal and dialogue only. Small enough to be a village's first quest.
@@ -88,34 +88,37 @@
 ```
 </details>
 
+### NPC Bio, Role & Action Consistency (`MINOR_MISMATCH`)
+
+Both Thomas and Hugh have cards that prematurely front-load the active quest state before the quest begins. Additionally, both possess an identical, hallucinated 'missing coin in lockbox' mystery, and both have broken, missing text in their long_bios. Their physical appearances and daily routines fit their roles as prosperous vs struggling farmers.
+
+| Role | NPC (`soul_name`) | Occupation / Routine Trade | Appearance (`npc_clothing`) | Bio Check | Notes |
+|---|---|---|---|---|---|
+| **giver** | Thomas (`tsem_man_22`) | farmer | villager_or_trade (~352g, pool clothes_villager_male): e.g. Vagrant's boots; Simple hose; Short tunic; Simple hood; Coif; Ordinary coat | **`UPDATE_BIO`** | Card needs to remove the active quest demand and the disconnected missing coin subplot. Long_bio has a truncated sentence ('When ... the air'). |
+| **target** | Hugh (`tsem_man_20`) | farmer | villager_or_trade (~352g, pool clothes_villager_male): e.g. Vagrant's boots; Simple hose; Short tunic; Simple hood; Coif; Ordinary coat | **`UPDATE_BIO`** | Card needs to remove the active refusal state and the hallucinated missing coin subplot. Long_bio has a truncated sentence ('feels the world is ... but is terrified'). |
+
 ## 2. Actionable Issues
 
-### A. Requires Human Input (`3` issues)
+### A. Requires Human Input (`1` issue)
 
-- **[MAJOR] L02** (epistemic) at `npc_quest_lines.dialogue_graph` (P6.16-P6.17): When Henry returns to Hugh to deliver Thomas's apology, he repeats his exact `open` line ('Thomas sent me...') and Hugh repeats his `refuse` line verbatim before advancing to the new `brokered` line.
-  - **Option 1:** Add an entry condition on the `open` node so it only triggers if Henry hasn't spoken to Hugh yet.
-  - **Option 2:** Route the return path directly to a return hub where Henry says 'I'm back about the cheese.'
-- **[MAJOR] M03** (reward_world) at `npc_quest_lines.reward_class`: Quest promises/logs an immediate physical reward (`Here's your ` — slate: 'a sack of good grain and a side of bacon at the killing'), but `reward_groschen == 0` and `reward_class` is empty, so `PayReward` transfers nothing to Henry's inventory! (Quest explicitly promises physical goods ('a sack of good grain and a side of bacon'), and hand-in text confirms it, but `reward_class` is empty and `reward_groschen=0`. The player gets nothing.)
-  - *Current text:* "Finally. About time he learned some respect. Here's your grain and bacon."
-  - **Option 1:** Assign a matching KCD2 item GUID from `Tables.pak` (or custom item) to `npc_quest_lines.reward_class` so `PayReward` creates it on screen.
-  - **Option 2:** Set `reward_groschen` > 0 and update `offer`/`thanks`/`log_completed` to pay in groschen.
-  - **Option 3:** If meant as offscreen/future hospitality (`whenever you pass my table`), rewrite `thanks` & `log_completed` so no physical object is claimed to change hands right now.
-  - **Option 4:** Populate `reward_class` with a grain sack and bacon GUID to match the text.
-  - **Option 5:** Change `reward_groschen` to 15, and rewrite `offer` and `thanks` to promise and deliver 'a few groschen'.
-- **[POLISH] L07** (bible_period) at `npc_quest_text.offer` (P1.02): The quest is titled 'One Cheese by St. Gall's', referring to the historical deadline format from the primary source, but St. Gall's is never mentioned in the text.
-  - **Option 1:** Add 'by St. Gall's day' to the `offer` deadline explanation while fixing the reward mention in M03.
+- **[MAJOR] L01** (source_fidelity) at `npc_quest_lines.kind` (kind): The generated quest translated the source story into a `retrieve` quest, which forced an inversion of the roles. The source's comedy relies on `deliver`: the loser is too proud to walk across the lane and hires Henry, but the winner is petty and refuses a proxy delivery. The current `retrieve` setup loses this entirely.
+  - **Option 1:** Change quest kind to `deliver`, making Hugh the giver who wants Henry to drop off the cheese, and Thomas the target who refuses to accept it.
+  - **Option 2:** Keep `kind=retrieve` but rewrite Thomas's motive so he is specifically trying to forcefully execute the judgment as a power play, rather than just wanting a cheese.
 
-### B. Auto-Fixable by Model Pass (`4` issues)
+### B. Auto-Fixable by Model Pass (`6` issues)
 
-- **[MINOR] L03** (narrative_sense) at `npc_quest_lines.agreed` (P1.06): Thomas tells Henry to find Hugh 'working the meadow... down towards the lower mill', but Hugh's daily schedule has him loitering at his own farm parcel (`peasants parcel04`). This will misdirect the player.
-  - *Proposed Rewrite:* "Good. Don't let him talk you in circles. You'll find him sulking around his yard, just across the lane from my door."
-- **[POLISH] L06** (voice_fluency) at `npc_quest_lines.log_completed_persuaded` (P1.17): The completion logs omit the hand-in and the giver's reaction, missing the standard KCD2 journal format (e.g. 'I brought the item to X. He was glad.').
-  - *Proposed Rewrite:* "I convinced Hugh to hand over the cheese and brought it back to Thomas. He was finally satisfied."
-- **[POLISH] M01** (voice_fluency) at `npc_quest_lines.greet_offer` (P1.01): Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — The walk-up `greet_offer` sequence is empty, making the giver stare silently until the player opens dialogue.
-  - *Proposed Rewrite:* "Sakra! The nerve of that man..."
-- **[POLISH] M02** (voice_fluency) at `npc_quest_lines.opener` (P1.01): Uses generic fallback `opener` ("Is there anything I can help you with?") instead of reacting to the giver's demeanour or hook. — Henry uses the generic fallback opener instead of reacting to Thomas's evident anger and gesticulation.
-  - *Current:* "Is there anything I can help you with?"
-  - *Proposed Rewrite:* "You look like you're ready to hit someone. What's wrong?"
+- **[MAJOR] L02** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[tsem_man_22].card` (npc_person[tsem_man_22].card): Thomas's card front-loads the active quest demand before the quest starts, and introduces a hallucinated 'missing coin' mystery that has no payoff.
+  - *Proposed Bio Update:* "You are rigid, proud, and count every penny. You speak quickly, point your finger sharply when making a point, and curse 'Sakra' when talking about money. You are deeply vain about the order and prosperity of your farm, convinced that your strict management makes you superior to your neighbours."
+- **[MAJOR] L03** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[tsem_man_20].card` (npc_person[tsem_man_20].card): Hugh's card front-loads his active refusal of the cheese before the quest starts, and introduces the same hallucinated 'missing coin' mystery as Thomas.
+  - *Proposed Bio Update:* "You cross your arms over your chest constantly and speak slowly, stubbornly refusing to look in the direction of parcel 06. You are a proud man, terrified of losing what little you have left, and too stubborn to admit your farm is failing."
+- **[MINOR] L04** (narrative_sense) `[fix:QUEST_TEXT]` at `npc_quest_lines.pay_yes` (npc_quest_lines.pay_yes): Hugh's entire refusal is predicated on his honor being insulted ('You don't call a man a thief... My honour comes first'), yet he abandons this for a mere 10 groschen with 'Silver is silver,' which undercuts the moral stakes.
+  - *Proposed Rewrite:* "Blood money for my good name? Christ... times are hard enough. Fine. If you're willing to part with silver to save his pride, I'll take it. Here's the cheese."
+- **[POLISH] L05** (voice_fluency) `[fix:QUEST_TEXT]` at `npc_quest_lines.greet_owed` (npc_quest_lines.greet_owed): During the `broker` path, Henry returns to Thomas twice. The highly specific greeting 'Bloody hell, don't tell me Hugh is still clinging to my cheese?' plays both times, creating an awkward conversational repetition.
+  - *Proposed Rewrite:* "Ay! Any luck sorting out my cheese?"
+- **[POLISH] L06** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[tsem_man_22].long_bio` (npc_person[tsem_man_22].long_bio): Thomas's long_bio contains a broken, truncated sentence ('When ... the air to emphasise his points.') likely caused by a generation glitch.
+  - *Proposed Bio Update:* "Thomas wakes at first light in the bedchamber of the farmhouse at parcel 06 in Semin. He throws off the blankets, steps out into the yard, pointing a stiff finger at his servant Agatha and barking orders for the morning chores, before telling his wife Vendula to mind the kitchen. His dog Sturdy trails at his heels as he walks the boundary of his land. Midday finds him inspecting the rows of cabbages and the temporary wattle repairs along the line that divides his farm from Hugh's land at parcel 04. At dusk, he returns to the house, eats a plain meal, secures the shutters, and spends a long time counting his groschen before finally blowing out the rushlight. The deepest trouble on Thomas's mind is the bitter feud with his neighbour Hugh over the boundary fence. The posts gave way earlier in the year, and Thomas's new calf wandered through the gap, trampling Hugh's cabbages. He chops the air to emphasise his points. He swears by saying Sakra whenever money or Hugh is mentioned. He is deeply vain about the order and prosperity of his farm, convinced that his strict management makes him superior to his neighbours."
+- **[POLISH] L07** (npc_bio) `[fix:UPDATE_BIO]` at `npc_person[tsem_man_20].long_bio` (npc_person[tsem_man_20].long_bio): Hugh's long_bio contains a broken, truncated sentence ('feels the world is ... but is terrified') likely caused by a generation glitch.
+  - *Proposed Bio Update:* "Hugh wakes before the sun touches the hills around Semin. He rises from his bed in the main room of parcel 04, splashes his face with cold water from the bucket, and immediately goes out to check the beasts. His dog Butcher shadows his every step, sniffing at the yard. By the time the church bell rings for morning, Hugh has already fed the stock and is looking over the fields. He works the land with his hired hand, William, though his bones ache more than they used to and the soil feels heavier every year. At midday, his daughter Cecily brings them whatever she has cooked, usually something plain like boiled oats or cabbage. He spends the afternoon repairing tools, mending harness, or pulling stones from the difficult dirt. At dusk, he sits by his hearth, crossing his arms and brooding over the day's slights. He sleeps in the same bed he once shared with his wife Margaret. Margaret died of a winter fever five years ago. Hugh speaks of her often, especially when he feels the world is treating him unfairly. He crosses his arms, mutters oaths by Christ, and watches everyone closely. He sometimes speaks with Isabel and Joan, two young housekeepers from the village, but only to grumble about Thomas. He is a proud man, terrified of losing what little he has left, and too stubborn to admit his farm is failing."
 
 ## 3. Conversation Tree & Walked Paths
 
@@ -136,13 +139,13 @@ flowchart LR
 
 | Path ID | Walkthrough Description | Ending | Preconditions | Verdict | Notes |
 |---|---|---|---|---|---|
-| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Clean persuasion path, though the reward disconnect at hand-in disrupts the ending. |
-| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Safely assumes Hugh volunteers the 'insult' context when refusing. |
-| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Clean branch transition from failed persuasion to successful threat. |
-| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Hugh's defiance collapsing under intimidation plays out naturally. |
-| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **PASS** | Bribing a stubborn neighbor to drop his pride is highly appropriate. |
-| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Major stitching flaw: P6.16 & P6.17 repeat the exact introduction lines despite Henry returning contextually to deliver an apology. |
-| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean and functional. |
+| `canonical_full` | Canonical Path (Full Exposition & Primary Resolution) | `truth` | — | **PASS** | Flows naturally and establishes the core conflict. |
+| `canonical_minimal_expo` | Minimal-Exposition Path (Skip Optional `more` Questions) | `truth` | — | **PASS** | Correctly relies on Hugh to deliver the missing exposition on the insult. |
+| `persuade_fail_fallback` | Persuasion Check Fails -> Fallback Way | `truth` | Low Speech (check fails) | **PASS** | Smooth transition from failed persuasion to successful threat. |
+| `holder_threaten` | Win Holder via `threaten` | `threaten` | High Coerce / Dread | **PASS** | Good characterization of Hugh giving in to aggression. |
+| `holder_pay` | Win Holder via `pay` | `pay` | Player has >= 10 groschen | **MINOR_ISSUES** | Hugh accepting 10 groschen makes him abandon his honor too cheaply; requires a slight dialogue rewrite to frame it as blood money. |
+| `holder_broker` | Win Holder via `broker` | `broker` | Dispute mediation | **MINOR_ISSUES** | Requires Henry to hear the highly specific 'greet_owed' string twice in a row, creating an awkward stitching repetition. |
+| `abandon` | Abandon Errand at Giver (`abandon`) | `abandoned` | — | **PASS** | Clean exit handling. |
 
 ## 4. In-Game Quest Testing & Walkthrough Guide
 
@@ -155,32 +158,33 @@ flowchart LR
 
 ### Canonical Successful Walkthrough (`canonical_full`)
 
-1. **Pick Choice:** `"Is there anything I can help you with?"` → **Henry:** *"Is there anything I can help you with?"*
-2. **Thomas:** *"Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin. The fool refuses to step on my land. Fetch it, and you'll get a sack of good grain and a side of bacon at the killing."*
-3. **Pick Choice:** `"Why won't he just bring it over himself?"` → **Henry:** *"Why won't he just bring it over himself?"*
-4. **Thomas:** *"Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!"*
-5. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
-6. **Thomas:** *"Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill."*
-7. **HUD Objective:** `Get the cheese from Hugh.`
-8. **Journal Entry:** *"Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself."*
-9. **Pick Choice:** `"Thomas sent me for the cheese the bailiff ordered you to pay."` → **Henry:** *"Thomas sent me for the cheese the bailiff ordered you to pay."*
-10. **Hugh:** *"I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief."*
-11. **Pick Choice:** `"The bailiff ruled on it. If you don't pay, he'll just send his men."` → **Henry:** *"The bailiff ruled on it. If you don't pay, he'll just send his men."*
-12. **Hugh:** *"Christ! Fine, take it. I don't want the bailiff's men trampling my yard."*
-13. **Journal Entry:** *"I have the cheese from Hugh. I should take it back to Thomas."*
-14. **Opening Greeting (Thomas):** *"Bloody hell, don't tell me Hugh is still clinging to my cheese?"*
-15. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
-16. **Thomas:** *"Finally. About time he learned some respect. Here's your grain and bacon."*
-17. **Journal Entry:** *"I spoke with Hugh and convinced him to hand the cheese over to me."*
+1. **Opening Greeting (Thomas):** *"Ay, stranger! Come here a moment, I have need of someone's legs."*
+2. **Pick Choice:** `"You look like a man with a grievance."` → **Henry:** *"You look like a man with a grievance."*
+3. **Thomas:** *"Sakra! Hugh holds the cheese the bailiff ordered him to pay, tied in muslin, and won't cross the lane. Fetch it, and you'll have a sack of good grain and a side of smoked bacon right now."*
+4. **Pick Choice:** `"Why won't he just bring it over himself?"` → **Henry:** *"Why won't he just bring it over himself?"*
+5. **Thomas:** *"Because I called him a thief at the Easter feast. My calf wandered through his rotting fence, and he expects an apology. Sakra, he just wants my grazing land!"*
+6. **Pick Choice:** `"I'll help you."` → **Henry:** *"I'll help you."*
+7. **Thomas:** *"Good. Don't let him talk you in circles. You'll find him working the meadow just a short walk from my door, down towards the lower mill."*
+8. **HUD Objective:** `Get the cheese from Hugh.`
+9. **Journal Entry:** *"Thomas from Semine wants the cheese his neighbour Hugh owes him. Hugh hasn't brought it over, so I have to go to his farm and fetch it myself."*
+10. **Pick Choice:** `"Thomas sent me for the cheese the bailiff ordered you to pay."` → **Henry:** *"Thomas sent me for the cheese the bailiff ordered you to pay."*
+11. **Hugh:** *"I have it right here. But by Christ, I won't surrender it until that upstart takes back his insult and admits I am no thief."*
+12. **Pick Choice:** `"The bailiff ruled on it. If you don't pay, he'll just send his men."` → **Henry:** *"The bailiff ruled on it. If you don't pay, he'll just send his men."*
+13. **Hugh:** *"Christ! Fine, take it. I don't want the bailiff's men trampling my yard."*
+14. **Journal Entry:** *"I have the cheese from Hugh. I should take it back to Thomas."*
+15. **Opening Greeting (Thomas):** *"Bloody hell, don't tell me Hugh is still clinging to my cheese?"*
+16. **Pick Choice:** `"I have what you asked for."` → **Henry:** *"I have what you asked for."*
+17. **Thomas:** *"Finally. About time he learned some respect. Here's your grain and bacon."*
+18. **Journal Entry:** *"I spoke with Hugh and convinced him to hand the cheese over to me."*
 
 ### Alternate Branch Playtest Matrix
 
-- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"Is there anything I can help you with?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"The bailiff ruled on it. If you don't pay, he'll…"` → `"I have what you asked for."`
-- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"Is there anything I can help you with?"` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"The bailiff ruled on it. If you don't pay, he'll…"` → `"Give me the cheese before I lose my temper and t…"` → `"I have what you asked for."`
-- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"Is there anything I can help you with?"` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"Give me the cheese before I lose my temper and t…"` → `"I have what you asked for."`
-- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"Is there anything I can help you with?"` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"What if I pay you for your trouble? Would you le…"` → `"I have what you asked for."`
-- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"Is there anything I can help you with?"` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"What if Thomas takes back his insult?"` → `"Hugh won't hand it over unless you take back you…"` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"Thomas takes it back. He says you're no thief."` → `"I have what you asked for."`
-- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"Is there anything I can help you with?"` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"I can't help you with this after all."`
+- **`canonical_minimal_expo`** (Minimal-Exposition Path (Skip Optional `more` Questions)): `"You look like a man with a grievance."` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"The bailiff ruled on it. If you don't pay, he'll…"` → `"I have what you asked for."`
+- **`persuade_fail_fallback`** (Persuasion Check Fails -> Fallback Way) *(Requires: Low Speech (check fails))*: `"You look like a man with a grievance."` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"The bailiff ruled on it. If you don't pay, he'll…"` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"Give me the cheese before I lose my temper and t…"` → `"I have what you asked for."`
+- **`holder_threaten`** (Win Holder via `threaten`) *(Requires: High Coerce / Dread)*: `"You look like a man with a grievance."` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"Give me the cheese before I lose my temper and t…"` → `"I have what you asked for."`
+- **`holder_pay`** (Win Holder via `pay`) *(Requires: Player has >= 10 groschen)*: `"You look like a man with a grievance."` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"What if I pay you for your trouble? Would you le…"` → `"I have what you asked for."`
+- **`holder_broker`** (Win Holder via `broker`) *(Requires: Dispute mediation)*: `"You look like a man with a grievance."` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"Thomas sent me for the cheese the bailiff ordere…"` → `"What if Thomas takes back his insult?"` → `"Hugh won't hand it over unless you take back you…"` → `"Thomas takes it back. He says you're no thief."` → `"I have what you asked for."`
+- **`abandon`** (Abandon Errand at Giver (`abandon`)): `"You look like a man with a grievance."` → `"Why won't he just bring it over himself?"` → `"I'll help you."` → `"I can't help you with this after all."`
 
 ### Automated E2E Quest Runner Commands (`wl2`)
 

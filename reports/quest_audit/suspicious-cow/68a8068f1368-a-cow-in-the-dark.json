@@ -13,204 +13,186 @@
   "report_md": "suspicious-cow/68a8068f1368-a-cow-in-the-dark.md",
   "scorecard": {
     "quest_id": "68a8068f1368",
-    "overall_score": 56.5,
-    "raw_score": 75.5,
-    "mechanical_subscore": 20.8,
-    "sense_epistemic_subscore": 18.6,
-    "voice_period_subscore": 21.0,
+    "overall_score": 76.0,
+    "raw_score": 85.2,
+    "mechanical_subscore": 23.0,
+    "sense_epistemic_subscore": 22.1,
+    "voice_period_subscore": 25.0,
     "engagement_subscore": 15.1,
     "cap_applied": "",
-    "status_badge": "BLOCKED",
-    "priority_queue": "P3_DEEP_REWORK",
+    "status_badge": "AUTO_MEND_READY",
+    "priority_queue": "P1_QUICK_PROMOTE",
     "axis_scores": {
-      "narrative_sense": 3,
+      "narrative_sense": 4,
       "epistemic_hygiene": 3,
-      "voice_fluency": 4,
-      "period_bible_fit": 4,
+      "voice_fluency": 5,
+      "period_bible_fit": 5,
       "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "The core plot is fantastic, but the mechanical collision of packing a new quest offer into the hand-in sequence breaks the quest's structure. Furthermore, the `pay` branch has a proud, bitter man selling out his sister's safety for 10 groschen, which defies his established character.",
-      "epistemic_hygiene": "Henry magically knows Andrew's 'distant market' alibi if he lies to the priest without ever speaking to Andrew, and Henry's `threaten` line references Andrew's 'family' even if the player skipped the exposition explaining he has one.",
-      "voice_fluency": "Father Gregory and Andrew have distinct, well-written voices that capture 1403 class and temperament perfectly. The journals are appropriately wry. Deductions are solely for generic placeholder lines on Henry's walk-up, opener, and accept nodes.",
-      "period_bible_fit": "Spiritually grounded reward (a mass for Henry's dead) and great use of localized consequences (bailiff investigating bandits). Missing the 'confesses elsewhere' historical detail is a minor but easily fixable omission.",
-      "fun_and_engagement": "High emotional engagement. The progression from suspicion of witchcraft/bandits to a heartbreaking story of familial sacrifice is exactly the kind of small, human story KCD2 excels at."
+      "narrative_sense": "Plot causality is superb and stakes are perfectly domestic, but the immediate chained-quest offer features the priest handing over a physical apology letter he claims he has already written for a situation he learned about literally five seconds prior.",
+      "epistemic_hygiene": "Ungated bio opinions leak the mystery prematurely. The standard KCD 'ask' loop creates a mildly repetitive stitching jump if the player fails persuasion, though Henry's 'Kuttenberg market' lie is a plausible on-the-spot invention.",
+      "voice_fluency": "Flawless KCD2 voice across the board. The priest's anxious piety, the farmer's bitter brevity, and Henry's plainspoken practicality are perfectly captured.",
+      "period_bible_fit": "Seamlessly integrates 1403 Bohemia realities: abbey wine, mass for the dead, the fear of the bailiff over bandit rumors, and the lingering social stigma of an unwed pregnancy.",
+      "fun_and_engagement": "A strong, low-stakes domestic mystery that pays off with a genuinely moving backstory and allows Henry multiple sensible ways to handle the truth."
     },
-    "executive_summary": "The quest continues an excellent, historically grounded storyline about village gossip and church resentment. The core narrative is deeply sympathetic, hitting the standard of real human stakes perfectly with a satisfying reversal. However, the scene has a fatal structural flaw: it crams the offer for a follow-up action (delivering an apology letter) directly into the hand-in sequence, reusing the start-of-quest `offer`/`accept` keys and causing a field collision. Additionally, there are minor epistemic jumps if Henry lies or threatens without gathering full exposition, and the `pay` branch undermines the target's proud character.",
-    "player_experience": "Players will appreciate the grounded 1403 stakes, shifting from dealing with a busybody's gossip to confronting the bitter reality of the church's past cruelty. The twist that the cow is a grateful gift from an exiled nephew lands beautifully. However, players trying to bribe Andrew will find him giving up his family's deeply guarded secret too cheaply, and players who lie to the priest will notice Henry reciting an alibi he never heard. Mechanically, the reused keys at hand-in will cause dialogue lines to overwrite or loop, causing severe confusion.",
+    "executive_summary": "A highly authentic, period-grounded micro-quest that successfully adapts the source story of a suspected farmer hiding his exiled sister's son. The writing is excellent, featuring dry, practical KCD2 Henry and beautifully contrasting voices between the anxious priest and the bitter farmer. However, there are two notable flaws: Father Gregory instantly producing a pre-written apology letter for a secret he just learned a second ago, and several ungated NPC opinions that leak the quest's core mystery before the player has even spoken to the farmer.",
+    "player_experience": "The player experiences a satisfying small-town mystery where a rumor of banditry or witchcraft turns out to be a touching story of familial loyalty and a village's past cruelty. The paths account for lying, staying quiet, and standard coercion. The dialogue flows naturally, but the illusion breaks slightly at hand-in when the priest hands over an apology letter he couldn't possibly have had time to write.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
-        "status": "BROKEN",
-        "note": "Field collision: The hand-in sequence reuses the `offer`, `accept`, and `agreed` keys, which overwrites the opening sequence."
+        "status": "MINOR_ISSUES",
+        "note": "Stumbles at the chained transition when Gregory instantly hands over a pre-written letter."
       },
       {
         "path_id": "canonical_minimal_expo",
-        "status": "BROKEN",
-        "note": "Field collision at hand-in sequence."
+        "status": "MINOR_ISSUES",
+        "note": "Same issue with the instant letter. The epistemic leap where Gregory realizes the mother is Andrew's sister works smoothly."
       },
       {
         "path_id": "persuade_fail_fallback",
-        "status": "BROKEN",
-        "note": "Field collision at hand-in sequence."
+        "status": "MINOR_ISSUES",
+        "note": "Repetitive stitching on the fallback to `open`, plus the instant letter logic break."
       },
       {
         "path_id": "holder_threaten",
-        "status": "BROKEN",
-        "note": "Field collision at hand-in, plus an epistemic jump where Henry mentions Andrew's 'family' even if he didn't hear the exposition."
-      },
-      {
-        "path_id": "holder_pay",
-        "status": "BROKEN",
-        "note": "Field collision at hand-in, and Andrew selling out his sister for 10 groschen undermines his character."
+        "status": "MINOR_ISSUES",
+        "note": "Same logic break with the pre-written letter."
       },
       {
         "path_id": "giver_lied",
-        "status": "MINOR_ISSUES",
-        "note": "Henry cites Andrew's specific alibi despite never having met him."
+        "status": "PASS",
+        "note": "Henry inventing the Kuttenberg market lie makes sense as a way to easily placate the priest."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "Refusal state functions correctly."
+        "note": "Works beautifully, prioritizing conscience/loyalty over the priest's anxiety."
       },
       {
         "path_id": "target_dead_confess",
         "status": "PASS",
-        "note": "Death branch resolves logically."
+        "note": "Clean, appropriate gallows humor and logical failure."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Standard abandonment flow."
+        "note": "Functional, though the journal log could use slightly more flavor."
       }
     ],
     "auto_fixable_issues": [
       {
-        "issue_id": "L03",
-        "source": "llm_judge",
-        "severity": "major",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.lie",
-        "line_ref": "P6.10",
-        "current_text": "",
-        "problem": "If Henry lies without visiting Andrew, he magically knows Andrew's specific alibi ('distant market, just as he claims'). Henry was never told this by Gregory.",
-        "proposed_fix": "He bought it at a distant market. There's no bandit secret or dark magic at all.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L04",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "epistemic",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.threaten",
-        "line_ref": "P3.13",
-        "current_text": "",
-        "problem": "Henry threatens to have the bailiff investigate Andrew's 'family', but if the player skipped the `more` question, Henry has no idea that Andrew's family is relevant or even exists.",
-        "proposed_fix": "Tell me the whole truth about that cow, or I'll tell the bailiff to investigate you and your whole farm.",
-        "human_options": []
-      },
-      {
-        "issue_id": "L05",
-        "source": "llm_judge",
-        "severity": "minor",
-        "category": "bible_period",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.more_reply",
-        "line_ref": "P1.04",
-        "current_text": "",
-        "problem": "The dialogue drops the canonical detail from the source story (and 1379 Visitation) that Andrew avoids excommunication by claiming to confess elsewhere. Without this, his long-term absence from a 1403 parish is historically implausible.",
-        "proposed_fix": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend our mass, claiming he confesses elsewhere.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M01",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.greet_offer",
-        "line_ref": "M01",
-        "current_text": "",
-        "problem": "Walk-up `greet_offer` sequence has an empty `<Response />` (giver stays silent before opening choice menu). — Missing a contextual walk-up bark for Father Gregory to transition from the previous quest to this one.",
-        "proposed_fix": "Ah, friend! Come here. Now that we know what Christine is saying, we must act.",
-        "human_options": []
-      },
-      {
-        "issue_id": "M02",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.opener",
-        "line_ref": "M02",
-        "current_text": "Is there anything I can help you with?",
-        "problem": "Uses generic fallback `opener` (\"Is there anything I can help you with?\") instead of reacting to the giver's demeanour or hook. — Uses a generic fallback opener instead of referencing the ongoing situation.",
-        "proposed_fix": "You said you needed me to find out about Andrew's cow?",
-        "human_options": []
-      },
-      {
-        "issue_id": "M03",
-        "source": "mechanical",
-        "severity": "polish",
-        "category": "voice_fluency",
-        "disposition": "AUTO_FIXABLE",
-        "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.accept",
-        "line_ref": "M03",
-        "current_text": "I'll help you.",
-        "problem": "`ask` quest has no custom Henry `accept` line (`SKILL.md` §10.A). — Generic 'I'll help you' instead of a practical statement of intent.",
-        "proposed_fix": "I'll go talk to him and see what I can find out.",
-        "human_options": []
-      }
-    ],
-    "human_decision_issues": [
-      {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "blocker",
+        "severity": "major",
         "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "68a8068f1368",
         "field": "npc_quest_text.offer",
-        "line_ref": "P1.17",
+        "line_ref": "008e00408a64:npc_quest_text.offer",
         "current_text": "",
-        "problem": "The hand-in sequence (P1.17 to P1.19) reuses the start-of-quest dialogue keys (`offer`, `accept`, `agreed`) to pitch a follow-up letter delivery. In Skald, there can only be one instance of these keys per node. This causes a field collision that overwrites the quest's opening dialogue.",
-        "proposed_fix": "",
-        "human_options": [
-          "Move the apology letter delivery into a distinct Chain Link quest (e.g., Quest 3) and use a proper `greet_offer` -> `offer` sequence for it.",
-          "Integrate the letter hand-over directly into the `thanks` or a `thanks_more` node without using the formal `offer`/`accept` mechanical keys."
-        ]
+        "problem": "Father Gregory instantly hands Henry a pre-written apology letter regarding a deeply kept secret that Henry literally just told him about one line prior.",
+        "proposed_fix": "The church wronged his family terribly. Give me a moment, I must write him an apology... There. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       },
       {
         "issue_id": "L02",
         "source": "llm_judge",
         "severity": "major",
-        "category": "narrative_sense",
-        "disposition": "HUMAN_DECISION",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
         "quest_id": "68a8068f1368",
-        "field": "npc_quest_lines.pay",
-        "line_ref": "P5.11",
+        "field": "npc_opinion[ksta_man_1->Stephen].text",
+        "line_ref": "npc_opinion[ksta_man_1->Stephen]",
         "current_text": "",
-        "problem": "Andrew sells out his sister's deeply guarded secret—which he sacrificed everything to protect—for a measly 10 groschen. This fundamentally undermines his character as a bitter, proud man.",
-        "proposed_fix": "",
-        "human_options": [
-          "Remove the `pay` branch entirely, requiring the player to use `persuade` or `threaten` to break his silence.",
-          "Rewrite the `pay` branch so Henry frames the coin as 'charity for the beast's feed,' softening Andrew's pride through unexpected kindness rather than a cheap bribe."
-        ]
+        "problem": "Ungated freeform opinion prematurely leaks the core twist of the quest. If the player asks Andrew about Stephen before the reveal, Andrew instantly drops his guard and reveals his sister's child.",
+        "proposed_fix": "Stephen? I don't know any Stephen. Mind your own business and get off my land.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "68a8068f1368",
+        "field": "npc_opinion[ksta_man_1->Hedvika].text",
+        "line_ref": "npc_opinion[ksta_man_1->Hedvika]",
+        "current_text": "",
+        "problem": "Ungated opinion reveals his sister was chased away by the village, which Andrew is actively trying to hide to protect her reputation.",
+        "proposed_fix": "Hedvika? Keep that name out of your mouth. The village made its choice years ago, and I have nothing to say about it.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "68a8068f1368",
+        "field": "npc_person[ksta_man_1].long_bio",
+        "line_ref": "npc_person[ksta_man_1].long_bio",
+        "current_text": "",
+        "problem": "The text contains a generation glitch with a mangled sentence: 'His younger ... and 'shit' whenever he strikes a stone'.",
+        "proposed_fix": "Andrew wakes before the sun touches the hills around Old Kutna. He sleeps on a hard straw pallet in the draughty corner of the third house, rising while the air is still biting. His first act of the day is to kick the ashes in the hearth and shout for his hired man, Havel, to fetch water. They eat a thin oat gruel in silence. By first light, Andrew is out in his fields. The soil on his parcel is heavy and choked with stones. He spends the morning bent over a hoe or wrestling with a stubborn plough, sweating heavily and swearing at the earth. He takes no midday rest, only stopping to drink from a wooden flask and eat a wedge of hard cheese. At dusk, he tends to his new cow, brushing her hide and ensuring the barn is barred tight. He rarely leaves his holding. He does not go to the tavern, he does not speak to his neighbours, and he avoids the church entirely. The root of his isolation goes back seven years, when his younger sister Hedvika was chased from the parish. He mutters 'kurva' and 'shit' whenever he strikes a stone with his hoe. He spits on the ground when the church is mentioned. He is vain about his endurance and his ability to survive without the village's help. He is terrified that his secret will be exposed, bringing the law down on his sister's boy. He will never admit that the isolation has nearly broken his spirit, or that he misses Hedvika fiercely.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "68a8068f1368",
+        "field": "npc_person[ksta_additive_man_16].long_bio",
+        "line_ref": "npc_person[ksta_additive_man_16].long_bio",
+        "current_text": "",
+        "problem": "The text contains a generation glitch with a mangled sentence: 'Gregory tries to lead by ... when he does not know what else to say.'",
+        "proposed_fix": "Father Gregory wakes before first light in the small, draughty room behind the church in Old Kutna. He begins his day with the offices, praying alone before the altar. By mid-morning, he is usually out in the village, checking on the sick or trying to mediate small disputes, rubbing his forehead with a thumb and forefinger when the bickering grows too loud. He returns to the church at midday for prayer, then spends the afternoon going over the parish accounts or attempting to dictate letters to his clerk. In the evening, he shares a meager supper of bread and whatever pottage the older women of the parish have left for him, before reading by candlelight and going to sleep on a hard pallet. His hands are soft for a Kuttenberg man, though he often wrings them together when anxious. He arrived in Old Kutna just before Lent last year, taking over a parish that had grown sullen and fearful under his predecessor, Father Edmund. Edmund was a harsh man who ruled with a rod, and Gregory tries to lead by gentle patience, often falling silent when he does not know what else to say. He completely avoids profanity, finding it unbecoming of his station, though he is occasionally exasperated by the stubbornness of his flock. He is slightly vain about his patience, believing it makes him a better shepherd than Edmund, but he is deeply frightened of conflict and authority, terrified that the bishop's men or the bailiff will find fault with his gentle approach.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L06",
+        "source": "llm_judge",
+        "severity": "polish",
+        "category": "voice_fluency",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "68a8068f1368",
+        "field": "npc_quest_lines.log_abandoned",
+        "line_ref": "npc_quest_lines.log_abandoned",
+        "current_text": "",
+        "problem": "The abandoned log is overly brief and lacks Henry's characteristic wry attitude toward dropping a favor.",
+        "proposed_fix": "I agreed to help Father Gregory, but I changed my mind. I won't be prying into Andrew's business. What can you do.",
+        "human_options": [],
+        "fix_mechanism": "QUEST_TEXT"
       }
     ],
+    "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "The emotional core of the source story—the unwed pregnancy stigma, the farmer's long sacrifice, and the nephew's touching gratitude—is beautifully preserved and well-adapted into a localized dialogue dispute.",
-    "historical_grounding_verdict": "MINOR_SLIP",
-    "historical_grounding_note": "The dialogue drops the crucial canonical detail from the 1379 Visitation (and the source story) that Andrew avoids immediate excommunication by claiming to 'confess elsewhere'. Without this excuse, his years-long public absence from mass is historically implausible."
+    "source_sympathy_note": "A remarkably faithful and effective adaptation of the 'Words at the Well' source story, perfectly translating the missing sister and the nephew's gift into a compelling dialogue flow.",
+    "historical_grounding_verdict": "GROUNDED",
+    "historical_grounding_note": "Accurately reflects the cited 1379 Prague archidiaconal visitation record where alienated parishioners avoided their parish church and claimed to attend elsewhere due to local grievances.",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "Both cast members have text-generation glitches (mangled sentences) in their `long_bio` fields. More importantly, Andrew's ungated freeform opinions on 'Stephen' and 'Hedvika' leak the entire twist of the quest if the player simply uses the chat system before triggering the reveal.",
+    "cast_bio_verdicts": [
+      {
+        "role": "Giver",
+        "soul_name": "ksta_additive_man_16",
+        "status": "UPDATE_BIO",
+        "note": "Has a mangled sentence in his long_bio ('tries to lead by ... when he does not know')."
+      },
+      {
+        "role": "Target",
+        "soul_name": "ksta_man_1",
+        "status": "UPDATE_BIO",
+        "note": "Mangled sentence in long_bio. Ungated opinions on Stephen and Hedvika prematurely reveal the quest's core secret."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "suspicious-cow",
@@ -263,17 +245,28 @@
       "lines": [
         {
           "line_id": "[P1.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P1.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.02]",
+          "line_id": "[P1.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -284,7 +277,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P1.03]",
+          "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -295,7 +288,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.04]",
+          "line_id": "[P1.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -306,21 +299,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P1.05]",
+          "line_id": "[P1.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.06]",
+          "line_id": "[P1.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -328,7 +321,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P1.07]",
+          "line_id": "[P1.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -339,7 +332,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.08]",
+          "line_id": "[P1.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -350,7 +343,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.09]",
+          "line_id": "[P1.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Father Gregory sent me. He wants to know where you really got that cow.",
@@ -361,7 +354,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.10]",
+          "line_id": "[P1.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
@@ -372,7 +365,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P1.11]",
+          "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give the priest a real answer, the bailiff will come looking for bandits and take the cow anyway.",
@@ -383,7 +376,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.12]",
+          "line_id": "[P1.13]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Kurva... fine. My nephew Stephen gave it to me. I kept him and my sister fed when this cursed village drove them out, and he repaid me.",
@@ -394,7 +387,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P1.13]",
+          "line_id": "[P1.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
@@ -405,7 +398,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P1.14]",
+          "line_id": "[P1.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -416,7 +409,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P1.15]",
+          "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
@@ -427,7 +420,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.16]",
+          "line_id": "[P1.17]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "His nephew gave it to him for feeding his exiled mother? That's his sister. Lord have mercy, we wronged him terribly. I'll say that mass for you.",
@@ -438,46 +431,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.17]",
+          "line_id": "[P1.18]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "008e00408a64:npc_quest_text.offer",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P1.18]",
+          "line_id": "[P1.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_008e00408a64_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P1.19]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "008e00408a64:npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P1.20]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
+          "provenance": "008e00408a64:npc_quest_lines.agreed",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P1.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the priest about Andrew's nephew and he promised to say a mass for my dead. He noted that the church had wronged the farmer terribly.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P1.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `008e00408a64` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -531,17 +535,28 @@
       "lines": [
         {
           "line_id": "[P2.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P2.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.02]",
+          "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -552,21 +567,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P2.03]",
+          "line_id": "[P2.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.04]",
+          "line_id": "[P2.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -574,7 +589,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P2.05]",
+          "line_id": "[P2.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -585,7 +600,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.06]",
+          "line_id": "[P2.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -596,7 +611,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.07]",
+          "line_id": "[P2.08]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Father Gregory sent me. He wants to know where you really got that cow.",
@@ -607,7 +622,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.08]",
+          "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
@@ -618,7 +633,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P2.09]",
+          "line_id": "[P2.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give the priest a real answer, the bailiff will come looking for bandits and take the cow anyway.",
@@ -629,7 +644,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.10]",
+          "line_id": "[P2.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Kurva... fine. My nephew Stephen gave it to me. I kept him and my sister fed when this cursed village drove them out, and he repaid me.",
@@ -640,7 +655,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P2.11]",
+          "line_id": "[P2.12]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
@@ -651,7 +666,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P2.12]",
+          "line_id": "[P2.13]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -662,7 +677,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P2.13]",
+          "line_id": "[P2.14]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
@@ -673,7 +688,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.14]",
+          "line_id": "[P2.15]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "His nephew gave it to him for feeding his exiled mother? That's his sister. Lord have mercy, we wronged him terribly. I'll say that mass for you.",
@@ -684,46 +699,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.15]",
+          "line_id": "[P2.16]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "008e00408a64:npc_quest_text.offer",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P2.16]",
+          "line_id": "[P2.17]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_008e00408a64_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P2.17]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "008e00408a64:npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P2.18]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
+          "provenance": "008e00408a64:npc_quest_lines.agreed",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P2.19]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the priest about Andrew's nephew and he promised to say a mass for my dead. He noted that the church had wronged the farmer terribly.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P2.20]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `008e00408a64` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -775,17 +801,28 @@
       "lines": [
         {
           "line_id": "[P3.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P3.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.02]",
+          "line_id": "[P3.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -796,7 +833,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P3.03]",
+          "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -807,7 +844,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.04]",
+          "line_id": "[P3.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -818,21 +855,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P3.05]",
+          "line_id": "[P3.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.06]",
+          "line_id": "[P3.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -840,7 +877,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P3.07]",
+          "line_id": "[P3.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -851,7 +888,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.08]",
+          "line_id": "[P3.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -862,7 +899,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.09]",
+          "line_id": "[P3.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Father Gregory sent me. He wants to know where you really got that cow.",
@@ -873,7 +910,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.10]",
+          "line_id": "[P3.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
@@ -884,7 +921,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P3.11]",
+          "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give the priest a real answer, the bailiff will come looking for bandits and take the cow anyway.",
@@ -895,7 +932,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.12]",
+          "line_id": "[P3.13]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Let the bailiff come. I have a bill of sale. I'm not saying another word to you or that priest.",
@@ -906,7 +943,29 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P3.13]",
+          "line_id": "[P3.14]",
+          "beat_kind": "spoken",
+          "speaker": "Henry",
+          "text": "Father Gregory sent me. He wants to know where you really got that cow.",
+          "ui_prompt": "Father Gregory sent me. He wants to know where you really got that cow.",
+          "string_name": "moonshine_names_q_68a8068f1368_holder_open",
+          "provenance": "npc_quest_lines.open",
+          "dialog_file": "q_68a8068f1368_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.15]",
+          "beat_kind": "spoken",
+          "speaker": "Andrew",
+          "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_holder_refuse",
+          "provenance": "npc_quest_lines.refuse",
+          "dialog_file": "q_68a8068f1368_holder.xml",
+          "sequence_name": "open"
+        },
+        {
+          "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the whole truth about who gave you that cow, or I'll tell the bailiff to investigate your family for himself.",
@@ -917,18 +976,18 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.14]",
+          "line_id": "[P3.17]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
-          "text": "Say what you want. I'm not afraid of you or those old hens at the well.",
+          "text": "You piece of shit. Fine. My nephew Stephen brought it, to thank me for keeping him and my exiled sister fed all these years.",
           "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_holder_threaten_no",
-          "provenance": "npc_quest_lines.threaten_no",
+          "string_name": "moonshine_names_q_68a8068f1368_holder_threaten_yes",
+          "provenance": "npc_quest_lines.threaten_yes",
           "dialog_file": "q_68a8068f1368_holder.xml",
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P3.15]",
+          "line_id": "[P3.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
@@ -939,7 +998,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P3.16]",
+          "line_id": "[P3.19]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -950,7 +1009,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P3.17]",
+          "line_id": "[P3.20]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
@@ -961,7 +1020,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.18]",
+          "line_id": "[P3.21]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "His nephew gave it to him for feeding his exiled mother? That's his sister. Lord have mercy, we wronged him terribly. I'll say that mass for you.",
@@ -972,46 +1031,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.19]",
+          "line_id": "[P3.22]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "008e00408a64:npc_quest_text.offer",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P3.20]",
+          "line_id": "[P3.23]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_008e00408a64_gv_accept",
-          "provenance": "npc_quest_lines.accept",
+          "provenance": "008e00408a64:npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.21]",
+          "line_id": "[P3.24]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "008e00408a64:npc_quest_lines.agreed",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "next_accept"
         },
         {
-          "line_id": "[P3.22]",
+          "line_id": "[P3.25]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the priest about Andrew's nephew and he promised to say a mass for my dead. He noted that the church had wronged the farmer terribly.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P3.26]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `008e00408a64` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1071,17 +1141,28 @@
       "lines": [
         {
           "line_id": "[P4.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P4.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.02]",
+          "line_id": "[P4.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -1092,7 +1173,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P4.03]",
+          "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -1103,7 +1184,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.04]",
+          "line_id": "[P4.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -1114,21 +1195,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P4.05]",
+          "line_id": "[P4.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.06]",
+          "line_id": "[P4.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1136,7 +1217,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P4.07]",
+          "line_id": "[P4.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -1147,7 +1228,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.08]",
+          "line_id": "[P4.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -1158,7 +1239,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.09]",
+          "line_id": "[P4.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Father Gregory sent me. He wants to know where you really got that cow.",
@@ -1169,7 +1250,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.10]",
+          "line_id": "[P4.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
@@ -1180,7 +1261,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P4.11]",
+          "line_id": "[P4.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Tell me the whole truth about who gave you that cow, or I'll tell the bailiff to investigate your family for himself.",
@@ -1191,7 +1272,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.12]",
+          "line_id": "[P4.13]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "You piece of shit. Fine. My nephew Stephen brought it, to thank me for keeping him and my exiled sister fed all these years.",
@@ -1202,7 +1283,7 @@
           "sequence_name": "threaten"
         },
         {
-          "line_id": "[P4.13]",
+          "line_id": "[P4.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
@@ -1213,7 +1294,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P4.14]",
+          "line_id": "[P4.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -1224,7 +1305,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P4.15]",
+          "line_id": "[P4.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
@@ -1235,7 +1316,7 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.16]",
+          "line_id": "[P4.17]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "His nephew gave it to him for feeding his exiled mother? That's his sister. Lord have mercy, we wronged him terribly. I'll say that mass for you.",
@@ -1246,46 +1327,57 @@
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.17]",
+          "line_id": "[P4.18]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_008e00408a64_gv_offer",
-          "provenance": "npc_quest_text.offer",
+          "provenance": "008e00408a64:npc_quest_text.offer",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "turnin"
         },
         {
-          "line_id": "[P4.18]",
+          "line_id": "[P4.19]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I'll help you.",
           "ui_prompt": "I'll help you.",
           "string_name": "moonshine_names_q_008e00408a64_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P4.19]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
+          "provenance": "008e00408a64:npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "next_accept"
         },
         {
           "line_id": "[P4.20]",
+          "beat_kind": "spoken",
+          "speaker": "Father Gregory",
+          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
+          "provenance": "008e00408a64:npc_quest_lines.agreed",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "next_accept"
+        },
+        {
+          "line_id": "[P4.21]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the priest about Andrew's nephew and he promised to say a mass for my dead. He noted that the church had wronged the farmer terribly.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_log_completed",
           "provenance": "npc_quest_text.log_completed",
+          "dialog_file": "",
+          "sequence_name": ""
+        },
+        {
+          "line_id": "[P4.22]",
+          "beat_kind": "objective",
+          "speaker": "Objective",
+          "text": "[Chained Follow-Up Quest `008e00408a64` Automatically Activated]",
+          "ui_prompt": "",
+          "string_name": "",
+          "provenance": "",
           "dialog_file": "",
           "sequence_name": ""
         }
@@ -1331,276 +1423,6 @@
       "ending_how": "threaten"
     },
     {
-      "path_id": "holder_pay",
-      "title": "Win Holder via `pay`",
-      "category": "alt_way",
-      "is_canonical": false,
-      "preconditions": [
-        "Player has >= 10 groschen"
-      ],
-      "lines": [
-        {
-          "line_id": "[P5.01]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
-          "provenance": "npc_quest_lines.opener",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "offer"
-        },
-        {
-          "line_id": "[P5.02]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_offer",
-          "provenance": "npc_quest_text.offer",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "offer"
-        },
-        {
-          "line_id": "[P5.03]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Why will he not speak to a priest?",
-          "ui_prompt": "Why will he not speak to a priest?",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_more",
-          "provenance": "npc_quest_lines.more",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "more"
-        },
-        {
-          "line_id": "[P5.04]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_more_reply",
-          "provenance": "npc_quest_lines.more_reply",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "more"
-        },
-        {
-          "line_id": "[P5.05]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "accept"
-        },
-        {
-          "line_id": "[P5.06]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "accept"
-        },
-        {
-          "line_id": "[P5.07]",
-          "beat_kind": "objective",
-          "speaker": "Objective",
-          "text": "Get the truth of the cow from Andrew.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_objective",
-          "provenance": "npc_quest_text.objective",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P5.08]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_log_started",
-          "provenance": "npc_quest_text.log_started",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P5.09]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "Father Gregory sent me. He wants to know where you really got that cow.",
-          "ui_prompt": "Father Gregory sent me. He wants to know where you really got that cow.",
-          "string_name": "moonshine_names_q_68a8068f1368_holder_open",
-          "provenance": "npc_quest_lines.open",
-          "dialog_file": "q_68a8068f1368_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P5.10]",
-          "beat_kind": "spoken",
-          "speaker": "Andrew",
-          "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_holder_refuse",
-          "provenance": "npc_quest_lines.refuse",
-          "dialog_file": "q_68a8068f1368_holder.xml",
-          "sequence_name": "open"
-        },
-        {
-          "line_id": "[P5.11]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "How about a purse of silver to refresh your memory?",
-          "ui_prompt": "How about a purse of silver to refresh your memory?",
-          "string_name": "moonshine_names_q_68a8068f1368_holder_pay",
-          "provenance": "npc_quest_lines.pay",
-          "dialog_file": "q_68a8068f1368_holder.xml",
-          "sequence_name": "pay"
-        },
-        {
-          "line_id": "[P5.12]",
-          "beat_kind": "spoken",
-          "speaker": "Andrew",
-          "text": "I suppose the coin doesn't hurt. My nephew Stephen gave her to me for keeping him and my sister fed when this cursed village drove them out.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_holder_pay_yes",
-          "provenance": "npc_quest_lines.pay_yes",
-          "dialog_file": "q_68a8068f1368_holder.xml",
-          "sequence_name": "pay"
-        },
-        {
-          "line_id": "[P5.13]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_log_told",
-          "provenance": "npc_quest_lines.log_told",
-          "dialog_file": "",
-          "sequence_name": ""
-        },
-        {
-          "line_id": "[P5.14]",
-          "beat_kind": "npc_greet",
-          "speaker": "Father Gregory",
-          "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_owed",
-          "provenance": "npc_quest_lines.greet_owed",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "greet_owed"
-        },
-        {
-          "line_id": "[P5.15]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
-          "ui_prompt": "His nephew Stephen brought it. It's a reward for keeping him and his exiled mother fed.",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_turnin",
-          "provenance": "npc_quest_lines.report",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.16]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "His nephew gave it to him for feeding his exiled mother? That's his sister. Lord have mercy, we wronged him terribly. I'll say that mass for you.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_gv_thanks",
-          "provenance": "npc_quest_text.thanks",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.17]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "The church wronged his family terribly, so I've written this apology. I can't take it myself, he'd shut the door in my face. Put it in his hand, lad, and I'll give you my old pilgrim's badge.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_008e00408a64_gv_offer",
-          "provenance": "npc_quest_text.offer",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "turnin"
-        },
-        {
-          "line_id": "[P5.18]",
-          "beat_kind": "spoken",
-          "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
-          "string_name": "moonshine_names_q_008e00408a64_gv_accept",
-          "provenance": "npc_quest_lines.accept",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.19]",
-          "beat_kind": "spoken",
-          "speaker": "Father Gregory",
-          "text": "Praise be, lad. God willing, this will mend a bitter wound. You'll find him working the earth right by the village well, just a hundred paces or so to the south-east of my door.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_008e00408a64_gv_agreed",
-          "provenance": "npc_quest_lines.agreed",
-          "dialog_file": "q_68a8068f1368_giver.xml",
-          "sequence_name": "next_accept"
-        },
-        {
-          "line_id": "[P5.20]",
-          "beat_kind": "journal",
-          "speaker": "Journal",
-          "text": "I told the priest about Andrew's nephew and he promised to say a mass for my dead. He noted that the church had wronged the farmer terribly.",
-          "ui_prompt": "",
-          "string_name": "moonshine_names_q_68a8068f1368_log_completed",
-          "provenance": "npc_quest_text.log_completed",
-          "dialog_file": "",
-          "sequence_name": ""
-        }
-      ],
-      "visited_sequences": [
-        [
-          "giver",
-          "accept"
-        ],
-        [
-          "giver",
-          "greet_offer"
-        ],
-        [
-          "giver",
-          "greet_owed"
-        ],
-        [
-          "giver",
-          "more"
-        ],
-        [
-          "giver",
-          "next_accept"
-        ],
-        [
-          "giver",
-          "offer"
-        ],
-        [
-          "giver",
-          "turnin"
-        ],
-        [
-          "holder",
-          "open"
-        ],
-        [
-          "holder",
-          "pay"
-        ]
-      ],
-      "ending_how": "pay"
-    },
-    {
       "path_id": "giver_lied",
       "title": "Lie to Giver Without Doing Errand (`lie`)",
       "category": "rogue_ending",
@@ -1608,18 +1430,29 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P6.01]",
+          "line_id": "[P5.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P5.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.02]",
+          "line_id": "[P5.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -1630,7 +1463,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P6.03]",
+          "line_id": "[P5.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -1641,7 +1474,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.04]",
+          "line_id": "[P5.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -1652,21 +1485,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P6.05]",
+          "line_id": "[P5.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.06]",
+          "line_id": "[P5.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1674,7 +1507,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P6.07]",
+          "line_id": "[P5.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -1685,7 +1518,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.08]",
+          "line_id": "[P5.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -1696,7 +1529,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P6.09]",
+          "line_id": "[P5.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -1707,18 +1540,18 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P6.10]",
+          "line_id": "[P5.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "He bought it at a distant market, just as he claims.",
-          "ui_prompt": "He bought it at a distant market, just as he claims.",
+          "text": "He bought it at a market over in Kuttenberg. There were no bandits involved.",
+          "ui_prompt": "He bought it at a market over in Kuttenberg. There were no bandits involved.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_lie",
           "provenance": "npc_quest_lines.lie",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.11]",
+          "line_id": "[P5.12]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "A distant market? Just a mundane purchase, then. God be praised. I'll ensure those prayers are said for your departed.",
@@ -1729,7 +1562,7 @@
           "sequence_name": "lie"
         },
         {
-          "line_id": "[P6.12]",
+          "line_id": "[P5.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told the priest that Andrew bought the beast at a distant market. It seemed to calm his nerves, and he promised his prayers.",
@@ -1776,18 +1609,29 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P7.01]",
+          "line_id": "[P6.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P6.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.02]",
+          "line_id": "[P6.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -1798,7 +1642,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P7.03]",
+          "line_id": "[P6.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -1809,7 +1653,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.04]",
+          "line_id": "[P6.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -1820,21 +1664,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P7.05]",
+          "line_id": "[P6.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.06]",
+          "line_id": "[P6.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -1842,7 +1686,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P7.07]",
+          "line_id": "[P6.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -1853,7 +1697,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.08]",
+          "line_id": "[P6.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -1864,7 +1708,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.09]",
+          "line_id": "[P6.10]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Father Gregory sent me. He wants to know where you really got that cow.",
@@ -1875,7 +1719,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.10]",
+          "line_id": "[P6.11]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Tell the priest I paid honest silver at a market, just like I told everyone else. Now get off my land.",
@@ -1886,7 +1730,7 @@
           "sequence_name": "open"
         },
         {
-          "line_id": "[P7.11]",
+          "line_id": "[P6.12]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "If you don't give the priest a real answer, the bailiff will come looking for bandits and take the cow anyway.",
@@ -1897,7 +1741,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.12]",
+          "line_id": "[P6.13]",
           "beat_kind": "spoken",
           "speaker": "Andrew",
           "text": "Kurva... fine. My nephew Stephen gave it to me. I kept him and my sister fed when this cursed village drove them out, and he repaid me.",
@@ -1908,7 +1752,7 @@
           "sequence_name": "persuade"
         },
         {
-          "line_id": "[P7.13]",
+          "line_id": "[P6.14]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew finally confessed that the cow was a gift from his nephew Stephen, a reward for keeping the boy and his exiled mother fed all these years.",
@@ -1919,7 +1763,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P7.14]",
+          "line_id": "[P6.15]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -1930,7 +1774,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P7.15]",
+          "line_id": "[P6.16]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I know where it came from, but I'm keeping it to myself.",
@@ -1941,7 +1785,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.16]",
+          "line_id": "[P6.17]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "You know, yet you refuse to tell me? Have you any idea what the bailiff will do to this parish if I can't quiet these rumours?",
@@ -1952,7 +1796,7 @@
           "sequence_name": "quiet"
         },
         {
-          "line_id": "[P7.17]",
+          "line_id": "[P6.18]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I learned where the beast came from but refused to tell the priest. He grew angry about the village rumours and I received no prayers for my trouble.",
@@ -2009,18 +1853,29 @@
       ],
       "lines": [
         {
-          "line_id": "[P8.01]",
+          "line_id": "[P7.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P7.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.02]",
+          "line_id": "[P7.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -2031,21 +1886,21 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P8.03]",
+          "line_id": "[P7.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.04]",
+          "line_id": "[P7.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -2053,7 +1908,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P8.05]",
+          "line_id": "[P7.06]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -2064,7 +1919,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.06]",
+          "line_id": "[P7.07]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -2075,7 +1930,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.07]",
+          "line_id": "[P7.08]",
           "beat_kind": "world_action",
           "speaker": "World",
           "text": "Andrew dies before errand completes.",
@@ -2086,7 +1941,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.08]",
+          "line_id": "[P7.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew is dead and his secret died with him, so I must go back and tell the priest.",
@@ -2097,7 +1952,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P8.09]",
+          "line_id": "[P7.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -2108,7 +1963,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P8.10]",
+          "line_id": "[P7.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Andrew is dead.",
@@ -2119,7 +1974,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.11]",
+          "line_id": "[P7.12]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "Andrew is dead? Lord have mercy on his soul. Without him, we may never know the truth. I must go and pray.",
@@ -2130,7 +1985,7 @@
           "sequence_name": "confess"
         },
         {
-          "line_id": "[P8.12]",
+          "line_id": "[P7.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Andrew died before he could tell me where the cow came from. I told Father Gregory, but without the truth, I got no reward.",
@@ -2173,18 +2028,29 @@
       "preconditions": [],
       "lines": [
         {
-          "line_id": "[P9.01]",
+          "line_id": "[P8.01]",
+          "beat_kind": "npc_greet",
+          "speaker": "Father Gregory",
+          "text": "God willing, you have returned. We must uncover the truth before the bailiff arrives.",
+          "ui_prompt": "",
+          "string_name": "moonshine_names_q_68a8068f1368_gv_greet_offer",
+          "provenance": "npc_quest_lines.greet_offer",
+          "dialog_file": "q_68a8068f1368_giver.xml",
+          "sequence_name": "greet_offer"
+        },
+        {
+          "line_id": "[P8.02]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "Is there anything I can help you with?",
-          "ui_prompt": "Is there anything I can help you with?",
+          "text": "You look terrified, Father. What's this about the bailiff?",
+          "ui_prompt": "You look terrified, Father. What's this about the bailiff?",
           "string_name": "moonshine_names_q_68a8068f1368_gv_opener",
           "provenance": "npc_quest_lines.opener",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.02]",
+          "line_id": "[P8.03]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "If the bailiff hears bandit talk, he'll punish us. Andrew won't speak to me, but he's by the well and might tell a stranger about the cow. Learn the truth, and I'll say a mass for your dead next time I have the altar.",
@@ -2195,7 +2061,7 @@
           "sequence_name": "offer"
         },
         {
-          "line_id": "[P9.03]",
+          "line_id": "[P8.04]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "Why will he not speak to a priest?",
@@ -2206,7 +2072,7 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.04]",
+          "line_id": "[P8.05]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "My predecessor drove his sister from the parish years ago. Andrew has held a bitter grievance against the church ever since and refuses to attend mass.",
@@ -2217,21 +2083,21 @@
           "sequence_name": "more"
         },
         {
-          "line_id": "[P9.05]",
+          "line_id": "[P8.06]",
           "beat_kind": "spoken",
           "speaker": "Henry",
-          "text": "I'll help you.",
-          "ui_prompt": "I'll help you.",
+          "text": "I'll find out where the cow came from.",
+          "ui_prompt": "I'll find out where the cow came from.",
           "string_name": "moonshine_names_q_68a8068f1368_gv_accept",
           "provenance": "npc_quest_lines.accept",
           "dialog_file": "q_68a8068f1368_giver.xml",
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.06]",
+          "line_id": "[P8.07]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
-          "text": "God bless you, friend. You'll find Andrew working his parcel right by the well. Just head a hundred paces south-east from my door, you can't miss him.",
+          "text": "God bless you, friend. You'll find Andrew working his parcel right by the village well. Just head down the path past the tavern, you can't miss him.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_68a8068f1368_gv_agreed",
           "provenance": "npc_quest_lines.agreed",
@@ -2239,7 +2105,7 @@
           "sequence_name": "accept"
         },
         {
-          "line_id": "[P9.07]",
+          "line_id": "[P8.08]",
           "beat_kind": "objective",
           "speaker": "Objective",
           "text": "Get the truth of the cow from Andrew.",
@@ -2250,7 +2116,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.08]",
+          "line_id": "[P8.09]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "Father Gregory wants to know where Andrew at the third house got his sudden cow, but the farmer refuses to speak to him. I should visit the farm and see what the man is hiding.",
@@ -2261,7 +2127,7 @@
           "sequence_name": ""
         },
         {
-          "line_id": "[P9.09]",
+          "line_id": "[P8.10]",
           "beat_kind": "npc_greet",
           "speaker": "Father Gregory",
           "text": "Walk steadfast, my son. Have you managed to get Andrew to speak of that cow?",
@@ -2272,7 +2138,7 @@
           "sequence_name": "greet_owed"
         },
         {
-          "line_id": "[P9.10]",
+          "line_id": "[P8.11]",
           "beat_kind": "spoken",
           "speaker": "Henry",
           "text": "I can't help you with this after all.",
@@ -2283,7 +2149,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.11]",
+          "line_id": "[P8.12]",
           "beat_kind": "spoken",
           "speaker": "Father Gregory",
           "text": "So be it. I'll manage on my own.",
@@ -2294,7 +2160,7 @@
           "sequence_name": "abandon"
         },
         {
-          "line_id": "[P9.12]",
+          "line_id": "[P8.13]",
           "beat_kind": "journal",
           "speaker": "Journal",
           "text": "I told Father Gregory I would not be doing it after all.",

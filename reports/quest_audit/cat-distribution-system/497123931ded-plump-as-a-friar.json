@@ -13,74 +13,163 @@
   "report_md": "cat-distribution-system/497123931ded-plump-as-a-friar.md",
   "scorecard": {
     "quest_id": "497123931ded",
-    "overall_score": 99.0,
-    "raw_score": 100.0,
+    "overall_score": 80.8,
+    "raw_score": 91.8,
     "mechanical_subscore": 25.0,
-    "sense_epistemic_subscore": 30.0,
+    "sense_epistemic_subscore": 24.7,
     "voice_period_subscore": 25.0,
-    "engagement_subscore": 20.0,
+    "engagement_subscore": 17.1,
     "cap_applied": "",
     "status_badge": "AUTO_MEND_READY",
-    "priority_queue": "P4_SHIP_READY",
+    "priority_queue": "P0_ENABLED_CANARY",
     "axis_scores": {
       "narrative_sense": 5,
-      "epistemic_hygiene": 5,
+      "epistemic_hygiene": 3,
       "voice_fluency": 5,
       "period_bible_fit": 5,
-      "fun_and_engagement": 5
+      "fun_and_engagement": 4
     },
     "axis_rationales": {
-      "narrative_sense": "Flawless causal progression. The economic stakes (a hot supper) are exactly right for a lost pet micro-quest.",
-      "epistemic_hygiene": "Airtight. Skipping the 'more' node is safely handled because the 'agreed' node naturally repeats the neighbors' names, ensuring Henry always knows who to ask without relying on unspoken knowledge.",
-      "voice_fluency": "Exceptional. Mabel is a pitch-perfect Kuttenberg mother hen, Sibyl's pious superstition is great, and Henry's first-person journals and barks ('Well now. Kittens.') are indistinguishable from shipped text.",
-      "period_bible_fit": "Adheres to offscreen hospitality rulings for the reward, hits the right notes of superstition vs mundane reality, and directs by local landmarks (Wine Street, hen yards).",
-      "fun_and_engagement": "A delightful, highly engaging palate-cleanser quest that adds texture and warmth to the city."
+      "narrative_sense": "The plot causality is airtight, the transition from investigation to tracking makes perfect mechanical sense, and the offscreen reward is handled elegantly within engine limits.",
+      "epistemic_hygiene": "The scripted paths are clean, but freeform Chat metadata is disastrously leaky. Three NPCs have ungated knowledge topics about the quest's central mystery, and one has the spoiler written directly into her active persona card.",
+      "voice_fluency": "Absolutely pitch-perfect KCD2 tone. 'Plump as a friar', 'Lord preserve us', and Henry's wry, observant asides read exactly like shipped dialogue.",
+      "period_bible_fit": "Nails the mandate that 'belief is always sincere and the explanation is always mundane'. The gallows-humour giver-dead log is excellent.",
+      "fun_and_engagement": "A charming, low-stakes domestic quest that uses neighbourhood relationships effectively. The refusal/quiet path offers great player agency with a fittingly petty consequence."
     },
-    "executive_summary": "A gold-standard micro-quest that perfectly captures the domestic scale and wry tone of Kingdom Come: Deliverance II. The dialogue is colorful, the period flavor is excellent, and the epistemic flow is airtight. Only one minor conversational stitch issue prevents it from being completely flawless.",
-    "player_experience": "Players will enjoy a low-stakes, charming neighborhood inquiry with a heartwarming payoff. Following a trail of clues from gossiping neighbors to a trail of meows leading to kittens is a perfect change of pace from the grimness of war.",
+    "executive_summary": "An excellent, highly authentic KCD2 micro-quest that perfectly captures the mundane, domestic stakes of 1403 Bohemia. The custom trail mechanic (following the cat's audio/movement to the kittens) paired with the neighbourhood investigation is charming and well-executed. The scripted quest dialogue and journals are flawless; however, severe epistemic leaks in the NPCs' freeform Chat metadata (ungated knowledge topics and spoiler-filled persona cards) threaten to reveal the mystery before the quest even begins.",
+    "player_experience": "Players will love this cozy, grounded slice-of-life quest. The progression from superstitious gossip to a perfectly mundane, heartwarming resolution (a litter of kittens) feels incredibly native to the game. The offscreen reward of a 'hot supper' is handled correctly as flavour rather than a broken recurring mechanic. The only risk to the experience is if a player engages the neighbours in freeform Chat before meeting Mabel, as several un-gated topics will immediately spill the beans about feeding the cat and seeing it head to the hen yards.",
     "path_verdicts": [
       {
         "path_id": "canonical_full",
         "status": "PASS",
-        "note": "Excellent flow and character voices."
+        "note": "Flows smoothly with excellent conversational stitching."
       },
       {
         "path_id": "canonical_minimal_expo",
         "status": "PASS",
-        "note": "Agreed node effectively masks the missing exposition by naturally summarizing the names."
+        "note": "Mabel naturally volunteers the neighbours' names in her 'agreed' line, preventing any epistemic jumps if the player skips the optional question."
       },
       {
         "path_id": "giver_quiet",
         "status": "PASS",
-        "note": "A valid 'rogue' option handled with appropriate gruffness from Mabel."
+        "note": "A highly authentic rogue option where Henry's refusal to share the discovery costs him the supper, perfectly documented in the journal."
       },
       {
         "path_id": "abandon",
         "status": "PASS",
-        "note": "Clean exit with no issues."
+        "note": "Standard, functional abandonment flow."
       }
     ],
     "auto_fixable_issues": [
       {
         "issue_id": "L01",
         "source": "llm_judge",
-        "severity": "minor",
-        "category": "voice_fluency",
+        "severity": "major",
+        "category": "npc_bio",
         "disposition": "AUTO_FIXABLE",
         "quest_id": "497123931ded",
-        "field": "npc_quest_text.offer",
-        "line_ref": "[P1.04]",
+        "field": "npc_person[kkut_woman_105].card",
+        "line_ref": "Lene's card",
         "current_text": "",
-        "problem": "Conversational stitching repetition: Mabel says 'Maggie hasn't come home in days' in `greet_offer`, and then exactly repeats 'My cat Maggie hasn't come home in days' in the very next breath during `offer`.",
-        "proposed_fix": "I've asked at every door round here and had nothing but shrugs. Somebody knows something. Ask around, find out where she's gone, and there's a hot supper in it for you.",
-        "human_options": []
+        "problem": "Lene's active persona card explicitly reveals she fed the cat and saw it go to the hen yards. If the player opens freeform Chat before the quest, the AI will prematurely leak the quest's mystery.",
+        "proposed_fix": "You look at the ground when you speak, and the words come tumbling out in a nervous rush. You constantly wring your hands or wipe them on your apron. You are terrified because you pawned Eberhard Preng's war gear to Karl the pawnbroker to buy shoes, and you cannot afford to redeem it before the muster. When asked what is wrong, you mutter about the pawned war gear.",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L02",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "497123931ded",
+        "field": "npc_knowledge[kkut_woman_105:the_cat_yards].after_quest",
+        "line_ref": "Lene's knowledge",
+        "current_text": "",
+        "problem": "Lene's specific knowledge topic about the cat going to the hen yards is ungated. In freeform chat, the player can ask about this and get the clue before starting the quest.",
+        "proposed_fix": "497123931ded",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L03",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "497123931ded",
+        "field": "npc_knowledge[kkut_extras_woman_30:the_cat_fed].after_quest",
+        "line_ref": "Christine Cooper's knowledge",
+        "current_text": "",
+        "problem": "Christine's knowledge topic about feeding the cat is ungated, allowing the player to extract the clue via freeform Chat before the quest begins.",
+        "proposed_fix": "497123931ded",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L04",
+        "source": "llm_judge",
+        "severity": "major",
+        "category": "epistemic",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "497123931ded",
+        "field": "npc_knowledge[kkut_additive_woman_41:the_cat].after_quest",
+        "line_ref": "Sibyl Bauer's knowledge",
+        "current_text": "",
+        "problem": "Sibyl's knowledge topic about Mabel's cat is ungated, leaking her reaction prematurely if spoken to in Chat before the quest.",
+        "proposed_fix": "497123931ded",
+        "human_options": [],
+        "fix_mechanism": "UPDATE_BIO"
+      },
+      {
+        "issue_id": "L05",
+        "source": "llm_judge",
+        "severity": "minor",
+        "category": "npc_bio",
+        "disposition": "AUTO_FIXABLE",
+        "quest_id": "497123931ded",
+        "field": "npc_cast[clue_1:kkut_additive_woman_41]",
+        "line_ref": "Sibyl Bauer's appearance",
+        "current_text": "",
+        "problem": "Sibyl's bio describes her as living in a cramped room and borrowing tools to survive, yet her KCD2 body wears an expensive Festive dress (~147g), which is far too wealthy for her described status.",
+        "proposed_fix": "kkut_woman_16",
+        "human_options": [],
+        "fix_mechanism": "RECAST_NPC"
       }
     ],
     "human_decision_issues": [],
     "source_sympathy_verdict": "SYMPATHETIC",
-    "source_sympathy_note": "Faithfully adapts the original story, expanding the neighborly texture while keeping the core beat of the pregnant cat leading Henry to her kittens.",
+    "source_sympathy_note": "A brilliant adaptation of the original prompt. Compressing the search into a seamless hub-and-spoke investigation followed by an immersive audio/movement trail elevates the design while retaining the full emotional core of the source story.",
     "historical_grounding_verdict": "GROUNDED",
-    "historical_grounding_note": "Perfectly integrates medieval views on cats (Vox in Rama's diabolical associations voiced by Sibyl) and burgher household scrap-feeding (Pseudo-Bernard)."
+    "historical_grounding_note": "Flawless integration of period attitudes towards cats, accurately reflecting both the 13th-century papal suspicion (voiced perfectly by Sibyl) and the practical reality of mousers in burgher yards (noted by Bartholomaeus Anglicus).",
+    "bio_consistency_verdict": "MINOR_MISMATCH",
+    "bio_consistency_summary": "The cast bios heavily support their roles, but three of the clue-givers have ungated Chat knowledge topics that prematurely leak the quest. Additionally, Sibyl Bauer's physical clothing is far too expensive for her described poverty, and Lene's active prompt card explicitly instructs the AI to confess the quest's secret.",
+    "cast_bio_verdicts": [
+      {
+        "role": "giver",
+        "soul_name": "Mabel Eldris",
+        "status": "PASS",
+        "note": "Bio and routine align well with her role as the worried mother hen of Wine Street."
+      },
+      {
+        "role": "clue_1",
+        "soul_name": "Sibyl Bauer",
+        "status": "RECAST_NPC",
+        "note": "Her KCD2 body wears a Festive dress (~147g), which violently clashes with her bio description as a poor woman living in a cramped room who borrows tools to survive."
+      },
+      {
+        "role": "clue_2",
+        "soul_name": "Christine Cooper",
+        "status": "UPDATE_BIO",
+        "note": "Her 'the_cat_fed' knowledge topic is ungated, allowing the player to extract the cat clue via Chat before the quest starts."
+      },
+      {
+        "role": "clue_3",
+        "soul_name": "Lene",
+        "status": "UPDATE_BIO",
+        "note": "Her active persona card and her 'the_cat_yards' knowledge topic both contain major spoilers that will cause the AI to leak the clue prematurely."
+      }
+    ]
   },
   "source_dossier": {
     "story_id": "cat-distribution-system",
@@ -191,7 +280,7 @@
           "line_id": "[P1.04]",
           "beat_kind": "spoken",
           "speaker": "Mabel Eldris",
-          "text": "My cat Maggie hasn't come home in days, and I've asked at every door round here and had nothing but shrugs. Somebody knows. Go and ask them, look for her, and there's a hot supper in it for you.",
+          "text": "I've asked at every door round here about her and had nothing but shrugs. Somebody knows something. Go and ask them, look for her, and there's a hot supper in it for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -279,7 +368,7 @@
           "line_id": "[P1.12]",
           "beat_kind": "spoken",
           "speaker": "Sibyl Bauer",
-          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord be praised, though I'll not say so to her face.",
+          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord preserve us, it's for the best, though I'll not say so to her face.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_1_reply",
           "provenance": "npc_knowledge.clue_1_reply",
@@ -323,7 +412,7 @@
           "line_id": "[P1.16]",
           "beat_kind": "spoken",
           "speaker": "Lene",
-          "text": "Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
+          "text": "God preserve us, yes. Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_3_reply",
           "provenance": "npc_knowledge.clue_3_reply",
@@ -470,7 +559,7 @@
           "line_id": "[P2.03]",
           "beat_kind": "spoken",
           "speaker": "Mabel Eldris",
-          "text": "My cat Maggie hasn't come home in days, and I've asked at every door round here and had nothing but shrugs. Somebody knows. Go and ask them, look for her, and there's a hot supper in it for you.",
+          "text": "I've asked at every door round here about her and had nothing but shrugs. Somebody knows something. Go and ask them, look for her, and there's a hot supper in it for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -536,7 +625,7 @@
           "line_id": "[P2.09]",
           "beat_kind": "spoken",
           "speaker": "Sibyl Bauer",
-          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord be praised, though I'll not say so to her face.",
+          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord preserve us, it's for the best, though I'll not say so to her face.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_1_reply",
           "provenance": "npc_knowledge.clue_1_reply",
@@ -580,7 +669,7 @@
           "line_id": "[P2.13]",
           "beat_kind": "spoken",
           "speaker": "Lene",
-          "text": "Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
+          "text": "God preserve us, yes. Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_3_reply",
           "provenance": "npc_knowledge.clue_3_reply",
@@ -734,7 +823,7 @@
           "line_id": "[P3.04]",
           "beat_kind": "spoken",
           "speaker": "Mabel Eldris",
-          "text": "My cat Maggie hasn't come home in days, and I've asked at every door round here and had nothing but shrugs. Somebody knows. Go and ask them, look for her, and there's a hot supper in it for you.",
+          "text": "I've asked at every door round here about her and had nothing but shrugs. Somebody knows something. Go and ask them, look for her, and there's a hot supper in it for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_gv_offer",
           "provenance": "npc_quest_text.offer",
@@ -822,7 +911,7 @@
           "line_id": "[P3.12]",
           "beat_kind": "spoken",
           "speaker": "Sibyl Bauer",
-          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord be praised, though I'll not say so to her face.",
+          "text": "Mabel's cat? I know nothing about it, and I want to know nothing. Cats are the devil's playthings, slipping through the shadows and carrying disease. If the creature has gone, Lord preserve us, it's for the best, though I'll not say so to her face.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_1_reply",
           "provenance": "npc_knowledge.clue_1_reply",
@@ -866,7 +955,7 @@
           "line_id": "[P3.16]",
           "beat_kind": "spoken",
           "speaker": "Lene",
-          "text": "Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
+          "text": "God preserve us, yes. Christine and I fed that grey tabby. We thought it was just a fat stray begging at the doors. I saw it waddle off toward the hen yards behind Wine Street. It was plump as a friar, that much is certain.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_clue_3_reply",
           "provenance": "npc_knowledge.clue_3_reply",
@@ -1024,7 +1113,7 @@
           "line_id": "[P4.04]",
           "beat_kind": "spoken",
           "speaker": "Mabel Eldris",
-          "text": "My cat Maggie hasn't come home in days, and I've asked at every door round here and had nothing but shrugs. Somebody knows. Go and ask them, look for her, and there's a hot supper in it for you.",
+          "text": "I've asked at every door round here about her and had nothing but shrugs. Somebody knows something. Go and ask them, look for her, and there's a hot supper in it for you.",
           "ui_prompt": "",
           "string_name": "moonshine_names_q_497123931ded_gv_offer",
           "provenance": "npc_quest_text.offer",
