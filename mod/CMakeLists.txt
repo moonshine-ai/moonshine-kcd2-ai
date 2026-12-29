@@ -25,13 +25,45 @@ if(NOT MSVC)
     target_compile_options(miniz PRIVATE -w)
 endif()
 
-add_executable(kcd2modgen
-    src/main.cpp
+add_library(kcd2modgen_lib STATIC
     src/npcdb.cpp
-    src/emit.cpp
+    src/emit_common.cpp
+    src/emit_storm.cpp
+    src/emit_quest_ids.cpp
+    src/emit_quest_graph.cpp
+    src/emit_locate_qa.cpp
+    src/emit_dialogues_quest.cpp
+    src/emit_dialogues_giver.cpp
+    src/emit_dialogues_main.cpp
+    src/emit_items.cpp
+    src/emit_lua_state.cpp
+    src/emit_lua.cpp
+    src/emit_lua_core.cpp
+    src/emit_lua_npc_orders.cpp
+    src/emit_lua_mutt.cpp
+    src/emit_lua_duel.cpp
+    src/emit_lua_conversation.cpp
+    src/emit_lua_watchers.cpp
+    src/emit_lua_quests.cpp
     src/pak.cpp
 )
-target_link_libraries(kcd2modgen PRIVATE sqlite3 miniz)
+target_include_directories(kcd2modgen_lib PUBLIC src)
+target_link_libraries(kcd2modgen_lib PUBLIC sqlite3 miniz)
+
+add_executable(kcd2modgen src/main.cpp)
+target_link_libraries(kcd2modgen PRIVATE kcd2modgen_lib)
+
+add_executable(kcd2modgen_tests
+    tests/test_main.cpp
+    tests/test_emit_common.cpp
+    tests/test_emit_storm.cpp
+    tests/test_emit_quests.cpp
+    tests/test_emit_dialogues.cpp
+    tests/test_emit_items.cpp
+    tests/test_emit_lua.cpp
+)
+target_include_directories(kcd2modgen_tests PRIVATE ../app/vendor/doctest)
+target_link_libraries(kcd2modgen_tests PRIVATE kcd2modgen_lib)
 
 # The other half of a conversation -- the part that writes the files the Lua cannot --
 # is the app (app/), because it needs the model anyway and because two implementations

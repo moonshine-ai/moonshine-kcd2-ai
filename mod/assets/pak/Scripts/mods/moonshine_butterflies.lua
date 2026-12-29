@@ -1806,6 +1806,8 @@ function M.BflySpawnOne(speciesSlug, patch, now)
 		scale = { x = scale, y = scale, z = scale },
 		properties = {
 			object_Model = spec.cdf,
+			bCastShadow = 0,
+			Render = { bCastShadow = 0 },
 			Physics = { bPhysicalize = false, bRigidBody = false, bPushableByPlayers = false },
 		},
 	})
@@ -2296,8 +2298,17 @@ function M.BflyStepOne(b, me, pp, now)
 		return M.StepAmbientFadeOut(b, now)
 	end
 
-	-- CryEngine async `.cdf` loading resets BasicEntity scale to 1.0 a frame after SpawnEntity;
-	-- re-assert `b.scale` until GetScale() reflects the calibrated species wingspan.
+	-- CryEngine async `.cdf` loading resets BasicEntity scale and shadow flags a frame after SpawnEntity;
+	-- re-assert both so wingspans stay calibrated and moths/butterflies never cast world shadows.
+	if (b.shadowAssertTicks or 0) < 5 then
+		b.shadowAssertTicks = (b.shadowAssertTicks or 0) + 1
+		pcall(function()
+			if b.ent.RenderShadow ~= nil then b.ent:RenderShadow(false) end
+			if b.ent.SetFlags ~= nil then
+				b.ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
+			end
+		end)
+	end
 	if b.scale ~= nil and math.abs(b.scale - 1.0) > 0.03 and b.ent.SetScale ~= nil then
 		pcall(function()
 			if b.ent.GetScale == nil or math.abs((tonumber(b.ent:GetScale()) or 1.0) - b.scale) > 0.02 then
