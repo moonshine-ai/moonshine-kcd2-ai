@@ -540,62 +540,145 @@ end
 --   1. True wall + ceiling/eave/branch 90-deg corner (`webKind = "corner"`)
 --   2. True two-anchor gap between posts, window jambs, or branches (`webKind = "gap"`)
 -- Never spawns an unanchored web floating in front of a flat wall!
+local function wlifeWebAirClear(pt, nrm, skipId)
+	-- Reject spots embedded in doors, shutters, or hanging cloth/laundry, and ensure at least one side
+	-- (`+nrm` or `-nrm`) has >= 0.85 m of completely unoccluded air (`ent_all`)!
+	if System ~= nil and System.GetEntitiesInSphere ~= nil then
+		local okE, ents = pcall(System.GetEntitiesInSphere, pt, 0.65)
+		if okE and type(ents) == "table" then
+			for _, e in ipairs(ents) do
+				local nm = string.lower(tostring(e and e.GetName and e:GetName() or ""))
+				if string.find(nm, "door", 1, true) or string.find(nm, "cloth", 1, true)
+					or string.find(nm, "curtain", 1, true) or string.find(nm, "laundry", 1, true)
+					or string.find(nm, "sheet", 1, true) then
+					return false
+				end
+			end
+		end
+	end
+	if Physics ~= nil and Physics.RayWorldIntersection ~= nil then
+		local flags = rawget(_G, "ent_all") or rawget(_G, "ent_static") or 1
+		local rwi = rawget(_G, "rwi_stop_at_pierceable") or 0
+		for _, sgn in ipairs({ 1.0, -1.0 }) do
+			local hits = {}
+			local o = { x = pt.x + nrm.x * sgn * 0.06, y = pt.y + nrm.y * sgn * 0.06, z = pt.z }
+			local ok, nh = pcall(Physics.RayWorldIntersection, o, { x = nrm.x * sgn * 0.85, y = nrm.y * sgn * 0.85, z = 0 }, 1, flags, skipId, nil, hits, rwi)
+			if ok and (nh or 0) == 0 then
+				return true
+			end
+		end
+		return false
+	end
+	return true
+end
+
 function M.WlifeFindSpiderSpot(pp, me, isIndoor)
 	if pp == nil then return nil end
 	local skipId = me and me.id or nil
-	local zProbe = isIndoor and (pp.z + 1.25) or (pp.z + 1.30)
 	local maxR = isIndoor and 5.5 or 8.5
+	local zProbes = isIndoor and { pp.z + 1.25 } or { pp.z + 1.35, pp.z + 2.05 }
 	local bestGap = nil
-	for a = 0, 15 do
-		local ang = a * 0.39269908169872414
-		local dx, dy = math.cos(ang), math.sin(ang)
-		local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = zProbe }, { x = dx * maxR, y = dy * maxR, z = 0 }, skipId)
-		if hit ~= nil and hit.dist >= 1.15 and math.abs(hit.normal.z) < 0.32 then
-			local nx, ny = hit.normal.x, hit.normal.y
-			local nl = math.sqrt(nx * nx + ny * ny)
-			if nl > 1e-4 then
-				nx, ny = nx / nl, ny / nl
-				if isIndoor then
-					return {
-						x = hit.pos.x + nx * 0.008,
-						y = hit.pos.y + ny * 0.008,
-						z = hit.pos.z,
-						normal = { x = nx, y = ny, z = 0 },
-					}
-				end
-				-- Priority 1: Real 90-deg wall + ceiling / eave / overhang / branch corner!
-				local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
-				local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.15 }, skipId)
-				if ceilHit ~= nil and ceilHit.dist >= 0.18 and ceilHit.normal.z < -0.35 then
-					local span = math.max(0.32, math.min(0.62, ceilHit.dist * 0.85))
-					local tx, ty = -ny, nx
-					return {
-						webKind = "corner",
-						x = hit.pos.x,
-						y = hit.pos.y,
-						z = ceilHit.pos.z,
-						span = span,
-						-- Web plane normal = wall tangent `(-ny, nx, 0)`, +X = `hit.normal` along ceiling, -Z = down wall!
-						normal = { x = tx, y = ty, z = 0 },
-						wallNormal = { x = nx, y = ny, z = 0 },
-					}
-				end
-				-- Priority 2: Real two-anchor gap between posts, walls, or branches (`0.34..1.10 m`)!
-				if bestGap == nil then
-					local tx, ty = -ny, nx
-					for _, sgn in ipairs({ 1.0, -1.0 }) do
-						local origin = { x = hit.pos.x + nx * 0.10, y = hit.pos.y + ny * 0.10, z = hit.pos.z }
-						local gapHit = wlifeStaticRay(origin, { x = tx * sgn * 1.15, y = ty * sgn * 1.15, z = 0 }, skipId)
-						if gapHit ~= nil and gapHit.dist >= 0.34 and gapHit.dist <= 1.10 then
-							bestGap = {
-								webKind = "gap",
-								x = 0.5 * (origin.x + gapHit.pos.x),
-								y = 0.5 * (origin.y + gapHit.pos.y),
-								z = hit.pos.z,
-								span = gapHit.dist + 0.04,
-								normal = { x = nx, y = ny, z = 0 },
-							}
-							break
+	for _, zProbe in ipairs(zProbes) do
+		for a = 0, 15 do
+			local ang = a * 0.39269908169872414
+			local dx, dy = math.cos(ang), math.sin(ang)
+			local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = zProbe }, { x = dx * maxR, y = dy * maxR, z = 0 }, skipId)
+			if hit ~= nil and hit.dist >= 1.15 and math.abs(hit.normal.z) < 0.32 then
+				local nx, ny = hit.normal.x, hit.normal.y
+				local nl = math.sqrt(nx * nx + ny * ny)
+				if nl > 1e-4 then
+					nx, ny = nx / nl, ny / nl
+					if isIndoor then
+						return {
+							x = hit.pos.x + nx * 0.008,
+							y = hit.pos.y + ny * 0.008,
+							z = hit.pos.z,
+							normal = { x = nx, y = ny, z = 0 },
+						}
+					end
+					-- Priority 1: Real 90-deg wall + ceiling / eave / overhang / branch corner!
+					-- Verify both the ceiling overhang depth outward along `(nx, ny)` AND wall continuity below `ceilZ`
+					-- so zero mooring strands ever poke past an eave edge into empty sky!
+					local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
+					local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.45 }, skipId)
+					if ceilHit ~= nil and ceilHit.dist >= 0.18 and ceilHit.normal.z < -0.35 then
+						local ceilZ = ceilHit.pos.z
+						local verifiedOut = 0.0
+						for _, testOut in ipairs({ 0.32, 0.44, 0.56 }) do
+							local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.28 }
+							local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.46 }, skipId)
+							if cOut ~= nil and math.abs(cOut.pos.z - ceilZ) <= 0.14 then
+								verifiedOut = testOut
+							else
+								break
+							end
+						end
+						if verifiedOut >= 0.32 then
+							local span = math.min(0.58, verifiedOut * 0.98)
+							-- Also confirm the vertical wall/post still exists near the lower wall mooring `(ceilZ - span * 0.92)`
+							local pWallLow = { x = hit.pos.x + nx * 0.18, y = hit.pos.y + ny * 0.18, z = ceilZ - span * 0.92 }
+							local wLow = wlifeStaticRay(pWallLow, { x = -nx * 0.32, y = -ny * 0.32, z = 0 }, skipId)
+							if wLow ~= nil then
+								local tx, ty = -ny, nx
+								local nPlane = { x = tx, y = ty, z = 0 }
+								local hubApprox = { x = hit.pos.x + nx * (0.34 * span), y = hit.pos.y + ny * (0.34 * span), z = ceilZ - 0.34 * span }
+								if wlifeWebAirClear(hubApprox, nPlane, skipId) then
+									return {
+										webKind = "corner",
+										-- Tuck seam 1.5 cm into wall & ceiling so every mooring tip terminates cleanly in wood/stone!
+										x = hit.pos.x - nx * 0.015,
+										y = hit.pos.y - ny * 0.015,
+										z = ceilZ + 0.015,
+										span = span,
+										normal = nPlane,
+										wallNormal = { x = nx, y = ny, z = 0 },
+									}
+								end
+							end
+						end
+					end
+					-- Priority 2: Real two-anchor horizontal bridge across OPEN AIR between two opposing vertical surfaces
+					-- (two porch posts, fence posts, window jambs, or tree trunks facing each other across `0.34..1.05 m`)!
+					-- Surface A is `hit.pos` (outward normal `nx, ny`); we raycast along `(nx, ny)` to opposing Surface B (`oppHit`),
+					-- verify BOTH surfaces exist at `z +/- 0.45*span`, and orient the web plane normal along `(-ny, nx, 0)` so local X spans A->B!
+					if bestGap == nil then
+						local pA = { x = hit.pos.x + nx * 0.03, y = hit.pos.y + ny * 0.03, z = hit.pos.z }
+						local oppHit = wlifeStaticRay(pA, { x = nx * 1.08, y = ny * 1.08, z = 0 }, skipId)
+						if oppHit ~= nil and oppHit.dist >= 0.34 and oppHit.dist <= 1.02 and math.abs(oppHit.normal.z) < 0.35
+							and (oppHit.normal.x * nx + oppHit.normal.y * ny) < -0.35 then
+							local fullDist = oppHit.dist + 0.03
+							local span = fullDist + 0.04
+							local halfD = 0.5 * fullDist
+							local halfZ = 0.45 * span
+							local mx = 0.5 * (hit.pos.x + oppHit.pos.x)
+							local my = 0.5 * (hit.pos.y + oppHit.pos.y)
+							local zMid = hit.pos.z
+							-- If an overhead window lintel or beam sits closer than `halfZ`, shift `zMid` down so the top
+							-- catenary bridge thread & spider hub hang cleanly below the lintel instead of clipping into it!
+							local upClear = wlifeStaticRay({ x = mx, y = my, z = zMid }, { x = 0, y = 0, z = halfZ + 0.04 }, skipId)
+							if upClear ~= nil and upClear.dist < halfZ + 0.02 then
+								zMid = upClear.pos.z - halfZ - 0.01
+							end
+							local aTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
+							local aBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
+							local bTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
+							local bBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
+							if aTop ~= nil and aBot ~= nil and bTop ~= nil and bBot ~= nil
+								and math.abs(aTop.dist - halfD) <= 0.14 and math.abs(aBot.dist - halfD) <= 0.14
+								and math.abs(bTop.dist - halfD) <= 0.14 and math.abs(bBot.dist - halfD) <= 0.14 then
+								local nGap = { x = -ny, y = nx, z = 0 }
+								local midPt = { x = mx, y = my, z = zMid }
+								if wlifeWebAirClear(midPt, nGap, skipId) then
+									bestGap = {
+										webKind = "gap",
+										x = mx,
+										y = my,
+										z = zMid,
+										span = span,
+										normal = nGap,
+									}
+								end
+							end
 						end
 					end
 				end
@@ -1059,8 +1142,9 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 			z = webPos.z - 0.04,
 		}
 	else
-		sp = { x = spot.x, y = spot.y, z = spot.z }
-		retreatPos = { x = sp.x, y = sp.y, z = sp.z + webSpan * 0.46 }
+		-- Bridge web hub sits slightly above geometric center `(0.50, 0.46)` -> `z + 0.04 * webSpan`!
+		sp = { x = spot.x, y = spot.y, z = spot.z + (spec.kind == "orb" and (0.04 * webSpan) or 0.0) }
+		retreatPos = { x = sp.x, y = sp.y, z = spot.z + webSpan * 0.48 }
 	end
 
 	local fwd = (spec.kind == "orb") and { x = 0, y = 0, z = -1 } or wlifeNorm3({ x = -nrm.y, y = nrm.x, z = 0.25 })

@@ -221,11 +221,11 @@ case("wildlife_phase2_snakes_swim_and_lizards_dart", function(E, M, check)
 end)
 
 case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, check)
-	-- 1. Outdoor two-post gap (`0.60 m` wide between wall & perpendicular post) fits `moonshine_orb_web.cgf` to exact gap!
+	-- 1. Outdoor two-post gap (`0.60 m` wide between two opposing vertical posts) fits `moonshine_orb_web.cgf` across open air!
 	setupWaterside(E, M, 800.0, 800.0, 110.0, 14.0, -1000)
 	E.walls = {
-		{ 798.0, 803.0, 802.0, 803.0, zMin = 109.0, zMax = 114.0 },
-		{ 800.6, 802.0, 800.6, 803.2, zMin = 109.0, zMax = 114.0 },
+		{ 800.55, 802.4, 800.55, 803.6, zMin = 109.0, zMax = 114.0 },
+		{ 801.15, 802.4, 801.15, 803.6, zMin = 109.0, zMax = 114.0 },
 	}
 	local spot = M.WlifeFindSpiderSpot(player:GetWorldPos(), player, false)
 	check(spot ~= nil and spot.webKind == "gap", "WlifeFindSpiderSpot discovers real two-anchor gap")

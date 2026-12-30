@@ -845,8 +845,8 @@ in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
   - **iNaturalist / GBIF Arachnid Reference Photography** — dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
     - *Araneus diadematus* (European Cross Orb-Weaver, photographed by Scott Shanks): [GBIF 6195603252](https://www.gbif.org/occurrence/6195603252)
     - *Tegenaria domestica* (Barn / Cellar Funnel-Weaver, photographed by Simon Thon & Chantal): [GBIF 6130363489](https://www.gbif.org/occurrence/6130363489), [GBIF 6185215906](https://www.gbif.org/occurrence/6185215906)
-  - **Wikimedia Commons Orb-Web Photography** — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: background-subtracted into low-contrast gossamer bridge & 90° corner alpha textures):
-    - *Spider web in the dark* by **Amos777eligius**: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spider_web_in_the_dark.jpg)
+  - **National Park Service Orb-Web Reference Photography** — dedicated to the public domain via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arachnids_of_Russell_Cave_(14c05248-a370-4779-a7a5-7badcc8968ad).JPG) (radial spoke topology & hub/free-zone proportions traced into spring-relaxed vectorized gossamer bridge & 90° corner `.dds` web textures):
+    - *Arachnids of Russell Cave* (`14c05248-a370-4779-a7a5-7badcc8968ad`), U.S. National Park Service
 
 ## Licence
 

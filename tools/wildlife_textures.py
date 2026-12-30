@@ -480,53 +480,301 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
         diffuse="0.46,0.46,0.45", specular="0.010,0.010,0.010", shininess=18,
     )
 
-    # 3. Photo-derived gossamer radial silk orb-webs (`moonshine_orb_web` bridge + `moonshine_orb_web_corner` 90-deg corner)
-    #    Extracted from real *Araneus diadematus* orb-web photography (`File:Spider web in the dark.jpg`, CC BY 4.0 by Amos777eligius)
-    #    via local background subtraction so hair-thin natural silk strands render at realistic low contrast (~0.10..0.34 alpha)!
-    web_photo = spider_refs.parent / "web_refs" / "spider_web_dark.jpg"
-    src_web = np.asarray(Image.open(web_photo).convert("RGB"), dtype=np.float32) / 255.0
-    wh, ww, _ = src_web.shape
-    lum_w = 0.299 * src_web[:, :, 0] + 0.587 * src_web[:, :, 1] + 0.114 * src_web[:, :, 2]
-    bg_w = np.asarray(
-        Image.fromarray(np.clip(lum_w * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=16)),
-        dtype=np.float32,
-    ) / 255.0
-    silk_w = np.clip(lum_w - bg_w, 0.0, 1.0)
-    hub_x, hub_y = int(ww * 0.547), int(wh * 0.443)
-    half = 370
-    crop_w = silk_w[max(0, hub_y - half):min(wh, hub_y + half), max(0, hub_x - half):min(ww, hub_x + half)]
-    s1024 = np.asarray(
-        Image.fromarray(np.clip(crop_w * 255.0 * 3.8, 0, 255).astype(np.uint8)).resize((1024, 1024), Image.Resampling.LANCZOS),
-        dtype=np.float32,
-    ) / 255.0
+    # 3. Photo-traced, physically spring-relaxed, 4x supersampled vectorized gossamer orb-webs!
+    #    Radial spoke angles & hub/free-zone proportions traced from Public Domain perpendicular orb-web
+    #    photography (NPS Russell Cave photo, Wikimedia Commons), relaxed via Hooke's-law spring tension
+    #    onto both 2-anchor bridge geometry (`moonshine_orb_web`) and 90-deg corner geometry (`moonshine_orb_web_corner`).
+    import random
 
-    cy_g, cx_g = np.mgrid[0:1024, 0:1024]
-    rr_g = np.sqrt((cx_g - 512.0) ** 2 + (cy_g - 512.0) ** 2)
-    # Remove the photographed spider at the hub (`r < 54 px`) so our live 3D cross_spider sits at the exact hub
-    sp_r = np.sqrt(((cx_g - 512.0) / 36.0) ** 2 + ((cy_g - 512.0) / 54.0) ** 2)
-    s1024 = s1024 * np.clip((sp_r - 0.85) / 0.45, 0.0, 1.0)
-    # Suppress isolated out-of-focus bokeh specks while preserving razor-thin photographic silk
-    blur6 = np.asarray(
-        Image.fromarray(np.clip(s1024 * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=6)),
-        dtype=np.float32,
-    ) / 255.0
-    s1024 = s1024 * np.clip(1.0 - np.clip((blur6 - 0.14) * 5.0, 0.0, 0.85), 0.15, 1.0)
+    traced_spoke_degs = [
+        -170.8, -152.2, -139.8, -125.4, -111.8, -100.7, -89.2, -78.6, -68.8, -50.3,
+        -36.1, -22.7, -10.5, 0.8, 16.8, 25.3, 43.3, 62.2, 79.8, 96.7,
+        107.2, 126.2, 135.2, 150.3, 157.8, 166.8,
+    ]
 
-    # Gentle 1.1-px mip-safe silk halo so delicate photographic threads stay visible at 1..3 m
-    # without thickening into opaque cord (`max alpha ~ 0.54`, typical spiral strand ~ 0.24..0.38)!
-    s_halo = np.asarray(
-        Image.fromarray(np.clip(s1024 * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=1.15)),
-        dtype=np.float32,
-    ) / 255.0
-    s_mip = np.clip(0.88 * s1024 + 0.65 * s_halo, 0.0, 1.0)
+    def ray_seg_hit(ox: float, oy: float, dx: float, dy: float, ax: float, ay: float, bx: float, by: float):
+        rx, ry = bx - ax, by - ay
+        den = dx * ry - dy * rx
+        if abs(den) < 1e-8:
+            return None
+        qx, qy = ax - ox, ay - oy
+        t = (qx * ry - qy * rx) / den
+        u = (qx * dy - qy * dx) / den
+        if t > 1e-4 and -1e-4 <= u <= 1.0001:
+            return t, max(0.0, min(1.0, u))
+        return None
+
+    def render_vectorized_orb_web(
+        seed: int,
+        hub_uv: tuple[float, float],
+        frame_poly: list[tuple[float, float]],
+        mooring_specs: list[tuple[int, list[tuple[float, float]]]],
+        extra_wall_ties: list[tuple[int, float, tuple[float, float]]],
+        n_spiral_turns: int = 25,
+        wear_prob: float = 0.065,
+    ) -> np.ndarray:
+        rng = random.Random(seed)
+        hx, hy = hub_uv
+        spokes = sorted(math.radians(d + rng.uniform(-1.1, 1.1)) for d in traced_spoke_degs)
+        n_spokes = len(spokes)
+
+        nf = len(frame_poly)
+        edge_atts: list[list[tuple[float, int]]] = [[] for _ in range(nf)]
+        spoke_frame_r = [0.40] * n_spokes
+        for si, ang in enumerate(spokes):
+            dx, dy = math.cos(ang), math.sin(ang)
+            best_t, best_ei, best_u = 1e9, 0, 0.5
+            for ei in range(nf):
+                ax, ay = frame_poly[ei]
+                bx, by = frame_poly[(ei + 1) % nf]
+                hit = ray_seg_hit(hx, hy, dx, dy, ax, ay, bx, by)
+                if hit is not None and hit[0] < best_t:
+                    best_t, best_ei, best_u = hit[0], ei, hit[1]
+            spoke_frame_r[si] = best_t
+            edge_atts[best_ei].append((best_u, si))
+
+        nodes_xy: list[list[float]] = []
+        pinned: list[bool] = []
+        springs: list[tuple[int, int, float, float]] = []
+
+        def add_node(px: float, py: float, is_pin: bool = False) -> int:
+            nodes_xy.append([px, py])
+            pinned.append(is_pin)
+            return len(nodes_xy) - 1
+
+        hub_ni = add_node(hx, hy, True)
+        f_corner_nis = [add_node(px, py, False) for px, py in frame_poly]
+        mooring_edges: list[tuple[int, int]] = []
+        for f_idx, anc_list in mooring_specs:
+            fc_ni = f_corner_nis[f_idx]
+            for ax, ay in anc_list:
+                anc_ni = add_node(ax, ay, True)
+                dist = math.hypot(ax - nodes_xy[fc_ni][0], ay - nodes_xy[fc_ni][1])
+                springs.append((fc_ni, anc_ni, dist * 0.94, 4.8))
+                mooring_edges.append((fc_ni, anc_ni))
+
+        spoke_end_ni = [0] * n_spokes
+        frame_chain_edges: list[tuple[int, int]] = []
+        for ei in range(nf):
+            c_start = f_corner_nis[ei]
+            c_end = f_corner_nis[(ei + 1) % nf]
+            ax, ay = frame_poly[ei]
+            bx, by = frame_poly[(ei + 1) % nf]
+            atts = sorted(edge_atts[ei], key=lambda t: t[0])
+            prev_ni, prev_u = c_start, 0.0
+            for u_pos, si in atts:
+                px, py = ax + (bx - ax) * u_pos, ay + (by - ay) * u_pos
+                s_ni = add_node(px, py, False)
+                spoke_end_ni[si] = s_ni
+                seg_l = math.hypot(bx - ax, by - ay) * max(0.01, u_pos - prev_u)
+                springs.append((prev_ni, s_ni, seg_l * 0.93, 3.6))
+                frame_chain_edges.append((prev_ni, s_ni))
+                springs.append((hub_ni, s_ni, spoke_frame_r[si] * 0.86, 0.42))
+                prev_ni, prev_u = s_ni, u_pos
+            seg_l = math.hypot(bx - ax, by - ay) * max(0.01, 1.0 - prev_u)
+            springs.append((prev_ni, c_end, seg_l * 0.93, 3.6))
+            frame_chain_edges.append((prev_ni, c_end))
+
+        for ei, u_tie, (wx, wy) in extra_wall_ties:
+            if edge_atts[ei]:
+                closest_si = min(edge_atts[ei], key=lambda t: abs(t[0] - u_tie))[1]
+                f_ni = spoke_end_ni[closest_si]
+                w_ni = add_node(wx, wy, True)
+                d_w = math.hypot(wx - nodes_xy[f_ni][0], wy - nodes_xy[f_ni][1])
+                springs.append((f_ni, w_ni, d_w * 0.90, 4.2))
+                mooring_edges.append((f_ni, w_ni))
+
+        pts = np.array(nodes_xy, dtype=np.float64)
+        pin_arr = np.array(pinned, dtype=bool)
+        for _ in range(160):
+            forces = np.zeros_like(pts)
+            forces[:, 1] += 0.0012
+            for i, j, r0, k in springs:
+                dx_s, dy_s = pts[j, 0] - pts[i, 0], pts[j, 1] - pts[i, 1]
+                d = math.hypot(dx_s, dy_s)
+                if d > 1e-6:
+                    f = k * (d - r0) / d
+                    forces[i, 0] += f * dx_s
+                    forces[i, 1] += f * dy_s
+                    forces[j, 0] -= f * dx_s
+                    forces[j, 1] -= f * dy_s
+            pts[~pin_arr] += 0.085 * forces[~pin_arr]
+            pts[:, 0] = np.clip(pts[:, 0], 0.0, 1.0)
+            pts[:, 1] = np.clip(pts[:, 1], 0.0, 1.0)
+
+        spoke_end_xy = [tuple(pts[spoke_end_ni[si]]) for si in range(n_spokes)]
+        spoke_len = [math.hypot(ex - hx, ey - hy) for ex, ey in spoke_end_xy]
+        spoke_unit = [((ex - hx) / max(1e-5, L), (ey - hy) / max(1e-5, L)) for (ex, ey), L in zip(spoke_end_xy, spoke_len)]
+        median_R = float(np.median(spoke_len))
+
+        raw_lim = [L * 0.935 for L in spoke_len]
+        smooth_lim = [
+            min(raw_lim[si], 0.25 * raw_lim[(si - 1) % n_spokes] + 0.50 * raw_lim[si] + 0.25 * raw_lim[(si + 1) % n_spokes])
+            for si in range(n_spokes)
+        ]
+
+        r_free_outer = median_R * 0.205
+        dr_nom = (median_R * 0.90 - r_free_outer) / float(n_spiral_turns)
+        n_max_rings = int((max(smooth_lim) - r_free_outer) / dr_nom) + 2
+
+        ring_radii = []
+        cur_r = r_free_outer
+        for k in range(n_max_rings):
+            step = dr_nom * (0.86 + 0.28 * min(1.0, k / max(1.0, n_spiral_turns * 0.8))) * rng.uniform(0.85, 1.16)
+            cur_r += step
+            ring_radii.append(cur_r)
+
+        spoke_ring_xy: dict[tuple[int, int], list[float]] = {}
+        for si in range(n_spokes):
+            ux, uy = spoke_unit[si]
+            lim_r = smooth_lim[si]
+            for k, r_base in enumerate(ring_radii):
+                r_spir = (r_base + (si / float(n_spokes)) * dr_nom * 0.85 + rng.uniform(-0.0016, 0.0016)) * (1.0 + 0.042 * uy)
+                if r_spir <= lim_r:
+                    spoke_ring_xy[(si, k)] = [hx + ux * r_spir, hy + uy * r_spir]
+
+        missing_chords: set[tuple[int, int]] = set()
+        for _ in range(int(n_spokes * n_spiral_turns * wear_prob / 1.8)):
+            s0 = rng.randrange(n_spokes)
+            k0 = rng.randrange(max(1, n_max_rings - 2))
+            for ds in range(rng.choices([1, 2, 3], weights=[0.55, 0.32, 0.13])[0]):
+                missing_chords.add(((s0 + ds) % n_spokes, k0))
+
+        raw_valid = set()
+        for k in range(n_max_rings):
+            for si in range(n_spokes):
+                sj = (si + 1) % n_spokes
+                if (si, k) in spoke_ring_xy and (sj, k + (1 if sj == 0 else 0)) in spoke_ring_xy:
+                    raw_valid.add((si, k))
+
+        spiral_chords: list[tuple[tuple[int, int], tuple[int, int], bool]] = []
+        for k in range(n_max_rings):
+            for si in range(n_spokes):
+                sj = (si + 1) % n_spokes
+                ka = (si, k)
+                kb = (sj, k + (1 if sj == 0 else 0))
+                if (si, k) in raw_valid:
+                    if k > n_spiral_turns // 2 and ((si - 1) % n_spokes, k) not in raw_valid and (sj, k) not in raw_valid:
+                        continue
+                    if (si, k) not in missing_chords:
+                        adhere = (k > 2 and rng.random() < 0.026 and (si, k - 1) in spoke_ring_xy and (sj, k - 1) in spoke_ring_xy)
+                        spiral_chords.append((ka, kb, adhere))
+                elif ka in spoke_ring_xy and ((si - 1) % n_spokes, k) in raw_valid and k >= 1:
+                    k_prev = (si, k - 1)
+                    if k_prev in spoke_ring_xy:
+                        spiral_chords.append((ka, k_prev, False))
+
+        pull_vec: dict[tuple[int, int], list[float]] = {key: [0.0, 0.0] for key in spoke_ring_xy}
+        for ka, kb, _ in spiral_chords:
+            pa, pb = spoke_ring_xy[ka], spoke_ring_xy[kb]
+            dx_c, dy_c = pb[0] - pa[0], pb[1] - pa[1]
+            pull_vec[ka][0] += dx_c * 0.085
+            pull_vec[ka][1] += dy_c * 0.085
+            pull_vec[kb][0] -= dx_c * 0.085
+            pull_vec[kb][1] -= dy_c * 0.085
+        for key, pv in pull_vec.items():
+            mag = math.hypot(pv[0], pv[1])
+            if mag > 0.0052:
+                pv[0] *= 0.0052 / mag
+                pv[1] *= 0.0052 / mag
+            spoke_ring_xy[key][0] += pv[0]
+            spoke_ring_xy[key][1] += pv[1]
+
+        S = 4096
+        canvas = Image.new("L", (S, S), 0)
+        drw = ImageDraw.Draw(canvas)
+
+        def to_px(pt: tuple[float, float] | list[float]) -> tuple[float, float]:
+            return (pt[0] * (S - 1.0), pt[1] * (S - 1.0))
+
+        def draw_silk_curve(pts_uv: list[tuple[float, float]], base_val: int, width_px: int, bead_amp: float = 0.22):
+            if len(pts_uv) < 2:
+                return
+            dense: list[tuple[float, float]] = [pts_uv[0]]
+            for i in range(len(pts_uv) - 1):
+                ax, ay = pts_uv[i]
+                bx, by = pts_uv[i + 1]
+                sub = max(2, int(math.hypot(bx - ax, by - ay) * 28))
+                for s in range(1, sub + 1):
+                    u_s = s / float(sub)
+                    dense.append((ax + (bx - ax) * u_s, ay + (by - ay) * u_s))
+            phase = rng.uniform(0.0, 6.28)
+            freq = rng.uniform(7.0, 15.0)
+            for i in range(len(dense) - 1):
+                pA, pB = dense[i], dense[i + 1]
+                u_s = i / max(1.0, len(dense) - 1)
+                tdx, tdy = pB[0] - pA[0], pB[1] - pA[1]
+                tl = max(1e-6, math.hypot(tdx, tdy))
+                glint = 0.84 + 0.24 * abs((tdx / tl) * 0.848 + (tdy / tl) * 0.530)
+                mod = glint * (1.0 + bead_amp * math.sin(u_s * freq + phase) * math.cos(u_s * 4.3 - phase * 0.7))
+                v = int(max(20, min(255, base_val * mod)))
+                drw.line([to_px(pA), to_px(pB)], fill=v, width=width_px)
+
+        for i_ni, j_ni in mooring_edges:
+            pA, pB = tuple(pts[i_ni]), tuple(pts[j_ni])
+            draw_silk_curve([pA, pB], base_val=205, width_px=4, bead_amp=0.14)
+            mx, my = pA[0] * 0.76 + pB[0] * 0.24, pA[1] * 0.76 + pB[1] * 0.24
+            nbrs = [b if a == i_ni else a for a, b in frame_chain_edges if a == i_ni or b == i_ni]
+            for nb in nbrs[:2]:
+                pn = pts[nb]
+                draw_silk_curve([(pA[0] * 0.62 + pn[0] * 0.38, pA[1] * 0.62 + pn[1] * 0.38), (mx, my)], base_val=148, width_px=3, bead_amp=0.18)
+
+        for i_ni, j_ni in frame_chain_edges:
+            draw_silk_curve([tuple(pts[i_ni]), tuple(pts[j_ni])], base_val=192, width_px=4, bead_amp=0.16)
+
+        hub_start_r = median_R * 0.022
+        for si in range(n_spokes):
+            ux, uy = spoke_unit[si]
+            chain = [(hx + ux * hub_start_r, hy + uy * hub_start_r)]
+            for k in range(n_max_rings):
+                if (si, k) in spoke_ring_xy:
+                    p = spoke_ring_xy[(si, k)]
+                    chain.append((p[0], p[1]))
+            chain.append(spoke_end_xy[si])
+            draw_silk_curve(chain, base_val=164, width_px=3, bead_amp=0.18)
+
+        hub_rings = [median_R * f for f in (0.022, 0.044, 0.068, 0.094, 0.118)]
+        prev_hr = None
+        for ri_idx, hr in enumerate(hub_rings):
+            cur_pts = [(hx + spoke_unit[si][0] * hr * rng.uniform(0.86, 1.15), hy + spoke_unit[si][1] * hr * rng.uniform(0.86, 1.15)) for si in range(n_spokes)]
+            for si in range(n_spokes):
+                if rng.random() < 0.90:
+                    draw_silk_curve([cur_pts[si], cur_pts[(si + 1) % n_spokes]], base_val=140 - ri_idx * 8, width_px=2, bead_amp=0.22)
+                if ri_idx <= 2 and prev_hr is not None and rng.random() < 0.45:
+                    draw_silk_curve([cur_pts[si], prev_hr[(si + 1) % n_spokes]], base_val=124, width_px=2, bead_amp=0.24)
+            prev_hr = cur_pts
+        for c_i in range(7):
+            s_a = (c_i * 3) % n_spokes
+            s_b = (s_a + n_spokes // 2 + (c_i % 2)) % n_spokes
+            p_a = (hx + spoke_unit[s_a][0] * hub_rings[0], hy + spoke_unit[s_a][1] * hub_rings[0])
+            p_b = (hx + spoke_unit[s_b][0] * hub_rings[0], hy + spoke_unit[s_b][1] * hub_rings[0])
+            draw_silk_curve([p_a, (hx + rng.uniform(-0.004, 0.004), hy + rng.uniform(-0.004, 0.004)), p_b], base_val=130, width_px=2, bead_amp=0.20)
+
+        for ka, kb, adhere in spiral_chords:
+            pa, pb = spoke_ring_xy[ka], spoke_ring_xy[kb]
+            clen = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
+            mx, my = 0.5 * (pa[0] + pb[0]), 0.5 * (pa[1] + pb[1]) + clen * rng.uniform(0.035, 0.082)
+            if adhere and (ka[0], ka[1] - 1) in spoke_ring_xy and (kb[0], kb[1] - 1) in spoke_ring_xy:
+                pa_in, pb_in = spoke_ring_xy[(ka[0], ka[1] - 1)], spoke_ring_xy[(kb[0], kb[1] - 1)]
+                draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=152, width_px=3, bead_amp=0.25)
+            else:
+                curve = [((1 - t) ** 2 * pa[0] + 2 * (1 - t) * t * mx + t ** 2 * pb[0], (1 - t) ** 2 * pa[1] + 2 * (1 - t) * t * my + t ** 2 * pb[1]) for t in (0.0, 0.25, 0.5, 0.75, 1.0)]
+                draw_silk_curve(curve, base_val=144, width_px=2, bead_amp=0.26)
+
+        im1024 = canvas.resize((1024, 1024), Image.Resampling.LANCZOS)
+        a = np.asarray(im1024, dtype=np.float32) / 255.0
+        # Pure 4x->1x LANCZOS subpixel antialiasing with ZERO Gaussian blur halo (prevents BC3 grey fringe)!
+        alpha = np.clip((np.maximum(a, 0.0) ** 0.88) * 0.48, 0.0, 0.48)
+        alpha[alpha < 0.018] = 0.0
+        return alpha
 
     def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
         rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
-        rgba[:, :, 0] = 216
-        rgba[:, :, 1] = 220
-        rgba[:, :, 2] = 224
+        rgba[:, :, 0] = 214
+        rgba[:, :, 1] = 218
+        rgba[:, :, 2] = 222
         rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
-        ddna = height_to_ddna(alpha_01, strength=1.2, smoothness=0.72)
+        ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
         save_tif_pair(out_tifs, stem, rgba, ddna)
         write_single_submtl_and_cdf(
             rel, stem, "", "", comment,
@@ -534,31 +782,59 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
             opacity=0.99, indirect="0.46,0.47,0.48",
         )
 
-    # 3A. Gap / post / branch bridge orb-web (`moonshine_orb_web`)
-    edge_fade = np.clip((510.0 - rr_g) / 68.0, 0.0, 1.0)
-    alpha_gap = np.clip((s_mip - 0.028) * 1.35, 0.0, 0.54) * edge_fade
+    # 3A. Bridge / gap / branch orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`)
+    #     All mooring threads terminate strictly on the LEFT (`u = 0.0`) and RIGHT (`u = 1.0`) vertical
+    #     substrates, with a sagging catenary top bridge thread across the open span (no floating sky spikes!).
+    alpha_gap = render_vectorized_orb_web(
+        seed=1403,
+        hub_uv=(0.50, 0.46),
+        frame_poly=[(0.16, 0.14), (0.50, 0.17), (0.84, 0.15), (0.87, 0.50), (0.80, 0.84), (0.50, 0.86), (0.20, 0.83), (0.13, 0.49)],
+        mooring_specs=[
+            (0, [(0.0, 0.04), (0.0, 0.13)]),
+            (2, [(1.0, 0.05), (1.0, 0.14)]),
+            (3, [(1.0, 0.51)]),
+            (4, [(1.0, 0.87), (1.0, 0.96)]),
+            (6, [(0.0, 0.85), (0.0, 0.95)]),
+            (7, [(0.0, 0.50)]),
+        ],
+        extra_wall_ties=[
+            (7, 0.45, (0.0, 0.30)),
+            (2, 0.55, (1.0, 0.31)),
+        ],
+        n_spiral_turns=25,
+        wear_prob=0.065,
+    )
     write_gossamer_web(
         "moonshine_orb_web", alpha_gap,
-        "Photo-derived gossamer radial orb-web (bridge) — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
+        "Photo-traced spring-relaxed gossamer radial orb-web (bridge) — traced from NPS Russell Cave PD photo",
     )
 
-    # 3B. 90-degree corner / wall-ceiling / eave warped orb-web (`moonshine_orb_web_corner`)
-    #     Top-left UV `(u=0, v=0)` maps to the physical 90-deg corner `(0, 0, 0)`; web hub sits at `(0.34, 0.34)`
-    u_c = cx_g / 1023.0
-    v_c = cy_g / 1023.0
-    sx_raw = 512.0 + (u_c - 0.34) * 980.0
-    sy_raw = 512.0 + (v_c - 0.34) * 980.0
-    in_bounds = ((sx_raw >= 1.0) & (sx_raw <= 1022.0) & (sy_raw >= 1.0) & (sy_raw <= 1022.0)).astype(np.float32)
-    sx_c = np.clip(sx_raw, 0, 1023).astype(np.int32)
-    sy_c = np.clip(sy_raw, 0, 1023).astype(np.int32)
-    diag_c = u_c + v_c - 0.22 * np.sqrt(np.maximum(0.0, u_c * v_c))
-    corner_mask = np.clip((0.96 - diag_c) / 0.14, 0.0, 1.0) * in_bounds
-    alpha_corner = np.clip((s_mip[sy_c, sx_c] - 0.028) * 1.35, 0.0, 0.54) * corner_mask
+    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.34, 0.34)`)
+    alpha_corner = render_vectorized_orb_web(
+        seed=1407,
+        hub_uv=(0.34, 0.34),
+        frame_poly=[(0.08, 0.08), (0.46, 0.05), (0.91, 0.06), (0.64, 0.52), (0.06, 0.91), (0.05, 0.46)],
+        mooring_specs=[
+            (0, [(0.0, 0.0), (0.11, 0.0), (0.0, 0.11)]),
+            (1, [(0.45, 0.0), (0.50, 0.0)]),
+            (2, [(0.99, 0.0), (0.90, 0.0)]),
+            (4, [(0.0, 0.99), (0.0, 0.90)]),
+            (5, [(0.0, 0.45), (0.0, 0.50)]),
+        ],
+        extra_wall_ties=[
+            (0, 0.5, (0.26, 0.0)),
+            (1, 0.5, (0.70, 0.0)),
+            (4, 0.5, (0.0, 0.70)),
+            (5, 0.5, (0.0, 0.26)),
+        ],
+        n_spiral_turns=24,
+        wear_prob=0.075,
+    )
     write_gossamer_web(
         "moonshine_orb_web_corner", alpha_corner,
-        "Photo-derived gossamer 90-deg corner orb-web — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
+        "Photo-traced spring-relaxed gossamer 90-deg corner orb-web — traced from NPS Russell Cave PD photo",
     )
-    print("built Phase 3 spiders & photo-derived orb-webs")
+    print("built Phase 3 spiders & photo-traced vectorized orb-webs")
 
 
 def build_phase4_mammals_and_glowworm(unpack: Path, out_tifs: Path) -> None:
