@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- European Fire Salamander (Salamandra salamandra) — snowmuffin rig -->
+<Material MtlFlags="524592" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.48,0.48,0.48" Specular="0.018,0.018,0.019" Opacity="1.00" Shininess="42" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_amphibian/moonshine_fire_salamander_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_amphibian/moonshine_fire_salamander_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+		<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.35,0.35,0.38" Specular="0.028,0.028,0.030" Opacity="1" Shininess="52" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_amphibian/moonshine_fire_salamander_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_amphibian/moonshine_fire_salamander_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+	</SubMaterials>
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>

@@ -51,48 +51,45 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
   - Dedicated `moonshine_odonata.chr` skeleton (head, thorax, segmented abdomen, tucked raptorial legs, and 4 independent fore/hind wing chains) + 4 `.caf` clips (`odonata_fly_dart.caf`, `odonata_hover.caf`, `dragonfly_perch.caf`, `demoiselle_perch.caf`).
   - Real-time water discovery via `Moonshine.StickWaterDepth(pt)` (`AI.IsPointInWaterRegion`) scanning `2.5–15 m` around Henry; perches on waterside blooms/reeds or hovers/skims directly over `waterZ`.
 
-#### Phase 1B: Pond Frogs & Rainy-Weather Fire Salamanders (Amphibia)
+#### Phase 1B: Pond Frogs & Rainy-Weather Fire Salamanders (Amphibia) — *Implemented*
 - **Species:**
-  1. **Edible Green Water Frog (*Pelophylax kl. esculentus*, *skokan zelený*):** Bright grass-green with dark spots and pale dorsal stripe (`75 mm`). Sits along pond/stream shorelines (`Moonshine.StickShoreline`) with pulsing throat sac (`frog_idle.caf`); when Henry approaches within `3.8 m`, leaps along a ballistic arc (`frog_jump.caf`) into `depth >= 0.22 m` water, triggers a splash, and dives/fades beneath `waterZ`.
-  2. **Fire Salamander (*Salamandra salamandra*, *mlok skvrnitý*):** Glossy black with vivid yellow blotches (`165 mm`). Spawns **specifically during or shortly after rain** (`rain > 0.005` or damp forest shade) on woodland paths and Trosky ravines, walking with a slow 10-bone lateral gait (`salamander_walk.caf`).
+  1. **Edible Green Water Frog (*Pelophylax kl. esculentus*, *skokan zelený*) & Marsh Frog (*P. ridibundus*):** Commercial rigged `moonshine_frog.chr` (`cg-bob` Animated Frog). Sits along pond/stream shorelines (`Moonshine.StickShoreline`, `frog_idle.caf`) with occasional `a_l_frogs01..04` croaks; when Henry approaches within `3.6 m` (or sprints/draws weapon within `5.2 m`), leaps along a ballistic arc (`frog_jump.caf`) into `depth >= 0.20 m` water, triggers `f_n_water_ground_splash`, and dives/fades beneath `waterZ`.
+  2. **Fire Salamander (*Salamandra salamandra*, *mlok skvrnitý*):** Commercial rigged `moonshine_salamander.chr` (`snowmuffin` Salamandra_LOD2). Spawns **specifically during rain** (`rain > 0.005`) or damp early-morning/dusk shaded paths, walking along two-point terrain-aligned slopes (`salamander_walk.caf` <-> `salamander_idle.caf`).
 
 ---
 
-### Phase 2 — Sunny Banks, Rocks & Stone Walls (Reptilia)
+### Phase 2 — Sunny Banks, Rocks & Stone Walls (Reptilia) — *Implemented*
 
-#### Grass Snakes (*Natrix natrix*) & Variants
-- **Species on shared `moonshine_snake.chr` (16-bone spine + jaw/forked tongue):**
-  1. **Grass Snake (*Natrix natrix*, *užovka obojková*):** Olive-slate (`85 cm`) with cream-yellow and black neck collar; basks coiled near pond banks, ditches, and farmstead compost heaps (`snake_coil_bask.caf` with periodic tongue flick). Startles into sinusoidal slither (`snake_slither.caf`) into reeds or **swims across `waterZ`** (`snake_swim.caf` with head elevated `2.5 cm`).
-  2. **Slow Worm (*Anguis fragilis*, *slepýš křehký*):** Smooth bronze-copper legless lizard (`38 cm`, `0.45×` scale) on woodland tracks.
-  3. **European Adder (*Vipera berus*, *zmije obecná*):** Stockier grey/brown with dark dorsal zigzag (`58 cm`) on sunny rocky/heather clearings in Trosky.
-- **Slope conformity:** Two-point (`head` + `tail`, `~0.55 m` baseline) `Physics.RayWorldIntersection` raycast aligns root pitch and roll to uneven pond banks so neither head nor tail clips or floats.
+#### Grass Snakes (*Natrix natrix*), Slow Worms & European Adders
+- **Species on commercial rigged `moonshine_natrix.chr` & `moonshine_vipera.chr` (`snowmuffin`):**
+  1. **Grass Snake (*Natrix natrix*, *užovka obojková*):** Olive-slate (`77 cm`) with cream-yellow and black neck collar; basks near pond banks (`natrix_idle.caf`), startles into slither (`natrix_slither.caf`), and **swims smoothly across `waterZ`** when entering water (`StickWaterDepth > 0.08`).
+  2. **Slow Worm (*Anguis fragilis*, *slepýš křehký*):** Smooth bronze-copper morph (`0.50×` scale on `moonshine_natrix.chr`) on woodland tracks.
+  3. **European Adder (*Vipera berus*, *zmije obecná*):** Stockier grey/brown with dark dorsal zigzag (`58 cm`, `moonshine_vipera.chr`) on sunny rocky/dry clearings.
+- **Slope conformity:** Two-point `M.WlifeGroundPose` raycast aligns root pitch and roll to uneven banks so neither head nor tail clips or floats.
 
-#### Sand Lizards (*Lacerta agilis* — *Ještěrka obecná*)
-- Emerald-flanked breeding males and brown-patterned females (`18 cm`) aligned to sunny rock, stone-wall, woodpile, and wayside-shrine surface normals; idle head-bobs + rapid `2.0 m/s` crevice dart when approached within `3.0 m`.
-
----
-
-### Phase 3 — Eaves, Hedgerows & Cellars (Arachnida)
-
-1. **Cross Orb-Weaver (*Araneus diadematus*, *křižák obecný*) & Four-Spot Orb-Weaver (*A. quadratus*):**
-   - Paired **gossamer radial orb-web alpha quad** + `35 mm` spider anchored under cottage eaves, porch posts, window corners, and hedgerow gaps (`moonshine_spider.chr`, 8-leg tetrapod gait).
-   - Catches morning sun and lantern light at eye level; retreats rapidly up a radial silk thread into the eave if Henry steps within `1.0 m` or waves a torch.
-2. **Barn & Cellar Funnel-Weavers (*Tegenaria domestica* / *Eratigena atrica*, *pokoutník domácí / tmavý*):**
-   - Wall-normal aligned (`hit.normal`) on stone cellar walls, silver-mine adits, and barn timbers; freezes briefly in torchlight before scurrying into a mortar joint/corner and fading out.
+#### Sand Lizards (*Lacerta agilis*) & Wall Lizards (*Podarcis muralis*)
+- Commercial rigged `moonshine_lizard.chr` (`snowmuffin` Podarcis_muralis_LOD2) textured for both emerald-flanked breeding-male Bohemian Sand Lizards (`sand_lizard`, `1.08×`) and mottled Common Wall Lizards (`wall_lizard`, `1.0×`); alternates `lizard_idle.caf` with quick repositions and darts away at `~1.8 m/s` when approached within `2.8 m`.
 
 ---
 
-### Phase 4 — Dusk Gardens, Woodland Canopies & Night Woods
+### Phase 3 — Eaves, Hedgerows & Cellars (Arachnida) — *Implemented*
+
+1. **Cross Orb-Weaver (*Araneus diadematus*, *křižák obecný*):**
+   - Paired gossamer radial orb-web (`moonshine_orb_web.cgf`) + 25-bone `moonshine_spider.chr` (`spider_orb.skin`, CC0 GBIF `6195603252`) suspended head-down at the hub under outdoor eaves, posts, and hedgerows (`M.WlifeFindSpiderSpot`); retreats rapidly up the web (`spider_walk.caf`) if Henry steps within `1.05 m` or draws a weapon.
+2. **Barn & Cellar Funnel-Weaver (*Tegenaria domestica*, *pokoutník domácí*):**
+   - Wall-normal aligned via `M.WlifeAnglesFromBasis` (`spider_funnel.skin`, CC0 GBIF `6130363489`/`6185215906`), active **indoors / cellars / barns** as well as shaded exterior stone walls; scurries along the wall plane when approached within `1.85 m`.
+
+---
+
+### Phase 4 — Dusk Gardens, Woodland Canopies & Night Woods — *Implemented*
 
 1. **Northern White-Breasted Hedgehog (*Erinaceus roumanicus*, *ježek východní*):**
-   - Forages along village fences, orchards, and gardens at dusk/night (`hedgehog_waddle.caf`).
-   - **Stationary startle defense:** Curls into a breathing spiny ball (`hedgehog_curl.caf`) when Henry or Mutt comes within `2.8 m`, uncurling once the player moves away — avoiding complex obstacle pathfinding.
+   - Commercial rigged `moonshine_hedgehog.chr` (`katerynabondarenko`). Forages at dusk and night (`hedgehog_walk.caf`) and curls defensively (`hedgehog_curl.caf` -> `hedgehog_ball_idle.caf`) whenever Henry or Mutt comes within `2.8 m`, uncurling once clear (`> 4.8 m`).
 2. **Eurasian Red Squirrel (*Sciurus vulgaris*, *veverka obecná*):**
-   - Both rufous-red and native Bohemian dark chocolate-brown/black morphs (`~35%`) with white bellies and ear tufts.
-   - Offline `terrain.pak` tree-trunk extractor indexes `(x, y, z, radius)` of mature oak, beech, and pine trunks.
-   - Scoped 3-state loop: **(1) ground nut-nibbling near trunk base -> (2) 2–3 bounding hops to trunk when approached within `8 m` -> (3) helical climb up cylindrical bark (`z = 0.2 -> 4.5 m`) with one pause to peek/flick tail before fading into canopy foliage** (no fragile branch-to-branch jumping).
-3. **Midsummer Glow-Worms (*Phausis splendidula* / *Lampyris noctiluca*, *svatojánská muška*):**
-   - Soft steady chartreuse-gold emissive points (`Illum` glow, zero dynamic shadow/light cost) drifting slowly above damp dark woodland edges and brooks away from town torches.
+   - Commercial rigged `moonshine_squirrel.chr` (`animated3d` Squirrel_A3 + procedural ear tufts), supporting both rufous (`red_squirrel`, 65%) and native Bohemian dark morphs (`dark_squirrel`, 35%).
+   - Dynamic vertical trunk discovery (`M.WlifeFindTreeTrunk`) drives a 3-state loop: `sq_forage` (`squirrel_eat`/`squirrel_idle`) -> `sq_bound` (`squirrel_run` to trunk base within `6.5 m`) -> `sq_climb` (aligned vertically up the bark via `WlifeAnglesFromBasis`, pausing once at `~2.6 m` to peek before fading into the canopy).
+3. **Midsummer Glow-Worms (*Lampyris noctiluca*, *svatojánská muška*):**
+   - Emissive segmented `moonshine_glowworm.cgf` (`SubMtl2` chartreuse `560 nm` glow) + subtle non-shadow `0.35 m` point light (`nCastShadows = 0`) along dark night brooks away from town torches.
 
 ---
 
@@ -102,13 +99,20 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
 mod/
   WILDLIFE_PLAN.md                                         # This plan
   assets/pak/
-    Scripts/mods/moonshine_wildlife.lua                    # Modular runtime spawner & state machines
+    Scripts/mods/moonshine_wildlife.lua                    # Modular runtime spawner & state machines (Phases 1A–4)
     Objects/characters/animals/moonshine_odonata/          # Phase 1A Odonata (.chr, .chrparams, .skin, .cdf, .mtl, .dds)
-    Animations/animals/moonshine_odonata/                  # Phase 1A .caf clips
+    Objects/characters/animals/moonshine_amphibian/        # Phase 1B Frogs & Fire Salamander
+    Objects/characters/animals/moonshine_reptile/          # Phase 2 Grass Snake, Slow Worm, Adder, Sand & Wall Lizards
+    Objects/characters/animals/moonshine_spider/           # Phase 3 Cross Orb-Weaver, Funnel-Weaver & Orb-Web CGF
+    Objects/characters/animals/moonshine_mammal/           # Phase 4 Hedgehog, Red/Dark Squirrels & Glow-Worm CGF
+    Animations/animals/moonshine_{odonata,amphibian,reptile,spider,mammal}/  # Compiled .caf clips
   harness/
-    wildlife_cases.lua                                     # LuaJIT unit tests for moonshine_wildlife.lua
+    wildlife_cases.lua                                     # LuaJIT unit tests across all phases
 tools/
-  build_odonata_rigs_wl1.py                                # Headless Blender 4.3 + BCry + rc.exe Odonata rig/DDS builder
+  build_odonata_rigs_wl1.py                                # Headless Blender 4.3 + BCry Odonata rig builder
   build_odonata_anims.py                                   # Loose .caf & .chrparams builder for moonshine_odonata
   odonata_textures.py                                      # CC specimen/atlas texture & vein-normal builder
+  build_wildlife_rigs_wl1.py                               # Headless Blender 4.3 + BCry Phases 1B–4 rig/CGF exporter
+  build_wildlife_anims.py                                  # Roll-independent .caf compiler for Phases 1B–4
+  wildlife_textures.py                                     # Phases 1B–4 .tif/.mtl/.cdf builder (commercial + CC0 refs)
 ```

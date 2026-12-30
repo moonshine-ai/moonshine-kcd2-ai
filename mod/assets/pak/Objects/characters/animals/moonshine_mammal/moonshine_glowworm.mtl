@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Midsummer Glow-Worm (Lampyris noctiluca) -->
+<Material MtlFlags="524592" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.44,0.42,0.40" Specular="0.010,0.010,0.010" Opacity="1" Shininess="18" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_mammal/moonshine_glowworm_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_mammal/moonshine_glowworm_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+		<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000000000000" StringGenMask="" SurfaceType="" MatTemplate="" Diffuse="0.95,1.00,0.55" Specular="0.010,0.020,0.005" Emissive="0.58,1.00,0.18" GlowAmount="2.8" Opacity="1" Shininess="12" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_mammal/moonshine_glowworm_diff.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="1.0,1.0,1.0" />
+		</Material>
+	</SubMaterials>
+</Material>

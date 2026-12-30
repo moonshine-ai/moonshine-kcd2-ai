@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Northern White-Breasted Hedgehog (Erinaceus roumanicus) — katerynabondarenko rig -->
+<Material MtlFlags="524592" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.46,0.45,0.44" Specular="0.008,0.008,0.008" Opacity="1.00" Shininess="14" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_mammal/moonshine_hedgehog_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_mammal/moonshine_hedgehog_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+	</SubMaterials>
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.35,0.35,0.35" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>

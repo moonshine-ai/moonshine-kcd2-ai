@@ -36,7 +36,9 @@ case("wildlife_odonata_waterside_ecology_and_species_selection", function(E, M, 
 	local dryInfo = M.WlifeScanWaterside(player:GetWorldPos(), true)
 	check(dryInfo ~= nil and dryInfo.hasWater == false, "dry upland reports hasWater == false")
 	M.UpdateWildlife(player:GetWorldPos())
-	check(#M.wlifeActive == 0, "no Odonata may spawn away from water")
+	local odoDry = 0
+	for _, w in ipairs(M.wlifeActive) do if w.taxon == "odonata" then odoDry = odoDry + 1 end end
+	check(odoDry == 0, "no Odonata may spawn away from water, got " .. tostring(odoDry))
 
 	-- 2. Narrow shallow forest brook (`depth = 0.28 m` along a 2.5m-wide strip `x in [502..504.5]`):
 	--    classified as `"stream"`, favoring Beautiful Demoiselle (`demoiselle`) and Broad-Bodied Chaser!
@@ -102,14 +104,18 @@ case("wildlife_odonata_flight_hover_perch_no_shadow_and_weather_guards", functio
 	E.advance(650)
 	check(#M.wlifeActive == 0, "diurnal Odonata fade out cleanly after nightfall, got " .. tostring(#M.wlifeActive))
 
-	-- Rain suppresses Odonata immediately
+	-- Rain suppresses Odonata cleanly via smooth fade
 	E.hour = 13.0
 	E.rain = 0.0
 	M.UpdateWildlife(player:GetWorldPos())
-	check(#M.wlifeActive >= 2, "Odonata respawn in sunny weather")
+	local odoSunny = 0
+	for _, w in ipairs(M.wlifeActive) do if w.taxon == "odonata" then odoSunny = odoSunny + 1 end end
+	check(odoSunny >= 2, "Odonata respawn in sunny weather")
 	E.rain = 0.08
-	E.advance(100)
-	check(#M.wlifeActive == 0, "rain immediately suppresses active Odonata")
+	E.advance(600)
+	local odoRain = 0
+	for _, w in ipairs(M.wlifeActive) do if w.taxon == "odonata" then odoRain = odoRain + 1 end end
+	check(odoRain == 0, "rain suppresses active Odonata cleanly, got " .. tostring(odoRain))
 end)
 
 case("wildlife_shared_ambient_pool_5_entity_cap_with_butterflies", function(E, M, check)
@@ -138,6 +144,174 @@ case("wildlife_shared_ambient_pool_5_entity_cap_with_butterflies", function(E, M
 	E.advance(600)
 	local _, totalLive = M.AmbientActiveCount()
 	check(totalLive <= 5, "faded-out excess creatures removed from world within 0.6s, got " .. tostring(totalLive))
+end)
+
+case("wildlife_phase1b_frogs_splash_and_rainy_salamander", function(E, M, check)
+	-- 1. Pond frog on shoreline leaps along a ballistic arc into water + triggers `f_n_water_ground_splash`!
+	setupWaterside(E, M, 610.0, 610.0, 95.0, 14.0, function(pt)
+		if pt.y >= 615.0 then return 0.90 end
+		return -1000
+	end)
+	local frog = M.WlifeSpawnAmphibian("edible_frog", { x = 610.0, y = 614.6, z = 95.0 },
+		{ x = 610.0, y = 616.2, waterZ = 95.90, depth = 0.90 }, player:GetWorldPos(), M.Now())
+	check(frog ~= nil and frog.state == "frog_sit", "edible_frog spawned sitting on shoreline")
+	check(frog.ent.castsShadow == false and (frog.ent:GetFlags() % 4) < 2, "frog casts no world shadow")
+
+	-- Approach within 3.6 m -> leaps along ballistic arc into water & splashes!
+	M.wlifeLastSound = nil
+	player:SetWorldPos({ x = 610.0, y = 612.0, z = 95.0 })
+	E.advance(80)
+	check(frog.state == "frog_leap", "approaching shoreline frog triggers ballistic frog_leap, got " .. tostring(frog.state))
+	E.advance(800)
+	check(M.wlifeLastSound ~= nil and M.wlifeLastSound.trigger == "f_n_water_ground_splash",
+		"frog water entry triggers f_n_water_ground_splash, got " .. tostring(M.wlifeLastSound and M.wlifeLastSound.trigger))
+	E.advance(600)
+	check(System.GetEntityByName(frog.name) == nil, "dived frog fades out and removes cleanly beneath waterZ")
+
+	-- 2. Fire salamander emerges specifically during rain (`E.rain = 0.15`) while diurnal insects/reptiles suppress!
+	setupWaterside(E, M, 620.0, 620.0, 100.0, 14.0, -1000)
+	E.rain = 0.15
+	M.UpdateWildlife(player:GetWorldPos())
+	local sal = nil
+	for _, w in ipairs(M.wlifeActive) do
+		if w.species == "fire_salamander" then sal = w end
+	end
+	check(sal ~= nil, "fire_salamander spawns during rainfall (E.rain = 0.15)")
+	check(sal.ent.castsShadow == false and (sal.ent:GetFlags() % 4) < 2, "salamander casts no world shadow")
+	local x0, y0 = sal.pos.x, sal.pos.y
+	E.advance(400)
+	local moved = math.sqrt((sal.pos.x - x0) ^ 2 + (sal.pos.y - y0) ^ 2)
+	check(moved > 0.005 and not sal.fadingOut, "fire_salamander stays active and crawls during rain, moved=" .. tostring(moved))
+end)
+
+case("wildlife_phase2_snakes_swim_and_lizards_dart", function(E, M, check)
+	-- 1. Two-point slope conformity on sloped bank (`z = 100 + 0.25 * (y - 700)`)
+	setupWaterside(E, M, 700.0, 700.0, 100.0, 13.5, function(pt)
+		if pt.y >= 705.2 then return 0.65 end
+		return -1000
+	end)
+	E.floorAt = nil
+	E.terrainZ = function(x, y) return 100.0 + 0.25 * (y - 700.0) end
+	local gz, ang = M.WlifeGroundPose(700.0, 702.0, 100.5, { x = 0, y = 1, z = 0 }, 0.28)
+	check(math.abs(gz - 100.5) < 0.05 and ang.x > 0.15,
+		string.format("two-point slope alignment pitches uphill (gz=%.2f, pitch=%.3f)", gz, ang.x))
+
+	-- 2. Grass snake startles and smoothly enters surface swimming (`rep_swim`) when reaching water!
+	E.terrainZ = 100.0
+	E.floorAt = 100.0
+	local gs = M.WlifeSpawnReptile("grass_snake", { x = 700.0, y = 704.9, z = 100.0 },
+		{ x = 0, y = 1, z = 0 }, player:GetWorldPos(), M.Now())
+	check(gs ~= nil and gs.state == "rep_bask", "grass_snake spawned basking on bank")
+	check(gs.ent.castsShadow == false and (gs.ent:GetFlags() % 4) < 2, "grass_snake casts no world shadow")
+	player:SetWorldPos({ x = 700.0, y = 702.5, z = 100.0 })
+	E.advance(120)
+	check(gs.state == "rep_flee" or gs.state == "rep_swim", "approaching grass_snake startles into flee/swim, got " .. tostring(gs.state))
+	E.advance(1200)
+	check(gs.state == "rep_swim", "grass_snake transitions into surface swimming on water entry, got " .. tostring(gs.state))
+
+	-- 3. Sand lizard darts briskly away when approached within 2.8 m
+	local liz = M.WlifeSpawnReptile("sand_lizard", { x = 705.0, y = 700.0, z = 100.0 },
+		{ x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	check(liz ~= nil and liz.state == "rep_bask", "sand_lizard spawned basking")
+	local lx0 = liz.pos.x
+	player:SetWorldPos({ x = 703.2, y = 700.0, z = 100.0 })
+	E.advance(300)
+	check(liz.state == "rep_flee" and liz.pos.x > lx0 + 0.3,
+		string.format("sand_lizard darts briskly away on approach (state=%s, dx=%.2f)", tostring(liz.state), liz.pos.x - lx0))
+end)
+
+case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, check)
+	-- 1. Outdoor porch/eave walls spawn Cross Orb-Weaver + paired non-shadow radial silk web (`moonshine_orb_web`)
+	setupWaterside(E, M, 800.0, 800.0, 110.0, 14.0, -1000)
+	E.walls = {
+		{ 798.0, 803.0, 802.0, 803.0, zMin = 109.0, zMax = 114.0 },
+	}
+	local spot = M.WlifeFindSpiderSpot(player:GetWorldPos(), player, false)
+	check(spot ~= nil, "WlifeFindSpiderSpot discovers outdoor eave/wall anchor")
+	local orb = M.WlifeSpawnSpider("cross_spider", spot, player:GetWorldPos(), M.Now())
+	check(orb ~= nil and orb.webEnt ~= nil, "cross_spider spawns paired moonshine_orb_web.cgf entity")
+	check(orb.ent.castsShadow == false and orb.webEnt.castsShadow == false,
+		"neither cross_spider nor moonshine_orb_web casts world shadows")
+	local webName = orb.webName
+
+	-- Close approach causes orb-weaver to retreat rapidly up the web toward the eave
+	local zHub = orb.pos.z
+	player:SetWorldPos({ x = orb.pos.x, y = orb.pos.y - 0.65, z = 110.0 })
+	E.advance(300)
+	check(orb.state == "orb_retreat" or orb.state == "orb_eave_hide", "close approach triggers orb_retreat")
+	check(orb.pos.z > zHub + 0.04, "orb-weaver climbs upward along web radius")
+
+	-- Cleanup removes both spider AND paired silk web cleanly
+	M.CleanupAllWildlife("test_web_cleanup")
+	check(System.GetEntityByName(webName) == nil, "paired moonshine_orb_web removed on cleanup")
+
+	-- 2. Indoors / cellar niche: Barn/Cellar Funnel-Weaver (`house_spider`) stays active indoors and scurries on wall!
+	setupWaterside(E, M, 810.0, 810.0, 110.0, 22.0, -1000)
+	E.indoors = true
+	E.interior = true
+	E.walls = {
+		{ 808.0, 812.5, 812.0, 812.5, zMin = 109.0, zMax = 114.0 },
+	}
+	M.UpdateWildlife(player:GetWorldPos())
+	local hs = nil
+	for _, w in ipairs(M.wlifeActive) do
+		if w.species == "house_spider" then hs = w end
+	end
+	check(hs ~= nil, "house_spider spawns indoors on cellar/barn wall")
+	check(hs.ent.castsShadow == false, "house_spider casts no world shadow")
+	E.walls = {}
+end)
+
+case("wildlife_phase4_hedgehog_curl_squirrel_climb_and_glowworm", function(E, M, check)
+	-- 1. Dusk/night Hedgehog waddles and curls into a spiny ball (`hedgehog_curl` -> `hedgehog_ball_idle`) within 2.8 m!
+	setupWaterside(E, M, 900.0, 900.0, 115.0, 21.5, -1000)
+	local hog = M.WlifeSpawnHedgehog({ x = 900.0, y = 904.5, z = 115.0 }, { x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	check(hog ~= nil and hog.state == "hog_walk", "hedgehog spawns waddling at dusk/night")
+	check(hog.ent.castsShadow == false and (hog.ent:GetFlags() % 4) < 2, "hedgehog casts no world shadow")
+
+	player:SetWorldPos({ x = 900.0, y = 902.5, z = 115.0 })
+	E.advance(120)
+	check(hog.state == "hog_curling", "approaching within 2.8 m triggers hedgehog_curl, got " .. tostring(hog.state))
+	E.advance(3200)
+	check(hog.state == "hog_ball", "hedgehog transitions into stationary hog_ball after curl, got " .. tostring(hog.state))
+
+	player:SetWorldPos({ x = 900.0, y = 895.0, z = 115.0 })
+	E.advance(120)
+	check(hog.state == "hog_walk", "hedgehog uncurls and resumes waddling once Henry moves > 4.8 m away")
+
+	-- 2. Daytime Eurasian Red Squirrel: 3-state loop (`sq_forage` -> `sq_bound` -> vertical `sq_climb` -> canopy fade)!
+	setupWaterside(E, M, 920.0, 920.0, 115.0, 13.0, -1000)
+	-- Slender vertical tree trunk (`0.5 m` wide face at `y = 925.5`, `z = 114..122`)
+	E.walls = {
+		{ 919.75, 925.5, 920.25, 925.5, zMin = 114.0, zMax = 122.0 },
+	}
+	local trunk = M.WlifeFindTreeTrunk(player:GetWorldPos(), player)
+	check(trunk ~= nil, "WlifeFindTreeTrunk detects slender vertical tree trunk")
+	local sq = M.WlifeSpawnSquirrel("red_squirrel", trunk, player:GetWorldPos(), M.Now())
+	check(sq ~= nil and sq.state == "sq_forage", "red_squirrel spawns foraging near trunk base")
+	check(sq.ent.castsShadow == false, "red_squirrel casts no world shadow")
+
+	-- Step within 6.5 m -> bounds to trunk -> climbs vertically up bark!
+	player:SetWorldPos({ x = 920.0, y = 921.5, z = 115.0 })
+	E.advance(120)
+	check(sq.state == "sq_bound", "squirrel bounds toward tree trunk when Henry comes within 6.5 m, got " .. tostring(sq.state))
+	E.advance(1200)
+	check(sq.state == "sq_climb" or sq.state == "sq_peek",
+		"squirrel transitions to vertical bark climb, got " .. tostring(sq.state))
+	check(sq.pos.z > trunk.z + 0.5, "squirrel climbs vertically up the trunk, z=" .. tostring(sq.pos.z))
+	E.walls = {}
+
+	-- 3. Dark-night Midsummer Glow-Worm spawns with non-shadow chartreuse Light and cleans up!
+	setupWaterside(E, M, 940.0, 940.0, 115.0, 23.0, function(pt)
+		if pt.y >= 944.0 then return 0.55 end
+		return -1000
+	end)
+	local gw = M.WlifeSpawnGlowworm({ x = 940.0, y = 943.5, z = 115.0 }, player:GetWorldPos(), M.Now())
+	check(gw ~= nil and gw.glowLight ~= nil, "glowworm spawns with paired chartreuse point light")
+	check(gw.ent.castsShadow == false, "glowworm casts no world shadow")
+	local glName = gw.glowLightName
+	M.CleanupAllWildlife("test_glow_cleanup")
+	check(System.GetEntityByName(glName) == nil, "glowworm paired point light removed cleanly on cleanup")
 end)
 
 return { cases = cases, order = order }

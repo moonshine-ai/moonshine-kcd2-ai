@@ -56,11 +56,16 @@ When you're outdoors and tired of steering on foot between quests and NPCs, you 
 - Opening and closing the map without choosing a new destination keeps your walk going; steering manually, pressing **B** / **Esc**, or entering combat cancels it. Starting from blocked locations (indoors, private/trespassing areas, combat) is disabled and shown grayed out with a notice.
 - To disable the feature, set `enabled = false` in `mods/moonshine_names/autopilot.cfg` (standalone Tier 1) or untick **On-foot autopilot travel** in **Settings** in the Moonshine companion app (Tier 2).
 
-### Butterflies, moths & waterside dragonflies
+### Bohemian ambient wildlife (butterflies, dragonflies, frogs, reptiles, spiders & mammals)
 
-Central Bohemian butterflies and moths visit wildflowers across Kuttenberg and Trosky during fair daytime hours — Peacocks, Red Admirals, Small Tortoiseshells, Swallowtails, Brimstones, Common Blues, Large Whites, Six-Spot Burnets, and hovering Hummingbird Hawkmoths — while Beautiful Demoiselles, Emperor Dragonflies, and Broad-Bodied Chasers patrol and perch along sunlit streams, millraces, and ponds, and nocturnal Garden Tiger moths cruise around eye height with natural vertical swoops and flock to lit handheld or fixed torches and lanterns after dark.
+Central Bohemian wildlife inhabits Kuttenberg and Trosky according to habitat, time of day, and weather (capped at five active ambient creatures near Henry so performance stays smooth):
 
-- Look at a nearby butterfly while unarmed and choose **Hold out hand** (**E** / **A**) to extend Henry's finger; the butterfly spirals over, rests gently on his fingertip for a variable few seconds before fluttering off on its own (or sooner if you walk on or press **X** / **B** to lower your hand).
+- **Butterflies & moths:** Peacocks, Red Admirals, Small Tortoiseshells, Swallowtails, Brimstones, Common Blues, Large Whites, Six-Spot Burnets, and hovering Hummingbird Hawkmoths visit wildflowers by day; nocturnal Garden Tiger moths cruise at eye height and flock to torches and lanterns after dark. Look at a nearby butterfly while unarmed and choose **Hold out hand** (**E** / **A**) to extend Henry's finger so it lands briefly before fluttering off.
+- **Waterside dragonflies & pond frogs:** Beautiful Demoiselles, Emperor Dragonflies, and Broad-Bodied Chasers patrol streams, millraces, and ponds; Edible Water Frogs and Marsh Frogs sit along shorelines and leap into the water with a splash when you approach.
+- **Rainy-weather fire salamanders:** Black-and-yellow Fire Salamanders emerge on damp forest paths and stream banks during rainfall and cool dawn/dusk hours.
+- **Reptiles:** Ringed Grass Snakes bask on pond banks and swim across the water when startled, alongside copper Slow Worms, European Adders, emerald Sand Lizards, and Wall Lizards on sunny banks and stone walls.
+- **Spiders:** Cross Orb-Weavers hang on gossamer radial webs under outdoor eaves and hedgerows, while Barn & Cellar Funnel-Weavers scurry across indoor stone walls and timbers.
+- **Mammals & midsummer glow-worms:** Northern White-Breasted Hedgehogs snuffle along village paths at dusk and curl into a spiny ball if Henry or Mutt gets close; Eurasian Red Squirrels (rufous and dark Bohemian morphs) forage near tree trunks and bound vertically up the bark into the canopy; Midsummer Glow-Worms softly light dark woodland brooks at night away from town torches.
 
 ### Quests & stories
 
@@ -811,8 +816,16 @@ in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
 ## Acknowledgements & Asset Credits
 
 - **"Saltarello"** and **"Estampie"** performed by **Fleurdelis Ensemble (Milosz Sienkiewicz)**, licensed via [Shockwave-Sound](https://www.shockwave-sound.com/).
-- **3D Butterfly Base Rig ("Low-Poly Monarch Butterfly — Fully Rigged for Blender")** by **Oleksandr_1987**, licensed via [RenderHub](https://www.renderhub.com/oleksandr-1987/low-poly-monarch-butterfly-fully-rigged-for-blender).
-- **Butterfly & Moth Wing/Body Specimen Photography** (derived into in-game `.dds` textures under open Creative Commons licences via [GBIF](https://www.gbif.org/)):
+- **3D Wildlife Rigs & Animations** licensed via [RenderHub](https://www.renderhub.com/):
+  - **Low-Poly Monarch Butterfly — Fully Rigged for Blender** by **Oleksandr_1987** ([RenderHub](https://www.renderhub.com/oleksandr-1987/low-poly-monarch-butterfly-fully-rigged-for-blender))
+  - **Animated Frog** by **cg-bob** ([RenderHub](https://www.renderhub.com/cg-bob/animated-frog)) — Edible Water Frog & Marsh Frog
+  - **Salamandra salamandra — Rigged 3D Animal** by **snowmuffin** ([RenderHub](https://www.renderhub.com/snowmuffin/salamandra-salamandra-rigged-3d-animal)) — European Fire Salamander
+  - **Natrix helvetica — Rigged 3D Animal** by **snowmuffin** ([RenderHub](https://www.renderhub.com/snowmuffin/natrix-helvetica-rigged-3d-animal)) — Grass Snake & Slow Worm
+  - **Vipera berus Male — Rigged 3D Animal** by **snowmuffin** ([RenderHub](https://www.renderhub.com/snowmuffin/vipera-berus-male-rigged-3d-animal)) — European Adder
+  - **Podarcis muralis — Rigged 3D Animal** by **snowmuffin** ([RenderHub](https://www.renderhub.com/snowmuffin/podarcis-muralis-rigged-3d-animal)) — Wall Lizard & Bohemian Sand Lizard
+  - **Realistic Animated Hedgehog** by **katerynabondarenko** ([RenderHub](https://www.renderhub.com/katerynabondarenko/realistic-animated-hedgehog)) — Northern White-Breasted Hedgehog
+  - **Squirrel A3 Animated** by **animated3d** ([RenderHub](https://www.renderhub.com/animated3d/squirrel-a3-animated)) — Eurasian Red Squirrel (rufous & dark Bohemian morphs)
+- **Wildlife & Arthropod Specimen Photography** (derived into in-game `.dds` textures under open Creative Commons licences via [GBIF](https://www.gbif.org/)):
   - **ETH Zürich Entomological Collection (`ETHZ`)** — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: cropped, matted, and mapped into 2D/3D wing UV atlases):
     - *Aglais io* (Peacock Butterfly, dorsal & ventral): `AZ12-0940` ([GBIF 5761521900](https://www.gbif.org/occurrence/5761521900))
     - *Vanessa atalanta* (Red Admiral, dorsal & ventral): `AZ12-0944` ([GBIF 5761670181](https://www.gbif.org/occurrence/5761670181))
@@ -829,6 +842,9 @@ in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
     - *Calopteryx virgo* (Beautiful Demoiselle): `TUZ111326` ([GBIF 3017509941](https://www.gbif.org/occurrence/3017509941))
     - *Anax imperator* (Emperor Dragonfly): `TUZ116000` ([GBIF 3017513894](https://www.gbif.org/occurrence/3017513894))
     - *Libellula depressa* (Broad-Bodied Chaser): `TUZ077455` ([GBIF 3017679867](https://www.gbif.org/occurrence/3017679867))
+  - **iNaturalist / GBIF Arachnid Reference Photography** — dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
+    - *Araneus diadematus* (European Cross Orb-Weaver, photographed by Scott Shanks): [GBIF 6195603252](https://www.gbif.org/occurrence/6195603252)
+    - *Tegenaria domestica* (Barn / Cellar Funnel-Weaver, photographed by Simon Thon & Chantal): [GBIF 6130363489](https://www.gbif.org/occurrence/6130363489), [GBIF 6185215906](https://www.gbif.org/occurrence/6185215906)
 
 ## Licence
 
