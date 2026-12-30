@@ -512,23 +512,31 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
     ) / 255.0
     s1024 = s1024 * np.clip(1.0 - np.clip((blur6 - 0.14) * 5.0, 0.0, 0.85), 0.15, 1.0)
 
+    # Gentle 1.1-px mip-safe silk halo so delicate photographic threads stay visible at 1..3 m
+    # without thickening into opaque cord (`max alpha ~ 0.54`, typical spiral strand ~ 0.24..0.38)!
+    s_halo = np.asarray(
+        Image.fromarray(np.clip(s1024 * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=1.15)),
+        dtype=np.float32,
+    ) / 255.0
+    s_mip = np.clip(0.88 * s1024 + 0.65 * s_halo, 0.0, 1.0)
+
     def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
         rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
-        rgba[:, :, 0] = 188
-        rgba[:, :, 1] = 192
-        rgba[:, :, 2] = 196
+        rgba[:, :, 0] = 216
+        rgba[:, :, 1] = 220
+        rgba[:, :, 2] = 224
         rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
-        ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
+        ddna = height_to_ddna(alpha_01, strength=1.2, smoothness=0.72)
         save_tif_pair(out_tifs, stem, rgba, ddna)
         write_single_submtl_and_cdf(
             rel, stem, "", "", comment,
-            diffuse="0.44,0.45,0.46", specular="0.014,0.015,0.016", shininess=32,
-            opacity=0.99, indirect="0.36,0.37,0.38",
+            diffuse="0.54,0.55,0.56", specular="0.018,0.019,0.020", shininess=34,
+            opacity=0.99, indirect="0.46,0.47,0.48",
         )
 
     # 3A. Gap / post / branch bridge orb-web (`moonshine_orb_web`)
     edge_fade = np.clip((510.0 - rr_g) / 68.0, 0.0, 1.0)
-    alpha_gap = np.clip((s1024 - 0.045) * 0.70, 0.0, 0.34) * edge_fade
+    alpha_gap = np.clip((s_mip - 0.028) * 1.35, 0.0, 0.54) * edge_fade
     write_gossamer_web(
         "moonshine_orb_web", alpha_gap,
         "Photo-derived gossamer radial orb-web (bridge) — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
@@ -542,7 +550,7 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
     sy_c = np.clip(512.0 + (v_c - 0.34) * 980.0, 0, 1023).astype(np.int32)
     diag_c = u_c + v_c - 0.22 * np.sqrt(np.maximum(0.0, u_c * v_c))
     corner_mask = np.clip((0.96 - diag_c) / 0.14, 0.0, 1.0)
-    alpha_corner = np.clip((s1024[sy_c, sx_c] - 0.045) * 0.70, 0.0, 0.34) * corner_mask
+    alpha_corner = np.clip((s_mip[sy_c, sx_c] - 0.028) * 1.35, 0.0, 0.54) * corner_mask
     write_gossamer_web(
         "moonshine_orb_web_corner", alpha_corner,
         "Photo-derived gossamer 90-deg corner orb-web — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
