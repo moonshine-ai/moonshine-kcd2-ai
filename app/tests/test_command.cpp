@@ -628,7 +628,7 @@ TEST_CASE("Co-patrons at Havel's Tavern: Christina Alder knows Paul Schmidt on W
     CHECK(loc_paul.display_name == "Paul Schmidt");
     CHECK(loc_paul.directive.find("@locate kkut_man_51 ") == 0);
     CHECK(loc_paul.directive.find("450,1440,3093.0,872.0,60.4") != std::string::npos);
-    CHECK(loc_paul.direction.find("Havel's tavern") != std::string::npos);
+    CHECK(loc_paul.direction.find("Emperor Charles Tavern") != std::string::npos);
     CHECK(loc_paul.direction.find("Ceska street") != std::string::npos);
     CHECK(loc_paul.direction.find("do not say you do not know them") != std::string::npos);
     CHECK(loc_paul.direction.find("chalice") == std::string::npos);
@@ -661,7 +661,7 @@ TEST_CASE("Co-patrons at Havel's Tavern: Christina Alder knows Paul Schmidt on W
         CHECK(acq.directive.empty());
         CHECK(acq.soul_name == "kkut_man_51");
         CHECK(acq.heard_token == "kkut_man_51");
-        CHECK(acq.direction.find("Havel's tavern") != std::string::npos);
+        CHECK(acq.direction.find("Emperor Charles Tavern") != std::string::npos);
         CHECK(acq.direction.find("chalice") == std::string::npos);
     }
 
@@ -737,7 +737,7 @@ TEST_CASE("Co-patrons at Havel's Tavern: Christina Alder knows Paul Schmidt on W
     REQUIRE(!dlg_llm.calls.empty());
     const std::string prompt_acq = dlg_llm.calls.back().messages.back().content;
     CHECK(prompt_acq.find("Paul Schmidt") != std::string::npos);
-    CHECK(prompt_acq.find("Havel's tavern") != std::string::npos);
+    CHECK(prompt_acq.find("Emperor Charles Tavern") != std::string::npos);
     CHECK(prompt_acq.find("you know nothing of it") == std::string::npos);
     CHECK(game.whole(2).find("@heard kkut_man_51") != std::string::npos);
     session.handle(classify("<16:00:05> BRIDGE played turn=2 -- Paul Schmidt? Aye, he sits right over there with a jug most days."));

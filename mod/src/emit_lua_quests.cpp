@@ -2687,6 +2687,70 @@ void append_lua_quests(std::string& s, const std::string& g, const std::string& 
     s += "\treturn true\n";
     s += "end\n";
     s += "\n";
+    s += g + ".actionWrappers = " + g + ".actionWrappers or {}\n";
+    s += g + ".inOnAction = false\n";
+    s += "\n";
+    s += "function " + g + ".MakeActionWrapper(base)\n";
+    s += "\tlocal fn = function(self, action, activation, value)\n";
+    s += "\t\tif " + g + ".inOnAction then\n";
+    s += "\t\t\tif type(base) == \"function\" then return base(self, action, activation, value) end\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\t" + g + ".inOnAction = true\n";
+    s += "\t\tpcall(" + g + ".AutoHeartbeat, \"OnAction\")\n";
+    // The console pump's surest heartbeat: Client.OnUpdate never came on the Windows laptop and GetActions
+    // comes only with something usable in view, but every key the player presses lands here
+    // (measured 5 Oct 2026: a loaded world sat three minutes with the pump unarmed until a
+    // key was pressed). Cheap while the chain lives; Console returns at once then.
+    s += "\t\tpcall(" + g + ".Console, \"OnAction\")\n";
+    // And the quest watch's, for the loop a load wiped (WatchArm); a comparison of two
+    // numbers while it lives.
+    s += "\t\tpcall(" + g + ".WatchArm, \"OnAction\")\n";
+    s += "\t\tpcall(" + g + ".RayArm, self)\n";
+    // Ours stop here; everything else goes on to the shipped handler. An error in ours
+    // counts as not ours, so the game is never denied an action by a bug in this file.
+    s += "\t\tlocal ok, taken = pcall(" + g + ".OnPlayerAction, action, activation, value)\n";
+    s += "\t\tif ok and taken == true then\n";
+    s += "\t\t\t" + g + ".inOnAction = false\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tif type(base) ~= \"function\" then\n";
+    s += "\t\t\t" + g + ".inOnAction = false\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\tlocal okBase, r1, r2, r3 = pcall(base, self, action, activation, value)\n";
+    s += "\t\t" + g + ".inOnAction = false\n";
+    s += "\t\tif not okBase then\n";
+    s += "\t\t\t" + g + ".Log(\"  base OnAction raised \" .. tostring(r1))\n";
+    s += "\t\t\treturn\n";
+    s += "\t\tend\n";
+    s += "\t\treturn r1, r2, r3\n";
+    s += "\tend\n";
+    s += "\t" + g + ".actionWrappers[fn] = true\n";
+    s += "\treturn fn\n";
+    s += "end\n";
+    s += "\n";
+    // Defends against other mods overwriting Player.OnAction after init or hooking the
+    // spawned player instance's OnAction directly at OnGameplayStarted. Re-wraps on top
+    // so Moonshine always receives its exclusive typing map keys (mtype_*) and chains
+    // non-Moonshine actions cleanly without double-running (guarded by inOnAction).
+    s += "function " + g + ".EnsureActionHook(who)\n";
+    s += "\tif Player ~= nil and type(Player.OnAction) == \"function\" and not " + g + ".actionWrappers[Player.OnAction] then\n";
+    s += "\t\tPlayer.OnAction = " + g + ".MakeActionWrapper(Player.OnAction)\n";
+    s += "\t\tPlayer.moonshineActionPatched = true\n";
+    s += "\t\t" + g + ".Log(\"re-patched Player.OnAction (replaced by another mod)\")\n";
+    s += "\tend\n";
+    s += "\tlocal ent = who\n";
+    s += "\tif ent == nil then ent = " + g + ".Player() end\n";
+    s += "\tif ent ~= nil and ent ~= Player and type(ent) == \"table\" then\n";
+    s += "\t\tlocal cur = ent.OnAction\n";
+    s += "\t\tif type(cur) == \"function\" and not " + g + ".actionWrappers[cur] then\n";
+    s += "\t\t\tent.OnAction = " + g + ".MakeActionWrapper(cur)\n";
+    s += "\t\t\t" + g + ".Log(\"re-patched player.OnAction (instance hook from another mod)\")\n";
+    s += "\t\tend\n";
+    s += "\tend\n";
+    s += "end\n";
+    s += "\n";
     s += "-- Returns how many classes are still waiting to be patched.\n";
     s += "function " + g + ".Install()\n";
     s += "\tlocal pending = 0\n";
@@ -2696,25 +2760,8 @@ void append_lua_quests(std::string& s, const std::string& g, const std::string& 
     s += "\tif Player == nil or Player.OnAction == nil then\n";
     s += "\t\tpending = pending + 1\n";
     s += "\telseif not Player.moonshineActionPatched then\n";
-    s += "\t\tlocal base = Player.OnAction\n";
     s += "\t\tPlayer.moonshineActionPatched = true\n";
-    s += "\t\tPlayer.OnAction = function(self, action, activation, value)\n";
-    s += "\t\t\tpcall(" + g + ".AutoHeartbeat, \"OnAction\")\n";
-    // The console pump's surest heartbeat: Client.OnUpdate never came on the Windows laptop and GetActions
-    // comes only with something usable in view, but every key the player presses lands here
-    // (measured 5 Oct 2026: a loaded world sat three minutes with the pump unarmed until a
-    // key was pressed). Cheap while the chain lives; Console returns at once then.
-    s += "\t\t\tpcall(" + g + ".Console, \"OnAction\")\n";
-    // And the quest watch's, for the loop a load wiped (WatchArm); a comparison of two
-    // numbers while it lives.
-    s += "\t\t\tpcall(" + g + ".WatchArm, \"OnAction\")\n";
-    s += "\t\t\tpcall(" + g + ".RayArm, self)\n";
-    // Ours stop here; everything else goes on to the shipped handler. An error in ours
-    // counts as not ours, so the game is never denied an action by a bug in this file.
-    s += "\t\t\tlocal ok, taken = pcall(" + g + ".OnPlayerAction, action, activation, value)\n";
-    s += "\t\t\tif ok and taken == true then return end\n";
-    s += "\t\t\treturn base(self, action, activation, value)\n";
-    s += "\t\tend\n";
+    s += "\t\tPlayer.OnAction = " + g + ".MakeActionWrapper(Player.OnAction)\n";
     s += "\t\t" + g + ".Log(\"patched Player.OnAction\")\n";
     s += "\tend\n";
     // The save hooks, wrapped the same way. The shipped Player:OnSaveAI puts self.AI on

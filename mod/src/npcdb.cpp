@@ -1741,7 +1741,11 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
                 const std::size_t first_at = words.find('@');
                 const std::size_t last_at = words.rfind('@');
                 double rx = 0.0, ry = 0.0;
+                // Only off-site churchyard shrine scenes (`praying`, e.g. Holy Jest / A Beggar's Heart)
+                // gate quest offerability on a 22m `giverSpot` radius; home-side `sweeping` / `Bench` /
+                // `leaningSpot` `@x,y` hints must stay offerable when Kuttenberg rain sends NPCs ~35-50m under shelter!
                 if (first_at != std::string::npos && last_at != first_at &&
+                    words.find("praying") != std::string::npos &&
                     std::sscanf(words.c_str() + last_at + 1, "%lf,%lf", &rx, &ry) == 2) {
                     q.routine_day_x = rx;
                     q.routine_day_y = ry;

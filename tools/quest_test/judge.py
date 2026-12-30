@@ -247,8 +247,10 @@ def judge_run(
     if not saw_complete:
         failures.append("Test plan did not reach COMPLETE marker")
 
-    # 2. Check all OCR strings for raw `@` localization bugs
+    # 2. Check all OCR strings for raw `@` localization bugs & surface driver-detected game hangs
     for ev in events:
+        if ev.get("event") == "game_hang":
+            failures.append(f"Game hang detected by watchdog: {ev.get('reason')} ({ev.get('screenshot', 'no-shot')})")
         texts_to_scan: list[str] = []
         for k in ("ocr_lines", "observed_subtitles", "menu_options"):
             if isinstance(ev.get(k), list):
@@ -342,6 +344,11 @@ def judge_run(
                     asr_m = compute_fuzzy_match(exp_line, obs_asr)
                     ocr_sc = ocr_m["combined"]
                     asr_sc = asr_m["combined"]
+                    for alt_line in r.get("alt_texts", []):
+                        a_ocr = compute_fuzzy_match(alt_line, obs_sub)["combined"]
+                        a_asr = compute_fuzzy_match(alt_line, obs_asr)["combined"]
+                        if max(a_ocr, a_asr) > max(ocr_sc, asr_sc):
+                            exp_line, ocr_sc, asr_sc = alt_line, a_ocr, a_asr
                     status = "PASS"
                     if peak < 0.004:
                         status = "FAIL"

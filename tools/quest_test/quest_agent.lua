@@ -24,6 +24,9 @@ local function qtTimer(ms, fn)
 		local ok, err = xpcall(fn, function(e) return tostring(e) end)
 		if not ok then
 			qtLog("FAIL lua_timer_err: " .. tostring(err))
+			if M.qtestAbortRun then
+				M.qtestAbortRun("lua_timer_err: " .. tostring(err))
+			end
 		end
 	end)
 end
@@ -587,6 +590,13 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 		local lastMePos = { x = pp0.x, y = pp0.y, z = pp0.z }
 		local lastProgressAt = t0
 		local reseedCount = 0
+		local hangAnchor = { x = pp0.x, y = pp0.y, z = pp0.z }
+		local hangAnchorAt = t0
+		local bestEffDist = initDist
+		local bestDistAt = t0
+		local softRecoveries = 0
+		local lastHangAckCheck = t0
+		M.qtestHangSeq = (M.qtestHangSeq or 0)
 
 		local function cleanupScout()
 			if scout ~= nil then
@@ -778,6 +788,86 @@ local function qtPilotWalkLocal(destFn, stopDist, allowIndoors, maxSec, onArrive
 				onArrived(true)
 				return
 			end
+
+			-- Fast soft-hang detection (dark corner/cellar/wall loop or non-converging walk) so we never wait 160-270s!
+			if effDist < bestEffDist - 1.8 then
+				bestEffDist = effDist
+				bestDistAt = M.Now()
+			end
+			local hdx, hdy, hdz = pMe.x - hangAnchor.x, pMe.y - hangAnchor.y, (pMe.z or 0) - (hangAnchor.z or 0)
+			local hMoved = math.sqrt(hdx * hdx + hdy * hdy + hdz * hdz)
+			if hMoved >= 3.2 then
+				hangAnchor = { x = pMe.x, y = pMe.y, z = pMe.z }
+				hangAnchorAt = M.Now()
+			end
+			local drvSoftHang = nil
+			if (M.Now() - lastHangAckCheck) >= 0.50 then
+				lastHangAckCheck = M.Now()
+				local nextHangKey = "qtest_softhang_" .. tostring((M.qtestHangSeq or 0) + 1)
+				drvSoftHang = qtReadAck(nextHangKey)
+				if drvSoftHang ~= nil then
+					M.qtestHangSeq = (M.qtestHangSeq or 0) + 1
+				end
+			end
+			local luaStalled = ((M.Now() - hangAnchorAt) >= 16.0 and hMoved < 3.2)
+				or ((M.Now() - bestDistAt) >= 24.0 and effDist > stopDist + 2.5)
+				or (reseedCount >= 3 and (M.Now() - hangAnchorAt) >= 9.0)
+			if drvSoftHang ~= nil or luaStalled then
+				qtCmd("clear_softhang")
+				local why = drvSoftHang or string.format("lua_stall(moved=%.1fm,reseed=%d,noImprove=%.0fs)",
+					hMoved, reseedCount, M.Now() - bestDistAt)
+				if softRecoveries < 1 and effDist > stopDist + 1.5 then
+					softRecoveries = softRecoveries + 1
+					-- Escape dark corner/stairwell/fence by placing Henry at an unobstructed spot ~4.5m from pGoal
+					local escPt = nil
+					for ai = 0, 7 do
+						local ang = ai * (math.pi / 4.0)
+						local cx, cy = pGoal.x + math.cos(ang) * 4.5, pGoal.y + math.sin(ang) * 4.5
+						local cz = allowIndoors and ((M.Ground and M.Ground(cx, cy, pGoal.z + 1.2)) or pGoal.z)
+							or qtOutdoorGroundZ(cx, cy, pGoal.z)
+						if math.abs(cz - pGoal.z) < 1.2 then
+							local clear = true
+							if Physics ~= nil and Physics.RayWorldIntersection ~= nil then
+								local hits = {}
+								local okR, nH = pcall(function()
+									return Physics.RayWorldIntersection(
+										{ x = pGoal.x, y = pGoal.y, z = pGoal.z + 1.0 },
+										{ x = cx - pGoal.x, y = cy - pGoal.y, z = (cz + 1.0) - (pGoal.z + 1.0) },
+										1, ent_all or 255, me.id, me.id, hits)
+								end)
+								if okR and type(nH) == "number" and nH > 0 then clear = false end
+							end
+							if clear then escPt = { x = cx, y = cy, z = cz }; break end
+						end
+					end
+					if escPt == nil then escPt = { x = pGoal.x + 1.4, y = pGoal.y, z = pGoal.z } end
+					qtLog(string.format("cheat soft_hang_escape reason=%s from=(%.1f,%.1f,%.1f) to=(%.1f,%.1f,%.1f)",
+						tostring(why), pMe.x, pMe.y, pMe.z or 0, escPt.x, escPt.y, escPt.z))
+					pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", escPt.x, escPt.y, escPt.z)) end)
+					pcall(function() me:SetWorldPos(escPt) end)
+					crumbs = {}
+					reseedCount = 0
+					scoutPaused = false
+					scoutArrived = false
+					spawnScoutAt(escPt)
+					lastScoutOrder = M.Now() + 0.9
+					qtTimer(900, function() orderScoutLeg(true) end)
+					hangAnchor = { x = escPt.x, y = escPt.y, z = escPt.z }
+					hangAnchorAt = M.Now()
+					bestEffDist = qtDist2d(escPt, pGoal)
+					bestDistAt = M.Now()
+					lastProgressAt = M.Now()
+					qtTimer(250, tick)
+					return
+				else
+					qtCmd("steer_stop")
+					cleanupScout()
+					qtLog(string.format("WARN walk_soft_hang (%s) dist=%.2fm after %.1fs", tostring(why), dist2d, M.Now() - t0))
+					onArrived(false)
+					return
+				end
+			end
+
 			if (M.Now() - t0) >= timeout then
 				qtCmd("steer_stop")
 				cleanupScout()
@@ -794,6 +884,29 @@ end
 local function qtTravelStep(stepIdx, step, nextFn)
 	qtEnsureStanding()
 	local me = M.Player()
+	local curTravelH = (M.HourOfDay and M.HourOfDay()) or 12.0
+	if step.target_soul ~= nil and step.target_soul ~= "" and (curTravelH >= 18.8 or curTravelH < 8.2) then
+		-- Long multi-scene story chains with repeated Fast Travels can advance the clock into night,
+		-- hiding `*_additive_*` souls (`IsHidden() == true`) and putting townsfolk to sleep!
+		local dhWake = (10.5 - curTravelH) % 24.0
+		qtLog(string.format("cheat keep_daytime_awake quest=%s curH=%.2f (+%.2fh -> 10.50)", tostring(step.quest_id), curTravelH, dhWake))
+		local ppBefore = me:GetWorldPos()
+		local farWake = { x = 698.0, y = 3287.0, z = M.Ground and M.Ground(698.0, 3287.0, 120.0) or 120.0 }
+		pcall(function() System.ExecuteCommand(string.format("goto %.1f %.1f %.1f", farWake.x, farWake.y, farWake.z)) end)
+		pcall(function() me:SetWorldPos(farWake) end)
+		qtTimer(1500, function()
+			pcall(function() Calendar.SetWorldTime(Calendar.GetWorldTime() + dhWake * 3600.0) end)
+			qtTimer(2000, function()
+				if ppBefore ~= nil then
+					pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", ppBefore.x, ppBefore.y, ppBefore.z)) end)
+					pcall(function() me:SetWorldPos(ppBefore) end)
+				end
+				pcall(M.QuestFlags)
+				qtTimer(2000, function() qtTravelStep(stepIdx, step, nextFn) end)
+			end)
+		end)
+		return
+	end
 	local targetEntId = nil
 	local function getGoal()
 		if step.target_soul ~= nil and step.target_soul ~= "" then
@@ -832,6 +945,52 @@ local function qtTravelStep(stepIdx, step, nextFn)
 	local allowIn = step.allow_indoors == true
 	qtLog(string.format("step %d travel_to '%s' dist=%.1fm", stepIdx, tostring(step.label), d0))
 
+	local function finishTravel()
+		if step.seek_leg == nil then
+			nextFn()
+			return
+		end
+		-- On `seek` animal-trail quests (e.g. Plump as a Friar), wait at each waypoint for WatchSeek's
+		-- dwell + meow trigger (`S.leg > w_idx`), and at the final spot wait for `f.seen == true`!
+		local qid = step.quest_id
+		local legWanted = tonumber(step.seek_leg) or 1
+		local isFinal = (step.seek_final == true)
+		local waitedSeek = 0.0
+		local function pollSeek()
+			waitedSeek = waitedSeek + 0.5
+			local qf = (M.state and M.state.quests and M.state.quests[qid]) or {}
+			local S = (M.seek and M.seek[qid]) or nil
+			if isFinal then
+				if qf.seen == true then
+					local selfTalking = (M.SelfTalking and M.SelfTalking()) == true
+					if not selfTalking or waitedSeek >= 16.0 then
+						qtLog(string.format("step %d seek target found (seen=true after %.1fs)", stepIdx, waitedSeek))
+						nextFn()
+						return
+					end
+				elseif waitedSeek >= 22.0 then
+					qtLog(string.format("WARN step %d seek final spot timed out after %.1fs (S.leg=%s settled=%s)",
+						stepIdx, waitedSeek, tostring(S and S.leg), tostring(S and S.settled)))
+					nextFn()
+					return
+				end
+			else
+				if qf.seen == true or (S ~= nil and tonumber(S.leg or 1) > legWanted) then
+					qtLog(string.format("step %d seek animal advanced past leg %d after %.1fs", stepIdx, legWanted, waitedSeek))
+					nextFn()
+					return
+				elseif waitedSeek >= 18.0 then
+					qtLog(string.format("WARN step %d seek leg %d dwell timed out (S.leg=%s)",
+						stepIdx, legWanted, tostring(S and S.leg)))
+					nextFn()
+					return
+				end
+			end
+			qtTimer(500, pollSeek)
+		end
+		qtTimer(400, pollSeek)
+	end
+
 	local function localLeg()
 		local dCur = qtDist2d(me:GetWorldPos(), getGoal() or g0)
 		local walkCap = (step.target_soul ~= nil and step.target_soul ~= "")
@@ -842,7 +1001,7 @@ local function qtTravelStep(stepIdx, step, nextFn)
 			return qtShouldIgnoreTargetNpc(pMe, qtResolveEntity(step.target_soul))
 		end
 		qtPilotWalkLocal(getGoal, stopDist, true, walkCap, function(_ok)
-			nextFn()
+			finishTravel()
 		end, ignoreFn)
 	end
 
@@ -1071,19 +1230,27 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 	local npc = qtResolveEntity(soul) or qtResolveEntity(step.fallback_soul)
 	if npc == nil then
 		qtLog("FAIL step " .. stepIdx .. " talk_skald entity not found: " .. tostring(soul))
-		nextFn()
+		if M.qtestAbortRun then M.qtestAbortRun("step " .. tostring(stepIdx) .. " entity not found: " .. tostring(soul))
+		else nextFn() end
 		return
 	end
 
+	local engageAndOpen
+	local dialogAttempt = 0
+
 	local function launchDialogDriver()
+		dialogAttempt = dialogAttempt + 1
+		local curAckKey = "qtest_ack_" .. tostring(stepIdx) .. "_" .. tostring(dialogAttempt)
 		qtCheckFrame("step_" .. stepIdx .. "_talk", { soul })
-		qtCmd("dialog_run " .. stepIdx)
+		qtCmd(string.format("dialog_run %d %d", stepIdx, dialogAttempt))
 
 		local sawOpen = (M.InDialog() == true)
 		local closedTicks = 0
 		local elapsed = 0
 		local lastDlgBeat = 0
 		local notifiedClosed = false
+		local nDlgTurns = (step.dialog and type(step.dialog.turns) == "table" and #step.dialog.turns) or 1
+		local maxDlgSec = math.max(95.0, nDlgTurns * 42.0 + 50.0)
 		local npcEntName = (npc.GetName and tostring(npc:GetName())) or tostring(soul)
 
 		local function watchDialog()
@@ -1107,16 +1274,46 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 				end
 			end
 
-			local ack = qtReadAck("qtest_ack_" .. stepIdx)
+			local ack = qtReadAck(curAckKey)
 			if ack ~= nil then
+				local isErr = (string.sub(tostring(ack), 1, 4) == "err:")
 				qtLog("step " .. stepIdx .. " talk_skald done (" .. tostring(ack) .. ")")
 				-- Wait until KCD2 fully tears down DialogTwin and InDialog() before starting any back-to-back Talk step!
 				local settle = 0
+				local triedUnstick = false
 				local function waitTearDown()
 					settle = settle + 0.3
 					local twinLeft = System.GetEntityByName("DialogTwin_" .. npcEntName) or System.GetEntityByName("DialogTwin_" .. tostring(soul))
-					if (not M.InDialog() and twinLeft == nil and settle >= 2.1) or settle >= 8.0 then
+					if isErr and M.InDialog() and settle >= 2.4 and not triedUnstick then
+						triedUnstick = true
+						qtLog(string.format("WARN step %d dialog still locked after %s; attempting InterruptDialogs + Escape", stepIdx, tostring(ack)))
+						pcall(function() if me.human and me.human.InterruptDialogs then me.human:InterruptDialogs() end end)
+						qtCmd("tap escape 80")
+					end
+					if isErr and M.InDialog() and settle >= 4.2 then
+						if M.qtestAbortRun then
+							M.qtestAbortRun(string.format("stuck_dialog_lock at step %d (%s)", stepIdx, tostring(ack)))
+						else
+							nextFn()
+						end
+						return
+					end
+					if (not M.InDialog() and twinLeft == nil and settle >= 1.8) or settle >= 6.0 then
 						pcall(M.QuestFlags)
+						if isErr then
+							step._dialogRetries = (step._dialogRetries or 0) + 1
+							if step._dialogRetries <= 1 and not step.already_open_forced and not M.InDialog() then
+								qtLog(string.format("WARN step %d dialog ended with %s; retrying once", stepIdx, tostring(ack)))
+								engageAndOpen(1, 0)
+							else
+								if M.qtestAbortRun then
+									M.qtestAbortRun("step " .. tostring(stepIdx) .. " talk_skald failed (" .. tostring(ack) .. ")")
+								else
+									nextFn()
+								end
+							end
+							return
+						end
 						nextFn()
 						return
 					end
@@ -1125,10 +1322,14 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 				qtTimer(300, waitTearDown)
 				return
 			end
-			if elapsed >= 260.0 then
-				qtLog("FAIL step " .. stepIdx .. " talk_skald timed out")
+			if elapsed >= maxDlgSec then
+				qtLog(string.format("FAIL step %d talk_skald timed out after %.0fs", stepIdx, maxDlgSec))
 				if not notifiedClosed then qtCmd("dialog_closed " .. stepIdx) end
-				qtTimer(600, nextFn)
+				if M.qtestAbortRun then
+					M.qtestAbortRun(string.format("step %d talk_skald timed out after %.0fs", stepIdx, maxDlgSec))
+				else
+					qtTimer(600, nextFn)
+				end
 				return
 			end
 			qtTimer(250, watchDialog)
@@ -1173,7 +1374,7 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 		return nil, 0
 	end
 
-	local function engageAndOpen(tryNum, clearTries)
+	engageAndOpen = function(tryNum, clearTries)
 		clearTries = clearTries or 0
 		npc = qtResolveEntity(soul) or qtResolveEntity(step.fallback_soul) or npc
 		-- Z-offset sweep: covers standing chest (1.06/1.22), bench-seated (0.90), and ground-crouched beggars (0.55/0.72)!
@@ -1200,15 +1401,19 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 			npc = qtResolveEntity(soul) or npc
 			local npNow = npc and npc:GetWorldPos() or nil
 			local ppNow = me:GetWorldPos()
-			if npNow ~= nil and ppNow ~= nil and qtDist2d(ppNow, npNow) > 2.55 then
-				if tryNum < 6 then
-					qtLog(string.format("WARN step %d %s still %.1fm away; walking closer", stepIdx, tostring(soul), qtDist2d(ppNow, npNow)))
-					engageAndOpen(tryNum + 1, clearTries)
+			local useAssistOnly = (tryNum >= 4)
+			if not useAssistOnly and npNow ~= nil and ppNow ~= nil and qtDist2d(ppNow, npNow) > 2.48 then
+				local dCurNpc = qtDist2d(ppNow, npNow)
+				if dCurNpc > 12.0 then
+					qtLog(string.format("FAIL step %d unreachable %s (dist=%.1fm after try=%d)", stepIdx, tostring(soul), dCurNpc, tryNum))
+					if M.qtestAbortRun then M.qtestAbortRun("step " .. tostring(stepIdx) .. " could not reach " .. tostring(soul))
+					else nextFn() end
+					return
 				else
-					qtLog("FAIL step " .. stepIdx .. " could not reach " .. tostring(soul))
-					nextFn()
+					qtLog(string.format("WARN step %d %s still %.1fm away; walking closer", stepIdx, tostring(soul), dCurNpc))
+					engageAndOpen(tryNum + 1, clearTries)
+					return
 				end
-				return
 			end
 
 			-- Check if a passing bystander or adjacent bench sitter is inside the raycast cylinder!
@@ -1225,114 +1430,142 @@ local function qtTalkSkaldStep(stepIdx, step, nextFn)
 				end
 			end
 
-			local _, _, npcSpd = qtTrackNpcVel(npc)
-			if tryNum >= 2 and npcSpd > 0.30 and npNow ~= nil and M.NpcOrder ~= nil then
-				-- Walking NPC slipped past try 1: ask them to pause & face Henry cleanly instead of chasing down the street!
-				pcall(function() M.NpcOrder(npc, { pos = npNow, lookAt = me, speed = "Walk", stopDist = 0.6 }) end)
+			-- CRITICAL (SKILL.md §7.4): Never leave an active mrkev NpcOrder on `npc` before Talk / RequestDialog,
+			-- and ONLY call `M.NpcStop(npc)` when `M.npcOrders[npcOrdKey]` actually exists (`NpcStop` sends a mrkev interrupt!).
+			local npcOrdKey = (npc and npc.GetName and tostring(npc:GetName())) or tostring(soul)
+			local hadActiveOrder = (M.npcOrders ~= nil and (M.npcOrders[npcOrdKey] ~= nil or M.npcOrders[tostring(soul)] ~= nil))
+			if hadActiveOrder and M.NpcStop ~= nil and npc ~= nil then
+				pcall(function() M.NpcStop(npc) end)
 			end
-			pcall(M.QuestFlags)
-			pcall(function() M.GrantHolder(npc) end)
-			pcall(function()
-				if M.HailLookStart then M.HailLookStart(npc, me:GetWorldPos(), 5.0) end
-			end)
-			local aimTries = (npcSpd > 0.25) and 2 or 4
-			local aimStepMs = (npcSpd > 0.25) and 110 or 180
-			qtFineAimAtPoint(headFn, aimTries, function()
-				local dAfterAim = qtDist2d(me:GetWorldPos(), npc:GetWorldPos())
-				if dAfterAim > 2.85 and tryNum < 6 then
-					qtLog(string.format("WARN step %d %s walked out to %.1fm during aim; re-approaching", stepIdx, tostring(soul), dAfterAim))
-					engageAndOpen(tryNum + 1, clearTries)
-					return
-				end
-				local canTalk = false
-				pcall(function() canTalk = npc.actor:CanTalk(me.id) == true end)
-				qtLog(string.format("step %d pre_talk try=%d %s dist=%.2fm zOff=%.2f canTalk=%s",
-					stepIdx, tryNum, tostring(soul), dAfterAim, zOff, tostring(canTalk)))
-				qtCmd("pre_talk_engage " .. stepIdx)
-				local polls = 0
-				local npcEntName = (npc.GetName and tostring(npc:GetName())) or tostring(soul)
-				local function findAnyDialogTwin()
-					local rightTwin = System.GetEntityByName("DialogTwin_" .. npcEntName)
-						or System.GetEntityByName("DialogTwin_" .. tostring(soul))
-					if rightTwin ~= nil then return "right", rightTwin end
-					if System.GetEntitiesInSphere ~= nil then
-						for _, e in pairs(System.GetEntitiesInSphere(me:GetWorldPos(), 16.0) or {}) do
-							local enm = (e and e.GetName and tostring(e:GetName())) or ""
-							if string.find(enm, "^DialogTwin_") then
-								if enm == ("DialogTwin_" .. npcEntName) or enm == ("DialogTwin_" .. tostring(soul)) then
-									return "right", e
-								else
-									return "wrong", e
+
+			local function afterMrkevClear()
+				npc = qtResolveEntity(soul) or npc
+				local _, _, npcSpd = qtTrackNpcVel(npc)
+				pcall(M.QuestFlags)
+				pcall(function() M.GrantHolder(npc) end)
+				pcall(function()
+					if M.HailLookStart then M.HailLookStart(npc, me:GetWorldPos(), 6.0) end
+				end)
+				local aimTries = (npcSpd > 0.25 or tryNum >= 2) and 2 or 4
+				qtFineAimAtPoint(headFn, aimTries, function()
+					local dAfterAim = qtDist2d(me:GetWorldPos(), npc:GetWorldPos())
+					if dAfterAim > 2.58 and tryNum < 4 then
+						qtLog(string.format("WARN step %d %s walked out to %.1fm during aim; re-approaching", stepIdx, tostring(soul), dAfterAim))
+						engageAndOpen(tryNum + 1, clearTries)
+						return
+					end
+					local canTalk = false
+					pcall(function() canTalk = npc.actor:CanTalk(me.id) == true end)
+					qtLog(string.format("step %d pre_talk try=%d %s dist=%.2fm zOff=%.2f canTalk=%s",
+						stepIdx, tryNum, tostring(soul), dAfterAim, zOff, tostring(canTalk)))
+					-- NEVER send both `pre_talk_engage` (Tap E) and `RequestDialog` on the same attempt,
+					-- and NEVER call `RequestDialog` when `canTalk == false` or `M.InDialog() == true`!
+					if useAssistOnly and canTalk and not M.InDialog() and npc.actor ~= nil and npc.actor.RequestDialog ~= nil then
+						qtLog(string.format("cheat talk_moving_npc_assist quest=%s soul=%s dist=%.2fm",
+							tostring(step.quest_id), tostring(soul), dAfterAim))
+						pcall(function() npc.actor:RequestDialog(me.id, "", false, true, false) end)
+					else
+						qtCmd("pre_talk_engage " .. stepIdx)
+					end
+					local polls = 0
+					local nDlgTurns = (step.dialog and type(step.dialog.turns) == "table" and #step.dialog.turns) or 1
+		local maxDlgSec = math.max(95.0, nDlgTurns * 42.0 + 50.0)
+		local npcEntName = (npc.GetName and tostring(npc:GetName())) or tostring(soul)
+					local meEntName = (me.GetName and tostring(me:GetName())) or "Dude"
+					local function findAnyDialogTwin()
+						local rightTwin = System.GetEntityByName("DialogTwin_" .. npcEntName)
+							or System.GetEntityByName("DialogTwin_" .. tostring(soul))
+						if rightTwin ~= nil then return "right", rightTwin end
+						if System.GetEntitiesInSphere ~= nil then
+							for _, e in pairs(System.GetEntitiesInSphere(me:GetWorldPos(), 16.0) or {}) do
+								local enm = (e and e.GetName and tostring(e:GetName())) or ""
+								if string.find(enm, "^DialogTwin_")
+									and enm ~= "DialogTwin_Dude"
+									and enm ~= ("DialogTwin_" .. meEntName) then
+									if enm == ("DialogTwin_" .. npcEntName) or enm == ("DialogTwin_" .. tostring(soul)) then
+										return "right", e
+									else
+										return "wrong", e
+									end
 								end
 							end
 						end
+						return "none", nil
 					end
-					return "none", nil
-				end
 
-				local function waitOpen()
-					polls = polls + 1
-					if M.InDialog() then
-						-- Poll up to 2.5s for DialogTwin_* to finish spawning (never mistake a 600ms spawn delay for a bystander!)
-						local twinChecks = 0
-						local function verifyTwin()
-							twinChecks = twinChecks + 1
-							local kind, twEnt = findAnyDialogTwin()
-							if kind == "right" or (kind == "none" and twinChecks >= 10 and M.InDialog()) then
-								pcall(function() if M.NpcStop then M.NpcStop(npc) end end)
-								qtLog(string.format("step %d dialog opened with %s on try %d (%.2fs, twin=%s)",
-									stepIdx, tostring(soul), tryNum, polls * 0.15, kind))
-								launchDialogDriver()
-								return
-							elseif kind == "wrong" then
-								local wrongNm = (twEnt and twEnt.GetName and tostring(twEnt:GetName())) or "unknown"
-								qtLog(string.format("WARN step %d opened bystander %s instead of %s; backing out",
-									stepIdx, wrongNm, tostring(soul)))
-								qtCmd("exit_wrong_dialog " .. stepIdx)
-								local wExit = 0
-								local function pollExitWrong()
-									wExit = wExit + 0.4
-									if not M.InDialog() or wExit >= 24.0 then
-										local blk, blat = findBlockingBystander(me:GetWorldPos(), npc:GetWorldPos())
-										local escKey = (blk ~= nil) and ((blat >= 0) and "d" or "a") or ((tryNum % 2 == 1) and "a" or "d")
-										qtCmd("tap " .. escKey .. " 680")
-										qtTimer(850, function() engageAndOpen(math.min(6, tryNum + 1), 0) end)
-										return
+					local function waitOpen()
+						polls = polls + 1
+						if M.InDialog() then
+							-- Poll up to 2.5s for DialogTwin_* to finish spawning (never mistake a 600ms spawn delay for a bystander!)
+							local twinChecks = 0
+							local function verifyTwin()
+								twinChecks = twinChecks + 1
+								local kind, twEnt = findAnyDialogTwin()
+								if kind == "right" or (kind == "none" and twinChecks >= 10 and M.InDialog()) then
+									qtLog(string.format("step %d dialog opened with %s on try %d (%.2fs, twin=%s)",
+										stepIdx, tostring(soul), tryNum, polls * 0.15, kind))
+									launchDialogDriver()
+									return
+								elseif kind == "wrong" then
+									local wrongNm = (twEnt and twEnt.GetName and tostring(twEnt:GetName())) or "unknown"
+									qtLog(string.format("WARN step %d opened bystander %s instead of %s; backing out",
+										stepIdx, wrongNm, tostring(soul)))
+									qtCmd("exit_wrong_dialog " .. stepIdx)
+									local wExit = 0
+									local function pollExitWrong()
+										wExit = wExit + 0.4
+										if not M.InDialog() or wExit >= 24.0 then
+											local blk, blat = findBlockingBystander(me:GetWorldPos(), npc:GetWorldPos())
+											local escKey = (blk ~= nil) and ((blat >= 0) and "d" or "a") or ((tryNum % 2 == 1) and "a" or "d")
+											qtCmd("tap " .. escKey .. " 680")
+											qtTimer(850, function() engageAndOpen(math.min(6, tryNum + 1), 0) end)
+											return
+										end
+										qtTimer(400, pollExitWrong)
 									end
-									qtTimer(400, pollExitWrong)
+									qtTimer(800, pollExitWrong)
+									return
 								end
-								qtTimer(800, pollExitWrong)
-								return
+								qtTimer(250, verifyTwin)
 							end
 							qtTimer(250, verifyTwin)
+							return
 						end
-						qtTimer(250, verifyTwin)
-						return
-					end
-					if polls >= 14 then
-						if tryNum < 6 then
-							qtLog(string.format("WARN step %d Talk engage try %d missed; repositioning around %s", stepIdx, tryNum, tostring(soul)))
-							local sideKey = (tryNum % 2 == 0) and "a" or "d"
-							qtCmd("tap " .. sideKey .. " 550")
-							qtTimer(700, function() engageAndOpen(tryNum + 1, clearTries) end)
-						else
-							qtLog("FAIL step " .. stepIdx .. " could not open Talk dialogue after 6 tries")
-							nextFn()
+						if polls >= 14 then
+							if tryNum < 6 then
+								qtLog(string.format("WARN step %d Talk engage try %d missed; repositioning around %s", stepIdx, tryNum, tostring(soul)))
+								local sideKey = (tryNum % 2 == 0) and "a" or "d"
+								qtCmd("tap " .. sideKey .. " 550")
+								qtTimer(700, function() engageAndOpen(tryNum + 1, clearTries) end)
+							else
+								qtLog("FAIL step " .. stepIdx .. " could not open Talk dialogue after 6 tries")
+								if M.qtestAbortRun then M.qtestAbortRun("step " .. tostring(stepIdx) .. " could not open Talk dialogue after 6 tries")
+								else nextFn() end
+							end
+							return
 						end
-						return
+						qtTimer(150, waitOpen)
 					end
 					qtTimer(150, waitOpen)
-				end
-				qtTimer(150, waitOpen)
-			end)
+				end)
+			end
+
+			if hadActiveOrder then
+				qtTimer(550, afterMrkevClear)
+			else
+				afterMrkevClear()
+			end
 		end
 
 		local np = npc:GetWorldPos()
 		local pp = me:GetWorldPos()
-		local wantDist = (tryNum >= 2) and 1.45 or 1.75
+		if np ~= nil and M.HailLookStart ~= nil then
+			pcall(function() M.HailLookStart(npc, pp, 6.0) end)
+		end
+		local wantDist = (tryNum >= 2) and 1.55 or 1.85
 		if np ~= nil and pp ~= nil and qtDist2d(pp, np) > (wantDist + 0.15) then
-			local stepStopDist = (tryNum >= 2) and 0.85 or 0.90
-			local leadM = (tryNum >= 2) and 1.32 or 1.48
+			local stepStopDist = (tryNum >= 2) and 0.72 or 0.88
+			local leadM = (tryNum >= 2) and 0.95 or 1.35
 			qtPilotWalkLocal(function()
 				local cur = qtResolveEntity(soul) or npc
 				return (cur and qtFrontOfNpcPos(cur, me:GetWorldPos(), leadM)) or np
@@ -1425,6 +1658,71 @@ local function qtWorldTriggerStep(stepIdx, step, nextFn)
 				end)
 			end)
 		end)
+	elseif kind == "bedside_catch" then
+		local tEnt = qtResolveEntity(step.target_soul)
+		local wEnt = qtResolveEntity(step.seen_with_soul)
+		local bedGoal = function()
+			local curT = qtResolveEntity(step.target_soul) or tEnt
+			if curT ~= nil and curT:GetWorldPos() ~= nil then return curT:GetWorldPos() end
+			return pt
+		end
+		qtPilotWalkLocal(bedGoal, 1.9, true, 35.0, function()
+			local w = 0
+			local function waitBedsideDlg()
+				w = w + 0.5
+				local qf = (M.state and M.state.quests and M.state.quests[step.quest_id]) or {}
+				local selfTalking = (M.SelfTalking and M.SelfTalking()) == true
+				if M.InDialog() and not selfTalking then
+					qtLog(string.format("step %d bedside forced dialogue open after %.1fs", stepIdx, w))
+					nextFn()
+					return
+				end
+				if qf.seen == true and w >= 4.0 and not M.InDialog() then
+					local curT = qtResolveEntity(step.target_soul) or tEnt
+					if curT ~= nil and curT.actor ~= nil and curT.actor.RequestDialog ~= nil then
+						pcall(function() curT.actor:RequestDialog(M.Player().id, "", false, true, false) end)
+					end
+				end
+				if w >= 30.0 then
+					qtLog("FAIL step " .. stepIdx .. " bedside dialogue did not open in 30s")
+					if M.qtestAbortRun then M.qtestAbortRun("bedside dialogue timeout") else nextFn() end
+					return
+				end
+				qtTimer(500, waitBedsideDlg)
+			end
+			qtTimer(600, waitBedsideDlg)
+		end)
+	elseif kind == "duel_ambush_and_brawl" then
+		-- Wait for Paul's forced taunt dialogue to finish and brawlers (`f.loosed`) to spawn, KO brawlers, and await `beg` ForcedDialog!
+		local w = 0
+		local koApplied = false
+		local function pollDuel()
+			w = w + 0.5
+			local qf = (M.state and M.state.quests and M.state.quests[step.quest_id]) or {}
+			if qf.loosed and not koApplied and not M.InDialog() and w >= 5.0 then
+				koApplied = true
+				qtLog(string.format("cheat duel_brawl_ko quest=%s spawned=%d", tostring(step.quest_id), #(qf.spawned or {})))
+				for _, bname in ipairs(qf.spawned or {}) do
+					local be = System.GetEntityByName(bname)
+					if be ~= nil and be.soul ~= nil then
+						pcall(function() be.soul:AddBuff("46683e3b-e261-412f-b402-99ee17dda62a") end)
+						pcall(function() be.soul:DealDamage(250, 250) end)
+					end
+				end
+			end
+			if qf.cowed and M.InDialog() and not (M.SelfTalking and M.SelfTalking()) then
+				qtLog(string.format("step %d duel beg dialogue open after %.1fs", stepIdx, w))
+				nextFn()
+				return
+			end
+			if w >= 65.0 then
+				qtLog("FAIL step " .. stepIdx .. " duel beg dialogue did not open in 65s")
+				if M.qtestAbortRun then M.qtestAbortRun("duel beg timeout") else nextFn() end
+				return
+			end
+			qtTimer(500, pollDuel)
+		end
+		qtTimer(1000, pollDuel)
 	else
 		qtFineAimAtPoint(pt, 3, function()
 			qtCmd("tap e 90")
@@ -1455,6 +1753,42 @@ local function qtCheatStep(stepIdx, step, nextFn)
 		end
 		pcall(M.QuestFlags)
 		qtTimer(2000, nextFn)
+	elseif ck == "prepare_expose_bedside" then
+		local bedPt = qtVec(step.bed_pos)
+		local farPt = { x = 698.0, y = 3287.0, z = M.Ground and M.Ground(698.0, 3287.0, 120.0) or 120.0 }
+		pcall(function() System.ExecuteCommand(string.format("goto %.1f %.1f %.1f", farPt.x, farPt.y, farPt.z)) end)
+		pcall(function() me:SetWorldPos(farPt) end)
+		qtTimer(1500, function()
+			local cur = (M.HourOfDay and M.HourOfDay()) or 12.0
+			local want = tonumber(step.hour) or 23.0
+			local dh = (want - cur) % 24.0
+			if dh > 0.25 and dh < 23.75 then
+				pcall(function() Calendar.SetWorldTime(Calendar.GetWorldTime() + dh * 3600.0) end)
+			end
+			qtTimer(2200, function()
+				local nearPt = { x = bedPt.x + 5.5, y = bedPt.y + 3.5, z = bedPt.z }
+				pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", nearPt.x, nearPt.y, nearPt.z)) end)
+				pcall(function() me:SetWorldPos(nearPt) end)
+				qtTimer(2500, function()
+					local tEnt = qtResolveEntity(step.target_soul)
+					local wEnt = qtResolveEntity(step.seen_with_soul)
+					local actualBedZ = (wEnt and wEnt:GetWorldPos() and wEnt:GetWorldPos().z)
+						or (tEnt and tEnt:GetWorldPos() and tEnt:GetWorldPos().z)
+						or bedPt.z
+					local bPos = { x = bedPt.x, y = bedPt.y, z = actualBedZ }
+					if tEnt ~= nil and qtDist2d(tEnt:GetWorldPos(), bPos) > 3.5 then
+						pcall(function() tEnt:SetWorldPos(bPos) end)
+					end
+					if wEnt ~= nil and qtDist2d(wEnt:GetWorldPos(), bPos) > 3.5 then
+						pcall(function() wEnt:SetWorldPos({ x = bPos.x + 0.6, y = bPos.y, z = bPos.z }) end)
+					end
+					local stageH = { x = bPos.x + 1.35, y = bPos.y + 0.95, z = actualBedZ }
+					pcall(function() me:SetWorldPos(stageH) end)
+					pcall(M.QuestFlags)
+					qtTimer(1200, nextFn)
+				end)
+			end)
+		end)
 	elseif ck == "give_items" then
 		local cnt = tonumber(step.count) or 1
 		pcall(function() me.inventory:CreateItem(step.item_class, 100, cnt) end)
@@ -1523,15 +1857,36 @@ local function qtAssertStep(stepIdx, step, nextFn)
 	qtLog(string.format("assert %s step=%d quest=%s accepted=%s handed=%s done=%s how=%s",
 		ok and "PASS" or "FAIL", stepIdx, tostring(qid),
 		tostring(st.accepted), tostring(st.handed), tostring(st.done), tostring(st.how)))
+	if not ok and M.qtestAbortRun then
+		M.qtestAbortRun(string.format("assert_state failed at step %d (quest=%s)", stepIdx, tostring(qid)))
+		return
+	end
 	nextFn()
 end
 
 local function qtSetupStep(stepIdx, step, nextFn)
 	local me = M.Player()
-	-- Keep game audio & music full-volume even if a background Windows task briefly touches focus!
-	pcall(function() System.ExecuteCommand("s_NoFocusVolume 1") end)
+	-- Keep game audio & music full-volume AND guarantee HUD/dialogue menus & normal FOV are enabled
+	-- (protects against leftover debug `hook_*.txt` scripts that set `wh_ui_ShowHud 0` or `cl_fov 20`)!
+	pcall(function()
+		System.ExecuteCommand("s_NoFocusVolume 1")
+		System.ExecuteCommand("wh_ui_ShowHud 1")
+		local curFov = System.GetCVar and tonumber(System.GetCVar("cl_fov")) or 60
+		if type(curFov) == "number" and curFov < 45 then
+			System.ExecuteCommand("cl_fov 60")
+		end
+	end)
 	if type(step.quest_ids) == "table" and M.QuestSwitch ~= nil then
 		M.QuestSwitch(step.quest_ids, true)
+	end
+	if type(step.seed_upstream) == "table" and step.seed_upstream.quest_id then
+		local upId = step.seed_upstream.quest_id
+		local upHow = step.seed_upstream.how or "persuaded"
+		M.state.quests[upId] = { accepted = true, handed = true, done = true, how = upHow, warned = true }
+		local firstSeedQid = (type(step.quest_ids) == "table" and step.quest_ids[1]) or nil
+		if firstSeedQid ~= nil and M.WatchGiver ~= nil and M.quests ~= nil and M.quests[firstSeedQid] ~= nil then
+			pcall(function() M.WatchGiver(firstSeedQid, M.quests[firstSeedQid]) end)
+		end
 	end
 	pcall(M.QuestFlags)
 
@@ -1706,6 +2061,12 @@ local function qtSetupStep(stepIdx, step, nextFn)
 							pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", bestPt.x, bestPt.y, bestPt.z)) end)
 							pcall(function() me:SetWorldPos(bestPt) end)
 							pcall(function() me:SetAngles({ x = 0, y = 0, z = 0.5 }) end)
+							-- Release any temporary setup `NpcOrder` if an order was actually placed on `liveE`!
+							local liveOrdKey = (liveE and liveE.GetName and tostring(liveE:GetName())) or tostring(nearSoul)
+							if (qObj == nil or qObj.giverSpot == nil) and liveE ~= nil and M.NpcStop ~= nil
+								and M.npcOrders ~= nil and (M.npcOrders[liveOrdKey] ~= nil or M.npcOrders[tostring(nearSoul)] ~= nil) then
+								pcall(function() M.NpcStop(liveE) end)
+							end
 							pcall(function() if liveE ~= nil and M.HailLookStart ~= nil then M.HailLookStart(liveE, bestPt, 14.0) end end)
 							qtTimer(2500, function() calibrateAndBegin(1) end)
 						end
@@ -1740,10 +2101,11 @@ local function qtSetupStep(stepIdx, step, nextFn)
 						local spotPt = { x = sx, y = sy, z = spotZ }
 						pcall(function() liveE:SetWorldPos(spotPt) end)
 						if M.NpcOrder ~= nil then
-							pcall(function() M.NpcOrder(liveE, { pos = spotPt, speed = "Walk", stopDist = 0.5, ground = true }) end)
+							-- Hold giver at their daytime spot until Henry opens dialogue (`waitOpen` calls `NpcStop`),
+							-- preventing pre-save hubs from marching them >22m out of `giverSpot` during setup!
+							pcall(function() M.NpcOrder(liveE, { pos = spotPt, speed = "Walk", stopDist = 0.5, hold = "90", ground = true }) end)
 						end
 						qtTimer(3500, function()
-							pcall(function() if M.NpcStop ~= nil then M.NpcStop(liveE) end end)
 							pcall(M.QuestFlags)
 							local lpAfter = (liveE and liveE:GetWorldPos()) or spotPt
 							local onInSpot = (M.QuestOfferable ~= nil and M.QuestOfferable(firstQid) == true)
@@ -1751,19 +2113,22 @@ local function qtSetupStep(stepIdx, step, nextFn)
 								onInSpot and "PASS" or "FAIL", tostring(firstQid), qtDist2d(lpAfter, qObj.giverSpot), tostring(onInSpot)))
 							proceedWithStage(lpAfter)
 						end)
-					elseif liveE ~= nil and anchor ~= nil and qtDist2d(lp, anchor) > 60.0 then
-						-- NPC woke up far from their daytime routine anchor (e.g. baseline save predated a new
-						-- scheduler_override.pak routine_day, causing Urgency="Fast" to march them 500m across town).
-						-- Place them at their daytime routine anchor and let AI settle before staging Henry!
+					elseif liveE ~= nil and anchor ~= nil and (qtDist2d(lp, anchor) > 85.0 or (M.Trespass ~= nil and M.Trespass(lp) == true)) then
+						-- NPC woke up far from their daytime routine anchor or inside a trespass-restricted private bedroom
+						-- (e.g. rain sending an outdoor sweeper into her master's private upstairs room, causing guards to arrest Henry mid-dialogue!).
+						-- Place them on their public outdoor anchor with `hold = 60` (`waitOpen` releases `NpcStop` once dialogue opens)!
 						local ax, ay = anchor.x, anchor.y
 						local az = qtOutdoorGroundZ(ax, ay, anchor.z)
 						local apt = { x = ax, y = ay, z = az }
-						qtLog(string.format("settling %s at daytime routine anchor (%.1f, %.1f) (was %.1fm away)",
-							tostring(nearSoul), ax, ay, qtDist2d(lp, anchor)))
+						qtLog(string.format("settling %s at public routine anchor (%.1f, %.1f) (was %.1fm away, trespass=%s)",
+							tostring(nearSoul), ax, ay, qtDist2d(lp, anchor), tostring(M.Trespass and M.Trespass(lp))))
 						pcall(function() System.ExecuteCommand(string.format("goto %.2f %.2f %.2f", ax, ay, az)) end)
 						pcall(function() me:SetWorldPos(apt) end)
 						pcall(function() liveE:SetWorldPos(apt) end)
-						qtTimer(3500, function()
+						if M.NpcOrder ~= nil then
+							pcall(function() M.NpcOrder(liveE, { pos = apt, speed = "Walk", stopDist = 0.5, hold = 60, ground = true }) end)
+						end
+						qtTimer(2500, function()
 							local lpAfter = (liveE and liveE:GetWorldPos()) or apt
 							proceedWithStage(lpAfter)
 						end)
@@ -1814,8 +2179,35 @@ function M.RunQuestTestPlan()
 	end
 	qtLog(string.format("BEGIN title=%q path=%s steps=%d", tostring(plan.title), tostring(plan.path), #plan.steps))
 
+	local aborted = false
+	local finished = false
+	local curStepZero = 0
+	-- 8-second CryEngine main-thread Lua heartbeat so `win_driver.ps1` detects any main-loop hang or modal pause within 14-28s!
+	local function emitHeartbeat()
+		if aborted or finished then return end
+		qtCmd("heartbeat " .. tostring(curStepZero))
+		qtTimer(8000, emitHeartbeat)
+	end
+	qtTimer(8000, emitHeartbeat)
+
+	M.qtestAbortRun = function(reason)
+		if aborted then return end
+		aborted = true
+		qtCmd("steer_stop")
+		qtLog("FAIL aborting test early (fast-fail): " .. tostring(reason))
+		if M.qtestRecordVideo then
+			qtCmd("video_stop")
+		end
+		qtTimer(1000, function()
+			qtCmd("quit_driver")
+			M.AutoFlag("qtest_done")
+		end)
+	end
+
 	local function runStep(idx)
+		if aborted then return end
 		if idx > #plan.steps then
+			finished = true
 			qtLog("COMPLETE all " .. tostring(#plan.steps) .. " steps finished")
 			if M.qtestRecordVideo then
 				qtCmd("video_stop")
@@ -1830,6 +2222,7 @@ function M.RunQuestTestPlan()
 		local op = st.op
 		-- 0-based index passed to C# driver so it indexes plan["steps"][idx - 1] directly!
 		local cIdx = idx - 1
+		curStepZero = cIdx
 		local function nxt() qtTimer(250, function() runStep(idx + 1) end) end
 
 		if op == "setup" then qtSetupStep(cIdx, st, nxt)

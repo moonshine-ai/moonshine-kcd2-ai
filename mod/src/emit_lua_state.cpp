@@ -207,6 +207,7 @@ std::string state_lua(const std::string& g) {
     s += "\tif via == \"OnInit\" or via == \"OnReset\" or via == \"OnLoad\" then " + g + ".watchDoubt = true end\n";
     s += "\tpcall(" + g + ".WatchArm, via)\n";
     s += "\tpcall(" + g + ".RayArm, entity)\n";
+    s += "\tif " + g + ".EnsureActionHook ~= nil then pcall(" + g + ".EnsureActionHook, entity) end\n";
     s += "end\n";
     s += "\n";
     // After a load the engine gives the autopilot no heartbeat of its own until the player

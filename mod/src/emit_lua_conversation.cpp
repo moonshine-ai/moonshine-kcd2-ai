@@ -2583,6 +2583,7 @@ void append_lua_conversation(std::string& s, const std::string& g, const std::st
     s += "\tif not " + g + ".typingLoaded then return end\n";
     s += "\tlocal who = user\n";
     s += "\tif who == nil or who.id == nil then who = " + g + ".Player() end\n";
+    s += "\tif " + g + ".EnsureActionHook ~= nil then pcall(" + g + ".EnsureActionHook, who) end\n";
     s += "\tif who ~= nil and who.id ~= nil and ActionMapManager.SetActionListener ~= nil then\n";
     s += "\t\tfor _, name in ipairs({ " + g + ".typingToggleMap, " + g + ".typingKeysMap }) do\n";
     s += "\t\t\tlocal ok, err = pcall(function() ActionMapManager.SetActionListener(name, who.id) end)\n";
@@ -2617,7 +2618,10 @@ void append_lua_conversation(std::string& s, const std::string& g, const std::st
     s += "\t" + g + ".typing = on\n";
     s += "\t" + g + ".typed = \"\"\n";
     s += "\t" + g + ".shift = false\n";
-    s += "\tif on then " + g + ".rayLbDown = false end\n";
+    s += "\tif on then\n";
+    s += "\t\t" + g + ".rayLbDown = false\n";
+    s += "\t\tif " + g + ".EnsureActionHook ~= nil then pcall(" + g + ".EnsureActionHook, " + g + ".user or " + g + ".Player()) end\n";
+    s += "\tend\n";
     s += "\tif " + g + ".typingLoaded then " + g + ".TypingMap(" + g + ".typingKeysMap, on) end\n";
     s += "\t" + g + ".Log(\"BRIDGE typing \" .. (on and \"on\" or \"off\"))\n";
     // Shown, not blank, whenever the field opens or a key lands, so the cursor is there

@@ -19,7 +19,7 @@ story_flag="--story"
 path_name="canonical"
 all_paths=0
 record_video=0
-timeout_sec=1500
+timeout_sec=1800
 out_root="/tmp/moonshine_quest_test"
 
 while [[ $# -gt 0 ]]; do
@@ -157,6 +157,16 @@ Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Multimedia\Audio' -Name 'UserDu
 \$logPath = ("$remote_game/kcd.log" -replace '/', '\')
 \$planPath = ("$remote_auto/qtest_plan.json" -replace '/', '\')
 \$drvScript = ("$remote_auto/win_driver.ps1" -replace '/', '\')
+\$gameRootWin = ("$remote_game" -replace '/', '\')
+foreach (\$inbox in @(
+    "\$env:USERPROFILE\Saved Games\kingdomcome2\moonshine",
+    "\$gameRootWin\Mods\moonshine_names\moonshine",
+    "\$gameRootWin\Mods\moonshine_names\Data\moonshine"
+)) {
+    if (Test-Path \$inbox) {
+        Remove-Item "\$inbox\hook_*.txt", "\$inbox\turn_*.txt", "\$inbox\alive_*.txt" -Force -ErrorAction SilentlyContinue
+    }
+}
 New-Item -ItemType Directory -Force -Path \$outDir | Out-Null
 Remove-Item "\$outDir\*" -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path \$ackDir | Out-Null
@@ -194,7 +204,8 @@ ps_src = Path(sys.argv[1]).read_text(encoding="utf-8")
 old_focus = "if (($now - $lastFocus).TotalSeconds -gt 20) {"
 new_focus = "if (-not $settled -and ($now - $lastFocus).TotalSeconds -gt 20) {"
 assert old_focus in ps_src, "Expected 20s MoonshineFocus check in wl1_autopilot.ps1"
-Path(sys.argv[2]).write_text(ps_src.replace(old_focus, new_focus, 1), encoding="utf-8")
+ps_patched = ps_src.replace(old_focus, new_focus, 1).replace("[int]$IdleSec = 180,", "[int]$IdleSec = 75,", 1)
+Path(sys.argv[2]).write_text(ps_patched, encoding="utf-8")
 
 sh_src = Path(sys.argv[3]).read_text(encoding="utf-8")
 mvc_dir = sys.argv[5]

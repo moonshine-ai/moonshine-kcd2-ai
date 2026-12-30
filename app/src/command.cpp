@@ -2084,7 +2084,48 @@ SoulWhereabouts CommandGraph::query_db_whereabouts(std::string_view target_soul)
                           SQLITE_TRANSIENT);
         if (sqlite3_step(st) == SQLITE_ROW) {
             const std::string day1 = take_sentences(col_str(st, 0), 1);
-            if (!day1.empty() && day1.rfind("The data gives", 0) != 0 && day1 != out.home_fact) {
+            bool stale_override = false;
+            if (!day1.empty() &&
+                sqlite3_table_column_metadata(db_, nullptr, "npc_quest_lines", "field",
+                                              nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK &&
+                sqlite3_table_column_metadata(db_, nullptr, "npc_quest", "quest_id",
+                                              nullptr, nullptr, nullptr, nullptr, nullptr) == SQLITE_OK) {
+                std::string low_day = day1;
+                for (char& ch : low_day) {
+                    ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+                }
+                const char* ov_sql =
+                    "SELECT ql.text FROM npc_quest_lines ql JOIN npc_quest q ON q.quest_id = ql.quest_id "
+                    "WHERE (ql.field = 'routine_day' AND q.giver_soul = ?1) "
+                    "   OR (ql.field = 'routine_day_target' AND q.target_soul = ?1) "
+                    "   OR (ql.field = 'routine_day_helper' AND EXISTS ("
+                    "       SELECT 1 FROM npc_quest_lines h WHERE h.quest_id = ql.quest_id AND h.field = 'helper_soul' AND h.text = ?1)) "
+                    "   OR (ql.field = 'routine_day_alt' AND EXISTS ("
+                    "       SELECT 1 FROM npc_quest_lines a WHERE a.quest_id = ql.quest_id AND a.field = 'alt_soul' AND a.text = ?1))";
+                sqlite3_stmt* ost = nullptr;
+                if (sqlite3_prepare_v2(db_, ov_sql, -1, &ost, nullptr) == SQLITE_OK) {
+                    sqlite3_bind_text(ost, 1, target_soul.data(), static_cast<int>(target_soul.size()),
+                                      SQLITE_TRANSIENT);
+                    while (sqlite3_step(ost) == SQLITE_ROW) {
+                        std::string spec = col_str(ost, 0);
+                        for (char& ch : spec) {
+                            ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+                        }
+                        if ((low_day.find("works the mill") != std::string::npos &&
+                             spec.find("miller") == std::string::npos) ||
+                            (low_day.find("stands guard") != std::string::npos &&
+                             spec.find("guard") == std::string::npos) ||
+                            (low_day.find("down the mine") != std::string::npos &&
+                             spec.find("miner") == std::string::npos)) {
+                            stale_override = true;
+                            break;
+                        }
+                    }
+                    sqlite3_finalize(ost);
+                }
+            }
+            if (!stale_override && !day1.empty() && day1.rfind("The data gives", 0) != 0 &&
+                day1 != out.home_fact) {
                 out.day_fact = day1;
             }
         }

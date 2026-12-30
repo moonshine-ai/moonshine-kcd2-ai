@@ -214,6 +214,7 @@ class SkaldDialog:
         choice_names: list[str],
         auto_pick_sequence: str | None = None,
         expect_check_pass: bool = True,
+        auto_pick_map: dict[str, str] | None = None,
     ) -> dict[str, Any]:
         """Simulate walking `choice_names` from `root_decision`, collecting expected turns."""
         cur_dec_name = self.root_decision
@@ -233,7 +234,10 @@ class SkaldDialog:
                 visit_n = auto_visit_counts.get(cur_dec_name, 0)
                 auto_visit_counts[cur_dec_name] = visit_n + 1
                 chosen: SkaldSequence | None = None
-                if not turns and auto_pick_sequence:
+                if auto_pick_map and cur_dec_name in auto_pick_map:
+                    want_auto = auto_pick_map[cur_dec_name]
+                    chosen = next((s for s in dec.sequences if s.name == want_auto), None)
+                if chosen is None and not turns and auto_pick_sequence:
                     for s in dec.sequences:
                         if s.name == auto_pick_sequence:
                             chosen = s
@@ -279,13 +283,26 @@ class SkaldDialog:
                     f"available: {avail}"
                 )
 
+            resp_dicts = [dataclasses.asdict(r) for r in chosen.responses]
+            # Attach outfit/appearance variant responses (`open_soldier` / `open_fop` / `open`) when sibling
+            # sequences in the same Decision share the exact same `<UiPrompt>` (`prompt_key`).
+            if chosen.prompt_key:
+                siblings = [s for s in dec.sequences if s.name != chosen.name and s.prompt_key == chosen.prompt_key]
+                for ri, rd in enumerate(resp_dicts):
+                    alts = []
+                    for sib in siblings:
+                        if ri < len(sib.responses) and sib.responses[ri].text != rd["text"]:
+                            alts.append(sib.responses[ri].text)
+                    if alts:
+                        rd["alt_texts"] = alts
+
             turns.append(
                 {
                     "decision": cur_dec_name,
                     "sequence": chosen.name,
                     "prompt_key": chosen.prompt_key,
                     "prompt_text": chosen.prompt_text,
-                    "responses": [dataclasses.asdict(r) for r in chosen.responses],
+                    "responses": resp_dicts,
                     "exit_script": chosen.exit_script,
                     "ports": chosen.ports,
                     "ends_dialog": chosen.end_type == "EndDialogue",
@@ -503,17 +520,19 @@ class QuestRepository:
             q = self.quests[cur]
             nxt = q.get("auto_next") or ""
             if not nxt:
-                # Find quest whose after_quest_id == cur (preferring plain/truth how over threatened/lied)
+                # Find quest whose after_quest_id == cur along canonical outcomes (excluding non-canonical 'threatened'/'lied'/'kept')
                 cands = [
-                     cand_id
+                    cand_id
                     for cand_id, cq in self.quests.items()
-                    if cq.get("after_quest_id") == cur and cand_id not in seen
+                    if cq.get("after_quest_id") == cur
+                    and cand_id not in seen
+                    and (cq.get("after_how") or "") not in ("threatened", "lied", "kept", "quiet", "stolen", "fought", "dead")
                 ]
                 if cands:
                     cands.sort(
                         key=lambda cid: (
                             0
-                            if (self.quests[cid].get("after_how") or "") in ("", "truth", "plain", "delivered", "told")
+                            if (self.quests[cid].get("after_how") or "") in ("", "truth", "plain", "delivered", "told", "cursed", "persuaded", "exposed")
                             else 1,
                             cid,
                         )
@@ -669,8 +688,13 @@ class QuestRepository:
             "player_rch": 1.0,
             "player_groschen": 250,
         }
-        if giver_spot:
+        if giver_spot and "praying" in rday:
             setup_step["giver_spot"] = giver_spot
+        if first_q.get("after_quest_id"):
+            setup_step["seed_upstream"] = {
+                "quest_id": first_q["after_quest_id"],
+                "how": first_q.get("after_how") or "persuaded",
+            }
         steps.append(setup_step)
 
         already_accepted: set[str] = set()
@@ -750,10 +774,14 @@ class QuestRepository:
                     if not pdec or not pdec.sequences:
                         break
                     chosen = pdec.sequences[0]
-                    for cand in pdec.sequences:
-                        if path_name != "canonical" and path_name in cand.name:
-                            chosen = cand
-                            break
+                    if cur_next == "accept_ft_dec":
+                        want_ft = "accept_ft_go" if kind == "duel" else "accept_ft_later"
+                        chosen = next((s for s in pdec.sequences if s.name == want_ft), chosen)
+                    else:
+                        for cand in pdec.sequences:
+                            if path_name != "canonical" and path_name in cand.name:
+                                chosen = cand
+                                break
                     offer_choices.append(chosen.name)
                     cur_next = chosen.next_decision if chosen.end_type != "EndDialogue" else ""
             traced_offer = giver_dlg.trace_plan(offer_choices, auto_pick_sequence="greet_offer")
@@ -826,6 +854,16 @@ class QuestRepository:
         # 2. Middle Quest Mechanics by Kind & Special Features
         turnin_seq = "turnin"
         expected_how = ""
+        holder_auto_map: dict[str, str] | None = None
+        if (ln.get("curse_parts") or ln.get("log_completed_cursed")) and giver_dlg and any(
+            d.startswith("dictate_") for d in giver_dlg.decisions
+        ):
+            holder_auto_map = {"verdict": "verdict_cursed"}
+            if "menu_dec" in giver_dlg.decisions and any(
+                s.name == "turnin_cursed" for s in giver_dlg.decisions["menu_dec"].sequences
+            ):
+                turnin_seq = "turnin_cursed"
+                expected_how = "cursed"
 
         # 2a. Exterior Inspection Clues (e.g. A Bump in the Night)
         if ln.get("inspect_pos") and path_name not in ("holder_persuade", "holder_threaten", "holder_pay"):
@@ -1020,6 +1058,98 @@ class QuestRepository:
                     "reason": "Wait until morning after midnight stakeout so quest giver is awake",
                 }
             )
+
+        # 2b2. Bedside Night Exposure (e.g. Proof Against Her `d95f87482c53`)
+        elif ln.get("seen_with") and ln.get("routine_bed_target"):
+            bed_raw = ln["routine_bed_target"].rsplit("@", 1)[-1]
+            bed_xy = parse_vec3(bed_raw) or [3086.2, 791.4, 62.0]
+            h_from = float(ln.get("hour_from") or 22.0)
+            catch_hour = (h_from + 1.0) % 24.0
+            steps.append(
+                {
+                    "op": "cheat",
+                    "quest_id": qid,
+                    "cheat_kind": "prepare_expose_bedside",
+                    "hour": catch_hour,
+                    "bed_pos": bed_xy,
+                    "target_soul": target,
+                    "seen_with_soul": ln["seen_with"],
+                    "reason": f"Advance clock off-bubble to {catch_hour:.1f}h so {q['target_name']} and witness are asleep in bed",
+                }
+            )
+            steps.append(
+                {
+                    "op": "use_world_trigger",
+                    "quest_id": qid,
+                    "trigger_kind": "bedside_catch",
+                    "pos": bed_xy,
+                    "target_soul": target,
+                    "seen_with_soul": ln["seen_with"],
+                    "allow_indoors": True,
+                    "allow_private": True,
+                    "label": f"Catch {q['target_name']} at bedside",
+                }
+            )
+            bedside_dlg = self.load_dialog(qid, "bedside")
+            if bedside_dlg:
+                steps.append(
+                    {
+                        "op": "talk_skald",
+                        "quest_id": qid,
+                        "soul": target,
+                        "already_open_forced": True,
+                        "label": f"Confront {q['target_name']} at bedside",
+                        "dialog": bedside_dlg.trace_plan(["expose"]),
+                    }
+                )
+            steps.append(
+                {
+                    "op": "cheat",
+                    "quest_id": qid,
+                    "cheat_kind": "set_hour",
+                    "hour": 10.0,
+                    "reason": "Wait until morning after bedside exposure so quest giver is awake",
+                }
+            )
+            if giver_dlg and "menu_dec" in giver_dlg.decisions and any(
+                s.name == "turnin_exposed" for s in giver_dlg.decisions["menu_dec"].sequences
+            ):
+                turnin_seq = "turnin_exposed"
+                expected_how = "exposed"
+
+        # 2b3. Duel Yard Ambush & Begging (e.g. Under the Light of the Moon `40b49f90c3fc`)
+        elif kind == "duel":
+            taunt_dlg = self.load_dialog(qid, "taunt")
+            beg_dlg = self.load_dialog(qid, "beg")
+            yard_pos = parse_vec3(ln.get("fast_travel_to", "")) or [3180.96, 944.22, 57.70]
+            steps.append(
+                {
+                    "op": "use_world_trigger",
+                    "quest_id": qid,
+                    "trigger_kind": "duel_ambush_and_brawl",
+                    "pos": yard_pos,
+                    "target_soul": target,
+                    "expected_taunt_text": (
+                        taunt_dlg.decisions[taunt_dlg.root_decision].sequences[0].responses[0].text
+                        if (taunt_dlg and taunt_dlg.decisions.get(taunt_dlg.root_decision))
+                        else ""
+                    ),
+                    "label": f"Survive {q['target_name']}'s yard ambush & knock out brawlers",
+                }
+            )
+            if beg_dlg:
+                steps.append(
+                    {
+                        "op": "talk_skald",
+                        "quest_id": qid,
+                        "soul": target,
+                        "already_open_forced": True,
+                        "label": f"Spare cowed {q['target_name']}",
+                        "dialog": beg_dlg.trace_plan(["spare"]),
+                    }
+                )
+            steps.append({"op": "assert_state", "quest_id": qid, "done": True})
+            return
 
         # 2c. Unyielding Holder + Helper / Locked Chest (e.g. In the Stocks `979c4fccd41b`)
         elif ln.get("unyielding") == "1" and ln.get("chest_pos"):
@@ -1225,12 +1355,15 @@ class QuestRepository:
                 if parse_vec3(p)
             ]
             for w_idx, pt in enumerate(raw_pts, start=1):
+                is_final = w_idx == len(raw_pts)
                 steps.append(
                     {
                         "op": "travel_to",
                         "quest_id": qid,
                         "target_pos": pt,
-                        "stop_dist": 2.8,
+                        "stop_dist": 1.8 if is_final else 2.6,
+                        "seek_leg": w_idx,
+                        "seek_final": is_final,
                         "label": f"Follow animal trail waypoint {w_idx}/{len(raw_pts)}",
                     }
                 )
@@ -1376,7 +1509,7 @@ class QuestRepository:
                 }
             )
             h_choices = self._plan_standard_holder_choices(q, holder_dlg, path_name, next_qid=next_qid)
-            traced_h = holder_dlg.trace_plan(h_choices)
+            traced_h = holder_dlg.trace_plan(h_choices, auto_pick_map=holder_auto_map)
             steps.append(
                 {
                     "op": "talk_skald",
@@ -1428,7 +1561,7 @@ class QuestRepository:
 
             # Check if deliver settles on spot (word deliver or truth_settles)
             if (kind == "deliver" and not q.get("item_class")) or (
-                ln.get("truth_settles") == "1" and "tell_truth" in h_choices
+                ln.get("truth_settles") == "1" and ("tell_truth" in h_choices or "truth" in h_choices)
             ):
                 steps.append({"op": "assert_state", "quest_id": qid, "done": True})
                 if next_qid and any(t["sequence"] == "next_accept" for t in traced_h["turns"]):
@@ -1454,8 +1587,16 @@ class QuestRepository:
                 if t_seq_obj.next_decision == "opinion_dec":
                     turnin_choices.append("opinion_1")
                 elif t_seq_obj.next_decision == "next_offer_dec":
+                    nxt_dec = giver_dlg.decisions.get("next_offer_dec")
                     if next_qid:
+                        if path_name == "canonical" and nxt_dec:
+                            for ns in nxt_dec.sequences:
+                                if ns.name in ("next_more", "next_more_2", "next_more_3"):
+                                    turnin_choices.append(ns.name)
                         turnin_choices.append("next_accept")
+                        nacc_obj = next((ns for ns in (nxt_dec.sequences if nxt_dec else []) if ns.name == "next_accept"), None)
+                        if nacc_obj and nacc_obj.end_type != "EndDialogue" and nacc_obj.next_decision == "next_accept_ft_dec":
+                            turnin_choices.append("next_accept_ft_later")
                         already_accepted_out.add(next_qid)
                     else:
                         turnin_choices.append("next_decline")
@@ -1529,7 +1670,18 @@ class QuestRepository:
                         choices.append(t_key)
                         t_seq = sub_map[t_key]
                         if t_seq.end_type != "EndDialogue" and t_seq.next_decision == "next_offer_dec":
-                            choices.append("next_accept" if next_qid else "next_decline")
+                            nxt_dec = holder_dlg.decisions.get("next_offer_dec")
+                            if next_qid:
+                                if path_name == "canonical" and nxt_dec:
+                                    for ns in nxt_dec.sequences:
+                                        if ns.name in ("next_more", "next_more_2", "next_more_3"):
+                                            choices.append(ns.name)
+                                choices.append("next_accept")
+                                nacc_obj = next((ns for ns in (nxt_dec.sequences if nxt_dec else []) if ns.name == "next_accept"), None)
+                                if nacc_obj and nacc_obj.end_type != "EndDialogue" and nacc_obj.next_decision == "next_accept_ft_dec":
+                                    choices.append("next_accept_ft_later")
+                            else:
+                                choices.append("next_decline")
                 return choices
 
         if "open" in root_seqs:

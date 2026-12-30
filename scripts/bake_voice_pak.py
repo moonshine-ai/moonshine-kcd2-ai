@@ -400,7 +400,7 @@ def collect_skald_lines(mod_dir: Path) -> list[tuple[str, str, str]]:
                 continue
             in_vanilla = name in vanilla_ns
             xml = zf.read(name).decode("utf-8", errors="replace")
-            if "<FaderDialog" not in xml and "<Dialog " not in xml:
+            if "<FaderDialog" not in xml and "<ForcedDialog" not in xml and "<Dialog " not in xml:
                 continue
             vdir = xml_ns.get(name, "dialog")
             for rm in RE_RESPONSE.finditer(xml):
@@ -462,7 +462,7 @@ def extract_lines(
                 continue
             in_vanilla = name in vanilla_ns
             xml = zf.read(name).decode("utf-8", errors="replace")
-            if "<FaderDialog" not in xml and "<Dialog " not in xml:
+            if "<FaderDialog" not in xml and "<ForcedDialog" not in xml and "<Dialog " not in xml:
                 continue
             vdir = xml_ns.get(name, "dialog")
             for rm in RE_RESPONSE.finditer(xml):

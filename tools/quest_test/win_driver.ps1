@@ -546,6 +546,30 @@ namespace MoonshineQuestTest {
             return bmp;
         }
 
+        private static double ComputeBoxGoldScore(Bitmap full, int cropX0, int cropY0, OcrLineBox box) {
+            double uiScale = Math.Max(0.75, full.Height / 1600.0);
+            int sx0 = Math.Max(0, cropX0 + (int)(box.X - 16 * uiScale));
+            int sy0 = Math.Max(0, cropY0 + (int)(box.Y - 4 * uiScale));
+            int sx1 = Math.Min(full.Width - 1, cropX0 + (int)(box.X + box.W + 24 * uiScale));
+            int sy1 = Math.Min(full.Height - 1, cropY0 + (int)(box.Y + box.H + 4 * uiScale));
+            double cnt = 0, goldCnt = 0, rS = 0, gS = 0, bS = 0;
+            int stepY = Math.Max(2, (int)Math.Round(3 * uiScale));
+            int stepX = Math.Max(4, (int)Math.Round(5 * uiScale));
+            for (int py = sy0; py <= sy1; py += stepY) {
+                for (int px = sx0; px <= sx1; px += stepX) {
+                    Color c = full.GetPixel(px, py);
+                    cnt += 1;
+                    rS += c.R; gS += c.G; bS += c.B;
+                    if (c.R >= 180 && c.G >= 160 && c.B >= 65 && c.B <= 190 && (c.R - c.B) >= 38 && (c.G - c.B) >= 24) {
+                        goldCnt += 1;
+                    }
+                }
+            }
+            if (cnt <= 0) return 0.0;
+            box.MeanR = rS / cnt; box.MeanG = gS / cnt; box.MeanB = bS / cnt;
+            return 100.0 * goldCnt / cnt;
+        }
+
         private List<OcrLineBox> RunOcrOnRegion(Bitmap full, double rx, double ry, double rw, double rh, bool detectGold) {
             var res = new List<OcrLineBox>();
             int x0 = Math.Max(0, (int)Math.Round(full.Width * rx));
@@ -553,7 +577,19 @@ namespace MoonshineQuestTest {
             int w = Math.Min(full.Width - x0, Math.Max(16, (int)Math.Round(full.Width * rw)));
             int h = Math.Min(full.Height - y0, Math.Max(16, (int)Math.Round(full.Height * rh)));
 
-            using (var crop = full.Clone(new Rectangle(x0, y0, w, h), PixelFormat.Format24bppRgb)) {
+            // WinRT OcrEngine silently downscales images wider than ~3000px and reports BoundingRect in the
+            // downscaled space! Cap OCR bitmap width at 1920px @ 96 DPI and rescale coordinates back to native crop pixels.
+            double ocrScale = (w > 1920) ? (1920.0 / w) : 1.0;
+            int ocrW = Math.Max(16, (int)Math.Round(w * ocrScale));
+            int ocrH = Math.Max(16, (int)Math.Round(h * ocrScale));
+            double invScale = 1.0 / ocrScale;
+
+            using (var crop = new Bitmap(ocrW, ocrH, PixelFormat.Format24bppRgb)) {
+                crop.SetResolution(96.0f, 96.0f);
+                using (var gCrop = Graphics.FromImage(crop)) {
+                    gCrop.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.Bilinear;
+                    gCrop.DrawImage(full, new Rectangle(0, 0, ocrW, ocrH), new Rectangle(x0, y0, w, h), GraphicsUnit.Pixel);
+                }
                 byte[] pngBytes;
                 using (var ms = new MemoryStream()) {
                     crop.Save(ms, ImageFormat.Png);
@@ -564,38 +600,18 @@ namespace MoonshineQuestTest {
                 var ic = CultureInfo.InvariantCulture;
                 foreach (string ln in raw.Split(new char[] { '\n' }, StringSplitOptions.RemoveEmptyEntries)) {
                     string[] parts = ln.Split('\t');
-                    if (parts.Length < 5 || parts[0] == "ERR") continue;
+                    if (parts[0] == "ERR" || parts.Length < 5) continue;
                     var box = new OcrLineBox {
-                        X = double.Parse(parts[0], ic),
-                        Y = double.Parse(parts[1], ic),
-                        W = double.Parse(parts[2], ic),
-                        H = double.Parse(parts[3], ic),
+                        X = double.Parse(parts[0], ic) * invScale,
+                        Y = double.Parse(parts[1], ic) * invScale,
+                        W = double.Parse(parts[2], ic) * invScale,
+                        H = double.Parse(parts[3], ic) * invScale,
                         Text = parts[4].Trim()
                     };
                     if (string.IsNullOrEmpty(box.Text)) continue;
                     if (detectGold) {
-                        double uiScale = Math.Max(0.75, full.Height / 1600.0);
-                        // Sample pixels across the bounding box background to detect KCD2's gold highlight banner
-                        int sx0 = Math.Max(0, (int)(box.X - 12 * uiScale));
-                        int sy0 = Math.Max(0, (int)(box.Y - 4 * uiScale));
-                        int sx1 = Math.Min(crop.Width - 1, (int)(box.X + box.W + 12 * uiScale));
-                        int sy1 = Math.Min(crop.Height - 1, (int)(box.Y + box.H + 4 * uiScale));
-                        double rS = 0, gS = 0, bS = 0, cnt = 0;
-                        int stepY = Math.Max(2, (int)Math.Round(3 * uiScale));
-                        int stepX = Math.Max(4, (int)Math.Round(6 * uiScale));
-                        for (int py = sy0; py <= sy1; py += stepY) {
-                            for (int px = sx0; px <= sx1; px += stepX) {
-                                Color c = crop.GetPixel(px, py);
-                                rS += c.R; gS += c.G; bS += c.B; cnt += 1;
-                            }
-                        }
-                        if (cnt > 0) {
-                            box.MeanR = rS / cnt; box.MeanG = gS / cnt; box.MeanB = bS / cnt;
-                            box.GoldScore = (box.MeanR > 150.0 && box.MeanG > 135.0 && box.MeanR >= box.MeanG)
-                                ? (box.MeanR - box.MeanB)
-                                : 0.0;
-                            box.IsGoldHighlighted = (box.GoldScore >= 28.0);
-                        }
+                        box.GoldScore = ComputeBoxGoldScore(full, x0, y0, box);
+                        box.IsGoldHighlighted = (box.GoldScore >= 28.0);
                     }
                     res.Add(box);
                 }
@@ -649,13 +665,15 @@ namespace MoonshineQuestTest {
                     if (overlapY > 0.20 * minH || Math.Abs(cyA - cyB) < Math.Max(ex.H, b.H) * 0.55) {
                         if (b.X < ex.X) ex.Text = b.Text + " " + ex.Text;
                         else ex.Text = ex.Text + " " + b.Text;
+                        double aEx = Math.Max(1.0, ex.W * ex.H);
+                        double aB = Math.Max(1.0, b.W * b.H);
+                        ex.GoldScore = (ex.GoldScore * aEx + b.GoldScore * aB) / (aEx + aB);
                         double minX = Math.Min(ex.X, b.X);
                         double maxR = Math.Max(ex.X + ex.W, b.X + b.W);
                         double minY = Math.Min(ex.Y, b.Y);
                         double maxB = Math.Max(ex.Y + ex.H, b.Y + b.H);
                         ex.X = minX; ex.W = maxR - minX;
                         ex.Y = minY; ex.H = maxB - minY;
-                        ex.GoldScore = Math.Max(ex.GoldScore, b.GoldScore);
                         ex.IsGoldHighlighted = (ex.GoldScore >= 28.0);
                         joinedSameLine = true;
                         break;
@@ -708,10 +726,84 @@ namespace MoonshineQuestTest {
 
         public List<OcrLineBox> DetectMenuOnBitmap(Bitmap bmp) {
             // KCD2 dynamically places the Skald choice menu on EITHER the left half (when Henry is on the right)
-            // OR the right half (when Henry is on the left)! Scan native resolution (WinRT OCR supports up to 4096px)
-            // so thin drop-shadows on white-over-plaster unselected text stay razor-sharp.
+            // OR the right half (when Henry is on the left)!
+            int cropX0 = Math.Max(0, (int)Math.Round(bmp.Width * 0.01));
+            int cropY0 = Math.Max(0, (int)Math.Round(bmp.Height * 0.20));
             var raw = RunOcrOnRegion(bmp, 0.01, 0.20, 0.98, 0.58, true);
-            return GroupMenuOptions(raw, bmp.Width * 0.98);
+            var grouped = GroupMenuOptions(raw, bmp.Width * 0.98);
+            int bestGoldIdx = -1;
+            double bestGoldVal = 28.0;
+            for (int i = 0; i < grouped.Count; i++) {
+                grouped[i].GoldScore = ComputeBoxGoldScore(bmp, cropX0, cropY0, grouped[i]);
+                if (grouped[i].GoldScore >= bestGoldVal) {
+                    bestGoldVal = grouped[i].GoldScore;
+                    bestGoldIdx = i;
+                }
+            }
+
+            // Polarity fallback: when a dark-charcoal-on-gold banner sits next to white-on-dark rows over bright sky,
+            // full-screen WinRT OcrEngine can binarize for white-on-dark and miss the gold banner's dark text (`t0.png`).
+            // If no gold box was found, scan for a >=160px gold parchment band and run single-polarity OCR on that strip!
+            if (bestGoldIdx < 0) {
+                int yMinScan = cropY0;
+                int yMaxScan = Math.Min(bmp.Height - 1, cropY0 + (int)Math.Round(bmp.Height * 0.58));
+                int gTop = int.MaxValue, gBot = -1, gLeft = int.MaxValue, gRight = -1;
+                for (int py = yMinScan; py <= yMaxScan; py += 6) {
+                    int rowHits = 0, rFirst = -1, rLast = -1;
+                    for (int px = 8; px < bmp.Width - 8; px += 14) {
+                        Color c = bmp.GetPixel(px, py);
+                        if (c.R >= 180 && c.G >= 160 && c.B >= 65 && c.B <= 190 && (c.R - c.B) >= 38 && (c.G - c.B) >= 24) {
+                            rowHits++;
+                            if (rFirst < 0) rFirst = px;
+                            rLast = px;
+                        }
+                    }
+                    if (rowHits >= 12 && (rLast - rFirst) >= 160) {
+                        if (gBot >= 0 && (py - gBot) > 18) break;
+                        if (py < gTop) gTop = py;
+                        if (py > gBot) gBot = py;
+                        if (rFirst < gLeft) gLeft = rFirst;
+                        if (rLast > gRight) gRight = rLast;
+                    }
+                }
+                if (gBot > gTop && (gBot - gTop) <= (int)(bmp.Height * 0.14)) {
+                    int bx0 = Math.Max(0, gLeft - 24);
+                    int by0 = Math.Max(0, gTop - 10);
+                    int bw = Math.Min(bmp.Width - bx0, (gRight - bx0) + 32);
+                    int bh = Math.Min(bmp.Height - by0, (gBot - by0) + 20);
+                    var stripBoxes = RunOcrOnRegion(bmp, (double)bx0 / bmp.Width, (double)by0 / bmp.Height, (double)bw / bmp.Width, (double)bh / bmp.Height, false);
+                    if (stripBoxes.Count > 0) {
+                        var sb = new StringBuilder();
+                        foreach (var sbox in stripBoxes) {
+                            string cl = Regex.Replace(sbox.Text, @"^[\+\*\•\-\✦\♦\·]+\s*|\s*[\+\*\•\-\✦\♦\·]+$", "").Trim();
+                            if (cl.Length > 1) { if (sb.Length > 0) sb.Append(" "); sb.Append(cl); }
+                        }
+                        string goldText = sb.ToString().Trim();
+                        if (goldText.Length >= 2) {
+                            grouped.Add(new OcrLineBox {
+                                X = Math.Max(0, bx0 - cropX0) + stripBoxes[0].X,
+                                Y = Math.Max(0, by0 - cropY0) + stripBoxes[0].Y,
+                                W = stripBoxes[0].W,
+                                H = stripBoxes[0].H,
+                                Text = goldText,
+                                GoldScore = 85.0,
+                                MeanR = 215, MeanG = 198, MeanB = 125,
+                                IsGoldHighlighted = true
+                            });
+                            grouped.Sort((a, b) => a.Y.CompareTo(b.Y));
+                            bestGoldVal = 85.0;
+                            for (int i = 0; i < grouped.Count; i++) {
+                                if (grouped[i].GoldScore >= 84.9) { bestGoldIdx = i; break; }
+                            }
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < grouped.Count; i++) {
+                grouped[i].IsGoldHighlighted = (i == bestGoldIdx);
+            }
+            return grouped;
         }
 
         private static ImageCodecInfo GetJpegCodec() {
@@ -776,10 +868,11 @@ namespace MoonshineQuestTest {
             Log("Video capture stopped; full audio saved (" + meta["duration_sec"] + "s)");
         }
 
-        private void ExecuteDialogStep(int stepIdx, Action resetClosedFlag, Func<bool> pollInDialogClosed) {
+        private void ExecuteDialogStep(int stepIdx, int attemptIdx, Action resetClosedFlag, Func<bool> pollInDialogClosed) {
+            string ackKey = "qtest_ack_" + stepIdx + "_" + attemptIdx;
             var step = _steps.Get(stepIdx);
             if (step == null || !step.ContainsKey("dialog")) {
-                WriteAck("qtest_ack_" + stepIdx, "err:no_dialog_step");
+                WriteAck(ackKey, "err:no_dialog_step");
                 return;
             }
             var dlg = step["dialog"] as Dictionary<string, object>;
@@ -798,21 +891,48 @@ namespace MoonshineQuestTest {
             var seenSubs = new List<string>();
             string lastSubNorm = "";
             DateTime speechActiveAt = DateTime.Now;
+            bool abortedEarly = false;
+            string abortReason = "";
 
             for (int tIdx = 0; tIdx < turns.Count; tIdx++) {
                 var turn = turns.Get(tIdx);
                 string wantPrompt = Convert.ToString(turn["prompt_text"]);
                 string wantSeq = Convert.ToString(turn["sequence"]);
-                DateTime minDeadline = DateTime.Now.AddSeconds(45);
-                DateTime hardCeiling = DateTime.Now.AddSeconds(135);
+                double expectedRefSec = 0.0;
+                object respListObj = (tIdx == 0)
+                    ? (dlg.ContainsKey("opening_responses") ? dlg["opening_responses"] : null)
+                    : (turns.Get(tIdx - 1).ContainsKey("responses") ? turns.Get(tIdx - 1)["responses"] : null);
+                var respWrap = new ArrayListWrapper(respListObj);
+                for (int ri = 0; ri < respWrap.Count; ri++) {
+                    var rMap = respWrap.Get(ri);
+                    if (rMap != null && rMap.ContainsKey("ref_len")) {
+                        try { expectedRefSec += Convert.ToDouble(rMap["ref_len"], CultureInfo.InvariantCulture); } catch { }
+                    }
+                }
+                double silentNoMenuLimitSec = Math.Max(13.5, Math.Min(38.0, expectedRefSec + 5.0));
+                DateTime turnStartedAt = DateTime.Now;
+                DateTime minDeadline = DateTime.Now.AddSeconds(Math.Max(24.0, expectedRefSec + 10.0));
+                DateTime hardCeiling = DateTime.Now.AddSeconds(Math.Max(65.0, expectedRefSec + 25.0));
                 speechActiveAt = DateTime.Now;
+                DateTime lastSpeechOrSubAt = DateTime.Now;
                 int stableMenuPolls = 0;
+                int unmatchedMenuPolls = 0;
                 string prevMenuSig = "";
                 List<OcrLineBox> activeOptions = null;
 
-                // Never time out while NPC/Henry speech audio (RMS > 0.045, above ambient music) or subtitle pages are actively playing!
-                while (DateTime.Now < hardCeiling && (DateTime.Now < minDeadline || (DateTime.Now - speechActiveAt).TotalSeconds < 22.0)) {
-                    if (_audio.RecentRms(0.35) > 0.045) speechActiveAt = DateTime.Now;
+                // Never time out while NPC/Henry speech audio (RMS > 0.040, above ambient music) or subtitle pages are actively playing,
+                // BUT abort fast (~9s) if the dialog sits completely silent with no new subtitle AND no gold choice menu!
+                while (DateTime.Now < hardCeiling && (DateTime.Now < minDeadline || (DateTime.Now - speechActiveAt).TotalSeconds < 18.0)) {
+                    if (tIdx >= 1 && pollInDialogClosed()) {
+                        Log(string.Format("  WARN: Dialog closed early before turn {0} ({1})", tIdx, wantSeq));
+                        abortedEarly = true;
+                        abortReason = "early_close_turn_" + tIdx;
+                        break;
+                    }
+                    if (_audio.RecentRms(0.35) > 0.040) {
+                        speechActiveAt = DateTime.Now;
+                        lastSpeechOrSubAt = DateTime.Now;
+                    }
 
                     using (var bmp = CaptureDesktop()) {
                         // 1. Check bottom subtitle band (y: 0.78..0.97, x: 0.08..0.92)
@@ -826,11 +946,16 @@ namespace MoonshineQuestTest {
                             string curSub = sb.ToString().Trim();
                             string curNorm = NormWords(curSub);
                             if (curNorm.Length >= 3 && curNorm != lastSubNorm) {
+                                // Only extend speechActiveAt when a genuinely NEW subtitle line appears (never on 1-char OCR jitter of a static subtitle!)
+                                bool isNewLine = string.IsNullOrEmpty(lastSubNorm) || WordOverlapScore(lastSubNorm, curNorm) < 0.82;
                                 lastSubNorm = curNorm;
-                                speechActiveAt = DateTime.Now;
-                                if (!seenSubs.Contains(curSub)) {
-                                    seenSubs.Add(curSub);
-                                    Log(string.Format("  [Sub s{0}/t{1}] {2}", stepIdx, tIdx, curSub));
+                                if (isNewLine) {
+                                    speechActiveAt = DateTime.Now;
+                                    lastSpeechOrSubAt = DateTime.Now;
+                                    if (!seenSubs.Contains(curSub)) {
+                                        seenSubs.Add(curSub);
+                                        Log(string.Format("  [Sub s{0}/t{1}] {2}", stepIdx, tIdx, curSub));
+                                    }
                                 }
                             }
                         }
@@ -848,6 +973,7 @@ namespace MoonshineQuestTest {
                             Tap("escape", 70);
                             stableMenuPolls = 0;
                             prevMenuSig = "";
+                            lastSpeechOrSubAt = DateTime.Now;
                             Thread.Sleep(500);
                             continue;
                         }
@@ -855,6 +981,7 @@ namespace MoonshineQuestTest {
                         foreach (var o in opts) if (o.IsGoldHighlighted) hasGold = true;
 
                         if (opts.Count > 0 && hasGold) {
+                            lastSpeechOrSubAt = DateTime.Now;
                             double topMatch = 0.0;
                             int topIdx = 0;
                             int curGoldIdx = -1;
@@ -863,13 +990,39 @@ namespace MoonshineQuestTest {
                                 double sc = WordOverlapScore(wantPrompt, opts[oi].Text);
                                 if (sc > topMatch) { topMatch = sc; topIdx = oi; }
                             }
-                            // Wait for the target prompt option to finish fading in unless speech ended >15s ago
-                            if (topMatch < 0.32 && (DateTime.Now - speechActiveAt).TotalSeconds < 15.0) {
+                            // Fast wrong-menu check: if an interactive gold menu has sat on screen for >=7 polls (~2s)
+                            // without containing `wantPrompt` (e.g. generic QA menu when quest wasn't offerable), exit in 2s instead of 160s!
+                            if (topMatch < 0.32) {
+                                unmatchedMenuPolls++;
                                 stableMenuPolls = 0;
                                 prevMenuSig = "";
+                                if (unmatchedMenuPolls >= 7) {
+                                    Log(string.Format("  WARN: Wrong menu open at step {0} turn {1} (topMatch={2:F2} for '{3}'); exiting menu immediately.", stepIdx, tIdx, topMatch, wantPrompt));
+                                    int leaveIdx = opts.Count - 1;
+                                    for (int k = 0; k < opts.Count; k++) {
+                                        string nw = NormWords(opts[k].Text);
+                                        if (nw.Contains("on my way") || nw.Contains("leave") || nw.Contains("think about")) leaveIdx = k;
+                                    }
+                                    for (int nav = 0; nav < 8; nav++) {
+                                        int gIdx = -1;
+                                        for (int k = 0; k < opts.Count; k++) if (opts[k].IsGoldHighlighted) { gIdx = k; break; }
+                                        if (gIdx == leaveIdx || gIdx < 0) break;
+                                        Tap(gIdx < leaveIdx ? "down" : "up", 65);
+                                        Thread.Sleep(240);
+                                        using (var bmpW = CaptureDesktop()) {
+                                            var wOpts = DetectMenuOnBitmap(bmpW);
+                                            if (wOpts.Count == opts.Count) opts = wOpts;
+                                        }
+                                    }
+                                    Tap("enter", 80);
+                                    abortedEarly = true;
+                                    abortReason = "wrong_menu_turn_" + tIdx;
+                                    break;
+                                }
                                 Thread.Sleep(280);
                                 continue;
                             }
+                            unmatchedMenuPolls = 0;
                             // Key signature on option count + gold index + matched prompt text (immune to villagers walking behind unselected rows!)
                             string sig = string.Format("{0}:{1}:{2}:{3}", opts.Count, curGoldIdx, topIdx, NormWords(opts[topIdx].Text));
                             if (sig == prevMenuSig) stableMenuPolls++;
@@ -884,6 +1037,16 @@ namespace MoonshineQuestTest {
                         } else {
                             stableMenuPolls = 0;
                             prevMenuSig = "";
+                            // Fast silent/menu-less dialog hang detector: respects `expectedRefSec + 5.0s` (so single-page lines
+                            // never abort mid-sentence!) while failing in ~13.5s on menu-less camera locks!
+                            if ((DateTime.Now - turnStartedAt).TotalSeconds >= silentNoMenuLimitSec
+                                && (DateTime.Now - lastSpeechOrSubAt).TotalSeconds >= 12.5) {
+                                Log(string.Format("  WARN: Dialog silent with no menu for {0:F1}s at step {1} turn {2} ({3}); aborting fast.",
+                                    (DateTime.Now - lastSpeechOrSubAt).TotalSeconds, stepIdx, tIdx, wantSeq));
+                                abortedEarly = true;
+                                abortReason = "dialog_frozen_no_menu_turn_" + tIdx;
+                                break;
+                            }
                         }
                     }
                     Thread.Sleep(280);
@@ -895,6 +1058,13 @@ namespace MoonshineQuestTest {
 
                 if (activeOptions == null || activeOptions.Count == 0) {
                     Log(string.Format("  WARN: Menu did not appear within timeout at step {0} turn {1} ({2})", stepIdx, tIdx, wantSeq));
+                    try {
+                        using (var bmpTo = CaptureDesktop()) {
+                            bmpTo.Save(Path.Combine(_outDir, string.Format("step_{0:D2}_turn_{1:D2}_timeout.png", stepIdx, tIdx)), ImageFormat.Png);
+                        }
+                    } catch { }
+                    abortedEarly = true;
+                    if (string.IsNullOrEmpty(abortReason)) abortReason = "menu_timeout_turn_" + tIdx;
                     EmitEvent("dialog_pre_turn", new Dictionary<string, object> {
                         { "step_index", stepIdx }, { "turn_index", tIdx }, { "status", "menu_timeout" },
                         { "observed_subtitles", new List<string>(seenSubs) }, { "wav_file", preWavName }, { "wav_meta", wavMeta }
@@ -947,50 +1117,76 @@ namespace MoonshineQuestTest {
                     }
                 }
 
-                // Reset audio slice start right before pressing Enter so this turn's spoken responses are captured cleanly!
+                // Reset audio slice start & closed flag right before pressing Enter so this turn's spoken responses are captured cleanly!
+                resetClosedFlag();
                 sliceStart = _audio.CurrentSampleIndex;
                 Tap("enter", 80);
                 Thread.Sleep(450);
             }
 
-            // Discard any stale `dialog_closed` logged prior to the final choice Enter press!
-            resetClosedFlag();
-
-            // Capture subtitles & audio for the final closing sequence until Lua signals `dialog_closed`!
-            DateTime closeDeadline = DateTime.Now.AddSeconds(45);
-            while (DateTime.Now < closeDeadline && !pollInDialogClosed()) {
-                using (var bmp = CaptureDesktop()) {
-                    var subBoxes = RunOcrOnRegion(bmp, 0.08, 0.78, 0.84, 0.19, false);
-                    if (subBoxes.Count > 0) {
-                        var sb = new StringBuilder();
-                        foreach (var b in subBoxes) {
-                            if (sb.Length > 0) sb.Append(" ");
-                            sb.Append(b.Text);
-                        }
-                        string curSub = sb.ToString().Trim();
-                        string curNorm = NormWords(curSub);
-                        if (curNorm.Length >= 3 && curNorm != lastSubNorm) {
-                            lastSubNorm = curNorm;
-                            if (!seenSubs.Contains(curSub)) {
-                                seenSubs.Add(curSub);
-                                Log(string.Format("  [Sub s{0}/final] {1}", stepIdx, curSub));
+            // Capture subtitles & audio for the final closing sequence ONLY when not aborted early!
+            if (!abortedEarly) {
+                DateTime closeDeadline = DateTime.Now.AddSeconds(65);
+                DateTime lastFinalActAt = DateTime.Now;
+                while (DateTime.Now < closeDeadline && !pollInDialogClosed()) {
+                    if (_audio.RecentRms(0.35) > 0.040) lastFinalActAt = DateTime.Now;
+                    using (var bmp = CaptureDesktop()) {
+                        var subBoxes = RunOcrOnRegion(bmp, 0.08, 0.78, 0.84, 0.19, false);
+                        if (subBoxes.Count > 0) {
+                            var sb = new StringBuilder();
+                            foreach (var b in subBoxes) {
+                                if (sb.Length > 0) sb.Append(" ");
+                                sb.Append(b.Text);
+                            }
+                            string curSub = sb.ToString().Trim();
+                            string curNorm = NormWords(curSub);
+                            if (curNorm.Length >= 3 && curNorm != lastSubNorm) {
+                                bool isNewFinal = string.IsNullOrEmpty(lastSubNorm) || WordOverlapScore(lastSubNorm, curNorm) < 0.82;
+                                lastSubNorm = curNorm;
+                                if (isNewFinal) {
+                                    lastFinalActAt = DateTime.Now;
+                                    if (!seenSubs.Contains(curSub)) {
+                                        seenSubs.Add(curSub);
+                                        Log(string.Format("  [Sub s{0}/final] {1}", stepIdx, curSub));
+                                    }
+                                }
                             }
                         }
                     }
+                    if ((DateTime.Now - lastFinalActAt).TotalSeconds >= 10.0) {
+                        Log(string.Format("  WARN: Final turn silent for 10.0s without dialog_closed at step {0}; ending wait.", stepIdx));
+                        break;
+                    }
+                    Thread.Sleep(260);
                 }
-                Thread.Sleep(260);
+                // Extra 350ms tail so trailing consonants finish cleanly in WASAPI buffer
+                Thread.Sleep(350);
             }
-
-            // Extra 350ms tail so trailing consonants finish cleanly in WASAPI buffer
-            Thread.Sleep(350);
             string finalWav = string.Format("step_{0:D2}_final_turn.wav", stepIdx);
             var finalMeta = _audio.SaveSlice16k(sliceStart, Path.Combine(_outDir, finalWav));
             EmitEvent("dialog_final_turn", new Dictionary<string, object> {
                 { "step_index", stepIdx }, { "observed_subtitles", new List<string>(seenSubs) },
                 { "wav_file", finalWav }, { "wav_meta", finalMeta }
             });
-            WriteAck("qtest_ack_" + stepIdx, "ok");
-            Log("Dialog step " + stepIdx + " completed and acknowledged.");
+            string ackVal = abortedEarly ? ("err:" + abortReason) : "ok";
+            WriteAck(ackKey, ackVal);
+            Log("Dialog step " + stepIdx + " attempt " + attemptIdx + " completed (" + ackVal + ").");
+        }
+
+        private static double SampleScreenMeanLuma(Bitmap full) {
+            int x0 = (int)(full.Width * 0.15), x1 = (int)(full.Width * 0.85);
+            int y0 = (int)(full.Height * 0.15), y1 = (int)(full.Height * 0.78);
+            int stepX = Math.Max(16, (x1 - x0) / 24);
+            int stepY = Math.Max(16, (y1 - y0) / 16);
+            double sum = 0, cnt = 0;
+            for (int y = y0; y <= y1; y += stepY) {
+                for (int x = x0; x <= x1; x += stepX) {
+                    Color c = full.GetPixel(x, y);
+                    sum += 0.299 * c.R + 0.587 * c.G + 0.114 * c.B;
+                    cnt += 1;
+                }
+            }
+            return cnt > 0 ? (sum / cnt) : 128.0;
         }
 
         public void RunLoop() {
@@ -1004,6 +1200,16 @@ namespace MoonshineQuestTest {
             var closedDialogSteps = new HashSet<int>();
             DateTime gameGoneSince = DateTime.MinValue;
             DateTime lastHousekeep = DateTime.Now;
+            DateTime lastGameHangCheck = DateTime.Now;
+            DateTime lastLogGrowthAt = DateTime.Now;
+            DateTime lastUnpauseEscapeAt = DateTime.MinValue;
+            bool sawFirstQtestCmd = false;
+            int notRespondingPolls = 0;
+            DateTime hangWindowStart = DateTime.MinValue;
+            DateTime lastLumaPoll = DateTime.MinValue;
+            int hangAckSeq = 0;
+            double hangAnchorX = 0, hangAnchorY = 0, hangAnchorZ = 0;
+            double latestSteerX = 0, latestSteerY = 0, latestSteerZ = 0;
             int activeAsideStep = -1;
             int asideSampleStart = 0;
             var asideSubs = new List<string>();
@@ -1019,13 +1225,60 @@ namespace MoonshineQuestTest {
                         try { lc.Kill(); } catch { }
                     }
                 }
-                if (Process.GetProcessesByName("KingdomCome").Length > 0) {
+                Process[] kcProcs = Process.GetProcessesByName("KingdomCome");
+                if (kcProcs.Length > 0) {
                     gameGoneSince = DateTime.MinValue;
                 } else {
                     if (gameGoneSince == DateTime.MinValue) gameGoneSince = DateTime.Now;
-                    else if ((DateTime.Now - gameGoneSince).TotalMinutes > 5) {
-                        Log("Game absent >5m; exiting.");
+                    else if ((DateTime.Now - gameGoneSince).TotalSeconds > (sawFirstQtestCmd ? 12.0 : 150.0)) {
+                        Log("Game absent; exiting driver.");
                         break;
+                    }
+                }
+
+                // Fast OS + Main-Thread Game-Hang Watchdog (every 3.0s): catches Not-Responding windows in 9s,
+                // BugSplat crashes in 3s, modal pause screens in 14s, and frozen CryEngine main-loop hangs in 28s!
+                if ((DateTime.Now - lastGameHangCheck).TotalSeconds >= 3.0) {
+                    lastGameHangCheck = DateTime.Now;
+                    Process[] bsProcs = Process.GetProcessesByName("BsSndRpt64");
+                    if (bsProcs.Length > 0) {
+                        Log("FATAL: BugSplat crash reporter detected; terminating immediately.");
+                        EmitEvent("game_hang", new Dictionary<string, object> { { "reason", "bugsplat_crash" } });
+                        foreach (var bp in bsProcs) { try { bp.Kill(); } catch { } }
+                        foreach (var kp in kcProcs) { try { kp.Kill(); } catch { } }
+                        break;
+                    }
+                    if (sawFirstQtestCmd && kcProcs.Length > 0) {
+                        bool resp = true;
+                        try { resp = kcProcs[0].Responding; } catch { }
+                        if (!resp) notRespondingPolls++;
+                        else notRespondingPolls = 0;
+
+                        if (notRespondingPolls >= 3) {
+                            string hangPng = "game_hung_not_responding.png";
+                            try { using (var bh = CaptureDesktop()) bh.Save(Path.Combine(_outDir, hangPng), ImageFormat.Png); } catch { }
+                            Log("FATAL: KingdomCome.exe window Not Responding for 9s; killing hung process.");
+                            EmitEvent("game_hang", new Dictionary<string, object> { { "reason", "window_not_responding_9s" }, { "screenshot", hangPng } });
+                            ReleaseMoveKeys();
+                            foreach (var kp in kcProcs) { try { kp.Kill(); } catch { } }
+                            break;
+                        }
+
+                        double logQuietSec = (DateTime.Now - lastLogGrowthAt).TotalSeconds;
+                        if (logQuietSec >= 14.0 && (DateTime.Now - lastUnpauseEscapeAt).TotalSeconds >= 16.0) {
+                            lastUnpauseEscapeAt = DateTime.Now;
+                            Log(string.Format(CultureInfo.InvariantCulture, "WARN: kcd.log / Lua 8s heartbeat silent for {0:F1}s; pressing Escape once in case a pause/modal screen froze timers.", logQuietSec));
+                            Tap("escape", 70);
+                        }
+                        if (logQuietSec >= 28.0) {
+                            string hangPng = "game_hung_log_frozen.png";
+                            try { using (var bh = CaptureDesktop()) bh.Save(Path.Combine(_outDir, hangPng), ImageFormat.Png); } catch { }
+                            Log(string.Format(CultureInfo.InvariantCulture, "FATAL: KingdomCome main thread / Lua 8s heartbeat frozen for {0:F1}s; killing hung process.", logQuietSec));
+                            EmitEvent("game_hang", new Dictionary<string, object> { { "reason", "main_thread_frozen_28s" }, { "screenshot", hangPng } });
+                            ReleaseMoveKeys();
+                            foreach (var kp in kcProcs) { try { kp.Kill(); } catch { } }
+                            break;
+                        }
                     }
                 }
 
@@ -1057,18 +1310,22 @@ namespace MoonshineQuestTest {
                 }
 
                 List<string> newLines = ReadNewLogLines(ref logPos);
+                if (newLines.Count > 0) lastLogGrowthAt = DateTime.Now;
                 string[] latestPose = null;
                 var icLoop = CultureInfo.InvariantCulture;
                 for (int li = 0; li < newLines.Count; li++) {
                     string line = newLines[li];
                     int idx = line.IndexOf(_cmdPrefix);
                     if (idx < 0) continue;
+                    sawFirstQtestCmd = true;
                     string rest = line.Substring(idx + _cmdPrefix.Length).Trim();
                     string[] p = rest.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                     if (p.Length == 0) continue;
                     var ic = icLoop;
 
-                    if (p[0] == "cal_yaw") {
+                    if (p[0] == "heartbeat") {
+                        // 8s Lua main-thread heartbeat received; lastLogGrowthAt updated above.
+                    } else if (p[0] == "cal_yaw") {
                         SmoothMouse(int.Parse(p[1], ic), 0, 10, 14);
                     } else if (p[0] == "cal_pitch") {
                         SmoothMouse(0, int.Parse(p[1], ic), 10, 14);
@@ -1085,6 +1342,9 @@ namespace MoonshineQuestTest {
                         _steerDeadline = DateTime.Now.AddSeconds(double.Parse(p[2], ic));
                         _lastProgressTime = DateTime.Now;
                         _lastCheckX = 0; _lastCheckY = 0; _lastCheckZ = 0;
+                        hangWindowStart = DateTime.MinValue;
+                        string oldHangAck = Path.Combine(_ackDir, "qtest_softhang.txt");
+                        if (File.Exists(oldHangAck)) { try { File.Delete(oldHangAck); } catch { } }
                         _prevYawErr = 0.0; _prevPitchErr = 0.0;
                         latestPose = null;
                         _steering = true;
@@ -1092,10 +1352,47 @@ namespace MoonshineQuestTest {
                     } else if (p[0] == "steer_stop") {
                         ReleaseMoveKeys();
                         _steering = false;
+                        hangWindowStart = DateTime.MinValue;
                         latestPose = null;
+                    } else if (p[0] == "clear_softhang") {
+                        hangWindowStart = DateTime.Now;
+                        string shPath = Path.Combine(_ackDir, "qtest_softhang.txt");
+                        if (File.Exists(shPath)) { try { File.Delete(shPath); } catch { } }
                     } else if (p[0] == "pose" && p.Length >= 14) {
                         // Collapse queued poses so only the freshest camera telemetry drives PD steering (zero batch overshoot!)
-                        if (_steering) latestPose = p;
+                        if (_steering) {
+                            latestPose = p;
+                            latestSteerX = double.Parse(p[1], ic);
+                            latestSteerY = double.Parse(p[2], ic);
+                            latestSteerZ = double.Parse(p[3], ic);
+                            if (hangWindowStart == DateTime.MinValue) {
+                                hangWindowStart = DateTime.Now;
+                                hangAnchorX = latestSteerX; hangAnchorY = latestSteerY; hangAnchorZ = latestSteerZ;
+                            } else {
+                                double hdx = latestSteerX - hangAnchorX, hdy = latestSteerY - hangAnchorY, hdz = latestSteerZ - hangAnchorZ;
+                                double hdist = Math.Sqrt(hdx * hdx + hdy * hdy + hdz * hdz);
+                                if (hdist >= 3.2) {
+                                    hangWindowStart = DateTime.Now;
+                                    hangAnchorX = latestSteerX; hangAnchorY = latestSteerY; hangAnchorZ = latestSteerZ;
+                                } else {
+                                    double stalledSec = (DateTime.Now - hangWindowStart).TotalSeconds;
+                                    if (stalledSec >= 10.0 && (DateTime.Now - lastLumaPoll).TotalSeconds >= 2.5) {
+                                        lastLumaPoll = DateTime.Now;
+                                        using (var bmpChk = CaptureDesktop()) {
+                                            double luma = SampleScreenMeanLuma(bmpChk);
+                                            if (luma < 24.0 || stalledSec >= 18.0) {
+                                                string kind = (luma < 24.0) ? "dark_stall" : "spatial_stall";
+                                                hangAckSeq++;
+                                                Log(string.Format(ic, "WARN: Soft-hang #{0} detected ({1}, luma={2:F1}, moved={3:F2}m in {4:F1}s)", hangAckSeq, kind, luma, hdist, stalledSec));
+                                                try { bmpChk.Save(Path.Combine(_outDir, string.Format("softhang_{0:D2}_{1}.png", hangAckSeq, kind)), ImageFormat.Png); } catch { }
+                                                WriteAck("qtest_softhang_" + hangAckSeq, string.Format(ic, "{0}:{1:F1}:{2:F2}", kind, luma, hdist));
+                                                hangWindowStart = DateTime.Now;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     } else if (p[0] == "aim_delta" && p.Length >= 3) {
                         SmoothMouse(int.Parse(p[1], ic), int.Parse(p[2], ic), 6, 14);
                     } else if (p[0] == "tap" && p.Length >= 2) {
@@ -1277,9 +1574,11 @@ namespace MoonshineQuestTest {
                         ReleaseMoveKeys();
                         _steering = false;
                         int sIdx = int.Parse(p[1], ic);
+                        int attIdx = (p.Length >= 3) ? int.Parse(p[2], ic) : 1;
                         closedDialogSteps.Remove(sIdx);
-                        ExecuteDialogStep(sIdx, () => {
+                        ExecuteDialogStep(sIdx, attIdx, () => {
                             var stale = ReadNewLogLines(ref logPos);
+                            if (stale.Count > 0) lastLogGrowthAt = DateTime.Now;
                             string dcTag = _cmdPrefix + "dialog_closed ";
                             foreach (string el in stale) {
                                 int eIdx = el.IndexOf(dcTag);
@@ -1292,6 +1591,7 @@ namespace MoonshineQuestTest {
                             closedDialogSteps.Remove(sIdx);
                         }, () => {
                             var extra = ReadNewLogLines(ref logPos);
+                            if (extra.Count > 0) lastLogGrowthAt = DateTime.Now;
                             string dcTag = _cmdPrefix + "dialog_closed ";
                             foreach (string el in extra) {
                                 int eIdx = el.IndexOf(dcTag);
@@ -1303,6 +1603,7 @@ namespace MoonshineQuestTest {
                             }
                             return closedDialogSteps.Contains(sIdx);
                         });
+                        lastLogGrowthAt = DateTime.Now;
                     } else if (p[0] == "quit_driver") {
                         ReleaseMoveKeys();
                         StopVideoCapture();

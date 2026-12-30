@@ -2957,6 +2957,54 @@ case("Say: keys go into the line and the caption follows; the app's transcript i
     M.typingLoaded = false
 end)
 
+case("Say: EnsureActionHook recovers if another mod replaces Player.OnAction or hooks player.OnAction", function(E, M, check)
+    -- Simulate two third-party mods loading after Moonshine:
+    -- 1) Mod A overwrites Player.OnAction without chaining (e.g. AK AutoFire).
+    local modACalls = 0
+    local origPlayerOnAction = Player.OnAction
+    Player.OnAction = function(self, action, activation, value)
+        modACalls = modACalls + 1
+    end
+    -- 2) Mod B hooks the spawned player instance directly and chains to whatever was on player
+    --    (in CryEngine, player inherits Player.OnAction on spawn).
+    local modBCalls = 0
+    local prevInstance = player.OnAction or Player.OnAction
+    player.OnAction = function(self, action, activation, value)
+        modBCalls = modBCalls + 1
+        if type(prevInstance) == "function" then
+            return prevInstance(self, action, activation, value)
+        end
+    end
+
+    saySlot(E, M, check, "@opt 1 help 5:Help? @rows 1")
+    check(E.find("re-patched Player.OnAction"), "Player.OnAction was re-patched")
+    check(E.find("re-patched player.OnAction"), "player.OnAction instance hook was re-patched")
+
+    -- Typing keys sent to player:OnAction must reach Moonshine and NOT leak to Mod B / Mod A.
+    player:OnAction("mtype_h", "press", 1)
+    player:OnAction("mtype_i", "press", 1)
+    check(M.typed == "hi", "typed keys reached Moonshine through player:OnAction")
+    check(modBCalls == 0 and modACalls == 0, "mtype_* keys taken by Moonshine and not forwarded")
+
+    -- Non-Moonshine action must chain cleanly to Mod B -> Mod A, and must NOT double-run Moonshine
+    -- even when Mod B chains back to Moonshine's original Player.OnAction wrapper.
+    local mark = E.mark()
+    player:OnAction("move_forward", "press", 1)
+    check(modBCalls == 1 and modACalls == 1, "non-Moonshine action chained to Mod B and Mod A")
+    check(E.count("action move_forward press", mark) == 1, "Moonshine OnPlayerAction ran exactly once (no double invocation)")
+
+    -- Escape clears the typed line, and a second Escape exits typing back to the menu.
+    player:OnAction("mtype_escape", "press", 1)
+    check(M.typed == "" and M.typing == true, "first Escape cleared the line")
+    player:OnAction("mtype_escape", "press", 1)
+    check(M.typing == false and M.saying == false, "second Escape closed typing mode cleanly")
+
+    -- Restore harness state for subsequent cases.
+    player.OnAction = nil
+    Player.OnAction = origPlayerOnAction
+    M.typingLoaded = false
+end)
+
 case("Say: B clears the line, and B on an empty line brings the menu back with its rows", function(E, M, check)
     saySlot(E, M, check, "@opt 1 help 5:Help? @opt 2 ask 4:Ask? @rows 2")
     typeKeys(M, "where is the miller")
