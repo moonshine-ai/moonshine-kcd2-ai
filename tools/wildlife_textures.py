@@ -546,10 +546,13 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
     #     Top-left UV `(u=0, v=0)` maps to the physical 90-deg corner `(0, 0, 0)`; web hub sits at `(0.34, 0.34)`
     u_c = cx_g / 1023.0
     v_c = cy_g / 1023.0
-    sx_c = np.clip(512.0 + (u_c - 0.34) * 980.0, 0, 1023).astype(np.int32)
-    sy_c = np.clip(512.0 + (v_c - 0.34) * 980.0, 0, 1023).astype(np.int32)
+    sx_raw = 512.0 + (u_c - 0.34) * 980.0
+    sy_raw = 512.0 + (v_c - 0.34) * 980.0
+    in_bounds = ((sx_raw >= 1.0) & (sx_raw <= 1022.0) & (sy_raw >= 1.0) & (sy_raw <= 1022.0)).astype(np.float32)
+    sx_c = np.clip(sx_raw, 0, 1023).astype(np.int32)
+    sy_c = np.clip(sy_raw, 0, 1023).astype(np.int32)
     diag_c = u_c + v_c - 0.22 * np.sqrt(np.maximum(0.0, u_c * v_c))
-    corner_mask = np.clip((0.96 - diag_c) / 0.14, 0.0, 1.0)
+    corner_mask = np.clip((0.96 - diag_c) / 0.14, 0.0, 1.0) * in_bounds
     alpha_corner = np.clip((s_mip[sy_c, sx_c] - 0.028) * 1.35, 0.0, 0.54) * corner_mask
     write_gossamer_web(
         "moonshine_orb_web_corner", alpha_corner,

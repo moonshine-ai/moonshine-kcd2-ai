@@ -1044,9 +1044,10 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 	local webPos = { x = spot.x, y = spot.y, z = spot.z }
 	local sp
 	local retreatPos = nil
+	local wn = nil
 	if isCorner then
 		-- Corner web origin `(0,0,0)` sits right at the wall-ceiling seam; hub sits at `(+0.34*span, 0, -0.34*span)`!
-		local wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
+		wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
 		sp = {
 			x = webPos.x + wn.x * (0.34 * webSpan),
 			y = webPos.y + wn.y * (0.34 * webSpan),
@@ -1073,7 +1074,8 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		local cgf = isCorner and (spec.cornerWebCgf or spec.webCgf) or spec.webCgf
 		local mtl = isCorner and (spec.cornerWebMtl or spec.webMtl) or spec.webMtl
 		if cgf ~= nil then
-			local webYaw = math.atan2(-nrm.x, nrm.y)
+			-- For corner web, local +X must point outward along `wn` (`R_z(yaw)*(1,0,0) = (cos yaw, sin yaw, 0) = wn`)!
+			local webYaw = isCorner and math.atan2(wn.y, wn.x) or math.atan2(-nrm.x, nrm.y)
 			webEnt, webNm = spawnWildlifeEntity("web", cgf, webPos, nrm, webSpan, mtl)
 			if webEnt ~= nil and webEnt.SetAngles ~= nil then
 				pcall(function() webEnt:SetAngles({ x = 0, y = 0, z = webYaw }) end)
