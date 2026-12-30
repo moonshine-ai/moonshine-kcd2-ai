@@ -15,6 +15,8 @@ if type(M) ~= "table" then return end
 M.wlifeEnabled = (M.wlifeEnabled ~= false)
 M.wlifeOdonataBaseSpanMm = 70.0
 M.wlifeMaxOdonata = 3
+M.wlifeMaxIndoorWebs = 3
+M.wlifeMaxOutdoorWebs = 2
 M.wlifeWaterScanRadius = 15.5
 M.wlifeDespawnM = 25.0
 M.wlifeTickMs = 20
@@ -377,7 +379,7 @@ local function wlifeStaticRay(from, dir, skipId)
 end
 
 -- Check whether a given wildlife taxon/species is ecologically active right now.
-function M.WlifeNicheValid(taxon, species, hour, isDark, rain, openAir, indoors)
+function M.WlifeNicheValid(taxon, species, hour, isDark, rain, openAir, indoors, w)
 	local isRaining = (rain or 0) > (M.bflyMaxRainIntensity or 0.005)
 	if taxon == "odonata" then
 		return openAir and (not isRaining) and (not isDark) and hour >= 7.0 and hour <= 19.6
@@ -389,8 +391,11 @@ function M.WlifeNicheValid(taxon, species, hour, isDark, rain, openAir, indoors)
 	elseif taxon == "reptile" then
 		return openAir and (not isRaining) and (not isDark) and hour >= 7.5 and hour <= 19.2
 	elseif taxon == "spider" then
+		if w ~= nil and w.isIndoorWeb then
+			return true -- cellar & barn/outbuilding webs persist day or night, rain or shine
+		end
 		if species == "house_spider" then
-			return true -- indoors / cellars / barns & shaded exterior walls, day or night, rain or shine
+			return true
 		end
 		return openAir and (not isRaining)
 	elseif taxon == "mammal" then
@@ -540,9 +545,139 @@ end
 --   1. True wall + ceiling/eave/branch 90-deg corner (`webKind = "corner"`)
 --   2. True two-anchor gap between posts, window jambs, or branches (`webKind = "gap"`)
 -- Never spawns an unanchored web floating in front of a flat wall!
+function M.WlifeTerrainZ(x, y)
+	if System == nil or System.GetTerrainElevation == nil then return nil end
+	local ok1, v1 = pcall(System.GetTerrainElevation, { x = x, y = y, z = 0 })
+	local n1 = ok1 and tonumber(v1) or nil
+	if n1 ~= nil then return n1 end
+	local ok2, v2 = pcall(System.GetTerrainElevation, x, y)
+	return ok2 and tonumber(v2) or nil
+end
+
+local kCellarMarkers = {
+	"negativ_light_underground", "_underground", "cellar", "sklep",
+	"crypt", "karner", "mortuar", "dungeon", "mine_",
+}
+
+local kCleanedRoomMarkers = {
+	"structures/living/", "structures/municipal/", "structures/industrial/spa",
+	"structures/theological/church", "structures/theological/monaster",
+	"house", "cottage", "dwelling", "tavern", "pub_", "inn_", "bedroom", "kitchen", "parlour",
+	"bed_rich", "bed_middle", "bed_poor", "bed_inn", "bed_burgher", "bed_noble", "[bed/",
+	"bedtable", "table_tavern", "table_dice", "table_rich", "table_middle", "table_eating", "[table/",
+	"chair_high", "chair_rich", "[chair/", "bench_tavern", "cupboard", "wardrobe", "almara",
+	"chandelier", "tapestry", "bathtub", "altar", "pew", "bookshelf", "lectern", "broom",
+	"tavern_stein", "tavern_tankard", "fireplace_house", "fireplace_kitchen", "cooking", "cauldron",
+}
+
+local kOutbuildingMarkers = {
+	"structures/industrial/barn", "structures/industrial/stable", "structures/industrial/shed",
+	"structures/industrial/granar", "structures/industrial/mill", "structures/defensive/gatehouse",
+	"structures/defensive/watchtower", "ammo_depot",
+	"barn", "stable", "shed", "granary", "outhouse", "outbuilding", "watermill", "windmill",
+	"millstone", "manger", "trough", "hay", "straw", "pitchfork", "dung", "manure",
+	"wheelbarrow", "wagon", "cart", "coop", "henhouse", "pigsty", "cowshed", "woodshed", "ruin",
+	"horse", "cow", "cattle", "pig", "sheep", "chicken", "hen",
+}
+
+local function wlifeMatchAny(hay, needles)
+	if hay == nil or hay == "" then return false end
+	for i = 1, #needles do
+		if string.find(hay, needles[i], 1, true) ~= nil then return true end
+	end
+	return false
+end
+
+local function wlifeEntityTagString(e)
+	if e == nil then return "" end
+	local nm = tostring(e.GetName and e:GetName() or "")
+	local cls = tostring(e.class or "")
+	local mdl = ""
+	local props = e.Properties or e.properties
+	if type(props) == "table" then
+		mdl = tostring(props.object_Model or props.fileModel or "")
+	end
+	return string.lower(nm .. " " .. cls .. " " .. mdl)
+end
+
+-- Classify an indoor point `p`:
+--   - `"cellar"`:      underground cellars, wine basements, crypts, dungeons, and hillside vaults
+--                      (allowed even beneath active taverns, shops, and burgher houses!).
+--   - `"outbuilding"`: barns, stables, sheds, granaries, mills, gatehouses, ruins, and open farm lean-tos
+--                      (webs allowed anywhere in the structure).
+--   - `nil`:           active residential / cleaned rooms (houses, tavern taprooms, bedrooms, kitchens,
+--                      shops, bathhouses, churches) or unrecognized above-ground rooms -> NO webs!
+function M.WlifeIndoorWebHabitat(p, me)
+	if p == nil then return nil end
+	local tz = M.WlifeTerrainZ(p.x, p.y)
+	if tz ~= nil and p.z <= tz - 1.10 then
+		return "cellar"
+	end
+
+	local hasCellarEnt = false
+	local hasCleanedRoom = false
+	local hasOutbuilding = false
+
+	if System ~= nil and System.GetEntitiesInSphere ~= nil then
+		local okE, ents = pcall(System.GetEntitiesInSphere, p, 14.0)
+		if okE and type(ents) == "table" then
+			for _, e in ipairs(ents) do
+				if e ~= nil and e ~= me then
+					local ep = e.GetWorldPos and e:GetWorldPos() or e.pos
+					local dz = ep and math.abs((ep.z or p.z) - p.z) or 0.0
+					-- Restrict furniture/structure checks to the SAME floor (`|dz| <= 2.35 m`) so an active
+					-- tavern taproom upstairs never suppresses a cellar below or a stable next door!
+					if dz <= 2.35 then
+						local tag = wlifeEntityTagString(e)
+						if not string.find(tag, "mn_wlife_", 1, true) and not string.find(tag, "mn_bfly_", 1, true) then
+							local d2 = ep and ((ep.x - p.x) ^ 2 + (ep.y - p.y) ^ 2) or 0.0
+							if d2 <= 81.0 and wlifeMatchAny(tag, kCellarMarkers) and (tz == nil or p.z <= tz + 0.65) then
+								hasCellarEnt = true
+							end
+							if d2 <= 169.0 and wlifeMatchAny(tag, kCleanedRoomMarkers) then
+								hasCleanedRoom = true
+							end
+							if wlifeMatchAny(tag, kOutbuildingMarkers) then
+								hasOutbuilding = true
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+
+	if hasCellarEnt then
+		return "cellar"
+	end
+
+	-- Walk-in hillside cellars dug into steep embankments (`>= 2` surrounding terrain samples rise > 1.55 m above `p.z`)
+	if tz ~= nil and p.z <= tz + 0.35 and not hasCleanedRoom then
+		local buriedSides = 0
+		local offs = { { 3.5, 0 }, { -3.5, 0 }, { 0, 3.5 }, { 0, -3.5 } }
+		for i = 1, 4 do
+			local otz = M.WlifeTerrainZ(p.x + offs[i][1], p.y + offs[i][2])
+			if otz ~= nil and otz >= p.z + 1.55 then
+				buriedSides = buriedSides + 1
+			end
+		end
+		if buriedSides >= 2 then
+			return "cellar"
+		end
+	end
+
+	if hasCleanedRoom then
+		return nil
+	end
+	if hasOutbuilding then
+		return "outbuilding"
+	end
+	return nil
+end
+
 local function wlifeWebAirClear(pt, nrm, skipId)
 	-- Reject spots embedded in doors, shutters, or hanging cloth/laundry, and ensure at least one side
-	-- (`+nrm` or `-nrm`) has >= 0.85 m of completely unoccluded air (`ent_all`)!
+	-- (`+nrm` or `-nrm`) has >= 0.80 m of completely unoccluded air (`ent_all`)!
 	if System ~= nil and System.GetEntitiesInSphere ~= nil then
 		local okE, ents = pcall(System.GetEntitiesInSphere, pt, 0.65)
 		if okE and type(ents) == "table" then
@@ -562,7 +697,7 @@ local function wlifeWebAirClear(pt, nrm, skipId)
 		for _, sgn in ipairs({ 1.0, -1.0 }) do
 			local hits = {}
 			local o = { x = pt.x + nrm.x * sgn * 0.06, y = pt.y + nrm.y * sgn * 0.06, z = pt.z }
-			local ok, nh = pcall(Physics.RayWorldIntersection, o, { x = nrm.x * sgn * 0.85, y = nrm.y * sgn * 0.85, z = 0 }, 1, flags, skipId, nil, hits, rwi)
+			local ok, nh = pcall(Physics.RayWorldIntersection, o, { x = nrm.x * sgn * 0.80, y = nrm.y * sgn * 0.80, z = 0 }, 1, flags, skipId, nil, hits, rwi)
 			if ok and (nh or 0) == 0 then
 				return true
 			end
@@ -572,111 +707,238 @@ local function wlifeWebAirClear(pt, nrm, skipId)
 	return true
 end
 
-function M.WlifeFindSpiderSpot(pp, me, isIndoor)
-	if pp == nil then return nil end
+local function wlifeSpotAllowedAndSpaced(pt, me, found, existingList, minSepSq)
+	-- Never place a web inside an active cleaned residential interior (even via a ray cast from outside an open door!)
+	if M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pt) then
+		if M.WlifeIndoorWebHabitat(pt, me) == nil then
+			return false
+		end
+	end
+	local sep2 = minSepSq or (1.80 * 1.80)
+	for i = 1, #found do
+		local f = found[i]
+		local fp = f.hubApprox or f
+		if (fp.x - pt.x) ^ 2 + (fp.y - pt.y) ^ 2 + (fp.z - pt.z) ^ 2 < sep2 then
+			return false
+		end
+	end
+	if type(existingList) == "table" then
+		for i = 1, #existingList do
+			local w = existingList[i]
+			if w ~= nil and not w.fadingOut and w.taxon == "spider" and w.pos ~= nil then
+				if (w.pos.x - pt.x) ^ 2 + (w.pos.y - pt.y) ^ 2 + (w.pos.z - pt.z) ^ 2 < sep2 then
+					return false
+				end
+			end
+		end
+	end
+	return true
+end
+
+-- Discover up to `maxCount` real 3D geometry-fitted spider spots around `pp`:
+--   - `isWallOnly == true`: flat stone/timber walls for scurrying `house_spider`.
+--   - `isWallOnly == false`:
+--       1. Wall + flat/sloped-rafter/vault-shoulder ceiling 90-deg corner (`webKind = "corner"`)
+--       2. 90-deg wall-to-wall room / alcove / pillar corner (`webKind = "corner"`, works under curved Gothic/barrel vaults!)
+--       3. Two-anchor open-air horizontal bridge between opposing posts, barrel racks, jambs, or trunks (`webKind = "gap"`)
+function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
+	if pp == nil then return {} end
+	local want = math.max(1, tonumber(maxCount) or 1)
 	local skipId = me and me.id or nil
-	local maxR = isIndoor and 5.5 or 8.5
-	local zProbes = isIndoor and { pp.z + 1.25 } or { pp.z + 1.35, pp.z + 2.05 }
-	local bestGap = nil
-	for _, zProbe in ipairs(zProbes) do
-		for a = 0, 15 do
-			local ang = a * 0.39269908169872414
-			local dx, dy = math.cos(ang), math.sin(ang)
-			local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = zProbe }, { x = dx * maxR, y = dy * maxR, z = 0 }, skipId)
-			if hit ~= nil and hit.dist >= 1.15 and math.abs(hit.normal.z) < 0.32 then
-				local nx, ny = hit.normal.x, hit.normal.y
-				local nl = math.sqrt(nx * nx + ny * ny)
-				if nl > 1e-4 then
-					nx, ny = nx / nl, ny / nl
-					if isIndoor then
-						return {
-							x = hit.pos.x + nx * 0.008,
-							y = hit.pos.y + ny * 0.008,
-							z = hit.pos.z,
-							normal = { x = nx, y = ny, z = 0 },
-						}
-					end
-					-- Priority 1: Real 90-deg wall + ceiling / eave / overhang / branch corner!
-					-- Verify both the ceiling overhang depth outward along `(nx, ny)` AND wall continuity below `ceilZ`
-					-- so zero mooring strands ever poke past an eave edge into empty sky!
-					local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
-					local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.45 }, skipId)
-					if ceilHit ~= nil and ceilHit.dist >= 0.18 and ceilHit.normal.z < -0.35 then
-						local ceilZ = ceilHit.pos.z
-						local verifiedOut = 0.0
-						for _, testOut in ipairs({ 0.32, 0.44, 0.56 }) do
-							local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.28 }
-							local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.46 }, skipId)
-							if cOut ~= nil and math.abs(cOut.pos.z - ceilZ) <= 0.14 then
-								verifiedOut = testOut
-							else
-								break
+	local origins = { { x = pp.x, y = pp.y, z = pp.z } }
+	if not isWallOnly then
+		-- Step out up to 2.5 m into open floor directions so cellar vault bays, behind-stair alcoves, and barn stalls are scanned too!
+		for oa = 0, 3 do
+			local oang = oa * 1.5707963267948966 + 0.39
+			local odx, ody = math.cos(oang), math.sin(oang)
+			local ohit = wlifeStaticRay({ x = pp.x, y = pp.y, z = pp.z + 1.05 }, { x = odx * 2.8, y = ody * 2.8, z = 0 }, skipId)
+			local stepR = (ohit ~= nil) and math.min(2.4, math.max(0.0, ohit.dist - 0.55)) or 2.4
+			if stepR >= 1.15 then
+				local ox, oy = pp.x + odx * stepR, pp.y + ody * stepR
+				local ogz = M.Ground(ox, oy, pp.z + 1.2) or pp.z
+				if math.abs(ogz - pp.z) <= 1.10 then
+					origins[#origins + 1] = { x = ox, y = oy, z = ogz }
+				end
+			end
+		end
+	end
+
+	local maxR = isWallOnly and 5.5 or 8.2
+	local found = {}
+	local gapFallbacks = {}
+
+	for oi = 1, #origins do
+		local org = origins[oi]
+		local zProbes = isWallOnly and { org.z + 1.25 } or { org.z + 1.35, org.z + 1.95 }
+		for _, zProbe in ipairs(zProbes) do
+			for a = 0, 15 do
+				local ang = a * 0.39269908169872414
+				local dx, dy = math.cos(ang), math.sin(ang)
+				local hit = wlifeStaticRay({ x = org.x, y = org.y, z = zProbe }, { x = dx * maxR, y = dy * maxR, z = 0 }, skipId)
+				if hit ~= nil and hit.dist >= 0.85 and math.abs(hit.normal.z) < 0.42 then
+					local nx, ny = hit.normal.x, hit.normal.y
+					local nl = math.sqrt(nx * nx + ny * ny)
+					if nl > 1e-4 then
+						nx, ny = nx / nl, ny / nl
+						if isWallOnly then
+							local wp = { x = hit.pos.x + nx * 0.008, y = hit.pos.y + ny * 0.008, z = hit.pos.z }
+							if wlifeSpotAllowedAndSpaced(wp, me, found, existingList, 2.25) then
+								found[#found + 1] = { x = wp.x, y = wp.y, z = wp.z, normal = { x = nx, y = ny, z = 0 }, hubApprox = wp }
+								if #found >= want then return found end
 							end
-						end
-						if verifiedOut >= 0.32 then
-							local span = math.min(0.58, verifiedOut * 0.98)
-							-- Also confirm the vertical wall/post still exists near the lower wall mooring `(ceilZ - span * 0.92)`
-							local pWallLow = { x = hit.pos.x + nx * 0.18, y = hit.pos.y + ny * 0.18, z = ceilZ - span * 0.92 }
-							local wLow = wlifeStaticRay(pWallLow, { x = -nx * 0.32, y = -ny * 0.32, z = 0 }, skipId)
-							if wLow ~= nil then
-								local tx, ty = -ny, nx
-								local nPlane = { x = tx, y = ty, z = 0 }
-								local hubApprox = { x = hit.pos.x + nx * (0.34 * span), y = hit.pos.y + ny * (0.34 * span), z = ceilZ - 0.34 * span }
-								if wlifeWebAirClear(hubApprox, nPlane, skipId) then
-									return {
-										webKind = "corner",
-										-- Tuck seam 1.5 cm into wall & ceiling so every mooring tip terminates cleanly in wood/stone!
-										x = hit.pos.x - nx * 0.015,
-										y = hit.pos.y - ny * 0.015,
-										z = ceilZ + 0.015,
-										span = span,
-										normal = nPlane,
-										wallNormal = { x = nx, y = ny, z = 0 },
-									}
+						else
+							-- Priority 1A: Wall + ceiling / beam / eave / sloped barn rafter / cellar arch shoulder corner!
+							local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
+							local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.65 }, skipId)
+							local addedThisRay = false
+							if ceilHit ~= nil and ceilHit.dist >= 0.16 and ceilHit.normal.z < -0.26 then
+								local ceilZ = ceilHit.pos.z
+								local verifiedOut = 0.0
+								local lastOutZ = ceilZ
+								for _, testOut in ipairs({ 0.30, 0.42, 0.54 }) do
+									local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.36 }
+									local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.76 }, skipId)
+									if cOut ~= nil and (cOut.pos.z - ceilZ) >= -0.34 and (cOut.pos.z - ceilZ) <= 0.22 then
+										verifiedOut = testOut
+										lastOutZ = cOut.pos.z
+									else
+										break
+									end
+								end
+								if verifiedOut >= 0.30 then
+									local span = math.min(0.58, verifiedOut * 0.98)
+									local slopeAng = math.max(-0.52, math.min(0.22, math.atan2(lastOutZ - ceilZ, verifiedOut)))
+									local ca, sa = math.cos(slopeAng), math.sin(slopeAng)
+									local pWallLow = { x = hit.pos.x + nx * 0.18, y = hit.pos.y + ny * 0.18, z = ceilZ - span * 0.88 }
+									local wLow = wlifeStaticRay(pWallLow, { x = -nx * 0.34, y = -ny * 0.34, z = 0 }, skipId)
+									if wLow ~= nil then
+										local e1 = { x = nx * ca, y = ny * ca, z = sa }
+										local e2 = { x = nx * sa, y = ny * sa, z = -ca }
+										local nPlane = wlifeNorm3(wlifeCross(e1, e2))
+										local tuckIn = 0.016 + math.max(0.0, sa) * span * 0.85
+										local ox = hit.pos.x - nx * tuckIn
+										local oy = hit.pos.y - ny * tuckIn
+										local oz = ceilZ + 0.016
+										local hubApprox = {
+											x = ox + (e1.x + e2.x) * (0.34 * span),
+											y = oy + (e1.y + e2.y) * (0.34 * span),
+											z = oz + (e1.z + e2.z) * (0.34 * span),
+										}
+										if wlifeSpotAllowedAndSpaced(hubApprox, me, found, existingList) and wlifeWebAirClear(hubApprox, nPlane, skipId) then
+											found[#found + 1] = {
+												webKind = "corner",
+												x = ox, y = oy, z = oz,
+												span = span,
+												normal = nPlane,
+												wallNormal = { x = nx, y = ny, z = 0 },
+												edgeX = e1,
+												edgeNegZ = e2,
+												hubApprox = hubApprox,
+											}
+											addedThisRay = true
+											if #found >= want then return found end
+										end
+									end
 								end
 							end
-						end
-					end
-					-- Priority 2: Real two-anchor horizontal bridge across OPEN AIR between two opposing vertical surfaces
-					-- (two porch posts, fence posts, window jambs, or tree trunks facing each other across `0.34..1.05 m`)!
-					-- Surface A is `hit.pos` (outward normal `nx, ny`); we raycast along `(nx, ny)` to opposing Surface B (`oppHit`),
-					-- verify BOTH surfaces exist at `z +/- 0.45*span`, and orient the web plane normal along `(-ny, nx, 0)` so local X spans A->B!
-					if bestGap == nil then
-						local pA = { x = hit.pos.x + nx * 0.03, y = hit.pos.y + ny * 0.03, z = hit.pos.z }
-						local oppHit = wlifeStaticRay(pA, { x = nx * 1.08, y = ny * 1.08, z = 0 }, skipId)
-						if oppHit ~= nil and oppHit.dist >= 0.34 and oppHit.dist <= 1.02 and math.abs(oppHit.normal.z) < 0.35
-							and (oppHit.normal.x * nx + oppHit.normal.y * ny) < -0.35 then
-							local fullDist = oppHit.dist + 0.03
-							local span = fullDist + 0.04
-							local halfD = 0.5 * fullDist
-							local halfZ = 0.45 * span
-							local mx = 0.5 * (hit.pos.x + oppHit.pos.x)
-							local my = 0.5 * (hit.pos.y + oppHit.pos.y)
-							local zMid = hit.pos.z
-							-- If an overhead window lintel or beam sits closer than `halfZ`, shift `zMid` down so the top
-							-- catenary bridge thread & spider hub hang cleanly below the lintel instead of clipping into it!
-							local upClear = wlifeStaticRay({ x = mx, y = my, z = zMid }, { x = 0, y = 0, z = halfZ + 0.04 }, skipId)
-							if upClear ~= nil and upClear.dist < halfZ + 0.02 then
-								zMid = upClear.pos.z - halfZ - 0.01
+
+							-- Priority 1B: 90-deg Wall-to-Wall Room / Pillar / Alcove Corner (works in 100% of curved stone barrel-vault cellars!)
+							-- Edge 1 (`nA`) runs flush along Wall B; Edge 2 (`cos(32 deg)*nB - sin(32 deg)*Z`) runs flush along Wall A (`e1 . e2 == 0` exact!).
+							if not addedThisRay and zProbe >= org.z + 1.30 then
+								local tx, ty = -ny, nx
+								for _, sgn in ipairs({ 1.0, -1.0 }) do
+									local wB = wlifeStaticRay(pNear, { x = tx * sgn * 1.35, y = ty * sgn * 1.35, z = 0 }, skipId)
+									if wB ~= nil and wB.dist >= 0.12 and wB.dist <= 1.25 and math.abs(wB.normal.z) < 0.36 then
+										local nbx, nby = wB.normal.x, wB.normal.y
+										local nbl = math.sqrt(nbx * nbx + nby * nby)
+										if nbl > 1e-4 then
+											nbx, nby = nbx / nbl, nby / nbl
+											local dotAB = nx * nbx + ny * nby
+											if math.abs(dotAB) <= 0.30 then
+												local obx, oby = nbx - dotAB * nx, nby - dotAB * ny
+												local obl = math.sqrt(obx * obx + oby * oby)
+												if obl > 0.5 then
+													obx, oby = obx / obl, oby / obl
+													local cx = wB.pos.x - nx * 0.06
+													local cy = wB.pos.y - ny * 0.06
+													local cz = math.min(hit.pos.z + 0.22, org.z + 2.05)
+													local span = 0.46
+													local chkB = wlifeStaticRay({ x = cx + nx * 0.38 + obx * 0.16, y = cy + ny * 0.38 + oby * 0.16, z = cz }, { x = -obx * 0.30, y = -oby * 0.30, z = 0 }, skipId)
+													local chkA = wlifeStaticRay({ x = cx + obx * 0.34 + nx * 0.16, y = cy + oby * 0.34 + ny * 0.16, z = cz - 0.20 }, { x = -nx * 0.30, y = -ny * 0.30, z = 0 }, skipId)
+													if chkB ~= nil and chkA ~= nil then
+														local pitchA = 0.56
+														local e1 = { x = nx, y = ny, z = 0.0 }
+														local e2 = { x = obx * math.cos(pitchA), y = oby * math.cos(pitchA), z = -math.sin(pitchA) }
+														local nPlane = wlifeNorm3(wlifeCross(e1, e2))
+														local ox = cx - (nx + obx) * 0.015
+														local oy = cy - (ny + oby) * 0.015
+														local oz = cz
+														local hubApprox = {
+															x = ox + (e1.x + e2.x) * (0.34 * span),
+															y = oy + (e1.y + e2.y) * (0.34 * span),
+															z = oz + (e1.z + e2.z) * (0.34 * span),
+														}
+														if wlifeSpotAllowedAndSpaced(hubApprox, me, found, existingList) and wlifeWebAirClear(hubApprox, nPlane, skipId) then
+															found[#found + 1] = {
+																webKind = "corner",
+																x = ox, y = oy, z = oz,
+																span = span,
+																normal = nPlane,
+																wallNormal = { x = nx, y = ny, z = 0 },
+																edgeX = e1,
+																edgeNegZ = e2,
+																hubApprox = hubApprox,
+															}
+															addedThisRay = true
+															if #found >= want then return found end
+															break
+														end
+													end
+												end
+											end
+										end
+									end
+								end
 							end
-							local aTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
-							local aBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
-							local bTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
-							local bBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
-							if aTop ~= nil and aBot ~= nil and bTop ~= nil and bBot ~= nil
-								and math.abs(aTop.dist - halfD) <= 0.14 and math.abs(aBot.dist - halfD) <= 0.14
-								and math.abs(bTop.dist - halfD) <= 0.14 and math.abs(bBot.dist - halfD) <= 0.14 then
-								local nGap = { x = -ny, y = nx, z = 0 }
-								local midPt = { x = mx, y = my, z = zMid }
-								if wlifeWebAirClear(midPt, nGap, skipId) then
-									bestGap = {
-										webKind = "gap",
-										x = mx,
-										y = my,
-										z = zMid,
-										span = span,
-										normal = nGap,
-									}
+
+							-- Priority 2: Real two-anchor horizontal bridge across OPEN AIR between two opposing vertical surfaces
+							if not addedThisRay and #gapFallbacks < want then
+								local pA = { x = hit.pos.x + nx * 0.03, y = hit.pos.y + ny * 0.03, z = hit.pos.z }
+								local oppHit = wlifeStaticRay(pA, { x = nx * 1.08, y = ny * 1.08, z = 0 }, skipId)
+								if oppHit ~= nil and oppHit.dist >= 0.32 and oppHit.dist <= 1.02 and math.abs(oppHit.normal.z) < 0.35
+									and (oppHit.normal.x * nx + oppHit.normal.y * ny) < -0.35 then
+									local fullDist = oppHit.dist + 0.03
+									local span = fullDist + 0.04
+									local halfD = 0.5 * fullDist
+									local halfZ = 0.45 * span
+									local mx = 0.5 * (hit.pos.x + oppHit.pos.x)
+									local my = 0.5 * (hit.pos.y + oppHit.pos.y)
+									local zMid = hit.pos.z
+									local upClear = wlifeStaticRay({ x = mx, y = my, z = zMid }, { x = 0, y = 0, z = halfZ + 0.04 }, skipId)
+									if upClear ~= nil and upClear.dist < halfZ + 0.02 then
+										zMid = upClear.pos.z - halfZ - 0.01
+									end
+									local aTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
+									local aBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = -nx * (halfD + 0.14), y = -ny * (halfD + 0.14), z = 0 }, skipId)
+									local bTop = wlifeStaticRay({ x = mx, y = my, z = zMid + halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
+									local bBot = wlifeStaticRay({ x = mx, y = my, z = zMid - halfZ }, { x = nx * (halfD + 0.14), y = ny * (halfD + 0.14), z = 0 }, skipId)
+									if aTop ~= nil and aBot ~= nil and bTop ~= nil and bBot ~= nil
+										and math.abs(aTop.dist - halfD) <= 0.14 and math.abs(aBot.dist - halfD) <= 0.14
+										and math.abs(bTop.dist - halfD) <= 0.14 and math.abs(bBot.dist - halfD) <= 0.14 then
+										local nGap = { x = -ny, y = nx, z = 0 }
+										local midPt = { x = mx, y = my, z = zMid }
+										if wlifeSpotAllowedAndSpaced(midPt, me, found, existingList)
+											and wlifeSpotAllowedAndSpaced(midPt, me, gapFallbacks, existingList)
+											and wlifeWebAirClear(midPt, nGap, skipId) then
+											gapFallbacks[#gapFallbacks + 1] = {
+												webKind = "gap",
+												x = mx, y = my, z = zMid,
+												span = span,
+												normal = nGap,
+												hubApprox = midPt,
+											}
+										end
+									end
 								end
 							end
 						end
@@ -685,7 +947,20 @@ function M.WlifeFindSpiderSpot(pp, me, isIndoor)
 			end
 		end
 	end
-	return bestGap
+
+	for i = 1, #gapFallbacks do
+		if #found >= want then break end
+		local g = gapFallbacks[i]
+		if wlifeSpotAllowedAndSpaced(g.hubApprox or g, me, found, existingList) then
+			found[#found + 1] = g
+		end
+	end
+	return found
+end
+
+function M.WlifeFindSpiderSpot(pp, me, isIndoor)
+	local list = M.WlifeFindSpiderSpots(pp, me, isIndoor, 1, M.wlifeActive)
+	return list[1]
 end
 
 -- Detect a nearby vertical outdoor tree trunk (`diameter ~0.22..1.25 m`, hits at both `gz+1.2m` and `gz+2.8m`).
@@ -1127,27 +1402,33 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 	local webPos = { x = spot.x, y = spot.y, z = spot.z }
 	local sp
 	local retreatPos = nil
-	local wn = nil
+	local e1, e2 = nil, nil
+	local fwd
 	if isCorner then
-		-- Corner web origin `(0,0,0)` sits right at the wall-ceiling seam; hub sits at `(+0.34*span, 0, -0.34*span)`!
-		wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
+		-- Unified 3D corner basis: local +X = `e1`, local -Z = `e2` (`e1 . e2 == 0` for ceiling corners,
+		-- sloped barn rafters/vault shoulders, AND 90-deg wall-to-wall cellar corners!).
+		local wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
+		e1 = spot.edgeX and wlifeNorm3(spot.edgeX) or wn
+		e2 = spot.edgeNegZ and wlifeNorm3(spot.edgeNegZ) or { x = 0, y = 0, z = -1 }
+		nrm = wlifeNorm3(wlifeCross(e1, e2))
 		sp = {
-			x = webPos.x + wn.x * (0.34 * webSpan),
-			y = webPos.y + wn.y * (0.34 * webSpan),
-			z = webPos.z - (0.34 * webSpan),
+			x = webPos.x + (e1.x + e2.x) * (0.34 * webSpan),
+			y = webPos.y + (e1.y + e2.y) * (0.34 * webSpan),
+			z = webPos.z + (e1.z + e2.z) * (0.34 * webSpan),
 		}
 		retreatPos = {
-			x = webPos.x + wn.x * 0.04,
-			y = webPos.y + wn.y * 0.04,
-			z = webPos.z - 0.04,
+			x = webPos.x + (e1.x + e2.x) * 0.04,
+			y = webPos.y + (e1.y + e2.y) * 0.04,
+			z = webPos.z + (e1.z + e2.z) * 0.04,
 		}
+		fwd = wlifeNorm3({ x = e1.x + e2.x, y = e1.y + e2.y, z = e1.z + e2.z })
 	else
 		-- Bridge web hub sits slightly above geometric center `(0.50, 0.46)` -> `z + 0.04 * webSpan`!
 		sp = { x = spot.x, y = spot.y, z = spot.z + (spec.kind == "orb" and (0.04 * webSpan) or 0.0) }
 		retreatPos = { x = sp.x, y = sp.y, z = spot.z + webSpan * 0.48 }
+		fwd = (spec.kind == "orb") and { x = 0, y = 0, z = -1 } or wlifeNorm3({ x = -nrm.y, y = nrm.x, z = 0.25 })
 	end
 
-	local fwd = (spec.kind == "orb") and { x = 0, y = 0, z = -1 } or wlifeNorm3({ x = -nrm.y, y = nrm.x, z = 0.25 })
 	local ent, nm = spawnWildlifeEntity("spi", spec.cdf, sp, fwd, scale)
 	if ent == nil then return nil end
 	local ang = M.WlifeAnglesFromBasis(fwd, nrm)
@@ -1158,11 +1439,16 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		local cgf = isCorner and (spec.cornerWebCgf or spec.webCgf) or spec.webCgf
 		local mtl = isCorner and (spec.cornerWebMtl or spec.webMtl) or spec.webMtl
 		if cgf ~= nil then
-			-- For corner web, local +X must point outward along `wn` (`R_z(yaw)*(1,0,0) = (cos yaw, sin yaw, 0) = wn`)!
-			local webYaw = isCorner and math.atan2(wn.y, wn.x) or math.atan2(-nrm.x, nrm.y)
 			webEnt, webNm = spawnWildlifeEntity("web", cgf, webPos, nrm, webSpan, mtl)
 			if webEnt ~= nil and webEnt.SetAngles ~= nil then
-				pcall(function() webEnt:SetAngles({ x = 0, y = 0, z = webYaw }) end)
+				if isCorner then
+					-- `WlifeAnglesFromBasis(yAxis = e1 x e2, zAxis = -e2)` maps local +X -> `e1` and local -Z -> `e2`!
+					local webAng = M.WlifeAnglesFromBasis(nrm, { x = -e2.x, y = -e2.y, z = -e2.z })
+					pcall(function() webEnt:SetAngles(webAng) end)
+				else
+					local webYaw = math.atan2(-nrm.x, nrm.y)
+					pcall(function() webEnt:SetAngles({ x = 0, y = 0, z = webYaw }) end)
+				end
 			end
 		end
 	end
@@ -1175,6 +1461,7 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		webName = webNm,
 		webKind = spot.webKind or "gap",
 		webSpan = webSpan,
+		isIndoorWeb = (spot.isIndoorWeb == true),
 		isBfly = false,
 		isWildlife = true,
 		taxon = "spider",
@@ -1183,6 +1470,7 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		scale = scale,
 		pos = sp,
 		hubPos = { x = sp.x, y = sp.y, z = sp.z },
+		hubFwd = fwd,
 		retreatPos = retreatPos,
 		dir = fwd,
 		wallNormal = nrm,
@@ -1532,7 +1820,7 @@ local function stepSpider(w, me, pp, now, stepDt)
 			if dist <= step + 0.004 then
 				w.pos = { x = hub.x, y = hub.y, z = hub.z }
 				w.state = "orb_hub"
-				local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = -1 }, w.wallNormal)
+				local ang = M.WlifeAnglesFromBasis(w.hubFwd or { x = 0, y = 0, z = -1 }, w.wallNormal)
 				pcall(function()
 					w.ent:SetWorldPos(w.pos)
 					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
@@ -1984,7 +2272,7 @@ function M.WlifeFastTick()
 	local kept = {}
 	for i = 1, #M.wlifeActive do
 		local w = M.wlifeActive[i]
-		if not w.fadingOut and not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors) then
+		if not w.fadingOut and not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors, w) then
 			if M.StartAmbientFadeOut ~= nil then
 				M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
 			end
@@ -2030,17 +2318,24 @@ function M.UpdateWildlife(pp)
 	local openAir = (M.BflyPlayerNearOpenAir == nil) or M.BflyPlayerNearOpenAir(pp, me)
 
 	local kept = {}
-	local counts = { odonata = 0, amphibian = 0, reptile = 0, spider = 0, mammal = 0, glowworm = 0 }
+	local counts = { odonata = 0, amphibian = 0, reptile = 0, spider = 0, web = 0, houseSpider = 0, mammal = 0, glowworm = 0 }
 	for i = 1, #M.wlifeActive do
 		local w = M.wlifeActive[i]
 		if M.AmbientEntityLive == nil or M.AmbientEntityLive(w) then
-			if not w.fadingOut and not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors) then
+			if not w.fadingOut and not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors, w) then
 				if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
 			end
 			kept[#kept + 1] = w
 			if not w.fadingOut then
 				if w.species == "glowworm" then
 					counts.glowworm = counts.glowworm + 1
+				elseif w.taxon == "spider" then
+					counts.spider = counts.spider + 1
+					if w.webEnt ~= nil then
+						counts.web = counts.web + 1
+					else
+						counts.houseSpider = counts.houseSpider + 1
+					end
 				elseif counts[w.taxon] ~= nil then
 					counts[w.taxon] = counts[w.taxon] + 1
 				end
@@ -2057,16 +2352,37 @@ function M.UpdateWildlife(pp)
 		return math.max(0, maxGlobal - active)
 	end
 
-	-- 1. INDOOR / CELLAR / BARN NICHE: Barn/Cellar Funnel-Weaver (`house_spider`)
-	if indoors and not openAir then
-		if counts.spider == 0 and slotsLeft() > 0 then
+	-- 1. INDOOR HABITATS:
+	--    - Cellars / crypts / vaults (`"cellar"`) & Barns / stables / sheds / outbuildings (`"outbuilding"`):
+	--      populate up to `wlifeMaxIndoorWebs` (3) anchored corner/archway/post webs + 1 wall funnel-weaver (24/7, rain or shine)!
+	--    - Active cleaned residential / tavern / shop / church rooms (`indoorHab == nil`):
+	--      spawn ZERO webs or spiders!
+	if indoors then
+		local indoorHab = M.WlifeIndoorWebHabitat(pp, me)
+		if indoorHab == nil then
+			if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+			return
+		end
+		local maxInWebs = M.wlifeMaxIndoorWebs or 3
+		local needWebs = math.min(slotsLeft(), math.max(0, maxInWebs - counts.web))
+		if needWebs > 0 then
+			local spots = M.WlifeFindSpiderSpots(pp, me, false, needWebs, M.wlifeActive)
+			for si = 1, #spots do
+				if slotsLeft() <= 0 then break end
+				spots[si].isIndoorWeb = true
+				M.WlifeSpawnSpider("cross_spider", spots[si], pp, now)
+			end
+		end
+		if counts.houseSpider == 0 and slotsLeft() > 0 then
 			local wallSpot = M.WlifeFindSpiderSpot(pp, me, true)
 			if wallSpot ~= nil then
 				M.WlifeSpawnSpider("house_spider", wallSpot, pp, now)
 			end
 		end
-		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
-		return
+		if not openAir then
+			if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+			return
+		end
 	end
 
 	if not openAir then return end
@@ -2168,7 +2484,33 @@ function M.UpdateWildlife(pp)
 		end
 	end
 
-	-- 5. DAYTIME WOODLAND / VILLAGE / MEADOW NICHES: Squirrel, Cross Orb-Weaver, Lizards & Upland Snakes
+	-- 5. OUTDOOR EAVES / PORCHES / WINDOWS / HEDGEROWS (day or night when dry!)
+	if not indoors and not isRaining then
+		local maxOutWebs = M.wlifeMaxOutdoorWebs or 2
+		local freeWebSlots = math.min(slotsLeft(), math.max(0, maxOutWebs - counts.web))
+		if freeWebSlots == 0 and counts.web == 0 then
+			-- Allow a nearby (<6.5 m) exterior eave/window web to claim 1 slot if another ambient entity is >14 m behind Henry
+			local farD = 0.0
+			for i = 1, #(M.ambientPool or {}) do
+				local r = M.ambientPool[i]
+				if not r.fadingOut and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r)) and r ~= M.bflyHandButterfly then
+					local rp = r.pos or pp
+					local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
+					if d > farD then farD = d end
+				end
+			end
+			if farD > 14.0 then freeWebSlots = 1 end
+		end
+		if freeWebSlots > 0 then
+			local orbSpots = M.WlifeFindSpiderSpots(pp, me, false, freeWebSlots, M.wlifeActive)
+			for si = 1, #orbSpots do
+				orbSpots[si].isIndoorWeb = false
+				M.WlifeSpawnSpider("cross_spider", orbSpots[si], pp, now)
+			end
+		end
+	end
+
+	-- 6. DAYTIME WOODLAND / VILLAGE / MEADOW NICHES: Squirrel, Lizards & Upland Snakes
 	if slotsLeft() > 0 and hour >= 6.8 and hour <= 19.3 then
 		-- Eurasian Red Squirrel (65% rufous / 35% dark Bohemian morph) near vertical tree trunks
 		if counts.mammal == 0 and slotsLeft() > 0 then
@@ -2176,14 +2518,6 @@ function M.UpdateWildlife(pp)
 			if trunk ~= nil then
 				local sqSlug = ((math.abs(math.floor(trunk.x * 7 + trunk.y * 13)) % 20) < 13) and "red_squirrel" or "dark_squirrel"
 				M.WlifeSpawnSquirrel(sqSlug, trunk, pp, now)
-			end
-		end
-
-		-- Cross Orb-Weaver (`cross_spider`) + radial silk web on cottage eaves/posts/hedgerows
-		if counts.spider == 0 and slotsLeft() > 0 then
-			local orbSpot = M.WlifeFindSpiderSpot(pp, me, false)
-			if orbSpot ~= nil then
-				M.WlifeSpawnSpider("cross_spider", orbSpot, pp, now)
 			end
 		end
 

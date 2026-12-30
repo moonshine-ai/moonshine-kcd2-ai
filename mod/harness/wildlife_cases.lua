@@ -254,20 +254,78 @@ case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, ch
 	M.CleanupAllWildlife("test_web_cleanup")
 	check(System.GetEntityByName(webName) == nil, "paired moonshine_orb_web removed on cleanup")
 
-	-- 2. Indoors / cellar niche: Barn/Cellar Funnel-Weaver (`house_spider`) stays active indoors and scurries on wall!
-	setupWaterside(E, M, 810.0, 810.0, 110.0, 22.0, -1000)
+	-- 2. Tavern cellar (`z <= terrainZ - 1.10`) spawns BOTH vaulted 90-deg stone wall-corner webs (`cross_spider`)
+	--    AND wall funnel-weavers (`house_spider`), even at night and during rain!
+	setupWaterside(E, M, 810.0, 810.0, 106.5, 22.0, -1000)
+	E.terrainZ = 110.0
+	E.indoors = true
+	E.interior = true
+	E.rain = 0.75
+	-- Vaulted cellar box (4 perpendicular stone walls meeting at 90-deg corners, no flat ceiling needed!)
+	E.walls = {
+		{ 807.5, 812.6, 812.5, 812.6, zMin = 106.0, zMax = 109.2 },
+		{ 812.5, 807.5, 812.5, 812.6, zMin = 106.0, zMax = 109.2 },
+		{ 807.5, 807.5, 812.5, 807.5, zMin = 106.0, zMax = 109.2 },
+		{ 807.5, 807.5, 807.5, 812.6, zMin = 106.0, zMax = 109.2 },
+	}
+	check(M.WlifeIndoorWebHabitat(player:GetWorldPos(), player) == "cellar",
+		"sub-surface tavern basement classified as 'cellar'")
+	M.UpdateWildlife(player:GetWorldPos())
+	local hs, cellarWebs = nil, 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.species == "house_spider" then hs = w end
+		if w.species == "cross_spider" and w.webEnt ~= nil then cellarWebs = cellarWebs + 1 end
+	end
+	check(cellarWebs >= 2, "vaulted tavern cellar spawns multiple corner webs (got " .. tostring(cellarWebs) .. ")")
+	check(hs ~= nil and hs.ent.castsShadow == false, "house_spider also spawns on cellar wall with no shadow")
+
+	-- 3. Active cleaned residential / tavern taproom above ground (`z == terrainZ`, `table_tavern` / `structures/living/`):
+	--    strictly NO webs or spiders allowed!
+	setupWaterside(E, M, 830.0, 830.0, 110.0, 14.0, -1000)
+	E.terrainZ = 110.0
 	E.indoors = true
 	E.interior = true
 	E.walls = {
-		{ 808.0, 812.5, 812.0, 812.5, zMin = 109.0, zMax = 114.0 },
+		{ 827.5, 832.6, 832.5, 832.6, zMin = 109.5, zMax = 113.2 },
+		{ 832.5, 827.5, 832.5, 832.6, zMin = 109.5, zMax = 113.2 },
 	}
+	local tapTable = System.SpawnEntity({
+		class = "BasicEntity",
+		name = "table1[table/table_tavern2]",
+		position = { x = 831.0, y = 831.0, z = 110.0 },
+		properties = {},
+	})
+	check(M.WlifeIndoorWebHabitat(player:GetWorldPos(), player) == nil,
+		"active tavern taproom / residential room rejected (`nil`)")
 	M.UpdateWildlife(player:GetWorldPos())
-	local hs = nil
+	check(#M.wlifeActive == 0, "zero webs or spiders spawned in active cleaned residential/taproom")
+	System.RemoveEntity(tapTable.id)
+
+	-- 4. Barn / stable / outbuilding above ground (`structures/industrial/barns` / `manger`): webs allowed anywhere!
+	setupWaterside(E, M, 850.0, 850.0, 110.0, 14.0, -1000)
+	E.terrainZ = 110.0
+	E.indoors = true
+	E.interior = true
+	E.walls = {
+		{ 847.2, 852.8, 852.8, 852.8, zMin = 109.5, zMax = 114.0 },
+		{ 852.8, 847.2, 852.8, 852.8, zMin = 109.5, zMax = 114.0 },
+		{ 847.2, 847.2, 852.8, 847.2, zMin = 109.5, zMax = 114.0 },
+	}
+	local barnDoor = System.SpawnEntity({
+		class = "BasicEntity",
+		name = "AnimDoor[structures/industrial/barns/barn_a:Door/door1]",
+		position = { x = 850.0, y = 847.2, z = 110.0 },
+		properties = {},
+	})
+	check(M.WlifeIndoorWebHabitat(player:GetWorldPos(), player) == "outbuilding",
+		"above-ground barn classified as 'outbuilding'")
+	M.UpdateWildlife(player:GetWorldPos())
+	local barnWebs = 0
 	for _, w in ipairs(M.wlifeActive) do
-		if w.species == "house_spider" then hs = w end
+		if w.webEnt ~= nil then barnWebs = barnWebs + 1 end
 	end
-	check(hs ~= nil, "house_spider spawns indoors on cellar/barn wall")
-	check(hs.ent.castsShadow == false, "house_spider casts no world shadow")
+	check(barnWebs >= 1, "above-ground barn spawns corner/beam webs anywhere inside")
+	System.RemoveEntity(barnDoor.id)
 	E.walls = {}
 end)
 
