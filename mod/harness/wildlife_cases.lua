@@ -221,18 +221,27 @@ case("wildlife_phase2_snakes_swim_and_lizards_dart", function(E, M, check)
 end)
 
 case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, check)
-	-- 1. Outdoor porch/eave walls spawn Cross Orb-Weaver + paired non-shadow radial silk web (`moonshine_orb_web`)
+	-- 1. Outdoor two-post gap (`0.60 m` wide between wall & perpendicular post) fits `moonshine_orb_web.cgf` to exact gap!
 	setupWaterside(E, M, 800.0, 800.0, 110.0, 14.0, -1000)
 	E.walls = {
 		{ 798.0, 803.0, 802.0, 803.0, zMin = 109.0, zMax = 114.0 },
+		{ 800.6, 802.0, 800.6, 803.2, zMin = 109.0, zMax = 114.0 },
 	}
 	local spot = M.WlifeFindSpiderSpot(player:GetWorldPos(), player, false)
-	check(spot ~= nil, "WlifeFindSpiderSpot discovers outdoor eave/wall anchor")
+	check(spot ~= nil and spot.webKind == "gap", "WlifeFindSpiderSpot discovers real two-anchor gap")
 	local orb = M.WlifeSpawnSpider("cross_spider", spot, player:GetWorldPos(), M.Now())
-	check(orb ~= nil and orb.webEnt ~= nil, "cross_spider spawns paired moonshine_orb_web.cgf entity")
+	check(orb ~= nil and orb.webEnt ~= nil, "cross_spider spawns paired photo-derived moonshine_orb_web.cgf entity")
 	check(orb.ent.castsShadow == false and orb.webEnt.castsShadow == false,
 		"neither cross_spider nor moonshine_orb_web casts world shadows")
 	local webName = orb.webName
+
+	-- Also verify 90-deg corner web spawning (`moonshine_orb_web_corner.cgf`, hub inset at +0.34*span, -0.34*span)
+	local cOrb = M.WlifeSpawnSpider("cross_spider", {
+		webKind = "corner", x = 800.0, y = 803.0, z = 112.0, span = 0.50,
+		normal = { x = 1, y = 0, z = 0 }, wallNormal = { x = 0, y = -1, z = 0 },
+	}, player:GetWorldPos(), M.Now())
+	check(cOrb ~= nil and cOrb.webEnt ~= nil and cOrb.webKind == "corner", "corner orb-web spawns moonshine_orb_web_corner.cgf")
+	check(math.abs(cOrb.pos.z - (112.0 - 0.17)) < 0.01, "corner orb-weaver sits at exact corner-web hub (-0.34*span)")
 
 	-- Close approach causes orb-weaver to retreat rapidly up the web toward the eave
 	local zHub = orb.pos.z

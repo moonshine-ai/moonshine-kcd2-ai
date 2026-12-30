@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Photo-derived gossamer 90-deg corner orb-web — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius) -->
+<Material MtlFlags="524592" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.44,0.45,0.46" Specular="0.014,0.015,0.016" Opacity="0.99" Shininess="32" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_corner_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_corner_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.36,0.37,0.38" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+	</SubMaterials>
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.36,0.37,0.38" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>

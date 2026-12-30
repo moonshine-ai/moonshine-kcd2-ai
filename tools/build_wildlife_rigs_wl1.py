@@ -849,28 +849,34 @@ def build_spider_and_orb_web():
     sk_fun = make_spider_skin("spider_funnel", False)
     sample_and_export_character("moonshine_spider", [(sk_orb, "spider_orb", 1), (sk_fun, "spider_funnel", 1)], arm, Matrix.Identity(4), [])
 
-    # 2. Gossamer Radial Silk Orb-Web CGF (`38 cm` diameter double-sided quad in XZ plane, centered at 0,0,0)
-    clear_all()
-    bm = bmesh.new()
-    uv_lay = bm.loops.layers.uv.new("UVMap")
-    R = 0.19  # 38 cm diameter orb web!
-    for y_off, flip in ((0.0, False), (0.0002, True)):
-        v0 = bm.verts.new(Vector((-R, y_off, -R)))
-        v1 = bm.verts.new(Vector((+R, y_off, -R)))
-        v2 = bm.verts.new(Vector((+R, y_off, +R)))
-        v3 = bm.verts.new(Vector((-R, y_off, +R)))
-        quad = (v0, v3, v2, v1) if flip else (v0, v1, v2, v3)
-        uvs = ((0.0, 0.0), (0.0, 1.0), (1.0, 1.0), (1.0, 0.0)) if flip else ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
-        f = bm.faces.new(quad)
-        f.material_index = 0
-        for lp, uvc in zip(f.loops, uvs):
-            lp[uv_lay].uv = uvc
-    me_w = bpy.data.meshes.new("moonshine_orb_web")
-    bm.to_mesh(me_w)
-    bm.free()
-    ob_w = bpy.data.objects.new("moonshine_orb_web", me_w)
-    bpy.context.scene.collection.objects.link(ob_w)
-    export_static_cgf(ob_w, "moonshine_orb_web", 1)
+    # 2A. Unit 1.0 m Gap/Branch Bridge Orb-Web CGF (`x in [-0.5..+0.5], z in [-0.5..+0.5]`, scaled to exact measured gap!)
+    def export_web_quad(name: str, x0: float, x1: float, z0: float, z1: float):
+        clear_all()
+        bm = bmesh.new()
+        uv_lay = bm.loops.layers.uv.new("UVMap")
+        for y_off, flip in ((0.0, False), (0.0002, True)):
+            v0 = bm.verts.new(Vector((x0, y_off, z0)))
+            v1 = bm.verts.new(Vector((x1, y_off, z0)))
+            v2 = bm.verts.new(Vector((x1, y_off, z1)))
+            v3 = bm.verts.new(Vector((x0, y_off, z1)))
+            quad = (v0, v3, v2, v1) if flip else (v0, v1, v2, v3)
+            # In CryEngine/OpenGL UV, v=1 is top of image (`z1`), v=0 is bottom (`z0`)
+            uvs = ((0.0, 0.0), (0.0, 1.0), (1.0, 1.0), (1.0, 0.0)) if flip else ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
+            f = bm.faces.new(quad)
+            f.material_index = 0
+            for lp, uvc in zip(f.loops, uvs):
+                lp[uv_lay].uv = uvc
+        me_w = bpy.data.meshes.new(name)
+        bm.to_mesh(me_w)
+        bm.free()
+        ob_w = bpy.data.objects.new(name, me_w)
+        bpy.context.scene.collection.objects.link(ob_w)
+        export_static_cgf(ob_w, name, 1)
+
+    export_web_quad("moonshine_orb_web", -0.5, 0.5, -0.5, 0.5)
+    # 2B. Unit 1.0 m 90-Degree Corner/Eave Orb-Web CGF (`origin = (0,0,0)` at exact wall-ceiling corner,
+    #     extends `+X` along ceiling/eave/branch `[0..+1.0]` and `-Z` down wall/post `[-1.0..0]`)!
+    export_web_quad("moonshine_orb_web_corner", 0.0, 1.0, -1.0, 0.0)
 
 
 def build_glowworm_cgf():

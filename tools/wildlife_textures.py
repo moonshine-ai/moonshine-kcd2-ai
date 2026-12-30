@@ -480,62 +480,74 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
         diffuse="0.46,0.46,0.45", specular="0.010,0.010,0.010", shininess=18,
     )
 
-    # 3. Gossamer Radial Silk Orb-Web (1024x1024 RGBA, translucent strands with dew beads!)
-    web_im = Image.new("RGBA", (1024, 1024), (235, 240, 245, 0))
-    wd = ImageDraw.Draw(web_im)
-    cx, cy = 512.0, 512.0
-    n_spokes = 26
-    spoke_angles = [i * (2.0 * math.pi / n_spokes) + 0.04 * math.sin(i * 3.1) for i in range(n_spokes)]
-    # Outer anchor frame + mooring threads to corners
-    frame_pts = []
-    for i, ang in enumerate(spoke_angles):
-        r_outer = 455.0 + 22.0 * math.cos(ang * 4.0)
-        ex, ey = cx + math.cos(ang) * r_outer, cy + math.sin(ang) * r_outer
-        frame_pts.append((ex, ey, r_outer, ang))
-        wd.line([(cx, cy), (ex, ey)], fill=(242, 246, 250, 175), width=2)
-    for i in range(n_spokes):
-        p_a = frame_pts[i]
-        p_b = frame_pts[(i + 1) % n_spokes]
-        wd.line([(p_a[0], p_a[1]), (p_b[0], p_b[1])], fill=(245, 248, 252, 195), width=3)
-    # 4 corner anchor guy-lines extending to eave/hedgerow attachment points!
-    for gx, gy in ((16, 16), (1008, 16), (16, 1008), (1008, 1008), (512, 8)):
-        ang_g = math.atan2(gy - cy, gx - cx)
-        sx, sy = cx + math.cos(ang_g) * 440.0, cy + math.sin(ang_g) * 440.0
-        wd.line([(sx, sy), (gx, gy)], fill=(245, 248, 252, 210), width=3)
-    # Capture spiral (`r` from 42 px hub out to 435 px across 34 turns with slight catenary sag!)
-    n_turns = 34
-    total_steps = n_turns * n_spokes
-    prev_pt = None
-    for st in range(total_steps + 1):
-        u_t = st / float(total_steps)
-        r_cur = 38.0 + 398.0 * (u_t ** 0.92)
-        ang = spoke_angles[st % n_spokes]
-        px = cx + math.cos(ang) * r_cur
-        py = cy + math.sin(ang) * r_cur
-        if prev_pt is not None:
-            # Slight downward silk sag at midpoint
-            mx = 0.5 * (prev_pt[0] + px)
-            my = 0.5 * (prev_pt[1] + py) + 1.8 * u_t
-            wd.line([prev_pt, (mx, my), (px, py)], fill=(240, 245, 250, 155), width=2)
-            if st % 7 == 0 and u_t > 0.25:
-                wd.ellipse((mx - 2, my - 2, mx + 2, my + 2), fill=(255, 255, 255, 235))
-        prev_pt = (px, py)
+    # 3. Photo-derived gossamer radial silk orb-webs (`moonshine_orb_web` bridge + `moonshine_orb_web_corner` 90-deg corner)
+    #    Extracted from real *Araneus diadematus* orb-web photography (`File:Spider web in the dark.jpg`, CC BY 4.0 by Amos777eligius)
+    #    via local background subtraction so hair-thin natural silk strands render at realistic low contrast (~0.10..0.34 alpha)!
+    web_photo = spider_refs.parent / "web_refs" / "spider_web_dark.jpg"
+    src_web = np.asarray(Image.open(web_photo).convert("RGB"), dtype=np.float32) / 255.0
+    wh, ww, _ = src_web.shape
+    lum_w = 0.299 * src_web[:, :, 0] + 0.587 * src_web[:, :, 1] + 0.114 * src_web[:, :, 2]
+    bg_w = np.asarray(
+        Image.fromarray(np.clip(lum_w * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=16)),
+        dtype=np.float32,
+    ) / 255.0
+    silk_w = np.clip(lum_w - bg_w, 0.0, 1.0)
+    hub_x, hub_y = int(ww * 0.547), int(wh * 0.443)
+    half = 370
+    crop_w = silk_w[max(0, hub_y - half):min(wh, hub_y + half), max(0, hub_x - half):min(ww, hub_x + half)]
+    s1024 = np.asarray(
+        Image.fromarray(np.clip(crop_w * 255.0 * 3.8, 0, 255).astype(np.uint8)).resize((1024, 1024), Image.Resampling.LANCZOS),
+        dtype=np.float32,
+    ) / 255.0
 
-    # Soften 1px halo so mipmaps stay visible at 2..5m distance!
-    web_arr = np.asarray(web_im, dtype=np.float32)
-    a_blur = np.asarray(Image.fromarray(web_arr[:, :, 3].astype(np.uint8)).filter(ImageFilter.MaxFilter(3)), dtype=np.float32)
-    web_arr[:, :, 3] = np.clip(0.72 * web_arr[:, :, 3] + 0.36 * a_blur, 0, 245)
-    web_arr[:, :, :3] = 242.0
-    web_rgba = web_arr.astype(np.uint8)
-    web_ddna = height_to_ddna(web_rgba[:, :, 3].astype(np.float32) / 255.0, strength=1.5, smoothness=0.68)
-    save_tif_pair(out_tifs, "moonshine_orb_web", web_rgba, web_ddna)
-    write_single_submtl_and_cdf(
-        rel, "moonshine_orb_web", "", "",
-        "Gossamer radial silk orb-web for Araneus diadematus",
-        diffuse="0.62,0.64,0.66", specular="0.022,0.024,0.026", shininess=40,
-        opacity=0.92, indirect="0.58,0.60,0.62",
+    cy_g, cx_g = np.mgrid[0:1024, 0:1024]
+    rr_g = np.sqrt((cx_g - 512.0) ** 2 + (cy_g - 512.0) ** 2)
+    # Remove the photographed spider at the hub (`r < 54 px`) so our live 3D cross_spider sits at the exact hub
+    sp_r = np.sqrt(((cx_g - 512.0) / 36.0) ** 2 + ((cy_g - 512.0) / 54.0) ** 2)
+    s1024 = s1024 * np.clip((sp_r - 0.85) / 0.45, 0.0, 1.0)
+    # Suppress isolated out-of-focus bokeh specks while preserving razor-thin photographic silk
+    blur6 = np.asarray(
+        Image.fromarray(np.clip(s1024 * 255.0, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius=6)),
+        dtype=np.float32,
+    ) / 255.0
+    s1024 = s1024 * np.clip(1.0 - np.clip((blur6 - 0.14) * 5.0, 0.0, 0.85), 0.15, 1.0)
+
+    def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
+        rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
+        rgba[:, :, 0] = 188
+        rgba[:, :, 1] = 192
+        rgba[:, :, 2] = 196
+        rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
+        save_tif_pair(out_tifs, stem, rgba, ddna)
+        write_single_submtl_and_cdf(
+            rel, stem, "", "", comment,
+            diffuse="0.44,0.45,0.46", specular="0.014,0.015,0.016", shininess=32,
+            opacity=0.99, indirect="0.36,0.37,0.38",
+        )
+
+    # 3A. Gap / post / branch bridge orb-web (`moonshine_orb_web`)
+    edge_fade = np.clip((510.0 - rr_g) / 68.0, 0.0, 1.0)
+    alpha_gap = np.clip((s1024 - 0.045) * 0.70, 0.0, 0.34) * edge_fade
+    write_gossamer_web(
+        "moonshine_orb_web", alpha_gap,
+        "Photo-derived gossamer radial orb-web (bridge) — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
     )
-    print("built Phase 3 spiders & orb-web")
+
+    # 3B. 90-degree corner / wall-ceiling / eave warped orb-web (`moonshine_orb_web_corner`)
+    #     Top-left UV `(u=0, v=0)` maps to the physical 90-deg corner `(0, 0, 0)`; web hub sits at `(0.34, 0.34)`
+    u_c = cx_g / 1023.0
+    v_c = cy_g / 1023.0
+    sx_c = np.clip(512.0 + (u_c - 0.34) * 980.0, 0, 1023).astype(np.int32)
+    sy_c = np.clip(512.0 + (v_c - 0.34) * 980.0, 0, 1023).astype(np.int32)
+    diag_c = u_c + v_c - 0.22 * np.sqrt(np.maximum(0.0, u_c * v_c))
+    corner_mask = np.clip((0.96 - diag_c) / 0.14, 0.0, 1.0)
+    alpha_corner = np.clip((s1024[sy_c, sx_c] - 0.045) * 0.70, 0.0, 0.34) * corner_mask
+    write_gossamer_web(
+        "moonshine_orb_web_corner", alpha_corner,
+        "Photo-derived gossamer 90-deg corner orb-web — File:Spider web in the dark.jpg (CC BY 4.0, Amos777eligius)",
+    )
+    print("built Phase 3 spiders & photo-derived orb-webs")
 
 
 def build_phase4_mammals_and_glowworm(unpack: Path, out_tifs: Path) -> None:

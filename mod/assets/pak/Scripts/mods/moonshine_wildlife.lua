@@ -141,6 +141,8 @@ M.wlifeSpiderSpecies = {
 		cdf = "Objects/characters/animals/moonshine_spider/moonshine_cross_spider.cdf",
 		webCgf = "Objects/characters/animals/moonshine_spider/moonshine_orb_web.cgf",
 		webMtl = "Objects/characters/animals/moonshine_spider/moonshine_orb_web",
+		cornerWebCgf = "Objects/characters/animals/moonshine_spider/moonshine_orb_web_corner.cgf",
+		cornerWebMtl = "Objects/characters/animals/moonshine_spider/moonshine_orb_web_corner",
 		scale = 1.0,
 		kind = "orb",
 		idleClip = "spider_idle",
@@ -533,19 +535,22 @@ end
 -- HABITAT SCANNERS (Phase 3 Walls/Eaves & Phase 4 Tree Trunks)
 -- =============================================================================
 
--- Scan around `pp` for an outdoor eave/porch/fence/hedgerow web anchor (`isIndoor == false`)
--- or an indoor/shaded stone/timber wall surface (`isIndoor == true`).
+-- Scan around `pp` for an indoor/shaded stone/timber wall (`isIndoor == true`) OR a real
+-- geometry-fitted 3D orb-web anchor (`isIndoor == false`):
+--   1. True wall + ceiling/eave/branch 90-deg corner (`webKind = "corner"`)
+--   2. True two-anchor gap between posts, window jambs, or branches (`webKind = "gap"`)
+-- Never spawns an unanchored web floating in front of a flat wall!
 function M.WlifeFindSpiderSpot(pp, me, isIndoor)
 	if pp == nil then return nil end
 	local skipId = me and me.id or nil
 	local zProbe = isIndoor and (pp.z + 1.25) or (pp.z + 1.30)
 	local maxR = isIndoor and 5.5 or 8.5
-	local best = nil
-	for a = 0, 11 do
-		local ang = a * 0.5235987755982988 + 0.21
+	local bestGap = nil
+	for a = 0, 15 do
+		local ang = a * 0.39269908169872414
 		local dx, dy = math.cos(ang), math.sin(ang)
 		local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = zProbe }, { x = dx * maxR, y = dy * maxR, z = 0 }, skipId)
-		if hit ~= nil and hit.dist >= 1.2 and math.abs(hit.normal.z) < 0.32 then
+		if hit ~= nil and hit.dist >= 1.15 and math.abs(hit.normal.z) < 0.32 then
 			local nx, ny = hit.normal.x, hit.normal.y
 			local nl = math.sqrt(nx * nx + ny * ny)
 			if nl > 1e-4 then
@@ -557,37 +562,47 @@ function M.WlifeFindSpiderSpot(pp, me, isIndoor)
 						z = hit.pos.z,
 						normal = { x = nx, y = ny, z = 0 },
 					}
-				else
-					-- For orb-weaver: span web parallel to the eave/post edge or across a 0.55..1.7 m gap!
+				end
+				-- Priority 1: Real 90-deg wall + ceiling / eave / overhang / branch corner!
+				local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
+				local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.15 }, skipId)
+				if ceilHit ~= nil and ceilHit.dist >= 0.18 and ceilHit.normal.z < -0.35 then
+					local span = math.max(0.32, math.min(0.62, ceilHit.dist * 0.85))
 					local tx, ty = -ny, nx
-					local origin = { x = hit.pos.x + nx * 0.22, y = hit.pos.y + ny * 0.22, z = hit.pos.z }
-					local gapHit = wlifeStaticRay(origin, { x = tx * 1.75, y = ty * 1.75, z = 0 }, skipId)
-					if gapHit ~= nil and gapHit.dist >= 0.42 then
-						return {
-							x = 0.5 * (origin.x + gapHit.pos.x),
-							y = 0.5 * (origin.y + gapHit.pos.y),
-							z = hit.pos.z,
-							normal = { x = nx, y = ny, z = 0 },
-							isGap = true,
-						}
-					elseif best == nil then
-						-- Fallback: suspend web cleanly off the wall/post corner facing open air
-						local sideClear = wlifeStaticRay(origin, { x = tx * 0.45, y = ty * 0.45, z = 0 }, skipId)
-						if sideClear == nil then
-							best = {
-								x = origin.x + tx * 0.24,
-								y = origin.y + ty * 0.24,
+					return {
+						webKind = "corner",
+						x = hit.pos.x,
+						y = hit.pos.y,
+						z = ceilHit.pos.z,
+						span = span,
+						-- Web plane normal = wall tangent `(-ny, nx, 0)`, +X = `hit.normal` along ceiling, -Z = down wall!
+						normal = { x = tx, y = ty, z = 0 },
+						wallNormal = { x = nx, y = ny, z = 0 },
+					}
+				end
+				-- Priority 2: Real two-anchor gap between posts, walls, or branches (`0.34..1.10 m`)!
+				if bestGap == nil then
+					local tx, ty = -ny, nx
+					for _, sgn in ipairs({ 1.0, -1.0 }) do
+						local origin = { x = hit.pos.x + nx * 0.10, y = hit.pos.y + ny * 0.10, z = hit.pos.z }
+						local gapHit = wlifeStaticRay(origin, { x = tx * sgn * 1.15, y = ty * sgn * 1.15, z = 0 }, skipId)
+						if gapHit ~= nil and gapHit.dist >= 0.34 and gapHit.dist <= 1.10 then
+							bestGap = {
+								webKind = "gap",
+								x = 0.5 * (origin.x + gapHit.pos.x),
+								y = 0.5 * (origin.y + gapHit.pos.y),
 								z = hit.pos.z,
+								span = gapHit.dist + 0.04,
 								normal = { x = nx, y = ny, z = 0 },
-								isGap = false,
 							}
+							break
 						end
 					end
 				end
 			end
 		end
 	end
-	return best
+	return bestGap
 end
 
 -- Detect a nearby vertical outdoor tree trunk (`diameter ~0.22..1.25 m`, hits at both `gz+1.2m` and `gz+2.8m`).
@@ -1024,20 +1039,45 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 
 	local nrm = wlifeNorm3(spot.normal or { x = 0, y = -1, z = 0 })
 	local scale = spec.scale or 1.0
+	local webSpan = tonumber(spot.span) or 0.44
+	local isCorner = (spec.kind == "orb" and spot.webKind == "corner")
+	local webPos = { x = spot.x, y = spot.y, z = spot.z }
+	local sp
+	local retreatPos = nil
+	if isCorner then
+		-- Corner web origin `(0,0,0)` sits right at the wall-ceiling seam; hub sits at `(+0.34*span, 0, -0.34*span)`!
+		local wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
+		sp = {
+			x = webPos.x + wn.x * (0.34 * webSpan),
+			y = webPos.y + wn.y * (0.34 * webSpan),
+			z = webPos.z - (0.34 * webSpan),
+		}
+		retreatPos = {
+			x = webPos.x + wn.x * 0.04,
+			y = webPos.y + wn.y * 0.04,
+			z = webPos.z - 0.04,
+		}
+	else
+		sp = { x = spot.x, y = spot.y, z = spot.z }
+		retreatPos = { x = sp.x, y = sp.y, z = sp.z + webSpan * 0.46 }
+	end
+
 	local fwd = (spec.kind == "orb") and { x = 0, y = 0, z = -1 } or wlifeNorm3({ x = -nrm.y, y = nrm.x, z = 0.25 })
-	local sp = { x = spot.x, y = spot.y, z = spot.z }
 	local ent, nm = spawnWildlifeEntity("spi", spec.cdf, sp, fwd, scale)
 	if ent == nil then return nil end
 	local ang = M.WlifeAnglesFromBasis(fwd, nrm)
 	if ent.SetAngles ~= nil then pcall(function() ent:SetAngles(ang) end) end
 
 	local webEnt, webNm = nil, nil
-	if spec.kind == "orb" and spec.webCgf ~= nil then
-		-- `moonshine_orb_web.cgf` lies in local XZ with plane normal +Y -> yaw aligns +Y to `nrm`!
-		local webYaw = math.atan2(-nrm.x, nrm.y)
-		webEnt, webNm = spawnWildlifeEntity("web", spec.webCgf, sp, nrm, 1.0, spec.webMtl)
-		if webEnt ~= nil and webEnt.SetAngles ~= nil then
-			pcall(function() webEnt:SetAngles({ x = 0, y = 0, z = webYaw }) end)
+	if spec.kind == "orb" then
+		local cgf = isCorner and (spec.cornerWebCgf or spec.webCgf) or spec.webCgf
+		local mtl = isCorner and (spec.cornerWebMtl or spec.webMtl) or spec.webMtl
+		if cgf ~= nil then
+			local webYaw = math.atan2(-nrm.x, nrm.y)
+			webEnt, webNm = spawnWildlifeEntity("web", cgf, webPos, nrm, webSpan, mtl)
+			if webEnt ~= nil and webEnt.SetAngles ~= nil then
+				pcall(function() webEnt:SetAngles({ x = 0, y = 0, z = webYaw }) end)
+			end
 		end
 	end
 
@@ -1047,6 +1087,8 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		ent = ent,
 		webEnt = webEnt,
 		webName = webNm,
+		webKind = spot.webKind or "gap",
+		webSpan = webSpan,
 		isBfly = false,
 		isWildlife = true,
 		taxon = "spider",
@@ -1055,6 +1097,7 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		scale = scale,
 		pos = sp,
 		hubPos = { x = sp.x, y = sp.y, z = sp.z },
+		retreatPos = retreatPos,
 		dir = fwd,
 		wallNormal = nrm,
 		state = (spec.kind == "orb") and "orb_hub" or "wall_pause",
@@ -1375,31 +1418,48 @@ local function stepSpider(w, me, pp, now, stepDt)
 				M.WlifePlayClip(w, w.spec.walkClip, 1.65, 0.10, true)
 			end
 		elseif w.state == "orb_retreat" then
-			local topZ = (w.hubPos and w.hubPos.z or w.pos.z) + 0.18
-			w.pos.z = math.min(topZ, w.pos.z + 0.28 * stepDt)
-			local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = 1 }, w.wallNormal)
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
-			end)
-			if w.pos.z >= topZ - 0.004 then
+			local rt = w.retreatPos or { x = w.pos.x, y = w.pos.y, z = (w.hubPos and w.hubPos.z or w.pos.z) + 0.18 }
+			local dx, dy, dz = rt.x - w.pos.x, rt.y - w.pos.y, rt.z - w.pos.z
+			local dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+			local step = 0.28 * stepDt
+			if dist <= step + 0.004 then
+				w.pos = { x = rt.x, y = rt.y, z = rt.z }
 				w.state = "orb_eave_hide"
 				M.WlifePlayClip(w, w.spec.idleClip, 1.0, 0.14, true)
+			else
+				local fdir = { x = dx / dist, y = dy / dist, z = dz / dist }
+				w.pos = { x = w.pos.x + fdir.x * step, y = w.pos.y + fdir.y * step, z = w.pos.z + fdir.z * step }
+				local ang = M.WlifeAnglesFromBasis(fdir, w.wallNormal)
+				pcall(function()
+					w.ent:SetWorldPos(w.pos)
+					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+				end)
 			end
 		elseif w.state == "orb_eave_hide" and dPlayer > 3.2 then
 			w.state = "orb_return"
 			M.WlifePlayClip(w, w.spec.walkClip, 0.90, 0.12, true)
 		elseif w.state == "orb_return" then
-			local hubZ = w.hubPos and w.hubPos.z or w.pos.z
-			w.pos.z = math.max(hubZ, w.pos.z - 0.12 * stepDt)
-			local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = -1 }, w.wallNormal)
-			pcall(function()
-				w.ent:SetWorldPos(w.pos)
-				if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
-			end)
-			if w.pos.z <= hubZ + 0.004 then
+			local hub = w.hubPos or w.pos
+			local dx, dy, dz = hub.x - w.pos.x, hub.y - w.pos.y, hub.z - w.pos.z
+			local dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+			local step = 0.12 * stepDt
+			if dist <= step + 0.004 then
+				w.pos = { x = hub.x, y = hub.y, z = hub.z }
 				w.state = "orb_hub"
+				local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = -1 }, w.wallNormal)
+				pcall(function()
+					w.ent:SetWorldPos(w.pos)
+					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+				end)
 				M.WlifePlayClip(w, w.spec.idleClip, 1.0, 0.14, true)
+			else
+				local fdir = { x = dx / dist, y = dy / dist, z = dz / dist }
+				w.pos = { x = w.pos.x + fdir.x * step, y = w.pos.y + fdir.y * step, z = w.pos.z + fdir.z * step }
+				local ang = M.WlifeAnglesFromBasis(fdir, w.wallNormal)
+				pcall(function()
+					w.ent:SetWorldPos(w.pos)
+					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+				end)
 			end
 		end
 		return true
