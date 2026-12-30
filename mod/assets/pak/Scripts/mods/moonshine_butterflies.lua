@@ -383,6 +383,24 @@ local function bflyTimer(ms, fn)
 	end)
 end
 
+-- Clear world shadow-map casting on any butterfly/moth entity.
+-- CRITICAL KCD2 `WHGame.dll` (`0x37cc5dc` `CScriptBind_Entity::RenderShadow`) TRAP:
+-- Calling 1-arg `ent:RenderShadow(false)` leaves `iSlot = -1` (`ecx = esi + 1 = 0`), which takes
+-- the `orq $0x40000008` branch and FORCES `ERF_CASTSHADOWMAPS | ERF_HAS_CASTSHADOWMAPS` ON!
+-- Always clear `ENTITY_FLAG_CASTSHADOW` (`2`) AND pass 2-arg `ent:RenderShadow(false, 0)` (`iSlot = 0`
+-- -> `andq $-9`, clearing `ERF_CASTSHADOWMAPS` on `IEntityRenderProxy`), plus `MTL_FLAG_NOSHADOW` (`0x20`) in `.mtl`.
+function M.BflyDisableWorldShadows(ent)
+	if ent == nil then return end
+	pcall(function()
+		if ent.SetFlags ~= nil then
+			ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
+		end
+		if ent.RenderShadow ~= nil then
+			ent:RenderShadow(false, 0)
+		end
+	end)
+end
+
 function M.BflyRemoveEntity(entOrName)
 	if entOrName == nil then return end
 	pcall(function()
@@ -748,11 +766,16 @@ function M.CleanupAllButterflies(why)
 		M.bflySwarmName = ""
 		M.bflySwarmSlot = nil
 	end
+	local keptPool = {}
 	for _, r in ipairs(M.ambientPool or {}) do
-		M.BflyRemoveEntity(r.ent)
-		if r.name ~= nil then M.BflyRemoveEntity(r.name) end
+		if r.isBfly then
+			M.BflyRemoveEntity(r.ent)
+			if r.name ~= nil then M.BflyRemoveEntity(r.name) end
+		elseif M.AmbientEntityLive(r) then
+			keptPool[#keptPool + 1] = r
+		end
 	end
-	M.ambientPool = {}
+	M.ambientPool = keptPool
 	for _, b in ipairs(M.bflyActive or {}) do
 		if M.BflyClearWindSensor ~= nil then M.BflyClearWindSensor(b) end
 		M.BflyRemoveEntity(b.ent)
@@ -1819,12 +1842,7 @@ function M.BflySpawnOne(speciesSlug, patch, now)
 	end
 	-- Butterflies and moths must NEVER cast world shadow-map shadows (finger contact shading is
 	-- handled exclusively by `M.BflyUpdateFingerShadow` while landing/perched on Henry's finger).
-	pcall(function()
-		if ent.RenderShadow ~= nil then ent:RenderShadow(false) end
-		if ent.SetFlags ~= nil then
-			ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
-		end
-	end)
+	M.BflyDisableWorldShadows(ent)
 
 	local initState = "perched"
 	if anchor.isLight then
@@ -2299,15 +2317,10 @@ function M.BflyStepOne(b, me, pp, now)
 	end
 
 	-- CryEngine async `.cdf` loading resets BasicEntity scale and shadow flags a frame after SpawnEntity;
-	-- re-assert both so wingspans stay calibrated and moths/butterflies never cast world shadows.
-	if (b.shadowAssertTicks or 0) < 5 then
+	-- re-assert both (periodically as well as during initial stream-in) so moths/butterflies never cast world shadows.
+	if (b.shadowAssertTicks or 0) < 8 or ((b.stepCount or 0) % 25 == 0) then
 		b.shadowAssertTicks = (b.shadowAssertTicks or 0) + 1
-		pcall(function()
-			if b.ent.RenderShadow ~= nil then b.ent:RenderShadow(false) end
-			if b.ent.SetFlags ~= nil then
-				b.ent:SetFlags(rawget(_G, "ENTITY_FLAG_CASTSHADOW") or 2, 2)
-			end
-		end)
+		M.BflyDisableWorldShadows(b.ent)
 	end
 	if b.scale ~= nil and math.abs(b.scale - 1.0) > 0.03 and b.ent.SetScale ~= nil then
 		pcall(function()

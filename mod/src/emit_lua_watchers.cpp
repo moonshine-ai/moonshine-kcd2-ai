@@ -614,6 +614,7 @@ void append_lua_watchers(std::string& s, const std::string& g, const std::string
     s += "\t\t\t\tpcall(" + g + ".UpdateWorldLadders, pp)\n";
     s += "\t\t\telseif id == \"@butterflies\" then\n";
     s += "\t\t\t\tpcall(" + g + ".UpdateButterflies, pp)\n";
+    s += "\t\t\t\tif " + g + ".UpdateWildlife ~= nil then pcall(" + g + ".UpdateWildlife, pp) end\n";
     s += "\t\t\telseif id == \"@pie\" then\n";
     s += "\t\t\t\tpcall(" + g + ".WatchPieBuff)\n";
     s += "\t\t\telse\n";

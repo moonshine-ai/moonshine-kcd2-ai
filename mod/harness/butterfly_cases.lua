@@ -793,6 +793,10 @@ case("bfly_two_sided_dorsal_and_ventral_wing_materials", function(_, M, check)
 			local spec2 = string.match(txt, 'Name="SubMtl2"[^>]-Specular="([^"]+)"')
 			check(spec2 == "0,0,0",
 				slug .. " SubMtl2 must set Specular=\"0,0,0\" so f90 grazing sky Fresnel stays 0 at middle distance, got " .. tostring(spec2))
+			local mf1 = tonumber(string.match(txt, 'Name="SubMtl1"[^>]-MtlFlags="(%d+)"'))
+			local mf2 = tonumber(string.match(txt, 'Name="SubMtl2"[^>]-MtlFlags="(%d+)"'))
+			check(mf1 ~= nil and (mf1 % 64) >= 32 and mf2 ~= nil and (mf2 % 64) >= 32,
+				slug .. " SubMtl1/SubMtl2 MtlFlags must set MTL_FLAG_NOSHADOW (0x20 = 32), got " .. tostring(mf1) .. "/" .. tostring(mf2))
 			local ind2 = tonumber(string.match(txt, 'Name="SubMtl2".-IndirectColor="([%d%.]+),'))
 			check(ind2 ~= nil and ind2 >= 0.50 and ind2 <= 0.70,
 				slug .. " SubMtl2 IndirectColor must lift shadow ambient without boosting direct sun, got " .. tostring(ind2))

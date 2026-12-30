@@ -181,6 +181,7 @@ std::string state_lua(const std::string& g) {
     s += "\t\tpcall(" + g + ".StopActiveDance, \"world\")\n";
     s += "\t\tpcall(" + g + ".CleanupAllMinstrels)\n";
     s += "\t\tpcall(" + g + ".CleanupAllButterflies, \"world\")\n";
+    s += "\t\tif " + g + ".CleanupAllWildlife ~= nil then pcall(" + g + ".CleanupAllWildlife, \"world\") end\n";
     s += "\t\tpcall(" + g + ".CleanupWorldLadders, true)\n";
     s += "\t\tpcall(" + g + ".ResetDanceGlobals)\n";
     s += "\t\t" + g + ".Log(\"BRIDGE state reset, a world is arriving (\" .. tostring(via) .. \")\")\n";
@@ -249,6 +250,7 @@ std::string state_lua(const std::string& g) {
     s += "\tpcall(" + g + ".CleanupAllStickEntities)\n";
     s += "\tpcall(" + g + ".CleanupAllMinstrels)\n";
     s += "\tpcall(" + g + ".CleanupAllButterflies, \"load\")\n";
+    s += "\tif " + g + ".CleanupAllWildlife ~= nil then pcall(" + g + ".CleanupAllWildlife, \"load\") end\n";
     s += "\tpcall(" + g + ".CleanupWorldLadders, true)\n";
     s += "\tpcall(function() if " + g + ".AutopilotCleanup then " + g + ".AutopilotCleanup() end end)\n";
     s += "\t" + g + ".dressed = {}\n";

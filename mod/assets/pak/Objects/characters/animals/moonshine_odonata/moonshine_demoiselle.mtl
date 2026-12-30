@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<!-- Beautiful Demoiselle (Calopteryx virgo) — Motýlice obecná | Specimen: University of Tartu Natural History Museum (TU) TUZ111326 (CC BY 4.0) -->
+<Material MtlFlags="524592" vertModifType="0">
+	<SubMaterials>
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.46,0.46,0.46" Specular="0.006,0.008,0.008" Opacity="1" Shininess="14" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_odonata/moonshine_demoiselle_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_odonata/moonshine_demoiselle_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.34,0.34,0.34" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+		<Material Name="SubMtl2" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.46,0.46,0.50" Specular="0.005,0.009,0.018" Shininess="16" Opacity="1" AlphaTest="0.32" vertModifType="0" LayerAct="1">
+			<Textures>
+				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_odonata/moonshine_demoiselle_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_odonata/moonshine_demoiselle_ddna.tif" />
+			</Textures>
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.52,0.52,0.54" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+		</Material>
+	</SubMaterials>
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.34,0.34,0.34" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+</Material>

@@ -56,9 +56,9 @@ When you're outdoors and tired of steering on foot between quests and NPCs, you 
 - Opening and closing the map without choosing a new destination keeps your walk going; steering manually, pressing **B** / **Esc**, or entering combat cancels it. Starting from blocked locations (indoors, private/trespassing areas, combat) is disabled and shown grayed out with a notice.
 - To disable the feature, set `enabled = false` in `mods/moonshine_names/autopilot.cfg` (standalone Tier 1) or untick **On-foot autopilot travel** in **Settings** in the Moonshine companion app (Tier 2).
 
-### Butterflies & moths
+### Butterflies, moths & waterside dragonflies
 
-Central Bohemian butterflies and moths visit wildflowers across Kuttenberg and Trosky during fair daytime hours — Peacocks, Red Admirals, Small Tortoiseshells, Swallowtails, Brimstones, Common Blues, Large Whites, Six-Spot Burnets, and hovering Hummingbird Hawkmoths — while nocturnal Garden Tiger moths cruise around eye height with natural vertical swoops and flock to lit handheld or fixed torches and lanterns after dark.
+Central Bohemian butterflies and moths visit wildflowers across Kuttenberg and Trosky during fair daytime hours — Peacocks, Red Admirals, Small Tortoiseshells, Swallowtails, Brimstones, Common Blues, Large Whites, Six-Spot Burnets, and hovering Hummingbird Hawkmoths — while Beautiful Demoiselles, Emperor Dragonflies, and Broad-Bodied Chasers patrol and perch along sunlit streams, millraces, and ponds, and nocturnal Garden Tiger moths cruise around eye height with natural vertical swoops and flock to lit handheld or fixed torches and lanterns after dark.
 
 - Look at a nearby butterfly while unarmed and choose **Hold out hand** (**E** / **A**) to extend Henry's finger; the butterfly spirals over, rests gently on his fingertip for a variable few seconds before fluttering off on its own (or sooner if you walk on or press **X** / **B** to lower your hand).
 
@@ -825,6 +825,10 @@ in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
     - *Macroglossum stellatarum* (Hummingbird Hawkmoth): `ETHZ-ENT0060128` ([GBIF 5761662780](https://www.gbif.org/occurrence/5761662780))
   - **C.P. Gillette Museum of Arthropod Diversity, Colorado State University (`CSU`)** — dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
     - *Arctia caja* (Garden Tiger Moth, photographed by AJ Thomas): `CSU_ENT1281894` ([GBIF 5833183843](https://www.gbif.org/occurrence/5833183843))
+  - **University of Tartu Natural History Museum (`TU`)** — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (modified: cropped, warped, and mapped into 3D Odonata wing UV atlases):
+    - *Calopteryx virgo* (Beautiful Demoiselle): `TUZ111326` ([GBIF 3017509941](https://www.gbif.org/occurrence/3017509941))
+    - *Anax imperator* (Emperor Dragonfly): `TUZ116000` ([GBIF 3017513894](https://www.gbif.org/occurrence/3017513894))
+    - *Libellula depressa* (Broad-Bodied Chaser): `TUZ077455` ([GBIF 3017679867](https://www.gbif.org/occurrence/3017679867))
 
 ## Licence
 
