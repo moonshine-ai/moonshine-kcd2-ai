@@ -914,4 +914,40 @@ case("bfly_non_herb_colorful_flowers_and_runtime_entities_spawn_butterflies", fu
 	M.CleanupAllButterflies("done_non_herb_test")
 end)
 
+case("butterfly_moths_keep_moving_after_save_load_timer_wipe", function(E, M, check)
+	-- Regression test: CryEngine wipes all `Script.SetTimer` callbacks when a save finishes loading.
+	-- Previously, `bflyTickRunning` stayed `true` across `CleanupAllButterflies("load")` and/or a raw
+	-- `Script.SetTimer` wipe, causing newly spawned night moths to flap in place without ever stepping!
+	setupMeadow(E, M, 200.0, 200.0, 50.0, 23.0)
+
+	-- 1. Spawn active moths so `bflyTickRunning == true`, then simulate save-load timer wipe + CleanupAllButterflies("load")
+	M.UpdateButterflies(player:GetWorldPos())
+	check(#M.bflyActive >= 1 and M.bflyTickRunning == true, "initial night moths spawned with fast-tick armed")
+	E.timers = {}
+	M.CleanupAllButterflies("load")
+	check(M.bflyTickRunning == false, "CleanupAllButterflies('load') must clear bflyTickRunning")
+
+	-- Spawn post-load moths and verify they actively move from their initial positions!
+	M.UpdateButterflies(player:GetWorldPos())
+	check(#M.bflyActive >= 1, "post-load night moths spawned")
+	local m1 = M.bflyActive[1]
+	local x0, y0, z0 = m1.pos.x, m1.pos.y, m1.pos.z
+	E.advance(1200)
+	local moved1 = math.sqrt((m1.pos.x - x0) ^ 2 + (m1.pos.y - y0) ^ 2 + (m1.pos.z - z0) ^ 2)
+	check(moved1 > 0.15 and (m1.lastStepAt or 0) > 0,
+		string.format("moth must actively fly/orbit after save-load cleanup (moved=%.3fm, lastStepAt=%s)", moved1, tostring(m1.lastStepAt)))
+
+	-- 2. Simulate an unannounced mid-stream `Script.SetTimer` wipe (`E.timers = {}` while `bflyTickRunning == true`!)
+	--    and verify the next `UpdateButterflies` self-heals the stale timer chain and resumes movement!
+	E.timers = {}
+	E.now = E.now + 1000
+	local x1, y1, z1 = m1.pos.x, m1.pos.y, m1.pos.z
+	M.UpdateButterflies(player:GetWorldPos())
+	E.advance(1200)
+	local moved2 = math.sqrt((m1.pos.x - x1) ^ 2 + (m1.pos.y - y1) ^ 2 + (m1.pos.z - z1) ^ 2)
+	check(moved2 > 0.15,
+		string.format("moth must self-heal and resume flying after raw Script.SetTimer wipe (moved=%.3fm)", moved2))
+	M.CleanupAllButterflies("done_moth_timer_wipe_test")
+end)
+
 return { cases = cases, order = order }

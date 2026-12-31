@@ -2637,6 +2637,9 @@ function M.CleanupAllWildlife(why)
 	M.wlifeTrunkScanPos = nil
 	M.wlifeDogEnt = nil
 	M.wlifeDogScanAt = 0
+	M.wlifeTickRunning = false
+	M.wlifeTickGen = (M.wlifeTickGen or 0) + 1
+	M.wlifeTickAt = 0
 
 	-- Purge any saved mn_wlife_* BasicEntity placeholders from .whs save files once per session/load
 	if not M.wlifeSaveSwept or why == "load" or why == "reset" then
@@ -2667,7 +2670,8 @@ function M.CleanupAllWildlife(why)
 	end
 end
 
-function M.WlifeFastTick()
+function M.WlifeFastTick(gen)
+	if gen ~= nil and gen ~= M.wlifeTickGen then return end
 	if not M.wlifeEnabled or #M.wlifeActive == 0 then
 		M.wlifeTickRunning = false
 		return
@@ -2681,6 +2685,7 @@ function M.WlifeFastTick()
 	end
 
 	local now = M.Now()
+	M.wlifeTickAt = now
 	local hour = M.BflyWorldHour ~= nil and M.BflyWorldHour() or 12.0
 	local isDark = M.BflyIsDark ~= nil and M.BflyIsDark(hour) or false
 	local rain = M.BflyRainIntensity ~= nil and M.BflyRainIntensity() or 0.0
@@ -2716,16 +2721,24 @@ function M.WlifeFastTick()
 	if #M.wlifeActive > 0 then
 		-- Idle stationary spiders/frogs/glowworms tick at 8 Hz (125 ms) instead of 50 Hz (20 ms)!
 		local nextMs = anyFastMoving and M.wlifeTickMs or 125
-		wlifeTimer(nextMs, M.WlifeFastTick)
+		local myGen = M.wlifeTickGen
+		wlifeTimer(nextMs, function() M.WlifeFastTick(myGen) end)
 	else
 		M.wlifeTickRunning = false
 	end
 end
 
 function M.WlifeEnsureFastTick()
-	if M.wlifeTickRunning then return end
+	local now = M.Now()
+	local lastAt = M.wlifeTickAt or 0
+	if M.wlifeTickRunning and now >= lastAt and (now - lastAt) < 0.80 then
+		return
+	end
+	M.wlifeTickGen = (M.wlifeTickGen or 0) + 1
+	local myGen = M.wlifeTickGen
 	M.wlifeTickRunning = true
-	wlifeTimer(M.wlifeTickMs, M.WlifeFastTick)
+	M.wlifeTickAt = now
+	wlifeTimer(M.wlifeTickMs, function() M.WlifeFastTick(myGen) end)
 end
 
 function M.UpdateWildlife(pp)

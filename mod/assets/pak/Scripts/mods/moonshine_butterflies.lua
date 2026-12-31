@@ -373,6 +373,8 @@ M.bflyEntities = M.bflyEntities or {}
 M.bflyGridLevel = M.bflyGridLevel or nil
 M.bflyGrid = M.bflyGrid or {}
 M.bflyTickRunning = false
+M.bflyTickGen = M.bflyTickGen or 0
+M.bflyTickAt = M.bflyTickAt or 0
 M.bflyHandMode = false
 M.bflyHandStartedAt = 0
 M.bflyHandButterfly = nil
@@ -754,6 +756,9 @@ function M.BflyStopHandPose(blendSec)
 end
 
 function M.CleanupAllButterflies(why)
+	M.bflyTickRunning = false
+	M.bflyTickGen = (M.bflyTickGen or 0) + 1
+	M.bflyTickAt = 0
 	if M.bflyHandMode then
 		M.bflyHandMode = false
 		M.BflySetHandMap(false)
@@ -2829,7 +2834,8 @@ function M.BflyStepOne(b, me, pp, now)
 	return true
 end
 
-function M.BflyFastTick()
+function M.BflyFastTick(gen)
+	if gen ~= nil and gen ~= M.bflyTickGen then return end
 	if not M.bflyEnabled or (#M.bflyActive == 0 and not M.bflyHandMode) then
 		M.BflyClearPrompt()
 		M.bflyTickRunning = false
@@ -2844,6 +2850,7 @@ function M.BflyFastTick()
 	end
 
 	local now = M.Now()
+	M.bflyTickAt = now
 	if M.bflyLastPlayerPos ~= nil and now > M.bflyLastPlayerAt then
 		local dt = math.max(0.02, now - M.bflyLastPlayerAt)
 		local stepDist = math.sqrt((pp.x - M.bflyLastPlayerPos.x) ^ 2 + (pp.y - M.bflyLastPlayerPos.y) ^ 2)
@@ -2893,7 +2900,8 @@ function M.BflyFastTick()
 	end
 
 	if #M.bflyActive > 0 or M.bflyHandMode then
-		bflyTimer(M.bflyTickMs, M.BflyFastTick)
+		local myGen = M.bflyTickGen
+		bflyTimer(M.bflyTickMs, function() M.BflyFastTick(myGen) end)
 	else
 		M.BflyClearPrompt()
 		M.bflyTickRunning = false
@@ -2901,9 +2909,19 @@ function M.BflyFastTick()
 end
 
 function M.BflyEnsureFastTick()
-	if M.bflyTickRunning then return end
+	local now = M.Now()
+	local lastAt = M.bflyTickAt or 0
+	-- Guard against CryEngine wiping `Script.SetTimer` across save loads / level streaming:
+	-- if no fast-tick has landed in >= 0.60 s (or clock reset backwards), increment `bflyTickGen`
+	-- and arm a fresh single-owner timer chain so moths & butterflies never freeze in place!
+	if M.bflyTickRunning and now >= lastAt and (now - lastAt) < 0.60 then
+		return
+	end
+	M.bflyTickGen = (M.bflyTickGen or 0) + 1
+	local myGen = M.bflyTickGen
 	M.bflyTickRunning = true
-	bflyTimer(M.bflyTickMs, M.BflyFastTick)
+	M.bflyTickAt = now
+	bflyTimer(M.bflyTickMs, function() M.BflyFastTick(myGen) end)
 end
 
 -- Note: 2D sprite particle swarms (`meadow.swarm` using `textures/particles/butterfly_diff.tif`)
