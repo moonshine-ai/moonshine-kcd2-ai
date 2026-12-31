@@ -688,9 +688,10 @@ function M.WlifeLookupCachedHabitat(p)
 	return M.wlifeHabGrid[wlifeHabCellKey(p)]
 end
 
--- Fast 1-ray (`~0.008 ms`) physical roof check for open-fronted sheds, woodsheds, lean-tos, and
--- half-labelled barns where KCD2's `XGenAIModule.IsPointInAreaWithLabel(p, "interior")` is `false`
--- even though Henry is standing directly under a low wooden roof!
+-- Fast physical roof & enclosure check for open-fronted sheds, woodsheds, lean-tos, and unlabelled
+-- barns (`barn_n3`, etc.) where KCD2's `XGenAIModule.IsPointInAreaWithLabel(p, "interior")` is `false`.
+-- Rejects narrow exterior roof eaves outside closed barn/house doors by requiring >= 2 non-parallel
+-- enclosing walls within 11.5 m AND overhead roof continuity 1.15 m away from the nearest wall!
 function M.WlifePlayerUnderRoof(pp, me, indoors)
 	if indoors then return true end
 	if pp == nil then return false end
@@ -703,10 +704,72 @@ function M.WlifePlayerUnderRoof(pp, me, indoors)
 		end
 	end
 	local skipId = me and me.id or nil
-	local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = pp.z + 0.65 }, { x = 0, y = 0, z = 3.85 }, skipId)
-	local under = (hit ~= nil and hit.dist >= 1.05 and hit.dist <= 3.85 and (hit.normal.z or 0) < -0.24)
+	local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = pp.z + 0.65 }, { x = 0, y = 0, z = 5.25 }, skipId)
+	local under = false
+	if hit ~= nil and hit.dist >= 1.05 and hit.dist <= 5.25 and (hit.normal.z or 0) < -0.24 then
+		local normals = {}
+		local sumNx, sumNy = 0.0, 0.0
+		for d = 0, 7 do
+			local ang = d * 0.7853981633974483
+			local wh = wlifeStaticRay({ x = pp.x, y = pp.y, z = pp.z + 1.45 },
+				{ x = math.cos(ang) * 11.5, y = math.sin(ang) * 11.5, z = 0 }, skipId)
+			if wh ~= nil and math.abs(wh.normal.z or 0) < 0.45 then
+				local nx, ny = wh.normal.x or 0, wh.normal.y or 0
+				local nl = math.sqrt(nx * nx + ny * ny)
+				if nl > 1e-4 then
+					nx, ny = nx / nl, ny / nl
+					normals[#normals + 1] = { x = nx, y = ny }
+					sumNx = sumNx + nx
+					sumNy = sumNy + ny
+				end
+			end
+		end
+		local hasCornerOrOpposite = false
+		for i = 1, #normals do
+			for j = i + 1, #normals do
+				if (normals[i].x * normals[j].x + normals[i].y * normals[j].y) < 0.65 then
+					hasCornerOrOpposite = true
+					break
+				end
+			end
+			if hasCornerOrOpposite then break end
+		end
+		if hasCornerOrOpposite then
+			local sl = math.sqrt(sumNx * sumNx + sumNy * sumNy)
+			local ox, oy = pp.x, pp.y
+			if sl > 1e-3 then
+				ox = pp.x + (sumNx / sl) * 1.15
+				oy = pp.y + (sumNy / sl) * 1.15
+			else
+				ox = pp.x + 0.85
+			end
+			local hit2 = wlifeStaticRay({ x = ox, y = oy, z = pp.z + 0.65 }, { x = 0, y = 0, z = 5.45 }, skipId)
+			if hit2 ~= nil and hit2.dist >= 0.95 and hit2.dist <= 5.45 and (hit2.normal.z or 0) < -0.22 then
+				under = true
+			end
+		end
+	end
 	M.wlifeRoofCache = { x = pp.x, y = pp.y, z = pp.z, untilAt = now + 0.85, val = under }
 	return under
+end
+
+-- Verify `targetPt` (spider hub in air ~12 cm off wall) is on the SAME side of walls/closed doors as `pp`!
+-- Even an 8 cm wooden barn wall/door blocks the ray 15..25 cm short of the hub on the far side.
+local function wlifeSpotSameSideOfWall(pp, targetPt, skipId, ignoreEntId)
+	if pp == nil or targetPt == nil or Physics == nil or Physics.RayWorldIntersection == nil then
+		return true
+	end
+	for _, zOff in ipairs({ 1.58, 1.05 }) do
+		local org = { x = pp.x, y = pp.y, z = pp.z + zOff }
+		local dx, dy, dz = targetPt.x - org.x, targetPt.y - org.y, targetPt.z - org.z
+		local dist = math.sqrt(dx * dx + dy * dy + dz * dz)
+		if dist < 0.25 then return true end
+		local hit = wlifeStaticRay(org, { x = dx, y = dy, z = dz }, skipId)
+		if hit == nil or hit.dist >= dist - 0.08 or (ignoreEntId ~= nil and hit.entity ~= nil and hit.entity.id == ignoreEntId) then
+			return true
+		end
+	end
+	return false
 end
 
 -- Classify an indoor / roofed point `p`:
@@ -918,7 +981,7 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList, forc
 
 	for oi = 1, #origins do
 		local org = origins[oi]
-		local zProbes = isWallOnly and { org.z + 1.25 } or ((oi == 1) and { org.z + 1.35, org.z + 2.18 } or { org.z + 1.95 })
+		local zProbes = isWallOnly and { org.z + 1.25 } or ((oi == 1) and { org.z + 2.18, org.z + 1.35 } or { org.z + 1.95 })
 		for _, zProbe in ipairs(zProbes) do
 			for a = 0, nAng - 1 do
 				local ang = a * angStep
@@ -937,55 +1000,69 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList, forc
 							end
 						else
 							-- Priority 1A: Wall + ceiling / beam / eave / sloped barn rafter / cellar arch shoulder corner!
-							local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
-							local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 2.15 }, skipId)
+							local pNear = { x = hit.pos.x + nx * 0.14, y = hit.pos.y + ny * 0.14, z = hit.pos.z }
+							local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 3.15 }, skipId)
 							local addedThisRay = false
 							if ceilHit ~= nil and ceilHit.dist >= 0.16 and ceilHit.normal.z < -0.26 then
 								local ceilZ = ceilHit.pos.z
-								local verifiedOut = 0.0
-								local lastOutZ = ceilZ
-								for _, testOut in ipairs({ 0.32, 0.48 }) do
-									local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.44 }
-									local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.92 }, skipId)
-									if cOut ~= nil and (cOut.pos.z - ceilZ) >= -0.44 and (cOut.pos.z - ceilZ) <= 0.36 then
-										verifiedOut = testOut
-										lastOutZ = cOut.pos.z
-									else
-										break
+								-- Re-measure the actual inner wall/beam face right below `ceilZ` (`wTop` at `ceilZ - 0.08`) so:
+								--   1. Diagonal barn knee-braces at `zProbe` that don't reach `ceilZ` are rejected (`wTop == nil`),
+								--   2. Protruding horizontal top-plate beams along barn walls anchor on their inner face (`wTop.pos`)
+								--      rather than burying the cobweb inside the beam!
+								local pTopProbe = { x = hit.pos.x + nx * 0.48, y = hit.pos.y + ny * 0.48, z = ceilZ - 0.08 }
+								local wTop = wlifeStaticRay(pTopProbe, { x = -nx * 0.68, y = -ny * 0.68, z = 0 }, skipId)
+								if wTop ~= nil and math.abs(wTop.normal.z or 0) < 0.40 and not wlifeHitIsDoorOrCloth(wTop.entity) then
+									local wallX, wallY = wTop.pos.x, wTop.pos.y
+									local isHighBarn = (ceilZ - org.z) >= 2.80
+									local outProbes = isHighBarn and { 0.32, 0.48, 0.64 } or { 0.32, 0.48 }
+									local verifiedOut = 0.0
+									local lastOutZ = ceilZ
+									for _, testOut in ipairs(outProbes) do
+										local pOut = { x = wallX + nx * testOut, y = wallY + ny * testOut, z = ceilZ - 0.44 }
+										local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.92 }, skipId)
+										if cOut ~= nil and (cOut.pos.z - ceilZ) >= -0.44 and (cOut.pos.z - ceilZ) <= 0.36 then
+											verifiedOut = testOut
+											lastOutZ = cOut.pos.z
+										else
+											break
+										end
 									end
-								end
-								if verifiedOut >= 0.32 then
-									local span = math.min(0.58, verifiedOut * 0.98)
-									local slopeAng = math.max(-0.62, math.min(0.30, math.atan2(lastOutZ - ceilZ, verifiedOut)))
-									local ca, sa = math.cos(slopeAng), math.sin(slopeAng)
-									local e1 = { x = nx * ca, y = ny * ca, z = sa }
-									local e2 = { x = nx * sa, y = ny * sa, z = -ca }
-									local nPlane = wlifeNorm3(wlifeCross(e1, e2))
-									local tuckIn = 0.016 + math.max(0.0, sa) * span * 0.85
-									local ox = hit.pos.x - nx * tuckIn
-									local oy = hit.pos.y - ny * tuckIn
-									local oz = ceilZ + 0.016
-									local hubApprox = {
-										x = ox + (e1.x + e2.x) * (0.24 * span),
-										y = oy + (e1.y + e2.y) * (0.24 * span),
-										z = oz + (e1.z + e2.z) * (0.24 * span),
-									}
-									if wlifeSpotAllowedAndSpaced(hubApprox, playerIndoors, found, existingList) then
-										local pWallLow = { x = hit.pos.x + nx * 0.18, y = hit.pos.y + ny * 0.18, z = ceilZ - span * 0.88 }
-										local wLow = wlifeStaticRay(pWallLow, { x = -nx * 0.34, y = -ny * 0.34, z = 0 }, skipId)
-										if wLow ~= nil and wlifeWebAirClear(hubApprox, nPlane, skipId) then
-											found[#found + 1] = {
-												webKind = "corner",
-												x = ox, y = oy, z = oz,
-												span = span,
-												normal = nPlane,
-												wallNormal = { x = nx, y = ny, z = 0 },
-												edgeX = e1,
-												edgeNegZ = e2,
-												hubApprox = hubApprox,
+									if verifiedOut >= 0.32 then
+										local maxSpan = isHighBarn and 0.66 or 0.58
+										local span = math.min(maxSpan, verifiedOut * 0.98)
+										local pLowProbe = { x = wallX + nx * 0.42, y = wallY + ny * 0.42, z = ceilZ - span * 0.88 }
+										local wLow = wlifeStaticRay(pLowProbe, { x = -nx * 0.60, y = -ny * 0.60, z = 0 }, skipId)
+										-- Require continuous vertical wall/beam contact (`<= 12 cm` step between top and bottom of web!)
+										if wLow ~= nil and math.abs((wLow.dist or 0) - 0.42) <= 0.12 and math.abs(wLow.normal.z or 0) < 0.42 then
+											local slopeAng = math.max(-0.62, math.min(0.30, math.atan2(lastOutZ - ceilZ, verifiedOut)))
+											local ca, sa = math.cos(slopeAng), math.sin(slopeAng)
+											local e1 = { x = nx * ca, y = ny * ca, z = sa }
+											local e2 = { x = nx * sa, y = ny * sa, z = -ca }
+											local nPlane = wlifeNorm3(wlifeCross(e1, e2))
+											local tuckIn = 0.016 + math.max(0.0, sa) * span * 0.85
+											local ox = wallX - nx * tuckIn
+											local oy = wallY - ny * tuckIn
+											local oz = ceilZ + 0.016
+											local hubApprox = {
+												x = ox + (e1.x + e2.x) * (0.24 * span),
+												y = oy + (e1.y + e2.y) * (0.24 * span),
+												z = oz + (e1.z + e2.z) * (0.24 * span),
 											}
-											addedThisRay = true
-											if #found >= want then return found end
+											if wlifeSpotAllowedAndSpaced(hubApprox, playerIndoors, found, existingList)
+												and wlifeWebAirClear(hubApprox, nPlane, skipId) then
+												found[#found + 1] = {
+													webKind = "corner",
+													x = ox, y = oy, z = oz,
+													span = span,
+													normal = nPlane,
+													wallNormal = { x = nx, y = ny, z = 0 },
+													edgeX = e1,
+													edgeNegZ = e2,
+													hubApprox = hubApprox,
+												}
+												addedThisRay = true
+												if #found >= want then return found end
+											end
 										end
 									end
 								end
@@ -1211,7 +1288,7 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 	local maxR = isWallOnly and 6.5 or 9.2
 	local maxR2 = maxR * maxR
 	local minZ = isIndoor and (pp.z + 0.35) or (pp.z - 1.95)
-	local maxZ = isIndoor and (pp.z + 3.75) or (pp.z + 4.50)
+	local maxZ = isIndoor and (pp.z + 4.95) or (pp.z + 4.50)
 	local bxMin = math.floor((pp.x - maxR) / bsz)
 	local bxMax = math.floor((pp.x + maxR) / bsz)
 	local byMin = math.floor((pp.y - maxR) / bsz)
@@ -1383,8 +1460,24 @@ function M.WlifeProbeUnseededRoom(lv, rkey)
 		hab = M.WlifeIndoorWebHabitat(pp, me)
 		if hab == "outbuilding" or hab == "cellar" then
 			M.wlifePlayerInShelter = true
-			local spots = M.WlifeFindSpiderSpots(pp, me, false, M.wlifeMaxIndoorWebs or 3, M.wlifeActive, true)
-			local wallSpots = M.WlifeFindSpiderSpots(pp, me, true, 1, M.wlifeActive, true)
+			local skipId = me and me.id or nil
+			local rawSpots = M.WlifeFindSpiderSpots(pp, me, false, (M.wlifeMaxIndoorWebs or 3) + 2, M.wlifeActive, true)
+			local spots = {}
+			for i = 1, #rawSpots do
+				local s = rawSpots[i]
+				if wlifeSpotSameSideOfWall(pp, s.hubApprox or s, skipId) then
+					spots[#spots + 1] = s
+					if #spots >= (M.wlifeMaxIndoorWebs or 3) then break end
+				end
+			end
+			local rawWall = M.WlifeFindSpiderSpots(pp, me, true, 2, M.wlifeActive, true)
+			local wallSpots = {}
+			for i = 1, #rawWall do
+				if wlifeSpotSameSideOfWall(pp, rawWall[i], skipId) then
+					wallSpots[1] = rawWall[i]
+					break
+				end
+			end
 			addedWebs = M.WlifeCacheDiscoveredSpots(lv, spots, true, false)
 			addedWall = M.WlifeCacheDiscoveredSpots(lv, wallSpots, true, true)
 			-- If streaming physics wasn't ready yet right after a fast arrival (`addedWebs == 0`), allow 1 retry!
@@ -2102,7 +2195,7 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		onFadeDone = wlifeRemoveAuxiliary,
 	}
 	if w.isIndoorWeb then
-		-- Protect indoor cobwebs in Henry's current shed/barn/cellar (`<= 12 m`) from being
+		-- Protect indoor cobwebs in Henry's current shed/barn/cellar (`<= 12 m`, `<= 5.2 m` height) from being
 		-- evicted by outdoor moths, butterflies, or mammals while `openAir == true`!
 		w.isProtected = function(rec)
 			if not M.wlifePlayerInShelter or rec == nil or rec.pos == nil then return false end
@@ -2110,7 +2203,7 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 			local curP = meP and meP.GetWorldPos and meP:GetWorldPos() or nil
 			if curP == nil then return false end
 			local dx, dy = rec.pos.x - curP.x, rec.pos.y - curP.y
-			return (dx * dx + dy * dy) <= 144.0 and math.abs(rec.pos.z - curP.z) <= 4.2
+			return (dx * dx + dy * dy) <= 144.0 and math.abs(rec.pos.z - curP.z) <= 5.2
 		end
 	end
 
@@ -3036,10 +3129,15 @@ function M.UpdateWildlife(pp)
 			end
 			w.ent = nil
 		elseif M.AmbientEntityLive == nil or M.AmbientEntityLive(w) then
-			-- Room-local indoor cobweb / house_spider range (`13.5 m` horizontal, `4.2 m` vertical):
-			-- fading out when Henry walks to a neighboring farmyard shed or climbs upstairs frees
-			-- `counts.inWeb` immediately for the new building!
-			local outOfRoom = (w.isIndoorWeb or w.species == "house_spider") and (d2 > 182.25 or dz > 4.2)
+			-- Room-local indoor cobweb / house_spider range (`13.5 m` horizontal, `5.2 m` vertical):
+			-- fading out when Henry walks to a neighboring farmyard shed, climbs upstairs, or steps to
+			-- the opposite side of a closed unlabelled barn wall frees `counts.inWeb` immediately!
+			local outOfRoom = (w.isIndoorWeb or w.species == "house_spider") and (d2 > 182.25 or dz > 5.2)
+			if not outOfRoom and not indoors and inShelter and w.isIndoorWeb and wp ~= nil then
+				if not wlifeSpotSameSideOfWall(pp, wp, me and me.id or nil, w.webEnt and w.webEnt.id or nil) then
+					outOfRoom = true
+				end
+			end
 			if not w.fadingOut and (outOfRoom or not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors or inShelter, w)) then
 				if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
 			end

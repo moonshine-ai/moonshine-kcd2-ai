@@ -678,6 +678,50 @@ case("wildlife_shed_pool_eviction_unseeded_woodshed_and_cpu_budget_warn", functi
 	check(cachedSpawned >= 1 and revisitSpheres == 0,
 		string.format("revisiting cached woodshed spawns cobwebs in O(1) with 0 sphere scans (webs=%d, sph=%d)", cachedSpawned, revisitSpheres))
 
+	-- 2B. Tall unlabelled barn (`barn_n3` reproduction: ceiling at `z = 78.20` = `floor + 4.20 m`, closed door/wall at `x = 2412.5`):
+	--     Standing OUTSIDE the closed barn door (`x = 2413.2`) under a narrow `0.85 m` exterior roof overhang must NOT
+	--     count as `underRoof` (`false`), whereas stepping INSIDE (`x = 2410.0`) discovers & spawns the `+4.2 m` high rafter webs!
+	M.CleanupAllWildlife("barn_eave_vs_interior")
+	Physics.RayWorldIntersection = function(from, dir, maxHits, flags, skip1, skip2, hits)
+		-- Barn roof at z = 78.20 (+4.20 m above floor 74.0), overhanging 0.90 m East past the x = 2412.5 door wall to x = 2413.40
+		if dir.z > 0 and from.x >= 2407.5 and from.x <= 2413.40 and from.y >= 1307.8 and from.y <= 1312.6
+			and from.z < 78.20 and (from.z + dir.z) >= 78.20 then
+			hits[1] = { pos = { x = from.x, y = from.y, z = 78.20 }, normal = { x = 0, y = 0, z = -1 }, dist = 78.20 - from.z }
+			return 1
+		end
+		return origRwi(from, dir, maxHits, flags, skip1, skip2, hits)
+	end
+	E.walls = {
+		{ 2407.8, 1312.4, 2412.5, 1312.4, zMin = 73.8, zMax = 78.3 }, -- North barn wall
+		{ 2407.8, 1308.0, 2412.5, 1308.0, zMin = 73.8, zMax = 78.3 }, -- South barn wall
+		{ 2412.5, 1308.0, 2412.5, 1312.4, zMin = 73.8, zMax = 78.3 }, -- Closed East barn door/wall
+	}
+	player:SetWorldPos({ x = 2413.15, y = 1310.2, z = 74.0 }) -- Outside closed door under 0.9m eave!
+	check(M.WlifePlayerUnderRoof(player:GetWorldPos(), player, false) == false,
+		"standing outside closed barn door under narrow exterior roof overhang must NOT count as inside barn")
+	M.UpdateWildlife(player:GetWorldPos())
+	E.advance(100)
+	local extFalseIndoor = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.isIndoorWeb then extFalseIndoor = extFalseIndoor + 1 end
+	end
+	check(extFalseIndoor == 0, "zero indoor webs spawned while standing outside closed barn doors")
+
+	-- Now step inside the tall barn (`x = 2410.0`, ceiling `+4.20 m` overhead) -> spawns high rafter webs (`z > 77.8`)!
+	player:SetWorldPos({ x = 2410.0, y = 1310.2, z = 74.0 })
+	M.wlifeRoofCache = nil
+	check(M.WlifePlayerUnderRoof(player:GetWorldPos(), player, false) == true,
+		"stepping inside multi-wall barn under 4.2m roof counts as underRoof")
+	M.UpdateWildlife(player:GetWorldPos())
+	E.advance(100)
+	local tallBarnWebs = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.webEnt ~= nil and w.isIndoorWeb and not w.fadingOut and w.pos.z >= 77.6 then
+			tallBarnWebs = tallBarnWebs + 1
+		end
+	end
+	check(tallBarnWebs >= 2, "tall 4.2m barn spawns interior high-rafter cobwebs (got " .. tostring(tallBarnWebs) .. ")")
+
 	System.GetEntitiesInSphere = origSphere
 	Physics.RayWorldIntersection = origRwi
 	E.walls = {}

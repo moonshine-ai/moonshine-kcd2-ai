@@ -867,41 +867,86 @@ function M.BflyCurrentLevelName(pp)
 	return nil
 end
 
+function M.BflyParseGridChunk(levelName)
+	local srcTbl = rawget(_G, "MoonshineButterflyFlowers")
+	if type(srcTbl) ~= "table" or M.bflyGridLevel ~= levelName then
+		M.bflyGridParsing = false
+		return
+	end
+	local raw = srcTbl[levelName]
+	if type(raw) ~= "string" or raw == "" then
+		M.bflyGridParsing = false
+		return
+	end
+	local sliceT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or 0.0
+	local lifts = srcTbl.lifts or {}
+	local exactTops = srcTbl.exactTops
+	local bsz = M.bflyBucketM
+	local grid = M.bflyGrid
+	local len = #raw
+	local pos = M.bflyGridCursor or 1
+	local count = 0
+	-- Time-sliced parser (`<= 11.5 ms` real QPC wall-clock per 20 ms tick in live KCD2;
+	-- in the offline LuaJIT harness `Engine.seconds()` is fixed within a tick so all rows parse synchronously!).
+	while pos <= len do
+		local nl = string.find(raw, "\n", pos, true)
+		local lineEnd = nl and (nl - 1) or len
+		if lineEnd >= pos and string.byte(raw, lineEnd) == 13 then lineEnd = lineEnd - 1 end
+		if lineEnd >= pos then
+			local line = string.sub(raw, pos, lineEnd)
+			local code, xs, ys, zs, bks = string.match(line, "^(%u)%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)%s*([%-%d%.]*)$")
+			if code and xs and ys and zs then
+				local x, y, z = tonumber(xs), tonumber(ys), tonumber(zs)
+				local bendK = (bks ~= nil and bks ~= "") and tonumber(bks) or 0.0
+				if x and y and z then
+					local bx = math.floor(x / bsz)
+					local by = math.floor(y / bsz)
+					local key = bx * 8192 + by
+					local cell = grid[key]
+					if cell == nil then
+						cell = {}
+						grid[key] = cell
+					end
+					cell[#cell + 1] = {
+						code = code, x = x, y = y, z = z,
+						topZ = exactTops and z or nil,
+						lift = lifts[code] or 0.55,
+						bendK = bendK,
+					}
+				end
+			end
+		end
+		pos = nl and (nl + 1) or (len + 1)
+		count = count + 1
+		if (count % 256 == 0) and M.CpuClockMs ~= nil and (M.CpuClockMs() - sliceT0) >= 11.5 then
+			break
+		end
+	end
+	M.bflyGridCursor = pos
+	if M.CpuClockMs ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("BflyParseGridChunk", M.CpuClockMs() - sliceT0)
+	end
+	if pos <= len then
+		M.bflyGridParsing = true
+		bflyTimer(20, function() M.BflyParseGridChunk(levelName) end)
+	else
+		M.bflyGridParsing = false
+	end
+end
+
 function M.BflyEnsureGrid(levelName)
 	local srcTbl = rawget(_G, "MoonshineButterflyFlowers")
 	if type(srcTbl) ~= "table" then return {} end
-	if M.bflyGridLevel == levelName and next(M.bflyGrid) ~= nil then
+	if M.bflyGridLevel == levelName and (M.bflyGridParsing or next(M.bflyGrid) ~= nil) then
 		return M.bflyGrid
 	end
 	M.bflyGrid = {}
 	M.bflyGridLevel = levelName
+	M.bflyGridCursor = 1
+	M.bflyGridParsing = false
 	local raw = srcTbl[levelName]
 	if type(raw) ~= "string" or raw == "" then return M.bflyGrid end
-	local lifts = srcTbl.lifts or {}
-	local bsz = M.bflyBucketM
-	for line in string.gmatch(raw, "[^\r\n]+") do
-		local code, xs, ys, zs, bks = string.match(line, "^(%u)%s+([%-%d%.]+)%s+([%-%d%.]+)%s+([%-%d%.]+)%s*([%-%d%.]*)$")
-		if code and xs and ys and zs then
-			local x, y, z = tonumber(xs), tonumber(ys), tonumber(zs)
-			local bendK = (bks ~= nil and bks ~= "") and tonumber(bks) or 0.0
-			if x and y and z then
-				local bx = math.floor(x / bsz)
-				local by = math.floor(y / bsz)
-				local key = bx * 8192 + by
-				local cell = M.bflyGrid[key]
-				if cell == nil then
-					cell = {}
-					M.bflyGrid[key] = cell
-				end
-				cell[#cell + 1] = {
-					code = code, x = x, y = y, z = z,
-					topZ = srcTbl.exactTops and z or nil,
-					lift = lifts[code] or 0.55,
-					bendK = bendK,
-				}
-			end
-		end
-	end
+	M.BflyParseGridChunk(levelName)
 	return M.bflyGrid
 end
 
