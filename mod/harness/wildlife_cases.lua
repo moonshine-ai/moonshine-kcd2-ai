@@ -17,6 +17,7 @@ local function setupWaterside(E, M, x, y, z, hour, waterFn)
 	player.human:HolsterWeapon()
 	M.CleanupAllButterflies("test_setup")
 	M.CleanupAllWildlife("test_setup")
+	M.wlifeIgnorePrebaked = true
 	M.bflyTickRunning = false
 	M.wlifeTickRunning = false
 end
@@ -379,6 +380,85 @@ case("wildlife_phase4_hedgehog_curl_squirrel_climb_and_glowworm", function(E, M,
 	local glName = gw.glowLightName
 	M.CleanupAllWildlife("test_glow_cleanup")
 	check(System.GetEntityByName(glName) == nil, "glowworm paired point light removed cleanly on cleanup")
+end)
+
+case("wildlife_perf_cache_and_ray_budget", function(E, M, check)
+	local origSphere = System.GetEntitiesInSphere
+	local origRwi = Physics.RayWorldIntersection
+	local sphereCalls, rwiCalls = 0, 0
+	System.GetEntitiesInSphere = function(...)
+		sphereCalls = sphereCalls + 1
+		return origSphere(...)
+	end
+	Physics.RayWorldIntersection = function(...)
+		rwiCalls = rwiCalls + 1
+		return origRwi(...)
+	end
+
+	-- 1. Indoor vaulted cellar: initial UpdateWildlife stays within ray budget, and repeated UpdateWildlife +
+	--    400 ms of WlifeFastTick timers perform ZERO sphere scans and ZERO raycasts!
+	setupWaterside(E, M, 960.0, 960.0, 106.5, 2.1, -1000)
+	E.terrainZ = 110.0
+	E.indoors = true
+	E.interior = true
+	E.walls = {
+		{ 957.5, 962.6, 962.5, 962.6, zMin = 106.0, zMax = 109.2 },
+		{ 962.5, 957.5, 962.5, 962.6, zMin = 106.0, zMax = 109.2 },
+	}
+	sphereCalls, rwiCalls = 0, 0
+	M.UpdateWildlife(player:GetWorldPos())
+	check(sphereCalls == 0, "below-terrain cellar UpdateWildlife needs 0 GetEntitiesInSphere calls, got " .. tostring(sphereCalls))
+	check(rwiCalls <= 140, "cellar initial scan stays under strict ray budget (got " .. tostring(rwiCalls) .. ")")
+
+	sphereCalls, rwiCalls = 0, 0
+	M.UpdateWildlife(player:GetWorldPos())
+	E.advance(400)
+	check(sphereCalls == 0, "cached cellar ticks perform 0 GetEntitiesInSphere calls, got " .. tostring(sphereCalls))
+	check(rwiCalls == 0, "cached stationary cellar ticks perform 0 raycasts, got " .. tostring(rwiCalls))
+
+	-- 2. Outdoor night scene with active hedgehog + Mutt + static lights:
+	--    Mutt entity handle and static light outdoor anchors are cached (`0` repeated sphere/ray bursts)!
+	setupWaterside(E, M, 980.0, 980.0, 115.0, 2.1, -1000)
+	local mutt = System.SpawnEntity({ class = "Dog", name = "player_dog_mutt", position = { x = 983.0, y = 983.0, z = 115.0 }, properties = {} })
+	local sconce = System.SpawnEntity({ class = "Light", name = "Light1[staticlights/torchWallRustic]", position = { x = 982.0, y = 984.0, z = 116.8 }, properties = { bActive = true, Radius = 4.0 } })
+	M.WlifeSpawnHedgehog({ x = 980.0, y = 985.0, z = 115.0 }, { x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	M.BflyNearbyNightLights(player:GetWorldPos(), 23.0)
+	-- Warm Mutt handle on first tick, then verify 20 ticks (`400 ms`) do ZERO GetEntitiesInSphere calls!
+	E.advance(25)
+	sphereCalls = 0
+	E.advance(400)
+	check(sphereCalls == 0, "cached Mutt handle performs 0 GetEntitiesInSphere calls across 20 hedgehog ticks, got " .. tostring(sphereCalls))
+
+	rwiCalls = 0
+	M.BflyNearbyNightLights(player:GetWorldPos(), 23.0)
+	check(rwiCalls == 0, "cached static night light performs 0 raycasts on subsequent BflyNearbyNightLights scan, got " .. tostring(rwiCalls))
+
+	-- 3. Prebaked `MoonshineSpiderWebs` O(1) lookup performs ZERO raycasts and ZERO sphere scans even on cold start!
+	setupWaterside(E, M, 3048.0, 724.0, 52.6, 2.1, -1000)
+	E.indoors = true
+	E.interior = true
+	M.wlifeIgnorePrebaked = false
+	local savedTbl = rawget(_G, "MoonshineSpiderWebs")
+	local bkx = math.floor(3048.0 / 32)
+	local bky = math.floor(724.0 / 32)
+	_G.MoonshineSpiderWebs = {
+		bucketM = 32,
+		kutnohorsko = {
+			[bkx * 4096 + bky] = "CI 3049.50 725.50 54.10 0.48 1.000 0.000 0.000 0.000 0.847 -0.531\nWI 3050.20 723.10 53.80 -1.000 0.000",
+		},
+	}
+	sphereCalls, rwiCalls = 0, 0
+	M.UpdateWildlife(player:GetWorldPos())
+	check(sphereCalls == 0 and rwiCalls == 0,
+		string.format("prebaked MoonshineSpiderWebs cold UpdateWildlife uses 0 rays & 0 spheres (got rwi=%d, sph=%d)", rwiCalls, sphereCalls))
+	check(#M.wlifeActive == 2, "prebaked cellar cell spawns corner web + wall funnel-weaver (got " .. tostring(#M.wlifeActive) .. ")")
+	_G.MoonshineSpiderWebs = savedTbl
+
+	System.RemoveEntity(mutt.id)
+	System.RemoveEntity(sconce.id)
+	E.walls = {}
+	System.GetEntitiesInSphere = origSphere
+	Physics.RayWorldIntersection = origRwi
 end)
 
 return { cases = cases, order = order }
