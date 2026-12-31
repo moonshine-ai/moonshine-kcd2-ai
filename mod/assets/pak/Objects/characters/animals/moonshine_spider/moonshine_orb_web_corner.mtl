@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="us-ascii"?>
-<!-- Photo-traced spring-relaxed gossamer 90-deg corner orb-web — traced from NPS Russell Cave PD photo -->
+<!-- Tension-relaxed concave 90-deg corner orb-web — modeled on Wikimedia CC0 Corner_cobwebs & Rabich Wachturm CC BY-SA 4.0 -->
 <Material MtlFlags="524544" vertModifType="0">
 	<SubMaterials>
-		<Material Name="SubMtl1" MtlFlags="524450" Shader="Illum" GenMask="81000000000" StringGenMask="%SUBSURFACE_SCATTERING%TRANSMITTANCE" SurfaceType="" MatTemplate="" Diffuse="0.34,0.33,0.31" Specular="0.0097,0.0097,0.0097" Opacity="1" AlphaTest="0.22" Shininess="25" CloakAmount="0" VoxelCoverage="0" vertModifType="0" LayerAct="1">
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.96,0.94,0.90" Specular="0.82,0.86,0.92" Emittance="0,0,0,0" Opacity="0.92" Shininess="255" LayerAct="1" vertModifType="0">
 			<Textures>
 				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_corner_diff.tif" />
+				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_corner_ddna.tif" />
 			</Textures>
-			<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />
+			<PublicParams IndirectColor="0.25,0.25,0.25" SSSIndex="0" />
 		</Material>
 	</SubMaterials>
-	<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />
+	<PublicParams IndirectColor="0.25,0.25,0.25" SSSIndex="0" />
 </Material>

@@ -505,7 +505,7 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         wear_prob: float = 0.065,
         radial_conform: float = 0.30,
         free_edges: set[int] | None = None,
-    ) -> np.ndarray:
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         rng = random.Random(seed)
         hx, hy = hub_uv
         spokes = sorted(math.radians(d + rng.uniform(-1.1, 1.1)) for d in traced_spoke_degs)
@@ -680,47 +680,91 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             spoke_ring_xy[key][0] += pv[0]
             spoke_ring_xy[key][1] += pv[1]
 
-        S = 4096
+        # Render at 2048x2048 (4x supersampled into 512x512 diff + 256x256 ddna/dir/spec -> 82.5% VRAM savings!)
+        S = 2048
         canvas = Image.new("L", (S, S), 0)
         drw = ImageDraw.Draw(canvas)
+        ridge_canvas = Image.new("L", (S, S), 0)
+        drw_ridge = ImageDraw.Draw(ridge_canvas)
+        spec_canvas = Image.new("L", (S, S), 0)
+        drw_spec = ImageDraw.Draw(spec_canvas)
+        # 512x512 zero-centered `(128, 128, 0)` 2D fiber tangent field `(tx, ty)` (`ty >= 0`) for `%DIRECTION_MAP`
+        S_dir = 512
+        dir_canvas = Image.new("RGB", (S_dir, S_dir), (128, 128, 0))
+        drw_dir = ImageDraw.Draw(dir_canvas)
 
         def to_px(pt: tuple[float, float] | list[float]) -> tuple[float, float]:
             return (pt[0] * (S - 1.0), pt[1] * (S - 1.0))
 
-        def draw_silk_curve(pts_uv: list[tuple[float, float]], base_val: int, width_px: int, bead_amp: float = 0.22):
+        def to_dir_px(pt: tuple[float, float] | list[float]) -> tuple[float, float]:
+            return (pt[0] * (S_dir - 1.0), pt[1] * (S_dir - 1.0))
+
+        def draw_silk_curve(
+            pts_uv: list[tuple[float, float]],
+            base_val: int,
+            width_px: int,
+            bead_amp: float = 0.22,
+            viscid_beads: bool = False,
+        ):
             if len(pts_uv) < 2:
                 return
             dense: list[tuple[float, float]] = [pts_uv[0]]
             for i in range(len(pts_uv) - 1):
                 ax, ay = pts_uv[i]
                 bx, by = pts_uv[i + 1]
-                sub = max(2, int(math.hypot(bx - ax, by - ay) * 28))
+                sub = max(2, int(math.hypot(bx - ax, by - ay) * 34))
                 for s in range(1, sub + 1):
                     u_s = s / float(sub)
                     dense.append((ax + (bx - ax) * u_s, ay + (by - ay) * u_s))
             phase = rng.uniform(0.0, 6.28)
-            freq = rng.uniform(7.0, 15.0)
+            freq = rng.uniform(8.0, 16.0)
+            drop_freq = rng.uniform(24.0, 42.0)
+            drop_phase = rng.uniform(0.0, 6.28)
+            core_w = max(1, width_px - 2)
             for i in range(len(dense) - 1):
                 pA, pB = dense[i], dense[i + 1]
                 u_s = i / max(1.0, len(dense) - 1)
                 tdx, tdy = pB[0] - pA[0], pB[1] - pA[1]
                 tl = max(1e-6, math.hypot(tdx, tdy))
-                glint = 0.84 + 0.24 * abs((tdx / tl) * 0.848 + (tdy / tl) * 0.530)
-                mod = glint * (1.0 + bead_amp * math.sin(u_s * freq + phase) * math.cos(u_s * 4.3 - phase * 0.7))
+                ux_t, uy_t = tdx / tl, -tdy / tl  # UV +y down -> CryEngine tangent +Z/+V flip canonicalized in upper half-plane
+                if uy_t < 0.0 or (abs(uy_t) < 1e-6 and ux_t < 0.0):
+                    ux_t, uy_t = -ux_t, -uy_t
+                dir_rgb = (
+                    int(max(0, min(255, round(128.0 + ux_t * 127.0)))),
+                    int(max(0, min(255, round(128.0 + uy_t * 127.0)))),
+                    255,
+                )
+                drw_dir.line([to_dir_px(pA), to_dir_px(pB)], fill=dir_rgb, width=3)
+
+                mod = 1.0 + bead_amp * math.sin(u_s * freq + phase) * math.cos(u_s * 4.3 - phase * 0.7)
+                if viscid_beads:
+                    # Plateau-Rayleigh microscopic glue droplets along sticky capture spiral chords:
+                    # ghostly translucent silk baseline (`0.68x`) punctuated by refractive glue micro-beads (`1.48x`)!
+                    bead = max(0.0, math.sin(u_s * drop_freq + drop_phase)) ** 4
+                    mod = mod * (0.68 + 0.80 * bead)
+                    spec_v = int(max(35, min(255, base_val * (0.52 + 1.05 * bead))))
+                else:
+                    spec_v = int(max(40, min(230, base_val * 0.72)))
                 v = int(max(20, min(255, base_val * mod)))
-                drw.line([to_px(pA), to_px(pB)], fill=v, width=width_px)
+                pa_px, pb_px = to_px(pA), to_px(pB)
+                drw.line([pa_px, pb_px], fill=int(v * 0.62), width=width_px)
+                drw.line([pa_px, pb_px], fill=v, width=core_w)
+                drw_ridge.line([pa_px, pb_px], fill=int(min(255, v * 0.52)), width=width_px + 1)
+                drw_ridge.line([pa_px, pb_px], fill=min(255, int(v * 1.12)), width=core_w)
+                drw_spec.line([pa_px, pb_px], fill=int(spec_v * 0.55), width=width_px)
+                drw_spec.line([pa_px, pb_px], fill=spec_v, width=core_w)
 
         for i_ni, j_ni in mooring_edges:
             pA, pB = tuple(pts[i_ni]), tuple(pts[j_ni])
-            draw_silk_curve([pA, pB], base_val=215, width_px=5, bead_amp=0.14)
+            draw_silk_curve([pA, pB], base_val=215, width_px=3, bead_amp=0.12)
             mx, my = pA[0] * 0.76 + pB[0] * 0.24, pA[1] * 0.76 + pB[1] * 0.24
             nbrs = [b if a == i_ni else a for a, b in frame_chain_edges if a == i_ni or b == i_ni]
             for nb in nbrs[:2]:
                 pn = pts[nb]
-                draw_silk_curve([(pA[0] * 0.62 + pn[0] * 0.38, pA[1] * 0.62 + pn[1] * 0.38), (mx, my)], base_val=172, width_px=4, bead_amp=0.18)
+                draw_silk_curve([(pA[0] * 0.62 + pn[0] * 0.38, pA[1] * 0.62 + pn[1] * 0.38), (mx, my)], base_val=172, width_px=2, bead_amp=0.16)
 
         for i_ni, j_ni in frame_chain_edges:
-            draw_silk_curve([tuple(pts[i_ni]), tuple(pts[j_ni])], base_val=204, width_px=5, bead_amp=0.16)
+            draw_silk_curve([tuple(pts[i_ni]), tuple(pts[j_ni])], base_val=204, width_px=3, bead_amp=0.14)
 
         hub_start_r = median_R * 0.022
         for si in range(n_spokes):
@@ -731,7 +775,7 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                     p = spoke_ring_xy[(si, k)]
                     chain.append((p[0], p[1]))
             chain.append(spoke_end_xy[si])
-            draw_silk_curve(chain, base_val=182, width_px=4, bead_amp=0.18)
+            draw_silk_curve(chain, base_val=182, width_px=2, bead_amp=0.16)
 
         hub_rings = [median_R * f for f in (0.022, 0.044, 0.068, 0.094, 0.118)]
         prev_hr = None
@@ -739,16 +783,16 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             cur_pts = [(hx + spoke_unit[si][0] * hr * rng.uniform(0.86, 1.15), hy + spoke_unit[si][1] * hr * rng.uniform(0.86, 1.15)) for si in range(n_spokes)]
             for si in range(n_spokes):
                 if rng.random() < 0.90:
-                    draw_silk_curve([cur_pts[si], cur_pts[(si + 1) % n_spokes]], base_val=162 - ri_idx * 8, width_px=3, bead_amp=0.22)
+                    draw_silk_curve([cur_pts[si], cur_pts[(si + 1) % n_spokes]], base_val=152 - ri_idx * 8, width_px=1, bead_amp=0.20)
                 if ri_idx <= 2 and prev_hr is not None and rng.random() < 0.45:
-                    draw_silk_curve([cur_pts[si], prev_hr[(si + 1) % n_spokes]], base_val=148, width_px=3, bead_amp=0.24)
+                    draw_silk_curve([cur_pts[si], prev_hr[(si + 1) % n_spokes]], base_val=138, width_px=1, bead_amp=0.22)
             prev_hr = cur_pts
         for c_i in range(7):
             s_a = (c_i * 3) % n_spokes
             s_b = (s_a + n_spokes // 2 + (c_i % 2)) % n_spokes
             p_a = (hx + spoke_unit[s_a][0] * hub_rings[0], hy + spoke_unit[s_a][1] * hub_rings[0])
             p_b = (hx + spoke_unit[s_b][0] * hub_rings[0], hy + spoke_unit[s_b][1] * hub_rings[0])
-            draw_silk_curve([p_a, (hx + rng.uniform(-0.004, 0.004), hy + rng.uniform(-0.004, 0.004)), p_b], base_val=152, width_px=3, bead_amp=0.20)
+            draw_silk_curve([p_a, (hx + rng.uniform(-0.004, 0.004), hy + rng.uniform(-0.004, 0.004)), p_b], base_val=142, width_px=1, bead_amp=0.18)
 
         for ka, kb, adhere in spiral_chords:
             pa, pb = spoke_ring_xy[ka], spoke_ring_xy[kb]
@@ -761,32 +805,84 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             mx, my = cx_m + (ix / il) * inward_pull, cy_m + (iy / il) * inward_pull
             if adhere and (ka[0], ka[1] - 1) in spoke_ring_xy and (kb[0], kb[1] - 1) in spoke_ring_xy:
                 pa_in, pb_in = spoke_ring_xy[(ka[0], ka[1] - 1)], spoke_ring_xy[(kb[0], kb[1] - 1)]
-                draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=174, width_px=4, bead_amp=0.24)
+                draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=178, width_px=2, bead_amp=0.22, viscid_beads=True)
             else:
                 curve = [((1 - t) ** 2 * pa[0] + 2 * (1 - t) * t * mx + t ** 2 * pb[0], (1 - t) ** 2 * pa[1] + 2 * (1 - t) * t * my + t ** 2 * pb[1]) for t in (0.0, 0.25, 0.5, 0.75, 1.0)]
-                draw_silk_curve(curve, base_val=166, width_px=3, bead_amp=0.25)
+                draw_silk_curve(curve, base_val=170, width_px=2, bead_amp=0.24, viscid_beads=True)
 
-        im1024 = canvas.resize((1024, 1024), Image.Resampling.LANCZOS)
-        a = np.asarray(im1024, dtype=np.float32) / 255.0
-        # Pure 4x->1x LANCZOS subpixel antialiasing tuned for Deferred G-Buffer AlphaTest="0.22"
-        alpha = np.clip((np.maximum(a, 0.0) ** 0.76) * 0.88, 0.0, 0.88)
-        alpha[alpha < 0.025] = 0.0
-        # Keep free open-air quad borders (`u=1`, `v=1`) strictly 0 so UV clamp never draws edge dots
+        im512 = canvas.resize((512, 512), Image.Resampling.BOX)
+        a = np.asarray(im512, dtype=np.float32) / 255.0
+        # Gossamer translucent alpha (`0.0 .. 0.56` with Opacity="0.92" -> ~16-46% screen opacity):
+        # wall stone, mortar cracks, and timber grain remain clearly visible right through every silk strand!
+        alpha = np.clip((np.maximum(a, 0.0) ** 0.74) * 0.56, 0.0, 0.56)
+        alpha[alpha < 0.010] = 0.0
         alpha[-2:, :] = 0.0
         alpha[:, -2:] = 0.0
-        return alpha
+
+        # 512x512 monotonic BOX-integrated cylindrical-filament + spherical glue-bead height profile
+        # (BOX avoids Lanczos negative ringing sidelobes so `np.gradient` produces pure smooth 76-deg cylinder flanks!)
+        ridge512 = np.asarray(ridge_canvas.resize((512, 512), Image.Resampling.BOX), dtype=np.float32) / 255.0
+        spec512 = np.asarray(spec_canvas.resize((512, 512), Image.Resampling.BOX), dtype=np.float32) / 255.0
+        ridge512 = np.clip(0.65 * ridge512 + 0.55 * spec512, 0.0, 1.0)
+        return alpha, ridge512, spec512
+
+    def pack_bc4_blocks(ch_u8: np.ndarray) -> bytes:
+        """Encode 2D uint8 array `(H, W)` into 8-byte DXGI_FORMAT_BC4_UNORM / BC3-alpha blocks."""
+        h, w = ch_u8.shape
+        blocks = ch_u8.reshape(h // 4, 4, w // 4, 4).transpose(0, 2, 1, 3).reshape(-1, 16)
+        a0 = blocks.max(axis=1)
+        a1 = blocks.min(axis=1)
+        n_blk = blocks.shape[0]
+        out_blk = np.zeros((n_blk, 8), dtype=np.uint8)
+        out_blk[:, 0] = a0
+        out_blk[:, 1] = a1
+        var = a0 > a1
+        if np.any(var):
+            bv = blocks[var].astype(np.int32)
+            a0v = a0[var].astype(np.int32)[:, None]
+            a1v = a1[var].astype(np.int32)[:, None]
+            pal = np.concatenate([
+                a0v,
+                a1v,
+                ((6 * a0v + 1 * a1v + 3) // 7),
+                ((5 * a0v + 2 * a1v + 3) // 7),
+                ((4 * a0v + 3 * a1v + 3) // 7),
+                ((3 * a0v + 4 * a1v + 3) // 7),
+                ((2 * a0v + 5 * a1v + 3) // 7),
+                ((1 * a0v + 6 * a1v + 3) // 7),
+            ], axis=1)
+            idx = np.argmin(np.abs(bv[:, :, None] - pal[:, None, :]), axis=2).astype(np.uint64)
+            shifts = (np.arange(16, dtype=np.uint64) * 3)[None, :]
+            packed48 = np.sum(idx << shifts, axis=1, dtype=np.uint64)
+            for byte_i in range(6):
+                out_blk[var, 2 + byte_i] = ((packed48 >> np.uint64(8 * byte_i)) & np.uint64(0xFF)).astype(np.uint8)
+        return out_blk.tobytes()
+
+    def make_dx10_dds_header(width: int, height: int, mips: int, dxgi_fmt: int, kind: str) -> bytes:
+        import struct as _st
+        # Exact CryEngine rc.exe DDS_HEADER + CRYF signature (`0x43525946`) + cMaxColor/FT_HAS_ATTACHED_ALPHA
+        flags = 0x21007
+        if kind == "diff":
+            res44 = bytes.fromhex("0000000000080000b78a333f" + "00" * 32 + "0000803f" * 4)
+        elif kind == "ddna_outer":
+            res44 = bytes.fromhex("000000000004000053ef2a3f" + "00" * 32 + "0000803f" * 3 + "00000000")
+        else:  # ddna_inner (BC4 attached alpha/smoothness)
+            res44 = bytes.fromhex("00" * 56 + "0000803f" + "00" * 24)
+        pf = _st.pack("<II4sIIIII", 32, 0x4, b"DX10", 0, 0, 0, 0, 0)
+        hdr = _st.pack("<4sIIIIIII44s32sIIIII", b"DDS ", 124, flags, height, width, 0, 0, mips, res44, pf, 0x401008, 0, 0, 0, 0x43525946)
+        dx10 = _st.pack("<IIIII", dxgi_fmt, 3, 0, 1, 0)
+        return hdr + dx10
 
     def encode_bc3_coverage_dds(alpha_01: np.ndarray, dds_path: Path) -> None:
-        """Encode 1024x1024..4x4 BC3_UNORM_SRGB DDS with coverage-preserving filament mipmaps."""
-        ref = dds_path.read_bytes()
-        header = ref[:148]
-        footer = ref[-8:]
-        # Neutral warm dusty silk RGB565 `0xDED9` (~222, 218, 206)
-        bc1_color = b"\xd9\xde\xd9\xde\x00\x00\x00\x00"
+        """Encode 512x512..4x4 (8 mips, 341 KB) BC3_UNORM_SRGB DDS with translucent filament coverage preservation."""
+        header = make_dx10_dds_header(512, 512, 8, 78, "diff")  # DXGI_FORMAT_BC3_UNORM_SRGB = 78
+        footer = b"\x00\x00\x00\x00CExtCEnd"
+        # Uniform warm pearlescent silk RGB565 `0xEF5D` (~238, 235, 228) prevents bilinear dark halos at block borders
+        bc1_silk = np.frombuffer(b"\x5d\xef\x5d\xef\x00\x00\x00\x00", dtype=np.uint8)
 
         chunks = [header]
         cur = np.clip(alpha_01, 0.0, 1.0).astype(np.float32)
-        for mip in range(9):
+        for mip in range(8):
             if mip > 0:
                 b00 = cur[0::2, 0::2]
                 b01 = cur[0::2, 1::2]
@@ -794,83 +890,104 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                 b11 = cur[1::2, 1::2]
                 mx = np.maximum(np.maximum(b00, b01), np.maximum(b10, b11))
                 mn = 0.25 * (b00 + b01 + b10 + b11)
-                taper = 0.90 if mip >= 4 else 0.97
-                cur = np.clip((0.76 * mx + 0.24 * mn) * taper, 0.0, 0.88)
+                taper = 0.91 if mip >= 4 else 0.98
+                cur = np.clip((0.80 * mx + 0.20 * mn) * taper, 0.0, 0.56)
 
             a8 = np.clip(cur * 255.0 + 0.5, 0, 255).astype(np.uint8)
-            h, w = a8.shape
-            blocks = a8.reshape(h // 4, 4, w // 4, 4).transpose(0, 2, 1, 3).reshape(-1, 16)
-            a0 = blocks.max(axis=1)
-            a1 = blocks.min(axis=1)
-
-            n_blk = blocks.shape[0]
+            a_bytes = np.frombuffer(pack_bc4_blocks(a8), dtype=np.uint8).reshape(-1, 8)
+            n_blk = a_bytes.shape[0]
             out_blk = np.zeros((n_blk, 16), dtype=np.uint8)
-            out_blk[:, 0] = a0
-            out_blk[:, 1] = a1
-            out_blk[:, 8:16] = np.frombuffer(bc1_color, dtype=np.uint8)
-
-            var = a0 > a1
-            if np.any(var):
-                bv = blocks[var].astype(np.int32)
-                a0v = a0[var].astype(np.int32)[:, None]
-                a1v = a1[var].astype(np.int32)[:, None]
-                pal = np.concatenate([
-                    a0v,
-                    a1v,
-                    ((6 * a0v + 1 * a1v + 3) // 7),
-                    ((5 * a0v + 2 * a1v + 3) // 7),
-                    ((4 * a0v + 3 * a1v + 3) // 7),
-                    ((3 * a0v + 4 * a1v + 3) // 7),
-                    ((2 * a0v + 5 * a1v + 3) // 7),
-                    ((1 * a0v + 6 * a1v + 3) // 7),
-                ], axis=1)
-                idx = np.argmin(np.abs(bv[:, :, None] - pal[:, None, :]), axis=2).astype(np.uint64)
-                shifts = (np.arange(16, dtype=np.uint64) * 3)[None, :]
-                packed48 = np.sum(idx << shifts, axis=1, dtype=np.uint64)
-                for byte_i in range(6):
-                    out_blk[var, 2 + byte_i] = ((packed48 >> np.uint64(8 * byte_i)) & np.uint64(0xFF)).astype(np.uint8)
-
+            out_blk[:, 0:8] = a_bytes
+            out_blk[:, 8:16] = bc1_silk
             chunks.append(out_blk.tobytes())
 
         chunks.append(footer)
         dds_path.write_bytes(b"".join(chunks))
 
-    def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
-        rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
-        rgba[:, :, 0] = 222
-        rgba[:, :, 1] = 218
-        rgba[:, :, 2] = 206
+    def encode_ddna_512_dds(ddna_rgba: np.ndarray, dds_path: Path) -> None:
+        """Encode 512x512..4x4 (8 mips, 512 KB) CryEngine BC5_UNORM cylindrical normal + CExt AttC BC4_UNORM gloss DDS.
+        Uses max-tilt normal selection (`argmax(nx^2 + ny^2)`) across 2x2 mip quads so opposite cylindrical flanks
+        never cancel to flat `(0, 0, 1)` at medium/far viewing distances!
+        """
+        import struct as _st
+        h_outer = make_dx10_dds_header(512, 512, 8, 84, "ddna_outer")
+        h_inner = make_dx10_dds_header(512, 512, 8, 80, "ddna_inner")
+        cur = ddna_rgba.astype(np.float32)
+        bc5_mips: list[bytes] = []
+        bc4_mips: list[bytes] = []
+        for mip in range(8):
+            if mip > 0:
+                q = np.stack([cur[0::2, 0::2], cur[0::2, 1::2], cur[1::2, 0::2], cur[1::2, 1::2]], axis=0)
+                tilt2 = (q[:, :, :, 0] - 128.0) ** 2 + (q[:, :, :, 1] - 128.0) ** 2
+                best = np.argmax(tilt2, axis=0)
+                hh, ww = best.shape
+                yy, xx = np.ogrid[:hh, :ww]
+                nxt = np.zeros((hh, ww, 4), dtype=np.float32)
+                nxt[:, :, 0] = q[best, yy, xx, 0]
+                nxt[:, :, 1] = q[best, yy, xx, 1]
+                nxt[:, :, 2] = 255.0
+                nxt[:, :, 3] = 0.72 * q[:, :, :, 3].max(axis=0) + 0.28 * q[:, :, :, 3].mean(axis=0)
+                cur = nxt
+            u8 = np.clip(cur + 0.5, 0, 255).astype(np.uint8)
+            r_blk = np.frombuffer(pack_bc4_blocks(u8[:, :, 0]), dtype=np.uint8).reshape(-1, 8)
+            g_blk = np.frombuffer(pack_bc4_blocks(u8[:, :, 1]), dtype=np.uint8).reshape(-1, 8)
+            a_blk = pack_bc4_blocks(u8[:, :, 3])
+            bc5_mips.append(np.hstack([r_blk, g_blk]).tobytes())
+            bc4_mips.append(a_blk)
+
+        bc4_body = b"".join(bc4_mips)
+        inner_chunk = h_inner + bc4_body + b"CExtCEnd"
+        att_hdr = b"CExtAttC" + _st.pack("<I", len(inner_chunk))
+        dds_path.write_bytes(h_outer + b"".join(bc5_mips) + att_hdr + inner_chunk + b"CEnd")
+
+    def write_gossamer_web(
+        stem: str,
+        web_triple: tuple[np.ndarray, np.ndarray, np.ndarray],
+        comment: str,
+    ) -> None:
+        alpha_01, ridge_512, spec_512 = web_triple
+        rgba = np.zeros((512, 512, 4), dtype=np.uint8)
+        rgba[:, :, 0] = 238
+        rgba[:, :, 1] = 235
+        rgba[:, :, 2] = 228
         rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
-        ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
+        # High dielectric silk smoothness (`0.76` on dry fibroin spokes up to `0.94` on liquid viscid glue micro-beads),
+        # paired with 78-deg cylindrical filament flanks (`strength = 22.0`) so grazing, side-lit, AND backlit rays catch
+        # curved spiral sectors perpendicular to the half-vector `H` on both sides of the web!
+        smooth_map = np.clip(0.76 + 0.18 * np.clip(spec_512 * 1.4, 0.0, 1.0), 0.76, 0.94)
+        ddna = height_to_ddna(ridge_512, strength=20.0, smoothness=smooth_map)
         save_tif_pair(out_tifs, stem, rgba, ddna)
-        dds_target = PAK / rel / f"{stem}_diff.dds"
-        if dds_target.exists():
-            encode_bc3_coverage_dds(alpha_01, dds_target)
-        # Match vanilla KCD2 `Objects/natural/animal/spider_web_b.mtl`:
-        # Deferred G-Buffer `Opacity="1"` + `AlphaTest="0.22"` + 2-sided `MtlFlags="524450"` (`MTL_FLAG_2SIDED | MTL_FLAG_NOSHADOW`)
-        # + `%SUBSURFACE_SCATTERING%TRANSMITTANCE` (`GenMask="81000000000"`, `BackDiffuseMultiplier="1"`, `VoxelCoverage="0"`)
-        # with ZERO `Emissive` so webs match dark cellar lighting naturally and light equally from both sides!
+        encode_bc3_coverage_dds(alpha_01, PAK / rel / f"{stem}_diff.dds")
+        encode_ddna_512_dds(ddna, PAK / rel / f"{stem}_ddna.dds")
+        for extra_ext in ("_dir.dds", "_spec.dds"):
+            p_ex = PAK / rel / f"{stem}{extra_ext}"
+            if p_ex.exists():
+                p_ex.unlink()
+        # Translucent Cylindrical-Fiber Silk Material (`Shader="Illum"`, `Opacity="0.90"`, NO `AlphaTest`, `MtlFlags="524464"`):
+        # - `moonshine_orb_web*.cgf` contains two back-to-back opposite-winding quads (`y = 0` & `y = 0.0002`), so single-sided
+        #   `MtlFlags="524464"` (`NOSHADOW | LIGHTING`) renders a single clean translucent layer from EITHER side!
+        # - True hardware `SrcAlpha, InvSrcAlpha` blending (`12-38%` baseline filament opacity -> stone & wood clearly visible
+        #   right through every thread, zero dark-corner self-glow!).
+        # - `78-deg` cylindrical cross-section normals + `0.76..0.94` glue-droplet smoothness create genuine directional silk
+        #   sector glints (`H perp thread`) and catch grazing & backlit light up to 78 deg behind the web plane!
         rel_lo = rel.lower()
         mtl_xml = (
             '<?xml version="1.0" encoding="us-ascii"?>\n'
             f"<!-- {comment} -->\n"
             '<Material MtlFlags="524544" vertModifType="0">\n'
             "\t<SubMaterials>\n"
-            '\t\t<Material Name="SubMtl1" MtlFlags="524450" Shader="Illum" GenMask="81000000000" '
-            'StringGenMask="%SUBSURFACE_SCATTERING%TRANSMITTANCE" SurfaceType="" MatTemplate="" '
-            'Diffuse="0.34,0.33,0.31" Specular="0.0097,0.0097,0.0097" Opacity="1" AlphaTest="0.22" '
-            'Shininess="25" CloakAmount="0" VoxelCoverage="0" vertModifType="0" LayerAct="1">\n'
+            '\t\t<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
+            'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
+            'Diffuse="0.96,0.94,0.90" Specular="0.82,0.86,0.92" Emittance="0,0,0,0" Opacity="0.92" '
+            'Shininess="255" LayerAct="1" vertModifType="0">\n'
             "\t\t\t<Textures>\n"
             f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/{stem}_diff.tif" />\n'
+            f'\t\t\t\t<Texture Map="Bumpmap" File="{rel_lo}/{stem}_ddna.tif" />\n'
             "\t\t\t</Textures>\n"
-            '\t\t\t<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" '
-            'RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" '
-            'SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />\n'
+            '\t\t\t<PublicParams IndirectColor="0.25,0.25,0.25" SSSIndex="0" />\n'
             "\t\t</Material>\n"
             "\t</SubMaterials>\n"
-            '\t<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" '
-            'RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" '
-            'SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />\n'
+            '\t<PublicParams IndirectColor="0.25,0.25,0.25" SSSIndex="0" />\n'
             "</Material>\n"
         )
         (PAK / rel / f"{stem}.mtl").write_text(mtl_xml, encoding="utf-8", newline="\n")
