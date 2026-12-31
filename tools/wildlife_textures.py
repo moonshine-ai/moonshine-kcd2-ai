@@ -505,10 +505,18 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         wear_prob: float = 0.065,
         radial_conform: float = 0.30,
         free_edges: set[int] | None = None,
+        n_custom_spokes: int | None = None,
+        torn_sectors: list[tuple[float, float, float]] | None = None,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         rng = random.Random(seed)
         hx, hy = hub_uv
-        spokes = sorted(math.radians(d + rng.uniform(-1.1, 1.1)) for d in traced_spoke_degs)
+        if n_custom_spokes is not None:
+            base_step = 360.0 / float(n_custom_spokes)
+            rot0 = rng.uniform(-180.0, 180.0)
+            raw_degs = [((rot0 + idx * base_step + rng.uniform(-base_step * 0.24, base_step * 0.24) + 180.0) % 360.0) - 180.0 for idx in range(n_custom_spokes)]
+            spokes = sorted(math.radians(d) for d in raw_degs)
+        else:
+            spokes = sorted(math.radians(d + rng.uniform(-1.1, 1.1)) for d in traced_spoke_degs)
         n_spokes = len(spokes)
         free_set = free_edges or set()
 
@@ -639,6 +647,15 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             k0 = rng.randrange(max(1, n_max_rings - 2))
             for ds in range(rng.choices([1, 2, 3], weights=[0.55, 0.32, 0.13])[0]):
                 missing_chords.add(((s0 + ds) % n_spokes, k0))
+        if torn_sectors:
+            for ang_lo_deg, ang_hi_deg, min_frac in torn_sectors:
+                k_min = int(n_spiral_turns * min_frac)
+                for si, ang_r in enumerate(spokes):
+                    deg = math.degrees(ang_r)
+                    in_arc = (ang_lo_deg <= deg <= ang_hi_deg) if ang_lo_deg <= ang_hi_deg else (deg >= ang_lo_deg or deg <= ang_hi_deg)
+                    if in_arc:
+                        for k in range(max(1, k_min + rng.randint(-1, 2)), n_max_rings):
+                            missing_chords.add((si, k))
 
         raw_valid = set()
         for k in range(n_max_rings):
@@ -992,81 +1009,291 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         )
         (PAK / rel / f"{stem}.mtl").write_text(mtl_xml, encoding="utf-8", newline="\n")
 
-    # 3A. Side-attached bridge orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`):
-    #     Modeled after Emerton 1902 Fig. 381 (`Larinioides sericatus` PD photo): anchored wide on the
-    #     LEFT (`u = 0.0`) and RIGHT (`u = 1.0`) vertical posts/jambs, with BOTH the top free span and
-    #     bottom free span pulled CONCAVE inward toward the hub by radial silk tension!
-    alpha_gap = render_vectorized_orb_web(
-        seed=1403,
-        hub_uv=(0.50, 0.46),
-        frame_poly=[
-            (0.07, 0.07), (0.30, 0.16), (0.50, 0.19), (0.70, 0.16), (0.93, 0.08),
-            (0.90, 0.48),
-            (0.92, 0.91), (0.70, 0.81), (0.50, 0.78), (0.30, 0.81), (0.08, 0.90),
-            (0.10, 0.47),
-        ],
-        mooring_specs=[
-            (0, [(0.0, 0.02), (0.0, 0.12)]),
-            (4, [(1.0, 0.03), (1.0, 0.13)]),
-            (5, [(1.0, 0.48)]),
-            (6, [(1.0, 0.86), (1.0, 0.96)]),
-            (10, [(0.0, 0.85), (0.0, 0.95)]),
-            (11, [(0.0, 0.47)]),
-        ],
-        extra_wall_ties=[
-            (11, 0.32, (0.0, 0.27)),
-            (10, 0.68, (0.0, 0.68)),
-            (4, 0.68, (1.0, 0.28)),
-            (5, 0.68, (1.0, 0.69)),
-        ],
-        n_spiral_turns=25,
-        wear_prob=0.065,
-        radial_conform=0.36,
-        free_edges={0, 1, 2, 3, 6, 7, 8, 9},
-    )
+    # 3A. Side-attached bridge orb-web variations (`moonshine_orb_web`, `_v2`, `_v3`, `_v4` — 853 KB each):
+    #     Variation 1: Classic symmetric Emerton 1902 bridge (`hub_uv = (0.50, 0.46)`)
     write_gossamer_web(
-        "moonshine_orb_web", alpha_gap,
-        "Tension-relaxed concave side-bridged orb-web — modeled on Emerton 1902 Fig. 381 (Larinioides sericatus, PD) & Russell Cave NPS PD",
+        "moonshine_orb_web",
+        render_vectorized_orb_web(
+            seed=1403,
+            hub_uv=(0.50, 0.46),
+            frame_poly=[
+                (0.07, 0.07), (0.30, 0.16), (0.50, 0.19), (0.70, 0.16), (0.93, 0.08),
+                (0.90, 0.48),
+                (0.92, 0.91), (0.70, 0.81), (0.50, 0.78), (0.30, 0.81), (0.08, 0.90),
+                (0.10, 0.47),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.02), (0.0, 0.12)]),
+                (4, [(1.0, 0.03), (1.0, 0.13)]),
+                (5, [(1.0, 0.48)]),
+                (6, [(1.0, 0.86), (1.0, 0.96)]),
+                (10, [(0.0, 0.85), (0.0, 0.95)]),
+                (11, [(0.0, 0.47)]),
+            ],
+            extra_wall_ties=[
+                (11, 0.32, (0.0, 0.27)),
+                (10, 0.68, (0.0, 0.68)),
+                (4, 0.68, (1.0, 0.28)),
+                (5, 0.68, (1.0, 0.69)),
+            ],
+            n_spiral_turns=25,
+            wear_prob=0.065,
+            radial_conform=0.36,
+            free_edges={0, 1, 2, 3, 6, 7, 8, 9},
+        ),
+        "Variation 1: Symmetric tension-relaxed concave side-bridged orb-web (Emerton 1902 Fig. 381 PD)",
     )
 
-    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.25, 0.25)`):
-    #     Modeled after Wikimedia Commons CC0 `Corner_cobwebs.png`, Dietmar Rabich's `Wachturm -- 2022 -- 4490.jpg`
-    #     (CC BY-SA 4.0), and Emerton 1902 Fig. 381: anchored tightly along ceiling (`v = 0`) and wall (`u = 0`)
-    #     all the way out to `(0.97, 0.0)` and `(0.0, 0.97)`, while radial silk tension pulls the long unsupported
-    #     hypotenuse deeply CONCAVE inward (`u + v ~ 0.68` at the waist instead of bulging outward)!
-    alpha_corner = render_vectorized_orb_web(
-        seed=1407,
-        hub_uv=(0.24, 0.24),
-        frame_poly=[
-            (0.022, 0.022), (0.44, 0.016), (0.95, 0.018),
-            (0.672, 0.076), (0.495, 0.215), (0.342, 0.342), (0.215, 0.495), (0.076, 0.672),
-            (0.018, 0.95), (0.016, 0.44),
-        ],
-        mooring_specs=[
-            (0, [(0.0, 0.0), (0.08, 0.0), (0.0, 0.08)]),
-            (1, [(0.42, 0.0), (0.52, 0.0)]),
-            (2, [(0.98, 0.0), (0.89, 0.0)]),
-            (8, [(0.0, 0.98), (0.0, 0.89)]),
-            (9, [(0.0, 0.42), (0.0, 0.52)]),
-        ],
-        extra_wall_ties=[
-            (0, 0.34, (0.19, 0.0)),
-            (0, 0.70, (0.32, 0.0)),
-            (1, 0.34, (0.64, 0.0)),
-            (1, 0.70, (0.78, 0.0)),
-            (8, 0.34, (0.0, 0.78)),
-            (8, 0.70, (0.0, 0.64)),
-            (9, 0.34, (0.0, 0.32)),
-            (9, 0.70, (0.0, 0.19)),
-        ],
-        n_spiral_turns=25,
-        wear_prob=0.065,
-        radial_conform=0.72,
-        free_edges={2, 3, 4, 5, 6, 7},
-    )
+    #     Variation 2: Asymmetric left-slung weathered bridge (`hub_uv = (0.39, 0.41)`) with prey-torn lower-right sector
     write_gossamer_web(
-        "moonshine_orb_web_corner", alpha_corner,
-        "Tension-relaxed concave 90-deg corner orb-web — modeled on Wikimedia CC0 Corner_cobwebs & Rabich Wachturm CC BY-SA 4.0",
+        "moonshine_orb_web_v2",
+        render_vectorized_orb_web(
+            seed=1419,
+            hub_uv=(0.39, 0.41),
+            frame_poly=[
+                (0.06, 0.05), (0.25, 0.14), (0.44, 0.17), (0.68, 0.15), (0.93, 0.10),
+                (0.89, 0.52),
+                (0.93, 0.93), (0.68, 0.82), (0.44, 0.75), (0.24, 0.77), (0.07, 0.84),
+                (0.09, 0.43),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.02), (0.0, 0.10)]),
+                (4, [(1.0, 0.06), (1.0, 0.17)]),
+                (5, [(1.0, 0.53)]),
+                (6, [(1.0, 0.88), (1.0, 0.97)]),
+                (10, [(0.0, 0.79), (0.0, 0.90)]),
+                (11, [(0.0, 0.42)]),
+            ],
+            extra_wall_ties=[
+                (11, 0.40, (0.0, 0.25)),
+                (10, 0.60, (0.0, 0.62)),
+                (4, 0.62, (1.0, 0.34)),
+                (5, 0.65, (1.0, 0.73)),
+            ],
+            n_spiral_turns=21,
+            wear_prob=0.125,
+            radial_conform=0.42,
+            free_edges={0, 1, 2, 3, 6, 7, 8, 9},
+            n_custom_spokes=22,
+            torn_sectors=[(22.0, 62.0, 0.42)],
+        ),
+        "Variation 2: Asymmetric left-slung weathered side-bridged orb-web with prey-torn sector",
+    )
+
+    #     Variation 3: High lintel / shallow arch hammock bridge (`hub_uv = (0.56, 0.37)`) with fine dense spiral
+    write_gossamer_web(
+        "moonshine_orb_web_v3",
+        render_vectorized_orb_web(
+            seed=1427,
+            hub_uv=(0.56, 0.37),
+            frame_poly=[
+                (0.07, 0.06), (0.31, 0.13), (0.55, 0.15), (0.76, 0.12), (0.93, 0.05),
+                (0.91, 0.39),
+                (0.92, 0.76), (0.73, 0.66), (0.55, 0.63), (0.32, 0.67), (0.08, 0.78),
+                (0.09, 0.41),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.02), (0.0, 0.11)]),
+                (4, [(1.0, 0.02), (1.0, 0.11)]),
+                (5, [(1.0, 0.39)]),
+                (6, [(1.0, 0.72), (1.0, 0.84)]),
+                (10, [(0.0, 0.74), (0.0, 0.86)]),
+                (11, [(0.0, 0.41)]),
+            ],
+            extra_wall_ties=[
+                (11, 0.35, (0.0, 0.24)),
+                (10, 0.65, (0.0, 0.59)),
+                (4, 0.65, (1.0, 0.23)),
+                (5, 0.65, (1.0, 0.57)),
+            ],
+            n_spiral_turns=28,
+            wear_prob=0.042,
+            radial_conform=0.38,
+            free_edges={0, 1, 2, 3, 6, 7, 8, 9},
+            n_custom_spokes=29,
+        ),
+        "Variation 3: High-slung shallow arch side-bridged orb-web with dense fine capture spiral",
+    )
+
+    #     Variation 4: Diagonal cross-guyed span bridge (`hub_uv = (0.45, 0.51)`)
+    write_gossamer_web(
+        "moonshine_orb_web_v4",
+        render_vectorized_orb_web(
+            seed=1433,
+            hub_uv=(0.45, 0.51),
+            frame_poly=[
+                (0.06, 0.04), (0.28, 0.16), (0.47, 0.22), (0.70, 0.21), (0.93, 0.15),
+                (0.90, 0.56),
+                (0.93, 0.95), (0.69, 0.85), (0.46, 0.81), (0.26, 0.82), (0.07, 0.86),
+                (0.09, 0.45),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.01), (0.0, 0.09)]),
+                (4, [(1.0, 0.10), (1.0, 0.21)]),
+                (5, [(1.0, 0.56)]),
+                (6, [(1.0, 0.90), (1.0, 0.98)]),
+                (10, [(0.0, 0.81), (0.0, 0.92)]),
+                (11, [(0.0, 0.45)]),
+            ],
+            extra_wall_ties=[
+                (11, 0.35, (0.0, 0.24)),
+                (10, 0.65, (0.0, 0.66)),
+                (4, 0.62, (1.0, 0.37)),
+                (5, 0.65, (1.0, 0.75)),
+            ],
+            n_spiral_turns=23,
+            wear_prob=0.095,
+            radial_conform=0.35,
+            free_edges={0, 1, 2, 3, 6, 7, 8, 9},
+            n_custom_spokes=24,
+            torn_sectors=[(-142.0, -112.0, 0.55)],
+        ),
+        "Variation 4: Diagonal cross-guyed side-bridged orb-web",
+    )
+
+    # 3B. 90-degree wall + ceiling/eave corner orb-web variations (`moonshine_orb_web_corner`, `_v2`, `_v3`, `_v4` — 853 KB each):
+    #     Variation 1: Balanced 45-deg corner triangle (`hub_uv = (0.24, 0.24)`)
+    write_gossamer_web(
+        "moonshine_orb_web_corner",
+        render_vectorized_orb_web(
+            seed=1407,
+            hub_uv=(0.24, 0.24),
+            frame_poly=[
+                (0.022, 0.022), (0.44, 0.016), (0.95, 0.018),
+                (0.672, 0.076), (0.495, 0.215), (0.342, 0.342), (0.215, 0.495), (0.076, 0.672),
+                (0.018, 0.95), (0.016, 0.44),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.0), (0.08, 0.0), (0.0, 0.08)]),
+                (1, [(0.42, 0.0), (0.52, 0.0)]),
+                (2, [(0.98, 0.0), (0.89, 0.0)]),
+                (8, [(0.0, 0.98), (0.0, 0.89)]),
+                (9, [(0.0, 0.42), (0.0, 0.52)]),
+            ],
+            extra_wall_ties=[
+                (0, 0.34, (0.19, 0.0)),
+                (0, 0.70, (0.32, 0.0)),
+                (1, 0.34, (0.64, 0.0)),
+                (1, 0.70, (0.78, 0.0)),
+                (8, 0.34, (0.0, 0.78)),
+                (8, 0.70, (0.0, 0.64)),
+                (9, 0.34, (0.0, 0.32)),
+                (9, 0.70, (0.0, 0.19)),
+            ],
+            n_spiral_turns=25,
+            wear_prob=0.065,
+            radial_conform=0.72,
+            free_edges={2, 3, 4, 5, 6, 7},
+        ),
+        "Variation 1: Balanced 45-deg concave corner orb-web (Wikimedia CC0 & Rabich Wachturm CC BY-SA 4.0)",
+    )
+
+    #     Variation 2: Long ceiling-hugging pennant corner web (`hub_uv = (0.30, 0.18)`)
+    write_gossamer_web(
+        "moonshine_orb_web_corner_v2",
+        render_vectorized_orb_web(
+            seed=1447,
+            hub_uv=(0.30, 0.18),
+            frame_poly=[
+                (0.020, 0.020), (0.48, 0.015), (0.96, 0.017),
+                (0.71, 0.065), (0.52, 0.165), (0.35, 0.265), (0.20, 0.385), (0.068, 0.515),
+                (0.017, 0.68), (0.015, 0.34),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.0), (0.09, 0.0), (0.0, 0.07)]),
+                (1, [(0.45, 0.0), (0.56, 0.0)]),
+                (2, [(0.99, 0.0), (0.90, 0.0)]),
+                (8, [(0.0, 0.71), (0.0, 0.63)]),
+                (9, [(0.0, 0.31), (0.0, 0.40)]),
+            ],
+            extra_wall_ties=[
+                (0, 0.35, (0.21, 0.0)),
+                (0, 0.72, (0.36, 0.0)),
+                (1, 0.35, (0.68, 0.0)),
+                (1, 0.72, (0.82, 0.0)),
+                (8, 0.45, (0.0, 0.52)),
+                (9, 0.50, (0.0, 0.18)),
+            ],
+            n_spiral_turns=23,
+            wear_prob=0.080,
+            radial_conform=0.76,
+            free_edges={2, 3, 4, 5, 6, 7},
+            n_custom_spokes=24,
+        ),
+        "Variation 2: Long ceiling-hugging pennant corner orb-web",
+    )
+
+    #     Variation 3: Deep wall-draped weathered cellar corner web (`hub_uv = (0.18, 0.31)`) with torn outer sector
+    write_gossamer_web(
+        "moonshine_orb_web_corner_v3",
+        render_vectorized_orb_web(
+            seed=1453,
+            hub_uv=(0.18, 0.31),
+            frame_poly=[
+                (0.020, 0.020), (0.34, 0.015), (0.68, 0.017),
+                (0.515, 0.068), (0.385, 0.20), (0.265, 0.35), (0.165, 0.52), (0.065, 0.71),
+                (0.017, 0.96), (0.015, 0.48),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.0), (0.07, 0.0), (0.0, 0.09)]),
+                (1, [(0.31, 0.0), (0.40, 0.0)]),
+                (2, [(0.71, 0.0), (0.63, 0.0)]),
+                (8, [(0.0, 0.99), (0.0, 0.90)]),
+                (9, [(0.0, 0.45), (0.0, 0.56)]),
+            ],
+            extra_wall_ties=[
+                (0, 0.50, (0.18, 0.0)),
+                (1, 0.45, (0.52, 0.0)),
+                (8, 0.35, (0.0, 0.82)),
+                (8, 0.72, (0.0, 0.68)),
+                (9, 0.35, (0.0, 0.36)),
+                (9, 0.72, (0.0, 0.21)),
+            ],
+            n_spiral_turns=20,
+            wear_prob=0.155,
+            radial_conform=0.74,
+            free_edges={2, 3, 4, 5, 6, 7},
+            n_custom_spokes=22,
+            torn_sectors=[(28.0, 66.0, 0.44)],
+        ),
+        "Variation 3: Deep wall-draped weathered cellar corner orb-web with torn outer sector",
+    )
+
+    #     Variation 4: Fine dense scalloped double-guyed corner web (`hub_uv = (0.22, 0.22)`)
+    write_gossamer_web(
+        "moonshine_orb_web_corner_v4",
+        render_vectorized_orb_web(
+            seed=1459,
+            hub_uv=(0.22, 0.22),
+            frame_poly=[
+                (0.020, 0.020), (0.42, 0.015), (0.91, 0.018),
+                (0.64, 0.068), (0.44, 0.185), (0.305, 0.305), (0.185, 0.44), (0.068, 0.64),
+                (0.018, 0.91), (0.015, 0.42),
+            ],
+            mooring_specs=[
+                (0, [(0.0, 0.0), (0.08, 0.0), (0.0, 0.08)]),
+                (1, [(0.40, 0.0), (0.50, 0.0)]),
+                (2, [(0.95, 0.0), (0.86, 0.0)]),
+                (8, [(0.0, 0.95), (0.0, 0.86)]),
+                (9, [(0.0, 0.40), (0.0, 0.50)]),
+            ],
+            extra_wall_ties=[
+                (0, 0.34, (0.18, 0.0)),
+                (0, 0.70, (0.30, 0.0)),
+                (1, 0.35, (0.61, 0.0)),
+                (1, 0.70, (0.75, 0.0)),
+                (8, 0.35, (0.0, 0.75)),
+                (8, 0.70, (0.0, 0.61)),
+                (9, 0.34, (0.0, 0.30)),
+                (9, 0.70, (0.0, 0.18)),
+            ],
+            n_spiral_turns=29,
+            wear_prob=0.045,
+            radial_conform=0.70,
+            free_edges={2, 3, 4, 5, 6, 7},
+            n_custom_spokes=30,
+        ),
+        "Variation 4: Fine dense scalloped double-guyed 90-deg corner orb-web",
     )
     print("built Phase 3 spiders & photo-traced vectorized orb-webs")
 

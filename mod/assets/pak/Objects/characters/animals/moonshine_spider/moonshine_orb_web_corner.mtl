@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="us-ascii"?>
-<!-- Tension-relaxed concave 90-deg corner orb-web — modeled on Wikimedia CC0 Corner_cobwebs & Rabich Wachturm CC BY-SA 4.0 -->
+<!-- Variation 1: Balanced 45-deg concave corner orb-web (Wikimedia CC0 & Rabich Wachturm CC BY-SA 4.0) -->
 <Material MtlFlags="524544" vertModifType="0">
 	<SubMaterials>
 		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.96,0.94,0.90" Specular="0.82,0.86,0.92" Emittance="0,0,0,0" Opacity="0.92" Shininess="255" LayerAct="1" vertModifType="0">

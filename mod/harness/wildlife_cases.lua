@@ -232,17 +232,13 @@ case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, ch
 	check(spot ~= nil and spot.webKind == "gap", "WlifeFindSpiderSpot discovers real two-anchor gap")
 	local orb = M.WlifeSpawnSpider("cross_spider", spot, player:GetWorldPos(), M.Now())
 	check(orb ~= nil and orb.webEnt ~= nil, "cross_spider spawns paired photo-derived moonshine_orb_web.cgf entity")
+	local webWorldPos = orb.webEnt:GetWorldPos()
+	local webBottomZ = webWorldPos.z - 0.44 * orb.webSpan
+	check(webBottomZ >= 110.0 + 1.88,
+		string.format("side-to-side bridge web spawns strictly above Henry's head height (bottomZ=%.2f >= 111.88)", webBottomZ))
 	check(orb.ent.castsShadow == false and orb.webEnt.castsShadow == false,
 		"neither cross_spider nor moonshine_orb_web casts world shadows")
 	local webName = orb.webName
-
-	-- Also verify 90-deg corner web spawning (`moonshine_orb_web_corner.cgf`, hub inset at +0.24*span, -0.24*span)
-	local cOrb = M.WlifeSpawnSpider("cross_spider", {
-		webKind = "corner", x = 800.0, y = 803.0, z = 112.0, span = 0.50,
-		normal = { x = 1, y = 0, z = 0 }, wallNormal = { x = 0, y = -1, z = 0 },
-	}, player:GetWorldPos(), M.Now())
-	check(cOrb ~= nil and cOrb.webEnt ~= nil and cOrb.webKind == "corner", "corner orb-web spawns moonshine_orb_web_corner.cgf")
-	check(math.abs(cOrb.pos.z - (112.0 - 0.12)) < 0.01, "corner orb-weaver sits at exact corner-web hub (-0.24*span)")
 
 	-- Close approach causes orb-weaver to retreat rapidly up the web toward the eave
 	local zHub = orb.pos.z
@@ -254,6 +250,63 @@ case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, ch
 	-- Cleanup removes both spider AND paired silk web cleanly
 	M.CleanupAllWildlife("test_web_cleanup")
 	check(System.GetEntityByName(webName) == nil, "paired moonshine_orb_web removed on cleanup")
+
+	-- Also verify low prebaked side-to-side spots (`z = floorZ + 1.35`) automatically elevate above head height when walls allow
+	player:SetWorldPos({ x = 800.0, y = 800.0, z = 110.0 })
+	local lowPrebaked = {
+		webKind = "gap", isIndoorWeb = true,
+		x = 800.85, y = 803.0, z = 111.35, span = 0.65,
+		normal = { x = 0, y = -1, z = 0 },
+	}
+	local liftedOrb = M.WlifeSpawnSpider("cross_spider", lowPrebaked, player:GetWorldPos(), M.Now())
+	check(liftedOrb ~= nil and (liftedOrb.webEnt:GetWorldPos().z - 0.44 * liftedOrb.webSpan) >= 110.0 + 1.88,
+		"low prebaked side-to-side web lifts above Henry's head height along tall opposing walls")
+	M.CleanupAllWildlife("test_lifted_cleanup")
+
+	-- Verify all 4 corner & 4 bridge web variations and exact per-variation hub alignment
+	local seenBridgeMtls, seenCornerMtls = {}, {}
+	for vIdx = 1, 4 do
+		local bTest = M.WlifeSpawnSpider("cross_spider", {
+			webKind = "gap", variant = vIdx, _elevatedGap = true,
+			x = 800.85, y = 803.0, z = 112.40, span = 0.64,
+			normal = { x = 0, y = -1, z = 0 },
+		}, player:GetWorldPos(), M.Now())
+		check(bTest ~= nil and bTest.webMtl ~= nil, "bridge variant " .. tostring(vIdx) .. " spawns")
+		seenBridgeMtls[bTest.webMtl] = true
+		check(math.abs(bTest.pos.z - (112.40 + (0.50 - bTest.webVariant.hubV) * 0.64)) < 0.01,
+			"bridge variant " .. tostring(vIdx) .. " aligns spider to exact hubV")
+
+		local cTest = M.WlifeSpawnSpider("cross_spider", {
+			webKind = "corner", variant = vIdx,
+			x = 800.0 + vIdx * 1.1, y = 803.0, z = 112.0, span = 0.50,
+			normal = { x = 1, y = 0, z = 0 }, wallNormal = { x = 0, y = -1, z = 0 },
+		}, player:GetWorldPos(), M.Now())
+		check(cTest ~= nil and cTest.webMtl ~= nil, "corner variant " .. tostring(vIdx) .. " spawns")
+		seenCornerMtls[cTest.webMtl] = true
+		check(math.abs(cTest.pos.z - (112.0 - cTest.webVariant.hubV * 0.50)) < 0.01,
+			"corner variant " .. tostring(vIdx) .. " aligns spider to exact corner hubV")
+		M.CleanupAllWildlife("test_var_" .. tostring(vIdx))
+	end
+	local nBridge, nCorner = 0, 0
+	for _ in pairs(seenBridgeMtls) do nBridge = nBridge + 1 end
+	for _ in pairs(seenCornerMtls) do nCorner = nCorner + 1 end
+	check(nBridge == 4 and nCorner == 4, "4 distinct bridge web materials and 4 distinct corner web materials active")
+
+	-- Verify short waist-high posts (`zMax = 111.65`) are rejected for side-to-side `gap` webs!
+	E.walls = {
+		{ 800.55, 802.4, 800.55, 803.6, zMin = 109.0, zMax = 111.65 },
+		{ 801.15, 802.4, 801.15, 803.6, zMin = 109.0, zMax = 111.65 },
+	}
+	player:SetWorldPos({ x = 800.0, y = 800.0, z = 110.0 })
+	check(M.WlifeFindSpiderSpot(player:GetWorldPos(), player, false) == nil,
+		"short waist-high posts (< 1.88 m) rejected by WlifeFindSpiderSpot so Henry never walks into low bridge webs")
+	local shortPrebaked = {
+		webKind = "gap", isIndoorWeb = false,
+		x = 800.85, y = 803.0, z = 111.30, span = 0.65,
+		normal = { x = 0, y = -1, z = 0 },
+	}
+	check(M.WlifeSpawnSpider("cross_spider", shortPrebaked, player:GetWorldPos(), M.Now()) == nil and shortPrebaked._invalidGap == true,
+		"short waist-high prebaked gap spot rejected and marked _invalidGap at spawn")
 
 	-- 2. Tavern cellar (`z <= terrainZ - 1.10`) spawns BOTH vaulted 90-deg stone wall-corner webs (`cross_spider`)
 	--    AND wall funnel-weavers (`house_spider`), even at night and during rain!

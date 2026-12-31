@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="us-ascii"?>
-<!-- Tension-relaxed concave side-bridged orb-web — modeled on Emerton 1902 Fig. 381 (Larinioides sericatus, PD) & Russell Cave NPS PD -->
+<!-- Variation 1: Symmetric tension-relaxed concave side-bridged orb-web (Emerton 1902 Fig. 381 PD) -->
 <Material MtlFlags="524544" vertModifType="0">
 	<SubMaterials>
 		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.96,0.94,0.90" Specular="0.82,0.86,0.92" Emittance="0,0,0,0" Opacity="0.92" Shininess="255" LayerAct="1" vertModifType="0">
