@@ -10,7 +10,7 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
    - Every species must be historically native to the Polabí, Vrchlice, Kutná Hora (*Kuttenberg*), Sedletz, and Bohemian Paradise (*Trosky*) regions ca. 1403.
    - Exclude post-medieval arrivals and modern range expansions — e.g. **no** North American Grey Squirrel (*Sciurus carolinensis*), and **no** Wasp Spider (*Argiope bruennichi*, which expanded into Bohemia only in the 1980s–1990s).
 2. **Shared Performance Budget (`Moonshine.ambientPool`):**
-   - All ambient creatures (butterflies, moths, dragonflies, frogs, salamanders, snakes, lizards, spiders, hedgehogs, squirrels, glow-worms) register through `Moonshine.RegisterAmbientEntity` (`mod/assets/pak/Scripts/mods/moonshine_butterflies.lua`).
+   - All ambient creatures (butterflies, moths, dragonflies, frogs, salamanders, snakes, lizards, hedgehogs, squirrels, glow-worms) register through `Moonshine.RegisterAmbientEntity` (`mod/assets/pak/Scripts/mods/moonshine_butterflies.lua`).
    - Hard global cap of **`Moonshine.ambientMaxEntities = 5`** active 3D wildlife entities near the player at any time; spawning a closer priority creature smoothly fades out and removes the furthest unprotected entity over `0.45 s` (`M.StartAmbientFadeOut`).
    - All small wildlife entities disable CryEngine shadow-map casting via **both** `MTL_FLAG_NOSHADOW` (`0x20`) in `.mtl` and 2-arg `ent:RenderShadow(false, 0)` + `SetFlags(ENTITY_FLAG_CASTSHADOW, 2)` (`M.BflyDisableWorldShadows` — never 1-arg `ent:RenderShadow(false)`, which sets `ERF_CASTSHADOWMAPS` ON in `WHGame.dll` `0x37cc5dc`).
 3. **Complementary Weather, Time-of-Day & Biome Niches:**
@@ -18,7 +18,6 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
    - **Streams, rivers & fishponds (day):** Dragonflies, damselflies, basking pond frogs, and semi-aquatic grass snakes (detected dynamically via `AI.IsPointInWaterRegion` / `Moonshine.StickWaterDepth` + `StickShoreline`).
    - **Rainy & damp forest paths (all day):** Fire salamanders and common toads — filling the rainy-weather window when butterflies, moths, and dragonflies take shelter.
    - **Sun-warmed rocks, shrines & walls (midday):** Sand lizards and basking grass snakes / slow worms.
-   - **Cottage eaves, hedgerows, cellars & mines:** Orb-weaver spiders on radial webs outdoors; house/funnel-weaver spiders on stone walls underground.
    - **Dusk villages & dark nights:** Nocturnal moths around torches/lanterns, hedgehogs snuffling along village fences, and midsummer glow-worms along dark woodland streams.
    - **Mature oak, beech & pine woods (day):** Eurasian red squirrels (rufous and dark Bohemian morphs) foraging near indexed tree trunks.
 4. **Open-Access Reference Textures & Two-Position Visual QA:**
@@ -72,12 +71,9 @@ Living design and implementation roadmap for expanding *Talk to Anyone*'s ambien
 
 ---
 
-### Phase 3 — Eaves, Hedgerows & Cellars (Arachnida) — *Implemented*
+### Phase 3 — Eaves, Hedgerows & Cellars (Arachnida) — *Archived (`archive/spiders-and-webs`)*
 
-1. **Cross Orb-Weaver (*Araneus diadematus*, *křižák obecný*):**
-   - Paired gossamer radial orb-web (`moonshine_orb_web.cgf`) + 25-bone `moonshine_spider.chr` (`spider_orb.skin`, CC0 GBIF `6195603252`) suspended head-down at the hub under outdoor eaves, posts, and hedgerows (`M.WlifeFindSpiderSpot`); retreats rapidly up the web (`spider_walk.caf`) if Henry steps within `1.05 m` or draws a weapon.
-2. **Barn & Cellar Funnel-Weaver (*Tegenaria domestica*, *pokoutník domácí*):**
-   - Wall-normal aligned via `M.WlifeAnglesFromBasis` (`spider_funnel.skin`, CC0 GBIF `6130363489`/`6185215906`), active **indoors / cellars / barns** as well as shaded exterior stone walls; scurries along the wall plane when approached within `1.85 m`.
+- Deferred from this release and preserved in full on git branch `archive/spiders-and-webs` (Cross Orb-Weaver, Barn/Cellar Funnel-Weaver, 8 gossamer web variations, and prebaked world web index).
 
 ---
 
@@ -103,9 +99,8 @@ mod/
     Objects/characters/animals/moonshine_odonata/          # Phase 1A Odonata (.chr, .chrparams, .skin, .cdf, .mtl, .dds)
     Objects/characters/animals/moonshine_amphibian/        # Phase 1B Frogs & Fire Salamander
     Objects/characters/animals/moonshine_reptile/          # Phase 2 Grass Snake, Slow Worm, Adder, Sand & Wall Lizards
-    Objects/characters/animals/moonshine_spider/           # Phase 3 Cross Orb-Weaver, Funnel-Weaver & Orb-Web CGF
     Objects/characters/animals/moonshine_mammal/           # Phase 4 Hedgehog, Red/Dark Squirrels & Glow-Worm CGF
-    Animations/animals/moonshine_{odonata,amphibian,reptile,spider,mammal}/  # Compiled .caf clips
+    Animations/animals/moonshine_{odonata,amphibian,reptile,mammal}/  # Compiled .caf clips
   harness/
     wildlife_cases.lua                                     # LuaJIT unit tests across all phases
 tools/

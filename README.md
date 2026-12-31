@@ -56,7 +56,7 @@ When you're outdoors and tired of steering on foot between quests and NPCs, you 
 - Opening and closing the map without choosing a new destination keeps your walk going; steering manually, pressing **B** / **Esc**, or entering combat cancels it. Starting from blocked locations (indoors, private/trespassing areas, combat) is disabled and shown grayed out with a notice.
 - To disable the feature, set `enabled = false` in `mods/moonshine_names/autopilot.cfg` (standalone Tier 1) or untick **On-foot autopilot travel** in **Settings** in the Moonshine companion app (Tier 2).
 
-### Bohemian ambient wildlife (butterflies, dragonflies, frogs, reptiles, spiders & mammals)
+### Bohemian ambient wildlife (butterflies, dragonflies, frogs, reptiles & mammals)
 
 Central Bohemian wildlife inhabits Kuttenberg and Trosky according to habitat, time of day, and weather (capped at five active ambient creatures near Henry so performance stays smooth):
 
@@ -64,7 +64,6 @@ Central Bohemian wildlife inhabits Kuttenberg and Trosky according to habitat, t
 - **Waterside dragonflies & pond frogs:** Beautiful Demoiselles, Emperor Dragonflies, and Broad-Bodied Chasers patrol streams, millraces, and ponds; Edible Water Frogs and Marsh Frogs sit along shorelines and leap into the water with a splash when you approach.
 - **Rainy-weather fire salamanders:** Black-and-yellow Fire Salamanders emerge on damp forest paths and stream banks during rainfall and cool dawn/dusk hours.
 - **Reptiles:** Ringed Grass Snakes bask on pond banks and swim across the water when startled, alongside copper Slow Worms, European Adders, emerald Sand Lizards, and Wall Lizards on sunny banks and stone walls.
-- **Spiders:** Cross Orb-Weavers hang on gossamer radial webs under outdoor eaves and hedgerows, while Barn & Cellar Funnel-Weavers scurry across indoor stone walls and timbers.
 - **Mammals & midsummer glow-worms:** Northern White-Breasted Hedgehogs snuffle along village paths at dusk and curl into a spiny ball if Henry or Mutt gets close; Eurasian Red Squirrels (rufous and dark Bohemian morphs) forage near tree trunks and bound vertically up the bark into the canopy; Midsummer Glow-Worms softly light dark woodland brooks at night away from town torches.
 
 ### Quests & stories
@@ -842,11 +841,6 @@ in the data repository. Comments in the code that cite `mods/kcd2/README.md`,
     - *Calopteryx virgo* (Beautiful Demoiselle): `TUZ111326` ([GBIF 3017509941](https://www.gbif.org/occurrence/3017509941))
     - *Anax imperator* (Emperor Dragonfly): `TUZ116000` ([GBIF 3017513894](https://www.gbif.org/occurrence/3017513894))
     - *Libellula depressa* (Broad-Bodied Chaser): `TUZ077455` ([GBIF 3017679867](https://www.gbif.org/occurrence/3017679867))
-  - **iNaturalist / GBIF Arachnid Reference Photography** — dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/):
-    - *Araneus diadematus* (European Cross Orb-Weaver, photographed by Scott Shanks): [GBIF 6195603252](https://www.gbif.org/occurrence/6195603252)
-    - *Tegenaria domestica* (Barn / Cellar Funnel-Weaver, photographed by Simon Thon & Chantal): [GBIF 6130363489](https://www.gbif.org/occurrence/6130363489), [GBIF 6185215906](https://www.gbif.org/occurrence/6185215906)
-  - **National Park Service Orb-Web Reference Photography** — dedicated to the public domain via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arachnids_of_Russell_Cave_(14c05248-a370-4779-a7a5-7badcc8968ad).JPG) (radial spoke topology & hub/free-zone proportions traced into spring-relaxed vectorized gossamer bridge & 90° corner `.dds` web textures):
-    - *Arachnids of Russell Cave* (`14c05248-a370-4779-a7a5-7badcc8968ad`), U.S. National Park Service
 
 ## Licence
 

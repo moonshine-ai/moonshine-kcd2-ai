@@ -2957,7 +2957,6 @@ void append_lua_quests(std::string& s, const std::string& g, const std::string& 
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_autopilot.lua\") end)\n";
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_butterfly_flowers.lua\") end)\n";
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_butterflies.lua\") end)\n";
-    s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_spider_webs.lua\") end)\n";
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_wildlife.lua\") end)\n";
     s += "\tpcall(function() Script.LoadScript(\"Scripts/mods/moonshine_mutt_care.lua\") end)\n";
     s += "\tpcall(function() if " + g + ".AutopilotArmMaps then " + g + ".AutopilotArmMaps() end end)\n";
@@ -2972,7 +2971,6 @@ void append_lua_quests(std::string& s, const std::string& g, const std::string& 
     s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_autopilot.lua\") end)\n";
     s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_butterfly_flowers.lua\") end)\n";
     s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_butterflies.lua\") end)\n";
-    s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_spider_webs.lua\") end)\n";
     s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_wildlife.lua\") end)\n";
     s += "pcall(function() Script.LoadScript(\"Scripts/mods/moonshine_mutt_care.lua\") end)\n";
     s += g + ".InstallWhenReady()\n";

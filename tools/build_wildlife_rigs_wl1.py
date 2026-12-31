@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Headless Blender 4.3 + BCry exporter on wl1 for Phases 1B, 2, 3, and 4 wildlife rigs:
+"""Headless Blender 4.3 + BCry exporter on wl1 for Phases 1B, 2, and 4 wildlife rigs:
 
   Phase 1B:
     - moonshine_frog.chr + frog_body.skin               (cg-bob Animated Frog)
@@ -8,9 +8,6 @@
     - moonshine_natrix.chr + natrix_body.skin           (snowmuffin Natrix_helvetica_LOD2)
     - moonshine_vipera.chr + vipera_body.skin           (snowmuffin Vipera_LOD2)
     - moonshine_lizard.chr + lizard_body.skin           (snowmuffin Podarcis_muralis_LOD2)
-  Phase 3:
-    - moonshine_spider.chr + spider_orb.skin + spider_funnel.skin
-    - moonshine_orb_web.cgf
   Phase 4:
     - moonshine_hedgehog.chr + hedgehog_body.skin       (katerynabondarenko Hedgehog)
     - moonshine_squirrel.chr + squirrel_body.skin       (animated3d Squirrel_A3 + ear tufts)
@@ -709,176 +706,6 @@ def build_squirrel():
     )
 
 
-def build_spider_and_orb_web():
-    print("\n=== BUILDING MOONSHINE_SPIDER & MOONSHINE_ORB_WEB ===")
-    clear_all()
-    # 1. 25-bone spider armature (+Y forward, +Z up, Z=0 tarsi, 42 mm base legspan)
-    arm_data = bpy.data.armatures.new("moonshine_spider")
-    arm = bpy.data.objects.new("moonshine_spider", arm_data)
-    bpy.context.scene.collection.objects.link(arm)
-    bpy.context.view_layer.objects.active = arm
-    bpy.ops.object.mode_set(mode="EDIT")
-    eb = arm_data.edit_bones
-
-    def add_b(nm, hd, tl, par=None):
-        b = eb.new(nm)
-        b.head = Vector(hd)
-        b.tail = Vector(tl)
-        b.roll = 0.0
-        if par:
-            b.parent = eb[par]
-        return b
-
-    add_b("root", (0.0, 0.0, 0.0), (0.0, 0.004, 0.0), None)
-    add_b("cephalothorax", (0.0, -0.001, 0.0055), (0.0, 0.0045, 0.0058), "root")
-    add_b("abdomen", (0.0, -0.0015, 0.0062), (0.0, -0.0115, 0.0075), "cephalothorax")
-
-    # 4 pairs of 2-segment arachnid legs (`femur` rising to high arch knee, `tibia` descending to Z=0 tarsus!)
-    leg_angles_deg = [52.0, 18.0, -20.0, -56.0]
-    for li, ang_d in enumerate(leg_angles_deg, start=1):
-        ang = math.radians(ang_d)
-        for side, sgn in (("R", +1.0), ("L", -1.0)):
-            hx, hy = sgn * 0.0024, 0.0012 + (2.5 - li) * 0.0011
-            kx = sgn * (0.0115 * math.cos(ang * 0.45))
-            ky = hy + 0.0115 * math.sin(ang)
-            fx = sgn * (0.0205 * math.cos(ang * 0.35))
-            fy = hy + 0.0205 * math.sin(ang)
-            fnm = f"leg_{li}_femur.{side}"
-            tnm = f"leg_{li}_tibia.{side}"
-            add_b(fnm, (hx, hy, 0.0058), (kx, ky, 0.0125), "cephalothorax")
-            add_b(tnm, (kx, ky, 0.0125), (fx, fy, 0.0002), fnm)
-
-    bpy.ops.object.mode_set(mode="OBJECT")
-    vg_names = [b.name for b in arm.data.bones]
-    vgi = {nm: i for i, nm in enumerate(vg_names)}
-
-    def make_spider_skin(skin_name: str, is_orb: bool) -> bpy.types.Object:
-        bm = bmesh.new()
-        uv_lay = bm.loops.layers.uv.new("UVMap")
-        dl = bm.verts.layers.deform.verify()
-
-        def add_ellip(center: Vector, radii: Vector, b_idx: int, u0, u1, v0, v1, n_lat=8, n_lon=12):
-            rings = []
-            for i in range(n_lat + 1):
-                lat = -0.5 * math.pi + math.pi * (i / float(n_lat))
-                cl = max(0.06, math.cos(lat))
-                sl = math.sin(lat)
-                v_uv = v0 + (v1 - v0) * (i / float(n_lat))
-                row = []
-                for j in range(n_lon):
-                    lon = 2.0 * math.pi * (j / float(n_lon))
-                    co = Vector((center.x + radii.x * cl * math.cos(lon), center.y + radii.y * sl, center.z + radii.z * cl * math.sin(lon)))
-                    v = bm.verts.new(co)
-                    v[dl][b_idx] = 1.0
-                    # Top (+Z, sin(lon)=+1 -> lon=pi/2) centers at mid-U so dorsal cross faces straight +Z!
-                    u_frac = ((lon - 0.5 * math.pi) % (2.0 * math.pi)) / (2.0 * math.pi)
-                    u_p = 1.0 - abs(2.0 * u_frac - 1.0)
-                    row.append((v, u0 + (u1 - u0) * u_p, v_uv))
-                rings.append(row)
-            for i in range(n_lat):
-                for j in range(n_lon):
-                    j2 = (j + 1) % n_lon
-                    p00, p01, p11, p10 = rings[i][j], rings[i][j2], rings[i + 1][j2], rings[i + 1][j]
-                    try:
-                        f = bm.faces.new((p00[0], p01[0], p11[0], p10[0]))
-                        f.material_index = 0
-                        for lp, p in zip(f.loops, (p00, p01, p11, p10)):
-                            lp[uv_lay].uv = (p[1], p[2])
-                    except ValueError:
-                        pass
-
-        # Cephalothorax (`u in [0.58..0.94], v in [0.58..0.94]`)
-        add_ellip(Vector((0.0, 0.0018, 0.0058)), Vector((0.0026, 0.0034, 0.0020)), vgi["cephalothorax"], 0.58, 0.94, 0.58, 0.94)
-        # Abdomen (`u in [0.06..0.50], v in [0.50..0.94]`) — plump spherical on Araneus, sleeker oval on Tegenaria!
-        if is_orb:
-            add_ellip(Vector((0.0, -0.0068, 0.0080)), Vector((0.0054, 0.0062, 0.0052)), vgi["abdomen"], 0.06, 0.50, 0.50, 0.94, 10, 14)
-        else:
-            add_ellip(Vector((0.0, -0.0066, 0.0068)), Vector((0.0033, 0.0058, 0.0031)), vgi["abdomen"], 0.06, 0.50, 0.50, 0.94, 10, 14)
-
-        # 8 Jointed Tapered Legs + 2 Pedipalps (`u in [0.06..0.94], v in [0.06..0.42]`)
-        leg_scale = 1.0 if is_orb else 1.28
-        for li, ang_d in enumerate(leg_angles_deg, start=1):
-            ang = math.radians(ang_d)
-            for side, sgn in (("R", +1.0), ("L", -1.0)):
-                hx, hy = sgn * 0.0023, 0.0012 + (2.5 - li) * 0.0011
-                kx = sgn * (0.0115 * leg_scale * math.cos(ang * 0.45))
-                ky = hy + 0.0115 * leg_scale * math.sin(ang)
-                fx = sgn * (0.0205 * leg_scale * math.cos(ang * 0.35))
-                fy = hy + 0.0205 * leg_scale * math.sin(ang)
-                if_fem = vgi[f"leg_{li}_femur.{side}"]
-                if_tib = vgi[f"leg_{li}_tibia.{side}"]
-                pts = [
-                    (Vector((hx, hy, 0.0058)), 0.00058, {if_fem: 1.0}, 0.06),
-                    (Vector((0.5 * (hx + kx), 0.5 * (hy + ky), 0.0094)), 0.00052, {if_fem: 1.0}, 0.18),
-                    (Vector((kx, ky, 0.0125)), 0.00046, {if_fem: 0.5, if_tib: 0.5}, 0.26),
-                    (Vector((0.5 * (kx + fx), 0.5 * (ky + fy), 0.0062)), 0.00034, {if_tib: 1.0}, 0.34),
-                    (Vector((fx, fy, 0.0002)), 0.00020, {if_tib: 1.0}, 0.42),
-                ]
-                l_rings = []
-                for pt, rad, wmap, v_uv in pts:
-                    rg = []
-                    for k in range(5):
-                        a_k = 2.0 * math.pi * (k / 5.0)
-                        v = bm.verts.new(Vector((pt.x + rad * math.cos(a_k), pt.y + rad * math.sin(a_k), pt.z + rad * 0.8 * math.sin(a_k))))
-                        for bi, wt in wmap.items():
-                            v[dl][bi] = wt
-                        rg.append((v, 0.10 + 0.80 * (k / 5.0), v_uv))
-                    l_rings.append(rg)
-                for ri in range(len(l_rings) - 1):
-                    for k in range(5):
-                        k2 = (k + 1) % 5
-                        q00, q01, q11, q10 = l_rings[ri][k], l_rings[ri][k2], l_rings[ri + 1][k2], l_rings[ri + 1][k]
-                        try:
-                            f = bm.faces.new((q00[0], q01[0], q11[0], q10[0]))
-                            f.material_index = 0
-                            for lp, q in zip(f.loops, (q00, q01, q11, q10)):
-                                lp[uv_lay].uv = (q[1], q[2])
-                        except ValueError:
-                            pass
-
-        me = bpy.data.meshes.new(skin_name)
-        bm.to_mesh(me)
-        bm.free()
-        ob = bpy.data.objects.new(skin_name, me)
-        bpy.context.scene.collection.objects.link(ob)
-        for nm in vg_names:
-            ob.vertex_groups.new(name=nm)
-        return ob
-
-    sk_orb = make_spider_skin("spider_orb", True)
-    sk_fun = make_spider_skin("spider_funnel", False)
-    sample_and_export_character("moonshine_spider", [(sk_orb, "spider_orb", 1), (sk_fun, "spider_funnel", 1)], arm, Matrix.Identity(4), [])
-
-    # 2A. Unit 1.0 m Gap/Branch Bridge Orb-Web CGF (`x in [-0.5..+0.5], z in [-0.5..+0.5]`, scaled to exact measured gap!)
-    def export_web_quad(name: str, x0: float, x1: float, z0: float, z1: float):
-        clear_all()
-        bm = bmesh.new()
-        uv_lay = bm.loops.layers.uv.new("UVMap")
-        for y_off, flip in ((0.0, False), (0.0002, True)):
-            v0 = bm.verts.new(Vector((x0, y_off, z0)))
-            v1 = bm.verts.new(Vector((x1, y_off, z0)))
-            v2 = bm.verts.new(Vector((x1, y_off, z1)))
-            v3 = bm.verts.new(Vector((x0, y_off, z1)))
-            quad = (v0, v3, v2, v1) if flip else (v0, v1, v2, v3)
-            # In CryEngine/OpenGL UV, v=1 is top of image (`z1`), v=0 is bottom (`z0`)
-            uvs = ((0.0, 0.0), (0.0, 1.0), (1.0, 1.0), (1.0, 0.0)) if flip else ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
-            f = bm.faces.new(quad)
-            f.material_index = 0
-            for lp, uvc in zip(f.loops, uvs):
-                lp[uv_lay].uv = uvc
-        me_w = bpy.data.meshes.new(name)
-        bm.to_mesh(me_w)
-        bm.free()
-        ob_w = bpy.data.objects.new(name, me_w)
-        bpy.context.scene.collection.objects.link(ob_w)
-        export_static_cgf(ob_w, name, 1)
-
-    export_web_quad("moonshine_orb_web", -0.5, 0.5, -0.5, 0.5)
-    # 2B. Unit 1.0 m 90-Degree Corner/Eave Orb-Web CGF (`origin = (0,0,0)` at exact wall-ceiling corner,
-    #     extends `+X` along ceiling/eave/branch `[0..+1.0]` and `-Z` down wall/post `[-1.0..0]`)!
-    export_web_quad("moonshine_orb_web_corner", 0.0, 1.0, -1.0, 0.0)
-
-
 def build_glowworm_cgf():
     print("\n=== BUILDING MOONSHINE_GLOWWORM CGF ===")
     clear_all()
@@ -939,7 +766,6 @@ def main():
     build_snake("Natrix_helvetica_LOD2.glb", "Natrix_Rig", "Natrix_LOD2", "moonshine_natrix", "natrix_body", "natrix")
     build_snake("Vipera_LOD2.glb", "Vipera_Rig", "Vipera_LOD2", "moonshine_vipera", "vipera_body", "vipera")
     build_lizard()
-    build_spider_and_orb_web()
     build_hedgehog()
     build_squirrel()
     build_glowworm_cgf()
