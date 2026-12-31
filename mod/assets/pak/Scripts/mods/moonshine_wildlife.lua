@@ -1620,21 +1620,6 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		e1 = spot.edgeX and wlifeNorm3(spot.edgeX) or wn
 		e2 = spot.edgeNegZ and wlifeNorm3(spot.edgeNegZ) or { x = 0, y = 0, z = -1 }
 		nrm = wlifeNorm3(wlifeCross(e1, e2))
-		-- Timber-joist indoor ceilings (`mat_wood`) have ~0.23m decorative oak beams below the flat collision plane:
-		-- drop flat-ceiling indoor webs onto the joist underside so beams never block the web as Henry moves!
-		if spot.isIndoorWeb and math.abs((e2.z or 0) + 1.0) < 0.04 and Physics ~= nil and Physics.RayWorldIntersection ~= nil and System ~= nil and System.GetSurfaceTypeNameById ~= nil then
-			pcall(function()
-				local hits = {}
-				local rflags = (rawget(_G, "ent_static") or 1) + (rawget(_G, "ent_terrain") or 2)
-				local nh = Physics.RayWorldIntersection({ x = webPos.x + e1.x * 0.16, y = webPos.y + e1.y * 0.16, z = webPos.z - 0.55 }, { x = 0, y = 0, z = 0.85 }, 1, rflags, nil, nil, hits)
-				if type(nh) == "number" and nh > 0 and hits[1] ~= nil and hits[1].surface ~= nil then
-					local sname = string.lower(tostring(System.GetSurfaceTypeNameById(hits[1].surface) or ""))
-					if string.find(sname, "wood", 1, true) ~= nil then
-						webPos.z = webPos.z - 0.23
-					end
-				end
-			end)
-		end
 		sp = {
 			x = webPos.x + (e1.x + e2.x) * (0.34 * webSpan),
 			y = webPos.y + (e1.y + e2.y) * (0.34 * webSpan),
