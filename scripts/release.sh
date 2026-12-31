@@ -127,7 +127,7 @@ export_workshop_desktop() {
         return 0
     fi
     local dest="${desktop_dir}\\${dest_name}"
-    remote "powershell -NoProfile -Command \"\$d = '$dest'; if (Test-Path -LiteralPath \$d) { Remove-Item -LiteralPath \$d -Recurse -Force }; New-Item -ItemType Directory -Path \$d -Force | Out-Null; Copy-Item -LiteralPath 'release\\out\\$version\\workshop\\moonshine_names' -Destination (Join-Path \$d 'moonshine_names') -Recurse -Force; \$z = 'release\\out\\$version\\moonshine_names-$version.zip'; if (Test-Path -LiteralPath \$z) { Copy-Item -LiteralPath \$z -Destination \$d -Force }\""
+    remote "powershell -NoProfile -Command \"\$d = '$dest'; if (Test-Path -LiteralPath \$d) { Remove-Item -LiteralPath \$d -Recurse -Force }; New-Item -ItemType Directory -Path \$d -Force | Out-Null; Copy-Item -LiteralPath 'release\\out\\$version\\workshop\\moonshine_names' -Destination (Join-Path \$d 'moonshine_names') -Recurse -Force; Get-ChildItem -LiteralPath 'release\\out\\$version\\workshop' -Directory -Filter 'moonshine_names_voice_*' -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item -LiteralPath \$_.FullName -Destination (Join-Path \$d \$_.Name) -Recurse -Force }; \$z = 'release\\out\\$version\\moonshine_names-$version.zip'; if (Test-Path -LiteralPath \$z) { Copy-Item -LiteralPath \$z -Destination \$d -Force }; Get-ChildItem -LiteralPath 'release\\out\\$version' -File -Filter 'moonshine_names_voice_*.zip' -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item -LiteralPath \$_.FullName -Destination \$d -Force }\""
     if [[ -d "$here/release/workshop_kit" ]]; then
         COPYFILE_DISABLE=1 tar -C "$here/release/workshop_kit" -cf - . |
             ssh "$host" "tar -xf - -C \"$dest\""
