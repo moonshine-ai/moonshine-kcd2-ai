@@ -26,6 +26,7 @@
 #include "command.h"
 #include "gamelog.h"
 #include "knowledge.h"
+#include "language.h"
 #include "llm.h"
 #include "menu.h"
 #include "prefill.h"
@@ -135,6 +136,9 @@ public:
     void set_voiced(bool on) { voiced_ = on; }
     // Whether male NPCs apply historical hesitation to dance requests (default true).
     void set_male_dance_bias(bool on) { male_dance_bias_ = on; }
+    void set_language(std::string_view lang) { language_ = std::string(canonical_language_code(lang)); }
+    const std::string& language() const { return language_; }
+    void set_translations(const TranslationOverlay* tr) { translations_ = tr; }
     // A line the voice is done with: heard to the end, or dropped. Two lines matter --
     // Henry's latest, which the mod keeps the camera on until it hears this, and the
     // closing words of a conversation, which it stays open for -- and each goes back as a
@@ -630,6 +634,8 @@ private:
     GuardPresence guard_presence_;
     bool awaiting_guard_subject_ = false;
     bool male_dance_bias_ = true;
+    std::string language_ = "en";
+    const TranslationOverlay* translations_ = nullptr;
 };
 
 }  // namespace moonshine

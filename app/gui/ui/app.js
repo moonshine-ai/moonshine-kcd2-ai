@@ -247,6 +247,7 @@
   function formSettings() {
     return {
       root: $('set-root').value.trim(),
+      language: $('set-language').value,
       launch_game: $('set-launch').checked,
       autostart: $('set-autostart').checked,
       mic: $('set-mic').checked,
@@ -323,6 +324,7 @@
   function fillSettings(s) {
     const set = s.settings;
     $('set-root').value = set.root;
+    $('set-language').value = set.language || '';
     $('set-launch').checked = set.launch_game;
     $('set-autostart').checked = set.autostart;
     $('set-mic').checked = set.mic;

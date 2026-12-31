@@ -32,6 +32,10 @@ bool listen_built();
 // the biasing table). It is 270 MB to Tiny's 45 and slower per phrase, which the player
 // does not feel: the words show as they are said, and the line goes on at a pause.
 std::filesystem::path find_stt_model(const std::filesystem::path& asked);
+// Language-aware lookup: returns empty (typing-only) when `language` has no Moonshine
+// streaming STT model (e.g. Czech, French, Polish), even if an English model is on disk.
+std::filesystem::path find_stt_model_for_language(std::string_view language,
+                                                  const std::filesystem::path& asked = {});
 inline constexpr std::string_view kDefaultSttModel = "medium-streaming-en";
 
 // How hard the transcriber leans towards the words it is given as context (set_context),

@@ -83,6 +83,9 @@ enum class Marker {
     // it and sends the answer back as a hook that writes it into the game's log, which the
     // console shows (main.cpp, Console::game_lua).
     ConsoleLine,
+    // KCD2's active g_language and g_languageAudio CVars logged by the mod on startup:
+    // "BRIDGE lang text=<g_language> audio=<g_languageAudio>". `intent` carries text, `said` carries audio.
+    Lang,
     // Which quests are off, as the save has them: "BRIDGE switches off=<id>,<id> all=0" (empty
     // after off= when none is). Said when a save loads (or a new game starts), when one is
     // thrown at the console and before each command typed there. `said` is the list after

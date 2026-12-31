@@ -20,6 +20,7 @@ path_name="canonical"
 all_paths=0
 record_video=0
 timeout_sec=1800
+language="English"
 out_root="/tmp/moonshine_quest_test"
 
 while [[ $# -gt 0 ]]; do
@@ -32,6 +33,7 @@ while [[ $# -gt 0 ]]; do
         --all-paths) all_paths=1; shift ;;
         --record-video) record_video=1; shift ;;
         --timeout) timeout_sec="$2"; shift 2 ;;
+        --language) language="$2"; shift 2 ;;
         --out-dir) out_root="$2"; shift 2 ;;
         -h|--help)
             sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
@@ -83,10 +85,10 @@ for cur_path in "${paths[@]}"; do
     run_dir="$suite_dir/$slug"
     mkdir -p "$run_dir"
 
-    echo "=== [1/4] Compiling static quest plan ($quest, path=$cur_path) ==="
+    echo "=== [1/4] Compiling static quest plan ($quest, path=$cur_path, language=$language) ==="
     plan_json="$run_dir/plan.json"
     python3 "$here/tools/quest_test/plan_compiler.py" \
-        --quest "$quest" --path "$cur_path" ${story_flag:+$story_flag} \
+        --quest "$quest" --path "$cur_path" --language "$language" ${story_flag:+$story_flag} \
         --out "$plan_json"
 
     # Emit combined autopilot Lua script: Moonshine.qtestRunId + Moonshine.qtestTimeoutSec + Moonshine.qtestPlan + Moonshine.qtestRecordVideo + quest_agent.lua

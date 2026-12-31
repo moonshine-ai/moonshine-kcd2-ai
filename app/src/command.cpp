@@ -20,7 +20,7 @@ namespace moonshine {
 
 const char* kCompactCommandGrammar =
     "root ::= (\"NONE\" | (\"LOCATE: \" | \"FOLLOW: \" | \"TRAVEL: \") target) \"\\n\"?\n"
-    "target ::= [A-Za-z0-9'\" .,-]{1,48}\n";
+    "target ::= [^\\r\\n\\t]{1,64}\n";
 
 const char* kCompactCommandSystemPrompt =
     "You classify player utterances in a medieval RPG dialogue into an immediate NPC command or NONE.\n"
@@ -46,26 +46,26 @@ struct CanonicalPlace {
 
 const std::vector<CanonicalPlace>& canonical_places() {
     static const std::vector<CanonicalPlace> places = {
-        {"kuttenberg", "Kuttenberg", {"kutna hora", "the city", "silver city"}},
+        {"kuttenberg", "Kuttenberg", {"kutna hora", "the city", "silver city", "die stadt", "mesto"}},
         {"troskowitz", "Troskowitz", {"troskovice"}},
-        {"trosky_castle", "Trosky Castle", {"trosky", "the castle", "lord bergow's castle"}},
+        {"trosky_castle", "Trosky Castle", {"trosky", "the castle", "lord bergow's castle", "burg trosky", "hrad trosky"}},
         {"tachov", "Tachov", {}},
-        {"semine", "Semine", {"semin", "semine fortress"}},
+        {"semine", "Semine", {"semin", "semine fortress", "feste semine", "tvrz semin"}},
         {"zhelejov", "Zhelejov", {"zelejov", "zhelejov wagoners inn"}},
-        {"apollonia", "Apollonia", {}},
-        {"nebakov", "Nebakov", {"nebakov mill", "nebakov fortress"}},
-        {"nomads_camp", "Nomads' Camp", {"nomad camp", "nomads camp", "voivode's camp"}},
-        {"suchdol", "Suchdol", {"suchdol castle"}},
+        {"apollonia", "Apollonia", {"apolena"}},
+        {"nebakov", "Nebakov", {"nebakov mill", "nebakov fortress", "nebakovska tvrz", "nebakovsky mlyn"}},
+        {"nomads_camp", "Nomads' Camp", {"nomad camp", "nomads camp", "voivode's camp", "nomadenlager", "tabor kocovniku"}},
+        {"suchdol", "Suchdol", {"suchdol castle", "burg suchdol", "tvrz suchdol"}},
         {"grund", "Grund", {}},
         {"horschan", "Horschan", {"horany"}},
         {"miskowitz", "Miskowitz", {"miskovice"}},
         {"bylany", "Bylany", {}},
         {"maleshov", "Maleshov", {"malesov"}},
         {"opatowitz", "Opatowitz", {"opatovice"}},
-        {"prenzlau", " Rabstein ", {"rabstein", "rabstein mill"}},
-        {"sedletz", "Sedletz", {"sedlec", "sedletz monastery", "the monastery"}},
-        {"sigismunds_camp", "Sigismund's Camp", {"sigismunds camp", "royal army camp"}},
-        {"devils_den", "Devil's Den", {"devils den"}},
+        {"prenzlau", " Rabstein ", {"rabstein", "rabstein mill", "rabstejnsky mlyn"}},
+        {"sedletz", "Sedletz", {"sedlec", "sedletz monastery", "the monastery", "kloster sedletz", "sedlecky klaster"}},
+        {"sigismunds_camp", "Sigismund's Camp", {"sigismunds camp", "royal army camp", "sigismunds lager", "zikmunduv tabor"}},
+        {"devils_den", "Devil's Den", {"devils den", "teufelszuflucht", "certovka"}},
     };
     return places;
 }
@@ -142,7 +142,15 @@ std::string join_words(const std::vector<std::string>& w, std::size_t from = 0) 
 
 std::string strip_determiners(std::string_view text) {
     static const std::set<std::string_view> stops = {
-        "the", "a", "an", "your", "my", "our", "his", "her", "their", "this", "that", "local", "old", "young"};
+        // English
+        "the", "a", "an", "your", "my", "our", "his", "her", "their", "this", "that", "local", "old", "young",
+        // German (diacritic-folded)
+        "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer",
+        "mein", "meine", "meinen", "dein", "deine", "deinen", "euer", "eure", "dieser", "diese", "dieses",
+        "alte", "alten", "junge", "jungen", "hiesige",
+        // Czech (diacritic-folded)
+        "ten", "ta", "to", "toho", "tomu", "tu", "muj", "moje", "tvuj", "tvoje", "nas", "nase", "vas", "vase",
+        "mistni", "stary", "stara", "mlady", "mlada"};
     std::vector<std::string> toks = split_words(command_normalize(text));
     while (toks.size() > 1 && stops.count(toks.front()) > 0) {
         toks.erase(toks.begin());

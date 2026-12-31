@@ -62,6 +62,7 @@
 #include "gamelog.h"
 #include "inspect.h"
 #include "knowledge.h"
+#include "language.h"
 #include "lipsync.h"
 #include "llamacpp.h"
 #include "json.hpp"
@@ -386,6 +387,8 @@ struct Args {
     bool male_dance_bias = true;
     // --no-autopilot disables Tier 1/Tier 2 on-foot autopilot travel in the mod.
     bool autopilot = true;
+    // Target language code ("en", "de", "cs", ...); empty defaults to English / game language.
+    std::string language;
     // One soul to inspect. The question "why did that NPC say that" starts with what
     // the model was told about them, and this is how to read it without playing.
     std::string soul;
@@ -460,6 +463,7 @@ void usage() {
         "                  the game, the save's own switches left alone\n"
         "  --no-male-dance-bias  disable historical hesitation for male NPCs when asked to dance\n"
         "  --no-autopilot  disable on-foot autopilot travel and voice target navigation\n"
+        "  --language CODE target language code (en, de, cs, ...; default: match game/en)\n"
         "  --root DIR      game directory holding kcd.log (default: found)\n"
         "  --user DIR      what the engine calls %USER%, holding profiles and saves\n"
         "  --modid ID      mod id, must match the generator's (default moonshine_names)\n"
@@ -608,6 +612,7 @@ Args parse(int argc, char** argv, bool* stop) {
         else if (arg == "--no-male-dance-bias") args.male_dance_bias = false;
         else if (arg == "--male-dance-bias") args.male_dance_bias = true;
         else if (arg == "--no-autopilot") args.autopilot = false;
+        else if (arg == "--language") args.language = value();
         else if (arg == "--root") args.root = value();
         else if (arg == "--user") args.user = value();
         else if (arg == "--modid") args.modid = value();
@@ -1087,12 +1092,20 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
     // still there, typed into.
     std::unique_ptr<Ear> ear;
     if (args.mic) {
+        const std::string_view active_lang = canonical_language_code(args.language);
         if (!listen_built()) {
             if (!args.stt_model.empty()) std::cerr << "ear: this build cannot hear\n";
+        } else if (args.stt_model.empty() && !language_has_streaming_stt(active_lang)) {
+            std::cout << "ear: disabled for language '" << active_lang
+                      << "' (no Moonshine streaming STT model; typing-only)\n";
         } else {
-            const std::filesystem::path model = find_stt_model(args.stt_model);
+            const std::filesystem::path model =
+                find_stt_model_for_language(active_lang, args.stt_model);
             if (model.empty()) {
-                std::cerr << "ear: no Moonshine speech model found (" << kDefaultSttModel
+                const LanguageInfo* linfo = find_language(active_lang);
+                const std::string_view want =
+                    (linfo != nullptr && !linfo->stt_model.empty()) ? linfo->stt_model : kDefaultSttModel;
+                std::cerr << "ear: no Moonshine speech model found (" << want
                           << " in the moonshine_voice cache); pass --stt-model, or --no-mic\n";
             } else {
                 try {
@@ -1475,6 +1488,27 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
     // the words.
     session.set_voiced(speaker != nullptr);
     session.set_male_dance_bias(args.male_dance_bias);
+    TranslationOverlay translations;
+    auto activate_language = [&](std::string_view tag, const char* source) {
+        const std::string_view code = canonical_language_code(tag);
+        session.set_language(code);
+        translations.clear();
+        if (code != "en") {
+            const std::filesystem::path tsv = find_translation_tsv(code, args.personas_path);
+            if (!tsv.empty() && translations.load(tsv, code)) {
+                session.set_translations(&translations);
+                std::cout << "lang: " << code << " (" << source << "), loaded "
+                          << translations.size() << " translated strings from " << tsv.string() << "\n";
+                return;
+            }
+            std::cout << "lang: " << code << " (" << source
+                      << "), no translation overlay TSV found (using LLM prompt directive only)\n";
+        }
+        session.set_translations(nullptr);
+    };
+    if (!args.language.empty()) {
+        activate_language(args.language, "flag");
+    }
     // The game may have been talking before this opened: the mod's count of turns runs
     // across its whole run, and the tailer reads only what comes after now.
     const RunCounts counts = run_counts(log_path(paths));
@@ -1578,6 +1612,12 @@ int run_with_game(const Args& args, Llm& llm, const std::string& world, Speaker*
                 // writes it into the game's log for the console to show.
                 // Which quests the save has off, said before each console command and when a
                 // save loads: what /quests marks on and off.
+                if (event.marker == Marker::Lang) {
+                    if (args.language.empty() && !event.intent.empty()) {
+                        activate_language(event.intent, "game");
+                    }
+                    continue;
+                }
                 if (event.marker == Marker::Switches) {
                     std::set<std::string> ids;
                     std::string_view rest = event.said;
@@ -2815,7 +2855,7 @@ int main(int argc, char** argv) try {
             for (std::size_t i = 0; i < hits.size() && i < 8; ++i) {
                 printed("  %.3f %-9s %-22s %s\n", static_cast<double>(hits[i].score),
                             hits[i].item->trust.c_str(), hits[i].item->item_id.c_str(),
-                            hits[i].via.substr(0, 70).c_str());
+                            utf8_truncate(hits[i].via, 70).c_str());
             }
             printed("ranked in %.0f ms\n", ranked_ms);
             Advice advice;

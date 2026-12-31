@@ -12,8 +12,10 @@ const char* const kVisemes[15] = {"SIL", "PBM", "FV", "TH", "TD", "SH", "KG", "R
 
 namespace {
 
-// Two code points that are one sound, as the G2P writes them (en_gb).
-constexpr std::array<const char*, 11> kTwo = {"aɪ", "aʊ", "oʊ", "eɪ", "ɔɪ", "əʊ", "ɪə", "eə", "ʊə", "dʒ", "tʃ"};
+// Two code points that are one sound, as G2P writes them (en_gb + multilingual IPA).
+constexpr std::array<const char*, 21> kTwo = {
+    "aɪ", "aʊ", "oʊ", "eɪ", "ɔɪ", "əʊ", "ɪə", "eə", "ʊə", "dʒ", "tʃ",
+    "pf", "ts", "dz", "tɕ", "dʑ", "ɑ̃", "ɛ̃", "ɔ̃", "œ̃", "r̝"};
 
 struct Sound {
     const char* ipa;
@@ -21,33 +23,45 @@ struct Sound {
     double length;
 };
 
-// Each phoneme's viseme and its relative length (scripts/facial_corpus.py, VISEMES).
-constexpr std::array<Sound, 63> kSounds = {{
+// Each phoneme's viseme and its relative length (scripts/facial_corpus.py, VISEMES),
+// extended with German, Czech, French, Slavic, Romance, and CJK IPA sounds.
+constexpr Sound kSounds[] = {
     // bilabial: lips together
-    {"p", "PBM", 0.6}, {"b", "PBM", 0.6}, {"m", "PBM", 0.8},
+    {"p", "PBM", 0.6}, {"b", "PBM", 0.6}, {"m", "PBM", 0.8}, {"pf", "PBM", 0.8},
     // labiodental: lower lip to upper teeth
-    {"f", "FV", 0.8}, {"v", "FV", 0.7},
+    {"f", "FV", 0.8}, {"v", "FV", 0.7}, {"ʋ", "FV", 0.7}, {"β", "FV", 0.7},
     // tongue between teeth
     {"θ", "TH", 0.7}, {"ð", "TH", 0.5},
     // alveolar/dental: lips slightly parted
     {"t", "TD", 0.5}, {"d", "TD", 0.5}, {"n", "TD", 0.7}, {"s", "TD", 0.9}, {"z", "TD", 0.8},
-    {"l", "TD", 0.7}, {"ɫ", "TD", 0.7},
-    // palato-alveolar: rounded, parted
+    {"l", "TD", 0.7}, {"ɫ", "TD", 0.7}, {"ts", "TD", 0.8}, {"dz", "TD", 0.8},
+    {"ɲ", "TD", 0.7}, {"ʎ", "TD", 0.7}, {"c", "TD", 0.6}, {"ɟ", "TD", 0.6},
+    // palato-alveolar / alveolo-palatal: rounded, parted
     {"ʃ", "SH", 0.9}, {"ʒ", "SH", 0.8}, {"tʃ", "SH", 0.9}, {"dʒ", "SH", 0.9},
-    // velar/glottal: open a little, unshaped
+    {"ɕ", "SH", 0.9}, {"ʑ", "SH", 0.8}, {"tɕ", "SH", 0.9}, {"dʑ", "SH", 0.9},
+    {"ʂ", "SH", 0.9}, {"ʐ", "SH", 0.8},
+    // velar/uvular/glottal: open a little, unshaped
     {"k", "KG", 0.6}, {"ɡ", "KG", 0.6}, {"g", "KG", 0.6}, {"ŋ", "KG", 0.7}, {"h", "KG", 0.6},
+    {"ɦ", "KG", 0.6}, {"ç", "KG", 0.8}, {"x", "KG", 0.8}, {"χ", "KG", 0.8}, {"ɣ", "KG", 0.7},
+    {"q", "KG", 0.6},
     // r and w, and y with the ee shape
-    {"ɹ", "R", 0.7}, {"r", "R", 0.7}, {"w", "W", 0.7}, {"j", "IY", 0.6},
+    {"ɹ", "R", 0.7}, {"r", "R", 0.7}, {"ɾ", "R", 0.6}, {"ʁ", "R", 0.7}, {"ʀ", "R", 0.7},
+    {"r̝", "R", 0.8}, {"w", "W", 0.7}, {"ɥ", "W", 0.7}, {"j", "IY", 0.6},
     // vowels
     {"i", "IY", 1.0}, {"iː", "IY", 1.3}, {"ɪ", "IY", 0.9}, {"ɪə", "IY", 1.3},
-    {"e", "EH", 1.0}, {"ɛ", "EH", 1.0}, {"eɪ", "EH", 1.3}, {"eə", "EH", 1.3}, {"æ", "AA", 1.2},
-    {"ʌ", "AA", 1.0}, {"ɑ", "AA", 1.2}, {"ɑː", "AA", 1.4}, {"a", "AA", 1.1}, {"aɪ", "AA", 1.4}, {"aʊ", "AA", 1.4},
-    {"ɒ", "OH", 1.1}, {"ɔ", "OH", 1.1}, {"ɔː", "OH", 1.4}, {"ɔɪ", "OH", 1.4}, {"oʊ", "OH", 1.3}, {"əʊ", "OH", 1.3},
-    {"o", "OH", 1.1}, {"ʊ", "UW", 0.9}, {"u", "UW", 1.1}, {"uː", "UW", 1.3}, {"ʊə", "UW", 1.3},
+    {"e", "EH", 1.0}, {"eː", "EH", 1.3}, {"ɛ", "EH", 1.0}, {"ɛː", "EH", 1.3}, {"ɛ̃", "EH", 1.2},
+    {"eɪ", "EH", 1.3}, {"eə", "EH", 1.3}, {"æ", "AA", 1.2},
+    {"ʌ", "AA", 1.0}, {"ɑ", "AA", 1.2}, {"ɑː", "AA", 1.4}, {"ɑ̃", "AA", 1.3},
+    {"a", "AA", 1.1}, {"aː", "AA", 1.4}, {"aɪ", "AA", 1.4}, {"aʊ", "AA", 1.4},
+    {"ɒ", "OH", 1.1}, {"ɔ", "OH", 1.1}, {"ɔː", "OH", 1.4}, {"ɔ̃", "OH", 1.3}, {"ɔɪ", "OH", 1.4},
+    {"oʊ", "OH", 1.3}, {"əʊ", "OH", 1.3}, {"o", "OH", 1.1}, {"oː", "OH", 1.4},
+    {"ø", "OH", 1.1}, {"øː", "OH", 1.4}, {"œ", "OH", 1.1}, {"œ̃", "OH", 1.2},
+    {"ʊ", "UW", 0.9}, {"u", "UW", 1.1}, {"uː", "UW", 1.3}, {"ʊə", "UW", 1.3},
+    {"y", "UW", 1.1}, {"yː", "UW", 1.3}, {"ʏ", "UW", 0.9}, {"ɯ", "UW", 1.0},
     {"ə", "AX", 0.7}, {"ɚ", "AX", 1.0}, {"ɜ", "AX", 1.0}, {"ɜː", "AX", 1.3}, {"ɝ", "AX", 1.1},
     // a glottal stop (the model's t in Kuttenberg), and a few other spellings of the above
     {"ʔ", "KG", 0.4}, {"ɐ", "AX", 0.7}, {"ʉ", "UW", 1.1}, {"ʉː", "UW", 1.3}, {"ɨ", "IY", 0.9},
-}};
+};
 
 constexpr std::string_view kStress[] = {"ˈ", "ˌ"};
 constexpr std::string_view kLong = "ː";

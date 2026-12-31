@@ -1,5 +1,7 @@
 #include "prompt.h"
 
+#include "language.h"
+
 namespace moonshine {
 
 namespace {
@@ -47,18 +49,26 @@ const std::string_view kSpeaking =
     "with every particular kept; if it does not answer them, say you cannot help with that, "
     "and invent no fact, name or place to fill the gap.";
 
-std::string shared_prefix(std::string_view world) {
+std::string shared_prefix(std::string_view world, std::string_view language) {
+    const LanguageInfo* lang = find_language(language);
+    const std::string_view directive =
+        (lang != nullptr && !lang->prompt_directive.empty()) ? lang->prompt_directive : std::string_view();
     std::string prefix;
-    prefix.reserve(world.size() + kSpeaking.size() + 2 * kJoin.size());
+    prefix.reserve(world.size() + kSpeaking.size() + directive.size() + 3 * kJoin.size());
     prefix.append(world);
     prefix.append(kJoin);
     prefix.append(kSpeaking);
+    if (!directive.empty()) {
+        prefix.append(kJoin);
+        prefix.append(directive);
+    }
     prefix.append(kJoin);
     return prefix;
 }
 
-std::string system_prompt(std::string_view world, const Persona& persona) {
-    std::string text = shared_prefix(world);
+std::string system_prompt(std::string_view world, const Persona& persona,
+                          std::string_view language) {
+    std::string text = shared_prefix(world, language);
     text.append(persona.sheet);
     return text;
 }
@@ -66,10 +76,11 @@ std::string system_prompt(std::string_view world, const Persona& persona) {
 std::vector<Message> conversation(std::string_view world,
                                   const Persona& persona,
                                   const std::vector<Message>& history,
-                                  std::string_view said) {
+                                  std::string_view said,
+                                  std::string_view language) {
     std::vector<Message> messages;
     messages.reserve(history.size() + 2);
-    messages.push_back({"system", system_prompt(world, persona)});
+    messages.push_back({"system", system_prompt(world, persona, language)});
     // History is appended unchanged. Rewriting an earlier turn, even to tidy it,
     // would invalidate the cached prefix from that turn onward and turn a warm
     // line back into a cold one.

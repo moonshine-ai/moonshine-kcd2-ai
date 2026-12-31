@@ -29,7 +29,7 @@ struct Options {
     std::string db = "data/kcd2/npcs.sqlite";
     std::string out = "build/mods/moonshine_names";
     std::string modid = "moonshine_names";
-    std::string language = "English";
+    std::string language = "all";
     std::string version = "1.0";
     // Matched against the game's wh_sys_version, which is "1.5.6" on retail 1.5.
     // A bare "1.5" matches nothing and the engine disables the mod outright, so
@@ -54,6 +54,7 @@ struct Options {
     // localization table.
     std::string assets_dir;
     std::string assets_text;
+    std::string translations_dir;
     int rule_order = 0;
     // Souls with no dialogue never offer the base game's talk prompt, so the
     // focused dialogue camera and UI are unreachable for them. Shipping a dialogue
@@ -176,7 +177,11 @@ void usage() {
         "                      relative path, as it is (table fragments, .mtl, .dds)\n"
         "  --assets-text FILE  key<TAB>text rows for the localization table, one per\n"
         "                      line, the names of whatever --assets adds\n"
-        "  --language NAME     localization pak language (default English)\n"
+        "  --language NAME     localization pak language: 'all' for all 16 KCD2\n"
+        "                      languages (default), a single name (e.g. English), or\n"
+        "                      a comma-separated list\n"
+        "  --translations-dir DIR  directory containing <Language>.tsv (key or EN<TAB>target)\n"
+        "                          overlays applied to Localization/<Language>_xml.pak\n"
         "  --version V         mod version (default 1.0)\n"
         "  --kcd-version V     game version to support, wildcards ok (default 1.5.*)\n"
         "  --author NAME       mod author\n"
@@ -240,6 +245,7 @@ Options parse_args(int argc, char** argv, bool* want_help) {
         {"--dialogue-metarole", &o.dialogue_metarole},
         {"--assets", &o.assets_dir},
         {"--assets-text", &o.assets_text},
+        {"--translations-dir", &o.translations_dir},
         {"--language", &o.language},
         {"--version", &o.version},
         {"--kcd-version", &o.kcd_version},
@@ -772,10 +778,89 @@ int main(int argc, char** argv) {
         for (auto& kv : emitted_ui_loc) {
             loc_extras.emplace_back(kv.first, std::move(kv.second));
         }
-        kcd2::Pak loc_pak;
-        loc_pak.add("text__" + o.modid + ".xml",
-                    kcd2::emit_localization(o.modid, personas, loc_extras));
-        loc_pak.write(o.out + "/Localization/" + o.language + "_xml.pak");
+        // All 16 retail KCD2 Localization/*_xml.pak languages (verified against KCD2 1.5).
+        // Emitting every language pak with English fallback ensures players running KCD2 in
+        // German, Czech, or any other language never see raw @ui_moonshine_* keys while
+        // per-language translations are rolled out.
+        static const std::vector<std::string> kAllLanguages = {
+            "Chineses",   "Chineset",  "Czech",      "English",
+            "French",     "German",    "Italian",    "Japanese",
+            "Korean",     "Polish",    "Portuguese", "Russian",
+            "Spanish",    "Turkish",   "Ukrainian",  "Vietnamese",
+        };
+        std::vector<std::string> languages;
+        if (o.language == "all" || o.language.empty()) {
+            languages = kAllLanguages;
+        } else {
+            std::size_t pos = 0;
+            while (pos < o.language.size()) {
+                std::size_t comma = o.language.find(',', pos);
+                std::string lang = (comma == std::string::npos)
+                                       ? o.language.substr(pos)
+                                       : o.language.substr(pos, comma - pos);
+                if (!lang.empty()) languages.push_back(std::move(lang));
+                if (comma == std::string::npos) break;
+                pos = comma + 1;
+            }
+        }
+        auto unescape_tsv = [](std::string_view s) {
+            std::string out;
+            out.reserve(s.size());
+            for (std::size_t i = 0; i < s.size(); ++i) {
+                if (s[i] == '\\' && i + 1 < s.size()) {
+                    char n = s[i + 1];
+                    if (n == 'n') { out.push_back('\n'); ++i; continue; }
+                    if (n == 'r') { out.push_back('\r'); ++i; continue; }
+                    if (n == 't') { out.push_back('\t'); ++i; continue; }
+                    if (n == '\\') { out.push_back('\\'); ++i; continue; }
+                }
+                out.push_back(s[i]);
+            }
+            return out;
+        };
+        auto load_translation_tsv = [&](const std::string& lang) {
+            std::map<std::string, std::string> tr;
+            if (o.translations_dir.empty() || lang == "English") return tr;
+            const std::filesystem::path p = std::filesystem::path(o.translations_dir) / (lang + ".tsv");
+            std::ifstream in(p);
+            if (!in) return tr;
+            std::string line;
+            while (std::getline(in, line)) {
+                if (!line.empty() && line.back() == '\r') line.pop_back();
+                if (line.empty() || line[0] == '#') continue;
+                const std::size_t tab = line.find('\t');
+                if (tab == std::string::npos) continue;
+                std::string k = unescape_tsv(std::string_view(line).substr(0, tab));
+                std::string v = unescape_tsv(std::string_view(line).substr(tab + 1));
+                if (!k.empty() && !v.empty()) tr[std::move(k)] = std::move(v);
+            }
+            return tr;
+        };
+
+        const std::string en_loc_xml = kcd2::emit_localization(o.modid, personas, loc_extras);
+        for (const std::string& lang : languages) {
+            kcd2::Pak loc_pak;
+            const auto tr = load_translation_tsv(lang);
+            if (tr.empty()) {
+                loc_pak.add("text__" + o.modid + ".xml", en_loc_xml);
+            } else {
+                std::vector<std::pair<std::string, std::string>> localized = loc_extras;
+                std::size_t replaced = 0;
+                for (auto& kv : localized) {
+                    auto it = tr.find(kv.first);
+                    if (it == tr.end()) it = tr.find(kv.second);
+                    if (it != tr.end()) {
+                        kv.second = it->second;
+                        ++replaced;
+                    }
+                }
+                loc_pak.add("text__" + o.modid + ".xml",
+                            kcd2::emit_localization(o.modid, personas, localized));
+                std::cout << "  localized " << lang << "_xml.pak: " << replaced
+                          << " strings from " << lang << ".tsv\n";
+            }
+            loc_pak.write(o.out + "/Localization/" + lang + "_xml.pak");
+        }
 
         // Only wanted by the road that draws its own words. The caption comes in the game's
         // own face, which is Scaleform's and not the engine font system's to replace.

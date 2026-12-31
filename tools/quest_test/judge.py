@@ -21,7 +21,7 @@ RAW_AT_KEY_RE = re.compile(r"(?:^|\s)@[A-Za-z_]{2,}")
 
 def norm_text(s: str) -> str:
     s = s.lower().replace("’", "'").replace("‘", "'")
-    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    s = re.sub(r"[^\w\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -206,8 +206,18 @@ def judge_run(
                 events.append(json.loads(ln))
 
     keyterms = ", ".join(plan.get("keyterms", []))
+    plan_lang = plan.get("language", "English")
     stt_exe = ensure_wav_transcriber(repo_root)
-    stt_model = repo_root / "models" / "stt" / "medium-streaming-en"
+    if plan_lang == "English":
+        stt_model = repo_root / "models" / "stt" / "medium-streaming-en"
+    else:
+        lang_code_map = {
+            "German": "de", "Spanish": "es", "Japanese": "ja",
+            "Chineses": "zh", "Chineset": "zh", "Vietnamese": "vi",
+        }
+        code = lang_code_map.get(plan_lang, "")
+        cand = repo_root / "models" / "stt" / f"base-{code}" if code else Path("/nonexistent")
+        stt_model = cand if cand.is_dir() else Path("/nonexistent")
 
     failures: list[str] = []
     warnings: list[str] = []

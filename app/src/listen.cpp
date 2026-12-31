@@ -1,4 +1,5 @@
 #include "listen.h"
+#include "language.h"
 
 #include <algorithm>
 #include <atomic>
@@ -109,6 +110,14 @@ fs::path find_stt_model(const fs::path& asked) {
     return {};
 }
 
+fs::path find_stt_model_for_language(std::string_view language, const fs::path& asked) {
+    if (!asked.empty()) return find_stt_model(asked);
+    const LanguageInfo* info = find_language(language);
+    if (info == nullptr) return find_stt_model({});
+    if (info->stt_model.empty()) return {};
+    return find_stt_model(fs::path(info->stt_model));
+}
+
 int stt_arch_for(const fs::path& model_dir) {
     // Up to three levels: quantized/, the model's name, and whatever holds the names.
     fs::path dir = model_dir;
@@ -181,13 +190,25 @@ struct Ear::Impl {
     std::thread capture;
 #endif
 
+    static Options transcriber_options_for(const fs::path& dir) {
+        Options opts = {
+            {"keyterm_boost", std::to_string(kContextBoost)},
+            {"context_max_terms", std::to_string(kContextMaxTerms)},
+        };
+        const std::string name = lower(stt_model_name(dir));
+        // Non-Latin Moonshine streaming models (Japanese, Mandarin) produce more tokens/sec
+        // and require max_tokens_per_second=13.0 to avoid cutting off valid outputs.
+        if (name.ends_with("-ja") || name.ends_with("-zh") || name.ends_with("-ko")) {
+            opts.emplace_back("max_tokens_per_second", "13.0");
+        }
+        return opts;
+    }
+
     explicit Impl(const fs::path& dir, ModelArch arch)
         // No automatic update: the worker reads the transcript on its own clock. No
         // spelling model. The boost is a load-time option; the terms it applies to come
         // and go with set_context.
-        : transcriber(dir.string(), arch, 1.0e9, "",
-                      {{"keyterm_boost", std::to_string(kContextBoost)},
-                       {"context_max_terms", std::to_string(kContextMaxTerms)}}) {}
+        : transcriber(dir.string(), arch, 1.0e9, "", transcriber_options_for(dir)) {}
 
     void push(std::vector<float>&& chunk) {
         {

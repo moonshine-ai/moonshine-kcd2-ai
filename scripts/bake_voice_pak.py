@@ -168,9 +168,120 @@ def voice_slot_for(gender: str, age_label: str, soul: str) -> str:
     return pool[soul_hash(soul) % len(pool)]
 
 
-def gemini_voice_spec(slot: str, accent: str = "", drunk: bool = False) -> tuple[str, str, str]:
-    """Return (gemini_voice_name, style_prompt, language_code) for a voice slot and optional accent/drunk style."""
+KCD2_LANG_TO_BCP47: dict[str, str] = {
+    "English": "en-GB",
+    "German": "de-DE",
+    "Czech": "cs-CZ",
+    "French": "fr-FR",
+    "Spanish": "es-ES",
+    "Japanese": "ja-JP",
+    "Italian": "it-IT",
+    "Polish": "pl-PL",
+    "Portuguese": "pt-BR",
+    "Korean": "ko-KR",
+    "Chineses": "cmn-CN",
+    "Chineset": "cmn-TW",
+    "Russian": "ru-RU",
+    "Ukrainian": "uk-UA",
+    "Turkish": "tr-TR",
+    "Vietnamese": "vi-VN",
+}
+
+
+def load_localized_xml_texts(loc_pak: Path) -> dict[str, str]:
+    """Read StringName -> localized text from Localization/<Language>_xml.pak."""
+    import xml.etree.ElementTree as ET
+
+    out: dict[str, str] = {}
+    with zipfile.ZipFile(loc_pak, "r") as zf:
+        for name in zf.namelist():
+            if not name.lower().endswith(".xml"):
+                continue
+            root = ET.fromstring(zf.read(name).decode("utf-8"))
+            for row in root.findall("Row"):
+                cells = [c.text or "" for c in row.findall("Cell")]
+                if len(cells) >= 3 and cells[0]:
+                    out[cells[0]] = cells[2]
+    return out
+
+
+def _slot_personality_suffix(slot: str) -> str:
+    """Language-neutral age/personality suffix from GEMINI_VOICE_CAST[slot]."""
+    _, raw_prompt = GEMINI_VOICE_CAST[slot]
+    suffix = raw_prompt.replace(NPC_BASE_PROMPT, "").strip()
+    suffix = suffix.replace("working-class English ", "working-class ")
+    suffix = suffix.replace("English woman", "woman").replace("English man", "man")
+    return suffix
+
+
+def gemini_voice_spec(
+    slot: str,
+    accent: str = "",
+    drunk: bool = False,
+    target_language: str = "English",
+) -> tuple[str, str, str]:
+    """Return (gemini_voice_name, style_prompt, language_code) for a voice slot, accent, and target language.
+
+    Preserves KCD2's Bohemian cultural contrast across all languages:
+      - In English, Czech, French, Spanish, Japanese, etc.: local Bohemian Czechs (`accent=""`)
+        speak with a grounded, everyday regional working-class accent; German burghers/miners
+        (`accent="german"`) speak the target language with a subtle, realistic German accent.
+      - In German (`target_language="German"`): local Bohemian townsfolk (`accent=""`) speak
+        warm, colloquial regional German (matching KCD2's German dub), while German burghers
+        (`accent="german"`) speak crisper, slightly formal urban High German.
+    """
     gemini_voice, prompt = GEMINI_VOICE_CAST[slot]
+    if target_language != "English":
+        lang = KCD2_LANG_TO_BCP47.get(target_language, "en-GB")
+        suffix = _slot_personality_suffix(slot)
+        if slot == HENRY_SLOT:
+            style = (
+                f"Everyday unscripted face-to-face conversation outdoors in {target_language}. "
+                f"You are a young man in your early-to-mid twenties with a plain, grounded regional "
+                f"working-class {target_language} accent. Low-key, understated, matter-of-fact, "
+                "slightly resigned everyday delivery with natural uneven rhythm and zero theatricality."
+            )
+            return gemini_voice, style, lang
+
+        is_german_npc = accent == "german"
+        if target_language == "German":
+            if is_german_npc:
+                accent_desc = (
+                    "Crisp, slightly clipped urban High German (Hochdeutsch with subtle Franconian/burgher "
+                    "cadence) of a German guildsman or burgher in Kuttenberg."
+                )
+            else:
+                accent_desc = (
+                    "Warm, grounded colloquial regional German (earthy everyday southern/Bohemian working-class "
+                    "cadence, unpolished and natural, not stiff broadcast Hochdeutsch)."
+                )
+        else:
+            if is_german_npc:
+                accent_desc = (
+                    f"You are a native German speaker speaking {target_language} — grounded, realistic "
+                    "German accent (subtle continental cadence and consonant coloring), never a cartoon."
+                )
+            else:
+                accent_desc = (
+                    f"Plain, grounded regional working-class {target_language} accent — colloquial, "
+                    "everyday cadence, not formal TV-announcer speech."
+                )
+
+        if drunk:
+            style = (
+                f"You are a thoroughly drunk, tipsy 1403 medieval tavern patron speaking {target_language}. "
+                f"{accent_desc} Speak noticeably slower than normal, with heavy unmistakable drunken slurring, "
+                "loose rambling cadence, wavering pitch, brief tipsy pauses, and an occasional soft chuckle, "
+                "yet every word remains intelligible."
+            )
+        else:
+            style = (
+                f"Everyday unscripted face-to-face conversation outdoors in {target_language} with someone "
+                f"standing right in front of you. {accent_desc} Natural uneven rhythm, zero theatrical or "
+                f"audiobook delivery. {suffix}"
+            ).strip()
+        return gemini_voice, style, lang
+
     lang = "en-GB"
     if drunk and slot != HENRY_SLOT:
         if accent == "german":
@@ -1172,7 +1283,9 @@ def generate_missing_vertex(
         if accent_filter is not None and eff_accent != accent_filter:
             continue
         slot = HENRY_SLOT if role == "HENRY" else voice_slot_for(gender, age_label, soul)
-        g_voice, g_prompt, g_lang = gemini_voice_spec(slot, eff_accent, drunk=str_name.endswith("_drk"))
+        g_voice, g_prompt, g_lang = gemini_voice_spec(
+            slot, eff_accent, drunk=str_name.endswith("_drk"), target_language=target_language
+        )
         fp = audio_fingerprint(
             text=text, slot=slot, voice=g_voice, accent=eff_accent,
             lang=g_lang, prompt=g_prompt, model=model, backend=backend_tag,
@@ -1285,6 +1398,7 @@ def generate_missing_gemini(
     limit: int | None,
     role_filter: str | None,
     accent_filter: str | None = None,
+    target_language: str = "English",
 ) -> int:
     audio_dir.mkdir(parents=True, exist_ok=True)
     cache_meta = AudioCacheMeta(audio_dir)
@@ -1301,7 +1415,9 @@ def generate_missing_gemini(
         if accent_filter is not None and eff_accent != accent_filter:
             continue
         slot = HENRY_SLOT if role == "HENRY" else voice_slot_for(gender, age_label, soul)
-        g_voice, g_prompt, g_lang = gemini_voice_spec(slot, eff_accent, drunk=str_name.endswith("_drk"))
+        g_voice, g_prompt, g_lang = gemini_voice_spec(
+            slot, eff_accent, drunk=str_name.endswith("_drk"), target_language=target_language
+        )
         fp = audio_fingerprint(
             text=text, slot=slot, voice=g_voice, accent=eff_accent,
             lang=g_lang, prompt=g_prompt, model=model, backend="cloud_tts",
@@ -1329,7 +1445,9 @@ def generate_missing_gemini(
 
     def _one(item: tuple[str, str, str, str, str, str, str, str]) -> tuple[str, str | None]:
         str_name, abbr, _role, text, _soul, slot, accent, fp = item
-        gemini_voice, prompt, language_code = gemini_voice_spec(slot, accent, drunk=str_name.endswith("_drk"))
+        gemini_voice, prompt, language_code = gemini_voice_spec(
+            slot, accent, drunk=str_name.endswith("_drk"), target_language=target_language
+        )
         mp3 = synthesize_gemini_tts(
             auth,
             model=model,
@@ -1792,6 +1910,11 @@ def main() -> int:
     ap.add_argument("--audio-dir", type=Path, default=None,
                     help="Directory containing <abbr>_<StringName>.{ogg,wav,opus} or <StringName>.{ogg,wav}")
     ap.add_argument("--language", default="English", help="KCD2 localization language (default: English)")
+    ap.add_argument(
+        "--only-translated",
+        action="store_true",
+        help="For non-English --language, skip lines whose localized text is still identical to English",
+    )
     ap.add_argument("--report", action="store_true", help="Report line counts and estimated pak size without baking")
     ap.add_argument("--check-cache", action="store_true", help="Audit _audio_cache_meta.json (fresh/stale/legacy/missing) without generating")
     ap.add_argument("--generate-gemini", action="store_true",
@@ -1847,6 +1970,27 @@ def main() -> int:
     quest_givers = load_quest_givers(args.db)
     lines, voice_dirs = extract_lines(data_pak, soul_meta, quest_givers)
 
+    if args.language != "English":
+        loc_pak = args.mod_dir / "Localization" / f"{args.language}_xml.pak"
+        if not loc_pak.is_file():
+            raise SystemExit(f"missing {loc_pak} (build mod with --translations-dir first)")
+        loc_texts = load_localized_xml_texts(loc_pak)
+        overlaid = []
+        translated_cnt = 0
+        for sn, ab, role, en_txt, soul in lines:
+            loc_txt = loc_texts.get(sn, en_txt)
+            is_tr = loc_txt.strip() != en_txt.strip()
+            if is_tr:
+                translated_cnt += 1
+            if args.only_translated and not is_tr:
+                continue
+            overlaid.append((sn, ab, role, loc_txt, soul))
+        print(
+            f"Localization overlay ({args.language}_xml.pak): {translated_cnt} translated line(s)"
+            + (f" (--only-translated -> {len(overlaid)} queued)" if args.only_translated else "")
+        )
+        lines = overlaid
+
     resolved = [l for l in lines if l[1]]
     unresolved = [l for l in lines if not l[1]]
     if args.string_filter:
@@ -1890,10 +2034,15 @@ def main() -> int:
         return 0
 
     audio_dir: Path = args.audio_dir
-    # Henry (tmck_) MUST always use local Phonon `spencer` (never Gemini TTS `Sadachbia`).
-    eff_role = "!HENRY" if not args.role_filter else ("__NONE__" if args.role_filter == "HENRY" else args.role_filter)
+    # Henry (tmck_) uses local Phonon `spencer` ONLY in English; all non-English languages
+    # use Gemini TTS for every role including Henry.
+    use_phonon_henry = args.language == "English"
+    if use_phonon_henry:
+        eff_role = "!HENRY" if not args.role_filter else ("__NONE__" if args.role_filter == "HENRY" else args.role_filter)
+    else:
+        eff_role = args.role_filter
     any_gen = args.batch_gemini or args.generate_dual or args.generate_vertex or args.generate_gemini
-    if any_gen and not args.skip_henry and args.role_filter in (None, "HENRY") and not args.accent_filter:
+    if use_phonon_henry and any_gen and not args.skip_henry and args.role_filter in (None, "HENRY") and not args.accent_filter:
         missing_henry = [
             it for it in resolved
             if it[2] == "HENRY" and it[1] and not it[0].endswith("_silent")
@@ -1998,6 +2147,7 @@ def main() -> int:
             limit=args.limit,
             role_filter=eff_role,
             accent_filter=args.accent_filter,
+            target_language=args.language,
         )
         if rc != 0 and args.no_pack:
             return rc

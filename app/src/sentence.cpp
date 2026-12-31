@@ -16,18 +16,29 @@ bool ends_sentence(char c) {
     return c == '.' || c == '!' || c == '?';
 }
 
-// A sentence ends at .!? followed by whitespace. Requiring the whitespace is what
-// keeps an ellipsis or a decimal from splitting, and it means the last sentence of
-// a reply never completes here -- flush() is what releases it, which is correct,
-// because until the reply ends there is no way to know the full stop was final.
-//
-// An abbreviation followed by a space would split wrongly. In this dialogue that
-// has not come up, and the length floor absorbs the short cases; if it starts
-// happening, the fix belongs here rather than in the caller.
+// 3-byte UTF-8 CJK sentence terminators: U+3002 (。), U+FF01 (！), U+FF1F (？).
+bool is_cjk_stop(std::string_view s, std::size_t i) {
+    if (i + 2 >= s.size()) return false;
+    const unsigned char b0 = static_cast<unsigned char>(s[i]);
+    const unsigned char b1 = static_cast<unsigned char>(s[i + 1]);
+    const unsigned char b2 = static_cast<unsigned char>(s[i + 2]);
+    if (b0 == 0xE3 && b1 == 0x80 && b2 == 0x82) return true;  // 。
+    if (b0 == 0xEF && b1 == 0xBC && (b2 == 0x81 || b2 == 0x9F)) return true;  // ！ ？
+    return false;
+}
+
+// A sentence ends at .!? followed by whitespace, or at a CJK full-width sentence
+// terminator (。！？) followed by at least one more byte (Japanese/Chinese do not put
+// spaces between sentences). Requiring following text keeps an ellipsis or a decimal
+// from splitting, and ensures the last sentence of a reply is released by flush().
 std::size_t sentence_end(std::string_view s, std::size_t least_chars) {
-    for (std::size_t i = 0; i + 1 < s.size(); ++i) {
-        if (!ends_sentence(s[i]) || !is_space(s[i + 1])) continue;
-        if (i + 1 >= least_chars) return i + 1;
+    for (std::size_t i = 0; i < s.size(); ++i) {
+        if (i + 1 < s.size() && ends_sentence(s[i]) && is_space(s[i + 1])) {
+            if (i + 1 >= least_chars) return i + 1;
+        } else if (is_cjk_stop(s, i) && i + 3 < s.size()) {
+            // Avoid splitting inside a run of repeated CJK punctuation (e.g. ？！).
+            if (!is_cjk_stop(s, i + 3) && i + 3 >= least_chars) return i + 3;
+        }
     }
     return std::string_view::npos;
 }

@@ -1268,6 +1268,14 @@ void append_lua_core(std::string& s, const std::string& g, const std::string& mo
     s += "\tpcall(function() System.AddCCommand(\"" + std::string(kGraphCommand) + "\", \"" + g +
          ".GraphSaid(%%)\", \"the quest graph's word to the mod\") end)\n";
     s += "\t" + g + ".Log(\"BRIDGE console registered \" .. n .. \" of \" .. #" + g + ".consoleCommands .. \" commands\")\n";
+    s += "\tlocal langText, langAudio = \"\", \"\"\n";
+    s += "\tif System ~= nil and System.GetCVar ~= nil then\n";
+    s += "\t\tpcall(function() langText = tostring(System.GetCVar(\"g_language\") or \"\") end)\n";
+    s += "\t\tpcall(function() langAudio = tostring(System.GetCVar(\"g_languageAudio\") or \"\") end)\n";
+    s += "\tend\n";
+    s += "\tif langText ~= \"\" or langAudio ~= \"\" then\n";
+    s += "\t\t" + g + ".Log(\"BRIDGE lang text=\" .. langText .. \" audio=\" .. langAudio)\n";
+    s += "\tend\n";
     s += "\treturn n\n";
     s += "end\n";
     s += "\n";

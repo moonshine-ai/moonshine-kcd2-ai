@@ -32,6 +32,7 @@ constexpr std::string_view kHook = "BRIDGE hook ";
 constexpr std::string_view kSwitches = "BRIDGE switches";
 constexpr std::string_view kConsole = "BRIDGE console ";
 constexpr std::string_view kConsoleLine = "BRIDGE console line ";
+constexpr std::string_view kLang = "BRIDGE lang ";
 // The menu's say row went live, and stopped being: "BRIDGE say start voice" (the talk
 // button, the microphone) or "BRIDGE say start typed" (the row picked, the keyboard), then
 // "BRIDGE say stop -- sent" (or back, moved, conversation over). A mod from before the two
@@ -316,6 +317,20 @@ Event classify(std::string_view line) {
     if (const std::size_t at = line.find(kConsoleLine); at != std::string_view::npos) {
         Event event{Marker::ConsoleLine, 0, {}};
         event.said = std::string(trim(line.substr(at + kConsoleLine.size())));
+        return event;
+    }
+    if (const std::size_t at = line.find(kLang); at != std::string_view::npos) {
+        Event event{Marker::Lang, 0, {}};
+        const std::string_view rest = line.substr(at + kLang.size());
+        auto tok_after = [&](std::string_view key) -> std::string {
+            const std::size_t p = rest.find(key);
+            if (p == std::string_view::npos) return {};
+            const std::string_view tail = rest.substr(p + key.size());
+            const std::size_t sp = tail.find_first_of(" \t\r\n");
+            return std::string(sp == std::string_view::npos ? tail : tail.substr(0, sp));
+        };
+        event.intent = tok_after("text=");
+        event.said = tok_after("audio=");
         return event;
     }
     if (const std::size_t at = line.find(kConsole); at != std::string_view::npos) {

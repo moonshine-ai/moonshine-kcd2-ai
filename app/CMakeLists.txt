@@ -184,6 +184,7 @@ if(MOONSHINE_LLAMA)
 endif()
 
 add_library(moonshine_core STATIC
+    src/language.cpp
     src/prompt.cpp
     src/sentence.cpp
     src/prefill.cpp
@@ -465,6 +466,7 @@ endif()
 enable_testing()
 add_executable(moonshine_tests
     tests/test_main.cpp
+    tests/test_language.cpp
     tests/test_prompt.cpp
     tests/test_sentence.cpp
     tests/test_prefill.cpp

@@ -1,4 +1,5 @@
 #include "voice.h"
+#include "language.h"
 
 #include "lipsync.h"
 #include "phrase_cache.h"
@@ -1578,7 +1579,7 @@ struct Speaker::Impl {
             std::lock_guard<std::mutex> held(mutex);
             while (made.size() >= kKeptMade) made.pop_front();
             made.push_back({key, job.actor, std::move(hit->pcm), hit->rate, {}, true});
-            std::cerr << "voice: cached, ready: " << key.substr(0, 60)
+            std::cerr << "voice: cached, ready: " << utf8_truncate(key, 60)
                       << (key.size() > 60 ? "..." : "") << "\n";
             return true;
         }
@@ -1683,13 +1684,13 @@ struct Speaker::Impl {
             }
             std::cerr << "voice: " << (handed ? "hushed" : forgotten ? "dropped, the look moved on,"
                                                                      : "set aside for a line wanted now")
-                      << " " << took << "s into being made ahead: " << key.substr(0, 60)
+                      << " " << took << "s into being made ahead: " << utf8_truncate(key, 60)
                       << (key.size() > 60 ? "..." : "") << "\n";
             return false;
         }
         if (pcm.empty() || rate <= 0) return true;
         std::cerr << "voice: made ahead in " << took << "s" << (handed ? " and spoken" : "")
-                  << ": " << key.substr(0, 60) << (key.size() > 60 ? "..." : "") << "\n";
+                  << ": " << utf8_truncate(key, 60) << (key.size() > 60 ? "..." : "") << "\n";
         std::lock_guard<std::mutex> held(mutex);
         while (made.size() >= kKeptMade) made.pop_front();
         made.push_back({key, job.actor, std::move(pcm), rate, std::move(words)});
