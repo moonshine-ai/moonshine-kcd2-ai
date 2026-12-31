@@ -434,6 +434,11 @@ function M.WlifeNicheValid(taxon, species, hour, isDark, rain, openAir, indoors,
 		if species == "house_spider" then
 			return true
 		end
+		-- Fade out exterior roof-eave (`CO`/`GO`) webs when Henry steps inside a building or roofed shed
+		-- so indoor cobwebs can immediately claim ambient pool slots!
+		if indoors then
+			return false
+		end
 		return openAir and (not isRaining)
 	elseif taxon == "mammal" then
 		if species == "hedgehog" then
@@ -602,6 +607,7 @@ local kCleanedRoomMarkers = {
 	"structures/living/", "structures/municipal/", "structures/industrial/spa",
 	"structures/theological/church", "structures/theological/monaster",
 	"house", "cottage", "dwelling", "tavern", "pub_", "inn_", "bedroom", "kitchen", "parlour",
+	"door_house", "door_burgher",
 	"bed_rich", "bed_middle", "bed_poor", "bed_inn", "bed_burgher", "bed_noble", "[bed/",
 	"bedtable", "table_tavern", "table_dice", "table_rich", "table_middle", "table_eating", "[table/",
 	"chair_high", "chair_rich", "[chair/", "bench_tavern", "cupboard", "wardrobe", "almara",
@@ -614,9 +620,24 @@ local kOutbuildingMarkers = {
 	"structures/industrial/granar", "structures/industrial/mill", "structures/defensive/gatehouse",
 	"structures/defensive/watchtower", "ammo_depot",
 	"barn", "stable", "shed", "granary", "outhouse", "outbuilding", "watermill", "windmill",
+	"stodola", "kolna", "kulna", "chliv", "chlev", "staj", "sypka", "kadibudka", "lean_to", "leanto",
 	"millstone", "manger", "trough", "hay", "straw", "pitchfork", "dung", "manure",
 	"wheelbarrow", "wagon", "cart", "coop", "henhouse", "pigsty", "cowshed", "woodshed", "ruin",
-	"horse", "cow", "cattle", "pig", "sheep", "chicken", "hen",
+	"woodpile", "sawhorse", "horse", "cow", "cattle", "pig", "sheep", "chicken", "hen",
+}
+
+local kHabSkipClasses = {
+	NavigationSeedPoint = true,
+	TagPoint = true,
+	AIAnchor = true,
+	SmartObject = true,
+	SchedulerHub = true,
+	AreaBox = true,
+	AudioTriggerSpot = true,
+	ParticleEffect = true,
+	Player = true,
+	Torch = true,
+	MoonshineTorch = true,
 }
 
 local function wlifeMatchAny(hay, needles)
@@ -627,19 +648,68 @@ local function wlifeMatchAny(hay, needles)
 	return false
 end
 
-local function wlifeEntityTagString(e)
-	if e == nil then return "" end
-	local nm = tostring(e.GetName and e:GetName() or "")
-	local cls = tostring(e.class or "")
+local function wlifeEntityTagString(e, cls, nm)
 	local mdl = ""
-	local props = e.Properties or e.properties
-	if type(props) == "table" then
-		mdl = tostring(props.object_Model or props.fileModel or "")
+	-- Avoid expensive C++ `e.Properties` ScriptTable marshaling on light/NPC/item entities whose
+	-- prefab path is already embedded in `nm` (e.g. `rl_shed_kh_c_1[structures/industrial/sheds/...]`);
+	-- still inspect plain-table mock entities in harness tests and unbracketed static props!
+	if string.find(nm, "[", 1, true) == nil then
+		local rawP = (type(e) == "table") and (rawget(e, "Properties") or rawget(e, "properties")) or nil
+		if type(rawP) == "table" then
+			mdl = tostring(rawP.object_Model or rawP.fileModel or "")
+		elseif cls == "BasicEntity" or cls == "AnimObject" or cls == "RigidBodyEx" or cls == "" then
+			local props = e.Properties or e.properties
+			if type(props) == "table" then
+				mdl = tostring(props.object_Model or props.fileModel or "")
+			end
+		end
+	end
+	if mdl == "" then
+		return string.lower(nm .. " " .. cls)
 	end
 	return string.lower(nm .. " " .. cls .. " " .. mdl)
 end
 
--- Classify an indoor point `p`:
+local function wlifeHabCellKey(p)
+	local gx = math.floor(p.x / 6.0) + 2048
+	local gy = math.floor(p.y / 6.0) + 2048
+	local gz = math.floor(p.z / 2.4) + 1024
+	return (gx * 4096 + gy) * 2048 + gz
+end
+
+function M.WlifeLookupCachedHabitat(p)
+	if p == nil or M.wlifeIndoorHabCache == nil or type(M.wlifeHabGrid) ~= "table" then
+		return nil
+	end
+	local tz = M.WlifeTerrainZ(p.x, p.y)
+	if tz ~= nil and p.z <= tz - 1.10 then
+		return "cellar"
+	end
+	return M.wlifeHabGrid[wlifeHabCellKey(p)]
+end
+
+-- Fast 1-ray (`~0.008 ms`) physical roof check for open-fronted sheds, woodsheds, lean-tos, and
+-- half-labelled barns where KCD2's `XGenAIModule.IsPointInAreaWithLabel(p, "interior")` is `false`
+-- even though Henry is standing directly under a low wooden roof!
+function M.WlifePlayerUnderRoof(pp, me, indoors)
+	if indoors then return true end
+	if pp == nil then return false end
+	local now = M.Now()
+	local rc = M.wlifeRoofCache
+	if rc ~= nil and now < rc.untilAt then
+		local dx, dy, dz = pp.x - rc.x, pp.y - rc.y, pp.z - rc.z
+		if dx * dx + dy * dy < 0.64 and dz * dz < 0.36 then
+			return rc.val
+		end
+	end
+	local skipId = me and me.id or nil
+	local hit = wlifeStaticRay({ x = pp.x, y = pp.y, z = pp.z + 0.65 }, { x = 0, y = 0, z = 3.85 }, skipId)
+	local under = (hit ~= nil and hit.dist >= 1.05 and hit.dist <= 3.85 and (hit.normal.z or 0) < -0.24)
+	M.wlifeRoofCache = { x = pp.x, y = pp.y, z = pp.z, untilAt = now + 0.85, val = under }
+	return under
+end
+
+-- Classify an indoor / roofed point `p`:
 --   - `"cellar"`:      underground cellars, wine basements, crypts, dungeons, and hillside vaults
 --                      (allowed even beneath active taverns, shops, and burgher houses!).
 --   - `"outbuilding"`: barns, stables, sheds, granaries, mills, gatehouses, ruins, and open farm lean-tos
@@ -653,6 +723,10 @@ function M.WlifeIndoorWebHabitat(p, me)
 		return "cellar"
 	end
 
+	-- Resetting `M.wlifeIndoorHabCache = nil` (used by unit tests & level resets) also flushes `wlifeHabGrid`.
+	if M.wlifeIndoorHabCache == nil then
+		M.wlifeHabGrid = {}
+	end
 	local now = M.Now()
 	local hc = M.wlifeIndoorHabCache
 	if hc ~= nil and now < hc.untilAt then
@@ -662,32 +736,50 @@ function M.WlifeIndoorWebHabitat(p, me)
 		end
 	end
 
+	M.wlifeHabGrid = M.wlifeHabGrid or {}
+	local ckey = wlifeHabCellKey(p)
+	local cached = M.wlifeHabGrid[ckey]
+	if cached ~= nil then
+		local v = (cached ~= false) and cached or nil
+		M.wlifeIndoorHabCache = { x = p.x, y = p.y, z = p.z, untilAt = now + 3.5, val = v }
+		return v
+	end
+
 	local hasCellarEnt = false
 	local hasCleanedRoom = false
 	local hasOutbuilding = false
+	local canBeCellarEnt = (tz == nil or p.z <= tz + 0.65)
 
 	if System ~= nil and System.GetEntitiesInSphere ~= nil then
-		local okE, ents = pcall(System.GetEntitiesInSphere, p, 10.5)
+		local okE, ents = pcall(System.GetEntitiesInSphere, p, 9.5)
 		if okE and type(ents) == "table" then
-			for _, e in ipairs(ents) do
+			for i = 1, #ents do
+				local e = ents[i]
 				if e ~= nil and e ~= me then
-					local ep = e.GetWorldPos and e:GetWorldPos() or e.pos
-					local dz = ep and math.abs((ep.z or p.z) - p.z) or 0.0
-					-- Restrict furniture/structure checks to the SAME floor (`|dz| <= 2.35 m`) so an active
-					-- tavern taproom upstairs never suppresses a cellar below or a stable next door!
-					if dz <= 2.35 then
-						local tag = wlifeEntityTagString(e)
-						if not string.find(tag, "mn_wlife_", 1, true) and not string.find(tag, "mn_bfly_", 1, true) then
-							local d2 = ep and ((ep.x - p.x) ^ 2 + (ep.y - p.y) ^ 2) or 0.0
-							if d2 <= 81.0 and (tz == nil or p.z <= tz + 0.65) and wlifeMatchAny(tag, kCellarMarkers) then
-								hasCellarEnt = true
-								break
-							end
-							if not hasCleanedRoom and wlifeMatchAny(tag, kCleanedRoomMarkers) then
-								hasCleanedRoom = true
-							end
-							if not hasOutbuilding and wlifeMatchAny(tag, kOutbuildingMarkers) then
-								hasOutbuilding = true
+					local cls = tostring(e.class or "")
+					if not kHabSkipClasses[cls] then
+						local nm = tostring(e.GetName and e:GetName() or "")
+						if nm ~= "HolsterItem" and string.sub(nm, 1, 3) ~= "mn_" then
+							local ep = e.GetWorldPos and e:GetWorldPos() or e.pos
+							local dz = ep and math.abs((ep.z or p.z) - p.z) or 0.0
+							-- Restrict furniture/structure checks to the SAME floor (`|dz| <= 2.35 m`) so an active
+							-- tavern taproom upstairs never suppresses a cellar below or a stable next door!
+							if dz <= 2.35 then
+								local tag = wlifeEntityTagString(e, cls, nm)
+								local d2 = ep and ((ep.x - p.x) ^ 2 + (ep.y - p.y) ^ 2) or 0.0
+								if canBeCellarEnt and d2 <= 81.0 and wlifeMatchAny(tag, kCellarMarkers) then
+									hasCellarEnt = true
+									break
+								end
+								if not hasCleanedRoom and wlifeMatchAny(tag, kCleanedRoomMarkers) then
+									hasCleanedRoom = true
+									if not canBeCellarEnt then
+										break
+									end
+								end
+								if not hasOutbuilding and wlifeMatchAny(tag, kOutbuildingMarkers) then
+									hasOutbuilding = true
+								end
 							end
 						end
 					end
@@ -717,6 +809,7 @@ function M.WlifeIndoorWebHabitat(p, me)
 	if result == nil and not hasCleanedRoom and hasOutbuilding then
 		result = "outbuilding"
 	end
+	M.wlifeHabGrid[ckey] = (result ~= nil) and result or false
 	M.wlifeIndoorHabCache = { x = p.x, y = p.y, z = p.z, untilAt = now + 3.5, val = result }
 	return result
 end
@@ -751,13 +844,14 @@ local function wlifeWebAirClear(pt, nrm, skipId)
 	return true
 end
 
-local function wlifeSpotAllowedAndSpaced(pt, playerIndoors, found, existingList, minSepSq)
+local function wlifeSpotAllowedAndSpaced(pt, playerIndoors, found, existingList, minSepSq, isWallOnly)
 	-- When scanning from outdoors, reject rays that enter an indoor volume through an open residential doorway
 	-- (`O(1)` area-label check — never runs `GetEntitiesInSphere` per candidate ray!).
 	if not playerIndoors and M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pt) then
 		return false
 	end
 	local sep2 = minSepSq or (1.80 * 1.80)
+	local wantWall = (isWallOnly == true)
 	for i = 1, #found do
 		local f = found[i]
 		local fp = f.hubApprox or f
@@ -768,7 +862,7 @@ local function wlifeSpotAllowedAndSpaced(pt, playerIndoors, found, existingList,
 	if type(existingList) == "table" then
 		for i = 1, #existingList do
 			local w = existingList[i]
-			if w ~= nil and not w.fadingOut and w.taxon == "spider" and w.pos ~= nil then
+			if w ~= nil and not w.fadingOut and w.taxon == "spider" and ((w.webEnt == nil) == wantWall) and w.pos ~= nil then
 				if (w.pos.x - pt.x) ^ 2 + (w.pos.y - pt.y) ^ 2 + (w.pos.z - pt.z) ^ 2 < sep2 then
 					return false
 				end
@@ -784,11 +878,11 @@ end
 --       1. Wall + flat/sloped-rafter/vault-shoulder ceiling 90-deg corner (`webKind = "corner"`)
 --       2. 90-deg wall-to-wall room / alcove / pillar corner (`webKind = "corner"`, works under curved Gothic/barrel vaults!)
 --       3. Two-anchor open-air horizontal bridge between opposing posts, barrel racks, jambs, or trunks (`webKind = "gap"`)
-function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
+function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList, forceIndoorMode)
 	if pp == nil then return {} end
 	local want = math.max(1, tonumber(maxCount) or 1)
 	local skipId = me and me.id or nil
-	local playerIndoors = (M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp)) or false
+	local playerIndoors = (forceIndoorMode == true) or (M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp)) or false
 	local origins = { { x = pp.x, y = pp.y, z = pp.z } }
 	if not isWallOnly then
 		-- At most 1 step-out probe (ahead of Henry outdoors, rotating alcove angle indoors) so narrow porch/jamb gaps
@@ -824,7 +918,7 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
 
 	for oi = 1, #origins do
 		local org = origins[oi]
-		local zProbes = isWallOnly and { org.z + 1.25 } or ((oi == 1) and { org.z + 1.35, org.z + 2.32 } or { org.z + 2.25 })
+		local zProbes = isWallOnly and { org.z + 1.25 } or ((oi == 1) and { org.z + 1.35, org.z + 2.18 } or { org.z + 1.95 })
 		for _, zProbe in ipairs(zProbes) do
 			for a = 0, nAng - 1 do
 				local ang = a * angStep
@@ -837,23 +931,23 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
 						nx, ny = nx / nl, ny / nl
 						if isWallOnly then
 							local wp = { x = hit.pos.x + nx * 0.008, y = hit.pos.y + ny * 0.008, z = hit.pos.z }
-							if wlifeSpotAllowedAndSpaced(wp, playerIndoors, found, existingList, 2.25) then
+							if wlifeSpotAllowedAndSpaced(wp, playerIndoors, found, existingList, 2.25, true) then
 								found[#found + 1] = { x = wp.x, y = wp.y, z = wp.z, normal = { x = nx, y = ny, z = 0 }, hubApprox = wp }
 								if #found >= want then return found end
 							end
 						else
 							-- Priority 1A: Wall + ceiling / beam / eave / sloped barn rafter / cellar arch shoulder corner!
 							local pNear = { x = hit.pos.x + nx * 0.06, y = hit.pos.y + ny * 0.06, z = hit.pos.z }
-							local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 1.65 }, skipId)
+							local ceilHit = wlifeStaticRay(pNear, { x = 0, y = 0, z = 2.15 }, skipId)
 							local addedThisRay = false
 							if ceilHit ~= nil and ceilHit.dist >= 0.16 and ceilHit.normal.z < -0.26 then
 								local ceilZ = ceilHit.pos.z
 								local verifiedOut = 0.0
 								local lastOutZ = ceilZ
 								for _, testOut in ipairs({ 0.32, 0.48 }) do
-									local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.36 }
-									local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.76 }, skipId)
-									if cOut ~= nil and (cOut.pos.z - ceilZ) >= -0.34 and (cOut.pos.z - ceilZ) <= 0.22 then
+									local pOut = { x = hit.pos.x + nx * testOut, y = hit.pos.y + ny * testOut, z = ceilZ - 0.44 }
+									local cOut = wlifeStaticRay(pOut, { x = 0, y = 0, z = 0.92 }, skipId)
+									if cOut ~= nil and (cOut.pos.z - ceilZ) >= -0.44 and (cOut.pos.z - ceilZ) <= 0.36 then
 										verifiedOut = testOut
 										lastOutZ = cOut.pos.z
 									else
@@ -862,7 +956,7 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
 								end
 								if verifiedOut >= 0.32 then
 									local span = math.min(0.58, verifiedOut * 0.98)
-									local slopeAng = math.max(-0.52, math.min(0.22, math.atan2(lastOutZ - ceilZ, verifiedOut)))
+									local slopeAng = math.max(-0.62, math.min(0.30, math.atan2(lastOutZ - ceilZ, verifiedOut)))
 									local ca, sa = math.cos(slopeAng), math.sin(slopeAng)
 									local e1 = { x = nx * ca, y = ny * ca, z = sa }
 									local e2 = { x = nx * sa, y = ny * sa, z = -ca }
@@ -1127,13 +1221,13 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 	for bx = bxMin, bxMax do
 		for by = byMin, byMax do
 			local key = bx * 4096 + by
+			local cell = parsedLv[key]
 			local raw = lvTbl[key]
-			if raw ~= nil then
-				local cell = parsedLv[key]
-				if cell == nil then
-					cell = wlifeParseWebCell(raw)
-					parsedLv[key] = cell
-				end
+			if cell == nil and raw ~= nil then
+				cell = wlifeParseWebCell(raw)
+				parsedLv[key] = cell
+			end
+			if cell ~= nil then
 				for i = 1, #cell do
 					local sp = cell[i]
 					if not sp._invalidGap and (sp.isWallOnly == (isWallOnly == true)) and (sp.isIndoorWeb == (isIndoor == true)) then
@@ -1168,9 +1262,10 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 			end
 		end
 		if ok and type(existingList) == "table" then
+			local wantWall = (isWallOnly == true)
 			for j = 1, #existingList do
 				local w = existingList[j]
-				if w ~= nil and not w.fadingOut and w.taxon == "spider" and w.pos ~= nil then
+				if w ~= nil and not w.fadingOut and w.taxon == "spider" and ((w.webEnt == nil) == wantWall) and w.pos ~= nil then
 					if (w.pos.x - h.x) ^ 2 + (w.pos.y - h.y) ^ 2 + (w.pos.z - h.z) ^ 2 < sep2 then
 						ok = false
 						break
@@ -1189,6 +1284,127 @@ end
 function M.WlifeFindSpiderSpot(pp, me, isIndoor)
 	local list = M.WlifeFindSpiderSpots(pp, me, isIndoor, 1, M.wlifeActive)
 	return list[1]
+end
+
+-- Permanently cache dynamically discovered outbuilding/cellar spots into `M.wlifeWebParsed[lv]`
+-- so subsequent visits to the same unseeded shed/barn/cellar run in O(1) (`0` rays, `0` spheres)!
+function M.WlifeCacheDiscoveredSpots(lv, spots, isIndoor, isWallOnly)
+	if lv == nil or type(spots) ~= "table" or #spots == 0 then return 0 end
+	local tbl = rawget(_G, "MoonshineSpiderWebs")
+	local bsz = (type(tbl) == "table" and tonumber(tbl.bucketM)) or 32
+	local lvTbl = (type(tbl) == "table" and type(tbl[lv]) == "table") and tbl[lv] or nil
+	M.wlifeWebParsed = M.wlifeWebParsed or {}
+	local parsedLv = M.wlifeWebParsed[lv]
+	if parsedLv == nil then
+		parsedLv = {}
+		M.wlifeWebParsed[lv] = parsedLv
+	end
+	local added = 0
+	for i = 1, #spots do
+		local sp = spots[i]
+		if sp ~= nil then
+			sp.isIndoorWeb = (isIndoor == true)
+			sp.isWallOnly = (isWallOnly == true)
+			local h = sp.hubApprox or sp
+			local bx = math.floor(h.x / bsz)
+			local by = math.floor(h.y / bsz)
+			local key = bx * 4096 + by
+			local cell = parsedLv[key]
+			if cell == nil then
+				cell = (lvTbl ~= nil and lvTbl[key] ~= nil) and wlifeParseWebCell(lvTbl[key]) or {}
+				parsedLv[key] = cell
+			end
+			local dup = false
+			for j = 1, #cell do
+				local ex = cell[j]
+				if (ex.isWallOnly == sp.isWallOnly) and (ex.isIndoorWeb == sp.isIndoorWeb) then
+					local eh = ex.hubApprox or ex
+					if (eh.x - h.x) ^ 2 + (eh.y - h.y) ^ 2 + (eh.z - h.z) ^ 2 < 2.25 then
+						dup = true
+						break
+					end
+				end
+			end
+			if not dup then
+				cell[#cell + 1] = sp
+				added = added + 1
+			end
+		end
+	end
+	return added
+end
+
+-- Evict/fade out up to `countNeeded` outdoor creatures from `M.ambientPool` (furthest from `pp` first)
+-- so indoor cellar/shed/outbuilding cobwebs always claim pool slots immediately even when open doorways
+-- keep outdoor moths, butterflies, or hedgehogs active!
+function M.WlifeEvictOutdoorForIndoor(pp, now, countNeeded)
+	local need = math.floor(tonumber(countNeeded) or 0)
+	if need <= 0 or type(M.ambientPool) ~= "table" or M.StartAmbientFadeOut == nil then return 0 end
+	local ref = pp or { x = 0, y = 0, z = 0 }
+	local cands = {}
+	for i = 1, #M.ambientPool do
+		local r = M.ambientPool[i]
+		if r ~= nil and not r.fadingOut
+			and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r))
+			and r ~= M.bflyHandButterfly
+			and not r.isIndoorWeb
+			and r.species ~= "house_spider" then
+			local rp = r.pos or ref
+			local d2 = (rp.x - ref.x) ^ 2 + (rp.y - ref.y) ^ 2 + ((rp.z - ref.z) * 0.5) ^ 2
+			cands[#cands + 1] = { rec = r, d2 = d2 }
+		end
+	end
+	table.sort(cands, function(a, b) return a.d2 > b.d2 end)
+	local evicted = 0
+	for i = 1, math.min(need, #cands) do
+		if M.StartAmbientFadeOut(cands[i].rec, now, M.ambientFadeOutSec) then
+			evicted = evicted + 1
+		end
+	end
+	return evicted
+end
+
+-- Deferred quiet-frame room probe for sheds, woodsheds, barns, stables, and cellars that lack
+-- prebaked `CI` seeds in `MoonshineSpiderWebs[lv]`. Runs `75 ms` off `WatchTick` (at most once
+-- per `7m x 7m x 2.5m` room cell per session, with 1 streaming-settle retry if 0 walls were ready!)
+-- so outdoor exploration has zero frame spikes.
+function M.WlifeProbeUnseededRoom(lv, rkey)
+	M.wlifeRoomProbePending = false
+	if not M.wlifeEnabled or M.bflyHandMode or lv == nil then return end
+	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
+	local me = M.Player()
+	local pp = me and me.GetWorldPos and me:GetWorldPos() or nil
+	if me == nil or pp == nil then return end
+	local indoors = M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp) or false
+	local underRoof = M.WlifePlayerUnderRoof(pp, me, indoors)
+	local hab = nil
+	local addedWebs, addedWall = 0, 0
+	if underRoof then
+		hab = M.WlifeIndoorWebHabitat(pp, me)
+		if hab == "outbuilding" or hab == "cellar" then
+			M.wlifePlayerInShelter = true
+			local spots = M.WlifeFindSpiderSpots(pp, me, false, M.wlifeMaxIndoorWebs or 3, M.wlifeActive, true)
+			local wallSpots = M.WlifeFindSpiderSpots(pp, me, true, 1, M.wlifeActive, true)
+			addedWebs = M.WlifeCacheDiscoveredSpots(lv, spots, true, false)
+			addedWall = M.WlifeCacheDiscoveredSpots(lv, wallSpots, true, true)
+			-- If streaming physics wasn't ready yet right after a fast arrival (`addedWebs == 0`), allow 1 retry!
+			if addedWebs == 0 and rkey ~= nil then
+				M.wlifeRoomRetries = M.wlifeRoomRetries or {}
+				local tries = (M.wlifeRoomRetries[rkey] or 0) + 1
+				M.wlifeRoomRetries[rkey] = tries
+				if tries < 2 and M.wlifeProbedRooms and M.wlifeProbedRooms[lv] then
+					M.wlifeProbedRooms[lv][rkey] = nil
+				end
+			end
+		end
+	end
+	if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("WlifeProbeUnseededRoom", M.CpuClockMs() - cpuT0,
+			string.format("hab=%s webs=%d wall=%d", tostring(hab), addedWebs, addedWall))
+	end
+	if addedWebs > 0 or addedWall > 0 then
+		M.UpdateWildlife(pp)
+	end
 end
 
 -- Detect a nearby vertical outdoor tree trunk (`diameter ~0.22..1.25 m`, hits at both `gz+1.2m` and `gz+2.8m`).
@@ -1885,6 +2101,18 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		clipSpeed = 1.0,
 		onFadeDone = wlifeRemoveAuxiliary,
 	}
+	if w.isIndoorWeb then
+		-- Protect indoor cobwebs in Henry's current shed/barn/cellar (`<= 12 m`) from being
+		-- evicted by outdoor moths, butterflies, or mammals while `openAir == true`!
+		w.isProtected = function(rec)
+			if not M.wlifePlayerInShelter or rec == nil or rec.pos == nil then return false end
+			local meP = M.Player ~= nil and M.Player() or nil
+			local curP = meP and meP.GetWorldPos and meP:GetWorldPos() or nil
+			if curP == nil then return false end
+			local dx, dy = rec.pos.x - curP.x, rec.pos.y - curP.y
+			return (dx * dx + dy * dy) <= 144.0 and math.abs(rec.pos.z - curP.z) <= 4.2
+		end
+	end
 
 	M.WlifePlayClip(w, spec.idleClip, 1.0, 0.14, true)
 	M.wlifeActive[#M.wlifeActive + 1] = w
@@ -2630,6 +2858,12 @@ function M.CleanupAllWildlife(why)
 	M.wlifeWaterScanAt = 0
 	M.wlifeWaterOrigin = nil
 	M.wlifeIndoorHabCache = nil
+	M.wlifeHabGrid = nil
+	M.wlifeRoofCache = nil
+	M.wlifeProbedRooms = nil
+	M.wlifeRoomRetries = nil
+	M.wlifeRoomProbePending = false
+	M.wlifePlayerInShelter = false
 	M.wlifeWebParsed = nil
 	M.wlifeSpiderScanAt = 0
 	M.wlifeSpiderScanPos = nil
@@ -2684,12 +2918,13 @@ function M.WlifeFastTick(gen)
 		return
 	end
 
+	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
 	local now = M.Now()
 	M.wlifeTickAt = now
 	local hour = M.BflyWorldHour ~= nil and M.BflyWorldHour() or 12.0
 	local isDark = M.BflyIsDark ~= nil and M.BflyIsDark(hour) or false
 	local rain = M.BflyRainIntensity ~= nil and M.BflyRainIntensity() or 0.0
-	local indoors = M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp) or false
+	local indoors = (M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp) or false) or (M.wlifePlayerInShelter == true)
 	local openAir = (M.BflyPlayerNearOpenAir == nil) or M.BflyPlayerNearOpenAir(pp, me)
 
 	local kept = {}
@@ -2726,6 +2961,9 @@ function M.WlifeFastTick(gen)
 	else
 		M.wlifeTickRunning = false
 	end
+	if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+		M.RecordCpuMs("WlifeFastTick", M.CpuClockMs() - cpuT0)
+	end
 end
 
 function M.WlifeEnsureFastTick()
@@ -2744,10 +2982,17 @@ end
 function M.UpdateWildlife(pp)
 	if not M.wlifeEnabled or pp == nil then return end
 	if M.bflyHandMode then return end
+	local cpuT0 = M.CpuClockMs ~= nil and M.CpuClockMs() or nil
+	local function finishCpu()
+		if cpuT0 ~= nil and M.RecordCpuMs ~= nil then
+			M.RecordCpuMs("UpdateWildlife", M.CpuClockMs() - cpuT0)
+		end
+	end
 	local me = M.Player()
 	local lv = M.BflyCurrentLevelName ~= nil and M.BflyCurrentLevelName(pp) or nil
 	if me == nil or lv == nil then
 		if #M.wlifeActive > 0 then M.CleanupAllWildlife("no_level") end
+		finishCpu()
 		return
 	end
 
@@ -2758,13 +3003,44 @@ function M.UpdateWildlife(pp)
 	local isRaining = rain > (M.bflyMaxRainIntensity or 0.005)
 	local indoors = M.BflyPointIndoors ~= nil and M.BflyPointIndoors(pp) or false
 	local openAir = (M.BflyPlayerNearOpenAir == nil) or M.BflyPlayerNearOpenAir(pp, me)
+	local hasPrebaked = M.WlifeHasPrebakedWebs(lv)
+	local underRoof = M.WlifePlayerUnderRoof(pp, me, indoors)
+
+	-- O(1) prebaked / session-cached indoor web lookup (`0` raycasts and `0` sphere scans when `indoors == true`!)
+	local preInSpots = (hasPrebaked and underRoof) and M.WlifePrebakedSpiderSpots(lv, pp, true, false, (M.wlifeMaxIndoorWebs or 3) + 3, M.wlifeActive) or nil
+	local cachedHab = underRoof and M.WlifeLookupCachedHabitat(pp) or nil
+	local inShelter = indoors
+		or (preInSpots ~= nil and #preInSpots > 0)
+		or (underRoof and (cachedHab == "outbuilding" or cachedHab == "cellar"))
+	if cachedHab == false then
+		inShelter = false
+	end
+	M.wlifePlayerInShelter = inShelter
 
 	local kept = {}
-	local counts = { odonata = 0, amphibian = 0, reptile = 0, spider = 0, web = 0, houseSpider = 0, mammal = 0, glowworm = 0 }
+	local counts = {
+		odonata = 0, amphibian = 0, reptile = 0, spider = 0,
+		inWeb = 0, outWeb = 0, houseSpider = 0, mammal = 0, glowworm = 0,
+	}
+	local despawnSq = (M.wlifeDespawnM or 25.0) ^ 2
 	for i = 1, #M.wlifeActive do
 		local w = M.wlifeActive[i]
-		if M.AmbientEntityLive == nil or M.AmbientEntityLive(w) then
-			if not w.fadingOut and not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors, w) then
+		local wp = w and w.pos or nil
+		local d2 = wp and ((wp.x - pp.x) ^ 2 + (wp.y - pp.y) ^ 2) or 0.0
+		local dz = wp and math.abs((wp.z or pp.z) - pp.z) or 0.0
+		if d2 > despawnSq or dz > 14.0 then
+			wlifeRemoveAuxiliary(w)
+			if M.BflyRemoveEntity ~= nil then
+				M.BflyRemoveEntity(w.ent)
+				if w.name ~= nil then M.BflyRemoveEntity(w.name) end
+			end
+			w.ent = nil
+		elseif M.AmbientEntityLive == nil or M.AmbientEntityLive(w) then
+			-- Room-local indoor cobweb / house_spider range (`13.5 m` horizontal, `4.2 m` vertical):
+			-- fading out when Henry walks to a neighboring farmyard shed or climbs upstairs frees
+			-- `counts.inWeb` immediately for the new building!
+			local outOfRoom = (w.isIndoorWeb or w.species == "house_spider") and (d2 > 182.25 or dz > 4.2)
+			if not w.fadingOut and (outOfRoom or not M.WlifeNicheValid(w.taxon, w.species, hour, isDark, rain, openAir, indoors or inShelter, w)) then
 				if M.StartAmbientFadeOut ~= nil then M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec) end
 			end
 			kept[#kept + 1] = w
@@ -2774,7 +3050,11 @@ function M.UpdateWildlife(pp)
 				elseif w.taxon == "spider" then
 					counts.spider = counts.spider + 1
 					if w.webEnt ~= nil then
-						counts.web = counts.web + 1
+						if w.isIndoorWeb then
+							counts.inWeb = counts.inWeb + 1
+						else
+							counts.outWeb = counts.outWeb + 1
+						end
 					else
 						counts.houseSpider = counts.houseSpider + 1
 					end
@@ -2794,72 +3074,118 @@ function M.UpdateWildlife(pp)
 		return math.max(0, maxGlobal - active)
 	end
 
-	-- 1. INDOOR HABITATS (O(1) pregenerated table lookup in `MoonshineSpiderWebs[lv]` — ZERO runtime raycasts
-	--    and ZERO runtime `GetEntitiesInSphere` calls; falls back to dynamic scanner only in synthetic unit tests!):
-	local hasPrebaked = M.WlifeHasPrebakedWebs(lv)
-	if indoors then
+	-- 1. INDOOR & ROOFED OUTBUILDING HABITATS (cellars, barns, stables, sheds, woodsheds, lean-tos):
+	--    - Uses O(1) `MoonshineSpiderWebs[lv]` + `M.wlifeWebParsed[lv]` lookup first (`0` rays, `0` spheres!).
+	--    - Evicts distant outdoor creatures (`WlifeEvictOutdoorForIndoor`) when open doorways keep `ambientPool` full!
+	--    - If an indoor/roofed room has `0` prebaked spots, schedules a one-shot `75 ms` quiet-frame probe
+	--      (`WlifeProbeUnseededRoom`, at most once per `7m` room cell per session) that caches discovered spots!
+	if underRoof then
 		local maxInWebs = M.wlifeMaxIndoorWebs or 3
-		local needWebs = math.min(slotsLeft(), math.max(0, maxInWebs - counts.web))
+		local wantInWebs = math.max(0, maxInWebs - counts.inWeb)
 		if hasPrebaked then
-			if needWebs > 0 then
-				local spots = M.WlifePrebakedSpiderSpots(lv, pp, true, false, needWebs + 3, M.wlifeActive)
+			if preInSpots ~= nil and #preInSpots > 0 then
+				if wantInWebs > 0 and slotsLeft() < wantInWebs then
+					M.WlifeEvictOutdoorForIndoor(pp, now, math.min(wantInWebs, #preInSpots) - slotsLeft())
+				end
+				local needWebs = math.min(slotsLeft(), wantInWebs)
 				local spawned = 0
-				for si = 1, #spots do
+				for si = 1, #preInSpots do
 					if spawned >= needWebs or slotsLeft() <= 0 then break end
-					if M.WlifeSpawnSpider("cross_spider", spots[si], pp, now) ~= nil then
+					if M.WlifeSpawnSpider("cross_spider", preInSpots[si], pp, now) ~= nil then
 						spawned = spawned + 1
+						counts.inWeb = counts.inWeb + 1
 					end
 				end
 			end
-			if counts.houseSpider == 0 and slotsLeft() > 0 then
+			if counts.houseSpider == 0 then
 				local wallSpots = M.WlifePrebakedSpiderSpots(lv, pp, true, true, 1, M.wlifeActive)
 				if wallSpots[1] ~= nil then
-					M.WlifeSpawnSpider("house_spider", wallSpots[1], pp, now)
+					if slotsLeft() <= 0 and counts.inWeb < maxInWebs then
+						M.WlifeEvictOutdoorForIndoor(pp, now, 1)
+					end
+					if slotsLeft() > 0 then
+						M.WlifeSpawnSpider("house_spider", wallSpots[1], pp, now)
+					end
+				end
+			end
+			-- If this roofed/indoor room had ZERO prebaked indoor cobwebs, schedule a single quiet-frame
+			-- probe (`75 ms` later, once per `7m x 7m x 2.5m` room cell) so unseeded sheds/barns get webs too!
+			if counts.inWeb == 0 and (preInSpots == nil or #preInSpots == 0) then
+				M.wlifeProbedRooms = M.wlifeProbedRooms or {}
+				local probedLv = M.wlifeProbedRooms[lv]
+				if probedLv == nil then
+					probedLv = {}
+					M.wlifeProbedRooms[lv] = probedLv
+				end
+				local rx = math.floor(pp.x / 7.0) + 2048
+				local ry = math.floor(pp.y / 7.0) + 2048
+				local rz = math.floor(pp.z / 2.5) + 1024
+				local rkey = (rx * 4096 + ry) * 2048 + rz
+				if not probedLv[rkey] and not M.wlifeRoomProbePending then
+					probedLv[rkey] = true
+					M.wlifeRoomProbePending = true
+					wlifeTimer(75, function() M.WlifeProbeUnseededRoom(lv, rkey) end)
 				end
 			end
 			if not openAir then
 				if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+				finishCpu()
 				return
 			end
 		else
 			local indoorHab = M.WlifeIndoorWebHabitat(pp, me)
 			if indoorHab == nil then
-				if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
-				return
-			end
-			local spOrg = M.wlifeSpiderScanPos
-			local canScanWebs = (now >= (M.wlifeSpiderScanAt or 0))
-				or (spOrg == nil)
-				or (((pp.x - spOrg.x) ^ 2 + (pp.y - spOrg.y) ^ 2 + (pp.z - spOrg.z) ^ 2) >= 10.24)
-			if needWebs > 0 and canScanWebs then
-				M.wlifeSpiderScanAt = now + 4.0
-				M.wlifeSpiderScanPos = { x = pp.x, y = pp.y, z = pp.z }
-				local spots = M.WlifeFindSpiderSpots(pp, me, false, needWebs, M.wlifeActive)
-				for si = 1, #spots do
-					if slotsLeft() <= 0 then break end
-					spots[si].isIndoorWeb = true
-					M.WlifeSpawnSpider("cross_spider", spots[si], pp, now)
+				M.wlifePlayerInShelter = false
+				if indoors and not openAir then
+					if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+					finishCpu()
+					return
 				end
-			end
-			if counts.houseSpider == 0 and slotsLeft() > 0 and canScanWebs then
-				local wallSpot = M.WlifeFindSpiderSpot(pp, me, true)
-				if wallSpot ~= nil then
-					M.WlifeSpawnSpider("house_spider", wallSpot, pp, now)
+			else
+				M.wlifePlayerInShelter = true
+				local spOrg = M.wlifeSpiderScanPos
+				local canScanWebs = (now >= (M.wlifeSpiderScanAt or 0))
+					or (spOrg == nil)
+					or (((pp.x - spOrg.x) ^ 2 + (pp.y - spOrg.y) ^ 2 + (pp.z - spOrg.z) ^ 2) >= 10.24)
+				if wantInWebs > 0 and canScanWebs then
+					M.wlifeSpiderScanAt = now + 4.0
+					M.wlifeSpiderScanPos = { x = pp.x, y = pp.y, z = pp.z }
+					local spots = M.WlifeFindSpiderSpots(pp, me, false, wantInWebs, M.wlifeActive, true)
+					if #spots > 0 and slotsLeft() < #spots then
+						M.WlifeEvictOutdoorForIndoor(pp, now, #spots - slotsLeft())
+					end
+					for si = 1, #spots do
+						if slotsLeft() <= 0 then break end
+						spots[si].isIndoorWeb = true
+						if M.WlifeSpawnSpider("cross_spider", spots[si], pp, now) ~= nil then
+							counts.inWeb = counts.inWeb + 1
+						end
+					end
 				end
-			end
-			if not openAir then
-				if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
-				return
+				if counts.houseSpider == 0 and slotsLeft() > 0 and canScanWebs then
+					local wallSpots = M.WlifeFindSpiderSpots(pp, me, true, 1, M.wlifeActive, true)
+					if wallSpots[1] ~= nil then
+						M.WlifeSpawnSpider("house_spider", wallSpots[1], pp, now)
+					end
+				end
+				if not openAir then
+					if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+					finishCpu()
+					return
+				end
 			end
 		end
 	end
 
-	if not openAir then return end
+	if not openAir then
+		finishCpu()
+		return
+	end
 
 	-- 1B. OUTDOOR EAVES / PORCHES / WINDOWS (O(1) pregenerated lookup day or night when dry!)
-	if not indoors and not isRaining and hasPrebaked then
+	if not indoors and not M.wlifePlayerInShelter and not isRaining and hasPrebaked then
 		local maxOutWebs = M.wlifeMaxOutdoorWebs or 2
-		local freeWebSlots = math.min(slotsLeft(), math.max(0, maxOutWebs - counts.web))
+		local freeWebSlots = math.min(slotsLeft(), math.max(0, maxOutWebs - counts.outWeb))
 		if freeWebSlots > 0 then
 			local orbSpots = M.WlifePrebakedSpiderSpots(lv, pp, false, false, freeWebSlots + 3, M.wlifeActive)
 			local spawned = 0
@@ -2885,6 +3211,7 @@ function M.UpdateWildlife(pp)
 			end
 		end
 		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+		finishCpu()
 		return
 	end
 
@@ -2910,6 +3237,7 @@ function M.UpdateWildlife(pp)
 			end
 		end
 		if #M.wlifeActive > 0 then M.WlifeEnsureFastTick() end
+		finishCpu()
 		return
 	end
 
@@ -2970,15 +3298,16 @@ function M.UpdateWildlife(pp)
 	end
 
 	-- 5. OUTDOOR EAVES / PORCHES / WINDOWS / HEDGEROWS (synthetic unit-test fallback when prebaked table is absent)
-	if not indoors and not isRaining and not hasPrebaked then
+	if not indoors and not M.wlifePlayerInShelter and not isRaining and not hasPrebaked then
 		local maxOutWebs = M.wlifeMaxOutdoorWebs or 2
-		local freeWebSlots = math.min(slotsLeft(), math.max(0, maxOutWebs - counts.web))
-		if freeWebSlots == 0 and counts.web == 0 then
+		local freeWebSlots = math.min(slotsLeft(), math.max(0, maxOutWebs - counts.outWeb))
+		if freeWebSlots == 0 and counts.outWeb == 0 then
 			-- Allow a nearby (<6.5 m) exterior eave/window web to claim 1 slot if another ambient entity is >14 m behind Henry
 			local farD = 0.0
 			for i = 1, #(M.ambientPool or {}) do
 				local r = M.ambientPool[i]
-				if not r.fadingOut and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r)) and r ~= M.bflyHandButterfly then
+				local prot = (r == M.bflyHandButterfly) or (r.isProtected ~= nil and r.isProtected(r) == true)
+				if not r.fadingOut and not prot and (M.AmbientEntityLive == nil or M.AmbientEntityLive(r)) then
 					local rp = r.pos or pp
 					local d = math.sqrt((rp.x - pp.x) ^ 2 + (rp.y - pp.y) ^ 2)
 					if d > farD then farD = d end
@@ -3039,4 +3368,5 @@ function M.UpdateWildlife(pp)
 	if #M.wlifeActive > 0 then
 		M.WlifeEnsureFastTick()
 	end
+	finishCpu()
 end

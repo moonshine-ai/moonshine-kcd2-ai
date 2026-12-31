@@ -103,7 +103,9 @@ case("wildlife_odonata_flight_hover_perch_no_shadow_and_weather_guards", functio
 	-- Nightfall fades out diurnal Odonata cleanly
 	E.hour = 22.5
 	E.advance(650)
-	check(#M.wlifeActive == 0, "diurnal Odonata fade out cleanly after nightfall, got " .. tostring(#M.wlifeActive))
+	local odoNight = 0
+	for _, w in ipairs(M.wlifeActive) do if w.taxon == "odonata" then odoNight = odoNight + 1 end end
+	check(odoNight == 0, "diurnal Odonata fade out cleanly after nightfall, got " .. tostring(odoNight))
 
 	-- Rain suppresses Odonata cleanly via smooth fade
 	E.hour = 13.0
@@ -545,6 +547,155 @@ case("wildlife_perf_cache_and_ray_budget", function(E, M, check)
 	E.walls = {}
 	System.GetEntitiesInSphere = origSphere
 	Physics.RayWorldIntersection = origRwi
+end)
+
+case("wildlife_shed_pool_eviction_unseeded_woodshed_and_cpu_budget_warn", function(E, M, check)
+	-- 1. Open-doorway shed (`shed_kh_c1` reproduction: `indoors = true`, `openAir = true`, `MoonshineSpiderWebs`
+	--    has 2 indoor `CI` webs + 2 exterior `CO` eave webs, while `ambientPool` is 5/5 full with 2 moths,
+	--    1 hedgehog, and 2 exterior `CO` webs!). Entering the shed must fade out the exterior `CO` webs +
+	--    furthest outdoor creature and immediately spawn both indoor `CI` cobwebs + `WI` wall spider!
+	setupWaterside(E, M, 2913.6, 1050.4, 79.0, 22.0, -1000)
+	E.indoors = false
+	E.interior = false
+	M.wlifeIgnorePrebaked = false
+	local savedTbl = rawget(_G, "MoonshineSpiderWebs")
+	local bkx = math.floor(2913.6 / 32)
+	local bky = math.floor(1050.4 / 32)
+	_G.MoonshineSpiderWebs = {
+		bucketM = 32,
+		kutnohorsko = {
+			[bkx * 4096 + bky] = table.concat({
+				"CI 2915.68 1049.07 80.99 0.47 -0.871 -0.491 0.007 -0.006 -0.003 -1.000",
+				"CI 2908.95 1050.14 80.60 0.46 0.490 -0.872 0.000 0.739 0.415 -0.531",
+				"WI 2915.47 1049.37 80.28 -0.871 -0.491",
+				"CO 2912.48 1047.13 81.51 0.47 0.471 -0.867 -0.165 -0.079 0.145 -0.986",
+				"CO 2912.97 1053.15 81.95 0.31 -0.425 0.757 -0.497 0.243 -0.433 -0.868",
+			}, "\n"),
+		},
+	}
+
+	-- Fill all 5/5 ambient slots outside the shed first (2 moths + 1 hedgehog + 2 exterior CO webs)
+	M.BflySpawnOne("garden_tiger", { x = 2916.0, y = 1052.0, z = 80.6, topZ = 80.6, code = "A", isAir = true }, M.Now())
+	M.BflySpawnOne("garden_tiger", { x = 2917.5, y = 1048.0, z = 80.6, topZ = 80.6, code = "A", isAir = true }, M.Now())
+	M.WlifeSpawnHedgehog({ x = 2922.2, y = 1055.8, z = 79.0 }, { x = 1, y = 0, z = 0 }, player:GetWorldPos(), M.Now())
+	M.UpdateWildlife(player:GetWorldPos())
+	local outWebBefore = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.webEnt ~= nil and not w.isIndoorWeb and not w.fadingOut then outWebBefore = outWebBefore + 1 end
+	end
+	check(outWebBefore == 2 and M.AmbientActiveCount() == 5,
+		string.format("approaching shed fills 5/5 ambient pool with 2 exterior CO webs (outWeb=%d, active=%d)", outWebBefore, M.AmbientActiveCount()))
+
+	-- Step inside the open-doorway shed (`indoors = true`, while `BflyPlayerNearOpenAir` stays `true`!)
+	E.indoors = true
+	E.interior = true
+	local origOpenAir = M.BflyPlayerNearOpenAir
+	M.BflyPlayerNearOpenAir = function() return true end
+	M.UpdateWildlife(player:GetWorldPos())
+
+	local inWebAfter, outWebLive, wallAfter = 0, 0, 0
+	for _, w in ipairs(M.wlifeActive) do
+		if not w.fadingOut then
+			if w.webEnt ~= nil then
+				if w.isIndoorWeb then inWebAfter = inWebAfter + 1 else outWebLive = outWebLive + 1 end
+			elseif w.species == "house_spider" then
+				wallAfter = wallAfter + 1
+			end
+		end
+	end
+	check(outWebLive == 0, "exterior CO eave webs fade out immediately when Henry steps inside shed (got " .. tostring(outWebLive) .. ")")
+	check(inWebAfter == 2 and wallAfter == 1,
+		string.format("open-doorway shed immediately spawns 2 indoor CI cobwebs + 1 WI wall spider despite full pool (inWeb=%d, wall=%d)", inWebAfter, wallAfter))
+
+	-- Verify subsequent UpdateButterflies while standing in the open-doorway shed does NOT evict the indoor cobwebs!
+	local light = System.SpawnEntity({ class = "Light", name = "Light1[staticlights/lampTableLeather9]", position = { x = 2914.2, y = 1050.8, z = 80.5 }, properties = { bActive = true, Radius = 4.0 } })
+	M.UpdateButterflies(player:GetWorldPos())
+	local inWebKept = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.webEnt ~= nil and w.isIndoorWeb and not w.fadingOut then inWebKept = inWebKept + 1 end
+	end
+	check(inWebKept == 2, "indoor shed cobwebs stay protected against outdoor moth eviction while Henry is inside shed")
+	System.RemoveEntity(light.id)
+	M.BflyPlayerNearOpenAir = origOpenAir
+	M.CleanupAllButterflies("shed_pool_done")
+	M.CleanupAllWildlife("shed_pool_done")
+
+	-- 2. Unseeded & unlabelled open-fronted woodshed (`indoors = false` because no XGenAI interior AreaBox,
+	--    but physical roof slab `2.6 m` overhead + `structures/industrial/sheds/woodshed` entity, and `0`
+	--    prebaked records in `MoonshineSpiderWebs`): `75 ms` quiet-frame probe discovers & caches shed webs!
+	setupWaterside(E, M, 2410.0, 1310.0, 74.0, 14.0, -1000)
+	E.indoors = false
+	E.interior = false
+	M.wlifeIgnorePrebaked = false
+	_G.MoonshineSpiderWebs = { bucketM = 32, kutnohorsko = { [1] = "CO 100.0 100.0 50.0 0.45 1 0 0 0 0 -1" } }
+	local shedEnt = System.SpawnEntity({
+		class = "ReflexLight",
+		name = "rl_1[structures/industrial/sheds/woodshed_a]",
+		position = { x = 2411.0, y = 1310.5, z = 75.4 },
+		properties = {},
+	})
+	E.walls = {
+		{ 2407.8, 1312.4, 2412.5, 1312.4, zMin = 73.8, zMax = 76.8 },
+		{ 2412.5, 1308.0, 2412.5, 1312.4, zMin = 73.8, zMax = 76.8 },
+	}
+	local origRwi = Physics.RayWorldIntersection
+	Physics.RayWorldIntersection = function(from, dir, maxHits, flags, skip1, skip2, hits)
+		-- Simulate wooden shed roof slab at z = 76.55 covering [2407.5..2412.8] x [1307.8..1312.6]
+		if dir.z > 0 and from.x >= 2407.5 and from.x <= 2412.8 and from.y >= 1307.8 and from.y <= 1312.6
+			and from.z < 76.55 and (from.z + dir.z) >= 76.55 then
+			hits[1] = { pos = { x = from.x, y = from.y, z = 76.55 }, normal = { x = 0, y = 0, z = -1 }, dist = 76.55 - from.z }
+			return 1
+		end
+		return origRwi(from, dir, maxHits, flags, skip1, skip2, hits)
+	end
+
+	M.UpdateWildlife(player:GetWorldPos())
+	E.advance(100) -- fire 75 ms quiet-frame `WlifeProbeUnseededRoom`
+	local unseededWebs = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.webEnt ~= nil and w.isIndoorWeb and not w.fadingOut then unseededWebs = unseededWebs + 1 end
+	end
+	check(unseededWebs >= 1, "unseeded open-fronted woodshed under physical roof discovers & spawns indoor cobwebs (got " .. tostring(unseededWebs) .. ")")
+
+	-- Revisit after despawn uses cached `wlifeWebParsed` with ZERO `GetEntitiesInSphere` scans!
+	for _, w in ipairs(M.wlifeActive) do
+		if M.BflyRemoveEntity ~= nil then M.BflyRemoveEntity(w.ent) end
+		if w.webEnt ~= nil and M.BflyRemoveEntity ~= nil then M.BflyRemoveEntity(w.webEnt) end
+	end
+	M.wlifeActive = {}
+	M.ambientPool = {}
+	local origSphere = System.GetEntitiesInSphere
+	local revisitSpheres = 0
+	System.GetEntitiesInSphere = function(...)
+		revisitSpheres = revisitSpheres + 1
+		return origSphere(...)
+	end
+	M.UpdateWildlife(player:GetWorldPos())
+	local cachedSpawned = 0
+	for _, w in ipairs(M.wlifeActive) do
+		if w.webEnt ~= nil and w.isIndoorWeb then cachedSpawned = cachedSpawned + 1 end
+	end
+	check(cachedSpawned >= 1 and revisitSpheres == 0,
+		string.format("revisiting cached woodshed spawns cobwebs in O(1) with 0 sphere scans (webs=%d, sph=%d)", cachedSpawned, revisitSpheres))
+
+	System.GetEntitiesInSphere = origSphere
+	Physics.RayWorldIntersection = origRwi
+	E.walls = {}
+	System.RemoveEntity(shedEnt.id)
+	_G.MoonshineSpiderWebs = savedTbl
+	M.CleanupAllWildlife("woodshed_done")
+
+	-- 3. Verify `> 30 ms` Lua CPU budget guard (`Moonshine.RecordCpuMs`) stays silent on fast ticks
+	--    and logs `WARN Lua CPU budget exceeded` when any tick exceeds `cpuWarnThresholdMs` (30.0 ms)!
+	local prevWarns = M.cpuWarnCount or 0
+	local mark = E.mark()
+	M.RecordCpuMs("UnitTestFastTick", 4.2)
+	check((M.cpuWarnCount or 0) == prevWarns and E.find("WARN Lua CPU budget exceeded", mark) == nil,
+		"sub-30ms Lua execution logs no CPU budget warning")
+	M.RecordCpuMs("UnitTestSlowTick", 34.75, "simulated spike")
+	check((M.cpuWarnCount or 0) == prevWarns + 1 and E.find("WARN Lua CPU budget exceeded in UnitTestSlowTick: 34.75 ms", mark) ~= nil,
+		">30ms Lua execution logs WARN Lua CPU budget exceeded with millisecond timing & detail")
+	M.cpuWarnCount = prevWarns
 end)
 
 return { cases = cases, order = order }

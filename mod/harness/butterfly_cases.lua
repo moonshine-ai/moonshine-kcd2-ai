@@ -894,6 +894,8 @@ case("bfly_non_herb_colorful_flowers_and_runtime_entities_spawn_butterflies", fu
 		string.format("flexible flower stem must track downwind arc (+x, -y, -z), got (%.4f, %.4f, %.4f)", fx0, fy0, fz0))
 
 	local windyBfly = M.BflySpawnOne("swallowtail", { code = "B", x = -448.0, y = -447.0, z = 50.65, topZ = 50.65, lift = 0.60, bendK = 0.076 }, M.Now())
+	windyBfly.state = "perched"
+	windyBfly.stateUntil = M.Now() + 10.0
 	local minY, maxY = 1e9, -1e9
 	for _ = 1, 35 do
 		E.advance(120)

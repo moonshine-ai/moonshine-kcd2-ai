@@ -34,6 +34,46 @@ void append_lua_core(std::string& s, const std::string& g, const std::string& mo
     s += "\t" + g + ".Log(text)\n";
     s += "end\n";
     s += "\n";
+    // High-resolution main-thread Lua CPU budget monitor (`System.GetCurrAsyncTime` QPC clock
+    // with `os.clock` fallback). Emits a prominent `WARN Lua CPU budget exceeded` line to kcd.log
+    // whenever any Moonshine tick or callback exceeds `cpuWarnThresholdMs` (30.0 ms).
+    s += g + ".cpuWarnThresholdMs = 30.0\n";
+    s += g + ".cpuWarnCount = 0\n";
+    s += g + ".cpuPeakMs = 0.0\n";
+    s += g + ".cpuStats = {}\n";
+    s += "function " + g + ".CpuClockMs()\n";
+    s += "\tif System ~= nil and System.GetCurrAsyncTime ~= nil then\n";
+    s += "\t\tlocal t = tonumber(System.GetCurrAsyncTime())\n";
+    s += "\t\tif t ~= nil then return t * 1000.0 end\n";
+    s += "\tend\n";
+    s += "\tif type(os) == \"table\" and os.clock ~= nil then\n";
+    s += "\t\tlocal t = tonumber(os.clock())\n";
+    s += "\t\tif t ~= nil then return t * 1000.0 end\n";
+    s += "\tend\n";
+    s += "\tif " + g + ".Now ~= nil then return " + g + ".Now() * 1000.0 end\n";
+    s += "\treturn 0.0\n";
+    s += "end\n";
+    s += "function " + g + ".RecordCpuMs(label, dtMs, detail)\n";
+    s += "\tif type(dtMs) ~= \"number\" or dtMs < 0 then return dtMs end\n";
+    s += "\tlocal st = " + g + ".cpuStats[label]\n";
+    s += "\tif st == nil then\n";
+    s += "\t\tst = { calls = 0, totalMs = 0.0, maxMs = 0.0, lastMs = 0.0 }\n";
+    s += "\t\t" + g + ".cpuStats[label] = st\n";
+    s += "\tend\n";
+    s += "\tst.calls = st.calls + 1\n";
+    s += "\tst.totalMs = st.totalMs + dtMs\n";
+    s += "\tst.lastMs = dtMs\n";
+    s += "\tif dtMs > st.maxMs then st.maxMs = dtMs end\n";
+    s += "\tif dtMs > (" + g + ".cpuPeakMs or 0.0) then " + g + ".cpuPeakMs = dtMs end\n";
+    s += "\tlocal limit = tonumber(" + g + ".cpuWarnThresholdMs) or 30.0\n";
+    s += "\tif dtMs > limit then\n";
+    s += "\t\t" + g + ".cpuWarnCount = (" + g + ".cpuWarnCount or 0) + 1\n";
+    s += "\t\t" + g + ".Log(string.format(\"WARN Lua CPU budget exceeded in %s: %.2f ms (limit %.1f ms)%s\",\n";
+    s += "\t\t\ttostring(label), dtMs, limit, (detail ~= nil and detail ~= \"\") and (\" [\" .. tostring(detail) .. \"]\") or \"\"))\n";
+    s += "\tend\n";
+    s += "\treturn dtMs\n";
+    s += "end\n";
+    s += "\n";
     s += "function " + g + ".HasMeta(npc, name)\n";
     s += "\tif npc.soul == nil or npc.soul.GetMetaRoles == nil then return false end\n";
     s += "\tlocal ok, got = pcall(function() return npc.soul:GetMetaRoles() end)\n";
