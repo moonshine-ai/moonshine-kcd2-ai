@@ -703,15 +703,15 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
 
         for i_ni, j_ni in mooring_edges:
             pA, pB = tuple(pts[i_ni]), tuple(pts[j_ni])
-            draw_silk_curve([pA, pB], base_val=205, width_px=4, bead_amp=0.14)
+            draw_silk_curve([pA, pB], base_val=215, width_px=5, bead_amp=0.14)
             mx, my = pA[0] * 0.76 + pB[0] * 0.24, pA[1] * 0.76 + pB[1] * 0.24
             nbrs = [b if a == i_ni else a for a, b in frame_chain_edges if a == i_ni or b == i_ni]
             for nb in nbrs[:2]:
                 pn = pts[nb]
-                draw_silk_curve([(pA[0] * 0.62 + pn[0] * 0.38, pA[1] * 0.62 + pn[1] * 0.38), (mx, my)], base_val=148, width_px=3, bead_amp=0.18)
+                draw_silk_curve([(pA[0] * 0.62 + pn[0] * 0.38, pA[1] * 0.62 + pn[1] * 0.38), (mx, my)], base_val=172, width_px=4, bead_amp=0.18)
 
         for i_ni, j_ni in frame_chain_edges:
-            draw_silk_curve([tuple(pts[i_ni]), tuple(pts[j_ni])], base_val=192, width_px=4, bead_amp=0.16)
+            draw_silk_curve([tuple(pts[i_ni]), tuple(pts[j_ni])], base_val=204, width_px=5, bead_amp=0.16)
 
         hub_start_r = median_R * 0.022
         for si in range(n_spokes):
@@ -722,7 +722,7 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                     p = spoke_ring_xy[(si, k)]
                     chain.append((p[0], p[1]))
             chain.append(spoke_end_xy[si])
-            draw_silk_curve(chain, base_val=164, width_px=3, bead_amp=0.18)
+            draw_silk_curve(chain, base_val=182, width_px=4, bead_amp=0.18)
 
         hub_rings = [median_R * f for f in (0.022, 0.044, 0.068, 0.094, 0.118)]
         prev_hr = None
@@ -730,16 +730,16 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             cur_pts = [(hx + spoke_unit[si][0] * hr * rng.uniform(0.86, 1.15), hy + spoke_unit[si][1] * hr * rng.uniform(0.86, 1.15)) for si in range(n_spokes)]
             for si in range(n_spokes):
                 if rng.random() < 0.90:
-                    draw_silk_curve([cur_pts[si], cur_pts[(si + 1) % n_spokes]], base_val=140 - ri_idx * 8, width_px=2, bead_amp=0.22)
+                    draw_silk_curve([cur_pts[si], cur_pts[(si + 1) % n_spokes]], base_val=162 - ri_idx * 8, width_px=3, bead_amp=0.22)
                 if ri_idx <= 2 and prev_hr is not None and rng.random() < 0.45:
-                    draw_silk_curve([cur_pts[si], prev_hr[(si + 1) % n_spokes]], base_val=124, width_px=2, bead_amp=0.24)
+                    draw_silk_curve([cur_pts[si], prev_hr[(si + 1) % n_spokes]], base_val=148, width_px=3, bead_amp=0.24)
             prev_hr = cur_pts
         for c_i in range(7):
             s_a = (c_i * 3) % n_spokes
             s_b = (s_a + n_spokes // 2 + (c_i % 2)) % n_spokes
             p_a = (hx + spoke_unit[s_a][0] * hub_rings[0], hy + spoke_unit[s_a][1] * hub_rings[0])
             p_b = (hx + spoke_unit[s_b][0] * hub_rings[0], hy + spoke_unit[s_b][1] * hub_rings[0])
-            draw_silk_curve([p_a, (hx + rng.uniform(-0.004, 0.004), hy + rng.uniform(-0.004, 0.004)), p_b], base_val=130, width_px=2, bead_amp=0.20)
+            draw_silk_curve([p_a, (hx + rng.uniform(-0.004, 0.004), hy + rng.uniform(-0.004, 0.004)), p_b], base_val=152, width_px=3, bead_amp=0.20)
 
         for ka, kb, adhere in spiral_chords:
             pa, pb = spoke_ring_xy[ka], spoke_ring_xy[kb]
@@ -747,16 +747,19 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             mx, my = 0.5 * (pa[0] + pb[0]), 0.5 * (pa[1] + pb[1]) + clen * rng.uniform(0.035, 0.082)
             if adhere and (ka[0], ka[1] - 1) in spoke_ring_xy and (kb[0], kb[1] - 1) in spoke_ring_xy:
                 pa_in, pb_in = spoke_ring_xy[(ka[0], ka[1] - 1)], spoke_ring_xy[(kb[0], kb[1] - 1)]
-                draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=152, width_px=3, bead_amp=0.25)
+                draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=174, width_px=4, bead_amp=0.24)
             else:
                 curve = [((1 - t) ** 2 * pa[0] + 2 * (1 - t) * t * mx + t ** 2 * pb[0], (1 - t) ** 2 * pa[1] + 2 * (1 - t) * t * my + t ** 2 * pb[1]) for t in (0.0, 0.25, 0.5, 0.75, 1.0)]
-                draw_silk_curve(curve, base_val=144, width_px=2, bead_amp=0.26)
+                draw_silk_curve(curve, base_val=166, width_px=3, bead_amp=0.25)
 
         im1024 = canvas.resize((1024, 1024), Image.Resampling.LANCZOS)
         a = np.asarray(im1024, dtype=np.float32) / 255.0
-        # Pure 4x->1x LANCZOS subpixel antialiasing with ZERO Gaussian blur halo (prevents BC3 grey fringe)!
-        alpha = np.clip((np.maximum(a, 0.0) ** 0.84) * 0.62, 0.0, 0.62)
-        alpha[alpha < 0.018] = 0.0
+        # Pure 4x->1x LANCZOS subpixel antialiasing tuned for Deferred G-Buffer AlphaTest="0.22"
+        alpha = np.clip((np.maximum(a, 0.0) ** 0.76) * 0.88, 0.0, 0.88)
+        alpha[alpha < 0.025] = 0.0
+        # Keep free open-air quad borders (`u=1`, `v=1`) strictly 0 so UV clamp never draws edge dots
+        alpha[-2:, :] = 0.0
+        alpha[:, -2:] = 0.0
         return alpha
 
     def encode_bc3_coverage_dds(alpha_01: np.ndarray, dds_path: Path) -> None:
@@ -764,7 +767,8 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         ref = dds_path.read_bytes()
         header = ref[:148]
         footer = ref[-8:]
-        bc1_color = b"\xdb\xd6\xdb\xd6\x00\x00\x00\x00"
+        # Neutral warm dusty silk RGB565 `0xDED9` (~222, 218, 206)
+        bc1_color = b"\xd9\xde\xd9\xde\x00\x00\x00\x00"
 
         chunks = [header]
         cur = np.clip(alpha_01, 0.0, 1.0).astype(np.float32)
@@ -776,8 +780,8 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                 b11 = cur[1::2, 1::2]
                 mx = np.maximum(np.maximum(b00, b01), np.maximum(b10, b11))
                 mn = 0.25 * (b00 + b01 + b10 + b11)
-                taper = 0.90 if mip >= 4 else 1.0
-                cur = np.clip((0.68 * mx + 0.32 * mn) * taper, 0.0, 0.62)
+                taper = 0.90 if mip >= 4 else 0.97
+                cur = np.clip((0.76 * mx + 0.24 * mn) * taper, 0.0, 0.88)
 
             a8 = np.clip(cur * 255.0 + 0.5, 0, 255).astype(np.uint8)
             h, w = a8.shape
@@ -819,20 +823,43 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
 
     def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
         rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
-        rgba[:, :, 0] = 214
+        rgba[:, :, 0] = 222
         rgba[:, :, 1] = 218
-        rgba[:, :, 2] = 222
+        rgba[:, :, 2] = 206
         rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
         ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
         save_tif_pair(out_tifs, stem, rgba, ddna)
         dds_target = PAK / rel / f"{stem}_diff.dds"
         if dds_target.exists():
             encode_bc3_coverage_dds(alpha_01, dds_target)
-        write_single_submtl_and_cdf(
-            rel, stem, "", "", comment,
-            diffuse="0.58,0.58,0.57", specular="0.018,0.019,0.020", shininess=34,
-            opacity=0.99, indirect="0.62,0.62,0.60", emissive="0.005,0.0048,0.0045",
+        # Match vanilla KCD2 `Objects/natural/animal/spider_web_b.mtl`:
+        # Deferred G-Buffer `Opacity="1"` + `AlphaTest="0.22"` + 2-sided `MtlFlags="524450"` (`MTL_FLAG_2SIDED | MTL_FLAG_NOSHADOW`)
+        # + `%SUBSURFACE_SCATTERING%TRANSMITTANCE` (`GenMask="81000000000"`, `BackDiffuseMultiplier="1"`, `VoxelCoverage="0"`)
+        # with ZERO `Emissive` so webs match dark cellar lighting naturally and light equally from both sides!
+        rel_lo = rel.lower()
+        mtl_xml = (
+            '<?xml version="1.0" encoding="us-ascii"?>\n'
+            f"<!-- {comment} -->\n"
+            '<Material MtlFlags="524544" vertModifType="0">\n'
+            "\t<SubMaterials>\n"
+            '\t\t<Material Name="SubMtl1" MtlFlags="524450" Shader="Illum" GenMask="81000000000" '
+            'StringGenMask="%SUBSURFACE_SCATTERING%TRANSMITTANCE" SurfaceType="" MatTemplate="" '
+            'Diffuse="0.34,0.33,0.31" Specular="0.0097,0.0097,0.0097" Opacity="1" AlphaTest="0.22" '
+            'Shininess="25" CloakAmount="0" VoxelCoverage="0" vertModifType="0" LayerAct="1">\n'
+            "\t\t\t<Textures>\n"
+            f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/{stem}_diff.tif" />\n'
+            "\t\t\t</Textures>\n"
+            '\t\t\t<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" '
+            'RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" '
+            'SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />\n'
+            "\t\t</Material>\n"
+            "\t</SubMaterials>\n"
+            '\t<PublicParams BackDiffuseMultiplier="1" EmittanceMapGamma="1" RockDarkeningPrePostDetail="1" '
+            'RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" '
+            'SSSIndex="0" TransmittanceColor="0.68,0.66,0.63" />\n'
+            "</Material>\n"
         )
+        (PAK / rel / f"{stem}.mtl").write_text(mtl_xml, encoding="utf-8", newline="\n")
 
     # 3A. Bridge / gap / branch orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`)
     #     All mooring threads terminate strictly on the LEFT (`u = 0.0`) and RIGHT (`u = 1.0`) vertical
@@ -861,26 +888,32 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         "Photo-traced spring-relaxed gossamer radial orb-web (bridge) — traced from NPS Russell Cave PD photo",
     )
 
-    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.34, 0.34)`)
+    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.34, 0.34)`):
+    #     Upper & wall frame threads sit tightly along `v = 0.018..0.026` and `u = 0.018..0.026` with
+    #     continuous ceiling (`v = 0.0`) and wall (`u = 0.0`) mooring ties so the web visibly anchors flush!
     alpha_corner = render_vectorized_orb_web(
         seed=1407,
         hub_uv=(0.34, 0.34),
-        frame_poly=[(0.08, 0.08), (0.46, 0.05), (0.91, 0.06), (0.64, 0.52), (0.06, 0.91), (0.05, 0.46)],
+        frame_poly=[(0.026, 0.026), (0.46, 0.018), (0.94, 0.024), (0.64, 0.54), (0.024, 0.94), (0.018, 0.46)],
         mooring_specs=[
-            (0, [(0.0, 0.0), (0.11, 0.0), (0.0, 0.11)]),
-            (1, [(0.45, 0.0), (0.50, 0.0)]),
-            (2, [(0.99, 0.0), (0.90, 0.0)]),
-            (4, [(0.0, 0.99), (0.0, 0.90)]),
-            (5, [(0.0, 0.45), (0.0, 0.50)]),
+            (0, [(0.0, 0.0), (0.08, 0.0), (0.0, 0.08)]),
+            (1, [(0.42, 0.0), (0.50, 0.0)]),
+            (2, [(0.97, 0.0), (0.88, 0.0)]),
+            (4, [(0.0, 0.97), (0.0, 0.88)]),
+            (5, [(0.0, 0.42), (0.0, 0.50)]),
         ],
         extra_wall_ties=[
-            (0, 0.5, (0.26, 0.0)),
-            (1, 0.5, (0.70, 0.0)),
-            (4, 0.5, (0.0, 0.70)),
-            (5, 0.5, (0.0, 0.26)),
+            (0, 0.32, (0.18, 0.0)),
+            (0, 0.68, (0.31, 0.0)),
+            (1, 0.34, (0.62, 0.0)),
+            (1, 0.70, (0.76, 0.0)),
+            (4, 0.34, (0.0, 0.76)),
+            (4, 0.70, (0.0, 0.62)),
+            (5, 0.32, (0.0, 0.31)),
+            (5, 0.68, (0.0, 0.18)),
         ],
-        n_spiral_turns=24,
-        wear_prob=0.075,
+        n_spiral_turns=25,
+        wear_prob=0.065,
     )
     write_gossamer_web(
         "moonshine_orb_web_corner", alpha_corner,

@@ -1619,6 +1619,40 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		local wn = wlifeNorm3(spot.wallNormal or { x = nrm.y, y = -nrm.x, z = 0 })
 		e1 = spot.edgeX and wlifeNorm3(spot.edgeX) or wn
 		e2 = spot.edgeNegZ and wlifeNorm3(spot.edgeNegZ) or { x = 0, y = 0, z = -1 }
+		-- Spawn-time ceiling & exposed-beam flush anchor check (runs once per spawned web, <= 2 rays = ~0.003 ms):
+		-- Exposed KCD2 wooden beam ceilings (`mat_wood`, slab thickness >= 0.22 m) have chamfered wall sockets
+		-- and ~0.38 m beam widths; tucking +0.062 m into the beam with a 0.39 m span bridges rounded beam ends
+		-- and wall-beam crevices cleanly without overhanging past wall-parallel beams.
+		if e2.z < -0.82 and Physics ~= nil and Physics.RayWorldIntersection ~= nil then
+			local flags = (rawget(_G, "ent_static") or 1) + (rawget(_G, "ent_terrain") or 16) + (rawget(_G, "ent_sleeping_rigid") or 2)
+			local hUp = {}
+			local okUp, nUp = pcall(Physics.RayWorldIntersection,
+				{ x = webPos.x + e1.x * 0.16, y = webPos.y + e1.y * 0.16, z = webPos.z - 0.35 },
+				{ x = 0, y = 0, z = 0.85 }, 1, flags, nil, nil, hUp)
+			if okUp and type(nUp) == "number" and nUp > 0 and hUp[1] ~= nil and hUp[1].pos ~= nil then
+				local cz = hUp[1].pos.z
+				local surf = (System ~= nil and System.GetSurfaceTypeNameById ~= nil and hUp[1].surface ~= nil)
+					and tostring(System.GetSurfaceTypeNameById(hUp[1].surface) or "") or ""
+				if string.find(surf, "wood", 1, true) ~= nil then
+					local hDn = {}
+					local okDn, nDn = pcall(Physics.RayWorldIntersection,
+						{ x = webPos.x + e1.x * 0.16, y = webPos.y + e1.y * 0.16, z = cz + 0.52 },
+						{ x = 0, y = 0, z = -0.50 }, 1, flags, nil, nil, hDn)
+					local beamThick = (okDn and type(nDn) == "number" and nDn > 0 and hDn[1] ~= nil and hDn[1].pos ~= nil)
+						and (hDn[1].pos.z - cz) or 0.0
+					if beamThick >= 0.22 then
+						webPos.z = cz + 0.062
+						webSpan = math.min(webSpan, 0.39)
+						webPos.x = webPos.x - e1.x * 0.012
+						webPos.y = webPos.y - e1.y * 0.012
+					else
+						webPos.z = cz + 0.026
+					end
+				elseif math.abs(cz - webPos.z) <= 0.35 then
+					webPos.z = cz + 0.026
+				end
+			end
+		end
 		nrm = wlifeNorm3(wlifeCross(e1, e2))
 		sp = {
 			x = webPos.x + (e1.x + e2.x) * (0.34 * webSpan),

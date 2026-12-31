@@ -459,6 +459,32 @@ case("wildlife_perf_cache_and_ray_budget", function(E, M, check)
 	player:SetWorldPos({ x = 3048.0, y = 724.0, z = 56.2 })
 	M.UpdateWildlife(player:GetWorldPos())
 	check(#M.wlifeActive == 0, "upstairs ground floor does not spawn cellar webs beneath floorboards (got " .. tostring(#M.wlifeActive) .. ")")
+
+	-- Exposed wooden ceiling beam (`mat_wood`, 0.40 m thick `59.43 -> 59.83`) tucks +0.062 m with 0.39 m span so rounded sockets & parallel beams connect flush!
+	local origSurf = System.GetSurfaceTypeNameById
+	System.GetSurfaceTypeNameById = function(id) return (id == 77) and "mat_wood" or "" end
+	Physics.RayWorldIntersection = function(from, dir, maxHits, flags, skip1, skip2, hits)
+		if dir.z > 0 and from.z < 59.43 and from.z + dir.z >= 59.43 then
+			hits[1] = { pos = { x = from.x, y = from.y, z = 59.43 }, normal = { x = 0, y = 0, z = -1 }, dist = 59.43 - from.z, surface = 77 }
+			return 1
+		elseif dir.z < 0 and from.z > 59.83 and from.z + dir.z <= 59.83 then
+			hits[1] = { pos = { x = from.x, y = from.y, z = 59.83 }, normal = { x = 0, y = 0, z = 1 }, dist = from.z - 59.83, surface = 77 }
+			return 1
+		end
+		return origRwi(from, dir, maxHits, flags, skip1, skip2, hits)
+	end
+	local beamWeb = M.WlifeSpawnSpider("cross_spider", {
+		webKind = "corner", isIndoorWeb = true,
+		x = 3092.91, y = 877.43, z = 59.45, span = 0.47,
+		normal = { x = 0.927, y = -0.375, z = 0 },
+		edgeX = { x = -0.375, y = -0.927, z = 0 },
+		edgeNegZ = { x = 0, y = 0, z = -1 },
+	}, { x = 3096.25, y = 875.55, z = 56.89 }, M.Now())
+	local bwp = beamWeb and beamWeb.webEnt and beamWeb.webEnt:GetWorldPos() or nil
+	check(bwp ~= nil and math.abs(bwp.z - (59.43 + 0.062)) < 0.005 and math.abs((beamWeb.webSpan or 0) - 0.39) < 0.005,
+		string.format("thick mat_wood ceiling beam tucks +0.062 m with 0.39 m span (got z=%.3f, span=%.2f)", bwp and bwp.z or -1, beamWeb and beamWeb.webSpan or -1))
+	M.CleanupAllWildlife("beam_tuck_test")
+	System.GetSurfaceTypeNameById = origSurf
 	_G.MoonshineSpiderWebs = savedTbl
 
 	System.RemoveEntity(mutt.id)
