@@ -2,13 +2,13 @@
 <!-- Photo-traced spring-relaxed gossamer radial orb-web (bridge) — traced from NPS Russell Cave PD photo -->
 <Material MtlFlags="524592" vertModifType="0">
 	<SubMaterials>
-		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.54,0.55,0.56" Specular="0.018,0.019,0.020" Opacity="0.99" Shininess="34" vertModifType="0" LayerAct="1">
+		<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" Diffuse="0.58,0.58,0.57" Specular="0.018,0.019,0.020" Emissive="0.005,0.0048,0.0045" Opacity="0.99" Shininess="34" vertModifType="0" LayerAct="1">
 			<Textures>
 				<Texture Map="Diffuse" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_diff.tif" />
 				<Texture Map="Bumpmap" File="objects/characters/animals/moonshine_spider/moonshine_orb_web_ddna.tif" />
 			</Textures>
-			<PublicParams EmittanceMapGamma="1" IndirectColor="0.46,0.47,0.48" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+			<PublicParams EmittanceMapGamma="1" IndirectColor="0.62,0.62,0.60" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
 		</Material>
 	</SubMaterials>
-	<PublicParams EmittanceMapGamma="1" IndirectColor="0.46,0.47,0.48" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
+	<PublicParams EmittanceMapGamma="1" IndirectColor="0.62,0.62,0.60" RockDarkeningSoftEdge="0" RockDarkeningStrength="0" RockDarkeningThreshold="0" SSSIndex="0" />
 </Material>

@@ -106,12 +106,14 @@ def write_single_submtl_and_cdf(
     alpha_test: float = 0.0,
     opacity: float = 1.0,
     indirect: str = "0.35,0.35,0.35",
+    emissive: str = "",
     second_submtl_spec: tuple[str, str, int] | None = None,
 ) -> None:
     out_dir = PAK / rel_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     rel_lo = rel_dir.lower()
     atest = f' AlphaTest="{alpha_test:.2f}"' if alpha_test > 0 else ""
+    emis = f' Emissive="{emissive}"' if emissive else ""
 
     sub2 = ""
     if second_submtl_spec is not None:
@@ -135,7 +137,7 @@ def write_single_submtl_and_cdf(
         "\t<SubMaterials>\n"
         '\t\t<Material Name="SubMtl1" MtlFlags="524464" Shader="Illum" GenMask="20000010000000" '
         'StringGenMask="%NORMAL_MAP%SUBSURFACE_SCATTERING" SurfaceType="" MatTemplate="" '
-        f'Diffuse="{diffuse}" Specular="{specular}" Opacity="{opacity:.2f}" Shininess="{shininess}"{atest} '
+        f'Diffuse="{diffuse}" Specular="{specular}"{emis} Opacity="{opacity:.2f}" Shininess="{shininess}"{atest} '
         'vertModifType="0" LayerAct="1">\n'
         "\t\t\t<Textures>\n"
         f'\t\t\t\t<Texture Map="Diffuse" File="{rel_lo}/{mtl_name}_diff.tif" />\n'
@@ -402,83 +404,72 @@ def build_phase2_reptiles(unpack: Path, out_tifs: Path) -> None:
     print("built Phase 2 reptiles")
 
 
-def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
+def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bool = False) -> None:
     rel = "Objects/characters/animals/moonshine_spider"
     out_dir = PAK / rel
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Cross Orb-Weaver (Araneus diadematus — CC0 1.0 GBIF 6195603252 Scott Shanks)
-    # UV layout (shared with moonshine_spider.chr):
-    #   - Abdomen (top-left):       u in [0.04..0.52], v in [0.48..0.96] -> img x in [41..532], y in [41..532]
-    #   - Cephalothorax (top-right):u in [0.56..0.96], v in [0.56..0.96] -> img x in [573..983], y in [41..451]
-    #   - 8 Legs (bottom strip):    u in [0.04..0.96], v in [0.04..0.44] -> img x in [41..983], y in [573..983]
-    ar_im = Image.open(spider_refs / "araneus_4.jpg").convert("RGB")
-    aw, ah = ar_im.size
-    # Crop pure interior of russet-amber cross-marked abdomen (`x in [0.40..0.56], y in [0.25..0.45]`) — zero background!
-    abd_crop = np.asarray(ar_im.crop((int(aw * 0.40), int(ah * 0.25), int(aw * 0.56), int(ah * 0.45))).resize((491, 491), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
-    # Vignette extreme corners smoothly into warm mahogany cuticle so spherical UV poles are seamless
-    ya, xa = np.mgrid[0:491, 0:491].astype(np.float32) / 490.0
-    rad_a = np.sqrt((xa - 0.5) ** 2 + (ya - 0.5) ** 2)
-    vig = np.clip((rad_a - 0.36) / 0.18, 0.0, 1.0)
-    abd_crop = abd_crop * (1.0 - vig[:, :, None]) + np.array([0.34, 0.16, 0.07], dtype=np.float32)[None, None, :] * vig[:, :, None]
+    if not webs_only and spider_refs is not None:
+        # 1. Cross Orb-Weaver (Araneus diadematus — CC0 1.0 GBIF 6195603252 Scott Shanks)
+        ar_im = Image.open(spider_refs / "araneus_4.jpg").convert("RGB")
+        aw, ah = ar_im.size
+        abd_crop = np.asarray(ar_im.crop((int(aw * 0.40), int(ah * 0.25), int(aw * 0.56), int(ah * 0.45))).resize((491, 491), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+        ya, xa = np.mgrid[0:491, 0:491].astype(np.float32) / 490.0
+        rad_a = np.sqrt((xa - 0.5) ** 2 + (ya - 0.5) ** 2)
+        vig = np.clip((rad_a - 0.36) / 0.18, 0.0, 1.0)
+        abd_crop = abd_crop * (1.0 - vig[:, :, None]) + np.array([0.34, 0.16, 0.07], dtype=np.float32)[None, None, :] * vig[:, :, None]
 
-    cs_diff = np.zeros((1024, 1024, 4), dtype=np.uint8)
-    cs_diff[:, :, :3] = (92, 48, 22)
-    cs_diff[:, :, 3] = 255
-    cs_diff[41:532, 41:532, :3] = np.clip(abd_crop * 255.0 + 0.5, 0, 255).astype(np.uint8)
-    # Amber-russet cephalothorax with dark median stripe & 8 glossy black eyes at front
-    yy, xx = np.mgrid[0:410, 0:410].astype(np.float32)
-    u_c = xx / 409.0
-    v_c = 1.0 - yy / 409.0
-    stripe = np.exp(-((u_c - 0.5) * 7.0) ** 2)
-    ceph = np.dstack([0.44 - 0.22 * stripe, 0.24 - 0.14 * stripe, 0.11 - 0.06 * stripe])
-    eyes = (v_c > 0.84) & (np.abs(u_c - 0.5) < 0.24)
-    ceph[eyes] = (0.04, 0.04, 0.05)
-    cs_diff[41:451, 573:983, :3] = np.clip(ceph * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        cs_diff = np.zeros((1024, 1024, 4), dtype=np.uint8)
+        cs_diff[:, :, :3] = (92, 48, 22)
+        cs_diff[:, :, 3] = 255
+        cs_diff[41:532, 41:532, :3] = np.clip(abd_crop * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        yy, xx = np.mgrid[0:410, 0:410].astype(np.float32)
+        u_c = xx / 409.0
+        v_c = 1.0 - yy / 409.0
+        stripe = np.exp(-((u_c - 0.5) * 7.0) ** 2)
+        ceph = np.dstack([0.44 - 0.22 * stripe, 0.24 - 0.14 * stripe, 0.11 - 0.06 * stripe])
+        eyes = (v_c > 0.84) & (np.abs(u_c - 0.5) < 0.24)
+        ceph[eyes] = (0.04, 0.04, 0.05)
+        cs_diff[41:451, 573:983, :3] = np.clip(ceph * 255.0 + 0.5, 0, 255).astype(np.uint8)
 
-    # Banded Araneus legs (alternating warm amber-ochre & dark mahogany chitin rings!)
-    yl, xl = np.mgrid[0:410, 0:942].astype(np.float32)
-    band = 0.5 + 0.5 * np.cos((yl / 410.0) * 2.0 * math.pi * 6.0)
-    legs = np.dstack([0.14 + 0.42 * band, 0.07 + 0.24 * band, 0.03 + 0.10 * band])
-    cs_diff[573:983, 41:983, :3] = np.clip(legs * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        yl, xl = np.mgrid[0:410, 0:942].astype(np.float32)
+        band = 0.5 + 0.5 * np.cos((yl / 410.0) * 2.0 * math.pi * 6.0)
+        legs = np.dstack([0.14 + 0.42 * band, 0.07 + 0.24 * band, 0.03 + 0.10 * band])
+        cs_diff[573:983, 41:983, :3] = np.clip(legs * 255.0 + 0.5, 0, 255).astype(np.uint8)
 
-    cs_lum = cs_diff[:, :, :3].mean(axis=2) / 255.0
-    save_tif_pair(out_tifs, "moonshine_cross_spider", cs_diff, height_to_ddna(cs_lum, strength=2.2, smoothness=0.38))
-    write_single_submtl_and_cdf(
-        rel, "moonshine_cross_spider", "moonshine_spider", "spider_orb",
-        "European Cross Orb-Weaver (Araneus diadematus) — CC0 1.0 GBIF 6195603252 (Scott Shanks)",
-        diffuse="0.46,0.46,0.45", specular="0.012,0.012,0.012", shininess=24,
-    )
+        cs_lum = cs_diff[:, :, :3].mean(axis=2) / 255.0
+        save_tif_pair(out_tifs, "moonshine_cross_spider", cs_diff, height_to_ddna(cs_lum, strength=2.2, smoothness=0.38))
+        write_single_submtl_and_cdf(
+            rel, "moonshine_cross_spider", "moonshine_spider", "spider_orb",
+            "European Cross Orb-Weaver (Araneus diadematus) — CC0 1.0 GBIF 6195603252 (Scott Shanks)",
+            diffuse="0.46,0.46,0.45", specular="0.012,0.012,0.012", shininess=24,
+        )
 
-    # 2. Barn Funnel-Weaver (Tegenaria domestica — CC0 1.0 GBIF 6185215906 / 6130363489)
-    # Crop pure dorsal abdomen cuticle from tegenaria_3.jpg & blend herringbone ochre chevrons (zero wall background!)
-    tg_im = Image.open(spider_refs / "tegenaria_3.jpg").convert("RGB")
-    tw, th = tg_im.size
-    tg_crop = np.asarray(tg_im.crop((int(tw * 0.45), int(th * 0.43), int(tw * 0.55), int(th * 0.53))).resize((491, 491), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
-    hs_diff = np.zeros((1024, 1024, 4), dtype=np.uint8)
-    hs_diff[:, :, :3] = (68, 52, 38)
-    hs_diff[:, :, 3] = 255
-    # Mottled dusty-ochre herringbone abdomen (signature Tegenaria chevron pattern!)
-    yy_a, xx_a = np.mgrid[0:491, 0:491].astype(np.float32) / 490.0
-    chev = (0.5 + 0.5 * np.cos((yy_a * 7.0 - np.abs(xx_a - 0.5) * 4.5) * 2.0 * math.pi)) * np.exp(-((xx_a - 0.5) * 3.2) ** 2)
-    grain = np.clip(tg_crop.mean(axis=2, keepdims=True) * 0.9, 0.12, 0.42)
-    tg_abd = np.clip(grain * np.array([1.15, 0.88, 0.62])[None, None, :] + chev[:, :, None] * np.array([0.16, 0.12, 0.07])[None, None, :], 0.08, 0.48)
-    hs_diff[41:532, 41:532, :3] = np.clip(tg_abd * 255.0 + 0.5, 0, 255).astype(np.uint8)
-    # Two dark longitudinal stripes on pale brown cephalothorax (signature Tegenaria mark!)
-    paired = np.exp(-((np.abs(u_c - 0.5) - 0.18) * 14.0) ** 2)
-    tg_ceph = np.dstack([0.36 - 0.20 * paired, 0.28 - 0.16 * paired, 0.19 - 0.11 * paired])
-    tg_ceph[eyes] = (0.04, 0.04, 0.05)
-    hs_diff[41:451, 573:983, :3] = np.clip(tg_ceph * 255.0 + 0.5, 0, 255).astype(np.uint8)
-    # Long dusty rufous-brown legs with subtle joint darkening
-    jnt = 0.75 + 0.25 * np.sin((yl / 410.0) * 2.0 * math.pi * 4.0)
-    tg_legs = np.dstack([0.30 * jnt, 0.22 * jnt, 0.15 * jnt])
-    hs_diff[573:983, 41:983, :3] = np.clip(tg_legs * 255.0 + 0.5, 0, 255).astype(np.uint8)
-    save_tif_pair(out_tifs, "moonshine_house_spider", hs_diff, height_to_ddna(hs_diff[:, :, :3].mean(axis=2) / 255.0, strength=2.0, smoothness=0.28))
-    write_single_submtl_and_cdf(
-        rel, "moonshine_house_spider", "moonshine_spider", "spider_funnel",
-        "Barn Funnel-Weaver (Tegenaria domestica) — CC0 1.0 GBIF 6130363489 (Simon Thon)",
-        diffuse="0.46,0.46,0.45", specular="0.010,0.010,0.010", shininess=18,
-    )
+        # 2. Barn Funnel-Weaver (Tegenaria domestica — CC0 1.0 GBIF 6185215906 / 6130363489)
+        tg_im = Image.open(spider_refs / "tegenaria_3.jpg").convert("RGB")
+        tw, th = tg_im.size
+        tg_crop = np.asarray(tg_im.crop((int(tw * 0.45), int(th * 0.43), int(tw * 0.55), int(th * 0.53))).resize((491, 491), Image.Resampling.LANCZOS), dtype=np.float32) / 255.0
+        hs_diff = np.zeros((1024, 1024, 4), dtype=np.uint8)
+        hs_diff[:, :, :3] = (68, 52, 38)
+        hs_diff[:, :, 3] = 255
+        yy_a, xx_a = np.mgrid[0:491, 0:491].astype(np.float32) / 490.0
+        chev = (0.5 + 0.5 * np.cos((yy_a * 7.0 - np.abs(xx_a - 0.5) * 4.5) * 2.0 * math.pi)) * np.exp(-((xx_a - 0.5) * 3.2) ** 2)
+        grain = np.clip(tg_crop.mean(axis=2, keepdims=True) * 0.9, 0.12, 0.42)
+        tg_abd = np.clip(grain * np.array([1.15, 0.88, 0.62])[None, None, :] + chev[:, :, None] * np.array([0.16, 0.12, 0.07])[None, None, :], 0.08, 0.48)
+        hs_diff[41:532, 41:532, :3] = np.clip(tg_abd * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        paired = np.exp(-((np.abs(u_c - 0.5) - 0.18) * 14.0) ** 2)
+        tg_ceph = np.dstack([0.36 - 0.20 * paired, 0.28 - 0.16 * paired, 0.19 - 0.11 * paired])
+        tg_ceph[eyes] = (0.04, 0.04, 0.05)
+        hs_diff[41:451, 573:983, :3] = np.clip(tg_ceph * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        jnt = 0.75 + 0.25 * np.sin((yl / 410.0) * 2.0 * math.pi * 4.0)
+        tg_legs = np.dstack([0.30 * jnt, 0.22 * jnt, 0.15 * jnt])
+        hs_diff[573:983, 41:983, :3] = np.clip(tg_legs * 255.0 + 0.5, 0, 255).astype(np.uint8)
+        save_tif_pair(out_tifs, "moonshine_house_spider", hs_diff, height_to_ddna(hs_diff[:, :, :3].mean(axis=2) / 255.0, strength=2.0, smoothness=0.28))
+        write_single_submtl_and_cdf(
+            rel, "moonshine_house_spider", "moonshine_spider", "spider_funnel",
+            "Barn Funnel-Weaver (Tegenaria domestica) — CC0 1.0 GBIF 6130363489 (Simon Thon)",
+            diffuse="0.46,0.46,0.45", specular="0.010,0.010,0.010", shininess=18,
+        )
 
     # 3. Photo-traced, physically spring-relaxed, 4x supersampled vectorized gossamer orb-webs!
     #    Radial spoke angles & hub/free-zone proportions traced from Public Domain perpendicular orb-web
@@ -764,9 +755,67 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
         im1024 = canvas.resize((1024, 1024), Image.Resampling.LANCZOS)
         a = np.asarray(im1024, dtype=np.float32) / 255.0
         # Pure 4x->1x LANCZOS subpixel antialiasing with ZERO Gaussian blur halo (prevents BC3 grey fringe)!
-        alpha = np.clip((np.maximum(a, 0.0) ** 0.88) * 0.48, 0.0, 0.48)
+        alpha = np.clip((np.maximum(a, 0.0) ** 0.84) * 0.62, 0.0, 0.62)
         alpha[alpha < 0.018] = 0.0
         return alpha
+
+    def encode_bc3_coverage_dds(alpha_01: np.ndarray, dds_path: Path) -> None:
+        """Encode 1024x1024..4x4 BC3_UNORM_SRGB DDS with coverage-preserving filament mipmaps."""
+        ref = dds_path.read_bytes()
+        header = ref[:148]
+        footer = ref[-8:]
+        bc1_color = b"\xdb\xd6\xdb\xd6\x00\x00\x00\x00"
+
+        chunks = [header]
+        cur = np.clip(alpha_01, 0.0, 1.0).astype(np.float32)
+        for mip in range(9):
+            if mip > 0:
+                b00 = cur[0::2, 0::2]
+                b01 = cur[0::2, 1::2]
+                b10 = cur[1::2, 0::2]
+                b11 = cur[1::2, 1::2]
+                mx = np.maximum(np.maximum(b00, b01), np.maximum(b10, b11))
+                mn = 0.25 * (b00 + b01 + b10 + b11)
+                taper = 0.90 if mip >= 4 else 1.0
+                cur = np.clip((0.68 * mx + 0.32 * mn) * taper, 0.0, 0.62)
+
+            a8 = np.clip(cur * 255.0 + 0.5, 0, 255).astype(np.uint8)
+            h, w = a8.shape
+            blocks = a8.reshape(h // 4, 4, w // 4, 4).transpose(0, 2, 1, 3).reshape(-1, 16)
+            a0 = blocks.max(axis=1)
+            a1 = blocks.min(axis=1)
+
+            n_blk = blocks.shape[0]
+            out_blk = np.zeros((n_blk, 16), dtype=np.uint8)
+            out_blk[:, 0] = a0
+            out_blk[:, 1] = a1
+            out_blk[:, 8:16] = np.frombuffer(bc1_color, dtype=np.uint8)
+
+            var = a0 > a1
+            if np.any(var):
+                bv = blocks[var].astype(np.int32)
+                a0v = a0[var].astype(np.int32)[:, None]
+                a1v = a1[var].astype(np.int32)[:, None]
+                pal = np.concatenate([
+                    a0v,
+                    a1v,
+                    ((6 * a0v + 1 * a1v + 3) // 7),
+                    ((5 * a0v + 2 * a1v + 3) // 7),
+                    ((4 * a0v + 3 * a1v + 3) // 7),
+                    ((3 * a0v + 4 * a1v + 3) // 7),
+                    ((2 * a0v + 5 * a1v + 3) // 7),
+                    ((1 * a0v + 6 * a1v + 3) // 7),
+                ], axis=1)
+                idx = np.argmin(np.abs(bv[:, :, None] - pal[:, None, :]), axis=2).astype(np.uint64)
+                shifts = (np.arange(16, dtype=np.uint64) * 3)[None, :]
+                packed48 = np.sum(idx << shifts, axis=1, dtype=np.uint64)
+                for byte_i in range(6):
+                    out_blk[var, 2 + byte_i] = ((packed48 >> np.uint64(8 * byte_i)) & np.uint64(0xFF)).astype(np.uint8)
+
+            chunks.append(out_blk.tobytes())
+
+        chunks.append(footer)
+        dds_path.write_bytes(b"".join(chunks))
 
     def write_gossamer_web(stem: str, alpha_01: np.ndarray, comment: str) -> None:
         rgba = np.zeros((1024, 1024, 4), dtype=np.uint8)
@@ -776,10 +825,13 @@ def build_phase3_spiders(spider_refs: Path, out_tifs: Path) -> None:
         rgba[:, :, 3] = np.clip(alpha_01 * 255.0 + 0.5, 0, 255).astype(np.uint8)
         ddna = height_to_ddna(alpha_01, strength=1.1, smoothness=0.72)
         save_tif_pair(out_tifs, stem, rgba, ddna)
+        dds_target = PAK / rel / f"{stem}_diff.dds"
+        if dds_target.exists():
+            encode_bc3_coverage_dds(alpha_01, dds_target)
         write_single_submtl_and_cdf(
             rel, stem, "", "", comment,
-            diffuse="0.54,0.55,0.56", specular="0.018,0.019,0.020", shininess=34,
-            opacity=0.99, indirect="0.46,0.47,0.48",
+            diffuse="0.58,0.58,0.57", specular="0.018,0.019,0.020", shininess=34,
+            opacity=0.99, indirect="0.62,0.62,0.60", emissive="0.005,0.0048,0.0045",
         )
 
     # 3A. Bridge / gap / branch orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`)
@@ -958,12 +1010,16 @@ def build_phase4_mammals_and_glowworm(unpack: Path, out_tifs: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--unpack-dir", type=Path, required=True)
-    ap.add_argument("--spider-refs", type=Path, required=True)
+    ap.add_argument("--unpack-dir", type=Path, default=None)
+    ap.add_argument("--spider-refs", type=Path, default=None)
     ap.add_argument("--out-tifs", type=Path, required=True)
+    ap.add_argument("--webs-only", action="store_true")
     args = ap.parse_args()
 
     args.out_tifs.mkdir(parents=True, exist_ok=True)
+    if args.webs_only:
+        build_phase3_spiders(args.spider_refs, args.out_tifs, webs_only=True)
+        return
     build_phase1b_amphibians(args.unpack_dir, args.out_tifs)
     build_phase2_reptiles(args.unpack_dir, args.out_tifs)
     build_phase3_spiders(args.spider_refs, args.out_tifs)
