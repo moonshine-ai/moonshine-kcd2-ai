@@ -860,9 +860,9 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
 									local oy = hit.pos.y - ny * tuckIn
 									local oz = ceilZ + 0.016
 									local hubApprox = {
-										x = ox + (e1.x + e2.x) * (0.34 * span),
-										y = oy + (e1.y + e2.y) * (0.34 * span),
-										z = oz + (e1.z + e2.z) * (0.34 * span),
+										x = ox + (e1.x + e2.x) * (0.24 * span),
+										y = oy + (e1.y + e2.y) * (0.24 * span),
+										z = oz + (e1.z + e2.z) * (0.24 * span),
 									}
 									if wlifeSpotAllowedAndSpaced(hubApprox, playerIndoors, found, existingList) then
 										local pWallLow = { x = hit.pos.x + nx * 0.18, y = hit.pos.y + ny * 0.18, z = ceilZ - span * 0.88 }
@@ -913,9 +913,9 @@ function M.WlifeFindSpiderSpots(pp, me, isWallOnly, maxCount, existingList)
 													local oy = cy - (ny + oby) * 0.015
 													local oz = cz
 													local hubApprox = {
-														x = ox + (e1.x + e2.x) * (0.34 * span),
-														y = oy + (e1.y + e2.y) * (0.34 * span),
-														z = oz + (e1.z + e2.z) * (0.34 * span),
+														x = ox + (e1.x + e2.x) * (0.24 * span),
+														y = oy + (e1.y + e2.y) * (0.24 * span),
+														z = oz + (e1.z + e2.z) * (0.24 * span),
 													}
 													if wlifeSpotAllowedAndSpaced(hubApprox, playerIndoors, found, existingList) then
 														local chkB = wlifeStaticRay({ x = cx + nx * 0.38 + obx * 0.16, y = cy + ny * 0.38 + oby * 0.16, z = cz }, { x = -obx * 0.30, y = -oby * 0.30, z = 0 }, skipId)
@@ -1025,9 +1025,9 @@ local function wlifeParseWebCell(raw)
 				local e2 = { x = tonumber(e2xs) or 0, y = tonumber(e2ys) or 0, z = tonumber(e2zs) or -1 }
 				local nPlane = wlifeNorm3(wlifeCross(e1, e2))
 				local hub = {
-					x = x + (e1.x + e2.x) * (0.34 * span),
-					y = y + (e1.y + e2.y) * (0.34 * span),
-					z = z + (e1.z + e2.z) * (0.34 * span),
+					x = x + (e1.x + e2.x) * (0.24 * span),
+					y = y + (e1.y + e2.y) * (0.24 * span),
+					z = z + (e1.z + e2.z) * (0.24 * span),
 				}
 				list[#list + 1] = {
 					webKind = "corner",
@@ -1122,7 +1122,8 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 						if h.z >= minZ and h.z <= maxZ then
 							local d2 = (h.x - pp.x) ^ 2 + (h.y - pp.y) ^ 2
 							if d2 >= 0.64 and d2 <= maxR2 then
-								cands[#cands + 1] = { d2 = d2, sp = sp }
+								local sortD2 = (sp.webKind == "gap") and (d2 * 0.45) or d2
+								cands[#cands + 1] = { d2 = sortD2, sp = sp }
 							end
 						end
 					end
@@ -1655,9 +1656,9 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		end
 		nrm = wlifeNorm3(wlifeCross(e1, e2))
 		sp = {
-			x = webPos.x + (e1.x + e2.x) * (0.34 * webSpan),
-			y = webPos.y + (e1.y + e2.y) * (0.34 * webSpan),
-			z = webPos.z + (e1.z + e2.z) * (0.34 * webSpan),
+			x = webPos.x + (e1.x + e2.x) * (0.24 * webSpan),
+			y = webPos.y + (e1.y + e2.y) * (0.24 * webSpan),
+			z = webPos.z + (e1.z + e2.z) * (0.24 * webSpan),
 		}
 		retreatPos = {
 			x = webPos.x + (e1.x + e2.x) * 0.04,
@@ -1666,9 +1667,54 @@ function M.WlifeSpawnSpider(speciesSlug, spot, pp, now)
 		}
 		fwd = wlifeNorm3({ x = e1.x + e2.x, y = e1.y + e2.y, z = e1.z + e2.z })
 	else
+		-- Side-attached bridge web (`moonshine_orb_web`): verify/snap exact midpoint & span across opposing side jambs/posts,
+		-- and reject short props/mannequin stands whose upper/lower corners (`+-0.44*span`) lack solid wall support!
+		if spec.kind == "orb" and Physics ~= nil and Physics.RayWorldIntersection ~= nil then
+			local flags = (rawget(_G, "ent_static") or 1) + (rawget(_G, "ent_terrain") or 16) + (rawget(_G, "ent_sleeping_rigid") or 2)
+			local gx, gy = nrm.y, -nrm.x
+			local gl = math.sqrt(gx * gx + gy * gy)
+			if gl > 1e-4 then
+				gx, gy = gx / gl, gy / gl
+				local maxHalf = math.max(0.75, webSpan * 0.75)
+				local hPos, hNeg = {}, {}
+				local okP, nP = pcall(Physics.RayWorldIntersection, webPos, { x = gx * maxHalf, y = gy * maxHalf, z = 0 }, 1, flags, nil, nil, hPos)
+				local okN, nN = pcall(Physics.RayWorldIntersection, webPos, { x = -gx * maxHalf, y = -gy * maxHalf, z = 0 }, 1, flags, nil, nil, hNeg)
+				if okP and okN and type(nP) == "number" and nP > 0 and type(nN) == "number" and nN > 0
+					and hPos[1] ~= nil and hPos[1].pos ~= nil and hNeg[1] ~= nil and hNeg[1].pos ~= nil then
+					local fullW = (hPos[1].dist or 0) + (hNeg[1].dist or 0)
+					if fullW >= 0.26 and fullW <= 1.35 then
+						local midX = 0.5 * (hPos[1].pos.x + hNeg[1].pos.x)
+						local midY = 0.5 * (hPos[1].pos.y + hNeg[1].pos.y)
+						local halfW = 0.5 * fullW
+						local halfZ = 0.44 * (fullW + 0.05)
+						local cornersOk = true
+						for _, dzCorner in ipairs({ halfZ, -halfZ }) do
+							for _, sgn in ipairs({ 1.0, -1.0 }) do
+								local hc = {}
+								local okC, nC = pcall(Physics.RayWorldIntersection,
+									{ x = midX, y = midY, z = webPos.z + dzCorner },
+									{ x = gx * sgn * (halfW + 0.14), y = gy * sgn * (halfW + 0.14), z = 0 },
+									1, flags, nil, nil, hc)
+								if not (okC and type(nC) == "number" and nC > 0 and hc[1] ~= nil and math.abs((hc[1].dist or 0) - halfW) <= 0.14) then
+									cornersOk = false
+									break
+								end
+							end
+							if not cornersOk then break end
+						end
+						if not cornersOk and spot.isIndoorWeb ~= nil then
+							return nil
+						end
+						webPos.x = midX
+						webPos.y = midY
+						webSpan = fullW + 0.05
+					end
+				end
+			end
+		end
 		-- Bridge web hub sits slightly above geometric center `(0.50, 0.46)` -> `z + 0.04 * webSpan`!
-		sp = { x = spot.x, y = spot.y, z = spot.z + (spec.kind == "orb" and (0.04 * webSpan) or 0.0) }
-		retreatPos = { x = sp.x, y = sp.y, z = spot.z + webSpan * 0.48 }
+		sp = { x = webPos.x, y = webPos.y, z = webPos.z + (spec.kind == "orb" and (0.04 * webSpan) or 0.0) }
+		retreatPos = { x = sp.x + nrm.y * (webSpan * 0.46), y = sp.y - nrm.x * (webSpan * 0.46), z = webPos.z + webSpan * 0.44 }
 		fwd = (spec.kind == "orb") and { x = 0, y = 0, z = -1 } or wlifeNorm3({ x = -nrm.y, y = nrm.x, z = 0.25 })
 	end
 

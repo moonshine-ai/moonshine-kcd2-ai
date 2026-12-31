@@ -236,13 +236,13 @@ case("wildlife_phase3_orb_weaver_web_and_indoor_house_spider", function(E, M, ch
 		"neither cross_spider nor moonshine_orb_web casts world shadows")
 	local webName = orb.webName
 
-	-- Also verify 90-deg corner web spawning (`moonshine_orb_web_corner.cgf`, hub inset at +0.34*span, -0.34*span)
+	-- Also verify 90-deg corner web spawning (`moonshine_orb_web_corner.cgf`, hub inset at +0.24*span, -0.24*span)
 	local cOrb = M.WlifeSpawnSpider("cross_spider", {
 		webKind = "corner", x = 800.0, y = 803.0, z = 112.0, span = 0.50,
 		normal = { x = 1, y = 0, z = 0 }, wallNormal = { x = 0, y = -1, z = 0 },
 	}, player:GetWorldPos(), M.Now())
 	check(cOrb ~= nil and cOrb.webEnt ~= nil and cOrb.webKind == "corner", "corner orb-web spawns moonshine_orb_web_corner.cgf")
-	check(math.abs(cOrb.pos.z - (112.0 - 0.17)) < 0.01, "corner orb-weaver sits at exact corner-web hub (-0.34*span)")
+	check(math.abs(cOrb.pos.z - (112.0 - 0.12)) < 0.01, "corner orb-weaver sits at exact corner-web hub (-0.24*span)")
 
 	-- Close approach causes orb-weaver to retreat rapidly up the web toward the eave
 	local zHub = orb.pos.z

@@ -503,11 +503,14 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         extra_wall_ties: list[tuple[int, float, tuple[float, float]]],
         n_spiral_turns: int = 25,
         wear_prob: float = 0.065,
+        radial_conform: float = 0.30,
+        free_edges: set[int] | None = None,
     ) -> np.ndarray:
         rng = random.Random(seed)
         hx, hy = hub_uv
         spokes = sorted(math.radians(d + rng.uniform(-1.1, 1.1)) for d in traced_spoke_degs)
         n_spokes = len(spokes)
+        free_set = free_edges or set()
 
         nf = len(frame_poly)
         edge_atts: list[list[tuple[float, int]]] = [[] for _ in range(nf)]
@@ -551,6 +554,7 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
             c_end = f_corner_nis[(ei + 1) % nf]
             ax, ay = frame_poly[ei]
             bx, by = frame_poly[(ei + 1) % nf]
+            is_free = ei in free_set
             atts = sorted(edge_atts[ei], key=lambda t: t[0])
             prev_ni, prev_u = c_start, 0.0
             for u_pos, si in atts:
@@ -558,12 +562,13 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                 s_ni = add_node(px, py, False)
                 spoke_end_ni[si] = s_ni
                 seg_l = math.hypot(bx - ax, by - ay) * max(0.01, u_pos - prev_u)
-                springs.append((prev_ni, s_ni, seg_l * 0.93, 3.6))
+                springs.append((prev_ni, s_ni, seg_l * (0.95 if is_free else 0.93), 4.4 if is_free else 3.8))
                 frame_chain_edges.append((prev_ni, s_ni))
-                springs.append((hub_ni, s_ni, spoke_frame_r[si] * 0.86, 0.42))
+                # Stronger inward radial spoke tension on unsupported free suspension cables pulls them concave!
+                springs.append((hub_ni, s_ni, spoke_frame_r[si] * (0.80 if is_free else 0.88), 0.72 if is_free else 0.42))
                 prev_ni, prev_u = s_ni, u_pos
             seg_l = math.hypot(bx - ax, by - ay) * max(0.01, 1.0 - prev_u)
-            springs.append((prev_ni, c_end, seg_l * 0.93, 3.6))
+            springs.append((prev_ni, c_end, seg_l * (0.95 if is_free else 0.93), 4.4 if is_free else 3.8))
             frame_chain_edges.append((prev_ni, c_end))
 
         for ei, u_tie, (wx, wy) in extra_wall_ties:
@@ -577,9 +582,8 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
 
         pts = np.array(nodes_xy, dtype=np.float64)
         pin_arr = np.array(pinned, dtype=bool)
-        for _ in range(160):
+        for _ in range(180):
             forces = np.zeros_like(pts)
-            forces[:, 1] += 0.0012
             for i, j, r0, k in springs:
                 dx_s, dy_s = pts[j, 0] - pts[i, 0], pts[j, 1] - pts[i, 1]
                 d = math.hypot(dx_s, dy_s)
@@ -589,7 +593,7 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
                     forces[i, 1] += f * dy_s
                     forces[j, 0] -= f * dx_s
                     forces[j, 1] -= f * dy_s
-            pts[~pin_arr] += 0.085 * forces[~pin_arr]
+            pts[~pin_arr] += 0.082 * forces[~pin_arr]
             pts[:, 0] = np.clip(pts[:, 0], 0.0, 1.0)
             pts[:, 1] = np.clip(pts[:, 1], 0.0, 1.0)
 
@@ -598,20 +602,20 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         spoke_unit = [((ex - hx) / max(1e-5, L), (ey - hy) / max(1e-5, L)) for (ex, ey), L in zip(spoke_end_xy, spoke_len)]
         median_R = float(np.median(spoke_len))
 
-        raw_lim = [L * 0.935 for L in spoke_len]
+        raw_lim = [L * 0.945 for L in spoke_len]
         smooth_lim = [
             min(raw_lim[si], 0.25 * raw_lim[(si - 1) % n_spokes] + 0.50 * raw_lim[si] + 0.25 * raw_lim[(si + 1) % n_spokes])
             for si in range(n_spokes)
         ]
 
-        r_free_outer = median_R * 0.205
-        dr_nom = (median_R * 0.90 - r_free_outer) / float(n_spiral_turns)
-        n_max_rings = int((max(smooth_lim) - r_free_outer) / dr_nom) + 2
+        r_free_outer = median_R * 0.185
+        dr_nom = (median_R * 0.92 - r_free_outer) / float(n_spiral_turns)
+        n_max_rings = int((max(smooth_lim) - r_free_outer) / dr_nom) + 3
 
         ring_radii = []
         cur_r = r_free_outer
         for k in range(n_max_rings):
-            step = dr_nom * (0.86 + 0.28 * min(1.0, k / max(1.0, n_spiral_turns * 0.8))) * rng.uniform(0.85, 1.16)
+            step = dr_nom * (0.86 + 0.28 * min(1.0, k / max(1.0, n_spiral_turns * 0.8))) * rng.uniform(0.86, 1.15)
             cur_r += step
             ring_radii.append(cur_r)
 
@@ -619,8 +623,13 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         for si in range(n_spokes):
             ux, uy = spoke_unit[si]
             lim_r = smooth_lim[si]
+            ratio_si = lim_r / max(1e-4, median_R * 0.92)
             for k, r_base in enumerate(ring_radii):
-                r_spir = (r_base + (si / float(n_spokes)) * dr_nom * 0.85 + rng.uniform(-0.0016, 0.0016)) * (1.0 + 0.042 * uy)
+                u_k = min(1.0, k / max(1.0, float(n_spiral_turns)))
+                # Blend circular inner rings into concave tension-conforming outer rings along long corner wings!
+                w_conf = radial_conform * (0.35 + 0.65 * u_k)
+                r_scale = (1.0 - w_conf) + w_conf * min(1.85, max(0.42, ratio_si))
+                r_spir = (r_base + (si / float(n_spokes)) * dr_nom * 0.85 + rng.uniform(-0.0014, 0.0014)) * r_scale
                 if r_spir <= lim_r:
                     spoke_ring_xy[(si, k)] = [hx + ux * r_spir, hy + uy * r_spir]
 
@@ -744,7 +753,12 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         for ka, kb, adhere in spiral_chords:
             pa, pb = spoke_ring_xy[ka], spoke_ring_xy[kb]
             clen = math.hypot(pb[0] - pa[0], pb[1] - pa[1])
-            mx, my = 0.5 * (pa[0] + pb[0]), 0.5 * (pa[1] + pb[1]) + clen * rng.uniform(0.035, 0.082)
+            # Tensile inward pull toward the hub (`(ix, iy)`) rather than outward convex sag!
+            cx_m, cy_m = 0.5 * (pa[0] + pb[0]), 0.5 * (pa[1] + pb[1])
+            ix, iy = hx - cx_m, hy - cy_m
+            il = max(1e-5, math.hypot(ix, iy))
+            inward_pull = clen * rng.uniform(0.018, 0.045)
+            mx, my = cx_m + (ix / il) * inward_pull, cy_m + (iy / il) * inward_pull
             if adhere and (ka[0], ka[1] - 1) in spoke_ring_xy and (kb[0], kb[1] - 1) in spoke_ring_xy:
                 pa_in, pb_in = spoke_ring_xy[(ka[0], ka[1] - 1)], spoke_ring_xy[(kb[0], kb[1] - 1)]
                 draw_silk_curve([(pa[0], pa[1]), (0.5 * (mx + 0.5 * (pa_in[0] + pb_in[0])), 0.5 * (my + 0.5 * (pa_in[1] + pb_in[1]))), (pb[0], pb[1])], base_val=174, width_px=4, bead_amp=0.24)
@@ -861,63 +875,81 @@ def build_phase3_spiders(spider_refs: Path | None, out_tifs: Path, webs_only: bo
         )
         (PAK / rel / f"{stem}.mtl").write_text(mtl_xml, encoding="utf-8", newline="\n")
 
-    # 3A. Bridge / gap / branch orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`)
-    #     All mooring threads terminate strictly on the LEFT (`u = 0.0`) and RIGHT (`u = 1.0`) vertical
-    #     substrates, with a sagging catenary top bridge thread across the open span (no floating sky spikes!).
+    # 3A. Side-attached bridge orb-web (`moonshine_orb_web`, hub at `(0.50, 0.46)` -> `z = +0.04*span`):
+    #     Modeled after Emerton 1902 Fig. 381 (`Larinioides sericatus` PD photo): anchored wide on the
+    #     LEFT (`u = 0.0`) and RIGHT (`u = 1.0`) vertical posts/jambs, with BOTH the top free span and
+    #     bottom free span pulled CONCAVE inward toward the hub by radial silk tension!
     alpha_gap = render_vectorized_orb_web(
         seed=1403,
         hub_uv=(0.50, 0.46),
-        frame_poly=[(0.16, 0.14), (0.50, 0.17), (0.84, 0.15), (0.87, 0.50), (0.80, 0.84), (0.50, 0.86), (0.20, 0.83), (0.13, 0.49)],
+        frame_poly=[
+            (0.07, 0.07), (0.30, 0.16), (0.50, 0.19), (0.70, 0.16), (0.93, 0.08),
+            (0.90, 0.48),
+            (0.92, 0.91), (0.70, 0.81), (0.50, 0.78), (0.30, 0.81), (0.08, 0.90),
+            (0.10, 0.47),
+        ],
         mooring_specs=[
-            (0, [(0.0, 0.04), (0.0, 0.13)]),
-            (2, [(1.0, 0.05), (1.0, 0.14)]),
-            (3, [(1.0, 0.51)]),
-            (4, [(1.0, 0.87), (1.0, 0.96)]),
-            (6, [(0.0, 0.85), (0.0, 0.95)]),
-            (7, [(0.0, 0.50)]),
+            (0, [(0.0, 0.02), (0.0, 0.12)]),
+            (4, [(1.0, 0.03), (1.0, 0.13)]),
+            (5, [(1.0, 0.48)]),
+            (6, [(1.0, 0.86), (1.0, 0.96)]),
+            (10, [(0.0, 0.85), (0.0, 0.95)]),
+            (11, [(0.0, 0.47)]),
         ],
         extra_wall_ties=[
-            (7, 0.45, (0.0, 0.30)),
-            (2, 0.55, (1.0, 0.31)),
+            (11, 0.32, (0.0, 0.27)),
+            (10, 0.68, (0.0, 0.68)),
+            (4, 0.68, (1.0, 0.28)),
+            (5, 0.68, (1.0, 0.69)),
         ],
         n_spiral_turns=25,
         wear_prob=0.065,
+        radial_conform=0.36,
+        free_edges={0, 1, 2, 3, 6, 7, 8, 9},
     )
     write_gossamer_web(
         "moonshine_orb_web", alpha_gap,
-        "Photo-traced spring-relaxed gossamer radial orb-web (bridge) — traced from NPS Russell Cave PD photo",
+        "Tension-relaxed concave side-bridged orb-web — modeled on Emerton 1902 Fig. 381 (Larinioides sericatus, PD) & Russell Cave NPS PD",
     )
 
-    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.34, 0.34)`):
-    #     Upper & wall frame threads sit tightly along `v = 0.018..0.026` and `u = 0.018..0.026` with
-    #     continuous ceiling (`v = 0.0`) and wall (`u = 0.0`) mooring ties so the web visibly anchors flush!
+    # 3B. 90-degree wall + ceiling/eave corner orb-web (`moonshine_orb_web_corner`, hub at `(0.25, 0.25)`):
+    #     Modeled after Wikimedia Commons CC0 `Corner_cobwebs.png`, Dietmar Rabich's `Wachturm -- 2022 -- 4490.jpg`
+    #     (CC BY-SA 4.0), and Emerton 1902 Fig. 381: anchored tightly along ceiling (`v = 0`) and wall (`u = 0`)
+    #     all the way out to `(0.97, 0.0)` and `(0.0, 0.97)`, while radial silk tension pulls the long unsupported
+    #     hypotenuse deeply CONCAVE inward (`u + v ~ 0.68` at the waist instead of bulging outward)!
     alpha_corner = render_vectorized_orb_web(
         seed=1407,
-        hub_uv=(0.34, 0.34),
-        frame_poly=[(0.026, 0.026), (0.46, 0.018), (0.94, 0.024), (0.64, 0.54), (0.024, 0.94), (0.018, 0.46)],
+        hub_uv=(0.24, 0.24),
+        frame_poly=[
+            (0.022, 0.022), (0.44, 0.016), (0.95, 0.018),
+            (0.672, 0.076), (0.495, 0.215), (0.342, 0.342), (0.215, 0.495), (0.076, 0.672),
+            (0.018, 0.95), (0.016, 0.44),
+        ],
         mooring_specs=[
             (0, [(0.0, 0.0), (0.08, 0.0), (0.0, 0.08)]),
-            (1, [(0.42, 0.0), (0.50, 0.0)]),
-            (2, [(0.97, 0.0), (0.88, 0.0)]),
-            (4, [(0.0, 0.97), (0.0, 0.88)]),
-            (5, [(0.0, 0.42), (0.0, 0.50)]),
+            (1, [(0.42, 0.0), (0.52, 0.0)]),
+            (2, [(0.98, 0.0), (0.89, 0.0)]),
+            (8, [(0.0, 0.98), (0.0, 0.89)]),
+            (9, [(0.0, 0.42), (0.0, 0.52)]),
         ],
         extra_wall_ties=[
-            (0, 0.32, (0.18, 0.0)),
-            (0, 0.68, (0.31, 0.0)),
-            (1, 0.34, (0.62, 0.0)),
-            (1, 0.70, (0.76, 0.0)),
-            (4, 0.34, (0.0, 0.76)),
-            (4, 0.70, (0.0, 0.62)),
-            (5, 0.32, (0.0, 0.31)),
-            (5, 0.68, (0.0, 0.18)),
+            (0, 0.34, (0.19, 0.0)),
+            (0, 0.70, (0.32, 0.0)),
+            (1, 0.34, (0.64, 0.0)),
+            (1, 0.70, (0.78, 0.0)),
+            (8, 0.34, (0.0, 0.78)),
+            (8, 0.70, (0.0, 0.64)),
+            (9, 0.34, (0.0, 0.32)),
+            (9, 0.70, (0.0, 0.19)),
         ],
         n_spiral_turns=25,
         wear_prob=0.065,
+        radial_conform=0.72,
+        free_edges={2, 3, 4, 5, 6, 7},
     )
     write_gossamer_web(
         "moonshine_orb_web_corner", alpha_corner,
-        "Photo-traced spring-relaxed gossamer 90-deg corner orb-web — traced from NPS Russell Cave PD photo",
+        "Tension-relaxed concave 90-deg corner orb-web — modeled on Wikimedia CC0 Corner_cobwebs & Rabich Wachturm CC BY-SA 4.0",
     )
     print("built Phase 3 spiders & photo-traced vectorized orb-webs")
 
