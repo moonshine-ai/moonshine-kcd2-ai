@@ -205,7 +205,12 @@ std::string state_lua(const std::string& g) {
     s += "\tend\n";
     s += "\tpcall(" + g + ".AutoArmNudge, entity)\n";
     // The loop armed here is in doubt until it ticks (WatchArm): a load wipes it.
-    s += "\tif via == \"OnInit\" or via == \"OnReset\" or via == \"OnLoad\" then " + g + ".watchDoubt = true end\n";
+    // Arm dedicated entity timer 31338 (separate from 31337 / AutoHeartbeat) so empty indoor
+    // rooms with no NPCs in view still wake WatchArm and Console within 2.5s of save load.
+    s += "\tif via == \"OnInit\" or via == \"OnReset\" or via == \"OnLoad\" then\n";
+    s += "\t\t" + g + ".watchDoubt = true\n";
+    s += "\t\tif entity ~= nil and entity.SetTimer ~= nil then pcall(function() entity:SetTimer(31338, 2500) end) end\n";
+    s += "\tend\n";
     s += "\tpcall(" + g + ".WatchArm, via)\n";
     s += "\tpcall(" + g + ".RayArm, entity)\n";
     s += "\tif " + g + ".EnsureActionHook ~= nil then pcall(" + g + ".EnsureActionHook, entity) end\n";
