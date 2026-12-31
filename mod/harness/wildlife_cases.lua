@@ -452,6 +452,13 @@ case("wildlife_perf_cache_and_ray_budget", function(E, M, check)
 	check(sphereCalls == 0 and rwiCalls == 0,
 		string.format("prebaked MoonshineSpiderWebs cold UpdateWildlife uses 0 rays & 0 spheres (got rwi=%d, sph=%d)", rwiCalls, sphereCalls))
 	check(#M.wlifeActive == 2, "prebaked cellar cell spawns corner web + wall funnel-weaver (got " .. tostring(#M.wlifeActive) .. ")")
+
+	-- Standing on the ground floor directly above the cellar (`z = 56.20` > cellar webs at `z = 53.8..54.1`) must NOT spawn cellar webs below Henry's feet!
+	M.CleanupAllWildlife("floor_sep_test")
+	M.wlifeIgnorePrebaked = false
+	player:SetWorldPos({ x = 3048.0, y = 724.0, z = 56.2 })
+	M.UpdateWildlife(player:GetWorldPos())
+	check(#M.wlifeActive == 0, "upstairs ground floor does not spawn cellar webs beneath floorboards (got " .. tostring(#M.wlifeActive) .. ")")
 	_G.MoonshineSpiderWebs = savedTbl
 
 	System.RemoveEntity(mutt.id)

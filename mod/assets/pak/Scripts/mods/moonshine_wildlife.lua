@@ -1097,7 +1097,8 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 	local bsz = tonumber(tbl.bucketM) or 32
 	local maxR = isWallOnly and 6.5 or 9.2
 	local maxR2 = maxR * maxR
-	local maxDz = isIndoor and 2.45 or 3.10
+	local minZ = isIndoor and (pp.z + 0.35) or (pp.z - 1.95)
+	local maxZ = isIndoor and (pp.z + 3.35) or (pp.z + 4.25)
 	local bxMin = math.floor((pp.x - maxR) / bsz)
 	local bxMax = math.floor((pp.x + maxR) / bsz)
 	local byMin = math.floor((pp.y - maxR) / bsz)
@@ -1118,7 +1119,7 @@ function M.WlifePrebakedSpiderSpots(lv, pp, isIndoor, isWallOnly, maxCount, exis
 					local sp = cell[i]
 					if (sp.isWallOnly == (isWallOnly == true)) and (sp.isIndoorWeb == (isIndoor == true)) then
 						local h = sp.hubApprox or sp
-						if math.abs(h.z - (pp.z + 1.15)) <= maxDz then
+						if h.z >= minZ and h.z <= maxZ then
 							local d2 = (h.x - pp.x) ^ 2 + (h.y - pp.y) ^ 2
 							if d2 >= 0.64 and d2 <= maxR2 then
 								cands[#cands + 1] = { d2 = d2, sp = sp }
@@ -2228,7 +2229,8 @@ function M.WlifeStepOne(w, me, pp, now)
 	end
 
 	local d2 = (w.pos.x - pp.x) ^ 2 + (w.pos.y - pp.y) ^ 2
-	if d2 > M.wlifeDespawnM * M.wlifeDespawnM then
+	local wrongFloor = (w.taxon == "spider" and w.isIndoor and (w.pos.z < pp.z + 0.15 or w.pos.z > pp.z + 3.60))
+	if d2 > M.wlifeDespawnM * M.wlifeDespawnM or wrongFloor then
 		if M.StartAmbientFadeOut ~= nil then
 			M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
 			return M.StepAmbientFadeOut(w, now)
