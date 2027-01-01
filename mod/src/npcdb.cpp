@@ -1118,6 +1118,12 @@ void read_holder_lines(sqlite3* db, std::vector<Quest>& quests) {
         if (field == "refuse") return &q.holder_refuse;
         if (field == "refuse_fop") return &q.holder_refuse_fop;
         if (field == "refuse_soldier") return &q.holder_refuse_soldier;
+        if (field == "probe1") return &q.holder_probe1;
+        if (field == "probe1_reply") return &q.holder_probe1_reply;
+        if (field == "probe2") return &q.holder_probe2;
+        if (field == "probe2_reply") return &q.holder_probe2_reply;
+        if (field == "probe3") return &q.holder_probe3;
+        if (field == "probe3_reply") return &q.holder_probe3_reply;
         if (field == "persuade") return &q.holder_persuade;
         if (field == "persuade_yes") return &q.holder_persuade_yes;
         if (field == "persuade_no") return &q.holder_persuade_no;

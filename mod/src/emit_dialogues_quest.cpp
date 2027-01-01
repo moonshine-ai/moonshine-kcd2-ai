@@ -1589,6 +1589,24 @@ std::string emit_holder_dialogue(const std::string& modid,
         c += t(9) + "</Sequence>\r\n";
         return c;
     };
+    // Optional probing questions (each asked once, returning to `menu`), so a guarded holder
+    // does not spill backstory unless Henry asks probing questions.
+    auto emit_probe = [&](const char* tag, const std::string& henry_words, const char* reply_tag,
+                          const std::string& reply_words) {
+        if (henry_words.empty() || reply_words.empty()) return;
+        s += t(9) + "<Sequence EntryCondition=\"!ThisSequenceUsed()\" EndType=\"GoTo\" GoToDecision=\"menu\" Name=\"" +
+             std::string(tag) + "\">\r\n";
+        s += prompt(10, tag, henry_words);
+        s += t(10) + "<Elements>\r\n";
+        s += line(11, "HENRY", tag, henry_words);
+        s += line(11, role, reply_tag, reply_words);
+        s += t(10) + "</Elements>\r\n";
+        s += t(9) + "</Sequence>\r\n";
+    };
+    emit_probe("probe1", quest.holder_probe1, "probe1_reply", quest.holder_probe1_reply);
+    emit_probe("probe2", quest.holder_probe2, "probe2_reply", quest.holder_probe2_reply);
+    emit_probe("probe3", quest.holder_probe3, "probe3_reply", quest.holder_probe3_reply);
+
     // A disputation (has_debate; Blind Pride, bugs.txt 19 Nov 2026): the argument is the
     // only way. No persuade, no threat and no coin beside it -- a man at prayer is not
     // talked, scared or bought out of his pride, and the three stages are the test.
@@ -2446,6 +2464,18 @@ std::vector<std::pair<std::string, std::string>> holder_localization(const std::
     if (quest.has_look()) {
         if (!quest.holder_refuse_fop.empty()) rows.emplace_back(key("refuse_fop"), quest.holder_refuse_fop);
         if (!quest.holder_refuse_soldier.empty()) rows.emplace_back(key("refuse_soldier"), quest.holder_refuse_soldier);
+    }
+    if (!quest.holder_probe1.empty() && !quest.holder_probe1_reply.empty()) {
+        rows.emplace_back(key("probe1"), quest.holder_probe1);
+        rows.emplace_back(key("probe1_reply"), quest.holder_probe1_reply);
+    }
+    if (!quest.holder_probe2.empty() && !quest.holder_probe2_reply.empty()) {
+        rows.emplace_back(key("probe2"), quest.holder_probe2);
+        rows.emplace_back(key("probe2_reply"), quest.holder_probe2_reply);
+    }
+    if (!quest.holder_probe3.empty() && !quest.holder_probe3_reply.empty()) {
+        rows.emplace_back(key("probe3"), quest.holder_probe3);
+        rows.emplace_back(key("probe3_reply"), quest.holder_probe3_reply);
     }
     if (quest.dispute) {
         rows.emplace_back(key("broker"), quest.holder_broker);

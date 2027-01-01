@@ -159,6 +159,14 @@ struct Quest {
     // leaves the other to the plain one.
     std::string holder_refuse_fop;
     std::string holder_refuse_soldier;
+    // Optional probing questions in the holder's menu (each asked once, returning to menu)
+    // so the holder only reveals backstory when Henry presses for details.
+    std::string holder_probe1;
+    std::string holder_probe1_reply;
+    std::string holder_probe2;
+    std::string holder_probe2_reply;
+    std::string holder_probe3;
+    std::string holder_probe3_reply;
     std::string holder_persuade;      // Henry: the reasonable way (a persuade check)
     std::string holder_persuade_yes;  // holder: talked round
     std::string holder_persuade_no;   // holder: not moved
