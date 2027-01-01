@@ -2335,9 +2335,31 @@ function M.BflyFingerWorldPos(me, now)
 	return ideal, fingerAxis
 end
 
+function M.BflyPlayerIsMoving(me)
+	if M.ap ~= nil and M.ap.active == true then return true end
+	if (M.bflyPlayerSpeed or 0) > 0.15 then return true end
+	if me == nil then return false end
+	local moving = false
+	pcall(function()
+		if me.GetSpeed ~= nil then
+			local sp = tonumber(me:GetSpeed())
+			if sp ~= nil and sp > 0.15 then moving = true end
+		end
+		if not moving and me.GetVelocity ~= nil then
+			local v = me:GetVelocity()
+			if type(v) == "table" then
+				local vx, vy = tonumber(v.x) or 0, tonumber(v.y) or 0
+				if (vx * vx + vy * vy) > (0.15 * 0.15) then moving = true end
+			end
+		end
+	end)
+	return moving
+end
+
 function M.BflyPlayerCanOfferHand(me)
 	if me == nil then return false end
 	if M.active or M.InDialog() or M.stickMode or M.activeDance ~= nil then return false end
+	if M.BflyPlayerIsMoving(me) then return false end
 	local blocked = false
 	pcall(function()
 		if me.actor ~= nil and me.actor.IsDead ~= nil and me.actor:IsDead() then blocked = true end

@@ -276,6 +276,22 @@ case("bfly_hold_out_hand_prompt_finger_landing_and_lower", function(E, M, check)
 	check(M.bflyPromptEnt == nil, "nearby NPC must suppress @ui_mn_hold_hand prompt")
 	System.RemoveEntity(villager.id)
 
+	-- Moving Henry suppresses both the prompt and the BflyOfferHand action
+	M.bflyPlayerSpeed = 1.6
+	M.BflyUpdatePrompt(player, player:GetWorldPos())
+	check(M.bflyPromptEnt == nil, "moving player must suppress @ui_mn_hold_hand prompt")
+	check(M.BflyOfferHand("prompt") == false and M.bflyHandMode == false,
+		"moving player must block BflyOfferHand action")
+	M.bflyPlayerSpeed = 0
+
+	local origGetSpeed = player.GetSpeed
+	player.GetSpeed = function() return 2.2 end
+	M.BflyUpdatePrompt(player, player:GetWorldPos())
+	check(M.bflyPromptEnt == nil, "player:GetSpeed() > 0.15 must suppress @ui_mn_hold_hand prompt")
+	check(M.BflyOfferHand("prompt") == false and M.bflyHandMode == false,
+		"player:GetSpeed() > 0.15 must block BflyOfferHand action")
+	player.GetSpeed = origGetSpeed
+
 	-- Re-aim and press "Hold out hand"
 	M.BflyUpdatePrompt(player, player:GetWorldPos())
 	check(M.bflyPromptEnt ~= nil, "prompt restored once clear and unarmed")
