@@ -982,10 +982,11 @@ function M.WlifeSpawnSquirrel(speciesSlug, trunk, pp, now)
 		spec = spec,
 		scale = spec.scale or 1.0,
 		pos = sp,
+		foragePos = { x = sp.x, y = sp.y, z = sp.z },
 		dir = dir,
 		trunk = { x = trunk.x, y = trunk.y, z = trunk.z, normal = nrm },
 		state = "sq_forage",
-		peekDone = false,
+		clearSince = nil,
 		stateUntil = now + wlifeRand(3.2, 6.8),
 		clip = "",
 		clipSpeed = 1.0,
@@ -1295,27 +1296,74 @@ local function stepMammal(w, me, pp, now, stepDt)
 			end
 		elseif w.state == "sq_climb" and tr ~= nil then
 			local peekZ = tr.z + 2.60
-			local canopyZ = tr.z + 4.30
-			if not w.peekDone and w.pos.z >= peekZ then
-				w.peekDone = true
-				w.state = "sq_peek"
-				w.stateUntil = now + 0.85
-				M.WlifePlayClip(w, w.spec.idleClip, 1.0, 0.14, true)
-				return true
-			end
-			w.pos.z = w.pos.z + (w.spec.climbSpeed or 2.15) * stepDt
+			w.pos.z = math.min(peekZ, w.pos.z + (w.spec.climbSpeed or 2.15) * stepDt)
 			local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = 1 }, tr.normal)
 			pcall(function()
 				w.ent:SetWorldPos(w.pos)
 				if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
 			end)
-			if w.pos.z >= canopyZ and M.StartAmbientFadeOut ~= nil then
-				M.StartAmbientFadeOut(w, now, M.ambientFadeOutSec)
+			if w.pos.z >= peekZ then
+				w.state = "sq_peek"
+				w.clearSince = nil
+				M.WlifePlayClip(w, w.spec.idleClip, 1.0, 0.14, true)
 			end
-		elseif w.state == "sq_peek" then
-			if now >= (w.stateUntil or 0) then
+		elseif w.state == "sq_peek" and tr ~= nil then
+			if dPlayer < 2.2 then
+				w.clearSince = nil
+			else
+				if w.clearSince == nil then w.clearSince = now end
+				if (now - w.clearSince) >= 10.0 then
+					w.state = "sq_descend"
+					w.clearSince = nil
+					M.WlifePlayClip(w, w.spec.runClip, 1.10, 0.12, true)
+				end
+			end
+		elseif w.state == "sq_descend" and tr ~= nil then
+			if dPlayer < 1.0 then
 				w.state = "sq_climb"
 				M.WlifePlayClip(w, w.spec.runClip, 1.25, 0.10, true)
+				return true
+			end
+			local baseZ = tr.z + 0.18
+			w.pos.z = math.max(baseZ, w.pos.z - (w.spec.climbSpeed or 2.15) * 0.85 * stepDt)
+			local ang = M.WlifeAnglesFromBasis({ x = 0, y = 0, z = -1 }, tr.normal)
+			pcall(function()
+				w.ent:SetWorldPos(w.pos)
+				if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+			end)
+			if w.pos.z <= baseZ then
+				w.state = "sq_return"
+				M.WlifePlayClip(w, w.spec.walkClip or w.spec.runClip, 1.0, 0.14, true)
+			end
+		elseif w.state == "sq_return" and tr ~= nil then
+			if dPlayer < 1.0 then
+				w.state = "sq_bound"
+				M.WlifePlayClip(w, w.spec.runClip, 1.15, 0.12, true)
+				return true
+			end
+			local fp = w.foragePos or { x = tr.x + tr.normal.x * 1.65, y = tr.y + tr.normal.y * 1.65, z = tr.z }
+			local dx, dy = fp.x - w.pos.x, fp.y - w.pos.y
+			local dist = math.sqrt(dx * dx + dy * dy)
+			local step = (w.spec.boundSpeed or 2.60) * 0.65 * stepDt
+			if dist <= step + 0.10 then
+				local gz, ang = M.WlifeGroundPose(fp.x, fp.y, fp.z, w.dir, w.spec.halfSpan or 0.13)
+				w.pos = { x = fp.x, y = fp.y, z = gz }
+				pcall(function()
+					w.ent:SetWorldPos(w.pos)
+					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+				end)
+				w.state = "sq_forage"
+				w.stateUntil = now + wlifeRand(3.2, 6.8)
+				M.WlifePlayClip(w, w.spec.eatClip, 1.0, 0.16, true)
+			else
+				w.dir = { x = dx / dist, y = dy / dist, z = 0 }
+				local nx, ny = w.pos.x + w.dir.x * step, w.pos.y + w.dir.y * step
+				local gz, ang = M.WlifeGroundPose(nx, ny, w.pos.z, w.dir, w.spec.halfSpan or 0.13)
+				w.pos = { x = nx, y = ny, z = gz }
+				pcall(function()
+					w.ent:SetWorldPos(w.pos)
+					if w.ent.SetAngles ~= nil then w.ent:SetAngles(ang) end
+				end)
 			end
 		end
 		return true
@@ -1597,7 +1645,8 @@ function M.WlifeFastTick(gen)
 				or w.state == "frog_leap" or w.state == "sal_walk"
 				or w.state == "rep_flee" or w.state == "rep_reposition" or w.state == "rep_swim"
 				or w.state == "hog_walk" or w.state == "hog_curling"
-				or w.state == "sq_bound" or w.state == "sq_climb" then
+				or w.state == "sq_bound" or w.state == "sq_climb"
+				or w.state == "sq_descend" or w.state == "sq_return" then
 				anyFastMoving = true
 			end
 		end

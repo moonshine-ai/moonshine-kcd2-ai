@@ -257,14 +257,22 @@ case("wildlife_phase4_hedgehog_curl_squirrel_climb_and_glowworm", function(E, M,
 	check(sq ~= nil and sq.state == "sq_forage", "red_squirrel spawns foraging near trunk base")
 	check(sq.ent.castsShadow == false, "red_squirrel casts no world shadow")
 
-	-- Step within 1.0 m -> bounds to trunk -> climbs vertically up bark!
+	-- Step within 1.0 m -> bounds to trunk -> climbs vertically up bark -> waits in sq_peek -> returns to sq_forage after 10s clear!
 	player:SetWorldPos({ x = sq.pos.x, y = sq.pos.y - 0.7, z = 115.0 })
 	E.advance(120)
 	check(sq.state == "sq_bound", "squirrel bounds toward tree trunk when Henry comes within 1.0 m, got " .. tostring(sq.state))
-	E.advance(1200)
-	check(sq.state == "sq_climb" or sq.state == "sq_peek",
-		"squirrel transitions to vertical bark climb, got " .. tostring(sq.state))
-	check(sq.pos.z > trunk.z + 0.5, "squirrel climbs vertically up the trunk, z=" .. tostring(sq.pos.z))
+	E.advance(2200)
+	check(sq.state == "sq_peek",
+		"squirrel climbs to peek height and waits on trunk, got " .. tostring(sq.state))
+	check(sq.pos.z > trunk.z + 2.0, "squirrel climbs vertically up the trunk, z=" .. tostring(sq.pos.z))
+
+	-- Back away out of range: stays in sq_peek for 10 s, then climbs back down and resumes sq_forage!
+	player:SetWorldPos({ x = 920.0, y = 918.0, z = 115.0 })
+	E.advance(5000)
+	check(sq.state == "sq_peek", "squirrel stays peeking on trunk during 10s cooldown, got " .. tostring(sq.state))
+	E.advance(9000)
+	check(sq.state == "sq_forage" and not sq.fadingOut,
+		"squirrel climbs back down and resumes foraging after 10s out of range, got " .. tostring(sq.state))
 	E.walls = {}
 
 	-- 3. Dark-night Midsummer Glow-Worm spawns with non-shadow chartreuse Light and cleans up!
